@@ -91,3 +91,52 @@ export const GROUND_SHADOW = {
 	color: '#0F121C',
 	opacity: 0.18,
 } as const;
+
+/**
+ * Scene font: Fredoka (OFL), loaded from public/fonts by src/style/fonts.ts.
+ * Fallbacks only matter if the font file is missing.
+ */
+export const FONT = {
+	name: 'Fredoka',
+	family: '"Fredoka", "Arial Rounded MT Bold", "Arial Black", Arial, sans-serif',
+	bold: 700,
+	semibold: 600,
+} as const;
+
+/**
+ * UI and scene tokens (captions, stat cards, nametags, backgrounds).
+ * Same render rules as the character (bible §3): dark navy outline, one hard
+ * cel shadow, at most one shine band. These are not part of the character design.
+ */
+export const UI = {
+	ink: OUTLINE.color,
+	/** Caption text: white fill with a thick dark outline. */
+	caption: {
+		fill: '#FFFFFF',
+		stroke: OUTLINE.color,
+		/** Named colors for marked words: {kuning:kata}. `{kata}` uses `accent`. */
+		colors: {
+			kuning: '#FFD43B',
+			hijau: '#5EEA6A',
+			merah: '#FF4B5C',
+			biru: '#4CC9FF',
+			oranye: '#FF9F2E',
+		},
+		accent: '#FFD43B',
+	},
+	/** Game-style panel (stat card). */
+	panel: { base: '#2F4FC0', shade: '#213A96', highlight: '#5A7BEA' },
+	/** Stat number. */
+	statNumber: '#FFD43B',
+	/** Icon disc behind stat-card icons. */
+	iconDisc: { base: '#FFFFFF', shade: '#CDD5E0' },
+	/** Nametag: dark translucent pill with white text (Roblox-style). */
+	nametag: { fill: 'rgba(15, 18, 28, 0.72)', text: '#FFFFFF' },
+	/** Rounded display font (Fredoka, see FONT). */
+	fontFamily: FONT.family,
+} as const;
+
+export const SCENE = {
+	sky: { top: '#79C6FF', bottom: '#D6F0FF' },
+	floor: { base: '#F0DDB5', shade: '#D8BE8E', edge: '#C9AB78' },
+} as const;

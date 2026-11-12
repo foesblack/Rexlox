@@ -97,6 +97,15 @@ const VIEW_H = 775;
 export const REXLOX_VIEWBOX = `${VIEW_X} ${VIEW_Y} ${VIEW_W} ${VIEW_H}`;
 export const REXLOX_ASPECT_RATIO = VIEW_W / VIEW_H;
 
+/** The viewBox as numbers, for placing UI (nametags, effects) relative to Rexlox. */
+export const REXLOX_VIEW = { x: VIEW_X, y: VIEW_Y, w: VIEW_W, h: VIEW_H } as const;
+
+/** Useful anchor points in viewBox units: top of the hair (center spike) and soles of the feet. */
+export const REXLOX_ANCHORS = {
+	hairTop: { x: 346, y: 10 },
+	feet: { x: CX, y: LEG_BOTTOM },
+} as const;
+
 const REXLOX_MASTER_POSE_RIGHT_ARM = 6;
 const REXLOX_MASTER_POSE_LEFT_ARM = -57;
 

@@ -28,6 +28,9 @@ Ringkasan: avatar Roblox **R6** yang blocky:
 
 Desain karakter harus sama di setiap scene.
 
+## Gaya Scene
+**Acuan: [`SCENE_STYLE.md`](SCENE_STYLE.md).** Wajib dibaca sebelum membuat scene. Font (Fredoka), ukuran dan posisi caption, warna latar dan panel UI, gaya ikon, nametag, serta gerak kamera default mengikuti dokumen tersebut.
+
 ## Narasi
 - Berbahasa **Indonesia**, sudut pandang **orang kedua ("kamu")**.
 - `narasi.mp3` **tidak boleh dimodifikasi** dalam bentuk apa pun (tidak dipotong, di-edit, di-encode ulang, atau diubah kecepatannya).

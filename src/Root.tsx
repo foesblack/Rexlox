@@ -1,7 +1,10 @@
 import { Composition } from 'remotion';
+// Loads the Fredoka font from public/fonts before any frame renders.
+import './style/fonts';
 import { RexloxPreview } from './previews/RexloxPreview';
 import { RexloxRigPreview, RIG_PREVIEW_FRAMES } from './previews/RexloxRigPreview';
 import { EXPRESSION_PREVIEW_FRAMES, RexloxExpressionPreview } from './previews/RexloxExpressionPreview';
+import { DEMO_FRAMES, RexloxDemo } from './demo/RexloxDemo';
 
 // Video format per CLAUDE.md: 1080x1920 (9:16), 30 fps.
 export const VIDEO_WIDTH = 1080;
@@ -37,6 +40,15 @@ export const RemotionRoot = () => {
 				height={VIDEO_HEIGHT}
 				fps={FPS}
 				durationInFrames={EXPRESSION_PREVIEW_FRAMES}
+			/>
+			{/* 6 s component demo: background, camera, nametag, stat card, captions from demo.srt (not an episode) */}
+			<Composition
+				id="RexloxDemo"
+				component={RexloxDemo}
+				width={VIDEO_WIDTH}
+				height={VIDEO_HEIGHT}
+				fps={FPS}
+				durationInFrames={DEMO_FRAMES}
 			/>
 		</>
 	);
