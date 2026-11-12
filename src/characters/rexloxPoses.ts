@@ -141,6 +141,8 @@ export const poseToPartTransforms = (rawPose: RexloxPose): Partial<Record<Rexlox
 		head,
 		hair: head,
 		goggles: head,
+		// The FX layer (tear, anger vein) belongs to the face, so it follows the head.
+		fx: head,
 		armRight: `${upper} rotate(${fmt(p.armRight - REXLOX_MASTER_POSE.armRight)} ${P.armRight.x} ${P.armRight.y})`,
 		armLeft: `${upper} translate(${fmt(leftShoulder.x)} ${fmt(leftShoulder.y)}) rotate(${fmt(p.armLeft - REXLOX_MASTER_POSE.armLeft)} ${P.armLeft.x} ${P.armLeft.y})`,
 		legRight: `translate(0 ${fmt(-p.legRightLift)}) rotate(${fmt(p.legRightRotate)} ${P.legRight.x} ${P.legRight.y})`,

@@ -1,6 +1,7 @@
 import { Composition } from 'remotion';
 import { RexloxPreview } from './previews/RexloxPreview';
 import { RexloxRigPreview, RIG_PREVIEW_FRAMES } from './previews/RexloxRigPreview';
+import { EXPRESSION_PREVIEW_FRAMES, RexloxExpressionPreview } from './previews/RexloxExpressionPreview';
 
 // Video format per CLAUDE.md: 1080x1920 (9:16), 30 fps.
 export const VIDEO_WIDTH = 1080;
@@ -27,6 +28,15 @@ export const RemotionRoot = () => {
 				height={VIDEO_HEIGHT}
 				fps={FPS}
 				durationInFrames={RIG_PREVIEW_FRAMES}
+			/>
+			{/* Expression preview: bible §6 expressions with blink transitions (not an episode) */}
+			<Composition
+				id="RexloxExpressionPreview"
+				component={RexloxExpressionPreview}
+				width={VIDEO_WIDTH}
+				height={VIDEO_HEIGHT}
+				fps={FPS}
+				durationInFrames={EXPRESSION_PREVIEW_FRAMES}
 			/>
 		</>
 	);

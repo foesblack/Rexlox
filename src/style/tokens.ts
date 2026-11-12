@@ -23,6 +23,8 @@ export const OUTLINE = {
 	width: 8,
 	/** Inner details: eyes, mouth, logo, pocket, strings. */
 	detailWidth: 6,
+	/** Thin curved line at the edge of an eyelid (bible §6, Kedip). */
+	lidLineWidth: 4,
 	linejoin: 'round',
 	linecap: 'round',
 } as const;
@@ -71,6 +73,16 @@ export const PALETTE = {
 	shoes: { base: '#F8F8F8', shade: '#CDD5E0' },
 	/** Eye white / pupils, brows, mouth (bible). */
 	eyeWhite: { base: '#FFFFFF', shade: '#FFFFFF' },
+	/** Eyelids (blink and expressions): skin + skin shade (bible §6, Kedip). */
+	eyelid: { base: '#F8D038', shade: '#EDB529' },
+	/** Inside of the open "O" mouth (Kaget). Style Pass v2, design decision. */
+	mouthInside: { base: '#3A1424', shade: '#3A1424' },
+	/** Clenched teeth (Marah). Style Pass v2, design decision. */
+	teeth: { base: '#FFFFFF', shade: '#CDD5E0' },
+	/** FX: one tear drop (Sedih). Style Pass v2, design decision. */
+	fxTear: { base: '#9BE3F7', shade: '#52BCE3', highlight: '#FFFFFF' },
+	/** FX: anger vein symbol (Marah). Style Pass v2, design decision. */
+	fxVein: { base: '#E5384B', shade: '#B3203A' },
 	ink: { base: '#0F121C', shade: '#0F121C' },
 } satisfies Record<string, Tone>;
 

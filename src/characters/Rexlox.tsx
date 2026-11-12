@@ -1,5 +1,7 @@
 import { cloneElement, useId, type CSSProperties, type ReactElement, type ReactNode, type SVGProps } from 'react';
 import { GROUND_SHADOW, OUTLINE, PALETTE, RADIUS } from '../style/tokens';
+import { resolveFace, staticFace, type RexloxExpression, type RexloxFaceState } from './face/expressions';
+import { FxLayer, RexloxFace } from './face/RexloxFace';
 
 /**
  * Rexlox: the master SVG component (front view, happy expression, master pose).
@@ -19,10 +21,10 @@ import { GROUND_SHADOW, OUTLINE, PALETTE, RADIUS } from '../style/tokens';
  * (right side / bottom, clipped to the part) plus at most one shine band on
  * the lit side, then the outline.
  *
- * Only the front view, the happy expression, and the master-image pose
- * (character's right arm hanging down, character's left arm raised to wave).
- * Side/back views and other expressions are NOT DEFINED YET; do not add them
- * here without a new reference.
+ * Front view and the master-image pose (character's right arm hanging down,
+ * character's left arm raised to wave). Expressions: only those in bible §6,
+ * chosen with the `expression` prop (or `face` for blends and blinks).
+ * Side/back views are NOT DEFINED YET; do not add them without a new reference.
  */
 
 /** Flat color map (kept for compatibility; values come from the style tokens). */
@@ -156,7 +158,9 @@ export type RexloxPart =
 	| 'armRight'
 	| 'armLeft'
 	| 'legRight'
-	| 'legLeft';
+	| 'legLeft'
+	| 'hips'
+	| 'fx';
 
 export type RexloxProps = {
 	/** Width in px. If only width is set, height follows the aspect ratio. */
@@ -169,6 +173,10 @@ export type RexloxProps = {
 	partTransforms?: Partial<Record<RexloxPart, string>>;
 	/** Soft ellipse shadow under the feet. Default: true. */
 	groundShadow?: boolean;
+	/** Facial expression (bible §6). Default: 'senang'. */
+	expression?: RexloxExpression;
+	/** Full face state (blend between expressions + blink). Overrides `expression`. */
+	face?: RexloxFaceState;
 	/** Accessible title. */
 	title?: string;
 };
@@ -271,9 +279,12 @@ export const Rexlox = ({
 	style,
 	partTransforms = {},
 	groundShadow = true,
+	expression = 'senang',
+	face,
 	title = 'Rexlox',
 }: RexloxProps) => {
 	const uid = cssId(useId());
+	const resolvedFace = resolveFace(face ?? staticFace(expression));
 	const t = partTransforms;
 	const P = REXLOX_PIVOTS;
 	const resolvedWidth =
@@ -330,8 +341,10 @@ export const Rexlox = ({
 				<g data-part="legLeft" transform={t.legLeft}>
 					<Leg uid={`${uid}-ll`} x={LEG_LEFT_X} shoeX={TORSO_RIGHT + 3 - SHOE_W} />
 				</g>
-				{/* Small light-gray detail at the top center of the pants (function NOT DEFINED YET) */}
-				<rect x={CX - 4.5} y={586} width={9} height={20} rx={3} fill={C.pantsDetail} />
+				{/* ===== HIPS: small belt buckle (bible §1); stays with the hips, not the legs ===== */}
+				<g data-part="hips" transform={t.hips}>
+					<rect x={CX - 4.5} y={586} width={9} height={20} rx={3} fill={C.pantsDetail} />
+				</g>
 
 				{/* ===== TORSO: hoodie ===== */}
 				<g data-part="torso" transform={t.torso}>
@@ -403,21 +416,9 @@ export const Rexlox = ({
 						<rect x={214} y={178} width={11} height={118} rx={5.5} fill={C.skinShine} />
 					</Layered>
 
-					{/* ===== FACE (happy expression; pupils per bible §1, Style Pass v2) ===== */}
+					{/* ===== FACE (bible §6): brows, eyes with lids, mouth ===== */}
 					<g data-part="face" transform={t.face}>
-						{/* Thick, nearly straight eyebrows right below the lens rims */}
-						<path d="M236 184 Q272 180 308 184" fill="none" stroke={C.ink} strokeWidth={13} strokeLinecap="round" />
-						<path d="M349 184 Q385 180 421 184" fill="none" stroke={C.ink} strokeWidth={13} strokeLinecap="round" />
-						{/* Eyes: white ovals with big round pupils looking straight ahead (≈0.18H), one white dot (≈0.04H) */}
-						{([272, 385] as const).map((cx) => (
-							<g key={cx}>
-								<ellipse cx={cx} cy={236} rx={31} ry={37} fill={PALETTE.eyeWhite.base} stroke={C.ink} strokeWidth={OUTLINE.detailWidth} />
-								<circle cx={cx} cy={236} r={0.09 * H} fill={C.ink} />
-								<circle cx={cx + 8} cy={227} r={0.02 * H} fill={C.white} />
-							</g>
-						))}
-						{/* Thin curved smile */}
-						<path d="M287 292 Q331 330 375 292" fill="none" stroke={C.ink} strokeWidth={OUTLINE.detailWidth} strokeLinecap="round" />
+						<RexloxFace uid={`${uid}-face`} face={resolvedFace} />
 					</g>
 				</g>
 
@@ -486,6 +487,13 @@ export const Rexlox = ({
 						</g>
 					))}
 				</g>
+
+				{/* ===== FX LAYER (bible §3 exception): tear / anger vein, above hair and goggles ===== */}
+				{resolvedFace.fx.length > 0 ? (
+					<g data-part="fx" transform={t.fx}>
+						<FxLayer uid={`${uid}-fx`} fx={resolvedFace.fx} />
+					</g>
+				) : null}
 			</g>
 		</svg>
 	);

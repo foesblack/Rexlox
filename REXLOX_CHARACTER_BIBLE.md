@@ -71,7 +71,7 @@ Semua animasi wajib mengikuti dokumen ini.
 ### Celana
 - Hitam, berbentuk dua balok kaki dengan celah/garis pemisah di tengah.
 - Ada garis highlight abu-abu vertikal di sisi kiri tiap kaki.
-- Ada detail kecil abu-abu terang di tengah atas celana (dekat pinggang). **Fungsinya BELUM DITENTUKAN** (bisa resleting/kancing atau sekadar highlight).
+- Ada **gesper kecil** abu-abu terang di tengah atas celana (dekat pinggang). Bentuk dan ukurannya mengikuti detail di gambar master (balok kecil vertikal). Gesper adalah bagian pinggul, jadi **tidak ikut bergerak bersama kaki**. *(Keputusan desain Style Pass v2.)*
 
 ### Sepatu
 - **Putih**, berupa pita/balok pendek di ujung bawah tiap kaki, selebar kaki.
@@ -124,7 +124,7 @@ Warna diambil dari piksel dominan di gambar master. Karena gambarnya kecil dan t
 | Kerah hoodie | ≈ `#1B46B7` | — | Perkiraan (sampel) |
 | Kantong kanguru | `#1048B0` | — | Perkiraan (sampel) |
 | Tali hoodie, logo "R" | `#FFFFFF` | — | Perkiraan (sampel) |
-| Celana | `#181820` | highlight abu-abu ≈ `#737279`; detail tengah atas ≈ `#949199` | Perkiraan (sampel) |
+| Celana | `#181820` | highlight abu-abu ≈ `#737279`; gesper ≈ `#949199` | Perkiraan (sampel) |
 | Sepatu | `#F8F8F8` | — | Perkiraan (sampel) |
 | Mata (putih) | `#FFFFFF` | — | Perkiraan |
 | Pupil, alis, mulut | hitam ≈ `#0F121C` | — | Perkiraan (sampel) |
@@ -149,6 +149,11 @@ Warna bayangan dan kilap yang dipakai komponen ([`src/style/tokens.ts`](src/styl
 | Celana | `#181820` | `#0C0C11` | `#737279` | bayangan: turunan; kilap: sampel master |
 | Sepatu | `#F8F8F8` | `#CDD5E0` | — | turunan |
 | Bayangan lantai | `#0F121C`, opasitas 18% | — | — | turunan (bukan bagian karakter) |
+| Kelopak mata (kedip, ekspresi) | `#F8D038` (kulit) | `#EDB529` | — | sama dengan kulit; garis tepi `#0F121C` tebal 4 unit |
+| Bagian dalam mulut (Kaget) | `#3A1424` | — | — | Style Pass v2, keputusan desain |
+| Gigi (Marah) | `#FFFFFF` | `#CDD5E0` | — | Style Pass v2, keputusan desain |
+| FX: air mata (Sedih) | `#9BE3F7` | `#52BCE3` | `#FFFFFF` | Style Pass v2, keputusan desain |
+| FX: urat marah (Marah) | `#E5384B` | `#B3203A` | — | Style Pass v2, keputusan desain |
 
 ### Aturan gaya render (Style Pass v2)
 
@@ -159,6 +164,7 @@ Aturan ini mengatur **cara menggambar**, bukan desain karakter. Acuan gayanya `r
 - **Kilap:** setiap balok **boleh** punya **satu** pita kilap tegas di sisi terang (kiri), berbentuk pita membulat. Pita kilap tidak menambah bentuk baru pada siluet.
 - **Bayangan kepala** jatuh ke bagian atas hoodie. **Bayangan elips di lantai** ada di bawah kaki dan tetap di lantai saat karakter bergerak.
 - **Dilarang:** titik bintang/sparkle, garis efek, tekstur, atau detail lain yang tidak ada di gambar master.
+  - **Pengecualian resmi (FxLayer, Style Pass v2):** efek ekspresi yang tertulis di §6, yaitu **satu tetes air mata** (Sedih) dan **simbol urat marah** (Marah). Efek lain tetap dilarang.
 - **Kode warna final: perlu dikonfirmasi** dengan file master beresolusi lebih tinggi atau dengan kode warna resmi, kalau ada.
 
 ---
@@ -194,19 +200,32 @@ Gaya wajah resmi mengikuti gambar master: **mata oval putih besar dengan pupil h
 | Ekspresi | Status |
 |---|---|
 | **Senang** | **Ditentukan** oleh gambar master, dengan pupil sesuai §1 (Style Pass v2): senyum tipis melengkung, alis tebal hampir lurus, mata terbuka lebar dengan pupil besar yang menatap lurus |
-| **Sedih** | **BELUM DITENTUKAN**: tidak ada di gambar master |
-| **Kaget** | **BELUM DITENTUKAN**: tidak ada di gambar master |
-| **Marah** | **BELUM DITENTUKAN**: tidak ada di gambar master |
-| **Tekad** | **BELUM DITENTUKAN**: tidak ada di gambar master |
+| **Sedih** | **Ditentukan** (Style Pass v2, keputusan desain): alis ujung dalam naik miring ke tengah; kelopak atas turun sedikit, pupil agak ke bawah; mulut melengkung ke bawah; FX: satu tetes air mata biru muda di sudut bawah mata |
+| **Kaget** | **Ditentukan** (Style Pass v2, keputusan desain): alis naik tinggi melengkung; mata membesar ±1.2×, pupil mengecil ke ≈0.12H; mulut oval "O" terbuka dengan bagian dalam gelap; FX: tidak ada |
+| **Marah** | **Ditentukan** (Style Pass v2, keputusan desain): alis turun tajam ke tengah (bentuk V); kelopak atas datar menutup sepertiga atas mata, pupil lurus; mulut gigi terkatup (persegi putih dengan garis tengah); FX: simbol urat marah merah di sudut atas dahi |
+| **Tekad** | **Ditentukan** (Style Pass v2, keputusan desain): alis sedikit turun ke tengah (lebih ringan dari Marah); mata sedikit menyipit (kelopak bawah naik), pupil lurus; mulut senyum miring ke satu sisi; FX: tidak ada |
 
-Sampai ada referensi atau konfirmasi, ekspresi lain **tidak boleh dikarang bebas**. Kalau nanti dibuat, ekspresi baru wajib memakai komponen wajah yang sama (bentuk mata, pupil, alis, dan mulut dari master), dan hanya posisi atau lengkungannya yang diubah.
+Ekspresi lain di luar tabel ini **tidak boleh dikarang bebas**. Setiap ekspresi memakai komponen wajah yang sama (bentuk mata, pupil, alis, dan mulut dari master); hanya posisi, ukuran, atau lengkungannya yang diubah, ditambah kelopak dan efek yang tertulis di atas. Warna kelopak, bagian dalam mulut, gigi, dan efek ada di §3.
+
+### Keputusan posisi resmi (Style Pass v2)
+
+- **Air mata (Sedih):** di **mata kanan karakter** (sisi kiri gambar), di sudut bawah luar mata.
+- **Urat marah (Marah):** di **sudut kanan atas dahi** (sisi kanan gambar).
+- **Senyum miring (Tekad):** ujung senyum **naik ke sisi kanan gambar**.
+- **Alis Kaget tetap di bawah goggles.** Lensa goggles berada tepat di atas mata, jadi alis tidak boleh naik sampai tertutup atau menimpa goggles. Kesan kaget dibuat lewat **lengkung alis yang kuat** dan **mata yang membesar** (±1.2×).
+
+### Kedip
+
+- Kelopak **berwarna kulit** (warna kulit + bayangan dari §3) turun menutupi putih mata, dengan **garis lengkung tipis** di tepi bawahnya.
+- **Setengah kedip diperbolehkan.**
+- Kedip singkat dipakai sebagai transisi saat ganti ekspresi.
 
 ---
 
 ## 7. Konsistensi per Episode
 
 - Gunakan **satu komponen SVG master** untuk Rexlox yang dipakai ulang di semua episode, dibuat berdasarkan gambar master. Jangan menggambar ulang karakter per episode.
-  - Komponen master: [`src/characters/Rexlox.tsx`](src/characters/Rexlox.tsx) (tampak depan, ekspresi senang, pose master).
+  - Komponen master: [`src/characters/Rexlox.tsx`](src/characters/Rexlox.tsx) (tampak depan, pose master). Ekspresi §6 dipilih lewat prop `expression` (wajah: [`src/characters/face/`](src/characters/face/)).
 - Variasi yang diizinkan: pose, ekspresi yang sudah ditentukan, skala, dan rotasi anggota tubuh untuk animasi.
 - Variasi yang **tidak diizinkan**: mengganti warna, mengganti bentuk rambut, melepas goggles, mengganti hoodie/logo, mengubah proporsi, atau menambah aksesori permanen.
 - Properti/kostum sementara yang diminta naskah boleh ditambahkan sebagai **lapisan terpisah**, dan desain dasar di bawahnya tetap utuh.
@@ -220,10 +239,10 @@ Sampai ada referensi atau konfirmasi, ekspresi lain **tidak boleh dikarang bebas
 3. Kelanjutan strap goggles di samping/belakang kepala
 4. Tudung hoodie (ada atau tidak, dan bentuknya)
 5. Bentuk presisi dan font huruf "R"
-6. Detail kecil abu-abu di tengah atas celana
+6. *(Selesai, Style Pass v2)* Detail kecil abu-abu di tengah atas celana: **gesper kecil** (§1)
 7. Warna final highlight celana (sementara memakai sampel perkiraan ≈ `#737279`)
 8. Detail sepatu (sol, tali, bentuk samping)
 9. Tampak samping, 3/4, dan belakang
-10. Ekspresi sedih, kaget, marah, dan tekad
+10. *(Selesai, Style Pass v2)* Ekspresi sedih, kaget, marah, dan tekad (§6)
 11. Kode warna final (sampel sekarang dari gambar 124x150 yang terkompresi, termasuk cincin lensa abu-abu dan segmen strap goggles)
 12. Ukuran dan proporsi final (angka sekarang hasil ukur perkiraan dari gambar 124x150, kecuali angka Style Pass v2 yang merupakan keputusan desain)
