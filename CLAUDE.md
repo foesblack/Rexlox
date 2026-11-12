@@ -1,0 +1,44 @@
+# REXLOX — Aturan Dasar Proyek
+
+Proyek animasi pendek bertema **Roblox What-If**.
+
+## Teknologi
+- Dibuat dengan **Remotion**, **React**, dan **TypeScript**.
+- Semua visual berupa **SVG 2D**.
+- **Dilarang** memakai 3D (three.js, model 3D, dan sejenisnya).
+- **Dilarang** memakai gambar buatan AI (AI images).
+
+## Format Video
+- Resolusi **1080x1920** (vertikal 9:16).
+- **30 fps**.
+- **Tanpa end screen**: video selesai begitu konten selesai.
+
+## Karakter Utama: Rexlox
+**Sumber kebenaran utama: gambar master [`references/rexlox-master.png`](references/rexlox-master.png).** Gambar ini tidak boleh ditafsirkan ulang secara bebas.
+
+**Acuan tertulis: [`REXLOX_CHARACTER_BIBLE.md`](REXLOX_CHARACTER_BIBLE.md).** Wajib dibaca sebelum menggambar atau menganimasikan Rexlox. Proporsi, palet warna, tampak depan/samping, dan ekspresi mengikuti dokumen tersebut. Kalau dokumen dan gambar master berbeda, ikuti gambar master. Detail yang ditandai **BELUM DITENTUKAN** tidak boleh dikarang; minta konfirmasi dulu.
+
+Ringkasan: avatar Roblox **R6** yang blocky:
+- Kepala **kuning**
+- Rambut **hitam runcing**
+- **Goggles biru**
+- **Hoodie biru** dengan **logo "R" putih**
+- **Celana hitam**
+- **Sepatu putih**
+
+Desain karakter harus sama di setiap scene.
+
+## Narasi
+- Berbahasa **Indonesia**, sudut pandang **orang kedua ("kamu")**.
+- `narasi.mp3` **tidak boleh dimodifikasi** dalam bentuk apa pun (tidak dipotong, di-edit, di-encode ulang, atau diubah kecepatannya).
+- **Timing** semua scene, animasi, dan caption **diambil dari `narasi.srt`**.
+
+## Caption
+- Setiap caption berisi **1–3 kata**.
+- Sinkron dengan timing di `narasi.srt`.
+
+## Audio
+- Volume **SFX harus lebih pelan dari narasi**, supaya narasi tetap jelas terdengar.
+
+## Kamera
+- Kamera **dinamis**: zoom, pan, shake, dan sejenisnya. Hindari shot statis yang lama.
