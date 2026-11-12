@@ -7,9 +7,13 @@
  * side and the bottom), small soft highlights, and a ground shadow.
  *
  * The DESIGN (what Rexlox looks like) still follows references/rexlox-master.png
- * and REXLOX_CHARACTER_BIBLE.md. Base colors are the bible samples. Shade colors
- * marked "derived" are not sampled from the master; they are one darker cel step
- * of the base color and remain an approximation.
+ * and REXLOX_CHARACTER_BIBLE.md. Base colors are the bible samples. Shade and
+ * shine colors marked "derived" are not sampled from the master; they are the
+ * official Style Pass v2 palette recorded in the bible (§3).
+ *
+ * Render rules (bible §3, "Aturan gaya render"): one hard cel shadow per part,
+ * at most one hard shine band per block on the lit (left) side, no sparkles or
+ * other details that are not in the master.
  */
 
 export const OUTLINE = {
@@ -42,8 +46,8 @@ export type Tone = {
 };
 
 export const PALETTE = {
-	/** Bible: #F8D038 / shadow ≈ #EDB529 */
-	skin: { base: '#F8D038', shade: '#EDB529' },
+	/** Bible: #F8D038 / shadow ≈ #EDB529 / shine #FCE68C (Style Pass v2, derived) */
+	skin: { base: '#F8D038', shade: '#EDB529', highlight: '#FCE68C' },
 	/** Bible: #181020 / highlight ≈ #29353A. Shade: derived. */
 	hair: { base: '#181020', shade: '#0B0812', highlight: '#29353A' },
 	/** Bible: strap ≈ #183070, lighter segments ≈ #2F4FC0 (master shows no strap shadow). */

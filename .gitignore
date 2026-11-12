@@ -17,3 +17,6 @@ npm-debug.log*
 Thumbs.db
 .vscode/
 .idea/
+
+# Local style references (third-party screenshots, not committed)
+references/style/

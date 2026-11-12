@@ -11,6 +11,7 @@ Semua animasi wajib mengikuti dokumen ini.
 
 1. **Gambar master `references/rexlox-master.png` adalah sumber kebenaran utama desain Rexlox.**
    - Gambar master berlaku di atas teks dokumen ini. Kalau ada perbedaan, ikuti gambar master, lalu perbarui dokumen ini.
+   - **Pengecualian yang disetujui (Style Pass v2, 13 November 2026):** proporsi torso, lengan, dan kaki (§2) serta ukuran dan arah pupil (§1, §6) **sengaja berbeda dari gambar master** dan mengikuti dokumen ini. Untuk keempat hal ini, dokumen ini yang berlaku. Untuk semua hal lain, gambar master tetap berlaku.
    - Gambar master **tidak boleh ditafsirkan ulang secara bebas**. Jangan mengganti gaya, menambah detail, atau "memperbaiki" desainnya.
    - Detail yang tidak terlihat jelas di gambar master ditandai **BELUM DITENTUKAN**. Detail seperti itu tidak boleh dikarang. Minta konfirmasi atau referensi tambahan dulu.
 2. **Rexlox adalah satu-satunya karakter utama permanen.** Jangan membuat karakter utama baru atau versi alternatif Rexlox.
@@ -30,13 +31,13 @@ Semua animasi wajib mengikuti dokumen ini.
 
 ### Kepala
 - Kotak kuning berbentuk **persegi panjang dengan sudut membulat**. Sudut bawah cukup membulat.
-- Lebar kepala **sedikit lebih besar** dari lebar torso.
+- Lebar torso **sedikit lebih besar** dari lebar kepala (≈1.04H, lihat §2). *(Pengecualian §0.1: di gambar master kepala sedikit lebih lebar.)*
 - Bagian atas kepala tertutup rambut, sehingga **bentuk puncak kepala BELUM DITENTUKAN**.
 - Tidak ada leher. Kepala langsung menempel di atas hoodie.
 
 ### Wajah (ekspresi default: senang)
-- **Mata:** dua mata besar berbentuk oval putih (sedikit lebih tinggi daripada lebarnya) dengan outline hitam, pupil hitam **bulat**, dan titik highlight putih kecil di kanan atas pupil. Pupil melirik ke atas sehingga hampir menyentuh tepi atas mata.
-  - Ukuran (**perkiraan**): mata ≈0.25H lebar × ≈0.30H tinggi; diameter pupil ≈0.12H (sekitar 40% lebar mata).
+- **Mata:** dua mata besar berbentuk oval putih (sedikit lebih tinggi daripada lebarnya) dengan outline hitam, pupil hitam **bulat dan besar**, dan satu titik highlight putih di kanan atas pupil. Pupil **menatap lurus ke depan** (berada di tengah mata). *(Pengecualian §0.1: di gambar master pupil lebih kecil dan melirik ke atas.)*
+  - Ukuran: mata ≈0.25H lebar × ≈0.30H tinggi (**perkiraan dari master**); diameter pupil ≈0.18H (sekitar 72% lebar mata) dan diameter titik highlight ≈0.04H (**keputusan desain Style Pass v2**).
 - **Alis:** hitam tebal, **hampir lurus** (lengkungnya sangat tipis), tepat di bawah cincin lensa goggles dan tepat di atas mata.
 - **Mulut:** satu garis senyum melengkung tipis berwarna hitam.
 - Hidung, telinga, dan pipi: tidak terlihat (tidak ada).
@@ -94,14 +95,15 @@ Satuan **H = lebar kepala**. Pada gambar master, 1H ≈ 42 px.
 |---|---|---|---|
 | Rambut + goggles (puncak spike sampai bawah band goggles) | ≈1.0H | ≈0.57H | Spike tengah tertinggi |
 | Kepala bagian wajah (bawah goggles sampai dagu) | 1.0H | ≈0.74H | Tinggi total kepala tertutup rambut |
-| Torso (hoodie) | ≈0.93H | ≈0.93H | Hampir persegi |
-| Lengan (termasuk tangan) | ≈0.32H (perkiraan) | ≈0.98H | Kurang lebih sepanjang torso |
-| Telapak tangan | ≈0.32H (perkiraan) | ≈0.29H | Balok kuning, selebar lengan |
-| Kaki/celana (masing-masing, termasuk sepatu) | ≈0.45H | ≈0.79H | Dua kaki ≈ selebar torso |
-| Sepatu | ≈0.45H | ≈0.19H | Bagian bawah kaki |
+| Torso (hoodie) | **≈1.04H** (Style Pass v2) | ≈0.93H | Sedikit lebih lebar dari kepala |
+| Lengan (termasuk tangan) | **≈0.44H** (Style Pass v2) | ≈0.98H | Kurang lebih sepanjang torso; menempel ke bahu tanpa celah |
+| Telapak tangan | **≈0.44H** (Style Pass v2) | ≈0.29H | Balok kuning, selebar lengan |
+| Kaki/celana (masing-masing, termasuk sepatu) | **≈0.52H** (Style Pass v2) | **≈0.67H** (Style Pass v2) | Dua kaki ≈ selebar torso |
+| Sepatu | **≈0.52H** | **≈0.17H** | Bagian bawah kaki |
 
-- **Tinggi total** ≈ 3.0H (puncak rambut sampai bawah sepatu).
-- **Pembagian tinggi:** kepala termasuk rambut ≈ 43%, torso ≈ 31%, kaki ≈ 26%.
+- **Tinggi total** ≈ 2.9H (puncak rambut sampai bawah sepatu).
+- **Pembagian tinggi:** kepala termasuk rambut ≈ 45%, torso ≈ 32%, kaki ≈ 23%.
+- Angka bertanda "Style Pass v2" adalah **keputusan desain yang disetujui** (pengecualian §0.1), bukan hasil ukur dari gambar master. Kesan keseluruhannya lebih gemuk dan pendek, sesuai siluet R6 di referensi gaya.
 - Kesan keseluruhan: **pendek, blocky, kepala besar**, bukan proporsi manusia realistis.
 - Saat diskalakan di frame 1080x1920, **perbandingan di atas harus tetap**. Ukuran absolut dalam piksel menyesuaikan kebutuhan scene.
 
@@ -129,6 +131,34 @@ Warna diambil dari piksel dominan di gambar master. Karena gambarnya kecil dan t
 | Outline | hitam/biru sangat tua ≈ `#0F121C` | — | Perkiraan |
 
 - Shading bersifat **flat (cel shading)**: satu warna utama ditambah satu tingkat terang/gelap.
+
+### Palet bayangan dan kilap resmi (Style Pass v2)
+
+Warna bayangan dan kilap yang dipakai komponen ([`src/style/tokens.ts`](src/style/tokens.ts)). Yang bertanda "turunan" **tidak disampling dari gambar master**; warnanya dibuat satu tingkat lebih gelap atau lebih terang dari warna dasarnya dan **ditetapkan sebagai palet resmi Style Pass v2**.
+
+| Elemen | Warna dasar | Bayangan cel | Kilap | Asal bayangan / kilap |
+|---|---|---|---|---|
+| Kulit (kepala, tangan) | `#F8D038` | `#EDB529` | `#FCE68C` | bayangan: sampel master; kilap: turunan |
+| Rambut | `#181020` | `#0B0812` | `#29353A` | bayangan: turunan; kilap: sampel master |
+| Goggles: strap | `#183070` | — (tidak ada bayangan, sesuai master) | segmen `#2F4FC0` | sampel master |
+| Goggles: cincin bingkai lensa | `#737E84` | `#5A646A` | — | turunan |
+| Goggles: lensa | `#38C8E8` | `#22A3C4` | `#A8F0F8` | bayangan: turunan; kilap: sampel master |
+| Hoodie (torso, lengan) | `#2865E8` | `#2050D0` | `#5888F8` | sampel master |
+| Kerah hoodie | `#1B46B7` | — | — | sampel master |
+| Kantong kanguru | `#1048B0` | `#0B3A93` | — | turunan |
+| Celana | `#181820` | `#0C0C11` | `#737279` | bayangan: turunan; kilap: sampel master |
+| Sepatu | `#F8F8F8` | `#CDD5E0` | — | turunan |
+| Bayangan lantai | `#0F121C`, opasitas 18% | — | — | turunan (bukan bagian karakter) |
+
+### Aturan gaya render (Style Pass v2)
+
+Aturan ini mengatur **cara menggambar**, bukan desain karakter. Acuan gayanya `references/style/style_reference.png`.
+
+- **Outline:** `#0F121C`, tebal seragam 8 unit (≈3.2% lebar kepala) untuk siluet setiap bagian tubuh dan 6 unit untuk detail dalam (mata, mulut, logo, kantong). Sambungan dan ujung garis membulat (round).
+- **Cahaya dari kiri atas.** Setiap bagian tubuh digambar 3 lapis: warna dasar, **satu** bayangan cel tegas di sisi kanan dan/atau bawah, lalu outline.
+- **Kilap:** setiap balok **boleh** punya **satu** pita kilap tegas di sisi terang (kiri), berbentuk pita membulat. Pita kilap tidak menambah bentuk baru pada siluet.
+- **Bayangan kepala** jatuh ke bagian atas hoodie. **Bayangan elips di lantai** ada di bawah kaki dan tetap di lantai saat karakter bergerak.
+- **Dilarang:** titik bintang/sparkle, garis efek, tekstur, atau detail lain yang tidak ada di gambar master.
 - **Kode warna final: perlu dikonfirmasi** dengan file master beresolusi lebih tinggi atau dengan kode warna resmi, kalau ada.
 
 ---
@@ -139,7 +169,7 @@ Mengikuti gambar master secara langsung (lihat `references/rexlox-master.png`). 
 
 1. Rambut hitam runcing ke atas
 2. Band goggles biru tua bersegmen dengan dua lensa bundar cyan bercincin abu-abu
-3. Alis hitam tebal, mata besar putih berpupil hitam, mulut senyum
+3. Alis hitam tebal, mata besar putih dengan pupil hitam besar yang menatap lurus, mulut senyum
 4. Kepala kuning dengan sudut membulat dan tanpa leher
 5. Hoodie biru: kerah gelap, dua tali putih, logo "R" putih besar, dan kantong kanguru biru tua
 6. Lengan biru dengan tangan balok kuning di kedua sisi
@@ -163,7 +193,7 @@ Gaya wajah resmi mengikuti gambar master: **mata oval putih besar dengan pupil h
 
 | Ekspresi | Status |
 |---|---|
-| **Senang** | **Ditentukan** oleh gambar master: senyum tipis melengkung, alis tebal hampir lurus, mata terbuka lebar dengan pupil melirik ke atas |
+| **Senang** | **Ditentukan** oleh gambar master, dengan pupil sesuai §1 (Style Pass v2): senyum tipis melengkung, alis tebal hampir lurus, mata terbuka lebar dengan pupil besar yang menatap lurus |
 | **Sedih** | **BELUM DITENTUKAN**: tidak ada di gambar master |
 | **Kaget** | **BELUM DITENTUKAN**: tidak ada di gambar master |
 | **Marah** | **BELUM DITENTUKAN**: tidak ada di gambar master |
@@ -196,4 +226,4 @@ Sampai ada referensi atau konfirmasi, ekspresi lain **tidak boleh dikarang bebas
 9. Tampak samping, 3/4, dan belakang
 10. Ekspresi sedih, kaget, marah, dan tekad
 11. Kode warna final (sampel sekarang dari gambar 124x150 yang terkompresi, termasuk cincin lensa abu-abu dan segmen strap goggles)
-12. Ukuran dan proporsi final (angka sekarang hasil ukur perkiraan dari gambar 124x150)
+12. Ukuran dan proporsi final (angka sekarang hasil ukur perkiraan dari gambar 124x150, kecuali angka Style Pass v2 yang merupakan keputusan desain)

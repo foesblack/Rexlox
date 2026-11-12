@@ -14,7 +14,7 @@ export const RexloxPreview = () => {
 				alignItems: 'center',
 			}}
 		>
-			<Rexlox height={1300} />
+			<Rexlox height={1150} />
 		</AbsoluteFill>
 	);
 };

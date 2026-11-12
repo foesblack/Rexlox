@@ -6,14 +6,18 @@ import { GROUND_SHADOW, OUTLINE, PALETTE, RADIUS } from '../style/tokens';
  *
  * DESIGN source of truth: references/rexlox-master.png (124x150 px).
  * Written reference: REXLOX_CHARACTER_BIBLE.md.
- * RENDER STYLE: src/style/tokens.ts (after references/style/style_reference.png).
+ * Approved exceptions (bible §0.1, Style Pass v2): torso, arm and leg
+ * proportions and the pupils follow the bible instead of the master image.
+ * RENDER STYLE: src/style/tokens.ts (bible §3, "Aturan gaya render").
  *
  * Coordinate system: one unit = 1/6 px of the master image (the master scaled
- * up 6x). Coordinates are measured directly from the master, so head width
- * (1H) = 250 units, and the whole SVG is scalable through its viewBox.
+ * up 6x). Head, hair, goggles, face and hoodie details keep the coordinates
+ * measured from the master; 1H = head width = 250 units. The whole SVG is
+ * scalable through its viewBox.
  *
  * Every body part is drawn in 3 layers: base color, one hard cel shadow
- * (right side / bottom, clipped to the part), then the outline.
+ * (right side / bottom, clipped to the part) plus at most one shine band on
+ * the lit side, then the outline.
  *
  * Only the front view, the happy expression, and the master-image pose
  * (character's right arm hanging down, character's left arm raised to wave).
@@ -25,6 +29,7 @@ import { GROUND_SHADOW, OUTLINE, PALETTE, RADIUS } from '../style/tokens';
 export const REXLOX_COLORS = {
 	skin: PALETTE.skin.base,
 	skinShade: PALETTE.skin.shade,
+	skinShine: PALETTE.skin.highlight,
 	hair: PALETTE.hair.base,
 	hairShade: PALETTE.hair.shade,
 	hairHighlight: PALETTE.hair.highlight,
@@ -53,52 +58,92 @@ export const REXLOX_COLORS = {
 
 const C = REXLOX_COLORS;
 
-/** Master-image region that contains the character (includes the waving arm and ground shadow). */
-const VIEW_X = 90;
+/** 1H = head width (bible §2). */
+const H = 250;
+
+/** Horizontal center of the torso; the two shoulders and legs are mirrored around it. */
+export const REXLOX_TORSO_CENTER_X = 331;
+const CX = REXLOX_TORSO_CENTER_X;
+
+/** Torso: ≈1.04H wide, ≈0.95H tall (bible §2, Style Pass v2). */
+const TORSO_W = Math.round(1.04 * H); // 260
+const TORSO = { x: CX - TORSO_W / 2, y: 342, w: TORSO_W, h: 238 } as const;
+const TORSO_RIGHT = TORSO.x + TORSO.w;
+
+/** Arms: ≈0.44H wide, ≈1.0H long (bible §2, Style Pass v2). */
+const ARM_WIDTH = Math.round(0.44 * H); // 110
+const ARM_LENGTH = 250;
+const SLEEVE_LENGTH = 176;
+const ARM_HALF = ARM_WIDTH / 2;
+
+/** Legs: each ≈0.52H wide (two legs = torso width), ≈0.67H visible height incl. shoe ≈0.17H. */
+const LEG_W = TORSO_W / 2; // 130
+const LEG_TOP = 572; // hidden under the torso bottom (580)
+const LEG_BOTTOM = TORSO.y + TORSO.h + Math.round(0.67 * H); // 748
+const SHOE_H = Math.round(0.17 * H); // 42
+const SHOE_TOP = LEG_BOTTOM - SHOE_H;
+const SHOE_W = 122; // slightly narrower than the leg, leaving the gap between the shoes seen in the master
+const LEG_RIGHT_X = TORSO.x;
+const LEG_LEFT_X = CX;
+
+/** Region that contains the character (incl. the waving arm, arm swing and ground shadow). */
+const VIEW_X = 30;
 const VIEW_Y = 0;
-const VIEW_W = 620;
-const VIEW_H = 800;
+const VIEW_W = 730;
+const VIEW_H = 775;
 
 export const REXLOX_VIEWBOX = `${VIEW_X} ${VIEW_Y} ${VIEW_W} ${VIEW_H}`;
 export const REXLOX_ASPECT_RATIO = VIEW_W / VIEW_H;
 
-/** Arm length from shoulder to the end of the hand (≈0.98H) and width (≈0.32H). */
-const ARM_LENGTH = 250;
-const ARM_WIDTH = 80;
-const SLEEVE_LENGTH = 176;
+const REXLOX_MASTER_POSE_RIGHT_ARM = 6;
+const REXLOX_MASTER_POSE_LEFT_ARM = -57;
+
+/** Arm angles in the master pose (degrees, SVG clockwise rotation, 0 = hanging straight down). */
+export const REXLOX_MASTER_POSE = {
+	armRight: REXLOX_MASTER_POSE_RIGHT_ARM,
+	armLeft: REXLOX_MASTER_POSE_LEFT_ARM,
+} as const;
 
 /**
  * Rotation pivots for animation, in viewBox (master-image x6) coordinates.
  * Use them as transform-origin when rotating the matching group.
  * Arm pivots sit at the center of the top end of each arm (shoulder joint).
+ * - armRight: hanging arm, inner edge touching the torso's left side.
+ * - armLeft: raised (master pose -57°); its inner top corner touches the
+ *   torso's right side at the same spot as in the master image.
+ * - legs: center of each leg at the bottom of the torso (hip).
  */
 export const REXLOX_PIVOTS = {
 	head: { x: 330, y: 350 },
-	armRight: { x: 172, y: 345 },
-	armLeft: { x: 474, y: 357 },
-	legRight: { x: 276, y: 580 },
-	legLeft: { x: 389, y: 580 },
+	armRight: { x: TORSO.x - ARM_HALF + 2, y: 345 }, // (148, 345)
+	armLeft: { x: 495, y: 344 },
+	legRight: { x: LEG_RIGHT_X + LEG_W / 2, y: TORSO.y + TORSO.h }, // (266, 580)
+	legLeft: { x: LEG_LEFT_X + LEG_W / 2, y: TORSO.y + TORSO.h }, // (396, 580)
 } as const;
-
-/** Horizontal center of the torso; the two shoulders are mirrored around it. */
-export const REXLOX_TORSO_CENTER_X = 331;
 
 /**
  * Where the top of the character's left arm sits when that arm HANGS DOWN:
- * the mirror image of the right shoulder. In the master the raised left arm is
- * attached lower than the right one, so the rig slides the left shoulder anchor
- * from REXLOX_PIVOTS.armLeft (raised) to this point (hanging).
+ * the mirror image of the right shoulder.
  */
 export const REXLOX_LEFT_ARM_HANG_ANCHOR = {
-	x: 2 * REXLOX_TORSO_CENTER_X - REXLOX_PIVOTS.armRight.x,
+	x: 2 * CX - REXLOX_PIVOTS.armRight.x,
 	y: REXLOX_PIVOTS.armRight.y,
 } as const;
 
-/** Arm angles in the master pose (degrees, SVG clockwise rotation, 0 = hanging straight down). */
-export const REXLOX_MASTER_POSE = {
-	armRight: 6,
-	armLeft: -57,
+/**
+ * Armpit hinge of the character's left arm: the arm's inner top corner in the
+ * master pose, where it touches the torso's right side. When the arm is raised
+ * to the master angle or higher (waving), the rig rotates the arm around this
+ * point, so the arm base can never separate from the shoulder.
+ */
+export const REXLOX_LEFT_ARMPIT = {
+	x: REXLOX_PIVOTS.armLeft.x - ARM_HALF * Math.cos((REXLOX_MASTER_POSE_LEFT_ARM * Math.PI) / 180),
+	y: REXLOX_PIVOTS.armLeft.y - ARM_HALF * Math.sin((REXLOX_MASTER_POSE_LEFT_ARM * Math.PI) / 180),
 } as const;
+
+/** Half the arm width, for rig geometry. */
+export const REXLOX_ARM_HALF_WIDTH = ARM_HALF;
+
 
 export type RexloxPart =
 	| 'root'
@@ -131,7 +176,7 @@ export type RexloxProps = {
 type ShapeElement = ReactElement<SVGProps<SVGElement>>;
 
 /**
- * 3-layer part: base fill, cel shadow/highlight clipped to the shape, outline on top.
+ * 3-layer part: base fill, cel shadow/shine clipped to the shape, outline on top.
  * `shape` is a geometry-only element (rect/path/polygon/circle).
  */
 const Layered = ({
@@ -165,10 +210,7 @@ const Layered = ({
  * Character's right and left arms use the same shape; only the pose angle differs.
  */
 const Arm = ({ uid }: { uid: string }) => {
-	const half = ARM_WIDTH / 2;
-	const top = 0;
-	const sleeveBottom = SLEEVE_LENGTH;
-	const handBottom = ARM_LENGTH;
+	const half = ARM_HALF;
 	return (
 		<>
 			{/* Yellow hand block */}
@@ -176,27 +218,51 @@ const Arm = ({ uid }: { uid: string }) => {
 				id={`${uid}-hand`}
 				base={C.skin}
 				shape={
-					<rect x={-half} y={sleeveBottom - 14} width={ARM_WIDTH} height={handBottom - sleeveBottom + 14} rx={RADIUS.hand} />
+					<rect x={-half} y={SLEEVE_LENGTH - 14} width={ARM_WIDTH} height={ARM_LENGTH - SLEEVE_LENGTH + 14} rx={RADIUS.hand} />
 				}
 			>
-				<rect x={half - 20} y={top} width={30} height={ARM_LENGTH} fill={C.skinShade} />
-				<rect x={-half} y={handBottom - 16} width={ARM_WIDTH} height={20} fill={C.skinShade} />
+				<rect x={half - 24} y={0} width={34} height={ARM_LENGTH + 10} fill={C.skinShade} />
+				<rect x={-half} y={ARM_LENGTH - 16} width={ARM_WIDTH} height={20} fill={C.skinShade} />
+				{/* Shine band on the lit side */}
+				<rect x={-half + 12} y={SLEEVE_LENGTH + 4} width={11} height={36} rx={5.5} fill={C.skinShine} />
 			</Layered>
 			{/* Blue hoodie sleeve */}
 			<Layered
 				id={`${uid}-sleeve`}
 				base={C.hoodie}
-				shape={<rect x={-half} y={top} width={ARM_WIDTH} height={sleeveBottom - top} rx={RADIUS.sleeve} />}
+				shape={<rect x={-half} y={0} width={ARM_WIDTH} height={SLEEVE_LENGTH} rx={RADIUS.sleeve} />}
 			>
-				<rect x={half - 20} y={top} width={30} height={SLEEVE_LENGTH} fill={C.hoodieDark} />
-				{/* Soft vertical highlight (from the master) */}
-				<rect x={-half + 12} y={top + 14} width={14} height={SLEEVE_LENGTH - 28} rx={7} fill={C.hoodieLight} />
+				<rect x={half - 24} y={-10} width={34} height={SLEEVE_LENGTH + 20} fill={C.hoodieDark} />
+				{/* Shine band on the lit side (the sleeve highlight from the master) */}
+				<rect x={-half + 14} y={14} width={16} height={SLEEVE_LENGTH - 28} rx={8} fill={C.hoodieLight} />
 			</Layered>
 		</>
 	);
 };
 
 const cssId = (raw: string) => `rx${raw.replace(/[^a-zA-Z0-9_-]/g, '')}`;
+
+/** One leg: black pants block + white shoe. */
+const Leg = ({ uid, x, shoeX }: { uid: string; x: number; shoeX: number }) => (
+	<>
+		<Layered
+			id={`${uid}-pants`}
+			base={C.pants}
+			shape={<rect x={x} y={LEG_TOP} width={LEG_W} height={SHOE_TOP + 4 - LEG_TOP} rx={RADIUS.leg} />}
+		>
+			<rect x={x + LEG_W - 22} y={LEG_TOP - 10} width={32} height={SHOE_TOP - LEG_TOP + 30} fill={C.pantsShade} />
+			{/* Gray highlight strip from the master = shine band on the lit side */}
+			<rect x={x + 16} y={594} width={9} height={SHOE_TOP - 594 - 14} rx={4} fill={C.pantsHighlight} />
+		</Layered>
+		<Layered
+			id={`${uid}-shoe`}
+			base={C.shoes}
+			shape={<rect x={shoeX} y={SHOE_TOP} width={SHOE_W} height={SHOE_H} rx={RADIUS.shoe} />}
+		>
+			<rect x={shoeX - 6} y={LEG_BOTTOM - 16} width={SHOE_W + 12} height={20} fill={C.shoesShade} />
+		</Layered>
+	</>
+);
 
 export const Rexlox = ({
 	width,
@@ -231,7 +297,14 @@ export const Rexlox = ({
 			{/* ===== GROUND SHADOW (stays on the ground; not part of the character) ===== */}
 			{groundShadow ? (
 				<g data-part="shadow" transform={t.shadow}>
-					<ellipse cx={331} cy={782} rx={150} ry={15} fill={GROUND_SHADOW.color} opacity={GROUND_SHADOW.opacity} />
+					<ellipse
+						cx={CX}
+						cy={LEG_BOTTOM + 4}
+						rx={175}
+						ry={15}
+						fill={GROUND_SHADOW.color}
+						opacity={GROUND_SHADOW.opacity}
+					/>
 				</g>
 			) : null}
 
@@ -252,35 +325,27 @@ export const Rexlox = ({
 
 				{/* ===== LEGS: black pants + white shoes ===== */}
 				<g data-part="legRight" transform={t.legRight}>
-					<Layered id={`${uid}-legr`} base={C.pants} shape={<rect x={220} y={572} width={112} height={168} rx={RADIUS.leg} />}>
-						<rect x={310} y={560} width={30} height={190} fill={C.pantsShade} />
-						<rect x={236} y={598} width={9} height={122} rx={4} fill={C.pantsHighlight} />
-					</Layered>
-					<Layered id={`${uid}-shoer`} base={C.shoes} shape={<rect x={216} y={736} width={102} height={42} rx={RADIUS.shoe} />}>
-						<rect x={210} y={762} width={115} height={20} fill={C.shoesShade} />
-					</Layered>
+					<Leg uid={`${uid}-lr`} x={LEG_RIGHT_X} shoeX={LEG_RIGHT_X - 3} />
 				</g>
 				<g data-part="legLeft" transform={t.legLeft}>
-					<Layered id={`${uid}-legl`} base={C.pants} shape={<rect x={332} y={572} width={113} height={168} rx={RADIUS.leg} />}>
-						<rect x={423} y={560} width={30} height={190} fill={C.pantsShade} />
-						<rect x={351} y={598} width={9} height={122} rx={4} fill={C.pantsHighlight} />
-					</Layered>
-					<Layered id={`${uid}-shoel`} base={C.shoes} shape={<rect x={344} y={736} width={102} height={42} rx={RADIUS.shoe} />}>
-						<rect x={338} y={762} width={115} height={20} fill={C.shoesShade} />
-					</Layered>
+					<Leg uid={`${uid}-ll`} x={LEG_LEFT_X} shoeX={TORSO_RIGHT + 3 - SHOE_W} />
 				</g>
 				{/* Small light-gray detail at the top center of the pants (function NOT DEFINED YET) */}
-				<rect x={326} y={586} width={9} height={20} rx={3} fill={C.pantsDetail} />
+				<rect x={CX - 4.5} y={586} width={9} height={20} rx={3} fill={C.pantsDetail} />
 
 				{/* ===== TORSO: hoodie ===== */}
 				<g data-part="torso" transform={t.torso}>
-					<Layered id={`${uid}-torso`} base={C.hoodie} shape={<rect x={214} y={342} width={234} height={238} rx={RADIUS.torso} />}>
+					<Layered
+						id={`${uid}-torso`}
+						base={C.hoodie}
+						shape={<rect x={TORSO.x} y={TORSO.y} width={TORSO.w} height={TORSO.h} rx={RADIUS.torso} />}
+					>
 						{/* Cel shadow on the right side (master: two-sided shading) */}
-						<rect x={404} y={330} width={50} height={260} fill={C.hoodieDark} />
-						{/* Soft highlight on the left side */}
-						<rect x={222} y={366} width={22} height={150} rx={11} fill={C.hoodieLight} opacity={0.55} />
+						<rect x={TORSO_RIGHT - 44} y={TORSO.y - 12} width={56} height={TORSO.h + 24} fill={C.hoodieDark} />
+						{/* Shine band on the lit (left) side */}
+						<rect x={TORSO.x + 9} y={368} width={16} height={136} rx={8} fill={C.hoodieLight} />
 						{/* Shadow cast by the head onto the hoodie */}
-						<ellipse cx={331} cy={344} rx={122} ry={40} fill={C.hoodieDark} />
+						<ellipse cx={CX} cy={344} rx={130} ry={40} fill={C.hoodieDark} />
 						{/* Dark collar just below the chin */}
 						<path d="M238 342 Q331 404 424 342 Z" fill={C.hoodieCollar} />
 					</Layered>
@@ -305,14 +370,18 @@ export const Rexlox = ({
 						strokeWidth={OUTLINE.detailWidth}
 						strokeLinejoin="round"
 					/>
-					{/* Kangaroo pocket (trapezoid) */}
+					{/* Kangaroo pocket (trapezoid), widened with the torso */}
 					<Layered
 						id={`${uid}-pocket`}
 						base={C.pocket}
 						strokeWidth={OUTLINE.detailWidth}
-						shape={<polygon points="268,518 402,518 440,578 224,578" />}
+						shape={
+							<polygon
+								points={`262,518 409,518 ${TORSO_RIGHT - 10},578 ${TORSO.x + 10},578`}
+							/>
+						}
 					>
-						<rect x={392} y={510} width={60} height={80} fill={C.pocketShade} />
+						<rect x={400} y={510} width={70} height={80} fill={C.pocketShade} />
 					</Layered>
 				</g>
 
@@ -330,20 +399,23 @@ export const Rexlox = ({
 						{/* Cel shadow: right side and bottom of the head */}
 						<rect x={430} y={120} width={40} height={240} fill={C.skinShade} />
 						<rect x={195} y={330} width={280} height={30} fill={C.skinShade} />
+						{/* Shine band on the lit (left) side */}
+						<rect x={214} y={178} width={11} height={118} rx={5.5} fill={C.skinShine} />
 					</Layered>
 
-					{/* ===== FACE (happy expression from the master image) ===== */}
+					{/* ===== FACE (happy expression; pupils per bible §1, Style Pass v2) ===== */}
 					<g data-part="face" transform={t.face}>
 						{/* Thick, nearly straight eyebrows right below the lens rims */}
 						<path d="M236 184 Q272 180 308 184" fill="none" stroke={C.ink} strokeWidth={13} strokeLinecap="round" />
 						<path d="M349 184 Q385 180 421 184" fill="none" stroke={C.ink} strokeWidth={13} strokeLinecap="round" />
-						{/* Eyes: white ovals, round dark pupils looking slightly up (bible), small highlight */}
-						<ellipse cx={272} cy={236} rx={31} ry={37} fill={PALETTE.eyeWhite.base} stroke={C.ink} strokeWidth={OUTLINE.detailWidth} />
-						<ellipse cx={385} cy={236} rx={31} ry={37} fill={PALETTE.eyeWhite.base} stroke={C.ink} strokeWidth={OUTLINE.detailWidth} />
-						<circle cx={274} cy={222} r={15} fill={C.ink} />
-						<circle cx={383} cy={222} r={15} fill={C.ink} />
-						<circle cx={279} cy={216} r={4.5} fill={C.white} />
-						<circle cx={388} cy={216} r={4.5} fill={C.white} />
+						{/* Eyes: white ovals with big round pupils looking straight ahead (≈0.18H), one white dot (≈0.04H) */}
+						{([272, 385] as const).map((cx) => (
+							<g key={cx}>
+								<ellipse cx={cx} cy={236} rx={31} ry={37} fill={PALETTE.eyeWhite.base} stroke={C.ink} strokeWidth={OUTLINE.detailWidth} />
+								<circle cx={cx} cy={236} r={0.09 * H} fill={C.ink} />
+								<circle cx={cx + 8} cy={227} r={0.02 * H} fill={C.white} />
+							</g>
+						))}
 						{/* Thin curved smile */}
 						<path d="M287 292 Q331 330 375 292" fill="none" stroke={C.ink} strokeWidth={OUTLINE.detailWidth} strokeLinecap="round" />
 					</g>

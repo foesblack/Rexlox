@@ -28,7 +28,7 @@ const Clip = ({ name, label }: { name: RexloxAnimationName; label: string }) => 
 		>
 			{label}
 		</div>
-		<RexloxRig animation={name} durationInFrames={RIG_CLIP_FRAMES} height={1300} />
+		<RexloxRig animation={name} durationInFrames={RIG_CLIP_FRAMES} height={1150} />
 	</AbsoluteFill>
 );
 

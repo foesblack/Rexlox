@@ -1,5 +1,12 @@
 import { interpolate, spring } from 'remotion';
-import { REXLOX_LEFT_ARM_HANG_ANCHOR, REXLOX_MASTER_POSE, REXLOX_PIVOTS, type RexloxPart } from './Rexlox';
+import {
+	REXLOX_ARM_HALF_WIDTH,
+	REXLOX_LEFT_ARM_HANG_ANCHOR,
+	REXLOX_LEFT_ARMPIT,
+	REXLOX_MASTER_POSE,
+	REXLOX_PIVOTS,
+	type RexloxPart,
+} from './Rexlox';
 
 /**
  * REXLOX Animation Rig v1
@@ -85,18 +92,36 @@ const fmt = (n: number) => Number(n.toFixed(3));
 /** Left-arm angle at which the arm counts as fully hanging (mirror of the right arm). */
 const LEFT_ARM_HANG_ANGLE = -REXLOX_MASTER_POSE.armRight;
 
+/** Top-center point of the left arm when it rotates around the armpit hinge. */
+const armpitPivot = (angleDeg: number) => {
+	const a = (angleDeg * Math.PI) / 180;
+	return {
+		x: REXLOX_LEFT_ARMPIT.x + REXLOX_ARM_HALF_WIDTH * Math.cos(a),
+		y: REXLOX_LEFT_ARMPIT.y + REXLOX_ARM_HALF_WIDTH * Math.sin(a),
+	};
+};
+
 /**
- * Shoulder anchor offset for the character's left arm. The master's raised arm
- * is attached lower than the hanging right arm, so as the left arm goes from the
- * master angle down to hanging, its top slides to the mirrored right-shoulder point.
- * Higher than the master angle (e.g. waving) keeps the master anchor.
+ * Shoulder anchor offset for the character's left arm.
+ * - Master angle or higher (waving): the arm rotates around the armpit hinge,
+ *   so its inner corner stays on the torso and no gap can appear.
+ * - Between the master angle and hanging: the arm's top slides smoothly to the
+ *   mirrored right-shoulder point (REXLOX_LEFT_ARM_HANG_ANCHOR).
  */
 const leftShoulderOffset = (angle: number) => {
-	const w = Math.min(1, Math.max(0, (angle - REXLOX_MASTER_POSE.armLeft) / (LEFT_ARM_HANG_ANGLE - REXLOX_MASTER_POSE.armLeft)));
-	return {
-		x: (REXLOX_LEFT_ARM_HANG_ANCHOR.x - REXLOX_PIVOTS.armLeft.x) * w,
-		y: (REXLOX_LEFT_ARM_HANG_ANCHOR.y - REXLOX_PIVOTS.armLeft.y) * w,
-	};
+	const master = REXLOX_MASTER_POSE.armLeft;
+	let top: { x: number; y: number };
+	if (angle <= master) {
+		top = armpitPivot(angle);
+	} else {
+		const w = Math.min(1, (angle - master) / (LEFT_ARM_HANG_ANGLE - master));
+		const from = armpitPivot(master);
+		top = {
+			x: from.x + (REXLOX_LEFT_ARM_HANG_ANCHOR.x - from.x) * w,
+			y: from.y + (REXLOX_LEFT_ARM_HANG_ANCHOR.y - from.y) * w,
+		};
+	}
+	return { x: top.x - REXLOX_PIVOTS.armLeft.x, y: top.y - REXLOX_PIVOTS.armLeft.y };
 };
 
 /** Converts a pose into partTransforms for the <Rexlox /> component. */

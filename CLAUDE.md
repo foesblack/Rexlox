@@ -16,7 +16,7 @@ Proyek animasi pendek bertema **Roblox What-If**.
 ## Karakter Utama: Rexlox
 **Sumber kebenaran utama: gambar master [`references/rexlox-master.png`](references/rexlox-master.png).** Gambar ini tidak boleh ditafsirkan ulang secara bebas.
 
-**Acuan tertulis: [`REXLOX_CHARACTER_BIBLE.md`](REXLOX_CHARACTER_BIBLE.md).** Wajib dibaca sebelum menggambar atau menganimasikan Rexlox. Proporsi, palet warna, tampak depan/samping, dan ekspresi mengikuti dokumen tersebut. Kalau dokumen dan gambar master berbeda, ikuti gambar master. Detail yang ditandai **BELUM DITENTUKAN** tidak boleh dikarang; minta konfirmasi dulu.
+**Acuan tertulis: [`REXLOX_CHARACTER_BIBLE.md`](REXLOX_CHARACTER_BIBLE.md).** Wajib dibaca sebelum menggambar atau menganimasikan Rexlox. Proporsi, palet warna, tampak depan/samping, dan ekspresi mengikuti dokumen tersebut. Kalau dokumen dan gambar master berbeda, ikuti gambar master, **kecuali bagian yang tercatat sebagai pengecualian yang disetujui di bible (§0.1)**. Detail yang ditandai **BELUM DITENTUKAN** tidak boleh dikarang; minta konfirmasi dulu.
 
 Ringkasan: avatar Roblox **R6** yang blocky:
 - Kepala **kuning**
