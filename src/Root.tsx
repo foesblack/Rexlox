@@ -1,5 +1,6 @@
 import { Composition } from 'remotion';
 import { RexloxPreview } from './previews/RexloxPreview';
+import { RexloxRigPreview, RIG_PREVIEW_FRAMES } from './previews/RexloxRigPreview';
 
 // Video format per CLAUDE.md: 1080x1920 (9:16), 30 fps.
 export const VIDEO_WIDTH = 1080;
@@ -17,6 +18,15 @@ export const RemotionRoot = () => {
 				height={VIDEO_HEIGHT}
 				fps={FPS}
 				durationInFrames={FPS * 3}
+			/>
+			{/* Animation rig preview: idle, wave, walk (not an episode) */}
+			<Composition
+				id="RexloxRigPreview"
+				component={RexloxRigPreview}
+				width={VIDEO_WIDTH}
+				height={VIDEO_HEIGHT}
+				fps={FPS}
+				durationInFrames={RIG_PREVIEW_FRAMES}
 			/>
 		</>
 	);
