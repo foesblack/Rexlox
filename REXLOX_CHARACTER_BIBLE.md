@@ -21,6 +21,7 @@ Semua animasi wajib mengikuti dokumen ini.
 ### Catatan tentang gambar master
 - Resolusinya kecil (**124x150 px**). Ukuran dan warna di dokumen ini adalah **hasil pengukuran perkiraan**, dengan toleransi sekitar ±1–2 px pada gambar asli.
 - Gambar master hanya memperlihatkan **tampak depan**, **satu ekspresi (senang/tersenyum)**, dan **satu pose** (lengan kanan karakter, yang ada di sisi kiri gambar, turun; lengan kiri karakter terangkat melambai).
+  - Sudut lengan pada pose master (**perkiraan**): lengan kanan karakter miring sekitar 6° ke luar dari posisi tegak lurus ke bawah; lengan kiri karakter terangkat sekitar 57° dari posisi turun (kira-kira 33° di bawah garis horizontal).
 - Latar belakang gambar (ruangan, lantai/platform ungu) **bukan bagian dari karakter**.
 
 ---
@@ -34,21 +35,22 @@ Semua animasi wajib mengikuti dokumen ini.
 - Tidak ada leher. Kepala langsung menempel di atas hoodie.
 
 ### Wajah (ekspresi default: senang)
-- **Mata:** dua mata besar berbentuk oval putih dengan outline hitam, pupil hitam besar, dan titik highlight putih kecil. Pupil melirik sedikit ke atas.
-- **Alis:** hitam tebal, melengkung, tepat di bawah goggles.
+- **Mata:** dua mata besar berbentuk oval putih (sedikit lebih tinggi daripada lebarnya) dengan outline hitam, pupil hitam **bulat**, dan titik highlight putih kecil di kanan atas pupil. Pupil melirik ke atas sehingga hampir menyentuh tepi atas mata.
+  - Ukuran (**perkiraan**): mata ≈0.25H lebar × ≈0.30H tinggi; diameter pupil ≈0.12H (sekitar 40% lebar mata).
+- **Alis:** hitam tebal, **hampir lurus** (lengkungnya sangat tipis), tepat di bawah cincin lensa goggles dan tepat di atas mata.
 - **Mulut:** satu garis senyum melengkung tipis berwarna hitam.
 - Hidung, telinga, dan pipi: tidak terlihat (tidak ada).
 
 ### Rambut
 - Hitam (sedikit kebiruan/keunguan gelap), **runcing mengarah ke atas**. Sekitar 5–6 spike terlihat dari depan, dengan spike tengah yang paling tinggi.
 - Rambut menutupi bagian atas kepala dan turun sedikit di sisi kiri-kanan sampai sejajar goggles.
-- Ada garis highlight gelap kebiruan di dalam rambut.
+- Ada kilap/highlight gelap kebiruan yang **samar** di dalam rambut. Kilapnya tidak membentuk garis tegas.
 - Bentuk rambut dari samping dan belakang: **BELUM DITENTUKAN**.
 
 ### Goggles
 - Dipakai **di dahi**, di atas alis dan di batas bawah rambut, bukan di depan mata.
-- **Strap/band biru tua** melintang horizontal di depan kepala.
-- **Dua lensa bundar** biru muda/cyan dengan bingkai bulat biru tua dan highlight putih.
+- **Strap/band biru tua** melintang horizontal di depan kepala, dengan **blok biru lebih terang** di ujung kiri, di antara kedua lensa, dan di ujung kanan.
+- **Dua lensa bundar** biru muda/cyan dengan highlight putih. Susunannya dari luar ke dalam: outline gelap, **cincin bingkai abu-abu keperakan**, garis gelap tipis, lalu lensa cyan.
 - Kelanjutan strap ke samping dan belakang kepala: **BELUM DITENTUKAN**.
 
 ### Hoodie
@@ -67,7 +69,7 @@ Semua animasi wajib mengikuti dokumen ini.
 
 ### Celana
 - Hitam, berbentuk dua balok kaki dengan celah/garis pemisah di tengah.
-- Ada garis highlight abu-abu vertikal di tiap kaki.
+- Ada garis highlight abu-abu vertikal di sisi kiri tiap kaki.
 - Ada detail kecil abu-abu terang di tengah atas celana (dekat pinggang). **Fungsinya BELUM DITENTUKAN** (bisa resleting/kancing atau sekadar highlight).
 
 ### Sepatu
@@ -86,13 +88,15 @@ Semua animasi wajib mengikuti dokumen ini.
 
 Satuan **H = lebar kepala**. Pada gambar master, 1H ≈ 42 px.
 
+**Semua angka di tabel ini perkiraan**, hasil pengukuran gambar master 124x150 px (toleransi ±1–2 px ≈ ±0.03–0.05H), bukan spesifikasi final.
+
 | Bagian | Lebar | Tinggi | Catatan |
 |---|---|---|---|
 | Rambut + goggles (puncak spike sampai bawah band goggles) | ≈1.0H | ≈0.57H | Spike tengah tertinggi |
 | Kepala bagian wajah (bawah goggles sampai dagu) | 1.0H | ≈0.74H | Tinggi total kepala tertutup rambut |
 | Torso (hoodie) | ≈0.93H | ≈0.93H | Hampir persegi |
-| Lengan (termasuk tangan) | ≈0.40H | ≈0.98H | Kurang lebih sepanjang torso |
-| Telapak tangan | ≈0.40H | ≈0.29H | Balok kuning |
+| Lengan (termasuk tangan) | ≈0.32H (perkiraan) | ≈0.98H | Kurang lebih sepanjang torso |
+| Telapak tangan | ≈0.32H (perkiraan) | ≈0.29H | Balok kuning, selebar lengan |
 | Kaki/celana (masing-masing, termasuk sepatu) | ≈0.45H | ≈0.79H | Dua kaki ≈ selebar torso |
 | Sepatu | ≈0.45H | ≈0.19H | Bagian bawah kaki |
 
@@ -105,21 +109,23 @@ Satuan **H = lebar kepala**. Pada gambar master, 1H ≈ 42 px.
 
 ## 3. Palet Warna (sampel dari gambar master)
 
-Warna diambil dari piksel dominan di gambar master. Karena gambarnya kecil dan terkompresi, nilainya bisa bergeser sedikit.
+Warna diambil dari piksel dominan di gambar master. Karena gambarnya kecil dan terkompresi, nilainya bisa bergeser sedikit. **Semua kode warna di tabel ini perkiraan hasil sampling, bukan spesifikasi final.**
 
 | Elemen | Warna utama | Terang / bayangan | Status |
 |---|---|---|---|
-| Kulit (kepala, tangan) | `#F8D038` | bayangan ≈ `#EDB529` | Sampel |
-| Rambut | `#181020` | highlight ≈ `#29353A` | Sampel |
-| Goggles: strap/bingkai | `#1E4DBE` | lebih tua ≈ `#183070` | Sampel |
-| Goggles: lensa | `#38C8E8` | highlight ≈ `#A8F0F8` | Sampel |
-| Hoodie (mid) | `#2865E8` | terang ≈ `#5888F8`, gelap ≈ `#2050D0` | Sampel |
-| Kantong kanguru | `#1048B0` | — | Sampel |
-| Tali hoodie, logo "R" | `#FFFFFF` | — | Sampel |
-| Celana | `#181820` | highlight abu-abu: BELUM DITENTUKAN | Sampel |
-| Sepatu | `#F8F8F8` | — | Sampel |
+| Kulit (kepala, tangan) | `#F8D038` | bayangan ≈ `#EDB529` | Perkiraan (sampel) |
+| Rambut | `#181020` | highlight ≈ `#29353A` | Perkiraan (sampel) |
+| Goggles: strap (dasar) | ≈ `#183070` | segmen terang ≈ `#2F4FC0` (sampel `#294FC0` / `#3B4DB2`) | Perkiraan (sampel) |
+| Goggles: cincin bingkai lensa | abu-abu keperakan ≈ `#737E84` | — (sampel `#778187` / `#717164` / `#616E74`) | Perkiraan (sampel) |
+| Goggles: lensa | `#38C8E8` | highlight ≈ `#A8F0F8` | Perkiraan (sampel) |
+| Hoodie (mid) | `#2865E8` | terang ≈ `#5888F8`, gelap ≈ `#2050D0` | Perkiraan (sampel) |
+| Kerah hoodie | ≈ `#1B46B7` | — | Perkiraan (sampel) |
+| Kantong kanguru | `#1048B0` | — | Perkiraan (sampel) |
+| Tali hoodie, logo "R" | `#FFFFFF` | — | Perkiraan (sampel) |
+| Celana | `#181820` | highlight abu-abu ≈ `#737279`; detail tengah atas ≈ `#949199` | Perkiraan (sampel) |
+| Sepatu | `#F8F8F8` | — | Perkiraan (sampel) |
 | Mata (putih) | `#FFFFFF` | — | Perkiraan |
-| Pupil, alis, mulut | hitam ≈ `#0F121C` | — | Sampel |
+| Pupil, alis, mulut | hitam ≈ `#0F121C` | — | Perkiraan (sampel) |
 | Outline | hitam/biru sangat tua ≈ `#0F121C` | — | Perkiraan |
 
 - Shading bersifat **flat (cel shading)**: satu warna utama ditambah satu tingkat terang/gelap.
@@ -132,7 +138,7 @@ Warna diambil dari piksel dominan di gambar master. Karena gambarnya kecil dan t
 Mengikuti gambar master secara langsung (lihat `references/rexlox-master.png`). Urutan dari atas ke bawah:
 
 1. Rambut hitam runcing ke atas
-2. Band goggles biru tua dengan dua lensa bundar cyan
+2. Band goggles biru tua bersegmen dengan dua lensa bundar cyan bercincin abu-abu
 3. Alis hitam tebal, mata besar putih berpupil hitam, mulut senyum
 4. Kepala kuning dengan sudut membulat dan tanpa leher
 5. Hoodie biru: kerah gelap, dua tali putih, logo "R" putih besar, dan kantong kanguru biru tua
@@ -157,7 +163,7 @@ Gaya wajah resmi mengikuti gambar master: **mata oval putih besar dengan pupil h
 
 | Ekspresi | Status |
 |---|---|
-| **Senang** | **Ditentukan** oleh gambar master: senyum tipis melengkung, alis melengkung santai, mata terbuka lebar |
+| **Senang** | **Ditentukan** oleh gambar master: senyum tipis melengkung, alis tebal hampir lurus, mata terbuka lebar dengan pupil melirik ke atas |
 | **Sedih** | **BELUM DITENTUKAN**: tidak ada di gambar master |
 | **Kaget** | **BELUM DITENTUKAN**: tidak ada di gambar master |
 | **Marah** | **BELUM DITENTUKAN**: tidak ada di gambar master |
@@ -170,6 +176,7 @@ Sampai ada referensi atau konfirmasi, ekspresi lain **tidak boleh dikarang bebas
 ## 7. Konsistensi per Episode
 
 - Gunakan **satu komponen SVG master** untuk Rexlox yang dipakai ulang di semua episode, dibuat berdasarkan gambar master. Jangan menggambar ulang karakter per episode.
+  - Komponen master: [`src/characters/Rexlox.tsx`](src/characters/Rexlox.tsx) (tampak depan, ekspresi senang, pose master).
 - Variasi yang diizinkan: pose, ekspresi yang sudah ditentukan, skala, dan rotasi anggota tubuh untuk animasi.
 - Variasi yang **tidak diizinkan**: mengganti warna, mengganti bentuk rambut, melepas goggles, mengganti hoodie/logo, mengubah proporsi, atau menambah aksesori permanen.
 - Properti/kostum sementara yang diminta naskah boleh ditambahkan sebagai **lapisan terpisah**, dan desain dasar di bawahnya tetap utuh.
@@ -184,8 +191,9 @@ Sampai ada referensi atau konfirmasi, ekspresi lain **tidak boleh dikarang bebas
 4. Tudung hoodie (ada atau tidak, dan bentuknya)
 5. Bentuk presisi dan font huruf "R"
 6. Detail kecil abu-abu di tengah atas celana
-7. Warna highlight celana
+7. Warna final highlight celana (sementara memakai sampel perkiraan ≈ `#737279`)
 8. Detail sepatu (sol, tali, bentuk samping)
 9. Tampak samping, 3/4, dan belakang
 10. Ekspresi sedih, kaget, marah, dan tekad
-11. Kode warna final (sampel sekarang dari gambar 124x150 yang terkompresi)
+11. Kode warna final (sampel sekarang dari gambar 124x150 yang terkompresi, termasuk cincin lensa abu-abu dan segmen strap goggles)
+12. Ukuran dan proporsi final (angka sekarang hasil ukur perkiraan dari gambar 124x150)

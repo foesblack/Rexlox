@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+
+# Remotion render output
+out/
+
+# Build / temporary files
+build/
+dist/
+.cache/
+*.tsbuildinfo
+*.log
+npm-debug.log*
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
