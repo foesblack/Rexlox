@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "055b4cc66e9566732c32022640c89b1ab7fe9bec",
+  "characters": [
+    {
+      "id": "rexlox",
+      "bible": "REXLOX_CHARACTER_BIBLE.md",
+      "reference": "references/rexlox-master.png",
+      "preset2d": "src/characters/presets/rexlox.ts",
+      "model3d": null
+    },
+    {
+      "id": "adik",
+      "bible": "characters/ADIK.md",
+      "reference": "references/characters/adik-concept.svg",
+      "preset2d": "src/characters/presets/adik.ts",
+      "model3d": null
+    },
+    {
+      "id": "ayah",
+      "bible": "characters/AYAH.md",
+      "reference": "references/characters/ayah-concept.svg",
+      "preset2d": "src/characters/presets/ayah.ts",
+      "model3d": null
+    },
+    {
+      "id": "ibu",
+      "bible": "characters/IBU.md",
+      "reference": "references/characters/ibu-concept.svg",
+      "preset2d": "src/characters/presets/ibu.ts",
+      "model3d": null
+    },
+    {
+      "id": "ibu_guru",
+      "bible": "characters/IBU_GURU.md",
+      "reference": "references/characters/ibu_guru-concept.svg",
+      "preset2d": "src/characters/presets/ibuGuru.ts",
+      "model3d": null
+    }
+  ],
+  "palette": "src/style/tokens.ts",
+  "unresolved3d": [
+    "head/torso depth",
+    "side and back hair",
+    "goggle strap continuation",
+    "hood",
+    "shoe side/sole",
+    "precise R logo"
+  ],
+  "modelStatus": "unapproved-proxy-only"
+}
