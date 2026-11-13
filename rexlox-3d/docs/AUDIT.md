@@ -32,3 +32,18 @@ yang diminta CHARACTER_SYSTEM.md.
 Blender: jalankan perintah smoke pada README, buka .blend dan periksa kamera,
 resolusi dan frame range. Uji penolakan output di luar build/ dan overwrite.
 Belum ada animasi/renderer/audio integration yang dapat dinyatakan lolos.
+
+## Revisi review (patch 2)
+Temuan review atas commit 5808482 dan perbaikannya:
+- Proxy lama tidak cocok dengan bible/layout.ts: kaki 0.50H (seharusnya 0.52H),
+  lengan x ±0.76 (celah bahu; seharusnya ±0.732), torso melayang 0.13H di atas kaki,
+  tanpa volume rambut+goggles (tinggi 2.34H, seharusnya ≈2.9H), sepatu tidak ada,
+  warna perkiraan hanya di viewport. Sekarang semua dari shared/proportions.json.
+- `bpy.context.window` bernilai None di mode background; scene default ikut tersimpan.
+  Sekarang mulai dari file kosong (`read_factory_settings(use_empty=True)`).
+- Validator: menolak key asing, objek non-dict, format selain 1080x1920@30;
+  semua error menjadi ValueError. Registry schema 2 dengan sha256 (CRLF→LF untuk teks).
+- Catatan: tinggi torso layout.ts = 238/250 = 0.952H, sedangkan tabel bible ≈0.93H.
+  Proxy mengikuti implementasi 2D; selisih ini perlu dikonfirmasi pemilik desain.
+- Masih terbuka: keputusan scope larangan 3D (CLAUDE.md, bible §0.4), dan
+  references/style/style_reference.png yang hilang.

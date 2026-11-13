@@ -4,6 +4,10 @@ Pipeline Blender eksperimental, dibuat atas permintaan pemilik repo. Larangan 3D
 CLAUDE.md dan bible tetap berlaku untuk proyek Remotion 2D; pekerjaan 3D di sini
 adalah perluasan terpisah. Tidak ada impor 3D ke src/, perubahan npm, atau penggantian master.
 
+> **Belum diputuskan:** CLAUDE.md dan bible §0.4 melarang 3D tanpa pengecualian scope.
+> Pengecualian untuk folder ini harus ditulis pemilik repo di dokumen berwenang sebelum
+> PR ini di-merge. README ini sendiri tidak mengubah aturan tersebut.
+
 ## Mulai
 Python 3.11+ (tanpa paket tambahan):
 ```
@@ -15,15 +19,26 @@ Blender target 4.2+ (belum diklaim teruji sampai smoke test dijalankan):
 blender --background --factory-startup --python rexlox-3d/blender/build_proxy.py -- --plan rexlox-3d/examples/smoke.json --output rexlox-3d/build/smoke.blend
 ```
 Perintah hanya menyimpan .blend; tidak merender. File yang sudah ada ditolak.
-Buka hasil, periksa kamera depan 9:16, rentang frame 1–90, koleksi proxy dan label status.
-Model balok ini bukan master Rexlox: tidak memiliki wajah, rambut, goggles, logo,
-tangan terpisah, rig atau animasi. Kedalaman sementara tidak menetapkan desain resmi.
-Tidak ada file .blend final yang dibuat di implementasi awal ini.
+Buka hasil, periksa: satu scene saja (tanpa default cube), kamera depan ortho 9:16,
+1080x1920 @ 30 fps, rentang frame 1–90, view transform Standard, koleksi TechnicalProxy
+dan properti `design_status`.
+
+Ukuran dan warna proxy dibaca dari shared/proportions.json lewat geometry.py
+(1 unit Blender = 1H). Tes paritas memastikan angka itu sama dengan layout.ts,
+tokens.ts dan bible §2. Material memakai emission datar agar hex tokens.ts tidak
+bergeser. Model balok ini bukan master Rexlox: blok rambut hanya volume rambut+goggles,
+tanpa wajah, goggles, logo, rig atau animasi. Kedalaman (`PROXY_DEPTH`) sembarang
+dan tidak menetapkan desain resmi. Tidak ada file .blend final di repo.
 
 ## Kontrak shot awal
 JSON schemaVersion=1; frame berbasis nol dengan interval [startFrame,endFrame).
 Shot berurutan menutup durasi tanpa gap/overlap. Blender memakai frame 1..durationFrames.
-Batas awal 900 frame; front/idle saja. Registry mengenali keluarga tetapi builder
+Format dikunci 1080x1920 @ 30 fps. Key yang tidak dikenal ditolak (misalnya `expression`)
+agar plan tidak terlihat mendukung fitur yang belum ada. Batas awal 900 frame; front/idle saja.
+Registry diverifikasi setiap kali plan dimuat: bila hash bible/referensi berubah, pipeline
+berhenti sampai perubahan master ditinjau dan hash diperbarui.
+Adapter SRT nanti wajib memakai pembulatan yang sama dengan src/components/caption/srt.ts
+(`Math.round(ms / 1000 * fps)`) lalu offset +1 ke frame Blender. Registry mengenali keluarga tetapi builder
 menolak karakter selain Rexlox sampai modelnya tersedia. Narasi/SRT belum diimpor otomatis.
 Jangan menganggap naskah + SRT cukup untuk menentukan model, blocking, ekspresi atau kamera.
 

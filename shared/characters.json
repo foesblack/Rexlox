@@ -1,44 +1,86 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "sourceCommit": "055b4cc66e9566732c32022640c89b1ab7fe9bec",
+  "hashRule": "sha256; .md/.svg/.ts/.json are hashed after CRLF->LF normalization, other files raw",
   "characters": [
     {
       "id": "rexlox",
       "bible": "REXLOX_CHARACTER_BIBLE.md",
       "reference": "references/rexlox-master.png",
       "preset2d": "src/characters/presets/rexlox.ts",
-      "model3d": null
+      "model3d": null,
+      "sha256": {
+        "bible": "f23c2c3ff7665ca04e2c7c5738311f02f6efec8ac5673dc2f2f0c6c82cb24110",
+        "reference": "65300d8eb46ac13260183508a50b6bc8bf2b1e86949419f17b2a1754e477571d"
+      }
     },
     {
       "id": "adik",
       "bible": "characters/ADIK.md",
       "reference": "references/characters/adik-concept.svg",
       "preset2d": "src/characters/presets/adik.ts",
-      "model3d": null
+      "model3d": null,
+      "sha256": {
+        "bible": "e6e85dc85a52e432fcab950bc9899c92bf0ba1d9d0822f58cf9e70f787d9f7b6",
+        "reference": "06b1db8f01f11a1045f96e362aa4540473193d48535518a547f081f96eee2bfc"
+      }
     },
     {
       "id": "ayah",
       "bible": "characters/AYAH.md",
       "reference": "references/characters/ayah-concept.svg",
       "preset2d": "src/characters/presets/ayah.ts",
-      "model3d": null
+      "model3d": null,
+      "sha256": {
+        "bible": "0cdfeeb14e9b3a7c4f9ce8fecbafbab0bb7eda664125878544c7fd3d1c38dcba",
+        "reference": "5eaee6f5fa35ede3eb47d42114e7dbd033b8f42a278bdcc0e407fcbb4a4481fd"
+      }
     },
     {
       "id": "ibu",
       "bible": "characters/IBU.md",
       "reference": "references/characters/ibu-concept.svg",
       "preset2d": "src/characters/presets/ibu.ts",
-      "model3d": null
+      "model3d": null,
+      "sha256": {
+        "bible": "2c823caf7ea0b700fb82e89af52e0936624ccf65c7b511d805f64f23bf602934",
+        "reference": "105114e16a07684d8955a29d901fd785fadf073d23a37dbbd23fe6e7205dbf4e"
+      }
     },
     {
       "id": "ibu_guru",
       "bible": "characters/IBU_GURU.md",
       "reference": "references/characters/ibu_guru-concept.svg",
       "preset2d": "src/characters/presets/ibuGuru.ts",
-      "model3d": null
+      "model3d": null,
+      "sha256": {
+        "bible": "6647fa9ba27a43474d8aa3104d086cfc5eee94f9628d8dc8b46864ea923b02b9",
+        "reference": "e062ec6a511f7693f52ca84ca310fb33d7539735d46b84a96c467d17be834541"
+      }
+    }
+  ],
+  "supporting": [
+    {
+      "id": "npc_list",
+      "path": "characters/NPC.md",
+      "sha256": "790c0dc0150d119bedad6d1dc6cc4d758f85949a0c0b8769352317e714f8b5e4"
+    },
+    {
+      "id": "family_sheet_v1_1",
+      "path": "references/characters/character-sheet-v1.1.png",
+      "sha256": "80a3d1b20065f4fbe55eb64537ac8916dddad12723664933d02ce2ae2c8a9715"
+    },
+    {
+      "id": "family_lineup_v1_1",
+      "path": "references/characters/family-lineup-v1.1.png",
+      "sha256": "4c7f86645d180143df367a1718c1d5b74de114a449b863745d90aaa846159d2b"
     }
   ],
   "palette": "src/style/tokens.ts",
+  "proportions": "shared/proportions.json",
+  "missingReferences": [
+    "references/style/style_reference.png"
+  ],
   "unresolved3d": [
     "head/torso depth",
     "side and back hair",
