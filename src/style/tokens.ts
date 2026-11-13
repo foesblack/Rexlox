@@ -112,6 +112,20 @@ export const PALETTE = {
 	adikShirt: { base: '#F46BBE', shade: '#D64B9F', highlight: '#FBA3D8' },
 	adikSkirt: { base: '#96479E', shade: '#74347B', highlight: '#B677BD' },
 	adikShoes: { base: '#F46BBE', shade: '#D64B9F' },
+	/** Ibu Guru (IBU_GURU.md §3). Skin: kuning langsat (not the family yellow). Shoes: same as Ibu (PALETTE.ibuShoes). */
+	guruSkin: { base: '#F2C08A', shade: '#D9A06B', highlight: '#FADBB3' },
+	/** Hair; the shade is also the brow color (IBU_GURU.md §3). */
+	guruHair: { base: '#6B4026', shade: '#4E2D19', highlight: '#93613E' },
+	guruHairTie: { base: '#F06BB4', shade: '#F06BB4' },
+	guruGlasses: { base: '#E0322F', shade: '#E0322F' },
+	guruBatik: { base: '#C7832E', shade: '#9E6420', highlight: '#E7AE5E' },
+	/** Batik motif: base = dark motif (drawn at 85%), highlight = gold dot. */
+	guruBatikMotif: { base: '#6B3F14', shade: '#6B3F14', highlight: '#EDB55A' },
+	guruCollar: { base: '#9E6420', shade: '#9E6420' },
+	guruButton: { base: '#F2C14E', shade: '#F2C14E' },
+	/** Name plate: dark plate with one white line (the name is not defined yet, IBU_GURU.md §7). */
+	guruNamePlate: { base: '#1E1B2E', shade: '#1E1B2E', highlight: '#FFFFFF' },
+	guruSkirt: { base: '#2E252B', shade: '#1C161A', highlight: '#4C4148' },
 } satisfies Record<string, Tone>;
 
 /** Soft ground shadow under the feet (not part of the character design). */

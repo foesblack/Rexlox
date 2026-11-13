@@ -93,6 +93,11 @@ export type BunSpec = {
 	r: number;
 	/** Hair tie band at the base of the bun. */
 	tie?: string;
+	/**
+	 * Top y of the tie band. Default: cy + 0.7r (the bun base, which is behind
+	 * the hair on most heads). Set it just above the hairline to keep the tie visible.
+	 */
+	tieY?: number;
 };
 
 /** Two side pigtails (drawn behind the head), mirrored around the head center. */

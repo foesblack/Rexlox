@@ -100,7 +100,7 @@ Supaya ukuran antar karakter tetap benar dalam satu shot, pakai **`unitScale` ya
 | `masterPose` | Sudut lengan pose acuan (0 = turun lurus). Rexlox `{ 6, -57 }` (melambai), dewasa `{ 6, -6 }`, Adik `{ 9, -9 }` |
 | `hair` | Rambut utama: `shape`, `shade` (bayangan, default warna `tone.shade`), `shine` (garis kilap), `top` (anchor nametag) |
 | `hairBack` | Rambut panjang di belakang bahu, digambar di belakang badan, ikut kepala |
-| `bun` | Sanggul bulat `{ cx, cy, r }` dengan `tie` (ikat rambut) opsional, di belakang rambut |
+| `bun` | Sanggul bulat `{ cx, cy, r }` dengan `tie` (ikat rambut) opsional, di belakang rambut. `tieY` opsional memindah ikat ke atas garis rambut supaya terlihat (Ibu Guru) |
 | `pigtails` | Dua kuncir samping (cermin), `tie` opsional, di belakang kepala |
 | `ribbon` | Pita: sayap dekat (`base`), sayap jauh (`shade`), simpul (`highlight`) |
 | `headAccessories` | Aksesori di atas rambut. Saat ini: `goggles` |

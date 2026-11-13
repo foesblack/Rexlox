@@ -80,7 +80,7 @@ export const Bun = ({ uid, bun }: { uid: string; bun: BunSpec }) => {
 			{bun.tie ? (
 				<rect
 					x={n(cx - 0.7 * r)}
-					y={n(cy + 0.7 * r)}
+					y={n(bun.tieY ?? cy + 0.7 * r)}
 					width={n(1.4 * r)}
 					height={14}
 					rx={7}

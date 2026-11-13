@@ -33,7 +33,7 @@ Sama dengan Rexlox Style Pass v2.
 | Torso | ≈1.04H (260) | ≈0.95H (238) |
 | Lengan (termasuk tangan) | ≈0.44H (110) | ≈0.98H (245) |
 | Kaki (masing-masing, termasuk sepatu) | ≈0.52H (130) | ≈0.67H (168) |
-| Rok | ≈1.04H di atas, ≈1.14H di bawah | ≈0.42H |
+| Rok | ≈1.04H di atas, ≈1.14H di bawah | ≈0.42H di konsep; di kaki 168 menutupi ≈50% kaki (lihat §8) |
 | Sepatu (bagian dari kaki) | lebar kaki − 8 (122) | ≈0.17H (42), termasuk dalam tinggi kaki |
 
 Kaki diukur **termasuk sepatu** (konvensi sistem, sama seperti Rexlox). Tinggi sepatu adalah bagian dari panjang kaki, bukan tambahan. Lebar sepatu = lebar kaki − 8 (konvensi sistem). Rok menutupi persentase yang sama dari panjang kaki ini.
@@ -74,3 +74,17 @@ Berdiri tegak, kedua lengan turun dan sedikit terbuka (±6°), kaki rapat, bayan
 3. Tongkat penunjuk: ukuran, warna pasti, dan cara memegang.
 4. Efek garis kejut merah (FX baru) untuk Kaget dan Marah.
 5. Suara dan gaya bicara.
+
+## §8 Keputusan implementasi (preset `src/characters/presets/ibuGuru.ts`)
+Keputusan kecil yang tidak tertulis di bible, diambil saat membuat preset. Semuanya mengikuti teks bible dan konsep SVG.
+1. **Warna:** semua warna §3 jadi token `PALETTE.guru*` di `src/style/tokens.ts`. Sepatu memakai `PALETTE.ibuShoes`, karena nilainya sama persis (#5C3A22 / #3E2616). Papan nama tetap #1E1B2E (warna papan nama, bukan outline). Outline memakai token `OUTLINE`.
+2. **Rambut samping** turun sampai setinggi mulut, sesuai teks §1. Konsep SVG memotongnya setinggi mata, dan bagian itu tidak diikuti. Bentuk poni mengikuti konsep.
+3. **Ikat rambut pink:** di konsep, ikat tertutup rambut sepenuhnya. Di preset, ikat dipindah tepat di atas garis rambut (`bun.tieY`) supaya terlihat. Sanggul tidak bergeser.
+4. **Rok:** tinggi 0.42H di tabel §2 adalah ukuran di konsep, yang kakinya lebih panjang. Mengikuti aturan "persentase yang sama dari panjang kaki", rok menutupi 104/206 ≈ 50% kaki 168 (termasuk sepatu), sehingga kaki bawah kuning langsat tetap terlihat. Lebar bawah 285 (≈1.14H), tanpa lipit.
+5. **Lengan batik** 173 dari 245 (konsep), lalu tangan kuning langsat.
+6. **Alis** #4E2D19, tebal 12. Untuk ekspresi Senang (juga pose acuan), alis dibuat miring turun ke tengah (ujung luar y 177, ujung dalam y 187) dan tetap di atas bingkai kacamata. Ekspresi lain memakai alis sistem.
+7. **Bulu mata:** satu per mata sesuai teks §1. Konsep menggambar dua dan tidak diikuti.
+8. **Kacamata:** bingkai #E0322F, tebal 10 (konsep), lensa putih 12%.
+9. **Motif batik** buatan sendiri dari konsep SVG: daun lancip cokelat tua 85% dengan titik emas di tengah, dan satu garis gelombang di bawahnya. Petak berjarak 52 × 44, baris ganjil bergeser setengah petak. Motif tidak meniru motif batik tradisional tertentu. Motif berada di bawah pita kilap torso, sesuai aturan render.
+10. **Kemeja:** kerah dua lidah #9E6420, garis kancing di tengah, 4 kancing emas di kanan garis, papan nama hitam di dada kiri gambar dengan satu garis putih (isi nama masih BELUM DITENTUKAN, §7).
+11. **Belum dibuat** (tetap §7): tongkat penunjuk dan FX garis kejut merah.
