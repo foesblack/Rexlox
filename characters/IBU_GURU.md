@@ -44,6 +44,7 @@ Kaki diukur **termasuk sepatu** (konvensi sistem, sama seperti Rexlox). Tinggi s
 |---|---|---|---|
 | Kulit | #F2C08A | #D9A06B | #FADBB3 |
 | Rambut | #6B4026 | #4E2D19 | #93613E |
+| Alis | #4E2D19 (= bayangan rambut), tebal 12. Konsep SVG menggambar alis dengan warna outline; itu kesalahan gambar konsep, jangan ditiru. | — | — |
 | Ikat rambut | #F06BB4 | — | — |
 | Kacamata | #E0322F | — | — |
 | Batik | #C7832E | #9E6420 | #E7AE5E |

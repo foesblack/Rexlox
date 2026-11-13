@@ -44,6 +44,7 @@ Kaki diukur **termasuk sepatu** (konvensi sistem, sama seperti Rexlox). Tinggi s
 | Kulit | token `PALETTE.skin` (`src/style/tokens.ts`), sama persis dengan kulit Rexlox | dari token | dari token |
 | Brewok | #B8860F (80%) | — | — |
 | Rambut | #1E1A26 | #0E0B12 | #4A4258 |
+| Alis | warna outline (`OUTLINE.color`), karena rambutnya hitam | — | — |
 | Bingkai kacamata | outline | — | — |
 | Kemeja | #18A04E | #0F7A39 | #5FCB85 |
 | Garis kotak | #0F7A39 (50%) | — | #9BE0B3 |

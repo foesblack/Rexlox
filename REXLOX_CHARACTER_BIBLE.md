@@ -154,6 +154,7 @@ Warna bayangan dan kilap yang dipakai komponen ([`src/style/tokens.ts`](src/styl
 | Gigi (Marah) | `#FFFFFF` | `#CDD5E0` | — | Style Pass v2, keputusan desain |
 | FX: air mata (Sedih) | `#9BE3F7` | `#52BCE3` | `#FFFFFF` | Style Pass v2, keputusan desain |
 | FX: urat marah (Marah) | `#E5384B` | `#B3203A` | — | Style Pass v2, keputusan desain |
+| FX: tanda tanya (Penasaran) | `#E5384B` | `#B3203A` | — | Desain Keluarga v1.1, sama dengan urat marah |
 
 ### Aturan gaya render (Style Pass v2)
 
@@ -164,7 +165,7 @@ Aturan ini mengatur **cara menggambar**, bukan desain karakter. Acuan gayanya `r
 - **Kilap:** setiap balok **boleh** punya **satu** pita kilap tegas di sisi terang (kiri), berbentuk pita membulat. Pita kilap tidak menambah bentuk baru pada siluet.
 - **Bayangan kepala** jatuh ke bagian atas hoodie. **Bayangan elips di lantai** ada di bawah kaki dan tetap di lantai saat karakter bergerak.
 - **Dilarang:** titik bintang/sparkle, garis efek, tekstur, atau detail lain yang tidak ada di gambar master.
-  - **Pengecualian resmi (FxLayer, Style Pass v2):** efek ekspresi yang tertulis di §6, yaitu **satu tetes air mata** (Sedih) dan **simbol urat marah** (Marah). Efek lain tetap dilarang.
+  - **Pengecualian resmi (FxLayer, Style Pass v2):** efek ekspresi yang tertulis di §6, yaitu **satu tetes air mata** (Sedih), **simbol urat marah** (Marah), dan **tanda tanya merah** (Penasaran). Efek lain tetap dilarang.
 - **Kode warna final: perlu dikonfirmasi** dengan file master beresolusi lebih tinggi atau dengan kode warna resmi, kalau ada.
 
 ---
@@ -204,6 +205,7 @@ Gaya wajah resmi mengikuti gambar master: **mata oval putih besar dengan pupil h
 | **Kaget** | **Ditentukan** (Style Pass v2, keputusan desain): alis naik tinggi melengkung; mata membesar ±1.2×, pupil mengecil ke ≈0.12H; mulut oval "O" terbuka dengan bagian dalam gelap; FX: tidak ada |
 | **Marah** | **Ditentukan** (Style Pass v2, keputusan desain): alis turun tajam ke tengah (bentuk V); kelopak atas datar menutup sepertiga atas mata, pupil lurus; mulut gigi terkatup (persegi putih dengan garis tengah); FX: simbol urat marah merah di sudut atas dahi |
 | **Tekad** | **Ditentukan** (Style Pass v2, keputusan desain): alis sedikit turun ke tengah (lebih ringan dari Marah); mata sedikit menyipit (kelopak bawah naik), pupil lurus; mulut senyum miring ke satu sisi; FX: tidak ada |
+| **Penasaran** | **Ditentukan** (Desain Keluarga v1.1, `characters/ADIK.md` §5; **untuk sekarang hanya dipakai Adik**): satu alis naik (kanan gambar), satu turun miring; mata terbuka, pupil melirik ke atas samping ke arah alis yang naik; mulut kecil miring ke satu sisi; FX: tanda tanya merah di kanan atas kepala, dekat pita. Pose tangan di dagu bukan bagian ekspresi dan BELUM DITENTUKAN |
 
 Ekspresi lain di luar tabel ini **tidak boleh dikarang bebas**. Setiap ekspresi memakai komponen wajah yang sama (bentuk mata, pupil, alis, dan mulut dari master); hanya posisi, ukuran, atau lengkungannya yang diubah, ditambah kelopak dan efek yang tertulis di atas. Warna kelopak, bagian dalam mulut, gigi, dan efek ada di §3.
 
@@ -212,6 +214,7 @@ Ekspresi lain di luar tabel ini **tidak boleh dikarang bebas**. Setiap ekspresi 
 - **Air mata (Sedih):** di **mata kanan karakter** (sisi kiri gambar), di sudut bawah luar mata.
 - **Urat marah (Marah):** di **sudut kanan atas dahi** (sisi kanan gambar).
 - **Senyum miring (Tekad):** ujung senyum **naik ke sisi kanan gambar**.
+- **Penasaran:** alis yang naik, arah lirikan pupil, dan ujung mulut yang lebih tinggi semuanya di **sisi kanan gambar**. Tanda tanya di **kanan atas kepala**, dekat pita Adik.
 - **Alis Kaget tetap di bawah goggles.** Lensa goggles berada tepat di atas mata, jadi alis tidak boleh naik sampai tertutup atau menimpa goggles. Kesan kaget dibuat lewat **lengkung alis yang kuat** dan **mata yang membesar** (±1.2×).
 
 ### Kedip
@@ -246,3 +249,4 @@ Ekspresi lain di luar tabel ini **tidak boleh dikarang bebas**. Setiap ekspresi 
 10. *(Selesai, Style Pass v2)* Ekspresi sedih, kaget, marah, dan tekad (§6)
 11. Kode warna final (sampel sekarang dari gambar 124x150 yang terkompresi, termasuk cincin lensa abu-abu dan segmen strap goggles)
 12. Ukuran dan proporsi final (angka sekarang hasil ukur perkiraan dari gambar 124x150, kecuali angka Style Pass v2 yang merupakan keputusan desain)
+13. Pose tangan di dagu untuk Penasaran (Adik)

@@ -44,6 +44,7 @@ Kaki diukur **termasuk sepatu** (konvensi sistem, sama seperti Rexlox). Tinggi s
 | Kulit | token `PALETTE.skin` (`src/style/tokens.ts`), sama persis dengan kulit Rexlox | dari token | dari token |
 | Rambut | #7A4B2E | #5E3720 | #A8714A |
 | Kaos | #F5DEB8 | #DCC096 | #FFF1DA |
+| Alis | #5E3720 (= bayangan rambut), tebal 10. Konsep SVG menggambar alis dengan warna outline; itu kesalahan gambar konsep, jangan ditiru. | — | — |
 | Kerah kaos | #FFFFFF | — | — |
 | Celemek | #F98F5C | #DD7243 | #FDB48C |
 | Kantong celemek | #DD7243 | — | — |

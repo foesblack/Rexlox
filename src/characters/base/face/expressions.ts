@@ -16,9 +16,15 @@ import type { FaceSpec } from '../types';
  * toward the nose.
  */
 
-export type Expression = 'senang' | 'sedih' | 'kaget' | 'marah' | 'tekad';
+export type Expression = 'senang' | 'sedih' | 'kaget' | 'marah' | 'tekad' | 'penasaran';
 
+/** The five core expressions (bible §6), used by every character. */
 export const EXPRESSIONS: readonly Expression[] = ['senang', 'sedih', 'kaget', 'marah', 'tekad'];
+
+/** Extra expressions (bible §6): available to every character, used only by some for now (Penasaran: Adik). */
+export const EXTRA_EXPRESSIONS: readonly Expression[] = ['penasaran'];
+
+export const ALL_EXPRESSIONS: readonly Expression[] = [...EXPRESSIONS, ...EXTRA_EXPRESSIONS];
 
 export const EXPRESSION_LABELS: Record<Expression, string> = {
 	senang: 'Senang',
@@ -26,6 +32,7 @@ export const EXPRESSION_LABELS: Record<Expression, string> = {
 	kaget: 'Kaget',
 	marah: 'Marah',
 	tekad: 'Tekad',
+	penasaran: 'Penasaran',
 };
 
 /** Eye centers (x) from the master; character's right eye is on the image left. */
@@ -49,6 +56,8 @@ export type EyePose = {
 	pupilR: number;
 	pupilDx: number;
 	pupilDy: number;
+	/** Pupil shift in image x for BOTH eyes (not mirrored): + = toward the image right. */
+	pupilLookX: number;
 	/** Upper lid coverage from the top, 0..1 of the eye height. */
 	upperLid: number;
 	/** Upper lid slant, fraction of eye height: + = inner end lower. */
@@ -68,10 +77,13 @@ export type MouthPose =
 	/** Wide open laugh: upper teeth and tongue (family concept SVGs v1.1). `y` = top edge, `cx` = center. */
 	| { kind: 'grin'; cx: number; y: number; w: number; h: number };
 
-export type FxKind = 'none' | 'tear' | 'vein';
+export type FxKind = 'none' | 'tear' | 'vein' | 'question';
 
 export type FacePose = {
+	/** Brows, mirrored per eye. */
 	brow: BrowPose;
+	/** Optional separate brow for the image-right eye (asymmetric brows). Default: `brow`. */
+	browImageRight?: BrowPose;
 	eye: EyePose;
 	mouth: MouthPose;
 	fx: FxKind;
@@ -89,6 +101,7 @@ const SENANG: FacePose = {
 		pupilR: 22.5, // ≈0.18H diameter (bible §1)
 		pupilDx: 0,
 		pupilDy: 0,
+		pupilLookX: 0,
 		upperLid: 0,
 		upperLidTilt: 0,
 		upperLidCurve: 1,
@@ -137,6 +150,20 @@ export const FACE_POSES: FacePoses = {
 		eye: { ...SENANG.eye, lowerLid: 0.24 },
 		mouth: { kind: 'curve', x1: 290, y1: 300, cx: 338, cy: 318, x2: 377, y2: 287 },
 		fx: 'none',
+	},
+
+	/**
+	 * Penasaran (family design v1.1, ADIK.md §5): image-right brow raised and
+	 * arched, image-left brow lowered and slanted; eyes open, pupils glancing up
+	 * toward the raised brow; small mouth tilted up to the image right; red
+	 * question mark at the upper right of the head.
+	 */
+	penasaran: {
+		brow: { outerY: 186, innerY: 194, ctrlY: 190 },
+		browImageRight: { outerY: 172, innerY: 176, ctrlY: 160 },
+		eye: { ...SENANG.eye, pupilDy: -7, pupilLookX: 6 },
+		mouth: { kind: 'curve', x1: 312, y1: 306, cx: 330, cy: 313, x2: 352, y2: 297 },
+		fx: 'question',
 	},
 };
 
@@ -247,6 +274,8 @@ export type ResolvedFx = { fx: Exclude<FxKind, 'none'>; amount: number };
 
 export type ResolvedFace = {
 	brow: BrowPose;
+	/** Brow of the image-right eye (same as `brow` unless an expression makes them differ). */
+	browImageRight: BrowPose;
 	eye: EyePose;
 	mouths: ResolvedMouth[];
 	fx: ResolvedFx[];
@@ -306,7 +335,10 @@ export const resolveFace = (state: FaceState, poses: FacePoses = FACE_POSES): Re
 		if (b.fx !== 'none' && e > 0) fx.push({ fx: b.fx, amount: e });
 	}
 
-	return { brow: mixBrow(a.brow, b.brow, e), eye, mouths, fx };
+	const brow = mixBrow(a.brow, b.brow, e);
+	const browImageRight =
+		a.browImageRight || b.browImageRight ? mixBrow(a.browImageRight ?? a.brow, b.browImageRight ?? b.brow, e) : brow;
+	return { brow, browImageRight, eye, mouths, fx };
 };
 
 // Names kept from the Rexlox-only version.

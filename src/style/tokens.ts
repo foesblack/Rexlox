@@ -101,6 +101,17 @@ export const PALETTE = {
 	ayahShoes: { base: '#4A2E1C', shade: '#331F12' },
 	/** Stubble dots (drawn at 80%). */
 	ayahBeard: { base: '#B8860F', shade: '#B8860F' },
+	/** Ibu (IBU.md §3). Pants: same color as Ayah's (PALETTE.ayahPants). Brows: hair shade. */
+	ibuHair: { base: '#7A4B2E', shade: '#5E3720', highlight: '#A8714A' },
+	ibuShirt: { base: '#F5DEB8', shade: '#DCC096', highlight: '#FFF1DA' },
+	ibuApron: { base: '#F98F5C', shade: '#DD7243', highlight: '#FDB48C' },
+	ibuApronPocket: { base: '#DD7243', shade: '#DD7243' },
+	ibuShoes: { base: '#5C3A22', shade: '#3E2616' },
+	/** Adik (ADIK.md §3). Hair and brows: same as Ibu (PALETTE.ibuHair). */
+	adikRibbon: { base: '#F06BB4', shade: '#E0559E', highlight: '#F48CC6' },
+	adikShirt: { base: '#F46BBE', shade: '#D64B9F', highlight: '#FBA3D8' },
+	adikSkirt: { base: '#96479E', shade: '#74347B', highlight: '#B677BD' },
+	adikShoes: { base: '#F46BBE', shade: '#D64B9F' },
 } satisfies Record<string, Tone>;
 
 /** Soft ground shadow under the feet (not part of the character design). */

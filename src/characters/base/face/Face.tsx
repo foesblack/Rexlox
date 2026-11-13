@@ -28,9 +28,20 @@ const n = (v: number) => Number(v.toFixed(3));
 const innerSign = (cx: number) => (cx === EYE_CENTERS_X[0] ? 1 : -1);
 
 /** Thick brows (round caps), mirrored per eye. */
-export const Brows = ({ brow, color = INK, width = 13 }: { brow: BrowPose; color?: string; width?: number }) => (
+export const Brows = ({
+	brow: browImageLeft,
+	browImageRight = browImageLeft,
+	color = INK,
+	width = 13,
+}: {
+	brow: BrowPose;
+	browImageRight?: BrowPose;
+	color?: string;
+	width?: number;
+}) => (
 	<>
 		{EYE_CENTERS_X.map((cx) => {
+			const brow = cx === EYE_CENTERS_X[0] ? browImageLeft : browImageRight;
 			const left = innerSign(cx) > 0 ? brow.outerY : brow.innerY;
 			const right = innerSign(cx) > 0 ? brow.innerY : brow.outerY;
 			return (
@@ -190,7 +201,7 @@ const SmileEye = ({ cx, eye, lashes }: { cx: number; eye: EyePose; lashes: numbe
 /** One open eye: white oval, big round pupil with one white dot, optional lids, outline on top. */
 const OpenEye = ({ uid, cx, eye, lid }: { uid: string; cx: number; eye: EyePose; lid: Tone }) => {
 	const id = `${uid}-eye${cx}`;
-	const px = cx + innerSign(cx) * eye.pupilDx;
+	const px = cx + innerSign(cx) * eye.pupilDx + eye.pupilLookX;
 	const py = eye.cy + eye.pupilDy;
 	const s = eye.pupilR / 22.5;
 	const hasUpper = eye.upperLid > 0.001;
@@ -458,7 +469,23 @@ const Vein = () => (
 	</g>
 );
 
-const FX_CENTER = { tear: TEAR, vein: VEIN } as const;
+/** FX: red question mark at the upper right of the head, near Adik's ribbon (Penasaran). Same reds as the vein. */
+const QUESTION = { x: 486, y: 92 } as const;
+const QUESTION_HOOK = 'M-13 -12 Q-13 -30 1 -30 Q16 -30 16 -15 Q16 -4 2 2 L2 10';
+const QUESTION_DOT = { cx: 2, cy: 26 } as const;
+const Question = () => (
+	<g transform={`translate(${QUESTION.x} ${QUESTION.y})`} fill="none" strokeLinecap="round" strokeLinejoin="round">
+		<path d={QUESTION_HOOK} stroke={INK} strokeWidth={17} />
+		<circle cx={QUESTION_DOT.cx} cy={QUESTION_DOT.cy} r={9} fill={INK} />
+		<g transform="translate(1.5 1.5)">
+			<path d={QUESTION_HOOK} stroke={PALETTE.fxVein.shade} strokeWidth={9} />
+		</g>
+		<path d={QUESTION_HOOK} stroke={PALETTE.fxVein.base} strokeWidth={9} />
+		<circle cx={QUESTION_DOT.cx} cy={QUESTION_DOT.cy} r={4.5} fill={PALETTE.fxVein.base} />
+	</g>
+);
+
+const FX_CENTER = { tear: TEAR, vein: VEIN, question: QUESTION } as const;
 
 /** FX layer (bible §3 official exception): fades and pops in with its amount. */
 export const FxLayer = ({ uid, fx }: { uid: string; fx: ResolvedFx[] }) => (
@@ -472,7 +499,7 @@ export const FxLayer = ({ uid, fx }: { uid: string; fx: ResolvedFx[] }) => (
 					opacity={n(amount)}
 					transform={`translate(${c.x} ${c.y}) scale(${n(s)}) translate(${-c.x} ${-c.y})`}
 				>
-					{kind === 'tear' ? <Tear uid={uid} /> : <Vein />}
+					{kind === 'tear' ? <Tear uid={uid} /> : kind === 'vein' ? <Vein /> : <Question />}
 				</g>
 			);
 		})}
@@ -487,7 +514,7 @@ export const Face = ({ uid, face, spec, lid }: { uid: string; face: ResolvedFace
 	<>
 		{spec?.beard ? <Beard color={spec.beard.color} opacity={spec.beard.opacity} /> : null}
 		<Eyes uid={uid} eye={face.eye} lid={lid} lashes={spec?.eyelashes ?? 0} />
-		<Brows brow={face.brow} color={spec?.brow?.color} width={spec?.brow?.width} />
+		<Brows brow={face.brow} browImageRight={face.browImageRight} color={spec?.brow?.color} width={spec?.brow?.width} />
 		{spec?.glasses ? <Glasses glasses={spec.glasses} /> : null}
 		<Mouth uid={uid} mouths={face.mouths} />
 	</>

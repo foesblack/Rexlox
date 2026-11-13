@@ -6,6 +6,8 @@ import { RexloxRigPreview, RIG_PREVIEW_FRAMES } from './previews/RexloxRigPrevie
 import { EXPRESSION_PREVIEW_FRAMES, RexloxExpressionPreview } from './previews/RexloxExpressionPreview';
 import { DEMO_FRAMES, RexloxDemo } from './demo/RexloxDemo';
 import { AYAH_PREVIEW_FRAMES, AyahPreview } from './previews/AyahPreview';
+import { IBU_PREVIEW_FRAMES, IbuPreview } from './previews/IbuPreview';
+import { FAMILY_PREVIEW_FRAMES, FamilyPreview } from './previews/FamilyPreview';
 
 // Video format per CLAUDE.md: 1080x1920 (9:16), 30 fps.
 export const VIDEO_WIDTH = 1080;
@@ -50,6 +52,24 @@ export const RemotionRoot = () => {
 				height={VIDEO_HEIGHT}
 				fps={FPS}
 				durationInFrames={AYAH_PREVIEW_FRAMES}
+			/>
+			{/* Ibu next to Rexlox and Ayah at the same scale: front, idle, wave, walk, expressions (not an episode) */}
+			<Composition
+				id="IbuPreview"
+				component={IbuPreview}
+				width={VIDEO_WIDTH}
+				height={VIDEO_HEIGHT}
+				fps={FPS}
+				durationInFrames={IBU_PREVIEW_FRAMES}
+			/>
+			{/* Rexlox, Ayah, Ibu and Adik at the same scale: front, idle, wave, walk, expressions incl. Penasaran (not an episode) */}
+			<Composition
+				id="FamilyPreview"
+				component={FamilyPreview}
+				width={VIDEO_WIDTH}
+				height={VIDEO_HEIGHT}
+				fps={FPS}
+				durationInFrames={FAMILY_PREVIEW_FRAMES}
 			/>
 			{/* 6 s component demo: background, camera, nametag, stat card, captions from demo.srt (not an episode) */}
 			<Composition
