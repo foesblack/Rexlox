@@ -1,21 +1,26 @@
+import type { FaceSpec } from '../types';
+
 /**
- * Rexlox facial expressions (bible §6).
+ * Facial expressions of the R6 characters (REXLOX_CHARACTER_BIBLE.md §6).
  *
  * Only the expressions written in the bible exist here: Senang (master image)
  * and Sedih, Kaget, Marah, Tekad (Style Pass v2, design decisions).
+ * The base table below is Rexlox's. A character can override its Senang
+ * (smile eyes, signature mouth) and other expressions via FaceSpec; see
+ * buildFacePoses().
  *
  * Every expression is a set of numbers for the SAME face components
  * (brows, eyes with lids, mouth) plus an optional FX, so expressions can be
- * blended smoothly. Coordinates are viewBox units of the master component
+ * blended smoothly. Coordinates are viewBox units of the base body
  * (1H = head width = 250). The two eyes are mirrored: "inner" means the side
  * toward the nose.
  */
 
-export type RexloxExpression = 'senang' | 'sedih' | 'kaget' | 'marah' | 'tekad';
+export type Expression = 'senang' | 'sedih' | 'kaget' | 'marah' | 'tekad';
 
-export const REXLOX_EXPRESSIONS: readonly RexloxExpression[] = ['senang', 'sedih', 'kaget', 'marah', 'tekad'];
+export const EXPRESSIONS: readonly Expression[] = ['senang', 'sedih', 'kaget', 'marah', 'tekad'];
 
-export const REXLOX_EXPRESSION_LABELS: Record<RexloxExpression, string> = {
+export const EXPRESSION_LABELS: Record<Expression, string> = {
 	senang: 'Senang',
 	sedih: 'Sedih',
 	kaget: 'Kaget',
@@ -52,12 +57,16 @@ export type EyePose = {
 	upperLidCurve: number;
 	/** Lower lid coverage from the bottom, 0..1 of the eye height. */
 	lowerLid: number;
+	/** Smile eyes ("^ ^", closed arcs): 0 = open eye, 1 = smile arc. */
+	smile: number;
 };
 
 export type MouthPose =
 	| { kind: 'curve'; x1: number; y1: number; cx: number; cy: number; x2: number; y2: number }
 	| { kind: 'oval'; cx: number; cy: number; rx: number; ry: number }
-	| { kind: 'teeth'; x: number; y: number; w: number; h: number };
+	| { kind: 'teeth'; x: number; y: number; w: number; h: number }
+	/** Wide open laugh: upper teeth and tongue (family concept SVGs v1.1). `y` = top edge, `cx` = center. */
+	| { kind: 'grin'; cx: number; y: number; w: number; h: number };
 
 export type FxKind = 'none' | 'tear' | 'vein';
 
@@ -67,6 +76,8 @@ export type FacePose = {
 	mouth: MouthPose;
 	fx: FxKind;
 };
+
+export type FacePoses = Record<Expression, FacePose>;
 
 /** Senang: exact values of the master component (must stay pixel-identical). */
 const SENANG: FacePose = {
@@ -82,12 +93,14 @@ const SENANG: FacePose = {
 		upperLidTilt: 0,
 		upperLidCurve: 1,
 		lowerLid: 0,
+		smile: 0,
 	},
 	mouth: { kind: 'curve', x1: 287, y1: 292, cx: 331, cy: 330, x2: 375, y2: 292 },
 	fx: 'none',
 };
 
-export const FACE_POSES: Record<RexloxExpression, FacePose> = {
+/** Base expression table (Rexlox). */
+export const FACE_POSES: FacePoses = {
 	senang: SENANG,
 
 	/** Sedih: inner brow ends raised; upper lid slightly down; pupils a bit down; mouth curved down; one tear. */
@@ -128,19 +141,43 @@ export const FACE_POSES: Record<RexloxExpression, FacePose> = {
 };
 
 /**
+ * Expression table for one character: the base table plus the character's
+ * Senang variant (smile eyes, signature mouth) and other overrides.
+ * Returns the base table itself when nothing is overridden.
+ */
+export const buildFacePoses = (face: FaceSpec | undefined): FacePoses => {
+	if (!face || (!face.senang && !face.expressions)) return FACE_POSES;
+	const out: FacePoses = { ...FACE_POSES };
+	if (face.expressions) {
+		(Object.keys(face.expressions) as Expression[]).forEach((k) => {
+			out[k] = { ...out[k], ...face.expressions![k] };
+		});
+	}
+	if (face.senang) {
+		const s = out.senang;
+		out.senang = {
+			...s,
+			eye: face.senang.eyes === 'smile' ? { ...s.eye, smile: 1 } : s.eye,
+			mouth: face.senang.mouth ?? s.mouth,
+		};
+	}
+	return out;
+};
+
+/**
  * Face state for rendering and rig use: a blend from one expression to another
  * plus a blink amount (0 = open, 1 = closed; half blinks are allowed).
  */
-export type RexloxFaceState = {
-	from: RexloxExpression;
-	to: RexloxExpression;
+export type FaceState = {
+	from: Expression;
+	to: Expression;
 	/** 0 = fully `from`, 1 = fully `to`. */
 	progress: number;
 	/** Extra lid closure on top of the expression, 0..1. */
 	blink: number;
 };
 
-export const staticFace = (expression: RexloxExpression): RexloxFaceState => ({
+export const staticFace = (expression: Expression): FaceState => ({
 	from: expression,
 	to: expression,
 	progress: 1,
@@ -169,11 +206,11 @@ export const expressionChange = ({
 }: {
 	frame: number;
 	at: number;
-	from: RexloxExpression;
-	to: RexloxExpression;
+	from: Expression;
+	to: Expression;
 	durationInFrames?: number;
 	blink?: boolean;
-}): RexloxFaceState => {
+}): FaceState => {
 	const progress = clamp01((frame - at) / durationInFrames);
 	return { from, to, progress, blink: blink ? Math.sin(Math.PI * progress) : 0 };
 };
@@ -186,7 +223,7 @@ export const blinkPulse = (frame: number, at: number, durationInFrames = 6, dept
 };
 
 /** Adds a blink amount to a face state (keeps the stronger closure). */
-export const withBlink = (state: RexloxFaceState, blink: number): RexloxFaceState => ({
+export const withBlink = (state: FaceState, blink: number): FaceState => ({
 	...state,
 	blink: Math.max(state.blink, clamp01(blink)),
 });
@@ -216,13 +253,15 @@ export type ResolvedFace = {
 };
 
 /** Turns a face state into concrete geometry for the face components. */
-export const resolveFace = (state: RexloxFaceState): ResolvedFace => {
-	const a = FACE_POSES[state.from];
-	const b = FACE_POSES[state.to];
+export const resolveFace = (state: FaceState, poses: FacePoses = FACE_POSES): ResolvedFace => {
+	const a = poses[state.from];
+	const b = poses[state.to];
 	const p = clamp01(state.progress);
 	const e = smoothstep(0, 1, p);
 
 	const eye = mixEye(a.eye, b.eye, e);
+	// Smile eyes swap around the middle of the change, while the eyes are shut.
+	if (a.eye.smile !== b.eye.smile) eye.smile = lerp(a.eye.smile, b.eye.smile, smoothstep(0.4, 0.6, p));
 	// Blink: the upper lid closes over the expression's own lid; the edge becomes round.
 	const blink = clamp01(state.blink);
 	if (blink > 0) {
@@ -269,3 +308,9 @@ export const resolveFace = (state: RexloxFaceState): ResolvedFace => {
 
 	return { brow: mixBrow(a.brow, b.brow, e), eye, mouths, fx };
 };
+
+// Names kept from the Rexlox-only version.
+export type RexloxExpression = Expression;
+export type RexloxFaceState = FaceState;
+export const REXLOX_EXPRESSIONS = EXPRESSIONS;
+export const REXLOX_EXPRESSION_LABELS = EXPRESSION_LABELS;

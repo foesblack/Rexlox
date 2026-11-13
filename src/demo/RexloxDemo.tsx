@@ -1,6 +1,6 @@
 import { AbsoluteFill, useCurrentFrame, useVideoConfig } from 'remotion';
 import { Rexlox } from '../characters/Rexlox';
-import { blinkPulse, expressionChange, staticFace, withBlink } from '../characters/face/expressions';
+import { blinkPulse, expressionChange, staticFace, withBlink } from '../characters/base/face/expressions';
 import { REXLOX_ANIMATIONS, poseToPartTransforms } from '../characters/rexloxPoses';
 import { Background } from '../components/Background';
 import { Camera } from '../components/Camera';

@@ -79,6 +79,10 @@ export const PALETTE = {
 	mouthInside: { base: '#3A1424', shade: '#3A1424' },
 	/** Clenched teeth (Marah). Style Pass v2, design decision. */
 	teeth: { base: '#FFFFFF', shade: '#CDD5E0' },
+	/** Inside of the wide laugh mouth ('grin', signature Senang). From the family concept SVGs v1.1. */
+	grinInside: { base: '#5B1F2E', shade: '#5B1F2E' },
+	/** Tongue in the wide laugh mouth. From the family concept SVGs v1.1. */
+	tongue: { base: '#F27A8A', shade: '#F27A8A' },
 	/** FX: one tear drop (Sedih). Style Pass v2, design decision. */
 	fxTear: { base: '#9BE3F7', shade: '#52BCE3', highlight: '#FFFFFF' },
 	/** FX: anger vein symbol (Marah). Style Pass v2, design decision. */

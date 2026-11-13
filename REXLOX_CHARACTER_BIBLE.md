@@ -225,7 +225,7 @@ Ekspresi lain di luar tabel ini **tidak boleh dikarang bebas**. Setiap ekspresi 
 ## 7. Konsistensi per Episode
 
 - Gunakan **satu komponen SVG master** untuk Rexlox yang dipakai ulang di semua episode, dibuat berdasarkan gambar master. Jangan menggambar ulang karakter per episode.
-  - Komponen master: [`src/characters/Rexlox.tsx`](src/characters/Rexlox.tsx) (tampak depan, pose master). Ekspresi §6 dipilih lewat prop `expression` (wajah: [`src/characters/face/`](src/characters/face/)).
+  - Komponen master: [`src/characters/Rexlox.tsx`](src/characters/Rexlox.tsx) (tampak depan, pose master). Ekspresi §6 dipilih lewat prop `expression` (wajah: [`src/characters/base/face/`](src/characters/base/face/)). Data desainnya ada di preset [`src/characters/presets/rexlox.ts`](src/characters/presets/rexlox.ts), digambar oleh badan R6 bersama ([`CHARACTER_SYSTEM.md`](CHARACTER_SYSTEM.md)).
 - Variasi yang diizinkan: pose, ekspresi yang sudah ditentukan, skala, dan rotasi anggota tubuh untuk animasi.
 - Variasi yang **tidak diizinkan**: mengganti warna, mengganti bentuk rambut, melepas goggles, mengganti hoodie/logo, mengubah proporsi, atau menambah aksesori permanen.
 - Properti/kostum sementara yang diminta naskah boleh ditambahkan sebagai **lapisan terpisah**, dan desain dasar di bawahnya tetap utuh.

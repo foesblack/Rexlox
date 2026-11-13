@@ -8,7 +8,7 @@ import {
 	staticFace,
 	withBlink,
 	type RexloxFaceState,
-} from '../characters/face/expressions';
+} from '../characters/base/face/expressions';
 
 /** Frames per expression in the preview. */
 const SEGMENT_FRAMES = 50;
