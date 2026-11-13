@@ -56,3 +56,7 @@ Jangan menganggap naskah + SRT cukup untuk menentukan model, blocking, ekspresi 
 6. Baru setelah smoke scene lolos, uji satu shot 3–5 detik. Film penuh di luar tahap ini.
 
 Aset berat dan render jangan dimasukkan ke git tanpa kebijakan LFS/penyimpanan.
+
+## Rexlox 3D v1 (desain disetujui pemilik)
+Model bervolume + rig satu armature: lihat [docs/DESIGN-3D-V1.md](docs/DESIGN-3D-V1.md)
+(builder `blender/build_rexlox_v1.py`, cek `blender/check_rexlox_v1.py`, spesifikasi `rexlox_v1.py`).
