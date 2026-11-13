@@ -88,6 +88,19 @@ export const PALETTE = {
 	/** FX: anger vein symbol (Marah). Style Pass v2, design decision. */
 	fxVein: { base: '#E5384B', shade: '#B3203A' },
 	ink: { base: '#0F121C', shade: '#0F121C' },
+
+	/* ===== Family design v1.1 (characters/*.md §3) ===== */
+	/** Ayah (AYAH.md §3). */
+	ayahHair: { base: '#1E1A26', shade: '#0E0B12', highlight: '#4A4258' },
+	ayahShirt: { base: '#18A04E', shade: '#0F7A39', highlight: '#5FCB85' },
+	/** Plaid lines: base = dark band (drawn at 50%), highlight = thin light line. */
+	ayahPlaid: { base: '#0F7A39', shade: '#0F7A39', highlight: '#9BE0B3' },
+	/** Collar and chest pocket. */
+	ayahCollar: { base: '#14904A', shade: '#14904A' },
+	ayahPants: { base: '#8C5530', shade: '#6B3E22', highlight: '#B07A50' },
+	ayahShoes: { base: '#4A2E1C', shade: '#331F12' },
+	/** Stubble dots (drawn at 80%). */
+	ayahBeard: { base: '#B8860F', shade: '#B8860F' },
 } satisfies Record<string, Tone>;
 
 /** Soft ground shadow under the feet (not part of the character design). */

@@ -97,8 +97,6 @@ export const Torso = ({ uid, L, top }: { uid: string; L: BodyLayout; top: TopSpe
 			<Layered id={`${uid}-torso`} base={top.tone.base} shape={<rect x={T.x} y={T.y} width={T.w} height={T.h} rx={RADIUS.torso} />}>
 				{/* Cel shadow on the right side */}
 				<rect x={L.torsoRight - 44} y={T.y - 12} width={56} height={T.h + 24} fill={top.tone.shade} />
-				{/* Shine band on the lit (left) side */}
-				<rect x={T.x + 9} y={T.y + 26} width={16} height={136 * L.torsoScale.h} rx={8} fill={top.tone.highlight} />
 				{/* Shadow cast by the head onto the top */}
 				<ellipse cx={L.cx} cy={T.y + 2} rx={T.w / 2} ry={40} fill={top.tone.shade} />
 				{top.inner && top.inner.length > 0 ? (
@@ -106,6 +104,8 @@ export const Torso = ({ uid, L, top }: { uid: string; L: BodyLayout; top: TopSpe
 						<Decals uid={`${uid}-ti`} decals={top.inner} keepStroke={!!ref} />
 					</InReference>
 				) : null}
+				{/* Shine band on the lit (left) side, above patterns (bible §3) */}
+				<rect x={T.x + 9} y={T.y + 26} width={16} height={136 * L.torsoScale.h} rx={8} fill={top.tone.highlight} />
 			</Layered>
 			{top.outer && top.outer.length > 0 ? (
 				<InReference transform={ref}>

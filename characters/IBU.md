@@ -32,14 +32,16 @@ Sama dengan Rexlox Style Pass v2.
 | Sanggul | diameter ≈0.35H | — |
 | Torso | ≈1.04H (260) | ≈0.95H (238) |
 | Lengan (termasuk tangan) | ≈0.44H (110) | ≈0.98H (245); lengan kaos 118 |
-| Kaki (masing-masing) | ≈0.52H (130) | ≈0.67H (168) |
-| Sepatu | ≈0.52H | ≈0.17H (42) |
+| Kaki (masing-masing, termasuk sepatu) | ≈0.52H (130) | ≈0.67H (168) |
+| Sepatu (bagian dari kaki) | lebar kaki − 8 (122) | ≈0.17H (42), termasuk dalam tinggi kaki |
+
+Kaki diukur **termasuk sepatu** (konvensi sistem, sama seperti Rexlox). Tinggi sepatu adalah bagian dari panjang kaki, bukan tambahan. Lebar sepatu = lebar kaki − 8 (konvensi sistem). Celemek menutupi sekitar 45% dari panjang kaki ini.
 
 ## §3 Palet
 
 | Elemen | Dasar | Bayangan | Kilap |
 |---|---|---|---|
-| Kulit | #F7CB2D | #E0A91B | #FCE68C |
+| Kulit | token `PALETTE.skin` (`src/style/tokens.ts`), sama persis dengan kulit Rexlox | dari token | dari token |
 | Rambut | #7A4B2E | #5E3720 | #A8714A |
 | Kaos | #F5DEB8 | #DCC096 | #FFF1DA |
 | Kerah kaos | #FFFFFF | — | — |

@@ -32,9 +32,11 @@ Sama dengan Rexlox Style Pass v2.
 | Sanggul | diameter ≈0.37H | — |
 | Torso | ≈1.04H (260) | ≈0.95H (238) |
 | Lengan (termasuk tangan) | ≈0.44H (110) | ≈0.98H (245) |
-| Kaki (masing-masing) | ≈0.52H (130) | ≈0.67H (168) |
+| Kaki (masing-masing, termasuk sepatu) | ≈0.52H (130) | ≈0.67H (168) |
 | Rok | ≈1.04H di atas, ≈1.14H di bawah | ≈0.42H |
-| Sepatu | ≈0.52H | ≈0.17H (42) |
+| Sepatu (bagian dari kaki) | lebar kaki − 8 (122) | ≈0.17H (42), termasuk dalam tinggi kaki |
+
+Kaki diukur **termasuk sepatu** (konvensi sistem, sama seperti Rexlox). Tinggi sepatu adalah bagian dari panjang kaki, bukan tambahan. Lebar sepatu = lebar kaki − 8 (konvensi sistem). Rok menutupi persentase yang sama dari panjang kaki ini.
 
 ## §3 Palet
 

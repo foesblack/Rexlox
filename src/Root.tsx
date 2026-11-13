@@ -5,6 +5,7 @@ import { RexloxPreview } from './previews/RexloxPreview';
 import { RexloxRigPreview, RIG_PREVIEW_FRAMES } from './previews/RexloxRigPreview';
 import { EXPRESSION_PREVIEW_FRAMES, RexloxExpressionPreview } from './previews/RexloxExpressionPreview';
 import { DEMO_FRAMES, RexloxDemo } from './demo/RexloxDemo';
+import { AYAH_PREVIEW_FRAMES, AyahPreview } from './previews/AyahPreview';
 
 // Video format per CLAUDE.md: 1080x1920 (9:16), 30 fps.
 export const VIDEO_WIDTH = 1080;
@@ -40,6 +41,15 @@ export const RemotionRoot = () => {
 				height={VIDEO_HEIGHT}
 				fps={FPS}
 				durationInFrames={EXPRESSION_PREVIEW_FRAMES}
+			/>
+			{/* Ayah next to Rexlox at the same scale: front, idle, wave, walk, expressions (not an episode) */}
+			<Composition
+				id="AyahPreview"
+				component={AyahPreview}
+				width={VIDEO_WIDTH}
+				height={VIDEO_HEIGHT}
+				fps={FPS}
+				durationInFrames={AYAH_PREVIEW_FRAMES}
 			/>
 			{/* 6 s component demo: background, camera, nametag, stat card, captions from demo.srt (not an episode) */}
 			<Composition

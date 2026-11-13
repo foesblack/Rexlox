@@ -29,8 +29,10 @@ Kepala sama besar dengan Rexlox, badan lebih kecil.
 | Kepala | 1.00H | ≈0.98H |
 | Torso | ≈0.92H (230) | ≈0.72H (180) |
 | Lengan (termasuk tangan) | ≈0.38H (96) | ≈0.76H (190); lengan kaos 76 |
-| Kaki (masing-masing) | ≈0.46H (115) | ≈0.47H (118) |
-| Sepatu | ≈0.46H | ≈0.15H (38) |
+| Kaki (masing-masing, termasuk sepatu) | ≈0.46H (115) | ≈0.61H (152) |
+| Sepatu (bagian dari kaki) | lebar kaki − 8 (107) | ≈0.15H (38), termasuk dalam tinggi kaki |
+
+Kaki diukur **termasuk sepatu** (konvensi sistem, sama seperti Rexlox). Tinggi sepatu adalah bagian dari panjang kaki, bukan tambahan. Lebar sepatu = lebar kaki − 8 (konvensi sistem). Rok menutupi sekitar 50% dari panjang kaki ini.
 
 - Tinggi total ≈ 2.3H (Rexlox ≈ 2.95H). Puncak kepala Adik kira-kira setinggi mata Rexlox.
 
@@ -38,7 +40,7 @@ Kepala sama besar dengan Rexlox, badan lebih kecil.
 
 | Elemen | Dasar | Bayangan | Kilap |
 |---|---|---|---|
-| Kulit | #F7CB2D | #E0A91B | #FCE68C |
+| Kulit | token `PALETTE.skin` (`src/style/tokens.ts`), sama persis dengan kulit Rexlox | dari token | dari token |
 | Rambut | #7A4B2E | #5E3720 | #A8714A |
 | Pita dan ikat rambut | #F06BB4 | #E0559E | #F48CC6 (simpul) |
 | Kaos | #F46BBE | #D64B9F | #FBA3D8 |

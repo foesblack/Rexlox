@@ -18,7 +18,8 @@
   - **Kacamata kotak berbingkai hitam tebal** dengan sudut membulat, lensa hampir bening, tangkai sampai tepi kepala.
   - **Brewok tipis**: titik-titik kecil kuning tua di rahang dan dagu, tidak menutupi mulut.
   - Tanpa kumis.
-- **Pakaian atas:** kemeja kotak-kotak hijau **lengan pendek**, kerah hijau tua, deretan 4 kancing putih di tengah, saku dada berujung runcing di sisi kanan gambar.
+- **Pakaian atas:** kemeja kotak-kotak hijau **lengan pendek**, kerah hijau tua, saku dada berujung runcing di sisi kanan gambar.
+  - **Garis kancing:** garis vertikal di tengah, dari bawah kerah sampai bawah kemeja. **4 kancing putih** di sebelah kanan garis (sisi kanan gambar).
 - **Lengan:** lengan kemeja hijau sekitar 45% panjang lengan, sisanya kulit kuning.
 - **Celana:** panjang, cokelat.
 - **Sepatu:** cokelat tua.
@@ -31,14 +32,16 @@ Ayah sedikit lebih besar dari Rexlox.
 | Kepala | 1.00H | ≈0.98H |
 | Torso | ≈1.09H (272) | ≈1.01H (252) |
 | Lengan (termasuk tangan) | ≈0.46H (114) | ≈1.00H (250); lengan kemeja 110 |
-| Kaki (masing-masing) | ≈0.54H (136) | ≈0.72H (180) |
-| Sepatu | ≈0.54H | ≈0.17H (42) |
+| Kaki (masing-masing, termasuk sepatu) | ≈0.54H (136) | ≈0.87H (218) |
+| Sepatu (bagian dari kaki) | lebar kaki − 8 (128) | ≈0.17H (42), termasuk dalam tinggi kaki |
+
+Kaki diukur **termasuk sepatu** (konvensi sistem, sama seperti Rexlox). Tinggi sepatu adalah bagian dari panjang kaki, bukan tambahan. Lebar sepatu = lebar kaki − 8 (konvensi sistem).
 
 ## §3 Palet
 
 | Elemen | Dasar | Bayangan | Kilap |
 |---|---|---|---|
-| Kulit | #F7CB2D | #E0A91B | #FCE68C |
+| Kulit | token `PALETTE.skin` (`src/style/tokens.ts`), sama persis dengan kulit Rexlox | dari token | dari token |
 | Brewok | #B8860F (80%) | — | — |
 | Rambut | #1E1A26 | #0E0B12 | #4A4258 |
 | Bingkai kacamata | outline | — | — |

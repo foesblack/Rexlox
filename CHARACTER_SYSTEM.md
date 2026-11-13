@@ -78,7 +78,7 @@ Untuk pose manual: `const rig = createRig(NAMA); rig.poseToPartTransforms(pose)`
 |---|---|---|
 | `torso` `{ w, h }` | 260 × 238 | Ayah `{ w: 272/260, h: 252/238 }`, Adik `{ w: 230/260, h: 180/238 }` |
 | `arm` `{ w, h }` | 110 × 250 (termasuk tangan) | Adik `{ w: 96/110, h: 190/250 }` |
-| `leg` `{ w, h }` | lebar = torso/2, tinggi terlihat 168 | Ayah `{ h: 180/168 }` |
+| `leg` `{ w, h }` | lebar = torso/2, tinggi terlihat 168 (termasuk sepatu) | Ayah `{ h: 218/168 }`, Adik `{ h: 152/168 }` |
 | `shoe` `{ w, h }` | lebar = kaki − 8, tinggi 42 | Adik `{ h: 38/42 }` |
 
 Angka tunggal (`arm: 0.9`) mengubah lebar dan tinggi sekaligus.
