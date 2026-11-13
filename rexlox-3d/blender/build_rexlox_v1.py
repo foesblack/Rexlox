@@ -20,7 +20,7 @@ from pipeline import ROOT, load_registry  # noqa: E402
 
 BUILD = ROOT / "build"
 STATUS = "REXLOX 3D v1 (owner-approved design, rexlox-3d only); depths are revisable v1 values"
-VIEWS = ("front", "threequarter")
+VIEWS = ("front", "threequarter", "side", "back")  # side/back: owner-approved v1 studies
 
 
 def parse_cli(argv):
@@ -309,23 +309,88 @@ def build(out, views, samples):
     part_of = {"head": "Head", "torso": "Torso", "arm.R": "Arms", "arm.L": "Arms", "leg.R": "Legs", "leg.L": "Legs"}
     for name, (bone, color, x0, x1, y0, y1, z0, z1, bev) in V.BOX_PARTS.items():
         part = "Hair" if name.startswith("Hair") else part_of[bone]
-        rounded_box(name, bone, color, x0, x1, y0, y1, z0, z1, bev, part)
+        seg = V.HEAD_BEVEL_SEGMENTS if name == "Head" else 3
+        rounded_box(name, bone, color, x0, x1, y0, y1, z0, z1, bev, part, seg=seg)
 
-    # ---------- hair loft (front silhouette = 2D preset polygon) ----------
-    from_rings("Hair", V.hair_sections(), True, "hair", "head", "Hair")
+    def mesh_from(name, verts, faces, color, bone, part, smooth=False):
+        pts = [Vector(p) for p in verts]
+        center = sum(pts, Vector()) / len(pts)
+        bm = bmesh.new()
+        vs = [bm.verts.new(p - center) for p in pts]
+        for f in faces:
+            bm.faces.new([vs[i] for i in f])
+        bm.normal_update()
+        obj = finish(name, bm, center, color, bone, part, smooth_bevel=False)
+        if smooth:
+            for poly in obj.data.polygons:
+                poly.use_smooth = True
+        return obj
 
-    # ---------- goggles ----------
+    # ---------- hair v1.1: cap + individual faceted spikes (front = 2D preset polygon) ----------
+    from_rings("HairCap", V.cap_sections(), True, "hair", "head", "Hair")
+    for i, spike in enumerate(V.FRONT_SPIKES, 1):
+        from_rings(f"HairSpike.F{i}", V.front_spike_sections(spike), True, "hair", "head", "Hair")
+    pyramid = [(3, 2, 1, 0), (0, 1, 4), (1, 2, 4), (2, 3, 4), (3, 0, 4)]
+    for i, (corners, apex) in enumerate(V.back_row_spikes(), 1):
+        mesh_from(f"HairSpike.B{i}", corners + [apex], pyramid, "hair", "head", "Hair")
+    bp = V.HAIR_V11["back_panel"]
+    outline = V.back_panel_outline()
+    from_rings("HairBack", [[(x, bp["y0"], z) for x, z in outline], [(x, bp["y1"], z) for x, z in outline]],
+               True, "hair", "head", "Hair")
+    for i, (corners, apex) in enumerate(V.back_down_spikes(), 1):
+        mesh_from(f"HairSpike.C{i}", corners + [apex], pyramid, "hair", "head", "Hair")
+
+    # ---------- goggles v1.1: strap ring, cup + torus rim, convex lens ----------
     s = V.STRAP
     ring("GoggleStrap", "head", "goggleStrap", s["cx"], s["cy"], s["hx"], s["hy"], s["r"], s["t"],
          s["z0"], s["z1"], "Goggles")
-    g = V.GOGGLES
+    g, g2 = V.GOGGLES, V.GOGGLES_V11
+
+    def torus(name, cx, cz, y, R, r, nu=40, nv=12):
+        verts, faces = [], []
+        for i in range(nu):
+            a = 2 * math.pi * i / nu
+            radial = Vector((math.cos(a), 0, math.sin(a)))
+            for j in range(nv):
+                b = 2 * math.pi * j / nv
+                p = Vector((cx, y, cz)) + radial * (R + r * math.cos(b)) + Vector((0, r * math.sin(b), 0))
+                verts.append(p)
+        for i in range(nu):
+            for j in range(nv):
+                a, b = i * nv + j, i * nv + (j + 1) % nv
+                c, d = ((i + 1) % nu) * nv + (j + 1) % nv, ((i + 1) % nu) * nv + j
+                faces.append((a, b, c, d))
+        return mesh_from(name, verts, faces, "goggleRim", "head", "Goggles", smooth=True)
+
+    def dome(name, cx, cz, base_y, r, sag, n=32, rings=6):
+        rs = (r * r + sag * sag) / (2 * sag)          # sphere radius of the cap
+        cy = base_y - sag + rs                         # sphere center (behind the lens)
+        phi_max = math.asin(r / rs)
+        verts = [(cx, cy - rs, cz)]                    # apex (toward -Y, the camera)
+        for k in range(1, rings + 1):
+            phi = phi_max * k / rings
+            for i in range(n):
+                a = 2 * math.pi * i / n
+                verts.append((cx + rs * math.sin(phi) * math.cos(a), cy - rs * math.cos(phi),
+                              cz + rs * math.sin(phi) * math.sin(a)))
+        faces = [(0, 1 + i, 1 + (i + 1) % n) for i in range(n)]
+        for k in range(rings - 1):
+            o0, o1 = 1 + k * n, 1 + (k + 1) * n
+            faces += [(o0 + i, o1 + i, o1 + (i + 1) % n, o0 + (i + 1) % n) for i in range(n)]
+        last = 1 + (rings - 1) * n
+        faces.append(tuple(last + i for i in reversed(range(n))))   # flat back
+        obj = mesh_from(name, verts, faces, "goggleLens", "head", "Goggles", smooth=True)
+        return obj, (cy, rs)
+
     for side, cx in zip(("R", "L"), g["cx"]):
-        ring(f"GoggleRim.{side}", "head", "goggleRim", cx, g["z"], g["lens_r"], g["lens_r"], g["lens_r"],
-             g["rim_r"] - g["lens_r"], g["rim_y0"], g["rim_y1"], "Goggles", axis="Y", n=8)
-        disc(f"GoggleLens.{side}", "head", "goggleLens", cx, g["z"], g["lens_r"] + 0.004, g["lens_r"] + 0.004,
-             g["lens_front"], g["lens_t"], "Goggles")
-        disc(f"LensHighlight.{side}", "head", "lensHighlight", cx - 7 / V.UNITS, g["z"] + 8 / V.UNITS,
-             8 / V.UNITS, 5 / V.UNITS, g["lens_front"] - 0.002, 0.002, "Goggles", n=16)
+        ring(f"GoggleCup.{side}", "head", "goggleRim", cx, g["z"], g2["lens_r"], g2["lens_r"], g2["lens_r"],
+             g["rim_r"] - g2["lens_r"], g2["cup_y0"], g2["cup_y1"], "Goggles", axis="Y", n=8)
+        torus(f"GoggleRim.{side}", cx, g["z"], g2["torus_y"], g2["torus_major"], g2["torus_minor"])
+        _, (sph_y, sph_r) = dome(f"GoggleLens.{side}", cx, g["z"], g2["lens_base_y"], g2["lens_r"], g2["lens_sag"])
+        hx, hz = -7 / V.UNITS, 8 / V.UNITS
+        surf_y = sph_y - math.sqrt(sph_r ** 2 - hx * hx - hz * hz)
+        disc(f"LensHighlight.{side}", "head", "lensHighlight", cx + hx, g["z"] + hz,
+             8 / V.UNITS, 5 / V.UNITS, surf_y - 0.0015, 0.0015, "Goggles", n=16)
 
     # ---------- torso front details ----------
     tf = V.TORSO_FRONT
@@ -471,7 +536,8 @@ def build(out, views, samples):
         group("Stage").objects.link(lo)
 
     cams = {}
-    for name, (az, height, dist) in {"front": (0.0, 1.5, 9.5), "threequarter": (40.0, 2.3, 9.5)}.items():
+    for name, (az, height, dist) in {"front": (0.0, 1.5, 9.5), "threequarter": (40.0, 2.3, 9.5),
+                                     "side": (90.0, 1.8, 9.5), "back": (180.0, 2.0, 9.5)}.items():
         cd = bpy.data.cameras.new(f"Cam_{name}")
         cd.lens = 80
         co = bpy.data.objects.new(f"Cam_{name}", cd)

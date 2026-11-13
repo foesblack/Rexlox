@@ -132,15 +132,48 @@ sl, sh = bbox("Sleeve.R")
 check("arm_width", abs((sh.x - sl.x) - lay["armWidth"] / u) < TOL)
 pl, ph = bbox("Pants.R")
 check("leg_width", abs((ph.x - pl.x) - lay["torsoWidth"] / u / 2) < TOL + 0.002)
-top = max(bbox(n)[1].z for n in ("Hair", "Head"))
+hair = [o.name for o in bpy.data.objects if o.get("rexlox_part") == "Hair"]
+hair_boxes = [bbox(n) for n in hair]
+hl = Vector((min(b[0].x for b in hair_boxes), min(b[0].y for b in hair_boxes), min(b[0].z for b in hair_boxes)))
+hh = Vector((max(b[1].x for b in hair_boxes), max(b[1].y for b in hair_boxes), max(b[1].z for b in hair_boxes)))
+top = max(hh.z, bbox("Head")[1].z)
 bottom = min(bbox(n)[0].z for n in ("Sole.R", "Sole.L"))
 check("total_height", abs(top - V.Z(10)) < TOL and abs(bottom) < 1e-4,
       {"top": round(top, 4), "bottom": round(bottom, 4), "bible_total": p["fromBible"]["totalHeightH"]})
-hl, hh = bbox("Hair")
 poly = V.hair_polygon()
+cap_lo, cap_hi = bbox("HairCap")
 check("hair_front_silhouette_z", abs(hh.z - V.Z(min(y for _, y in poly))) < TOL
-      and abs(hl.z - V.Z(max(y for _, y in poly))) < TOL)
-check("hair_has_depth", (hh.y - hl.y) > 0.9, round(hh.y - hl.y, 3))
+      and abs(cap_lo.z - V.Z(max(y for _, y in poly))) < TOL)
+check("hair_has_depth", (hh.y - hl.y) > 1.0, round(hh.y - hl.y, 3))
+check("hair_parts", len(hair) == 1 + len(V.FRONT_SPIKES) + len(V.back_row_spikes()) + 1 + len(V.back_down_spikes()),
+      len(hair))
+
+
+def front_points(name):
+    """World-space vertices of a mesh lying on the hair front plane."""
+    dg = bpy.context.evaluated_depsgraph_get()
+    o = bpy.data.objects[name].evaluated_get(dg)
+    fy = V.HAIR_V11["front_y"]
+    return [o.matrix_world @ v.co for v in o.data.vertices if abs((o.matrix_world @ v.co).y - fy) < 1e-4]
+
+
+tip_err = 0.0
+for i, (_, (tx, ty), _) in enumerate(V.FRONT_SPIKES, 1):
+    pts = front_points(f"HairSpike.F{i}")
+    tip = max(pts, key=lambda q: q.z)
+    tip_err = max(tip_err, abs(tip.z - V.Z(ty)), abs(tip.x - min(max(V.X(tx), V.HAIR["x_min"]), V.HAIR["x_max"])))
+check("front_spike_tips_match_2d", tip_err < 1e-4, round(tip_err, 6))
+back_tips = [bbox(f"HairSpike.C{i}")[1].y for i in range(1, len(V.back_down_spikes()) + 1)]
+check("back_spikes_behind_head", min(back_tips) > V.BOX_PARTS["Head"][5] + 0.1, round(min(back_tips), 3))
+rim_lo, rim_hi = bbox("GoggleRim.R")
+lens_lo, _ = bbox("GoggleLens.R")
+check("goggle_rim_matches_2d", abs((rim_hi.x - rim_lo.x) / 2 - V.GOGGLES["rim_r"]) < 0.002,
+      round((rim_hi.x - rim_lo.x) / 2, 4))
+check("goggle_lens_recessed_and_deep", lens_lo.y > rim_lo.y + 0.01
+      and (V.GOGGLES_V11["cup_y0"] - rim_lo.y) > 0.06, [round(lens_lo.y, 3), round(rim_lo.y, 3)])
+head_v = len(bpy.data.objects["Head"].data.vertices)
+torso_v = len(bpy.data.objects["Torso"].data.vertices)  # 3 bevel segments
+check("head_bevel_finer_than_body", head_v > torso_v, [head_v, torso_v])
 
 # ---------- rig transforms ----------
 reset()
@@ -153,7 +186,7 @@ check("fk_arm_moves_rigidly", (h1 - h0).length > 0.5 and abs((h1 - shoulder).len
       {"before": [round(v, 3) for v in h0], "after": [round(v, 3) for v in h1]})
 
 reset()
-rel_before = {n: mw("Head").inverted() @ mw(n) for n in ("Hair", "GoggleStrap", "GoggleLens.R", "senang.EyeWhite.R")}
+rel_before = {n: mw("Head").inverted() @ mw(n) for n in ("HairCap", "HairSpike.F3", "HairSpike.C1", "GoggleStrap", "GoggleLens.R", "GoggleRim.L", "senang.EyeWhite.R")}
 pb["head"].rotation_euler = (0, 0, math.radians(30))
 upd()
 rel_err = max(max(abs(a - b) for ra, rb in zip(rel_before[n], mw("Head").inverted() @ mw(n)) for a, b in zip(ra, rb))
@@ -161,7 +194,7 @@ rel_err = max(max(abs(a - b) for ra, rb in zip(rel_before[n], mw("Head").inverte
 check("head_accessories_follow", rel_err < 1e-4, round(rel_err, 6))
 
 reset()
-c0 = {n: center(n) for n in ("Head", "Torso", "Shoe.R", "Hair", "Sleeve.L")}
+c0 = {n: center(n) for n in ("Head", "Torso", "Shoe.R", "HairCap", "HairSpike.B1", "Sleeve.L")}
 pb["body"].location = (0, 0.3, 0)  # body bone points up: local Y = world Z
 upd()
 dz = {n: round(center(n).z - c0[n].z, 4) for n in c0}

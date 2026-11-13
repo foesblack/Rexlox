@@ -152,3 +152,54 @@ Output hanya ke `rexlox-3d/build/` (diabaikan git). File yang sudah ada ditolak.
   lewat keyframe, Blender men-tag sendiri.
 - Viewport GUI Blender 5.3 di Intel HD 4600 belum diuji (lihat audit rig: Workbench
   crash di background).
+
+## Revisi v1.1 — kepala, rambut, goggles (disetujui pemilik: "mulai A–C")
+
+Usulan A–C dari ringkasan riset 13 November 2026. Identitas dan ukuran depan tidak berubah.
+
+- **A. Kepala:** bevel 4 segmen (sebelumnya 3). Radius 0.12H dan ukuran depan sama.
+- **B. Rambut:** loft tunggal v1 diganti 22 bagian kaku yang semuanya mengikuti bone `head`:
+  - `HairCap`: poligon preset tanpa lima ujung spike, di-loft ke belakang dengan puncak
+    yang menurun (skala tinggi 1.0 → 0.55).
+  - `HairSpike.F1–F5`: penampang segitiga lembah–ujung–lembah dari poligon preset.
+    Penampang depan = segitiga 2D (cap + lima segitiga = poligon preset, diuji).
+    Ujungnya tersapu 0.22H ke belakang dan memendek menjadi 0.5 dari tinggi di depan.
+  - `HairSpike.B1–B8`: **dua baris** spike piramida di atas/belakang. Ini pilihan v1.1
+    dan bisa dikurangi menjadi satu baris.
+  - `HairBack`: panel belakang dengan tepi tengkuk bergerigi (5 ujung, turun sampai
+    1.86H), menggantikan balok rata v1.
+  - `HairSpike.C1–C7`: dua baris spike di panel belakang yang mengarah ke belakang dan
+    bawah. Ujung terjauh berada 0.655H dari pusat, atau 0.195H di belakang kepala.
+  - Faceted chunky dengan shading flat, tanpa tekstur.
+- **C. Goggles:** strap ring tetap.
+  - Tabung pendek dari strap ke bingkai.
+  - Bingkai torus (R 0.104 + r 0.020 = radius luar 0.124H = bingkai 2D) dengan depan
+    di y = −0.568 (kedalaman 0.068H dari strap).
+  - Lensa kubah cembung (sag 0.018H) dengan puncak di −0.546, jadi tetap cekung
+    terhadap bingkai.
+  - Highlight lensa duduk di permukaan kubah.
+- Builder menerima still studi `side` dan `back` (masuk cakupan persetujuan v1),
+  selain `front` dan `threequarter`.
+
+### Hasil lokal v1.1 (Blender 5.3.0, i5-4590, Cycles CPU 2 thread, 270x480, 24 sampel + OIDN)
+
+- `rexlox-v1-b.blend`: 135 objek, 109 mesh, 13 310 segitiga; geometri 0.18 detik.
+- Still: depan 4.88 detik, 3/4 4.92 detik, samping 4.10 detik, belakang 4.80 detik.
+  Waktu diukur di sekitar `render.render`.
+- `check_rexlox_v1.py` pada file yang dibuka ulang: **PASS, 37 cek**. Cek baru:
+  - ujung spike depan = titik 2D (galat 0.0);
+  - tinggi total tetap 2.952H;
+  - kedalaman rambut 1.195H;
+  - 22 bagian rambut;
+  - spike belakang berada di belakang kepala;
+  - radius luar bingkai 0.124H;
+  - lensa cekung terhadap bingkai dan goggles dalam;
+  - bevel kepala lebih halus dari badan.
+- Tidak ada "Dependency cycle". Unittest: 47 tes lulus dengan `REXLOX_BLENDER`.
+
+### Keterbatasan v1.1
+
+- Sisi kepala di bawah strap tetap kulit (sideburn berhenti di 2.32H, seperti v1).
+  Bila perlu, rambut samping bisa ditambah setelah ditinjau.
+- Spike faceted belum punya bevel. Dari dekat, ujungnya tajam.
+- Pencahayaan masih studio netral. Look malam/sinematik (usulan D–G) belum dikerjakan.

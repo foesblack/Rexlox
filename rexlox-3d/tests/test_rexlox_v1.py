@@ -51,16 +51,40 @@ class SpecParityTests(unittest.TestCase):
         _, _, x0, x1, y0, y1, _, _, _ = V.BOX_PARTS["Head"]
         self.assertAlmostEqual((y1 - y0) / (x1 - x0), 0.92, places=2)  # near-cube head (v1)
 
-    def test_hair_front_section_is_preset_silhouette(self):
+    def test_hair_front_is_preset_silhouette(self):
+        """Cap front + the five spike-front triangles rebuild the 2D preset polygon exactly."""
         poly = V.hair_polygon()
-        front = V.hair_sections()[0]
-        for (sx, sy), (x, y, z) in zip(poly, front):
+        tips = [s[1] for s in V.FRONT_SPIKES]
+        self.assertEqual(len(V.cap_polygon()) + len(tips), len(poly))
+        for spike in V.FRONT_SPIKES:  # each spike is valley-tip-valley, consecutive in the polygon
+            i = poly.index(spike[1])
+            self.assertEqual((poly[i - 1], poly[i + 1]), (spike[0], spike[2]))
+        for (sx, sy), (x, y, z) in zip(V.cap_polygon(), V.cap_sections()[0]):
             self.assertAlmostEqual(z, V.Z(sy))
-            self.assertAlmostEqual(x, min(max(V.X(sx), V.HAIR["x_min"]), V.HAIR["x_max"]))
+            self.assertAlmostEqual(y, V.HAIR_V11["front_y"])
             self.assertLessEqual(abs(x - V.X(sx)), 0.04)  # clamp stays under the 2D outline width
-        back = V.hair_sections()[-1]
-        self.assertGreater(min(p[1] for p in back), 0.45)
-        self.assertLess(max(p[2] for p in back), max(p[2] for p in front))  # spikes taper backward
+        for spike in V.FRONT_SPIKES:
+            front = V.front_spike_sections(spike)[0]
+            for (sx, sy), (x, y, z) in zip(spike, front):
+                self.assertAlmostEqual(z, V.Z(sy))
+                self.assertAlmostEqual(y, V.HAIR_V11["front_y"])
+
+    def test_hair_has_volume_toward_back(self):
+        for spike in V.FRONT_SPIKES:
+            secs = V.front_spike_sections(spike)
+            self.assertGreater(secs[-1][1][1], 0.3)              # tip swept back
+            self.assertLess(secs[-1][1][2], secs[0][1][2])        # and lower: tapers backward
+        head_back = V.BOX_PARTS["Head"][5]
+        self.assertTrue(all(apex[1] > head_back for _, apex in V.back_down_spikes()))
+        self.assertEqual(len(V.HAIR_V11["rows"]), 2)              # v1.1 choice: two back rows
+        outline = V.back_panel_outline()
+        self.assertEqual(sum(1 for _, z in outline if abs(z - V.HAIR_V11["back_panel"]["tip_z"]) < 1e-9),
+                         V.HAIR_V11["back_panel"]["tips"])        # zigzag nape
+
+    def test_goggles_keep_2d_front_size(self):
+        g = V.GOGGLES_V11
+        self.assertAlmostEqual(g["torus_major"] + g["torus_minor"], V.GOGGLES["rim_r"], places=3)
+        self.assertGreater(g["lens_base_y"] - g["lens_sag"], g["torus_y"] - g["torus_minor"])  # recessed
 
     def test_expressions_match_2d_source(self):
         text = (V.REPO / "src/characters/base/face/expressions.ts").read_text(encoding="utf-8")
@@ -90,7 +114,7 @@ class BuilderCliTests(unittest.TestCase):
         for argv in (["x", "--output", "a.blend"],
                      ["--", "--output", str(V.ROOT / "a.blend")],
                      ["--", "--output", str(V.ROOT / "build/a.txt")],
-                     ["--", "--output", str(V.ROOT / "build/a.blend"), "--render", "side"],
+                     ["--", "--output", str(V.ROOT / "build/a.blend"), "--render", "top"],
                      ["--", "--output", str(V.ROOT / "build/a.blend"), "--samples", "0"]):
             with self.subTest(argv=argv), self.assertRaises(SystemExit):
                 B.parse_cli(argv)
@@ -99,7 +123,7 @@ class BuilderCliTests(unittest.TestCase):
         out, views, samples = B.parse_cli(["--", "--output", str(V.ROOT / "build/__never__.blend"),
                                            "--render", "front,threequarter"])
         self.assertEqual(views, ["front", "threequarter"])
-        self.assertEqual(B.VIEWS, ("front", "threequarter"))
+        self.assertEqual(B.VIEWS, ("front", "threequarter", "side", "back"))
         self.assertFalse(out.exists())
 
 
