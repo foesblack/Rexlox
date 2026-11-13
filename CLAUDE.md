@@ -6,6 +6,7 @@ Proyek animasi pendek bertema **Roblox What-If**.
 - Dibuat dengan **Remotion**, **React**, dan **TypeScript**.
 - Semua visual berupa **SVG 2D**.
 - **Dilarang** memakai 3D (three.js, model 3D, dan sejenisnya).
+  - **Pengecualian (keputusan pemilik, 13 November 2026):** Blender 3D diperbolehkan khusus di folder [`rexlox-3d/`](rexlox-3d/CLAUDE.md). Proyek Shorts Remotion di `src/` tetap SVG 2D, dan master identitas bersama tidak boleh diubah tanpa persetujuan desain.
 - **Dilarang** memakai gambar buatan AI (AI images).
 
 ## Format Video
