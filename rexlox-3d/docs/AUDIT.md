@@ -45,5 +45,7 @@ Temuan review atas commit 5808482 dan perbaikannya:
   semua error menjadi ValueError. Registry schema 2 dengan sha256 (CRLF→LF untuk teks).
 - Catatan: tinggi torso layout.ts = 238/250 = 0.952H, sedangkan tabel bible ≈0.93H.
   Proxy mengikuti implementasi 2D; selisih ini perlu dikonfirmasi pemilik desain.
-- Masih terbuka: keputusan scope larangan 3D (CLAUDE.md, bible §0.4), dan
-  references/style/style_reference.png yang hilang.
+- Scope 3D diputuskan pemilik (13 November 2026): Blender hanya di rexlox-3d/,
+  src/ tetap SVG 2D, master tidak diubah tanpa persetujuan desain
+  (rexlox-3d/CLAUDE.md; dijaga tests/test_scope.py).
+- Masih terbuka: references/style/style_reference.png yang hilang.

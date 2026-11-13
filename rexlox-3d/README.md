@@ -4,9 +4,9 @@ Pipeline Blender eksperimental, dibuat atas permintaan pemilik repo. Larangan 3D
 CLAUDE.md dan bible tetap berlaku untuk proyek Remotion 2D; pekerjaan 3D di sini
 adalah perluasan terpisah. Tidak ada impor 3D ke src/, perubahan npm, atau penggantian master.
 
-> **Belum diputuskan:** CLAUDE.md dan bible §0.4 melarang 3D tanpa pengecualian scope.
-> Pengecualian untuk folder ini harus ditulis pemilik repo di dokumen berwenang sebelum
-> PR ini di-merge. README ini sendiri tidak mengubah aturan tersebut.
+> **Keputusan pemilik (13 November 2026):** Blender 3D diperbolehkan khusus di
+> `rexlox-3d/`. Shorts Remotion di `src/` tetap SVG 2D. Master identitas bersama tidak
+> boleh diubah tanpa persetujuan desain. Rinciannya ada di [CLAUDE.md](CLAUDE.md).
 
 ## Mulai
 Python 3.11+ (tanpa paket tambahan):
