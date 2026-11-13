@@ -90,7 +90,7 @@ def build(out, views, samples):
     # ---------- materials (Principled, no emission) ----------
     MAT_SPEC = {
         "skin": dict(rough=0.5),
-        "hair": dict(rough=0.6, spec=0.3),
+        "hair": dict(rough=0.72, spec=0.2),
         "hoodie": dict(rough=0.88, sheen=0.25),
         "collar": dict(rough=0.88, sheen=0.25),
         "pocket": dict(rough=0.9, sheen=0.2),
@@ -326,19 +326,14 @@ def build(out, views, samples):
                 poly.use_smooth = True
         return obj
 
-    # ---------- hair v1.1: cap + individual faceted spikes (front = 2D preset polygon) ----------
-    from_rings("HairCap", V.cap_sections(), True, "hair", "head", "Hair")
-    for i, spike in enumerate(V.FRONT_SPIKES, 1):
-        from_rings(f"HairSpike.F{i}", V.front_spike_sections(spike), True, "hair", "head", "Hair")
-    pyramid = [(3, 2, 1, 0), (0, 1, 4), (1, 2, 4), (2, 3, 4), (3, 0, 4)]
-    for i, (corners, apex) in enumerate(V.back_row_spikes(), 1):
-        mesh_from(f"HairSpike.B{i}", corners + [apex], pyramid, "hair", "head", "Hair")
-    bp = V.HAIR_V11["back_panel"]
-    outline = V.back_panel_outline()
-    from_rings("HairBack", [[(x, bp["y0"], z) for x, z in outline], [(x, bp["y1"], z) for x, z in outline]],
-               True, "hair", "head", "Hair")
-    for i, (corners, apex) in enumerate(V.back_down_spikes(), 1):
-        mesh_from(f"HairSpike.C{i}", corners + [apex], pyramid, "hair", "head", "Hair")
+    # ---------- hair v1.2: head-following mass + merged spike groups ----------
+    # Every part projects inside the 2D hair polygon / head / strap from the front
+    # (tested), so the front silhouette stays the preset one.
+    for name, (x0, x1, y0, y1, z0, z1, bev) in V.hair_boxes().items():
+        rounded_box(name, "head", "hair", x0, x1, y0, y1, z0, z1, bev, "Hair")
+    from_rings("HairFront", V.front_cap_rings(), True, "hair", "head", "Hair")
+    for name, (corners, apex) in V.hair_spikes().items():
+        mesh_from(name, corners + [apex], V.SPIKE_FACES, "hair", "head", "Hair")
 
     # ---------- goggles v1.1: strap ring, cup + torus rim, convex lens ----------
     s = V.STRAP

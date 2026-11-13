@@ -203,3 +203,58 @@ Usulan A–C dari ringkasan riset 13 November 2026. Identitas dan ukuran depan t
   Bila perlu, rambut samping bisa ditambah setelah ditinjau.
 - Spike faceted belum punya bevel. Dari dekat, ujungnya tajam.
 - Pencahayaan masih studio netral. Look malam/sinematik (usulan D–G) belum dikerjakan.
+
+## Revisi v1.2 — rambut tampak samping (arahan pemilik, 14 November 2026)
+
+Arahan: perbaiki rambut tampak samping saja. Massa rambut mengikuti kepala, dan spike
+menjadi kelompok bervolume yang menyatu, tanpa pelat bertumpuk atau ujung panjang
+mendatar ke belakang. Siluet depan dipertahankan. Badan, wajah, rig, dan goggles
+tidak diubah.
+
+- **Massa:** `HairMass` adalah kotak membulat yang membungkus atas, samping, dan
+  belakang kepala (y −0.48..0.50, z 2.38..2.62, bevel 0.10). Di belakang, `HairBack`
+  turun sampai 2.00. `Sideburn.R/L` berada di sisi kepala sampai 2.32H.
+  `HairFront` adalah loft pendek: depannya garis lembah poligon preset, belakangnya
+  melandai ke atas massa.
+- **Spike:** 15 piramida dalam lima kolom × tiga baris.
+  - Baris depan berupa segitiga lembah–ujung–lembah 2D.
+  - Dua baris di belakangnya makin rendah (0.82 dan 0.55 dari tinggi depan).
+  - Alas antarbaris tumpang tindih dan tertanam di massa, jadi kelompoknya menyatu.
+  - Ujung bergeser paling jauh 0.12H dari pusat alasnya. Tidak ada ujung yang
+    menjorok ke belakang.
+- **Tengkuk dan belakang:** 5 kunci yang mengarah ke bawah, ditambah 7 kunci yang
+  rebah di punggung kepala.
+- **Lain-lain:** material rambut roughness 0.72 dan spekular 0.2 (sebelumnya 0.6 dan
+  0.3), supaya ujung spike tidak tampak abu-abu.
+- **Siluet depan:** setiap vertex dan titik tengah tepi rambut, bila dilihat dari depan,
+  berada di dalam poligon 2D ∪ kepala ∪ strap. Ini diuji di Python dan di Blender.
+  Ujung spike depan = titik 2D, tanpa clamp x.
+
+### Hasil lokal v1.2 (`rexlox-v1-f`, Blender 5.3.0, Cycles CPU 2 thread, 270x480, 24 sampel + OIDN)
+
+- 145 objek, 13 968 segitiga.
+- Still: depan 5.14 detik, samping 4.25 detik, 3/4 5.18 detik, belakang 4.93 detik.
+- Cek Blender: **PASS, 39 cek**, termasuk `hair_inside_front_silhouette`,
+  `front_spike_tips_match_2d` (0.0), `no_long_horizontal_tips` (0.12), dan
+  `hair_follows_head` (belakang +0.095H, depan −0.035H).
+- Unittest: 47 tes lulus. Tidak ada dependency cycle.
+- **Mask siluet depan ortografis** (rambut + kepala + strap, dibandingkan dengan target
+  2D, skrip audit di luar repo):
+
+  | | v1.1 | v1.2 |
+  |---|---|---|
+  | Piksel di luar target 2D | 5 199 | 0 |
+  | Piksel target yang tidak tertutup | 3 275 | 1 707 |
+
+  Garis atas rambut di still depan perspektif sama dengan v1.1 per kolom, dengan
+  selisih paling banyak 1 piksel.
+- Percobaan `rexlox-v1-e` (alas spike depan diturunkan ke massa) ditolak. Lembahnya
+  menjadi lebih dalam, sehingga 17 571 piksel target tidak tertutup.
+
+### Keterbatasan v1.2
+
+- Ada garis lengkung tipis di tempat `HairFront` bertemu bevel massa (terlihat dari depan).
+- Spike masih faceted tanpa bevel.
+- Sisa 1 707 piksel yang tidak tertutup belum diverifikasi per area. Dugaan saya:
+  sebagian karena target memperlakukan strap sebagai persegi padahal sudutnya membulat,
+  dan sebagian karena clamp sideburn ±0.512.

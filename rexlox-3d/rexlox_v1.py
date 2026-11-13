@@ -176,128 +176,121 @@ def hair_polygon():
     return [tuple(map(float, p.split(","))) for p in m.group(1).split()]
 
 
-# ---- hair v1.1: cap + individual spikes ------------------------------------------------
-# Front spikes are (left valley, tip, right valley) triples of the preset polygon, so
-# cap-front + spike fronts == the 2D polygon exactly (front silhouette unchanged).
+# ---- hair v1.2: head-following mass + merged spike groups ---------------------------
+# Front spikes are (left valley, tip, right valley) triples of the preset polygon. Their
+# front faces project exactly onto the 2D triangles, and every other hair part projects
+# inside the 2D hair polygon / head / strap, so the front silhouette is unchanged.
 FRONT_SPIKES = (((199, 92), (222, 58), (242, 82)), ((242, 82), (283, 25), (306, 66)),
                 ((306, 66), (346, 10), (374, 62)), ((374, 62), (410, 32), (428, 72)),
                 ((428, 72), (462, 55), (466, 92)))
-HAIR_V11 = {
-    "front_y": -0.495,
-    # cap loft sections: (y, height scale above base_z); top slopes down toward the back
-    "cap_sections": ((-0.495, 1.0), (-0.20, 1.0), (0.15, 0.82), (0.50, 0.55)),
-    # front spike sections: (y, spike-height scale over its chord, extra backward tip shift)
-    "spike_sections": ((-0.495, 1.0, 0.0), (-0.10, 0.88, 0.06), (0.38, 0.5, 0.22)),
-    "cap_mean_height": 0.25,  # mean cap-front height above base_z (for back-row bases)
-    # back rows (v1.1 choice: 2 rows, revisable): (x centers in SVG units, base y, base depth,
-    # base width, apex back shift, apex rise)
-    "rows": (((252, 314, 378, 440), 0.14, 0.24, 0.16, 0.30, 0.20),
-             ((222, 290, 362, 432), 0.40, 0.20, 0.15, 0.30, 0.06)),
-    "embed": 0.04,
-    # back of the head: panel with a zigzag nape edge (replaces the v1 flat block), plus
-    # rows of spikes pointing back/down: (z center, x centers SVG, base half-size, apex back, apex drop)
-    "back_panel": {"y0": 0.455, "y1": 0.505, "top": 2.48, "side_bottom": 2.02,
-                   "tip_z": 1.86, "notch_z": 1.99, "tips": 5, "x0": -0.512, "x1": 0.508},
-    "back_rows": ((2.30, (240, 300, 362, 424), 0.08, 0.20, 0.10),
-                  (2.07, (270, 331, 392), 0.075, 0.17, 0.12)),
+HAIR_V12 = {
+    # rounded mass hugging the top/sides/back of the head (x0, x1, y0, y1, z0, z1, bevel)
+    "mass": (-0.512, 0.508, -0.48, 0.50, 2.38, 2.62, 0.10),
+    "back": (-0.49, 0.48, 0.40, 0.515, 2.00, 2.60, 0.05),
+    "sideburns": {"R": (-0.512, -0.468), "L": (0.484, 0.508), "y": (-0.47, 0.50), "z": (2.32, 2.40), "bevel": 0.015},
+    # spikes grow out of the mass top (base_z is embedded under the mass top 2.62)
+    "base_z": 2.58,
+    "front": {"y": -0.495, "lean": 0.03, "depth": 0.30},  # near-vertical front faces
+    # rows behind each front spike: (base y0, base y1, apex y, height scale, width scale)
+    "rows": ((-0.20, 0.22, 0.06, 0.82, 0.85), (0.10, 0.50, 0.36, 0.55, 0.75)),
+    # nape: downward locks along the bottom of the back mass
+    "nape": {"tips": 5, "x0": -0.47, "x1": 0.46, "y0": 0.43, "y1": 0.515, "base_z": 2.06,
+             "tip_z": 1.86, "tip_y": 0.50},
+    # locks lying on the back: (z center, x centers SVG, half size, outward, drop)
+    "locks": ((2.40, (240, 300, 362, 424), 0.075, 0.04, 0.16), (2.20, (270, 331, 392), 0.07, 0.04, 0.15)),
+    "max_apex_shift": 0.12,
+    "front_cap": (-0.49, -0.15),  # y of the valley-line front face and where it meets the mass top  # no long horizontal tips: apex stays near its base center (y)
 }
-
-
-def back_panel_outline():
-    """(x, z) outline of the back hair panel, clockwise seen from the back."""
-    b = HAIR_V11["back_panel"]
-    pts = [(b["x0"], b["top"]), (b["x1"], b["top"]), (b["x1"], b["side_bottom"])]
-    n = b["tips"]
-    span = b["x1"] - b["x0"]
-    for i in range(n):  # right -> left: notch, tip, ..., ending at the left side
-        x_tip = b["x1"] - span * (i + 0.5) / n
-        x_notch = b["x1"] - span * (i + 1) / n
-        pts.append((x_tip, b["tip_z"]))
-        if i < n - 1:
-            pts.append((x_notch, b["notch_z"]))
-    pts.append((b["x0"], b["side_bottom"]))
-    return pts
-
-
-def back_down_spikes():
-    """Pyramids on the back panel pointing backward and down."""
-    y = HAIR_V11["back_panel"]["y1"] - 0.02
-    out = []
-    for zc, xs, half, back, drop in HAIR_V11["back_rows"]:
-        for sx in xs:
-            cx = X(sx)
-            corners = [(cx - half, y, zc + half), (cx + half, y, zc + half),
-                       (cx + half, y, zc - half), (cx - half, y, zc - half)]
-            out.append((corners, (cx, y + back, zc - drop)))
-    return out
-
-
-def _cap_scale(y):
-    secs = HAIR_V11["cap_sections"]
-    if y <= secs[0][0]:
-        return secs[0][1]
-    for (y0, s0), (y1, s1) in zip(secs, secs[1:]):
-        if y <= y1:
-            return s0 + (s1 - s0) * (y - y0) / (y1 - y0)
-    return secs[-1][1]
+SPIKE_FACES = ((3, 2, 1, 0), (0, 1, 4), (1, 2, 4), (2, 3, 4), (3, 0, 4))  # quad base + apex
 
 
 def _clamp_x(sx):
     return min(max(X(sx), HAIR["x_min"]), HAIR["x_max"])
 
 
+def hair_boxes():
+    """Rounded boxes of the hair mass: name -> (x0, x1, y0, y1, z0, z1, bevel)."""
+    h = HAIR_V12
+    s = h["sideburns"]
+    out = {"HairMass": h["mass"], "HairBack": h["back"]}
+    for side in ("R", "L"):
+        out[f"Sideburn.{side}"] = (*s[side], *s["y"], *s["z"], s["bevel"])
+    return out
+
+
+def hair_spikes():
+    """Pyramids: name -> (4 base corners, apex). Base corners order: FL, FR, BR, BL."""
+    h = HAIR_V12
+    bz, f = h["base_z"], h["front"]
+    out = {}
+    for i, ((lx, ly), (tx, ty), (rx, ry)) in enumerate(FRONT_SPIKES, 1):
+        # spikes sit above the strap, so they keep the exact 2D x (no strap clearance clamp)
+        L, T, R = (X(lx), Z(ly)), (X(tx), Z(ty)), (X(rx), Z(ry))
+        yb = f["y"] + f["depth"]
+        out[f"HairSpike.F{i}"] = ([(L[0], f["y"], L[1]), (R[0], f["y"], R[1]), (R[0], yb, bz), (L[0], yb, bz)],
+                                  (T[0], f["y"] + f["lean"], T[1]))
+        chord = (L[1] + R[1]) / 2
+        for r, (y0, y1, ay, hs, ws) in enumerate(h["rows"], 1):
+            x0, x1 = T[0] - ws * (T[0] - L[0]), T[0] + ws * (R[0] - T[0])
+            out[f"HairSpike.R{r}.{i}"] = ([(x0, y0, bz), (x1, y0, bz), (x1, y1, bz), (x0, y1, bz)],
+                                          (T[0], ay, chord + (T[1] - chord) * hs))
+    n = h["nape"]
+    span = (n["x1"] - n["x0"]) / n["tips"]
+    for i in range(n["tips"]):
+        cx = n["x0"] + span * (i + 0.5)
+        out[f"HairNape.{i + 1}"] = ([(cx - span / 2, n["y0"], n["base_z"]), (cx + span / 2, n["y0"], n["base_z"]),
+                                     (cx + span / 2, n["y1"], n["base_z"]), (cx - span / 2, n["y1"], n["base_z"])],
+                                    (cx, n["tip_y"], n["tip_z"]))
+    yb = h["back"][3] - 0.015
+    k = 0
+    for zc, xs, half, outward, drop in h["locks"]:
+        for sx in xs:
+            k += 1
+            cx = X(sx)
+            out[f"HairLock.{k}"] = ([(cx - half, yb, zc + half), (cx + half, yb, zc + half),
+                                     (cx + half, yb, zc - half), (cx - half, yb, zc - half)],
+                                    (cx, yb + outward + 0.015, zc - drop))
+    return out
+
+
 def cap_polygon():
-    """Preset polygon with the five spike tips replaced by their chords."""
+    """Preset polygon with the five spike tips replaced by their chords (valley line)."""
     tips = {spike[1] for spike in FRONT_SPIKES}
     return [p for p in hair_polygon() if p not in tips]
 
 
-def cap_sections():
-    base = HAIR["base_z"]
-    out = []
-    for y, s in HAIR_V11["cap_sections"]:
-        ring = []
-        for sx, sy in cap_polygon():
-            z = Z(sy)
-            if z > base:
-                z = base + (z - base) * s
-            ring.append((_clamp_x(sx), y, z))
-        out.append(ring)
-    return out
+def front_cap_rings():
+    """Short loft at the front of the mass: its front ring is the 2D valley-line outline,
+    its back ring is flattened to the mass top, so the front hair face matches the 2D cap
+    while the mass behind follows the head."""
+    h = HAIR_V12
+    top = h["mass"][5]
+    front = [(_clamp_x(sx), h["front_cap"][0], Z(sy)) for sx, sy in cap_polygon()]
+    back = [(x, h["front_cap"][1], min(z, top)) for x, _, z in front]
+    return [front, back]
 
 
-def front_spike_sections(spike):
-    """Triangular loft sections for one front spike; section 0 is the exact 2D triangle."""
-    base = HAIR["base_z"]
-    (lx, ly), (tx, ty), (rx, ry) = spike
-    out = []
-    for y, hs, shift in HAIR_V11["spike_sections"]:
-        cs = _cap_scale(y)
-        left = (_clamp_x(lx), y, base + (Z(ly) - base) * cs)
-        right = (_clamp_x(rx), y, base + (Z(ry) - base) * cs)
-        chord = (left[2] + right[2]) / 2
-        tip_front = Z(ty) - (Z(ly) + Z(ry)) / 2  # tip height above its chord at the front
-        tip = (_clamp_x(tx), y + shift, chord + tip_front * hs)
-        out.append([left, tip, right])
-    return out
+def _in_poly(pts, x, z):
+    inside = False
+    for (x1, z1), (x2, z2) in zip(pts, pts[1:] + pts[:1]):
+        if (z1 > z) != (z2 > z) and x < x1 + (z - z1) * (x2 - x1) / (z2 - z1):
+            inside = not inside
+    return inside
 
 
-def back_row_spikes():
-    """Pyramids (4 base corners + apex) growing out of the cap toward the top/back."""
-    base = HAIR["base_z"]
-    h = HAIR_V11
-    spikes = []
-    for xs, by, depth, width, back, rise in h["rows"]:
-        for sx in xs:
-            cx = X(sx)
-            y0, y1 = by - depth / 2, by + depth / 2
-            z0 = base + h["cap_mean_height"] * _cap_scale(y0) - h["embed"]
-            z1 = base + h["cap_mean_height"] * _cap_scale(y1) - h["embed"]
-            corners = [(cx - width / 2, y0, z0), (cx + width / 2, y0, z0),
-                       (cx + width / 2, y1, z1), (cx - width / 2, y1, z1)]
-            top = base + h["cap_mean_height"] * _cap_scale(by) + rise
-            spikes.append((corners, (cx, by + back, top)))
-    return spikes
+def front_allowed(x, z, tol=0.003):
+    """True when (x, z) seen from the front lies inside the 2D hair polygon, the head
+    block or the goggle strap, i.e. hair there cannot change the front silhouette."""
+    poly = [(X(sx), Z(sy)) for sx, sy in hair_polygon()]
+    _, _, hx0, hx1, _, _, hz0, hz1, _ = BOX_PARTS["Head"]
+    sx0, sx1 = STRAP["cx"] - STRAP["hx"] - STRAP["t"], STRAP["cx"] + STRAP["hx"] + STRAP["t"]
+    for dx in (0.0, -tol, tol):
+        for dz in (0.0, -tol, tol):
+            px, pz = x + dx, z + dz
+            if (_in_poly(poly, px, pz) or (hx0 <= px <= hx1 and hz0 <= pz <= hz1)
+                    or (sx0 <= px <= sx1 and STRAP["z0"] <= pz <= STRAP["z1"])):
+                return True
+    return False
 
 
 def load_proportions():

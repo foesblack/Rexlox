@@ -141,30 +141,47 @@ bottom = min(bbox(n)[0].z for n in ("Sole.R", "Sole.L"))
 check("total_height", abs(top - V.Z(10)) < TOL and abs(bottom) < 1e-4,
       {"top": round(top, 4), "bottom": round(bottom, 4), "bible_total": p["fromBible"]["totalHeightH"]})
 poly = V.hair_polygon()
-cap_lo, cap_hi = bbox("HairCap")
+sb_lo, _ = bbox("Sideburn.R")
 check("hair_front_silhouette_z", abs(hh.z - V.Z(min(y for _, y in poly))) < TOL
-      and abs(cap_lo.z - V.Z(max(y for _, y in poly))) < TOL)
-check("hair_has_depth", (hh.y - hl.y) > 1.0, round(hh.y - hl.y, 3))
-check("hair_parts", len(hair) == 1 + len(V.FRONT_SPIKES) + len(V.back_row_spikes()) + 1 + len(V.back_down_spikes()),
-      len(hair))
+      and abs(sb_lo.z - V.Z(max(y for _, y in poly))) < TOL)
+check("hair_has_depth", (hh.y - hl.y) > 0.95, round(hh.y - hl.y, 3))
+check("hair_parts", sorted(hair) == sorted(list(V.hair_boxes()) + list(V.hair_spikes()) + ["HairFront"]), len(hair))
 
 
-def front_points(name):
-    """World-space vertices of a mesh lying on the hair front plane."""
+def world_verts(name):
     dg = bpy.context.evaluated_depsgraph_get()
     o = bpy.data.objects[name].evaluated_get(dg)
-    fy = V.HAIR_V11["front_y"]
-    return [o.matrix_world @ v.co for v in o.data.vertices if abs((o.matrix_world @ v.co).y - fy) < 1e-4]
+    return [o.matrix_world @ v.co for v in o.data.vertices]
 
+
+# Front silhouette: every hair vertex (and edge midpoint) seen from the front lies inside
+# the 2D hair polygon / head / strap, so no hair part can change the front outline.
+outside = []
+for n in hair:
+    dg = bpy.context.evaluated_depsgraph_get()
+    o = bpy.data.objects[n].evaluated_get(dg)
+    vs = [o.matrix_world @ v.co for v in o.data.vertices]
+    pts = vs + [(vs[e.vertices[0]] + vs[e.vertices[1]]) / 2 for e in o.data.edges]
+    outside += [n for q in pts if not V.front_allowed(q.x, q.z)][:1]
+check("hair_inside_front_silhouette", not outside, outside[:5])
 
 tip_err = 0.0
 for i, (_, (tx, ty), _) in enumerate(V.FRONT_SPIKES, 1):
-    pts = front_points(f"HairSpike.F{i}")
-    tip = max(pts, key=lambda q: q.z)
-    tip_err = max(tip_err, abs(tip.z - V.Z(ty)), abs(tip.x - min(max(V.X(tx), V.HAIR["x_min"]), V.HAIR["x_max"])))
+    tip = max(world_verts(f"HairSpike.F{i}"), key=lambda q: q.z)
+    tip_err = max(tip_err, abs(tip.z - V.Z(ty)), abs(tip.x - V.X(tx)))
 check("front_spike_tips_match_2d", tip_err < 1e-4, round(tip_err, 6))
-back_tips = [bbox(f"HairSpike.C{i}")[1].y for i in range(1, len(V.back_down_spikes()) + 1)]
-check("back_spikes_behind_head", min(back_tips) > V.BOX_PARTS["Head"][5] + 0.1, round(min(back_tips), 3))
+
+# Side profile: hair hugs the head and spikes stand up instead of trailing backward.
+head_back = V.BOX_PARTS["Head"][5]
+shifts = []
+for n, (corners, apex) in V.hair_spikes().items():
+    vs = world_verts(n)
+    tip = max(vs, key=lambda q: q.z) if not n.startswith(("HairNape", "HairLock")) else min(vs, key=lambda q: q.z)
+    base_y = sum(c[1] for c in corners) / 4
+    shifts.append(abs(tip.y - base_y))
+check("no_long_horizontal_tips", max(shifts) <= V.HAIR_V12["max_apex_shift"] + 1e-6, round(max(shifts), 3))
+check("hair_follows_head", hh.y <= head_back + 0.10 and hl.y >= V.HEAD_FRONT - 0.04,
+      {"back": round(hh.y - head_back, 3), "front": round(hl.y - V.HEAD_FRONT, 3)})
 rim_lo, rim_hi = bbox("GoggleRim.R")
 lens_lo, _ = bbox("GoggleLens.R")
 check("goggle_rim_matches_2d", abs((rim_hi.x - rim_lo.x) / 2 - V.GOGGLES["rim_r"]) < 0.002,
@@ -186,7 +203,7 @@ check("fk_arm_moves_rigidly", (h1 - h0).length > 0.5 and abs((h1 - shoulder).len
       {"before": [round(v, 3) for v in h0], "after": [round(v, 3) for v in h1]})
 
 reset()
-rel_before = {n: mw("Head").inverted() @ mw(n) for n in ("HairCap", "HairSpike.F3", "HairSpike.C1", "GoggleStrap", "GoggleLens.R", "GoggleRim.L", "senang.EyeWhite.R")}
+rel_before = {n: mw("Head").inverted() @ mw(n) for n in ("HairMass", "HairSpike.F3", "HairLock.1", "GoggleStrap", "GoggleLens.R", "GoggleRim.L", "senang.EyeWhite.R")}
 pb["head"].rotation_euler = (0, 0, math.radians(30))
 upd()
 rel_err = max(max(abs(a - b) for ra, rb in zip(rel_before[n], mw("Head").inverted() @ mw(n)) for a, b in zip(ra, rb))
@@ -194,7 +211,7 @@ rel_err = max(max(abs(a - b) for ra, rb in zip(rel_before[n], mw("Head").inverte
 check("head_accessories_follow", rel_err < 1e-4, round(rel_err, 6))
 
 reset()
-c0 = {n: center(n) for n in ("Head", "Torso", "Shoe.R", "HairCap", "HairSpike.B1", "Sleeve.L")}
+c0 = {n: center(n) for n in ("Head", "Torso", "Shoe.R", "HairMass", "HairSpike.R2.3", "Sleeve.L")}
 pb["body"].location = (0, 0.3, 0)  # body bone points up: local Y = world Z
 upd()
 dz = {n: round(center(n).z - c0[n].z, 4) for n in c0}

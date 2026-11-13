@@ -52,34 +52,59 @@ class SpecParityTests(unittest.TestCase):
         self.assertAlmostEqual((y1 - y0) / (x1 - x0), 0.92, places=2)  # near-cube head (v1)
 
     def test_hair_front_is_preset_silhouette(self):
-        """Cap front + the five spike-front triangles rebuild the 2D preset polygon exactly."""
+        """Front spikes reproduce the 2D tips exactly; every hair edge seen from the front
+        stays inside the 2D hair polygon / head / strap (front outline unchanged)."""
         poly = V.hair_polygon()
-        tips = [s[1] for s in V.FRONT_SPIKES]
-        self.assertEqual(len(V.cap_polygon()) + len(tips), len(poly))
-        for spike in V.FRONT_SPIKES:  # each spike is valley-tip-valley, consecutive in the polygon
+        for spike in V.FRONT_SPIKES:  # valley-tip-valley, consecutive in the preset polygon
             i = poly.index(spike[1])
             self.assertEqual((poly[i - 1], poly[i + 1]), (spike[0], spike[2]))
-        for (sx, sy), (x, y, z) in zip(V.cap_polygon(), V.cap_sections()[0]):
+        spikes = V.hair_spikes()
+        for i, ((lx, ly), (tx, ty), (rx, ry)) in enumerate(V.FRONT_SPIKES, 1):
+            corners, apex = spikes[f"HairSpike.F{i}"]
+            self.assertEqual((apex[0], apex[2]), (V.X(tx), V.Z(ty)))
+            self.assertEqual((corners[0][0], corners[0][2]), (V.X(lx), V.Z(ly)))
+            self.assertEqual((corners[1][0], corners[1][2]), (V.X(rx), V.Z(ry)))
+        # front cap face = preset polygon without the tips (valley line), cap + spikes = polygon
+        self.assertEqual(len(V.cap_polygon()) + len(V.FRONT_SPIKES), len(poly))
+        for (sx, sy), (x, y, z) in zip(V.cap_polygon(), V.front_cap_rings()[0]):
             self.assertAlmostEqual(z, V.Z(sy))
-            self.assertAlmostEqual(y, V.HAIR_V11["front_y"])
-            self.assertLessEqual(abs(x - V.X(sx)), 0.04)  # clamp stays under the 2D outline width
-        for spike in V.FRONT_SPIKES:
-            front = V.front_spike_sections(spike)[0]
-            for (sx, sy), (x, y, z) in zip(spike, front):
-                self.assertAlmostEqual(z, V.Z(sy))
-                self.assertAlmostEqual(y, V.HAIR_V11["front_y"])
+            self.assertLessEqual(abs(x - V.X(sx)), 0.04)
+        for x, y, z in V.front_cap_rings()[0] + V.front_cap_rings()[1]:
+            self.assertTrue(V.front_allowed(x, z, tol=0.001), ("HairFront", x, z))
+        edges = [(0, 1), (1, 2), (2, 3), (3, 0), (0, 4), (1, 4), (2, 4), (3, 4)]
+        for name, (corners, apex) in spikes.items():
+            pts = corners + [apex]
+            for a, b in edges:
+                for k in range(11):
+                    t = k / 10
+                    x = pts[a][0] + (pts[b][0] - pts[a][0]) * t
+                    z = pts[a][2] + (pts[b][2] - pts[a][2]) * t
+                    self.assertTrue(V.front_allowed(x, z, tol=0.001), (name, round(x, 3), round(z, 3)))
+        for name, (x0, x1, _, _, z0, z1, _) in V.hair_boxes().items():
+            for x in (x0, x1):
+                for z in (z0, z1):
+                    self.assertTrue(V.front_allowed(x, z, tol=0.001), (name, x, z))
 
-    def test_hair_has_volume_toward_back(self):
-        for spike in V.FRONT_SPIKES:
-            secs = V.front_spike_sections(spike)
-            self.assertGreater(secs[-1][1][1], 0.3)              # tip swept back
-            self.assertLess(secs[-1][1][2], secs[0][1][2])        # and lower: tapers backward
-        head_back = V.BOX_PARTS["Head"][5]
-        self.assertTrue(all(apex[1] > head_back for _, apex in V.back_down_spikes()))
-        self.assertEqual(len(V.HAIR_V11["rows"]), 2)              # v1.1 choice: two back rows
-        outline = V.back_panel_outline()
-        self.assertEqual(sum(1 for _, z in outline if abs(z - V.HAIR_V11["back_panel"]["tip_z"]) < 1e-9),
-                         V.HAIR_V11["back_panel"]["tips"])        # zigzag nape
+    def test_hair_follows_head_side_profile(self):
+        """v1.2: a mass hugging the head plus merged spike groups; no long trailing tips."""
+        x0, x1, y0, y1, z0, z1, _ = V.HAIR_V12["mass"]
+        _, _, hx0, hx1, hy0, hy1, _, hz1, _ = V.BOX_PARTS["Head"]
+        self.assertLessEqual(y1 - hy1, 0.05)                      # back of the mass hugs the head
+        self.assertLessEqual(hy0 - y0, 0.03)                      # front too
+        self.assertGreater(z1, hz1)                               # covers the head top
+        spikes = V.hair_spikes()
+        for name, (corners, apex) in spikes.items():
+            base_y = sum(c[1] for c in corners) / 4
+            self.assertLessEqual(abs(apex[1] - base_y), V.HAIR_V12["max_apex_shift"] + 1e-9, name)
+            self.assertLessEqual(max(c[1] for c in corners + [apex]), hy1 + 0.10, name)
+        for i in range(1, len(V.FRONT_SPIKES) + 1):              # rows shrink toward the back
+            heights = [spikes[f"HairSpike.F{i}"][1][2], spikes[f"HairSpike.R1.{i}"][1][2],
+                       spikes[f"HairSpike.R2.{i}"][1][2]]
+            self.assertEqual(heights, sorted(heights, reverse=True))
+            f_base, r1_base = spikes[f"HairSpike.F{i}"][0], spikes[f"HairSpike.R1.{i}"][0]
+            self.assertGreater(f_base[2][1], r1_base[0][1])       # neighbouring rows overlap: merged
+        self.assertEqual(len(V.HAIR_V12["rows"]), 2)
+        self.assertTrue(all(a[2] < c[0][2] for n, (c, a) in spikes.items() if n.startswith("HairNape")))
 
     def test_goggles_keep_2d_front_size(self):
         g = V.GOGGLES_V11
