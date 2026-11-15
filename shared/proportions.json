@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "character": "rexlox",
+  "status": "front-view only; depth is not defined (bible §5, §8)",
+  "units": "SVG units of src/characters/base/layout.ts; divide by svgUnitsPerH to get H",
+  "svgUnitsPerH": 250,
+  "fromLayout": {
+    "source": "src/characters/base/layout.ts (REF, SLEEVE_LENGTH, computeLayout)",
+    "headWidth": 250,
+    "headBottomY": 350,
+    "torsoTopY": 342,
+    "torsoWidth": 260,
+    "torsoHeight": 238,
+    "armWidth": 110,
+    "armLength": 250,
+    "armTopOffset": 3,
+    "armTorsoOverlap": 2,
+    "sleeveLong": 0.704,
+    "legVisible": 168,
+    "legOverlap": 8,
+    "shoeHeight": 43
+  },
+  "fromBible": {
+    "source": "REXLOX_CHARACTER_BIBLE.md §2 (not encoded in layout.ts; hair and face are SVG paths)",
+    "faceHeightH": 0.74,
+    "hairGogglesHeightH": 0.57,
+    "totalHeightH": 2.9
+  },
+  "palette": {
+    "source": "src/style/tokens.ts PALETTE.*.base (sRGB hex)",
+    "skin": "#F8D038",
+    "hair": "#181020",
+    "hoodie": "#2865E8",
+    "pants": "#181820",
+    "shoes": "#F8F8F8",
+    "goggleStrap": "#183070"
+  }
+}

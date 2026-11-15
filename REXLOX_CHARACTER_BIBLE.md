@@ -17,6 +17,7 @@ Semua animasi wajib mengikuti dokumen ini.
 2. **Rexlox adalah satu-satunya karakter utama permanen.** Jangan membuat karakter utama baru atau versi alternatif Rexlox.
 3. **Desain master tidak boleh diubah.** Bentuk, warna, proporsi, dan aksesori tetap sama di setiap episode dan setiap scene.
 4. Gaya visual **2D SVG, blocky ala Roblox R6**, dengan outline gelap tegas. Tidak memakai 3D, tidak memakai gambar AI, dan tidak memakai anatomi manusia realistis.
+   - **Pengecualian 3D (keputusan pemilik, 13 November 2026):** Blender 3D diperbolehkan khusus di folder `rexlox-3d/` (aturan: `rexlox-3d/CLAUDE.md`). Shorts Remotion di `src/` tetap 2D SVG. Model 3D wajib mengikuti dokumen ini dan gambar master; detail BELUM DITENTUKAN (§5, §8) tetap tidak boleh dikarang, dan desain master tidak boleh diubah tanpa persetujuan desain.
 5. Semua bagian tubuh harus selalu ada dan konsisten, kecuali naskah secara eksplisit meminta sebaliknya.
 
 ### Catatan tentang gambar master
