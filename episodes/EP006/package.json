@@ -1,0 +1,28 @@
+{
+  "name": "rexlox-ep006",
+  "version": "1.0.0",
+  "private": true,
+  "description": "REXLOX EP006 — Bagaimana Jika IBU Jadi GURU di Roblox?! (Remotion, SVG 2D, 1080x1920, 30 fps)",
+  "scripts": {
+    "dev": "node scripts/sync-master.mjs && remotion studio src/index.ts",
+    "sync": "node scripts/sync-master.mjs",
+    "validate": "node scripts/sync-master.mjs && node scripts/validate.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "npm run validate && npm run typecheck",
+    "render": "npm run validate && remotion render src/index.ts REXLOX-EP006 out/REXLOX_EP006.mp4 --codec=h264 --audio-codec=aac --pixel-format=yuv420p",
+    "still": "node scripts/sync-master.mjs && remotion still src/index.ts REXLOX-EP006 out/still.png"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.543",
+    "@remotion/fonts": "4.0.543",
+    "@remotion/media-utils": "4.0.543",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.543"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "typescript": "5.9.3"
+  }
+}

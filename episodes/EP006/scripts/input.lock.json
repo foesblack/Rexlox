@@ -1,0 +1,6 @@
+{
+  "note": "SHA-256 of the final episode inputs from REXLOX_EPISODE_PRODUCTION.zip. narasi.mp3 must never be modified (CLAUDE.md). If you deliberately replace the inputs, update these hashes.",
+  "narasi.mp3": "a0038150a80e9706f4f04b9d01353ba331d45f1d6ce397ed6669fb8fef151385",
+  "narasi.srt": "c6c0807d7300668187e1cc438d8d62b2d1d5dddd227f7efaa3433bf30e18b4b0",
+  "naskah.txt": "854c95873c7ad1835135cfb758bd3e8f9c0d49c90334708faaa7d79ca6ab4a87"
+}
