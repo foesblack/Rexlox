@@ -1,0 +1,29 @@
+{
+  "name": "rexlox-episode",
+  "version": "2.0.0",
+  "private": true,
+  "description": "REXLOX episode template — style v2 (SCENE_STYLE.md §0). Remotion, SVG 2D, 1080x1920, 30 fps.",
+  "scripts": {
+    "dev": "node scripts/sync-master.mjs && remotion studio src/index.ts",
+    "sync": "node scripts/sync-master.mjs",
+    "validate": "node scripts/sync-master.mjs && node scripts/validate.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "npm run validate && npm run typecheck",
+    "render": "npm run validate && node scripts/render.mjs",
+    "still": "node scripts/sync-master.mjs && remotion still src/index.ts REXLOX-EPISODE out/still.png",
+    "preview": "node scripts/sync-master.mjs && remotion render src/index.ts StyleV2Preview out/StyleV2Preview.mp4 --codec=h264"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.543",
+    "@remotion/fonts": "4.0.543",
+    "@remotion/media-utils": "4.0.543",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.543"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "typescript": "5.9.3"
+  }
+}

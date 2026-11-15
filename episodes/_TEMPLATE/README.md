@@ -1,0 +1,57 @@
+# REXLOX — Template Episode (Gaya v2)
+
+Template untuk **setiap episode baru**. Sudah memakai **gaya REXLOX v2** ([`SCENE_STYLE.md` §0](../../SCENE_STYLE.md)): framing dekat, potongan cepat, caption 1–2 kata di tengah (y 1250), set rumah berlapis vs dunia Roblox dengan HUD, judul "HARI n", teks bunyi, efek komik, panel game, panel komentar, dan vignette.
+
+## Membuat episode baru
+
+1. **Salin folder ini**: `episodes/_TEMPLATE` → `episodes/EP007` (nomor episode berikutnya).
+2. **Masukkan input** dari ZIP produksi ke `public/`:
+   - `narasi.mp3` (audio final ElevenLabs, **jangan diubah**),
+   - `narasi.srt` (timestamp per kalimat),
+   - `naskah.txt` (naskah final).
+3. **Isi `src/data/timeline.json`**:
+   - `"episode": "EP007"`, `"title"`;
+   - `"speakers"`: kunci pembicara → label persis seperti di naskah, misalnya `"IBU_GURU": "IBU GURU (ZORIN)"`;
+   - `"cueSpeaker"`: nomor kalimat SRT → kunci pembicara;
+   - `"shots"`: daftar shot, setiap shot memegang satu atau beberapa kalimat SRT berurutan;
+   - `"sfx"`: file di `public/sfx/`, kalimat, offset (ms), volume (≤ 0,35, selalu di bawah narasi).
+4. **Buat shot** `src/shots/S01.tsx`, `S02.tsx`, … Contoh lengkap: [`src/shots/_ContohShot.tsx`](src/shots/_ContohShot.tsx). Daftarkan setiap shot di [`src/shots/index.ts`](src/shots/index.ts).
+5. **Render**, di folder episode:
+
+```
+npm install
+npm run render
+```
+
+Hasil: `out/REXLOX_EP007.mp4` (H.264 + AAC, 1080×1920, 30 fps). Validasi jalan otomatis dulu, dan render berhenti kalau ada yang salah. Setelah render, folder bundle sementara Remotion di Temp dihapus otomatis supaya drive C: tidak penuh.
+
+| Perintah | Fungsi |
+|---|---|
+| `npm run dev` | Remotion Studio (episode + `StyleV2Preview`) |
+| `npm run validate` | Validasi saja. Run pertama **mengunci** SHA-256 input di `scripts/input.lock.json`. |
+| `npm run typecheck` | TypeScript (episode + master) |
+| `npm test` | Validasi + TypeScript |
+| `npm run preview` | Render `StyleV2Preview` (8 detik, semua bagian gaya v2) ke `out/StyleV2Preview.mp4` |
+
+## Aturan gaya v2 di kode
+
+| Aturan | Di mana |
+|---|---|
+| Potongan ±1–1,5 detik | `<Cut from to>` dari `src/engine.tsx` di dalam shot. Di dalam Cut, frame dan `c(i)` dihitung relatif ke cut. |
+| Wajah di atas caption | Bawah kepala = kaki y − 398 × unit ≤ 1050. Close-up: unit 1.6, kaki ±1680. Extreme close-up: unit 2.3, kaki ±1990. |
+| Caption 1–2 kata, y 1250 | Dibuat `scripts/validate.mjs` dari SRT, dipasang di `src/Episode.tsx` |
+| Dua dunia | Rumah: `HomeLivingRoom` + `HomeForeground` (setelah karakter). Game: `RobloxPlaza` + `RobloxHud`. Kelas: `Classroom` + `ClassroomForeground`. |
+| Judul hari | `DayTitle` di atas shot establishing |
+| Teks bunyi | `ComicText` (di dalam overlay SVG), di frame SFX yang sama |
+| Efek komik | `<Actor fx={['sweat' \| 'steam' \| 'sparkle' \| 'rings' \| 'shock']} />` |
+| Panel game | `GameBanner` (`tone` good/bad/neutral, angka bisa menghitung) |
+| Penutup | `CommentsPanel` (nama dan komentar buatan sendiri), tanpa end screen |
+| Vignette | Otomatis di `src/Episode.tsx` |
+
+Semua karakter, rig, dan komponen diambil dari master repository lewat **satu pintu**: [`src/master.ts`](src/master.ts). Validator gagal kalau ada file lain yang mengimpor preset langsung atau mengubah desain karakter master.
+
+## Catatan
+
+- **NPC**: master NPC belum ada di repository. `src/npc/temporary.ts` berisi NPC **SEMENTARA** (Noob, murid, Builderman), bukan master resmi.
+- **Tampak belakang / samping** masih BELUM DITENTUKAN di bible, jadi jangan dipakai.
+- Folder episode harus tetap di `episodes/EPxxx` di dalam repository, karena master diambil dari `../../src`.

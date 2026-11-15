@@ -30,11 +30,14 @@ export const DayTitle = ({ text, at = 0, hold = 30, x = 540, y = 760, size = 230
 	const inEnd = letters.length * perLetter + 8;
 	const outT = interpolate(f, [inEnd + hold, inEnd + hold + 7], [1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
 	if (outT <= 0) return null;
-	const charW = size * 0.62;
-	const startX = -((letters.length - 1) * charW) / 2;
+	// Approximate advance per character (Fredoka Bold), so narrow letters and spaces stay tight.
+	const adv = (ch: string) => size * (ch === ' ' ? 0.3 : /[IJ1!l]/.test(ch) ? 0.42 : /[MW]/.test(ch) ? 0.8 : 0.64);
+	const widths = letters.map(adv);
+	const total = widths.reduce((a, b) => a + b, 0);
+	const centers = widths.map((w, i) => -total / 2 + widths.slice(0, i).reduce((a, b) => a + b, 0) + w / 2);
 	const line = interpolate(f, [letters.length * perLetter, inEnd + 4], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
-	const swoosh = `M${startX - size * 0.35} ${size * 0.42} Q0 ${size * 0.28} ${-startX + size * 0.45} ${size * 0.36}`;
-	const pathLen = Math.abs(startX) * 2 + size * 1.2;
+	const swoosh = `M${-total / 2 - size * 0.1} ${size * 0.42} Q0 ${size * 0.28} ${total / 2 + size * 0.2} ${size * 0.36}`;
+	const pathLen = total + size * 0.6;
 	return (
 		<AbsoluteFill style={{ pointerEvents: 'none' }}>
 			<svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: 'absolute', inset: 0, overflow: 'visible' }}>
@@ -47,7 +50,7 @@ export const DayTitle = ({ text, at = 0, hold = 30, x = 540, y = 760, size = 230
 						if (f - i * perLetter < 0) return null;
 						const wobble = i % 2 === 0 ? -5 : 4;
 						return (
-							<g key={i} transform={`translate(${startX + i * charW} ${(1 - p) * -60}) rotate(${wobble}) scale(${0.3 + 0.7 * p})`}>
+							<g key={i} transform={`translate(${centers[i]} ${(1 - p) * -60}) rotate(${wobble}) scale(${0.3 + 0.7 * p})`}>
 								<text
 									y={size * 0.34 + 10}
 									textAnchor="middle"

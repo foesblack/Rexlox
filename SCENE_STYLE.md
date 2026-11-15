@@ -69,13 +69,24 @@ Bentuk generik, **tanpa logo platform**. Panel gelap transparan `rgba(15, 18, 28
 - **Tampak belakang / samping** (shot dari balik bahu, push-up dari samping) masih **BELUM DITENTUKAN** di bible. Jangan dipakai sebelum desainnya ada.
 - NPC kerumunan mengikuti `characters/NPC.md` §3 (seed tetap, detail rendah).
 
-### 0.12 Status komponen
+### 0.12 Komponen dan template
 
-| Bagian | Komponen | Status |
-|---|---|---|
-| Judul hari | `src/components/DayTitle.tsx` | ada |
-| Caption v2 | `Caption` dengan `y={1250}` | ada (lewat prop) |
-| HUD Roblox, teks bunyi, efek komik, panel game, panel komentar, vignette, set berlapis | — | belum dibuat |
+Episode baru dibuat dari **[`episodes/_TEMPLATE`](episodes/_TEMPLATE/README.md)**, yang sudah memakai semua aturan §0. Composition `StyleV2Preview` di template menampilkan semua bagian v2 dalam 8 detik (`npm run preview`).
+
+| Bagian | Komponen |
+|---|---|
+| Judul hari (§0.5) | `src/components/DayTitle.tsx` |
+| HUD dunia Roblox (§0.6) | `src/components/RobloxHud.tsx` |
+| Teks bunyi (§0.7) | `src/components/ComicText.tsx` |
+| Efek komik (§0.7) | `src/components/ComicFx.tsx` (di template: `<Actor fx={[…]} />`) |
+| Panel game (§0.8) | `src/components/GameBanner.tsx` |
+| Panel komentar (§0.9) | `src/components/CommentsPanel.tsx` |
+| Vignette (§0.10) | `src/components/Vignette.tsx` |
+| Set rumah berlapis (§0.3) | `src/sets/HomeLivingRoom.tsx` (`HomeLivingRoom` + `HomeForeground`) |
+| Set dunia Roblox (§0.3) | `src/sets/RobloxPlaza.tsx` |
+| Set kelas berlapis | `src/sets/Classroom.tsx` (`Classroom` + `ClassroomForeground`) |
+| Caption v2 (§0.4) | `Caption` dengan `y={1250}`; potongan 1–2 kata dibuat `scripts/validate.mjs` di template |
+| Potongan cepat (§0.2) | `<Cut>` di `episodes/_TEMPLATE/src/engine.tsx` |
 
 ---
 
