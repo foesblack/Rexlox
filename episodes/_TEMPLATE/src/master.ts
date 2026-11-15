@@ -38,7 +38,7 @@ export type { SrtCue } from '../../../src/components/caption/srt';
 export { FONT, OUTLINE, PALETTE, SCENE, UI, type Tone } from '../../../src/style/tokens';
 
 /* ---------- REXLOX style v2 (SCENE_STYLE.md §0) ---------- */
-export { DayTitle } from '../../../src/components/DayTitle';
+export { DayTitle, dayTitleText } from '../../../src/components/DayTitle';
 export { RobloxHud, type ChatMessage } from '../../../src/components/RobloxHud';
 export { ComicText } from '../../../src/components/ComicText';
 export { ComicFx, type ComicFxKind } from '../../../src/components/ComicFx';

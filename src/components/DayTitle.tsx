@@ -1,12 +1,24 @@
-import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
+import { useId } from 'react';
+import { AbsoluteFill, interpolate, random, spring, useCurrentFrame, useVideoConfig } from 'remotion';
 import { FONT, UI } from '../style/tokens';
 
 /**
- * DayTitle (scene style v2): big yellow display title such as "HARI 1",
- * popping in letter by letter, with a hand-drawn swoosh underline that draws
- * itself, then popping out. Screen layer (not moved by the camera).
+ * DayTitle (SCENE_STYLE.md §0.5): the official day-title format, e.g. "HARI 1",
+ * "HARI 2", … Owner-approved reference: references/style/day-title-format.png
+ * (local only).
+ *
+ * Look: hand-drawn marker lettering — chunky yellow letters with a thick dark
+ * outline, each letter a bit tilted, raised or bigger than the next, edges
+ * slightly wobbly (seeded SVG displacement, identical on every render), one
+ * hard cel shadow at the bottom of the letters (bible §3). Under the word a
+ * thin hand-drawn yellow underline with a dark outline sweeps from the left,
+ * past the last letter, and ends in a small upward curl.
+ *
+ * Motion: letters pop in one by one, the underline draws itself left → right,
+ * the title holds, then pops out. Screen layer (not moved by the camera).
  */
 export type DayTitleProps = {
+	/** Title text. Use dayTitleText(n) for "HARI n". */
 	text: string;
 	/** Local frame the first letter appears. */
 	at?: number;
@@ -15,70 +27,119 @@ export type DayTitleProps = {
 	/** Center of the title in the 1080x1920 frame. */
 	x?: number;
 	y?: number;
+	/** Letter height in px. */
 	size?: number;
+	/** Seed for the hand-drawn jitter (keep the default for a consistent look). */
+	seed?: number;
 };
 
-const YELLOW = '#FFD43B';
+/** Standard day-title text: "HARI 1", "HARI 2", … */
+export const dayTitleText = (day: number) => `HARI ${day}`;
 
-export const DayTitle = ({ text, at = 0, hold = 30, x = 540, y = 760, size = 230 }: DayTitleProps) => {
+const YELLOW = '#FFD43B';
+const YELLOW_SHADE = '#F2B705';
+const INK = UI.ink;
+
+/** Approximate advance per character (Fredoka Bold), so narrow letters and spaces stay tight. */
+const advance = (ch: string, size: number) =>
+	size * (ch === ' ' ? 0.32 : /[IJ1!l]/.test(ch) ? 0.46 : /[MW]/.test(ch) ? 0.84 : 0.68);
+
+export const DayTitle = ({ text, at = 0, hold = 30, x = 540, y = 760, size = 250, seed = 6 }: DayTitleProps) => {
 	const frame = useCurrentFrame();
 	const { fps } = useVideoConfig();
+	const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '');
 	const f = frame - at;
 	if (f < 0) return null;
+
 	const letters = [...text];
-	const perLetter = 2;
-	const inEnd = letters.length * perLetter + 8;
-	const outT = interpolate(f, [inEnd + hold, inEnd + hold + 7], [1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
-	if (outT <= 0) return null;
-	// Approximate advance per character (Fredoka Bold), so narrow letters and spaces stay tight.
-	const adv = (ch: string) => size * (ch === ' ' ? 0.3 : /[IJ1!l]/.test(ch) ? 0.42 : /[MW]/.test(ch) ? 0.8 : 0.64);
-	const widths = letters.map(adv);
+	const perLetter = 3;
+	const lettersIn = letters.length * perLetter;
+	const lineStart = lettersIn - 2;
+	const lineEnd = lineStart + 10;
+	const outStart = lineEnd + hold;
+	const out = interpolate(f, [outStart, outStart + 7], [1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+	if (out <= 0) return null;
+
+	const widths = letters.map((ch) => advance(ch, size));
 	const total = widths.reduce((a, b) => a + b, 0);
 	const centers = widths.map((w, i) => -total / 2 + widths.slice(0, i).reduce((a, b) => a + b, 0) + w / 2);
-	const line = interpolate(f, [letters.length * perLetter, inEnd + 4], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
-	const swoosh = `M${-total / 2 - size * 0.1} ${size * 0.42} Q0 ${size * 0.28} ${total / 2 + size * 0.2} ${size * 0.36}`;
-	const pathLen = total + size * 0.6;
+
+	// Hand-drawn underline: starts left of the word, sags under it, runs past the
+	// last letter and ends in a small upward curl.
+	const L = -total / 2 - size * 0.12;
+	const R = total / 2 + size * 0.42;
+	const base = size * 0.5;
+	const underline = [
+		`M${L} ${base + size * 0.06}`,
+		`C${L + total * 0.3} ${base - size * 0.02} ${R - total * 0.45} ${base + size * 0.04} ${R - size * 0.18} ${base - size * 0.02}`,
+		`Q${R} ${base - size * 0.06} ${R - size * 0.06} ${base - size * 0.17}`,
+	].join(' ');
+	const lineLen = R - L + size * 0.6;
+	const line = interpolate(f, [lineStart, lineEnd], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+
+	const textProps = {
+		textAnchor: 'middle' as const,
+		fontFamily: UI.fontFamily,
+		fontWeight: FONT.bold,
+		fontSize: size,
+	};
+
 	return (
 		<AbsoluteFill style={{ pointerEvents: 'none' }}>
 			<svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: 'absolute', inset: 0, overflow: 'visible' }}>
-				<g transform={`translate(${x} ${y}) rotate(-4) scale(${outT})`}>
-					{/* Swoosh underline: dark outline under a yellow stroke */}
-					<path d={swoosh} fill="none" stroke={UI.ink} strokeWidth={size * 0.12} strokeLinecap="round" strokeDasharray={pathLen} strokeDashoffset={pathLen * (1 - line)} />
-					<path d={swoosh} fill="none" stroke={YELLOW} strokeWidth={size * 0.06} strokeLinecap="round" strokeDasharray={pathLen} strokeDashoffset={pathLen * (1 - line)} />
+				<defs>
+					{/* Seeded wobble for marker-like edges (same result on every render). */}
+					<filter id={`${uid}-rough`} x="-20%" y="-20%" width="140%" height="140%">
+						<feTurbulence type="fractalNoise" baseFrequency="0.028" numOctaves={2} seed={seed} result="noise" />
+						<feDisplacementMap in="SourceGraphic" in2="noise" scale={size * 0.045} xChannelSelector="R" yChannelSelector="G" />
+					</filter>
+					<filter id={`${uid}-rough-line`} x="-10%" y="-60%" width="120%" height="220%">
+						<feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves={1} seed={seed + 3} result="noise" />
+						<feDisplacementMap in="SourceGraphic" in2="noise" scale={size * 0.03} xChannelSelector="R" yChannelSelector="G" />
+					</filter>
+				</defs>
+				<g transform={`translate(${x} ${y}) rotate(-3) scale(${out})`}>
+					{/* Underline: dark outline under a thin yellow stroke, drawn left → right */}
+					<g filter={`url(#${uid}-rough-line)`}>
+						<path d={underline} fill="none" stroke={INK} strokeWidth={size * 0.085} strokeLinecap="round" strokeLinejoin="round" strokeDasharray={lineLen} strokeDashoffset={lineLen * (1 - line)} />
+						<path d={underline} fill="none" stroke={YELLOW} strokeWidth={size * 0.038} strokeLinecap="round" strokeLinejoin="round" strokeDasharray={lineLen} strokeDashoffset={lineLen * (1 - line)} />
+					</g>
 					{letters.map((ch, i) => {
-						const p = spring({ frame: f - i * perLetter, fps, config: { damping: 9, mass: 0.5, stiffness: 200 } });
-						if (f - i * perLetter < 0) return null;
-						const wobble = i % 2 === 0 ? -5 : 4;
+						if (ch === ' ') return null;
+						const lf = f - i * perLetter;
+						if (lf < 0) return null;
+						const p = spring({ frame: lf, fps, config: { damping: 8, mass: 0.5, stiffness: 210 } });
+						// Hand-drawn irregularity per letter (seeded): tilt, baseline, size.
+						const tilt = (random(`day-r-${seed}-${i}`) - 0.5) * 16;
+						const lift = (random(`day-y-${seed}-${i}`) - 0.5) * size * 0.1;
+						const grow = 0.94 + random(`day-s-${seed}-${i}`) * 0.14;
+						const clipId = `${uid}-clip-${i}`;
+						const glyphY = size * 0.35;
 						return (
-							<g key={i} transform={`translate(${centers[i]} ${(1 - p) * -60}) rotate(${wobble}) scale(${0.3 + 0.7 * p})`}>
-								<text
-									y={size * 0.34 + 10}
-									textAnchor="middle"
-									fontFamily={UI.fontFamily}
-									fontWeight={FONT.bold}
-									fontSize={size}
-									fill={UI.ink}
-									stroke={UI.ink}
-									strokeWidth={size * 0.16}
-									strokeLinejoin="round"
-									opacity={0.35}
-								>
+							<g
+								key={i}
+								transform={`translate(${centers[i]} ${lift + (1 - p) * -size * 0.3}) rotate(${tilt}) scale(${(0.3 + 0.7 * p) * grow})`}
+								filter={`url(#${uid}-rough)`}
+							>
+								<clipPath id={clipId}>
+									<text {...textProps} y={glyphY}>
+										{ch}
+									</text>
+								</clipPath>
+								{/* Soft drop shadow */}
+								<text {...textProps} y={glyphY + size * 0.05} fill={INK} stroke={INK} strokeWidth={size * 0.17} strokeLinejoin="round" opacity={0.3}>
 									{ch}
 								</text>
-								<text
-									y={size * 0.34}
-									textAnchor="middle"
-									fontFamily={UI.fontFamily}
-									fontWeight={FONT.bold}
-									fontSize={size}
-									fill={YELLOW}
-									stroke={UI.ink}
-									strokeWidth={size * 0.16}
-									strokeLinejoin="round"
-									paintOrder="stroke"
-								>
+								{/* Thick dark outline */}
+								<text {...textProps} y={glyphY} fill={INK} stroke={INK} strokeWidth={size * 0.17} strokeLinejoin="round">
 									{ch}
 								</text>
+								{/* Yellow fill */}
+								<text {...textProps} y={glyphY} fill={YELLOW}>
+									{ch}
+								</text>
+								{/* One hard cel shadow on the lower part of the letter */}
+								<rect x={-size} y={glyphY - size * 0.2} width={size * 2} height={size} fill={YELLOW_SHADE} clipPath={`url(#${clipId})`} />
 							</g>
 						);
 					})}

@@ -2,6 +2,7 @@ import { useCurrentFrame } from 'remotion';
 import {
 	ComicText,
 	DayTitle,
+	dayTitleText,
 	HomeForeground,
 	HomeLivingRoom,
 	PLAZA_SPAWN,
@@ -46,7 +47,7 @@ export const ContohShot = () => {
 					screen={
 						<>
 							<RobloxHud players={24} />
-							<DayTitle text="HARI 1" />
+							<DayTitle text={dayTitleText(1)} />
 						</>
 					}
 				/>

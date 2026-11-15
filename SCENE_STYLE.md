@@ -38,10 +38,14 @@ Yang **tidak berubah**: desain karakter dan gaya render tetap mengikuti `REXLOX_
 - Gaya: putih, outline gelap tebal (sama §2). **Kata kunci** diberi warna, utamanya **hijau `#5EEA6A`** dan **kuning `#FFD43B`** (penanda `{hijau:…}`, `{kuning:…}`); merah untuk kata negatif.
 - Tanda baca tetap tampil (`…`, `?!`).
 
-### 0.5 Judul hari ("HARI 1")
-- Huruf display besar **kuning `#FFD43B`**, outline gelap tebal, sedikit miring (−4°), muncul **huruf per huruf** dengan pop, ditambah **garis coretan (swoosh)** kuning di bawahnya yang tergambar sendiri. Tampil ±1 detik, lalu pop keluar.
-- Selalu di atas shot **establishing lebar**, sekitar y 760.
-- Komponen: `src/components/DayTitle.tsx`.
+### 0.5 Judul hari ("HARI 1", "HARI 2", …) — format resmi
+**Acuan yang disetujui pemilik:** `references/style/day-title-format.png` (lokal, tidak di-commit). Format ini dipakai **setiap kali** episode punya hari pertama, kedua, dan seterusnya.
+- **Teks:** `HARI n` (`dayTitleText(n)`).
+- **Huruf:** gaya **spidol/tulisan tangan**, gemuk, **kuning `#FFD43B`**, **outline gelap tebal** (`#0F121C`, ±17% tinggi huruf). Setiap huruf sedikit berbeda: miring ±8°, naik-turun ±5%, ukuran 94–108% (acak dengan seed tetap). Tepinya sedikit bergelombang (efek SVG ber-seed, hasil selalu sama). Satu bayangan cel keras `#F2B705` di bagian bawah huruf (bible §3) dan bayangan jatuh tipis.
+- **Garis bawah:** coretan tangan **kuning tipis dengan outline gelap**, mulai sedikit di kiri huruf pertama, melengkung di bawah kata, melewati huruf terakhir, lalu **berakhir dengan ikal kecil ke atas**.
+- **Gerak:** huruf muncul **satu per satu** dengan pop, garis bawah tergambar kiri → kanan, tahan ±1 detik, lalu pop keluar.
+- **Posisi:** di atas shot **establishing lebar**, tengah horizontal, sekitar y 760, seluruh judul miring −3°. Tinggi huruf 250 px.
+- Komponen: `src/components/DayTitle.tsx` (`<DayTitle text={dayTitleText(1)} />`).
 
 ### 0.6 HUD dunia Roblox
 Bentuk generik, **tanpa logo platform**. Panel gelap transparan `rgba(15, 18, 28, 0.78)`, teks putih Fredoka.

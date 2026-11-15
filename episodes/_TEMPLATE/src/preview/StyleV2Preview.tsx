@@ -8,6 +8,7 @@ import {
 	ComicText,
 	CommentsPanel,
 	DayTitle,
+	dayTitleText,
 	GameBanner,
 	HomeForeground,
 	HomeLivingRoom,
@@ -84,7 +85,7 @@ export const StyleV2Preview = () => (
 			</Camera>
 			<Vignette />
 			<RobloxHud players={24} />
-			<DayTitle text="HARI 1" at={2} hold={18} />
+			<DayTitle text={dayTitleText(1)} at={2} hold={18} />
 		</Sequence>
 
 		{/* 2. Real world: layered living room, two-shot, foreground table, sound word */}
