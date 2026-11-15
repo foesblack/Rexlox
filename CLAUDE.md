@@ -31,6 +31,8 @@ Desain karakter harus sama di setiap scene.
 ## Gaya Scene
 **Acuan: [`SCENE_STYLE.md`](SCENE_STYLE.md).** Wajib dibaca sebelum membuat scene. Font (Fredoka), ukuran dan posisi caption, warna latar dan panel UI, gaya ikon, nametag, serta gerak kamera default mengikuti dokumen tersebut.
 
+**Gaya resmi sekarang: REXLOX v2 ([`SCENE_STYLE.md` §0](SCENE_STYLE.md), keputusan pemilik 15 November 2026).** Framing dekat, potongan cepat (±1–1,5 detik), caption 1–2 kata di tengah (y 1250), set rumah berlapis vs dunia Roblox dengan HUD, judul "HARI n" kuning gaya kuas, teks bunyi dan efek komik, panel game, dan penutup panel komentar. Desain karakter dan gaya render tetap mengikuti bible.
+
 ## Narasi
 - Berbahasa **Indonesia**, sudut pandang **orang kedua ("kamu")**.
 - `narasi.mp3` **tidak boleh dimodifikasi** dalam bentuk apa pun (tidak dipotong, di-edit, di-encode ulang, atau diubah kecepatannya).

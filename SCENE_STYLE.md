@@ -10,6 +10,75 @@ Format frame: **1080x1920**, **30 fps** (CLAUDE.md). Semua angka posisi di bawah
 
 ---
 
+## 0. Gaya REXLOX v2 — GAYA RESMI SEKARANG
+
+**Keputusan pemilik, 15 November 2026.** Semua episode baru memakai gaya v2. Kalau §0 bertentangan dengan §1–§9, **§0 yang berlaku**. Bagian §1–§9 tetap berlaku untuk hal yang tidak diatur di sini, dan untuk Shorts lama.
+
+Arah gaya diambil dari video acuan pihak ketiga "What If Your DAD Played Roblox?" (Shorts, 57 detik). Yang dipelajari hanya **cara bercerita dan tata visualnya**. Karakter, nama, logo, dan aset video itu **tidak boleh ditiru**. Cuplikan frame acuan disimpan lokal di `references/style/` (tidak di-commit, lihat `.gitignore`).
+
+Yang **tidak berubah**: desain karakter dan gaya render tetap mengikuti `REXLOX_CHARACTER_BIBLE.md` §3 (outline gelap tebal, warna rata, satu bayangan cel, satu pita kilap). Bayangan lembut, glow, dan gradasi 3D di video acuan **tidak** diikuti.
+
+### 0.1 Framing: dekat
+- Karakter mengisi **60–80% lebar frame**. Banyak **close-up** (kepala + badan atas) dan **extreme close-up** (wajah).
+- Hindari shot lebar dengan dinding atau papan kosong yang luas. Shot lebar hanya untuk establishing (lihat §0.3) atau kerumunan.
+- Wajah harus **di atas caption**: bagian bawah kepala ≤ y 1050. Dengan `unitScale` u dan kaki di y, bawah kepala = y − 398·u. Contoh: close-up u 1.6 → kaki ≈ y 1680; extreme close-up u 2.4 → kaki ≈ y 2000 (kaki di luar frame).
+
+### 0.2 Potongan cepat
+- Ganti shot (cut) kira-kira **setiap 1–1,5 detik**. Satu kalimat SRT boleh berisi 2–3 cut.
+- Pola dasar: **establishing lebar → close-up pembicara → reaksi**.
+- Setiap cut tetap punya gerak kamera (§7).
+
+### 0.3 Dua dunia
+1. **Dunia nyata (rumah)**: set detail berlapis, yaitu latar (dinding dengan bingkai foto, jendela bergorden, rak), tengah (sofa, karakter), dan **depan** (meja dengan mug, koran, piring camilan yang terpotong tepi frame). Lapisan depan digambar **setelah** karakter.
+2. **Dunia Roblox (di dalam game)**: HUD game di lapisan layar, nametag di atas karakter, spawn pad, dan kerumunan NPC kecil. Shot establishing dunia game memakai sudut tinggi (kota, plaza, deretan rumah).
+
+### 0.4 Caption v2
+- Posisi: tengah horizontal, **baseline y = 1250** (di atas dada karakter, di bawah wajah). Komponen `Caption` tetap default 1700 supaya Shorts lama tidak berubah; episode v2 mengirim `y={1250}`.
+- Isi: **1–2 kata** per caption (aturan CLAUDE.md 1–3 kata tetap batas atas).
+- Gaya: putih, outline gelap tebal (sama §2). **Kata kunci** diberi warna, utamanya **hijau `#5EEA6A`** dan **kuning `#FFD43B`** (penanda `{hijau:…}`, `{kuning:…}`); merah untuk kata negatif.
+- Tanda baca tetap tampil (`…`, `?!`).
+
+### 0.5 Judul hari ("HARI 1")
+- Huruf display besar **kuning `#FFD43B`**, outline gelap tebal, sedikit miring (−4°), muncul **huruf per huruf** dengan pop, ditambah **garis coretan (swoosh)** kuning di bawahnya yang tergambar sendiri. Tampil ±1 detik, lalu pop keluar.
+- Selalu di atas shot **establishing lebar**, sekitar y 760.
+- Komponen: `src/components/DayTitle.tsx`.
+
+### 0.6 HUD dunia Roblox
+Bentuk generik, **tanpa logo platform**. Panel gelap transparan `rgba(15, 18, 28, 0.78)`, teks putih Fredoka.
+- Kiri atas: dua tombol bulat-kotak (menu, chat).
+- Kanan atas: pil **"Pemain"** dengan ikon pemain dan jumlah. Saat ada yang bergabung, angka naik dengan pop.
+- Opsional: **kotak chat** (nama berwarna + pesan, muncul satu per satu, baris ketik di bawah) dan **daftar pemain**.
+- Nama pemain dan isi chat **buatan sendiri**, jangan dari video lain.
+
+### 0.7 Teks bunyi dan efek komik
+- **Teks bunyi** (onomatope) di dekat aksi, mengikuti SFX: "BRAK!", "TING!", "KLIK!", "DUK!", "BZZT!", "POOF!". Kuning (atau warna aksen), miring, outline gelap tebal, ledakan bintang putih di belakangnya, hidup ±0,7 detik.
+- **Efek komik** di sekitar kepala/aksi: tetes keringat, kepulan uap kesal, kilau (sparkle), lingkaran gerak, garis kecepatan. Efek ini digambar di **lapisan scene**, bukan bagian wajah karakter. FX wajah baru (di `face/expressions.ts`) tetap butuh persetujuan desain (`CHARACTER_SYSTEM.md` §6).
+
+### 0.8 Panel game sebagai alat cerita
+- Banner gaya game untuk pencapaian atau hukuman, misalnya "PUSH-UP 0/100", "KABUR GAGAL 1", "NILAI AYAH: 45". Panel membulat dengan outline gelap, cakram ikon di kiri, label kecil + nilai besar, kilau kecil saat muncul.
+- Hijau untuk hasil baik, merah untuk hasil buruk, biru (`UI.panel`) untuk netral.
+
+### 0.9 Penutup: panel komentar
+- Ajakan komentar ditutup dengan **panel komentar** gaya aplikasi: judul "Komentar" + jumlah, 3–4 komentar (avatar blok, nama, teks, ikon hati + jumlah like), satu komentar disematkan. Panel meluncur dari atas di atas karakter yang tertawa.
+- Nama dan isi komentar buatan sendiri. Tetap **tanpa end screen**: video selesai saat narasi selesai.
+
+### 0.10 Vignette
+- Tepi frame sedikit digelapkan (radial, maksimal ±18% gelap di sudut) di lapisan scene, di bawah caption dan HUD.
+
+### 0.11 Batasan
+- **Tampak belakang / samping** (shot dari balik bahu, push-up dari samping) masih **BELUM DITENTUKAN** di bible. Jangan dipakai sebelum desainnya ada.
+- NPC kerumunan mengikuti `characters/NPC.md` §3 (seed tetap, detail rendah).
+
+### 0.12 Status komponen
+
+| Bagian | Komponen | Status |
+|---|---|---|
+| Judul hari | `src/components/DayTitle.tsx` | ada |
+| Caption v2 | `Caption` dengan `y={1250}` | ada (lewat prop) |
+| HUD Roblox, teks bunyi, efek komik, panel game, panel komentar, vignette, set berlapis | — | belum dibuat |
+
+---
+
 ## 1. Font
 
 | | Nilai |
