@@ -33,12 +33,16 @@ Desain karakter harus sama di setiap scene.
 
 **Gaya resmi sekarang: REXLOX v2 ([`SCENE_STYLE.md` §0](SCENE_STYLE.md), keputusan pemilik 15 November 2026).** Framing dekat, potongan cepat (±1–1,5 detik), caption 1–2 kata di tengah (y 1250), set rumah berlapis vs dunia Roblox dengan HUD, judul "HARI n" kuning gaya kuas, teks bunyi dan efek komik, panel game, dan penutup panel komentar. Desain karakter dan gaya render tetap mengikuti bible.
 
-**Episode baru: salin [`episodes/_TEMPLATE`](episodes/_TEMPLATE/README.md)** ke `episodes/EPxxx`. Template sudah memakai gaya v2, validasi, dan `npm run render`. Jangan mengubah folder episode lama yang sudah diunggah (misalnya `episodes/EP006`).
+**Episode baru: salin [`episodes/_TEMPLATE`](episodes/_TEMPLATE/README.md)** ke `episodes/EPxxx`. Template sudah memakai gaya v2, validasi, dan `npm run render`. Jangan mengubah folder episode lama yang sudah diunggah (`episodes/EP006`, `episodes/EP007`).
 
 ## Narasi
 - Berbahasa **Indonesia**, sudut pandang **orang kedua ("kamu")**.
 - `narasi.mp3` **tidak boleh dimodifikasi** dalam bentuk apa pun (tidak dipotong, di-edit, di-encode ulang, atau diubah kecepatannya).
 - **Timing** semua scene, animasi, dan caption **diambil dari `narasi.srt`**.
+- **Jeda sinkron (aturan pemilik, 15 November 2026, berlaku mulai EP008, [`SCENE_STYLE.md` §0.13](SCENE_STYLE.md)):** kalau visual sebuah kalimat belum selesai, **perpanjang visualnya**. Caranya: sisipkan hening di jeda antar-kalimat (`"holds"` di `timeline.json`), lalu kalimat berikutnya menyusul. File `narasi.mp3` tetap tidak diubah; audio hanya diputar per segmen dan dipotong di bagian hening. Cue, caption, shot, SFX, dan lip-sync semua ikut bergeser, jadi **semuanya tetap sinkron tanpa kecuali**. Jangan sampai ada visual yang terpotong atau melewati dialognya.
+
+## Gerakan
+- **Setiap gerakan karakter harus halus** (mulai EP008) seperti video referensi ([`SCENE_STYLE.md` §0.13](SCENE_STYLE.md)). Tanpa getaran cepat, semua gerak memakai easing, ganti pose dengan cross-fade (`seq()`), pose diam tetap bernapas, dan efek tidak muncul tiba-tiba.
 
 ## Caption
 - Setiap caption berisi **1–3 kata**.

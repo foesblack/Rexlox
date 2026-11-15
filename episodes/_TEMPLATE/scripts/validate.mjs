@@ -11,6 +11,11 @@
  *  5. Timeline: shots cover every cue once, in order; SFX files exist; every SFX
  *     is quieter than the narration.
  *  6. Captions: every on-screen caption has 1–3 words.
+ *  6b. Sync holds (REXLOX rule, SCENE_STYLE.md §0.13): optional silent pauses
+ *     after a sentence so its visual can finish before the next line starts.
+ *     narasi.mp3 itself is never changed: it is played in segments, split in
+ *     the silence between two SRT cues; cues, captions, SFX, shots and
+ *     lip-sync all move with the pause, so everything stays in sync.
  *  7. Master assets: character presets, rig, components, font exist in the
  *     repository; Rexlox's design tokens still match the Character Bible.
  *  8. Character consistency: the episode does not redefine master characters
@@ -275,6 +280,66 @@ const bad = captions.filter((c) => c.words < 1 || c.words > 2);
 if (bad.length) fail(`${bad.length} caption(s) have more than 2 words.`);
 else ok(`${captions.length} captions, all 1–2 words, timed inside their SRT cue`);
 
+/* ---------- 6b. Sync holds ---------- */
+section('6b. Sync holds (visual finishes before the next line, SCENE_STYLE.md §0.13)');
+const AUDIO_FRAMES = Math.ceil((mp3.durationMs / 1000) * FPS);
+const holdsIn = timeline.holds ?? {};
+const holds = {};
+for (const [k, v] of Object.entries(holdsIn)) {
+	if (k.startsWith('_')) continue;
+	const i = Number(k);
+	const cue = cues[i - 1];
+	if (!cue || cue.index !== i) {
+		fail(`holds: cue ${k} is not in the SRT.`);
+		continue;
+	}
+	if (!Number.isInteger(v) || v < 0 || v > 90) {
+		fail(`holds: cue ${k} = ${v}; a hold must be a whole number of frames, 0–90 (max 3 s).`);
+		continue;
+	}
+	if (v === 0) continue;
+	const next = cues[i];
+	if (next && next.startMs - cue.endMs < 40) {
+		fail(`holds: no silence between cue ${i} and cue ${i + 1} (${next.startMs - cue.endMs} ms) — a pause there would cut a word. Put the hold on another cue.`);
+		continue;
+	}
+	holds[i] = v;
+}
+/** Split frame (original audio) for a hold after cue i: middle of the silence before the next cue; the end of the audio after the last cue. */
+const splitFrame = (i) => {
+	const cue = cues[i - 1];
+	const next = cues[i];
+	if (!next) return AUDIO_FRAMES;
+	const f = Math.round((((cue.endMs + next.startMs) / 2) / 1000) * FPS);
+	return Math.min(Math.max(f, Math.ceil((cue.endMs / 1000) * FPS)), Math.floor((next.startMs / 1000) * FPS));
+};
+const holdCues = Object.keys(holds).map(Number).sort((a, b) => a - b);
+const segments = [];
+{
+	let src = 0;
+	let at = 0;
+	for (const i of holdCues) {
+		const split = splitFrame(i);
+		if (split > src) segments.push({ from: at, trimBefore: src, durationInFrames: split - src });
+		at += split - src + holds[i];
+		src = split;
+	}
+	if (AUDIO_FRAMES > src) segments.push({ from: at, trimBefore: src, durationInFrames: AUDIO_FRAMES - src });
+}
+const totalHold = holdCues.reduce((sum, i) => sum + holds[i], 0);
+/** Frames of pause inserted before cue i (all holds of earlier cues). */
+const shiftFrames = (i) => holdCues.filter((k) => k < i).reduce((sum, k) => sum + holds[k], 0);
+const shiftMs = (i) => Math.round((shiftFrames(i) * 1000) / FPS);
+const syncedCues = cues.map((c) => ({ ...c, startMs: c.startMs + shiftMs(c.index), endMs: c.endMs + shiftMs(c.index), srtStartMs: c.startMs, srtEndMs: c.endMs }));
+const syncedCaptions = captions.map((c) => ({ ...c, startMs: c.startMs + shiftMs(c.cue), endMs: c.endMs + shiftMs(c.cue) }));
+for (let n = 1; n < syncedCues.length; n++) {
+	if (syncedCues[n].startMs < syncedCues[n - 1].endMs) fail(`Sync: cue ${n + 1} overlaps cue ${n} after the holds.`);
+}
+if (holdCues.length) {
+	ok(`${holdCues.length} holds, +${totalHold} frames (+${(totalHold / FPS).toFixed(2)} s) of silence between sentences: ${holdCues.map((i) => `#${i}+${holds[i]}`).join(' ')}`);
+	ok(`narasi.mp3 untouched: played as ${segments.length} segments, every split inside the silence between two SRT lines; cues, captions, SFX, shots and lip-sync shifted with them`);
+} else ok('No holds: narration plays in one piece, timing = narasi.srt');
+
 /* ---------- 7. Master assets ---------- */
 section('7. Repository master (characters, rig, components)');
 const MASTER = [
@@ -377,17 +442,26 @@ const v = timeline.video;
 if (v.width !== 1080 || v.height !== 1920 || v.fps !== 30) fail(`Video must be 1080x1920 @ 30 fps (timeline.json has ${v.width}x${v.height} @ ${v.fps}).`);
 const root = fs.readFileSync(path.join(EP, 'src/Root.tsx'), 'utf8');
 if (!/id="REXLOX-EPISODE"/.test(root)) fail('src/Root.tsx must register the composition id "REXLOX-EPISODE".');
-const durationInFrames = Math.ceil((mp3.durationMs / 1000) * FPS);
-ok(`REXLOX-EPISODE: ${v.width}x${v.height}, ${v.fps} fps, ${durationInFrames} frames (${(durationInFrames / FPS).toFixed(2)} s = audio length), H.264 + AAC → out/REXLOX_${timeline.episode}.mp4`);
+const durationInFrames = AUDIO_FRAMES + totalHold;
+ok(`REXLOX-EPISODE: ${v.width}x${v.height}, ${v.fps} fps, ${durationInFrames} frames (${(durationInFrames / FPS).toFixed(2)} s = audio ${(AUDIO_FRAMES / FPS).toFixed(2)} s + holds ${(totalHold / FPS).toFixed(2)} s), H.264 + AAC → out/REXLOX_${timeline.episode}.mp4`);
 
 /* ---------- Write generated data ---------- */
 if (!errors.length) {
 	const out = {
 		note: 'GENERATED by scripts/validate.mjs from public/narasi.srt and public/narasi.mp3. Do not edit by hand.',
 		fps: FPS,
-		audio: { file: 'narasi.mp3', durationMs: Math.round(mp3.durationMs), durationInFrames, sha256: lock['narasi.mp3'] },
-		cues: cues.map((c) => ({ ...c, speaker: timeline.cueSpeaker[String(c.index)] })),
-		captions,
+		audio: {
+			file: 'narasi.mp3',
+			durationMs: Math.round(mp3.durationMs),
+			audioFrames: AUDIO_FRAMES,
+			holdFrames: totalHold,
+			durationInFrames,
+			sha256: lock['narasi.mp3'],
+			holds,
+			segments,
+		},
+		cues: syncedCues.map((c) => ({ ...c, speaker: timeline.cueSpeaker[String(c.index)] })),
+		captions: syncedCaptions,
 	};
 	const file = path.join(EP, 'src/generated/episode.json');
 	fs.mkdirSync(path.dirname(file), { recursive: true });

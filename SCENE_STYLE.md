@@ -91,6 +91,27 @@ Episode baru dibuat dari **[`episodes/_TEMPLATE`](episodes/_TEMPLATE/README.md)*
 | Set kelas berlapis | `src/sets/Classroom.tsx` (`Classroom` + `ClassroomForeground`) |
 | Caption v2 (§0.4) | `Caption` dengan `y={1250}`; potongan 1–2 kata dibuat `scripts/validate.mjs` di template |
 | Potongan cepat (§0.2) | `<Cut>` di `episodes/_TEMPLATE/src/engine.tsx` |
+| Gerakan halus (§0.13) | `src/rig/Actor.tsx` (filter waktu + `enter`, `fxAt`) dan `src/rig/poses.ts` (`seq()`, pose halus) di template |
+| Jeda sinkron (§0.13) | `"holds"` di `src/data/timeline.json`, diproses `scripts/validate.mjs`, diputar per segmen oleh `src/Episode.tsx` |
+
+### 0.13 Gerakan halus dan visual selesai sebelum kalimat berikutnya (aturan pemilik, 15 November 2026)
+
+**Berlaku untuk episode baru mulai EP008** (dari `episodes/_TEMPLATE`). EP006 dan EP007 sudah diunggah dan tidak diubah.
+
+**A. Setiap gerakan karakter harus halus**, seperti video referensi:
+- **Tidak ada getaran cepat.** Osilasi paling cepat ±8 frame per siklus. Kaget, marah, dan tertawa dibuat dengan gemetar atau ayunan lambat, ditambah ekspresi dan efek komik. Jangan pakai getaran 4–6 frame.
+- **Semua gerak memakai easing** (sinus atau kubik), tidak pernah lompat linear. Memalu memakai ayunan naik yang di-ease dan pukulan turun yang dipercepat. Lompat dan memantul mendarat dengan lembut.
+- **Ganti pose di dalam satu cut memakai `seq()`** (cross-fade ±6–10 frame), bukan kondisi `f < n ? A : B`. Ekspresi diganti lewat daftar kunci `[[frame, ekspresi]]` (blend 8 frame). Efek komik yang muncul di tengah cut memakai `fxAt`, bukan dipasang tiba-tiba.
+- **Tidak ada yang membeku.** Pose diam (bangga, menunjuk, menawarkan) tetap bernapas: lengan dan kepala berayun pelan.
+- **Actor menghaluskan semuanya otomatis.** Setiap pose disaring Gaussian ±3 frame, jadi peralihan blend dan tidak ada getaran. Di awal cut karakter masuk ke posenya dengan sedikit overshoot (`enter`, default 7 frame; `enter={0}` kalau harus langsung dalam pose). Mulut lip-sync bergerak kontinu (tidak patah 4 ukuran), dan kepala saat bicara bergoyang pelan.
+- Efek berulang (keringat, uap, cincin) memudar di ujung loop dan tumbuh masuk ±6 frame. Tidak ada yang teleport.
+
+**B. Visual tidak boleh terpotong oleh kalimat berikutnya.** Kalau sebuah adegan (judul hari, bangunan roboh, counter, banner, kartu perbandingan, panel komentar) belum selesai saat kalimat berikutnya mulai, **perpanjang visualnya dengan jeda sinkron (hold)**:
+- `"holds": { "13": 36 }` di `src/data/timeline.json` artinya **36 frame hening disisipkan setelah kalimat SRT #13**, di jeda antara kalimat #13 dan #14.
+- **`narasi.mp3` tidak pernah diubah** (hash tetap dikunci). Audio diputar per segmen, dan setiap potongan **hanya di tengah hening** antar-kalimat SRT. Validator menolak hold di antara dua kalimat yang menempel tanpa jeda (<40 ms), karena itu akan memotong kata. Hold setelah kalimat terakhir menambah ekor hening di akhir video.
+- **Semuanya ikut bergeser, tanpa kecuali**: cue, caption, shot, cut, SFX (`cue` + `offsetMs`), dan lip-sync. Tidak ada yang mendahului atau melewati dialognya. Visual yang diatur relatif terhadap awal cue tidak berubah. Hanya yang diatur relatif terhadap panjang shot (`len`) yang ikut memanjang.
+- Hold maksimal 90 frame (3 detik) per kalimat. Panduan: judul hari ±22–24 frame (supaya animasi `DayTitle` selesai, `hold={14}`), banner/counter ±30–40 frame setelah muncul, beat komedi ±10–15 frame.
+- Kalau SFX ditaruh pada visual yang posisinya bergantung pada `len` (misalnya tiga cut sama panjang), hitung ulang `offsetMs`-nya setelah menambah hold.
 
 ---
 
@@ -201,4 +222,4 @@ Caption (baseline 1700) selalu di bawah kaki, jadi tidak menabrak karakter.
 
 ## 9. Timing
 
-Semua momen scene (mulai animasi, ganti ekspresi, kamera shake, StatCard muncul) diambil dari waktu cue di `.srt` lewat `cueStartFrame()` dan `cueEndFrame()`, bukan dari angka frame yang ditulis langsung.
+Semua momen scene (mulai animasi, ganti ekspresi, kamera shake, StatCard muncul) diambil dari waktu cue di `.srt` lewat `cueStartFrame()` dan `cueEndFrame()`, bukan dari angka frame yang ditulis langsung. Di gaya v2, waktu cue sudah termasuk jeda sinkron (§0.13).

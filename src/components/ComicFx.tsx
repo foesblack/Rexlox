@@ -20,6 +20,8 @@ export type ComicFxProps = {
 	/** Local frame it starts. */
 	at?: number;
 	seed?: number;
+	/** Smooth-motion rule (SCENE_STYLE.md §0.13): grow in over 6 frames and fade loops at their ends. Default off so uploaded episodes stay identical; the template turns it on. */
+	smooth?: boolean;
 };
 
 const INK = UI.ink;
@@ -54,19 +56,36 @@ const Star4 = ({ x, y, r, rot }: { x: number; y: number; r: number; rot: number 
 	/>
 );
 
-export const ComicFx = ({ kind, x, y, size, at = 0, seed = 1 }: ComicFxProps) => {
+/** Loop fade: 0 at both ends of a 0..1 loop, so looping effects never jump (smooth-motion rule, SCENE_STYLE.md §0.13). */
+const loopFade = (t: number) => Math.max(0, Math.min(1, t / 0.18, (1 - t) / 0.18));
+
+export const ComicFx = (props: ComicFxProps) => {
 	const frame = useCurrentFrame();
-	const f = frame - at;
+	const f = frame - (props.at ?? 0);
 	if (f < 0) return null;
+	// Every effect fades/grows in over 6 frames instead of popping on.
+	if (!props.smooth) return fxBody(props, f);
+	const appear = Math.min(1, (f + 1) / 6);
+	return <g opacity={appear}>{fxBody(props, f)}</g>;
+};
+
+const fxBody = ({ kind, x, y, size, seed = 1, smooth = false }: ComicFxProps, f: number) => {
 	const s = size / 250;
+	const lf = (t: number) => (smooth ? loopFade(t) : 1);
+	const rise = (t: number, edge: number) => (smooth ? Math.min(1, t / edge) : 1);
 	switch (kind) {
 		case 'sweat': {
-			// Two drops at the upper side of the head, sliding down a little in a loop.
+			// Two drops at the upper side of the head, sliding down a little in a loop (fading at the loop ends).
 			const t = (f % 24) / 24;
+			const t2 = (t + 0.5) % 1;
 			return (
 				<g>
-					<Drop x={x + 120 * s} y={y - 70 * s + t * 30 * s} s={s * 1.2} />
-					<Drop x={x + 155 * s} y={y - 20 * s + ((t + 0.5) % 1) * 30 * s} s={s * 0.8} />
+					<g opacity={lf(t)}>
+						<Drop x={x + 120 * s} y={y - 70 * s + t * 30 * s} s={s * 1.2} />
+					</g>
+					<g opacity={lf(t2)}>
+						<Drop x={x + 155 * s} y={y - 20 * s + t2 * 30 * s} s={s * 0.8} />
+					</g>
 				</g>
 			);
 		}
@@ -77,7 +96,7 @@ export const ComicFx = ({ kind, x, y, size, at = 0, seed = 1 }: ComicFxProps) =>
 					{[0, 1, 2].map((i) => {
 						const t = ((f + i * 9) % 27) / 27;
 						const side = i % 2 === 0 ? -1 : 1;
-						return <Puff key={i} x={x + side * (95 + t * 40) * s} y={y - (130 + t * 110) * s} r={(22 + t * 18) * s} o={1 - t} />;
+						return <Puff key={i} x={x + side * (95 + t * 40) * s} y={y - (130 + t * 110) * s} r={(22 + t * 18) * s} o={rise(t, 0.15) * (1 - t)} />;
 					})}
 				</g>
 			);
@@ -100,7 +119,7 @@ export const ComicFx = ({ kind, x, y, size, at = 0, seed = 1 }: ComicFxProps) =>
 				<g fill="none">
 					{[0, 1].map((i) => {
 						const t = ((f + i * 8) % 16) / 16;
-						return <circle key={i} cx={x} cy={y} r={(60 + t * 160) * s} stroke="#FFFFFF" strokeWidth={8 * (1 - t) + 2} opacity={1 - t} />;
+						return <circle key={i} cx={x} cy={y} r={(60 + t * 160) * s} stroke="#FFFFFF" strokeWidth={8 * (1 - t) + 2} opacity={rise(t, 0.12) * (1 - t)} />;
 					})}
 				</g>
 			);

@@ -1,13 +1,25 @@
 {
   "episode": "EP000",
   "title": "Judul episode",
-  "video": { "width": 1080, "height": 1920, "fps": 30 },
-  "audio": { "narration": "narasi.mp3", "srt": "narasi.srt", "script": "naskah.txt", "narrationVolume": 1 },
+  "video": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "audio": {
+    "narration": "narasi.mp3",
+    "srt": "narasi.srt",
+    "script": "naskah.txt",
+    "narrationVolume": 1
+  },
   "speakers": {
     "NARATOR": "NARATOR (GANESH)",
     "REXLOX": "REXLOX (REHAN)"
   },
   "cueSpeaker": {},
   "shots": [],
-  "sfx": []
+  "sfx": [],
+  "holds": {
+    "_note": "Optional: frames of silence AFTER a cue (in the pause before the next line) so its visual can finish, e.g. \"12\": 18. narasi.mp3 is never changed. SCENE_STYLE.md §0.13."
+  }
 }

@@ -1,5 +1,5 @@
 import { useMemo, type CSSProperties } from 'react';
-import { useCurrentFrame, useVideoConfig } from 'remotion';
+import { Easing, useCurrentFrame, useVideoConfig } from 'remotion';
 import {
 	R6Character,
 	blinkPulse,
@@ -26,9 +26,21 @@ import { useMouthOpen, type Speaker } from '../engine';
  *   speaker has an SRT cue).
  * - The character design is never changed: only the mouth shape of the
  *   current expression is swapped while talking.
+ * - Smooth motion (REXLOX rule, SCENE_STYLE.md §0.13): every pose is
+ *   time-filtered (a short Gaussian over neighbouring frames), so pose
+ *   switches blend over ~6 frames and nothing jitters; at the start of a cut
+ *   the actor eases from the neutral idle into its pose with a small
+ *   overshoot (`enter`, default 7 frames).
  */
 
 export type ExprKey = [frame: number, expression: Expression];
+type Anim = 'idle' | 'walk' | 'none';
+
+const POSE_KEYS = ['bodyX', 'bodyY', 'torsoY', 'headRotate', 'headY', 'armRight', 'armLeft', 'legRightLift', 'legLeftLift', 'legRightRotate', 'legLeftRotate'] as const;
+/** Gaussian weights over frame offsets −3..3 (σ ≈ 1.3): blends switches over ~6 frames, damps jitter faster than ~5 frames. */
+const KERNEL = [-3, -2, -1, 0, 1, 2, 3].map((d) => ({ d, w: Math.exp(-(d * d) / (2 * 1.3 * 1.3)) }));
+const KERNEL_SUM = KERNEL.reduce((a, k) => a + k.w, 0);
+const ENTER_EASE = Easing.out(Easing.back(1.6));
 
 export type ActorProps = {
 	spec: CharacterSpec;
@@ -37,7 +49,8 @@ export type ActorProps = {
 	y: number;
 	/** Pixels per character unit. 1.2 ≈ SCENE_STYLE default (940 px tall). */
 	unit?: number;
-	anim?: 'idle' | 'walk' | 'none';
+	/** Base animation; a function of the (cut-relative) frame lets walk → idle blend smoothly. */
+	anim?: Anim | ((frame: number) => Anim);
 	/** Pose overrides on top of the animation (absolute values). */
 	pose?: (frame: number, base: Pose) => Partial<Pose>;
 	expr?: Expression | ExprKey[];
@@ -50,6 +63,10 @@ export type ActorProps = {
 	holdArm?: 'right' | 'left';
 	/** Comic FX around the head (style v2, SCENE_STYLE.md §0.7), drawn in the scene layer. */
 	fx?: ComicFxKind[];
+	/** Frame at which the fx start (they animate in from there instead of popping). */
+	fxAt?: number;
+	/** Frames to ease from neutral into the pose at the start of the cut (0 = start in pose). */
+	enter?: number;
 	style?: CSSProperties;
 };
 
@@ -103,6 +120,8 @@ export const Actor = ({
 	seed = 1,
 	nametag,
 	fx,
+	fxAt = 0,
+	enter = 7,
 	hold,
 	holdArm = 'right',
 	style,
@@ -113,14 +132,33 @@ export const Actor = ({
 	const info = useMemo(() => describeCharacter(spec), [spec]);
 	const open = useMouthOpen(speaker);
 
-	// Body
-	const input = { frame: frame + seed * 7, fps, durationInFrames: 100000 };
-	const base =
-		anim === 'walk' ? rig.walkPose(input) : anim === 'idle' ? rig.idlePose(input) : rig.MASTER_POSE;
-	const p: Pose = { ...base, ...(pose ? pose(frame, base) : {}) };
+	// Body: pose at frame t (rig animation + overrides), eased in at the cut start.
+	const baseAt = (t: number): Pose => {
+		const a = typeof anim === 'function' ? anim(t) : anim;
+		const input = { frame: t + seed * 7, fps, durationInFrames: 100000 };
+		return a === 'walk' ? rig.walkPose(input) : a === 'idle' ? rig.idlePose(input) : rig.MASTER_POSE;
+	};
+	const poseAt = (t: number): Pose => {
+		const b = baseAt(t);
+		if (!pose) return b;
+		const full: Pose = { ...b, ...pose(t, b) };
+		if (enter <= 0 || t >= enter) return full;
+		const k = ENTER_EASE(Math.max(0, t) / enter);
+		const out = { ...full };
+		for (const key of POSE_KEYS) out[key] = b[key] + (full[key] - b[key]) * k;
+		return out;
+	};
+	// Temporal filter: smooth blends and no jitter, whatever the pose functions do.
+	const p = { ...rig.MASTER_POSE } as Pose;
+	for (const key of POSE_KEYS) p[key] = 0;
+	for (const { d, w } of KERNEL) {
+		const q = poseAt(frame + d);
+		for (const key of POSE_KEYS) p[key] += (q[key] * w) / KERNEL_SUM;
+	}
 	if (open > 0) {
-		p.headRotate += Math.sin(frame * 0.9 + seed) * 2.2 * open;
-		p.torsoY -= open * 3;
+		// Gentle talking head bob (slow sway, scaled by the smoothed mouth).
+		p.headRotate += Math.sin(frame * 0.32 + seed) * 2.4 * open;
+		p.torsoY -= open * 2.5;
 	}
 
 	// Face
@@ -174,6 +212,8 @@ export const Actor = ({
 							x={left + (330 - v.x + p.bodyX) * unit}
 							y={top + (240 - v.y + p.bodyY + p.torsoY + p.headY) * unit}
 							size={250 * unit}
+							at={fxAt}
+							smooth
 							seed={seed}
 						/>
 					))}
