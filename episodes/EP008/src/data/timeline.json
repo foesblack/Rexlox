@@ -1,0 +1,826 @@
+{
+  "episode": "EP008",
+  "title": "Bagaimana Jika Kamu Menemukan TOMBOL yang Memberikan ROBUX?!",
+  "video": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "audio": {
+    "narration": "narasi.mp3",
+    "srt": "narasi.srt",
+    "script": "naskah.txt",
+    "narrationVolume": 1
+  },
+  "speakers": {
+    "NARATOR": "NARATOR — GANESH",
+    "REXLOX": "REXLOX — REHAN",
+    "AYAH": "AYAH — MIZANI",
+    "IBU": "IBU — ZORIN"
+  },
+  "cueSpeaker": {
+    "1": "NARATOR",
+    "2": "NARATOR",
+    "3": "NARATOR",
+    "4": "NARATOR",
+    "5": "NARATOR",
+    "6": "NARATOR",
+    "7": "REXLOX",
+    "8": "REXLOX",
+    "9": "NARATOR",
+    "10": "NARATOR",
+    "11": "NARATOR",
+    "12": "NARATOR",
+    "13": "NARATOR",
+    "14": "REXLOX",
+    "15": "REXLOX",
+    "16": "NARATOR",
+    "17": "NARATOR",
+    "18": "NARATOR",
+    "19": "NARATOR",
+    "20": "NARATOR",
+    "21": "NARATOR",
+    "22": "NARATOR",
+    "23": "AYAH",
+    "24": "AYAH",
+    "25": "AYAH",
+    "26": "NARATOR",
+    "27": "NARATOR",
+    "28": "NARATOR",
+    "29": "REXLOX",
+    "30": "REXLOX",
+    "31": "NARATOR",
+    "32": "NARATOR",
+    "33": "NARATOR",
+    "34": "NARATOR",
+    "35": "NARATOR",
+    "36": "NARATOR",
+    "37": "NARATOR",
+    "38": "NARATOR",
+    "39": "NARATOR",
+    "40": "NARATOR",
+    "41": "REXLOX",
+    "42": "REXLOX",
+    "43": "NARATOR",
+    "44": "NARATOR",
+    "45": "NARATOR",
+    "46": "NARATOR",
+    "47": "NARATOR",
+    "48": "REXLOX",
+    "49": "REXLOX",
+    "50": "AYAH",
+    "51": "NARATOR",
+    "52": "IBU",
+    "53": "IBU",
+    "54": "AYAH",
+    "55": "NARATOR",
+    "56": "NARATOR",
+    "57": "NARATOR",
+    "58": "NARATOR",
+    "59": "REXLOX",
+    "60": "REXLOX",
+    "61": "NARATOR"
+  },
+  "shots": [
+    {
+      "id": "S01",
+      "first": 1,
+      "last": 1,
+      "title": "Hook: tombol merah misterius"
+    },
+    {
+      "id": "S02",
+      "first": 2,
+      "last": 3,
+      "title": "Hari 1: menemukan tombol"
+    },
+    {
+      "id": "S03",
+      "first": 4,
+      "last": 6,
+      "title": "Tekan sekali: TING! 100 Robux"
+    },
+    {
+      "id": "S04",
+      "first": 7,
+      "last": 8,
+      "title": "Rexlox: beneran dapat Robux?!"
+    },
+    {
+      "id": "S05",
+      "first": 9,
+      "last": 10,
+      "title": "Hari 2: kembali ke tombol"
+    },
+    {
+      "id": "S06",
+      "first": 11,
+      "last": 12,
+      "title": "TING! 1.000 Robux"
+    },
+    {
+      "id": "S07",
+      "first": 13,
+      "last": 15,
+      "title": "Lompat kegirangan: tombol gokil"
+    },
+    {
+      "id": "S08",
+      "first": 16,
+      "last": 18,
+      "title": "Hari 3: menekan berkali-kali"
+    },
+    {
+      "id": "S09",
+      "first": 19,
+      "last": 21,
+      "title": "10 ribu, 50 ribu, 100 ribu"
+    },
+    {
+      "id": "S10",
+      "first": 22,
+      "last": 25,
+      "title": "Ayah datang: geser dikit"
+    },
+    {
+      "id": "S11",
+      "first": 26,
+      "last": 28,
+      "title": "Ayah menekan: TIIING! 1 juta"
+    },
+    {
+      "id": "S12",
+      "first": 29,
+      "last": 30,
+      "title": "Rexlox: kita jadi orang kaya"
+    },
+    {
+      "id": "S13",
+      "first": 31,
+      "last": 31,
+      "title": "CTA: satu kali pencet gratis"
+    },
+    {
+      "id": "S14",
+      "first": 32,
+      "last": 35,
+      "title": "Hari 4: dan lagi, dan lagi"
+    },
+    {
+      "id": "S15",
+      "first": 36,
+      "last": 40,
+      "title": "3, 5, 7, 10 juta Robux"
+    },
+    {
+      "id": "S16",
+      "first": 41,
+      "last": 42,
+      "title": "Rexlox: kita kaya raya"
+    },
+    {
+      "id": "S17",
+      "first": 43,
+      "last": 44,
+      "title": "Tapi tiba-tiba: notifikasi"
+    },
+    {
+      "id": "S18",
+      "first": 45,
+      "last": 47,
+      "title": "Masa percobaan habis: bayar 10 juta"
+    },
+    {
+      "id": "S19",
+      "first": 48,
+      "last": 49,
+      "title": "Rexlox: sepuluh juta?!"
+    },
+    {
+      "id": "S20",
+      "first": 50,
+      "last": 50,
+      "title": "Ayah: ke warung dulu"
+    },
+    {
+      "id": "S21",
+      "first": 51,
+      "last": 51,
+      "title": "Dunia nyata: Ayah mengendap"
+    },
+    {
+      "id": "S22",
+      "first": 52,
+      "last": 53,
+      "title": "Ibu: mau ke mana?!"
+    },
+    {
+      "id": "S23",
+      "first": 54,
+      "last": 54,
+      "title": "Ayah: beli garam"
+    },
+    {
+      "id": "S24",
+      "first": 55,
+      "last": 57,
+      "title": "Robux habis, belum beli apa-apa"
+    },
+    {
+      "id": "S25",
+      "first": 58,
+      "last": 58,
+      "title": "Ayah ikut kabur"
+    },
+    {
+      "id": "S26",
+      "first": 59,
+      "last": 60,
+      "title": "Rexlox: balikin Robux-ku!"
+    },
+    {
+      "id": "S27",
+      "first": 61,
+      "last": 61,
+      "title": "Ajakan komentar TOMBOL"
+    }
+  ],
+  "sfx": [
+    {
+      "file": "whoosh.wav",
+      "cue": 1,
+      "offsetMs": 0,
+      "volume": 0.22
+    },
+    {
+      "file": "ding.wav",
+      "cue": 1,
+      "offsetMs": 300,
+      "volume": 0.14
+    },
+    {
+      "file": "whoosh.wav",
+      "cue": 1,
+      "offsetMs": 1467,
+      "volume": 0.18
+    },
+    {
+      "file": "tick.wav",
+      "cue": 1,
+      "offsetMs": 2800,
+      "volume": 0.14
+    },
+    {
+      "file": "coin.wav",
+      "cue": 1,
+      "offsetMs": 2867,
+      "volume": 0.14
+    },
+    {
+      "file": "whoosh.wav",
+      "cue": 2,
+      "offsetMs": 0,
+      "volume": 0.22
+    },
+    {
+      "file": "whoosh.wav",
+      "cue": 3,
+      "offsetMs": 0,
+      "volume": 0.16
+    },
+    {
+      "file": "pop.wav",
+      "cue": 3,
+      "offsetMs": 1200,
+      "volume": 0.16
+    },
+    {
+      "file": "click.wav",
+      "cue": 5,
+      "offsetMs": 0,
+      "volume": 0.24
+    },
+    {
+      "file": "ting.wav",
+      "cue": 5,
+      "offsetMs": 0,
+      "volume": 0.14
+    },
+    {
+      "file": "tick.wav",
+      "cue": 6,
+      "offsetMs": 200,
+      "volume": 0.14
+    },
+    {
+      "file": "coin.wav",
+      "cue": 6,
+      "offsetMs": 867,
+      "volume": 0.16
+    },
+    {
+      "file": "boing.wav",
+      "cue": 7,
+      "offsetMs": 0,
+      "volume": 0.2
+    },
+    {
+      "file": "pop.wav",
+      "cue": 8,
+      "offsetMs": 867,
+      "volume": 0.14
+    },
+    {
+      "file": "whoosh.wav",
+      "cue": 9,
+      "offsetMs": 0,
+      "volume": 0.22
+    },
+    {
+      "file": "whoosh.wav",
+      "cue": 10,
+      "offsetMs": 0,
+      "volume": 0.16
+    },
+    {
+      "file": "click.wav",
+      "cue": 11,
+      "offsetMs": 100,
+      "volume": 0.24
+    },
+    {
+      "file": "ting.wav",
+      "cue": 11,
+      "offsetMs": 100,
+      "volume": 0.14
+    },
+    {
+      "file": "tick.wav",
+      "cue": 12,
+      "offsetMs": 267,
+      "volume": 0.14
+    },
+    {
+      "file": "coin.wav",
+      "cue": 12,
+      "offsetMs": 1000,
+      "volume": 0.16
+    },
+    {
+      "file": "boing.wav",
+      "cue": 13,
+      "offsetMs": 200,
+      "volume": 0.18
+    },
+    {
+      "file": "boing.wav",
+      "cue": 13,
+      "offsetMs": 867,
+      "volume": 0.16
+    },
+    {
+      "file": "pop.wav",
+      "cue": 14,
+      "offsetMs": 0,
+      "volume": 0.15
+    },
+    {
+      "file": "ding.wav",
+      "cue": 15,
+      "offsetMs": 733,
+      "volume": 0.14
+    },
+    {
+      "file": "whoosh.wav",
+      "cue": 16,
+      "offsetMs": 0,
+      "volume": 0.22
+    },
+    {
+      "file": "whoosh.wav",
+      "cue": 17,
+      "offsetMs": 0,
+      "volume": 0.16
+    },
+    {
+      "file": "tick.wav",
+      "cue": 17,
+      "offsetMs": 200,
+      "volume": 0.12
+    },
+    {
+      "file": "click.wav",
+      "cue": 17,
+      "offsetMs": 267,
+      "volume": 0.2
+    },
+    {
+      "file": "click.wav",
+      "cue": 17,
+      "offsetMs": 667,
+      "volume": 0.2
+    },
+    {
+      "file": "click.wav",
+      "cue": 17,
+      "offsetMs": 1067,
+      "volume": 0.2
+    },
+    {
+      "file": "click.wav",
+      "cue": 17,
+      "offsetMs": 1467,
+      "volume": 0.2
+    },
+    {
+      "file": "click.wav",
+      "cue": 17,
+      "offsetMs": 1867,
+      "volume": 0.2
+    },
+    {
+      "file": "tick.wav",
+      "cue": 18,
+      "offsetMs": 200,
+      "volume": 0.12
+    },
+    {
+      "file": "click.wav",
+      "cue": 18,
+      "offsetMs": 233,
+      "volume": 0.2
+    },
+    {
+      "file": "click.wav",
+      "cue": 18,
+      "offsetMs": 567,
+      "volume": 0.2
+    },
+    {
+      "file": "click.wav",
+      "cue": 18,
+      "offsetMs": 900,
+      "volume": 0.2
+    },
+    {
+      "file": "click.wav",
+      "cue": 18,
+      "offsetMs": 1233,
+      "volume": 0.2
+    },
+    {
+      "file": "tick.wav",
+      "cue": 19,
+      "offsetMs": 67,
+      "volume": 0.14
+    },
+    {
+      "file": "tick.wav",
+      "cue": 20,
+      "offsetMs": 67,
+      "volume": 0.14
+    },
+    {
+      "file": "register.wav",
+      "cue": 21,
+      "offsetMs": 400,
+      "volume": 0.24
+    },
+    {
+      "file": "coin.wav",
+      "cue": 21,
+      "offsetMs": 400,
+      "volume": 0.16
+    },
+    {
+      "file": "whoosh.wav",
+      "cue": 22,
+      "offsetMs": 0,
+      "volume": 0.2
+    },
+    {
+      "file": "pop.wav",
+      "cue": 22,
+      "offsetMs": 1000,
+      "volume": 0.14
+    },
+    {
+      "file": "pop.wav",
+      "cue": 23,
+      "offsetMs": 0,
+      "volume": 0.14
+    },
+    {
+      "file": "boing.wav",
+      "cue": 24,
+      "offsetMs": 133,
+      "volume": 0.2
+    },
+    {
+      "file": "ding.wav",
+      "cue": 25,
+      "offsetMs": 300,
+      "volume": 0.12
+    },
+    {
+      "file": "whoosh.wav",
+      "cue": 26,
+      "offsetMs": 0,
+      "volume": 0.16
+    },
+    {
+      "file": "click.wav",
+      "cue": 27,
+      "offsetMs": 0,
+      "volume": 0.26
+    },
+    {
+      "file": "ting.wav",
+      "cue": 27,
+      "offsetMs": 0,
+      "volume": 0.16
+    },
+    {
+      "file": "tick.wav",
+      "cue": 28,
+      "offsetMs": 200,
+      "volume": 0.14
+    },
+    {
+      "file": "register.wav",
+      "cue": 28,
+      "offsetMs": 1067,
+      "volume": 0.24
+    },
+    {
+      "file": "coin.wav",
+      "cue": 28,
+      "offsetMs": 1067,
+      "volume": 0.16
+    },
+    {
+      "file": "cheer.wav",
+      "cue": 28,
+      "offsetMs": 1133,
+      "volume": 0.14
+    },
+    {
+      "file": "pop.wav",
+      "cue": 29,
+      "offsetMs": 0,
+      "volume": 0.15
+    },
+    {
+      "file": "cheer.wav",
+      "cue": 30,
+      "offsetMs": 0,
+      "volume": 0.14
+    },
+    {
+      "file": "pop.wav",
+      "cue": 31,
+      "offsetMs": 200,
+      "volume": 0.16
+    },
+    {
+      "file": "click.wav",
+      "cue": 31,
+      "offsetMs": 1667,
+      "volume": 0.2
+    },
+    {
+      "file": "ding.wav",
+      "cue": 31,
+      "offsetMs": 1733,
+      "volume": 0.14
+    },
+    {
+      "file": "whoosh.wav",
+      "cue": 32,
+      "offsetMs": 0,
+      "volume": 0.22
+    },
+    {
+      "file": "whoosh.wav",
+      "cue": 33,
+      "offsetMs": 0,
+      "volume": 0.16
+    },
+    {
+      "file": "click.wav",
+      "cue": 33,
+      "offsetMs": 467,
+      "volume": 0.2
+    },
+    {
+      "file": "click.wav",
+      "cue": 33,
+      "offsetMs": 800,
+      "volume": 0.2
+    },
+    {
+      "file": "click.wav",
+      "cue": 33,
+      "offsetMs": 1133,
+      "volume": 0.2
+    },
+    {
+      "file": "click.wav",
+      "cue": 33,
+      "offsetMs": 1467,
+      "volume": 0.2
+    },
+    {
+      "file": "click.wav",
+      "cue": 33,
+      "offsetMs": 1800,
+      "volume": 0.2
+    },
+    {
+      "file": "click.wav",
+      "cue": 34,
+      "offsetMs": 200,
+      "volume": 0.24
+    },
+    {
+      "file": "ting.wav",
+      "cue": 34,
+      "offsetMs": 200,
+      "volume": 0.12
+    },
+    {
+      "file": "click.wav",
+      "cue": 35,
+      "offsetMs": 200,
+      "volume": 0.24
+    },
+    {
+      "file": "ting.wav",
+      "cue": 35,
+      "offsetMs": 200,
+      "volume": 0.12
+    },
+    {
+      "file": "tick.wav",
+      "cue": 36,
+      "offsetMs": 0,
+      "volume": 0.14
+    },
+    {
+      "file": "coin.wav",
+      "cue": 37,
+      "offsetMs": 0,
+      "volume": 0.16
+    },
+    {
+      "file": "coin.wav",
+      "cue": 38,
+      "offsetMs": 0,
+      "volume": 0.16
+    },
+    {
+      "file": "coin.wav",
+      "cue": 39,
+      "offsetMs": 0,
+      "volume": 0.16
+    },
+    {
+      "file": "register.wav",
+      "cue": 40,
+      "offsetMs": 0,
+      "volume": 0.26
+    },
+    {
+      "file": "cheer.wav",
+      "cue": 40,
+      "offsetMs": 333,
+      "volume": 0.16
+    },
+    {
+      "file": "pop.wav",
+      "cue": 41,
+      "offsetMs": 0,
+      "volume": 0.14
+    },
+    {
+      "file": "cheer.wav",
+      "cue": 42,
+      "offsetMs": 0,
+      "volume": 0.14
+    },
+    {
+      "file": "scratch.wav",
+      "cue": 43,
+      "offsetMs": 0,
+      "volume": 0.24
+    },
+    {
+      "file": "alert.wav",
+      "cue": 44,
+      "offsetMs": 100,
+      "volume": 0.22
+    },
+    {
+      "file": "alert.wav",
+      "cue": 45,
+      "offsetMs": 0,
+      "volume": 0.2
+    },
+    {
+      "file": "buzzer.wav",
+      "cue": 46,
+      "offsetMs": 1000,
+      "volume": 0.2
+    },
+    {
+      "file": "notify.wav",
+      "cue": 47,
+      "offsetMs": 133,
+      "volume": 0.16
+    },
+    {
+      "file": "buzzer.wav",
+      "cue": 47,
+      "offsetMs": 1600,
+      "volume": 0.22
+    },
+    {
+      "file": "slam.wav",
+      "cue": 47,
+      "offsetMs": 1600,
+      "volume": 0.2
+    },
+    {
+      "file": "boing.wav",
+      "cue": 48,
+      "offsetMs": 0,
+      "volume": 0.18
+    },
+    {
+      "file": "whoosh.wav",
+      "cue": 50,
+      "offsetMs": 1133,
+      "volume": 0.14
+    },
+    {
+      "file": "scratch.wav",
+      "cue": 51,
+      "offsetMs": 0,
+      "volume": 0.22
+    },
+    {
+      "file": "slam.wav",
+      "cue": 52,
+      "offsetMs": 0,
+      "volume": 0.22
+    },
+    {
+      "file": "boing.wav",
+      "cue": 54,
+      "offsetMs": 0,
+      "volume": 0.18
+    },
+    {
+      "file": "buzzer.wav",
+      "cue": 56,
+      "offsetMs": 200,
+      "volume": 0.18
+    },
+    {
+      "file": "pop.wav",
+      "cue": 57,
+      "offsetMs": 0,
+      "volume": 0.14
+    },
+    {
+      "file": "run.wav",
+      "cue": 58,
+      "offsetMs": 133,
+      "volume": 0.2
+    },
+    {
+      "file": "whoosh.wav",
+      "cue": 58,
+      "offsetMs": 267,
+      "volume": 0.16
+    },
+    {
+      "file": "run.wav",
+      "cue": 60,
+      "offsetMs": 0,
+      "volume": 0.2
+    },
+    {
+      "file": "run.wav",
+      "cue": 60,
+      "offsetMs": 1200,
+      "volume": 0.18
+    },
+    {
+      "file": "notify.wav",
+      "cue": 61,
+      "offsetMs": 467,
+      "volume": 0.18
+    }
+  ]
+}

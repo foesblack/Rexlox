@@ -281,10 +281,14 @@ if (bad.length) fail(`${bad.length} caption(s) have more than 2 words.`);
 else ok(`${captions.length} captions, all 1–2 words, timed inside their SRT cue`);
 
 /* ---------- 6b. Sync holds ---------- */
-section('6b. Sync holds (visual finishes before the next line, SCENE_STYLE.md §0.13)');
+section('6b. Timing = audio (no sync holds, owner decision 16 Nov 2026)');
 const AUDIO_FRAMES = Math.ceil((mp3.durationMs / 1000) * FPS);
 const holdsIn = timeline.holds ?? {};
 const holds = {};
+// Owner decision 16 Nov 2026: NO sync holds — the video follows narasi.mp3 and narasi.srt exactly
+// (holds made the Shorts too long). Visuals must fit inside their SRT timestamps (SCENE_STYLE.md §0.13 B).
+const holdKeys = Object.keys(holdsIn).filter((k) => !k.startsWith('_'));
+if (holdKeys.length) fail(`timeline.json "holds" are switched off (owner, 16 Nov 2026): the video must follow the audio timestamps exactly. Remove: ${holdKeys.join(', ')}`);
 for (const [k, v] of Object.entries(holdsIn)) {
 	if (k.startsWith('_')) continue;
 	const i = Number(k);
@@ -338,7 +342,7 @@ for (let n = 1; n < syncedCues.length; n++) {
 if (holdCues.length) {
 	ok(`${holdCues.length} holds, +${totalHold} frames (+${(totalHold / FPS).toFixed(2)} s) of silence between sentences: ${holdCues.map((i) => `#${i}+${holds[i]}`).join(' ')}`);
 	ok(`narasi.mp3 untouched: played as ${segments.length} segments, every split inside the silence between two SRT lines; cues, captions, SFX, shots and lip-sync shifted with them`);
-} else ok('No holds: narration plays in one piece, timing = narasi.srt');
+} else ok('No holds: narasi.mp3 plays in one piece, video length = audio, timing = narasi.srt');
 
 /* ---------- 7. Master assets ---------- */
 section('7. Repository master (characters, rig, components)');

@@ -48,14 +48,16 @@ Hasil: `out/REXLOX_EP007.mp4` (H.264 + AAC, 1080×1920, 30 fps). Validasi jalan 
 | Judul hari | `DayTitle` di atas shot establishing |
 | Teks bunyi | `ComicText` (di dalam overlay SVG), di frame SFX yang sama |
 | Efek komik | `<Actor fx={['sweat' \| 'steam' \| 'sparkle' \| 'rings' \| 'shock']} />` |
-| Gerakan | `src/rig/poses.ts`: cheer, jump, point*, scold, shock, shrug, laugh, sit, give, wave, hammer (+ `hammerHits`), build, headTurn, bounce, angry, pointUp, proud, offer |
+| Gerakan | `src/rig/poses.ts`: cheer, jump, point*, scold, shock, shrug, laugh, sit, give, wave, hammer (+ `hammerHits`), build, headTurn, bounce, angry, pointUp, proud, offer, press / pressOnce (+ `pressHits`), run, panicRun, sneak, whisper, celebrate, nudged. Lari: `anim="run"`; mengendap: `anim="walk" animSpeed={0.55}` |
 | Properti di tangan | `<Actor hold="hammer" holdArm="left" />` (mengikuti sudut lengan) |
 | Satu cut + kamera | `<CutShot from to keys={cam(z0, z1, x, y, dx, dy)} world screen />` dari `src/shots/kit.tsx`; `feetFor(unit)` menaruh wajah di atas caption |
 | Panel game | `GameBanner` (`tone` good/bad/neutral, angka bisa menghitung) |
 | Penutup | `CommentsPanel` (nama dan komentar buatan sendiri), tanpa end screen |
 | Vignette | Otomatis di `src/Episode.tsx` |
 | **Gerakan halus** (§0.13) | Otomatis di `Actor`: pose disaring ±3 frame, `enter` (masuk pose 7 frame), lip-sync kontinu. Ganti pose di tengah cut: `pose={seq([[0, proud], [24, shock]])}`. Ganti ekspresi: `expr={[[0, 'senang'], [24, 'kaget']]}`. Efek di tengah cut: `fx={['sweat']} fxAt={24}`. Jangan pakai `f < n ? A : B` untuk pose. |
-| **Jeda sinkron** (§0.13) | Visual belum selesai saat kalimat berikutnya mulai? Tambahkan `"holds": { "13": 36 }` di `src/data/timeline.json` (36 frame hening setelah kalimat #13). `narasi.mp3` tidak diubah; cue, caption, shot, SFX, dan lip-sync ikut bergeser. `npm run validate` menampilkan daftar hold dan durasi barunya. |
+| **Durasi = audio** (§0.13 B) | Tanpa jeda tambahan: validator menolak `"holds"`. Animasi harus muat di dalam timestamp SRT. `DayTitle` dipasang di level shot (di luar `<CutShot>`) supaya selalu selesai. |
+| **Suasana hidup** (§0.14) | `src/sets/Ambient.tsx`: mulai dari rumah (`HomeScene`, `LivingRoomLife`, `MugSteam`, `Laptop`, `Newspaper`, `SofaSeatFront`), menyelam ke laptop (`diveKeys`) + `BlockWipe`, lalu Roblox yang ramai (`Crowd`, `Bunting`, `DriftClouds`, `Birds`, `SwayTree`). Setiap scene harus punya yang bergerak. Contoh lengkap: `episodes/EP008`. |
+| **Render sekali jalan** | Dari root repo: `.\render-episode.cmd EPxxx`. Di dalam folder episode: `npm run semua` (install + render). |
 
 Semua karakter, rig, dan komponen diambil dari master repository lewat **satu pintu**: [`src/master.ts`](src/master.ts). Validator gagal kalau ada file lain yang mengimpor preset langsung atau mengubah desain karakter master.
 

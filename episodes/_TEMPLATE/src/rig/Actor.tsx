@@ -34,7 +34,8 @@ import { useMouthOpen, type Speaker } from '../engine';
  */
 
 export type ExprKey = [frame: number, expression: Expression];
-type Anim = 'idle' | 'walk' | 'none';
+/** idle / walk come from the master rig; run = the master walk cycle at double speed (EP008); none = master pose. */
+type Anim = 'idle' | 'walk' | 'run' | 'none';
 
 const POSE_KEYS = ['bodyX', 'bodyY', 'torsoY', 'headRotate', 'headY', 'armRight', 'armLeft', 'legRightLift', 'legLeftLift', 'legRightRotate', 'legLeftRotate'] as const;
 /** Gaussian weights over frame offsets −3..3 (σ ≈ 1.3): blends switches over ~6 frames, damps jitter faster than ~5 frames. */
@@ -51,6 +52,8 @@ export type ActorProps = {
 	unit?: number;
 	/** Base animation; a function of the (cut-relative) frame lets walk → idle blend smoothly. */
 	anim?: Anim | ((frame: number) => Anim);
+	/** Speed of the walk / run cycle (1 = master). Sneaking ≈ 0.55. */
+	animSpeed?: number;
 	/** Pose overrides on top of the animation (absolute values). */
 	pose?: (frame: number, base: Pose) => Partial<Pose>;
 	expr?: Expression | ExprKey[];
@@ -114,6 +117,7 @@ export const Actor = ({
 	y,
 	unit = 1.2,
 	anim = 'idle',
+	animSpeed = 1,
 	pose,
 	expr = 'senang',
 	speaker,
@@ -135,8 +139,9 @@ export const Actor = ({
 	// Body: pose at frame t (rig animation + overrides), eased in at the cut start.
 	const baseAt = (t: number): Pose => {
 		const a = typeof anim === 'function' ? anim(t) : anim;
-		const input = { frame: t + seed * 7, fps, durationInFrames: 100000 };
-		return a === 'walk' ? rig.walkPose(input) : a === 'idle' ? rig.idlePose(input) : rig.MASTER_POSE;
+		const cycle = a === 'run' ? 2 * animSpeed : a === 'walk' ? animSpeed : 1;
+		const input = { frame: t * cycle + seed * 7, fps, durationInFrames: 100000 };
+		return a === 'walk' || a === 'run' ? rig.walkPose(input) : a === 'idle' ? rig.idlePose(input) : rig.MASTER_POSE;
 	};
 	const poseAt = (t: number): Pose => {
 		const b = baseAt(t);

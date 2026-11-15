@@ -226,3 +226,121 @@ export const offer: PoseFn = (f) => {
 	const b = breathe(f);
 	return { armLeft: -75 + sin(f, 36) * 4, armRight: 10 + b.arm, headRotate: 3 + b.head };
 };
+
+/* ---------- EP008 gestures (all smooth, SCENE_STYLE.md §0.13) ---------- */
+
+/**
+ * Button pressing: the chosen arm lifts with an eased wind-up, then pushes
+ * straight down onto a button in front of the character, the body dips on
+ * contact and bounces back. One press every `period` frames, starting at
+ * `phase`. pressHits() gives the contact frames (for TING!, SFX, shake).
+ * 'both' presses with both arms (a big press).
+ */
+export const press =
+	(period = 24, phase = 0, arm: 'right' | 'left' | 'both' = 'right'): PoseFn =>
+	(f) => {
+		const t = ((((f - phase) % period) + period) % period) / period;
+		// 0 → 0.55 wind-up (arm rises, ease in-out), 0.55 → 0.7 push down (ease-in), 0.7 → 1 settle.
+		const up = t < 0.55 ? ease(t / 0.55) : t < 0.7 ? 1 - Math.pow((t - 0.55) / 0.15, 2) : 0;
+		const dip = t >= 0.7 ? Math.sin(((t - 0.7) / 0.3) * Math.PI) * (1 - (t - 0.7) / 0.3) : 0;
+		const a = 30 + up * 95;
+		const idle = 14 + breathe(f).arm;
+		return {
+			armRight: arm === 'left' ? idle : a,
+			armLeft: arm === 'right' ? -idle : -a,
+			bodyY: dip * 16,
+			torsoY: -2 + dip * 6 - up * 2,
+			headY: dip * 4,
+			headRotate: (arm === 'left' ? -1 : 1) * (up * 3 - dip * 2),
+		};
+	};
+
+/** Local frames (from 0) where a press() pose touches the button, within `len` frames. */
+export const pressHits = (len: number, period = 24, phase = 0) => {
+	const out: number[] = [];
+	const contact = Math.round(period * 0.7);
+	for (let f = 0; f < len; f++) if ((((f - phase) % period) + period) % period === contact) out.push(f);
+	return out;
+};
+
+/** Running (use with anim="run"): arms pump opposite to the legs, body leans and bobs, legs lift higher. */
+export const run: PoseFn = (f, base) => ({
+	armRight: 40 + sin(f, 15) * 45,
+	armLeft: -40 + sin(f, 15) * 45,
+	torsoY: -3 - Math.abs(sin(f, 15)) * 4,
+	bodyY: -hop(f, 7.5) * 12,
+	headRotate: 4 + sin(f, 15) * 3,
+	legRightLift: base.legRightLift * 1.6,
+	legLeftLift: base.legLeftLift * 1.6,
+});
+
+/** Panicked running (anim="run"): both arms flailing up, wobbling head. */
+export const panicRun: PoseFn = (f, base) => ({
+	armRight: 130 + sin(f, 8) * 22,
+	armLeft: -130 + sin(f, 8, 1.2) * 22,
+	torsoY: -4,
+	bodyY: -hop(f, 7.5) * 14,
+	headRotate: sin(f, 12) * 7,
+	legRightLift: base.legRightLift * 1.7,
+	legLeftLift: base.legLeftLift * 1.7,
+});
+
+/** Sneaking (anim="walk", animSpeed≈0.55): crouched, arms raised in front like tiptoeing, slow look-around. */
+export const sneak: PoseFn = (f) => ({
+	armRight: 70 + sin(f, 36) * 8,
+	armLeft: -70 + sin(f, 36, 0.8) * 8,
+	torsoY: 6 + sin(f, 36) * 2,
+	bodyY: 14 - hop(f, 36) * 6,
+	headRotate: sin(f, 60) * 8,
+	headY: 4,
+});
+
+/** Whispering: one hand at the mouth side, head leaning in. */
+export const whisper: PoseFn = (f) => ({
+	armLeft: -150 + sin(f, 40) * 3,
+	armRight: 12 + breathe(f).arm,
+	headRotate: -7 + sin(f, 50) * 1.5,
+	bodyX: -6,
+	torsoY: 2,
+});
+
+/** Celebrating: jumping with both arms up (soft landings). */
+export const celebrate =
+	(height = 50, period = 20): PoseFn =>
+	(f) => {
+		const h = hop(f, period);
+		return {
+			bodyY: -h * height,
+			armRight: 125 + h * 30 + sin(f, period, 0.4) * 6,
+			armLeft: -125 - h * 30 - sin(f, period, 0.4) * 6,
+			headRotate: sin(f, period * 2) * 5,
+			torsoY: -2 - h * 2,
+		};
+	};
+
+/** Nudged aside (Rexlox gets pushed by Ayah): eased slide + stumble starting at `at`. */
+export const nudged =
+	(dx = -140, at = 0): PoseFn =>
+	(f) => {
+		const p = ease((f - at) / 12);
+		const wob = f > at ? Math.sin(((f - at) / 16) * Math.PI * 2) * Math.max(0, 1 - (f - at) / 28) : 0;
+		return { bodyX: dx * p, headRotate: -8 * p + wob * 6, armRight: 40 + wob * 20, armLeft: -40 + wob * 20 };
+	};
+
+/**
+ * One single press landing exactly at local frame `at` (contact), with an
+ * eased cross-fade from/to the `rest` pose. Pair with pressHits / buttonPress.
+ */
+export const pressOnce =
+	(at: number, period = 24, arm: 'right' | 'left' | 'both' = 'left', rest: PoseFn = proud): PoseFn =>
+	(f, base) => {
+		const start = at - Math.round(period * 0.7);
+		return seq(
+			[
+				[-9999, rest],
+				[start, press(period, start, arm)],
+				[start + period, rest],
+			],
+			6,
+		)(f, base);
+	};

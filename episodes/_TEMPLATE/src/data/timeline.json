@@ -18,8 +18,5 @@
   },
   "cueSpeaker": {},
   "shots": [],
-  "sfx": [],
-  "holds": {
-    "_note": "Optional: frames of silence AFTER a cue (in the pause before the next line) so its visual can finish, e.g. \"12\": 18. narasi.mp3 is never changed. SCENE_STYLE.md §0.13."
-  }
+  "sfx": []
 }
