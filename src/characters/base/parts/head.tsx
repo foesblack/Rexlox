@@ -1,6 +1,6 @@
 import { OUTLINE, PALETTE, RADIUS, type Tone } from '../../../style/tokens';
 import { Layered, decalElement, geomElement } from '../primitives';
-import type { BunSpec, Decal, GogglesSpec, HairBackSpec, HairSpec, PigtailSpec, RibbonSpec } from '../types';
+import type { BunSpec, Decal, GogglesSpec, HairBackSpec, HairSpec, HardHatSpec, PigtailSpec, RibbonSpec } from '../types';
 
 /**
  * Head parts: the yellow head block, hair, and head accessories. Each is a
@@ -192,3 +192,33 @@ export const Goggles = ({ uid, goggles }: { uid: string; goggles: GogglesSpec })
 		))}
 	</>
 );
+
+/**
+ * Hard hat (HardHatSpec): dome over the top of the head plus a front brim,
+ * one hard cel shadow on the right, one shine band on the left (bible §3).
+ * Head is x 205..455; the dome stays inside x 196..464 so the side hair shows.
+ */
+export const HardHat = ({ uid, hat }: { uid: string; hat: HardHatSpec }) => {
+	const b = hat.brimY ?? 158;
+	return (
+		<>
+			{/* Dome with a center ridge */}
+			<Layered
+				id={`${uid}-hat`}
+				base={hat.tone.base}
+				shape={<path d={`M198 ${b - 14} Q198 ${b - 128} 330 ${b - 134} Q462 ${b - 128} 462 ${b - 14} Z`} />}
+			>
+				<rect x={410} y={b - 150} width={70} height={150} fill={hat.tone.shade} />
+				<path d={`M236 ${b - 40} Q244 ${b - 96} 290 ${b - 116}`} fill="none" stroke={hat.tone.highlight} strokeWidth={14} strokeLinecap="round" />
+			</Layered>
+			<Layered id={`${uid}-hat-ridge`} base={hat.tone.base} shape={<rect x={312} y={b - 136} width={36} height={124} rx={12} />}>
+				<rect x={334} y={b - 140} width={20} height={130} fill={hat.tone.shade} />
+			</Layered>
+			{/* Brim */}
+			<Layered id={`${uid}-hat-brim`} base={hat.tone.base} shape={<rect x={178} y={b - 22} width={304} height={30} rx={RADIUS.strap * 2} />}>
+				<rect x={170} y={b - 2} width={320} height={14} fill={hat.tone.shade} />
+			</Layered>
+			<rect x={178} y={b - 22} width={304} height={30} rx={RADIUS.strap * 2} fill="none" stroke={OUTLINE.color} strokeWidth={OUTLINE.width} />
+		</>
+	);
+};

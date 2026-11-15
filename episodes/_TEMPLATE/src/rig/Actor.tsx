@@ -44,6 +44,10 @@ export type ActorProps = {
 	speaker?: Speaker;
 	seed?: number;
 	nametag?: string;
+	/** Prop held in a hand; it follows the arm angle (EP007: hammer). */
+	hold?: 'hammer';
+	/** Which arm holds the prop: 'right' = character's right arm (image left). Default 'right'. */
+	holdArm?: 'right' | 'left';
 	/** Comic FX around the head (style v2, SCENE_STYLE.md §0.7), drawn in the scene layer. */
 	fx?: ComicFxKind[];
 	style?: CSSProperties;
@@ -99,6 +103,8 @@ export const Actor = ({
 	seed = 1,
 	nametag,
 	fx,
+	hold,
+	holdArm = 'right',
 	style,
 }: ActorProps) => {
 	const frame = useCurrentFrame();
@@ -147,6 +153,18 @@ export const Actor = ({
 					fontSize={Math.max(34, 38 * unit)}
 				/>
 			) : null}
+			{hold ? (
+				<svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: 'absolute', inset: 0, overflow: 'visible', pointerEvents: 'none' }}>
+					<HeldProp
+						kind={hold}
+						angle={holdArm === 'right' ? p.armRight : p.armLeft}
+						x={left + ((holdArm === 'right' ? info.pivots.armRight.x : info.pivots.armLeft.x) - v.x + p.bodyX) * unit}
+						y={top + ((holdArm === 'right' ? info.pivots.armRight.y : info.pivots.armLeft.y) - v.y + p.bodyY + p.torsoY) * unit}
+						armLength={info.layout.arm.length}
+						unit={unit}
+					/>
+				</svg>
+			) : null}
 			{fx && fx.length > 0 ? (
 				<svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: 'absolute', inset: 0, overflow: 'visible', pointerEvents: 'none' }}>
 					{fx.map((k) => (
@@ -162,5 +180,31 @@ export const Actor = ({
 				</svg>
 			) : null}
 		</>
+	);
+};
+
+/**
+ * A prop held in the fist at the end of the arm. The arm hangs from its
+ * shoulder pivot at `angle` (degrees, SVG clockwise, 0 = straight down), so the
+ * hand is at pivot + rotate((0, armLength − 30), angle). The prop continues
+ * along the arm direction beyond the hand.
+ */
+const HeldProp = ({ kind, angle, x, y, armLength, unit }: { kind: 'hammer'; angle: number; x: number; y: number; armLength: number; unit: number }) => {
+	const ink = '#0F121C';
+	const hand = armLength - 30;
+	return (
+		<g transform={`translate(${x} ${y}) scale(${unit}) rotate(${angle})`}>
+			{kind === 'hammer' ? (
+				<g transform={`translate(0 ${hand})`}>
+					{/* Handle */}
+					<rect x={-11} y={-20} width={22} height={150} rx={8} fill="#B07A50" stroke={ink} strokeWidth={8} />
+					<rect x={2} y={-16} width={7} height={142} fill="#8A5A3A" />
+					{/* Head */}
+					<rect x={-58} y={118} width={116} height={46} rx={8} fill="#9AA6B8" stroke={ink} strokeWidth={8} />
+					<rect x={-54} y={146} width={108} height={14} fill="#6E7888" />
+					<rect x={-46} y={124} width={36} height={8} rx={4} fill="#DCE3EC" />
+				</g>
+			) : null}
+		</g>
 	);
 };

@@ -12,6 +12,12 @@ export type CaptionProps = {
 	maxFontSize?: number;
 	/** Outline thickness in px. */
 	strokeWidth?: number;
+	/** Font family (default: Fredoka, SCENE_STYLE.md §1). Load the font before use. */
+	fontFamily?: string;
+	/** Font weight (default: Bold 700). Use 400 for single-weight display fonts. */
+	fontWeight?: number;
+	/** Rough width of one character in em, used to fit long words (default 0.64). */
+	emPerChar?: number;
 };
 
 const colorOf = (w: CaptionWord): string => {
@@ -24,13 +30,22 @@ const colorOf = (w: CaptionWord): string => {
 const EM_PER_CHAR = 0.64;
 const SAFE_WIDTH = 940;
 
-const fitSize = (text: string, max: number) => Math.min(max, SAFE_WIDTH / (Math.max(1, text.length) * EM_PER_CHAR));
+const fitSize = (text: string, max: number, em = EM_PER_CHAR) => Math.min(max, SAFE_WIDTH / (Math.max(1, text.length) * em));
 
 /**
  * Big caption at the lower center: white text with a thick dark outline and a
  * small "pop" when a word appears. Words can be colored with {warna:kata}.
  */
-export const Caption = ({ cues, mode = 'word', y = 1700, maxFontSize = 150, strokeWidth = 22 }: CaptionProps) => {
+export const Caption = ({
+	cues,
+	mode = 'word',
+	y = 1700,
+	maxFontSize = 150,
+	strokeWidth = 22,
+	fontFamily = UI.fontFamily,
+	fontWeight = FONT.bold,
+	emPerChar = EM_PER_CHAR,
+}: CaptionProps) => {
 	const frame = useCurrentFrame();
 	const { fps, width } = useVideoConfig();
 
@@ -58,7 +73,7 @@ export const Caption = ({ cues, mode = 'word', y = 1700, maxFontSize = 150, stro
 	const scale = 0.55 + 0.45 * pop;
 	const lift = (1 - Math.min(1, pop)) * 30;
 	const text = words.map((w) => w.text).join(' ');
-	const fontSize = fitSize(text, maxFontSize);
+	const fontSize = fitSize(text, maxFontSize, emPerChar);
 
 	const spans = (fill: boolean) =>
 		words.map((w, i) => (
@@ -76,8 +91,8 @@ export const Caption = ({ cues, mode = 'word', y = 1700, maxFontSize = 150, stro
 					<text
 						y={10}
 						textAnchor="middle"
-						fontFamily={UI.fontFamily}
-						fontWeight={FONT.bold}
+						fontFamily={fontFamily}
+						fontWeight={fontWeight}
 						fontSize={fontSize}
 						stroke={UI.ink}
 						strokeWidth={strokeWidth}
@@ -89,8 +104,8 @@ export const Caption = ({ cues, mode = 'word', y = 1700, maxFontSize = 150, stro
 					</text>
 					<text
 						textAnchor="middle"
-						fontFamily={UI.fontFamily}
-						fontWeight={FONT.bold}
+						fontFamily={fontFamily}
+						fontWeight={fontWeight}
 						fontSize={fontSize}
 						stroke={UI.caption.stroke}
 						strokeWidth={strokeWidth}

@@ -2,3 +2,4 @@ node_modules/
 out/
 # Copied from the repository master by scripts/sync-master.mjs (do not edit here)
 public/fonts/
+build/

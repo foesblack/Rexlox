@@ -6,12 +6,15 @@
   "scripts": {
     "dev": "node scripts/sync-master.mjs && remotion studio src/index.ts",
     "sync": "node scripts/sync-master.mjs",
+    "browser": "remotion browser ensure",
     "validate": "node scripts/sync-master.mjs && node scripts/validate.mjs",
     "typecheck": "tsc --noEmit",
     "test": "npm run validate && npm run typecheck",
+    "still": "node scripts/sync-master.mjs && node scripts/validate.mjs && node scripts/still.mjs",
+    "render:test": "npm run validate && node scripts/render.mjs --test",
     "render": "npm run validate && node scripts/render.mjs",
-    "still": "node scripts/sync-master.mjs && remotion still src/index.ts REXLOX-EPISODE out/still.png",
-    "preview": "node scripts/sync-master.mjs && remotion render src/index.ts StyleV2Preview out/StyleV2Preview.mp4 --codec=h264"
+    "preview": "node scripts/sync-master.mjs && remotion render src/index.ts StyleV2Preview out/StyleV2Preview.mp4 --codec=h264",
+    "sfx": "node scripts/make-sfx.mjs"
   },
   "dependencies": {
     "@remotion/cli": "4.0.543",

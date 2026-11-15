@@ -1,5 +1,5 @@
 /**
- * Generates the EP006 sound effects as small WAV files in public/sfx/.
+ * Generates the episode sound effects as small WAV files in public/sfx/.
  *
  * Every sound is synthesized here from oscillators and seeded noise, so the
  * SFX have no third-party license and are identical on every machine.
@@ -197,6 +197,122 @@ const sounds = {
 		return x;
 	},
 };
+
+
+/* ---------- EP007 sounds ---------- */
+Object.assign(sounds, {
+	/** Hammer on wood/metal: sharp click + short ringing tone + low knock. */
+	hammer: () => {
+		const d = 0.35;
+		const n = lowpass(noise(d, 61), 6000);
+		const x = buf(d);
+		for (let i = 0; i < x.length; i++) {
+			const t = i / SR;
+			x[i] =
+				n[i] * env(t, 0.0005, 0.008) +
+				0.5 * Math.sin(2 * Math.PI * 1850 * t) * env(t, 0.001, 0.05) +
+				0.7 * Math.sin(2 * Math.PI * (140 - 60 * t) * t) * env(t, 0.001, 0.06);
+		}
+		return x;
+	},
+	/** Building collapse: low rumble, cracks and falling debris clatter. */
+	collapse: () => {
+		const d = 1.6;
+		const r = rng(71);
+		const rumble = lowpass(noise(d, 72), 220);
+		const crack = lowpass(noise(d, 73), 3000);
+		const x = buf(d);
+		for (let i = 0; i < x.length; i++) {
+			const t = i / SR;
+			x[i] = 1.6 * rumble[i] * env(t, 0.02, 0.7) + 0.6 * crack[i] * env(t, 0.002, 0.15);
+		}
+		// debris clicks
+		for (let k = 0; k < 26; k++) {
+			const at = Math.floor((0.1 + r() * 1.2) * SR);
+			const amp = 0.25 + r() * 0.4;
+			for (let j = 0; j < 0.03 * SR && at + j < x.length; j++) x[at + j] += amp * (r() * 2 - 1) * Math.exp(-j / (0.006 * SR));
+		}
+		return x;
+	},
+	/** Coin pickup: two quick bright tones. */
+	coin: () => {
+		const x = buf(0.45);
+		for (let i = 0; i < x.length; i++) {
+			const t = i / SR;
+			const f = t < 0.08 ? 988 : 1319;
+			const tt = t < 0.08 ? t : t - 0.08;
+			x[i] = (Math.sign(Math.sin(2 * Math.PI * f * t)) * 0.35 + Math.sin(2 * Math.PI * f * t) * 0.65) * env(tt, 0.002, t < 0.08 ? 0.05 : 0.14);
+		}
+		return lowpass(x, 7000);
+	},
+	/** Cash register "ka-ching": drawer clunk + bell. */
+	register: () => {
+		const d = 1.0;
+		const n = lowpass(noise(d, 81), 2500);
+		const x = buf(d);
+		for (let i = 0; i < x.length; i++) {
+			const t = i / SR;
+			const clunk = n[i] * env(t, 0.001, 0.03) + 0.6 * Math.sin(2 * Math.PI * 180 * t) * env(t, 0.001, 0.05);
+			const tb = t - 0.12;
+			const bell = tb > 0 ? (Math.sin(2 * Math.PI * 2093 * tb) + 0.6 * Math.sin(2 * Math.PI * 3136 * tb) + 0.3 * Math.sin(2 * Math.PI * 4186 * tb)) * env(tb, 0.002, 0.3) : 0;
+			x[i] = clunk + 0.7 * bell;
+		}
+		return x;
+	},
+	/** Water drip: falling-pitch "plink". */
+	drip: () => {
+		const x = buf(0.25);
+		let ph = 0;
+		for (let i = 0; i < x.length; i++) {
+			const t = i / SR;
+			ph += (2 * Math.PI * (1400 + 900 * Math.exp(-t * 40))) / SR;
+			x[i] = Math.sin(ph) * env(t, 0.001, 0.04);
+		}
+		return x;
+	},
+	/** Record scratch: fast back-and-forth pitch sweep of filtered noise. */
+	scratch: () => {
+		const d = 0.55;
+		const n = noise(d, 91);
+		const x = buf(d);
+		let s = 0;
+		for (let i = 0; i < x.length; i++) {
+			const t = i / SR;
+			const sweep = Math.abs(Math.sin(2 * Math.PI * 3.2 * t));
+			const fc = 300 + 2600 * sweep;
+			const a = 1 - Math.exp((-2 * Math.PI * fc) / SR);
+			s += a * (n[i] - s);
+			x[i] = s * (0.4 + sweep) * (t > d - 0.05 ? (d - t) / 0.05 : 1);
+		}
+		return x;
+	},
+	/** Wooden creak (building leaning): slow wobbling low tone with grit. */
+	creak: () => {
+		const d = 0.9;
+		const r = rng(101);
+		const x = buf(d);
+		let ph = 0;
+		for (let i = 0; i < x.length; i++) {
+			const t = i / SR;
+			ph += (2 * Math.PI * (180 + 70 * Math.sin(2 * Math.PI * 1.3 * t) + 40 * t)) / SR;
+			const grit = (r() * 2 - 1) * 0.35;
+			x[i] = Math.sign(Math.sin(ph)) * (0.5 + grit) * Math.sin((Math.PI * t) / d);
+		}
+		return lowpass(x, 1200);
+	},
+	/** Crowd cheer (players love it): many detuned noisy voices. */
+	cheer: () => {
+		const d = 1.4;
+		const n = lowpass(noise(d, 111), 1800);
+		const x = buf(d);
+		for (let i = 0; i < x.length; i++) {
+			const t = i / SR;
+			const vib = 0.6 + 0.4 * Math.sin(2 * Math.PI * 7 * t) * Math.sin(2 * Math.PI * 3.1 * t);
+			x[i] = n[i] * vib * Math.min(1, t / 0.15) * (t > d - 0.4 ? (d - t) / 0.4 : 1);
+		}
+		return x;
+	},
+});
 
 const writeWav = (file, samples) => {
 	const data = Buffer.alloc(samples.length * 2);

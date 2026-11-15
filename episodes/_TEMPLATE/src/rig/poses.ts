@@ -70,3 +70,80 @@ export const give: PoseFn = () => ({ armRight: 70, armLeft: -70 });
 
 /** Friendly wave with the character's left arm (image right). */
 export const wave: PoseFn = (f) => ({ armLeft: -128 + sin(f, 18) * 16, headRotate: -3 });
+
+/* ---------- EP007 gestures ---------- */
+
+/**
+ * Hammering: the chosen arm ('right' = character's right arm, image left)
+ * swings up and strikes down every `period` frames. Use with
+ * <Actor hold="hammer" holdArm={arm} />. hammerHits() gives the landing frames.
+ */
+export const hammer =
+	(period = 14, phase = 0, arm: 'right' | 'left' = 'right'): PoseFn =>
+	(f) => {
+		const t = (((f + phase) % period) + period) % period / period;
+		// Fast strike (0 → 0.25), slower lift (0.25 → 1).
+		const lift = t < 0.25 ? 1 - t / 0.25 : (t - 0.25) / 0.75;
+		const swing = 40 + lift * 110;
+		const dir = arm === 'right' ? 1 : -1;
+		return {
+			armRight: arm === 'right' ? swing : 20,
+			armLeft: arm === 'left' ? -swing : -20,
+			torsoY: -2 + (1 - lift) * 4,
+			headRotate: dir * (-2 + (1 - lift) * 3),
+			headY: (1 - lift) * 2,
+		};
+	};
+
+/** Local frames (from 0) at which a hammer() pose lands, within `len` frames. */
+export const hammerHits = (len: number, period = 14, phase = 0) => {
+	const out: number[] = [];
+	for (let f = 0; f < len; f++) if ((((f + phase) % period) + period) % period === Math.round(period * 0.25)) out.push(f);
+	return out;
+};
+
+/** Building: alternate arms reaching up to place blocks, small body bounce. */
+export const build: PoseFn = (f) => ({
+	armRight: 70 + Math.max(0, sin(f, 20)) * 70,
+	armLeft: -70 - Math.max(0, -sin(f, 20)) * 70,
+	bodyY: -Math.abs(sin(f, 20)) * 14,
+	headRotate: sin(f, 20) * 4,
+});
+
+/** Head turn (front view only: tilt + lean toward a side, side views are not defined). */
+export const headTurn =
+	(dir: 1 | -1 = 1, at = 0): PoseFn =>
+	(f) => {
+		const p = Math.min(1, Math.max(0, (f - at) / 8));
+		return { headRotate: 8 * dir * p, bodyX: 10 * dir * p };
+	};
+
+/** Body bounce: happy bouncing in place. */
+export const bounce =
+	(height = 30, period = 12): PoseFn =>
+	(f) => ({
+		bodyY: -Math.abs(sin(f, period * 2)) * height,
+		torsoY: -2,
+		armRight: 25 + Math.abs(sin(f, period * 2)) * 30,
+		armLeft: -25 - Math.abs(sin(f, period * 2)) * 30,
+	});
+
+/** Angry: fists down and out, shaking. */
+export const angry: PoseFn = (f) => ({
+	armRight: 28 + sin(f, 4) * 6,
+	armLeft: -28 - sin(f, 4) * 6,
+	torsoY: -3,
+	headRotate: sin(f, 4) * 2.5,
+});
+
+/** Angry pointing up (at the leaking roof) with the character's left arm. */
+export const pointUp: PoseFn = (f) => ({ armLeft: -160, armRight: 20 + sin(f, 5) * 6, headRotate: -4 });
+
+/** Proud: hands on hips feel (arms out), chest up. */
+export const proud: PoseFn = (f) => ({ armRight: 35, armLeft: -35, torsoY: -4, headRotate: sin(f, 40) * 2 });
+
+/** Holding a small device at the lap with both hands (ending punchline only). */
+export const playDevice: PoseFn = (f) => ({ armRight: 38, armLeft: -38, headRotate: -3 + sin(f, 50) * 1.5, headY: 2 });
+
+/** Presenting something (palm-up offer) with the character's left arm. */
+export const offer: PoseFn = () => ({ armLeft: -75, armRight: 10, headRotate: 3 });

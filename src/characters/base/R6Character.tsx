@@ -5,7 +5,7 @@ import { buildFacePoses, resolveFace, staticFace, type Expression, type FaceStat
 import { Face, FxLayer } from './face/Face';
 import { computeLayout, leftArmMasterPivot, type BodyLayout } from './layout';
 import { ApronBib, ApronLower, Arm, HipDecals, Leg, Skirt, Torso } from './parts/body';
-import { Bun, Goggles, Hair, HairBack, Head, Pigtails, Ribbon } from './parts/head';
+import { Bun, Goggles, Hair, HairBack, HardHat, Head, Pigtails, Ribbon } from './parts/head';
 import { cssId } from './primitives';
 import { createRig, type AnimationName, type PartTransforms, type Pose } from './rig';
 import type { CharacterSpec } from './types';
@@ -34,6 +34,12 @@ export const describeCharacter = (spec: CharacterSpec, layout?: BodyLayout) => {
 	if (spec.ribbon) {
 		const top = spec.ribbon.y - 30 * (spec.ribbon.size ?? 1);
 		if (top < hairTop.y) hairTop = { x: spec.ribbon.x, y: top };
+	}
+	// A hard hat sits above the hair (only characters wearing one are affected).
+	const hat = (spec.headAccessories ?? []).find((a) => a.type === 'hardhat');
+	if (hat && hat.type === 'hardhat') {
+		const hatTop = (hat.brimY ?? 158) - 136;
+		if (hatTop < hairTop.y) hairTop = { x: 330, y: hatTop };
 	}
 	// The view starts at y 0 unless something sticks out above it (e.g. a bun).
 	// Margin 10 = Rexlox's spike top (y 10) at view top 0, so Rexlox is unchanged.
@@ -201,7 +207,11 @@ export const R6Character = ({
 						<g data-part="accessories" transform={t.accessories}>
 							{spec.ribbon ? <Ribbon ribbon={spec.ribbon} /> : null}
 							{(spec.headAccessories ?? []).map((a, i) =>
-								a.type === 'goggles' ? <Goggles key={i} uid={uid} goggles={a} /> : null,
+								a.type === 'goggles' ? (
+									<Goggles key={i} uid={uid} goggles={a} />
+								) : a.type === 'hardhat' ? (
+									<HardHat key={i} uid={`${uid}-${i}`} hat={a} />
+								) : null,
 							)}
 						</g>
 					) : null}

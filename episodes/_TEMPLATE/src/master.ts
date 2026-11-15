@@ -48,4 +48,5 @@ export { Vignette } from '../../../src/components/Vignette';
 export { HomeLivingRoom, HomeForeground } from '../../../src/sets/HomeLivingRoom';
 export { RobloxPlaza, PLAZA_SPAWN } from '../../../src/sets/RobloxPlaza';
 export { Classroom, ClassroomForeground } from '../../../src/sets/Classroom';
-export { Cloud, Tree } from '../../../src/sets/SetSvg';
+export { Cloud, Tree, SetSvg, Sky, PAD, INK, OW } from '../../../src/sets/SetSvg';
+export { AYAH_TUKANG } from '../../../src/characters/presets/ayahTukang';

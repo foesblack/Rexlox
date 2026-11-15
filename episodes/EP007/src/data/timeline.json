@@ -1,0 +1,653 @@
+{
+  "episode": "EP007",
+  "title": "Bagaimana Jika AYAH Jadi TUKANG BANGUNAN di Roblox?!",
+  "video": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "audio": {
+    "narration": "narasi.mp3",
+    "srt": "narasi.srt",
+    "script": "naskah.txt",
+    "narrationVolume": 1
+  },
+  "speakers": {
+    "NARATOR": "NARATOR — GANESH",
+    "REXLOX": "REXLOX — REHAN",
+    "AYAH": "AYAH — MIZANI",
+    "IBU": "IBU — ZORIN"
+  },
+  "cueSpeaker": {
+    "1": "NARATOR",
+    "2": "NARATOR",
+    "3": "NARATOR",
+    "4": "NARATOR",
+    "5": "NARATOR",
+    "6": "NARATOR",
+    "7": "REXLOX",
+    "8": "REXLOX",
+    "9": "AYAH",
+    "10": "AYAH",
+    "11": "NARATOR",
+    "12": "NARATOR",
+    "13": "NARATOR",
+    "14": "REXLOX",
+    "15": "REXLOX",
+    "16": "NARATOR",
+    "17": "NARATOR",
+    "18": "NARATOR",
+    "19": "NARATOR",
+    "20": "REXLOX",
+    "21": "REXLOX",
+    "22": "NARATOR",
+    "23": "NARATOR",
+    "24": "NARATOR",
+    "25": "NARATOR",
+    "26": "NARATOR",
+    "27": "REXLOX",
+    "28": "REXLOX",
+    "29": "AYAH",
+    "30": "AYAH",
+    "31": "NARATOR",
+    "32": "NARATOR",
+    "33": "NARATOR",
+    "34": "NARATOR",
+    "35": "NARATOR",
+    "36": "NARATOR",
+    "37": "IBU",
+    "38": "IBU",
+    "39": "AYAH",
+    "40": "AYAH",
+    "41": "IBU",
+    "42": "REXLOX",
+    "43": "REXLOX",
+    "44": "NARATOR"
+  },
+  "shots": [
+    {
+      "id": "S01",
+      "first": 1,
+      "last": 1,
+      "title": "Hook: Ayah jadi tukang di Roblox"
+    },
+    {
+      "id": "S02",
+      "first": 2,
+      "last": 3,
+      "title": "Hari 1: membangun rumah pertama"
+    },
+    {
+      "id": "S03",
+      "first": 4,
+      "last": 6,
+      "title": "BRUK! Atap roboh"
+    },
+    {
+      "id": "S04",
+      "first": 7,
+      "last": 8,
+      "title": "Rexlox: rumahnya hancur"
+    },
+    {
+      "id": "S05",
+      "first": 9,
+      "last": 10,
+      "title": "Ayah: namanya juga belajar"
+    },
+    {
+      "id": "S06",
+      "first": 11,
+      "last": 12,
+      "title": "Hari 2: rumah mewah"
+    },
+    {
+      "id": "S07",
+      "first": 13,
+      "last": 13,
+      "title": "Noob membeli 10.000 Robux"
+    },
+    {
+      "id": "S08",
+      "first": 14,
+      "last": 15,
+      "title": "Rexlox: waduh!"
+    },
+    {
+      "id": "S09",
+      "first": 16,
+      "last": 17,
+      "title": "Hari 3: pesanan banyak"
+    },
+    {
+      "id": "S10",
+      "first": 18,
+      "last": 18,
+      "title": "Rumah, toko, kastel laku"
+    },
+    {
+      "id": "S11",
+      "first": 19,
+      "last": 19,
+      "title": "Satu juta Robux"
+    },
+    {
+      "id": "S12",
+      "first": 20,
+      "last": 21,
+      "title": "Rexlox: kita kaya"
+    },
+    {
+      "id": "S13",
+      "first": 22,
+      "last": 22,
+      "title": "CTA: rumah gratis"
+    },
+    {
+      "id": "S14",
+      "first": 23,
+      "last": 24,
+      "title": "Hari 4: gedung tertinggi"
+    },
+    {
+      "id": "S15",
+      "first": 25,
+      "last": 26,
+      "title": "Gedungnya miring"
+    },
+    {
+      "id": "S16",
+      "first": 27,
+      "last": 28,
+      "title": "Rexlox panik"
+    },
+    {
+      "id": "S17",
+      "first": 29,
+      "last": 30,
+      "title": "Ayah: mirip Menara Pisa"
+    },
+    {
+      "id": "S18",
+      "first": 31,
+      "last": 31,
+      "title": "Pemain malah suka"
+    },
+    {
+      "id": "S19",
+      "first": 32,
+      "last": 32,
+      "title": "Tambahan dua juta"
+    },
+    {
+      "id": "S20",
+      "first": 33,
+      "last": 34,
+      "title": "Hari 5: tiga juta Robux"
+    },
+    {
+      "id": "S21",
+      "first": 35,
+      "last": 35,
+      "title": "Tukang paling hebat"
+    },
+    {
+      "id": "S22",
+      "first": 36,
+      "last": 36,
+      "title": "Tapi tiba-tiba..."
+    },
+    {
+      "id": "S23",
+      "first": 37,
+      "last": 38,
+      "title": "Dunia nyata: atap bocor"
+    },
+    {
+      "id": "S24",
+      "first": 39,
+      "last": 40,
+      "title": "Ayah bingung"
+    },
+    {
+      "id": "S25",
+      "first": 41,
+      "last": 41,
+      "title": "Ibu: itu di Roblox!"
+    },
+    {
+      "id": "S26",
+      "first": 42,
+      "last": 43,
+      "title": "Rexlox tertawa"
+    },
+    {
+      "id": "S27",
+      "first": 44,
+      "last": 44,
+      "title": "Ajakan komentar"
+    }
+  ],
+  "sfx": [
+    {
+      "file": "whoosh.wav",
+      "cue": 1,
+      "offsetMs": 0,
+      "volume": 0.22
+    },
+    {
+      "file": "poof.wav",
+      "cue": 1,
+      "offsetMs": 300,
+      "volume": 0.26
+    },
+    {
+      "file": "ding.wav",
+      "cue": 1,
+      "offsetMs": 1500,
+      "volume": 0.16
+    },
+    {
+      "file": "boing.wav",
+      "cue": 1,
+      "offsetMs": 2633,
+      "volume": 0.2
+    },
+    {
+      "file": "whoosh.wav",
+      "cue": 2,
+      "offsetMs": 0,
+      "volume": 0.22
+    },
+    {
+      "file": "pop.wav",
+      "cue": 3,
+      "offsetMs": 0,
+      "volume": 0.16
+    },
+    {
+      "file": "hammer.wav",
+      "cue": 3,
+      "offsetMs": 1133,
+      "volume": 0.24
+    },
+    {
+      "file": "hammer.wav",
+      "cue": 3,
+      "offsetMs": 1600,
+      "volume": 0.24
+    },
+    {
+      "file": "hammer.wav",
+      "cue": 3,
+      "offsetMs": 2067,
+      "volume": 0.24
+    },
+    {
+      "file": "ding.wav",
+      "cue": 4,
+      "offsetMs": 800,
+      "volume": 0.16
+    },
+    {
+      "file": "collapse.wav",
+      "cue": 5,
+      "offsetMs": 0,
+      "volume": 0.3
+    },
+    {
+      "file": "slam.wav",
+      "cue": 5,
+      "offsetMs": 0,
+      "volume": 0.22
+    },
+    {
+      "file": "thud.wav",
+      "cue": 6,
+      "offsetMs": 300,
+      "volume": 0.2
+    },
+    {
+      "file": "boing.wav",
+      "cue": 7,
+      "offsetMs": 0,
+      "volume": 0.2
+    },
+    {
+      "file": "pop.wav",
+      "cue": 9,
+      "offsetMs": 0,
+      "volume": 0.14
+    },
+    {
+      "file": "whoosh.wav",
+      "cue": 11,
+      "offsetMs": 0,
+      "volume": 0.22
+    },
+    {
+      "file": "hammer.wav",
+      "cue": 12,
+      "offsetMs": 100,
+      "volume": 0.22
+    },
+    {
+      "file": "hammer.wav",
+      "cue": 12,
+      "offsetMs": 433,
+      "volume": 0.22
+    },
+    {
+      "file": "ding.wav",
+      "cue": 12,
+      "offsetMs": 1400,
+      "volume": 0.16
+    },
+    {
+      "file": "notify.wav",
+      "cue": 13,
+      "offsetMs": 267,
+      "volume": 0.18
+    },
+    {
+      "file": "register.wav",
+      "cue": 13,
+      "offsetMs": 2467,
+      "volume": 0.26
+    },
+    {
+      "file": "stamp.wav",
+      "cue": 13,
+      "offsetMs": 2467,
+      "volume": 0.2
+    },
+    {
+      "file": "coin.wav",
+      "cue": 13,
+      "offsetMs": 2500,
+      "volume": 0.16
+    },
+    {
+      "file": "boing.wav",
+      "cue": 14,
+      "offsetMs": 0,
+      "volume": 0.2
+    },
+    {
+      "file": "coin.wav",
+      "cue": 15,
+      "offsetMs": 0,
+      "volume": 0.14
+    },
+    {
+      "file": "whoosh.wav",
+      "cue": 16,
+      "offsetMs": 0,
+      "volume": 0.22
+    },
+    {
+      "file": "notify.wav",
+      "cue": 17,
+      "offsetMs": 100,
+      "volume": 0.16
+    },
+    {
+      "file": "notify.wav",
+      "cue": 17,
+      "offsetMs": 400,
+      "volume": 0.14
+    },
+    {
+      "file": "register.wav",
+      "cue": 18,
+      "offsetMs": 267,
+      "volume": 0.22
+    },
+    {
+      "file": "stamp.wav",
+      "cue": 18,
+      "offsetMs": 267,
+      "volume": 0.2
+    },
+    {
+      "file": "register.wav",
+      "cue": 18,
+      "offsetMs": 1367,
+      "volume": 0.22
+    },
+    {
+      "file": "stamp.wav",
+      "cue": 18,
+      "offsetMs": 1367,
+      "volume": 0.2
+    },
+    {
+      "file": "register.wav",
+      "cue": 18,
+      "offsetMs": 2467,
+      "volume": 0.22
+    },
+    {
+      "file": "stamp.wav",
+      "cue": 18,
+      "offsetMs": 2467,
+      "volume": 0.2
+    },
+    {
+      "file": "coin.wav",
+      "cue": 19,
+      "offsetMs": 100,
+      "volume": 0.14
+    },
+    {
+      "file": "register.wav",
+      "cue": 19,
+      "offsetMs": 1133,
+      "volume": 0.24
+    },
+    {
+      "file": "cheer.wav",
+      "cue": 19,
+      "offsetMs": 1200,
+      "volume": 0.14
+    },
+    {
+      "file": "pop.wav",
+      "cue": 20,
+      "offsetMs": 0,
+      "volume": 0.15
+    },
+    {
+      "file": "coin.wav",
+      "cue": 21,
+      "offsetMs": 0,
+      "volume": 0.14
+    },
+    {
+      "file": "pop.wav",
+      "cue": 22,
+      "offsetMs": 100,
+      "volume": 0.16
+    },
+    {
+      "file": "pop.wav",
+      "cue": 22,
+      "offsetMs": 1733,
+      "volume": 0.2
+    },
+    {
+      "file": "ding.wav",
+      "cue": 22,
+      "offsetMs": 1800,
+      "volume": 0.16
+    },
+    {
+      "file": "whoosh.wav",
+      "cue": 23,
+      "offsetMs": 0,
+      "volume": 0.22
+    },
+    {
+      "file": "rise.wav",
+      "cue": 24,
+      "offsetMs": 0,
+      "volume": 0.16
+    },
+    {
+      "file": "hammer.wav",
+      "cue": 24,
+      "offsetMs": 100,
+      "volume": 0.2
+    },
+    {
+      "file": "hammer.wav",
+      "cue": 24,
+      "offsetMs": 500,
+      "volume": 0.2
+    },
+    {
+      "file": "hammer.wav",
+      "cue": 24,
+      "offsetMs": 900,
+      "volume": 0.2
+    },
+    {
+      "file": "creak.wav",
+      "cue": 26,
+      "offsetMs": 67,
+      "volume": 0.26
+    },
+    {
+      "file": "slam.wav",
+      "cue": 26,
+      "offsetMs": 100,
+      "volume": 0.16
+    },
+    {
+      "file": "boing.wav",
+      "cue": 27,
+      "offsetMs": 0,
+      "volume": 0.2
+    },
+    {
+      "file": "pop.wav",
+      "cue": 29,
+      "offsetMs": 0,
+      "volume": 0.14
+    },
+    {
+      "file": "ding.wav",
+      "cue": 30,
+      "offsetMs": 300,
+      "volume": 0.16
+    },
+    {
+      "file": "cheer.wav",
+      "cue": 31,
+      "offsetMs": 1333,
+      "volume": 0.2
+    },
+    {
+      "file": "register.wav",
+      "cue": 32,
+      "offsetMs": 200,
+      "volume": 0.24
+    },
+    {
+      "file": "coin.wav",
+      "cue": 32,
+      "offsetMs": 300,
+      "volume": 0.16
+    },
+    {
+      "file": "whoosh.wav",
+      "cue": 33,
+      "offsetMs": 0,
+      "volume": 0.22
+    },
+    {
+      "file": "coin.wav",
+      "cue": 34,
+      "offsetMs": 0,
+      "volume": 0.16
+    },
+    {
+      "file": "cheer.wav",
+      "cue": 35,
+      "offsetMs": 0,
+      "volume": 0.18
+    },
+    {
+      "file": "ding.wav",
+      "cue": 35,
+      "offsetMs": 1200,
+      "volume": 0.16
+    },
+    {
+      "file": "scratch.wav",
+      "cue": 37,
+      "offsetMs": 0,
+      "volume": 0.26
+    },
+    {
+      "file": "drip.wav",
+      "cue": 37,
+      "offsetMs": 400,
+      "volume": 0.2
+    },
+    {
+      "file": "drip.wav",
+      "cue": 38,
+      "offsetMs": 300,
+      "volume": 0.16
+    },
+    {
+      "file": "drip.wav",
+      "cue": 38,
+      "offsetMs": 1000,
+      "volume": 0.16
+    },
+    {
+      "file": "drip.wav",
+      "cue": 39,
+      "offsetMs": 267,
+      "volume": 0.22
+    },
+    {
+      "file": "slam.wav",
+      "cue": 41,
+      "offsetMs": 0,
+      "volume": 0.2
+    },
+    {
+      "file": "pop.wav",
+      "cue": 42,
+      "offsetMs": 0,
+      "volume": 0.14
+    },
+    {
+      "file": "drip.wav",
+      "cue": 43,
+      "offsetMs": 500,
+      "volume": 0.16
+    },
+    {
+      "file": "pop.wav",
+      "cue": 43,
+      "offsetMs": 2133,
+      "volume": 0.18
+    },
+    {
+      "file": "notify.wav",
+      "cue": 44,
+      "offsetMs": 467,
+      "volume": 0.18
+    },
+    {
+      "file": "drip.wav",
+      "cue": 44,
+      "offsetMs": 1500,
+      "volume": 0.14
+    }
+  ]
+}

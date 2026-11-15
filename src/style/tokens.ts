@@ -126,6 +126,13 @@ export const PALETTE = {
 	/** Name plate: dark plate with one white line (the name is not defined yet, IBU_GURU.md §7). */
 	guruNamePlate: { base: '#1E1B2E', shade: '#1E1B2E', highlight: '#FFFFFF' },
 	guruSkirt: { base: '#2E252B', shade: '#1C161A', highlight: '#4C4148' },
+	/** Ayah, builder costume for the Roblox world (owner request EP007, AYAH.md §8). Head, face and hair stay AYAH's. */
+	tukangShirt: { base: '#4F79B8', shade: '#3A5E94', highlight: '#7FA3D8' },
+	tukangVest: { base: '#FF8A1E', shade: '#E06A00', highlight: '#FFB066' },
+	tukangReflective: { base: '#EEF2F6', shade: '#C9D3DE' },
+	tukangPants: { base: '#4A4F5C', shade: '#343844', highlight: '#6E7484' },
+	tukangHat: { base: '#FFC93C', shade: '#E0A800', highlight: '#FFE58A' },
+	tukangBelt: { base: '#8A5A3A', shade: '#6B4229' },
 } satisfies Record<string, Tone>;
 
 /** Soft ground shadow under the feet (not part of the character design). */

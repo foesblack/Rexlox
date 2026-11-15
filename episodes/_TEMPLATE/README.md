@@ -32,6 +32,10 @@ Hasil: `out/REXLOX_EP007.mp4` (H.264 + AAC, 1080×1920, 30 fps). Validasi jalan 
 | `npm run typecheck` | TypeScript (episode + master) |
 | `npm test` | Validasi + TypeScript |
 | `npm run preview` | Render `StyleV2Preview` (8 detik, semua bagian gaya v2) ke `out/StyleV2Preview.mp4` |
+| `npm run still -- 60 300 1000` | PNG pratinjau per frame di `out/stills/` (bundle sekali; frame di luar durasi dilewati) |
+| `npm run render:test` | Video uji setengah resolusi, encoding cepat: `out/REXLOX_EPxxx_test.mp4` |
+| `npm run browser` | Unduh Chrome Headless Shell untuk Remotion (otomatis juga saat render pertama) |
+| `npm run sfx` | Buat ulang SFX sintesis di `public/sfx/` |
 
 ## Aturan gaya v2 di kode
 
@@ -44,6 +48,9 @@ Hasil: `out/REXLOX_EP007.mp4` (H.264 + AAC, 1080×1920, 30 fps). Validasi jalan 
 | Judul hari | `DayTitle` di atas shot establishing |
 | Teks bunyi | `ComicText` (di dalam overlay SVG), di frame SFX yang sama |
 | Efek komik | `<Actor fx={['sweat' \| 'steam' \| 'sparkle' \| 'rings' \| 'shock']} />` |
+| Gerakan | `src/rig/poses.ts`: cheer, jump, point*, scold, shock, shrug, laugh, sit, give, wave, hammer (+ `hammerHits`), build, headTurn, bounce, angry, pointUp, proud, offer |
+| Properti di tangan | `<Actor hold="hammer" holdArm="left" />` (mengikuti sudut lengan) |
+| Satu cut + kamera | `<CutShot from to keys={cam(z0, z1, x, y, dx, dy)} world screen />` dari `src/shots/kit.tsx`; `feetFor(unit)` menaruh wajah di atas caption |
 | Panel game | `GameBanner` (`tone` good/bad/neutral, angka bisa menghitung) |
 | Penutup | `CommentsPanel` (nama dan komentar buatan sendiri), tanpa end screen |
 | Vignette | Otomatis di `src/Episode.tsx` |

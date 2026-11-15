@@ -3,6 +3,9 @@
  * 30 fps), then removes the temporary webpack bundles Remotion leaves in the
  * system temp folder (≈160 MB each), so the C: drive does not fill up.
  * Called by `npm run render` after validation.
+ *
+ * `--test` (npm run render:test): quick test video at half resolution
+ * (540x960) with faster encoding → out/REXLOX_<EPISODE>_test.mp4.
  */
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
@@ -12,10 +15,12 @@ import { fileURLToPath } from 'node:url';
 
 const EP = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const timeline = JSON.parse(fs.readFileSync(path.join(EP, 'src/data/timeline.json'), 'utf8'));
-const out = `out/REXLOX_${timeline.episode}.mp4`;
+const test = process.argv.includes('--test');
+const out = `out/REXLOX_${timeline.episode}${test ? '_test' : ''}.mp4`;
 const started = Date.now();
 
 const args = ['remotion', 'render', 'src/index.ts', 'REXLOX-EPISODE', out, '--codec=h264', '--audio-codec=aac', '--pixel-format=yuv420p'];
+if (test) args.push('--scale=0.5', '--crf=28', '--x264-preset=veryfast');
 const r = spawnSync('npx', args, { cwd: EP, stdio: 'inherit', shell: process.platform === 'win32' });
 
 // Clean up this render's temporary bundles.

@@ -1,0 +1,6 @@
+{
+  "note": "SHA-256 of the final EP007 inputs from REXLOX_EP007_CLAUDE.zip. narasi.mp3 must never be modified (CLAUDE.md). If you deliberately replace the inputs, clear these values.",
+  "narasi.mp3": "61afc929dd2a3f16e01bd449c2e9a948d7a23ee3160b46ae10bdf84741cde374",
+  "narasi.srt": "e28c6318b18970c14dc595f679fb851ea10ad0326261fba855e8447ff8e5d18e",
+  "naskah.txt": "57c7d24014275dde5b5b29869e4828458a2c8cfb28dc6170c0c6093ed07d24d9"
+}

@@ -166,13 +166,14 @@ if (cues.length) ok(`${cues.length} cues, 0.000 s → ${(lastEnd / 1000).toFixed
 section('4. Script (naskah.txt) vs SRT and speakers');
 const norm = (s) => s.toUpperCase().replace(/[^A-Z0-9]+/g, ' ').trim();
 const naskah = fs.readFileSync(path.join(PUB, 'naskah.txt'), 'utf8').replace(/\r\n?/g, '\n');
-// Split the script into speaker blocks: a line in CAPS with "(NAME)" starts a block.
+// Split the script into speaker blocks. Accepted headers: "[NARATOR — GANESH]" (EP007+) or "NARATOR (GANESH)".
 const blocks = [];
 let current = null;
 for (const line of naskah.split('\n')) {
 	const t = line.trim();
-	if (/^[A-Z ]+\([A-Z ]+\)$/.test(t)) {
-		current = { speaker: t, text: '' };
+	const head = /^\[([A-Z ]+ — [A-Z ]+)\]$/.exec(t) ?? (/^[A-Z ]+\([A-Z ]+\)$/.test(t) ? [t, t] : null);
+	if (head) {
+		current = { speaker: head[1], text: '' };
 		blocks.push(current);
 	} else if (current && t && !/^\[.*\]$/.test(t) && !/^DAY \d+$/.test(t)) {
 		current.text += ` ${t.replace(/\[[^\]]*\]/g, ' ')}`;

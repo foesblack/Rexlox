@@ -124,8 +124,20 @@ export type GogglesSpec = {
 	lens: Tone;
 };
 
+/**
+ * Construction hard hat (owner request EP007, AYAH.md §8): a dome over the top
+ * of the head with a front brim. The hair stays visible below the brim at the
+ * sides, so the head, face and hair of the character do not change.
+ */
+export type HardHatSpec = {
+	type: 'hardhat';
+	tone: Tone;
+	/** y of the brim's lower edge. Default 158. */
+	brimY?: number;
+};
+
 /** Accessories worn on the head, drawn above the hair. */
-export type HeadAccessory = GogglesSpec;
+export type HeadAccessory = GogglesSpec | HardHatSpec;
 
 export type SleeveSpec = {
 	/** 'long' ≈ 70% of the arm (Rexlox hoodie), 'short' ≈ 45%, or an exact fraction 0..1. */
