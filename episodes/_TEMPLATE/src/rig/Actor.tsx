@@ -74,7 +74,31 @@ export type ActorProps = {
 	fxAt?: number;
 	/** Frames to ease from neutral into the pose at the start of the cut (0 = start in pose). */
 	enter?: number;
+	/**
+	 * Story blinks (EP010): the eyes are fully closed at each listed (cut-relative)
+	 * frame, with a smooth close/open of `blinkFrames`. Replaces the random blinks.
+	 * Use blinkTimes() to build accelerating series.
+	 */
+	blinks?: number[];
+	blinkFrames?: number;
+	/** Extra eye closure 0..1 (sleepy / squeezing the eyes shut). */
+	eyesClosed?: number;
 	style?: CSSProperties;
+};
+
+/**
+ * Blink frames from `from` to `to`, starting every `startGap` frames and
+ * speeding up to every `endGap` frames (eased, so the acceleration is smooth).
+ */
+export const blinkTimes = (from: number, to: number, startGap: number, endGap = startGap) => {
+	const out: number[] = [];
+	let t = from;
+	while (t < to) {
+		out.push(Math.round(t));
+		const p = (t - from) / Math.max(1, to - from);
+		t += startGap + (endGap - startGap) * p;
+	}
+	return out;
 };
 
 /** Mouth shape for a talking frame (open amount a = 0..1). Centered on the master mouth (x 331). */
@@ -132,6 +156,9 @@ export const Actor = ({
 	enter = 7,
 	hold,
 	holdArm = 'right',
+	blinks,
+	blinkFrames = 6,
+	eyesClosed = 0,
 	style,
 }: ActorProps) => {
 	const frame = useCurrentFrame();
@@ -173,8 +200,16 @@ export const Actor = ({
 	// Face
 	const ex = resolveExpr(expr, frame);
 	let face = expressionChange({ frame, at: ex.at, from: ex.from, to: ex.to, durationInFrames: 8 });
-	const period = 84 + ((seed * 37) % 46);
-	face = withBlink(face, blinkPulse((frame + seed * 23) % period, period - 8, 6));
+	if (blinks) {
+		// Story-driven blinks (EP010): fully closed at each listed frame; no random blinks.
+		let b = 0;
+		for (const at of blinks) b = Math.max(b, blinkPulse(frame, at - blinkFrames / 2, blinkFrames));
+		face = withBlink(face, b);
+	} else {
+		const period = 84 + ((seed * 37) % 46);
+		face = withBlink(face, blinkPulse((frame + seed * 23) % period, period - 8, 6));
+	}
+	if (eyesClosed > 0) face = withBlink(face, eyesClosed);
 	const talking = open > 0 ? withMouth(spec, [ex.from, ex.to], talkMouth(ex.to, open)) : spec;
 
 	// Placement: feet at (x, y)

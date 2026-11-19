@@ -175,11 +175,22 @@ const naskah = fs.readFileSync(path.join(PUB, 'naskah.txt'), 'utf8').replace(/\r
 const blocks = [];
 let current = null;
 for (const line of naskah.split('\n')) {
-	const t = line.trim();
-	const head = /^\[([A-Z ]+ — [A-Z ]+)\]$/.exec(t) ?? (/^[A-Z ]+\([A-Z ]+\)$/.test(t) ? [t, t] : null);
+	// Header styles seen so far:
+	//   EP007/008  [NARATOR — GANESH]
+	//   EP009      **[NARATOR — GANESH]**          (Markdown bold)
+	//   EP010      NARATOR — Ganesh (antusias) [excited]   (voice name in any case, notes after it)
+	// Lines starting with "VISUAL" are directions, not dialogue.
+	const t = line.trim().replace(/^\*+|\*+$/g, '').trim();
+	const ep10 = /^([A-Z][A-Z ]*[A-Z]) — ([A-Za-z]+)\s*(\([^)]*\))?\s*(\[[^\]]*\])?$/.exec(t);
+	const head =
+		/^\[([A-Z ]+ — [A-Z ]+)\]$/.exec(t) ??
+		(/^[A-Z ]+\([A-Z ]+\)$/.test(t) ? [t, t] : null) ??
+		(ep10 && ep10[1] !== 'VISUAL' ? [t, `${ep10[1]} — ${ep10[2].toUpperCase()}`] : null);
 	if (head) {
 		current = { speaker: head[1], text: '' };
 		blocks.push(current);
+	} else if (/^VISUAL\b/.test(t) || /^(HOOK|DAY \d+)$/.test(t)) {
+		// stage direction / section heading: not spoken
 	} else if (current && t && !/^\[.*\]$/.test(t) && !/^DAY \d+$/.test(t)) {
 		current.text += ` ${t.replace(/\[[^\]]*\]/g, ' ')}`;
 	}
