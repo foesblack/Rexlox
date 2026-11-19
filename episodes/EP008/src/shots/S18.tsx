@@ -77,7 +77,7 @@ const Bill = () => {
 			/>
 			<Flash at={DRAIN} color="#FF4B5C" life={10} />
 			<Overlay>
-				<ComicText text="-10 JUTA!" x={540} y={1050} at={DRAIN + 4} life={26} size={120} color="#FF4B5C" />
+				<ComicText text="-10 JUTA!" x={800} y={860} at={DRAIN + 4} life={26} size={96} color="#FF4B5C" rotate={8} />
 			</Overlay>
 		</>
 	);

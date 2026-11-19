@@ -21,9 +21,9 @@ export const S27 = () => {
 			world={
 				<SofaFamily
 					paper={false}
-					ayah={{ pose: shrug, expr: 'sedih', fx: ['sweat'] }}
-					rex={{ pose: pointRight, expr: 'marah' }}
-					extra={<Actor spec={IBU} x={960} y={feetFor(1.0, 1160)} unit={1.0} seed={17} pose={angry} expr="marah" fx={['steam']} />}
+					ayah={{ x: 240, pose: shrug, expr: 'sedih', fx: ['sweat'] }}
+					rex={{ x: 580, pose: pointRight, expr: 'marah' }}
+					extra={<Actor spec={IBU} x={930} y={feetFor(0.92, 1180)} unit={0.92} seed={17} pose={angry} expr="marah" fx={['steam']} />}
 				/>
 			}
 			screen={

@@ -17,8 +17,8 @@ export const S21 = () => {
 			from={0}
 			to={len}
 			keys={(l) => [
-				{ frame: 0, zoom: 1.05, x: 160, y: 40 },
-				{ frame: l, zoom: 1.12, x: -60, y: 40 },
+				{ frame: 0, zoom: 1.05, x: -220, y: 40 },
+				{ frame: l, zoom: 1.12, x: 40, y: 40 },
 			]}
 			world={<Tiptoe span={len} />}
 		/>
