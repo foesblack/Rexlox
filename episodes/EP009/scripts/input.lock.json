@@ -1,0 +1,6 @@
+{
+  "note": "SHA-256 of the final episode inputs. Empty = not locked yet: the first `npm run validate` locks them. narasi.mp3 must never be modified (CLAUDE.md). If you deliberately replace the inputs, clear these values.",
+  "narasi.mp3": "946903c984382be99e2359205be8db4483c50e73ebcfc05abe95923bd7b62d00",
+  "narasi.srt": "43107a6fc459526e9f8c97ae4d854e554edf313308f22392d573eb0a6f8e1458",
+  "naskah.txt": "269be0d5c243e6595146bb5728272b75e9d0629570e0ce549022ef48565cbc70"
+}

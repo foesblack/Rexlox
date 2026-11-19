@@ -16,6 +16,7 @@ import {
 	type Pose,
 } from '../master';
 import { useMouthOpen, type Speaker } from '../engine';
+import { CarKey, Deed, ExamPaper, PrincipalCard, SneakerBox } from '../props/Ep9Props';
 
 /**
  * Actor: one master R6 character placed in a shot.
@@ -32,6 +33,9 @@ import { useMouthOpen, type Speaker } from '../engine';
  *   the actor eases from the neutral idle into its pose with a small
  *   overshoot (`enter`, default 7 frames).
  */
+
+/** Props a hand can hold. hammer follows the arm; the others stay upright (EP009: ID card, deed, shoe box, car key, exam paper). */
+export type HoldKind = 'hammer' | 'card' | 'deed' | 'sneakers' | 'key' | 'paper';
 
 export type ExprKey = [frame: number, expression: Expression];
 /** idle / walk come from the master rig; run = the master walk cycle at double speed (EP008); none = master pose. */
@@ -61,7 +65,7 @@ export type ActorProps = {
 	seed?: number;
 	nametag?: string;
 	/** Prop held in a hand; it follows the arm angle (EP007: hammer). */
-	hold?: 'hammer';
+	hold?: HoldKind;
 	/** Which arm holds the prop: 'right' = character's right arm (image left). Default 'right'. */
 	holdArm?: 'right' | 'left';
 	/** Comic FX around the head (style v2, SCENE_STYLE.md §0.7), drawn in the scene layer. */
@@ -234,7 +238,7 @@ export const Actor = ({
  * hand is at pivot + rotate((0, armLength − 30), angle). The prop continues
  * along the arm direction beyond the hand.
  */
-const HeldProp = ({ kind, angle, x, y, armLength, unit }: { kind: 'hammer'; angle: number; x: number; y: number; armLength: number; unit: number }) => {
+const HeldProp = ({ kind, angle, x, y, armLength, unit }: { kind: HoldKind; angle: number; x: number; y: number; armLength: number; unit: number }) => {
 	const ink = '#0F121C';
 	const hand = armLength - 30;
 	return (
@@ -249,7 +253,32 @@ const HeldProp = ({ kind, angle, x, y, armLength, unit }: { kind: 'hammer'; angl
 					<rect x={-54} y={146} width={108} height={14} fill="#6E7888" />
 					<rect x={-46} y={124} width={36} height={8} rx={4} fill="#DCE3EC" />
 				</g>
-			) : null}
+			) : (
+				/* Upright props: gripped at their lower edge, counter-rotated so they never tilt with the arm. */
+				<g transform={`translate(0 ${hand}) rotate(${-angle})`}>
+					{kind === 'card' ? (
+						<g transform="translate(0 -64)">
+							<PrincipalCard s={0.62} />
+						</g>
+					) : kind === 'deed' ? (
+						<g transform="translate(0 -118)">
+							<Deed s={0.58} />
+						</g>
+					) : kind === 'sneakers' ? (
+						<g transform="translate(0 -40)">
+							<SneakerBox s={0.72} />
+						</g>
+					) : kind === 'key' ? (
+						<g transform="translate(0 -40)">
+							<CarKey s={1} />
+						</g>
+					) : (
+						<g transform="translate(0 -100)">
+							<ExamPaper s={0.65} />
+						</g>
+					)}
+				</g>
+			)}
 		</g>
 	);
 };

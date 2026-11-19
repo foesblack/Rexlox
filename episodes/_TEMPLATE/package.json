@@ -7,7 +7,7 @@
     "dev": "node scripts/sync-master.mjs && remotion studio src/index.ts",
     "sync": "node scripts/sync-master.mjs",
     "browser": "remotion browser ensure",
-    "validate": "node scripts/sync-master.mjs && node scripts/validate.mjs",
+    "validate": "node scripts/sync-master.mjs && node scripts/validate.mjs && tsc --noEmit",
     "typecheck": "tsc --noEmit",
     "test": "npm run validate && npm run typecheck",
     "still": "node scripts/sync-master.mjs && node scripts/validate.mjs && node scripts/still.mjs",

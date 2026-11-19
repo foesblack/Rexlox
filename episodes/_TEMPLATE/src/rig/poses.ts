@@ -344,3 +344,88 @@ export const pressOnce =
 			6,
 		)(f, base);
 	};
+
+/* ---------- EP009 gestures (smooth, SCENE_STYLE.md §0.13) ---------- */
+
+/** Driving: both hands on the wheel in front, small steering sway and road bumps. */
+export const drive: PoseFn = (f) => ({
+	armRight: 62 + sin(f, 30) * 6,
+	armLeft: -62 + sin(f, 30) * 6,
+	torsoY: -1 + sin(f, 9) * 1.2,
+	headRotate: sin(f, 30) * 3,
+});
+
+/** Holding something up high beside the head with the character's left arm (image right): showing off. Use hold=… holdArm="left". */
+export const holdUp: PoseFn = (f) => ({
+	armLeft: -150 + sin(f, 30) * 4,
+	armRight: 20 + breathe(f).arm,
+	headRotate: -4 + sin(f, 40) * 2,
+	torsoY: -3,
+});
+
+/** Showing an ID card forward at chest/face height with the left arm (image right). Use hold="card" holdArm="left". */
+export const showCard: PoseFn = (f) => ({
+	armLeft: -112 + sin(f, 36) * 3,
+	armRight: 26 + breathe(f).arm,
+	headRotate: 4 + sin(f, 50) * 1.5,
+	torsoY: -4,
+});
+
+/** Announcing: both arms up and out, chest proud, small bounce on the words. */
+export const announce: PoseFn = (f) => ({
+	armRight: 130 + sin(f, 16) * 10,
+	armLeft: -130 - sin(f, 16, 0.5) * 10,
+	torsoY: -4,
+	bodyY: -Math.abs(sin(f, 32)) * 8,
+	headRotate: sin(f, 24) * 3,
+});
+
+/** Protesting: both arms forward-out pleading, leaning in. */
+export const protest: PoseFn = (f) => ({
+	armRight: 78 + sin(f, 12) * 8,
+	armLeft: -78 - sin(f, 12, 0.6) * 8,
+	torsoY: -2,
+	headRotate: sin(f, 18) * 4,
+	bodyX: 6,
+});
+
+/** Smug finger wag ("Eits!"): left arm raised, waving slowly side to side; head tilted. */
+export const fingerWag: PoseFn = (f) => ({
+	armLeft: -140 + sin(f, 14) * 12,
+	armRight: 24 + breathe(f).arm,
+	headRotate: 6 + sin(f, 28) * 2,
+	torsoY: -3,
+});
+
+/** Hands on the head in panic (both arms up near the head), trembling slowly. */
+export const panicHead: PoseFn = (f) => ({
+	armRight: 152 + sin(f, 12) * 4,
+	armLeft: -152 - sin(f, 12, 0.7) * 4,
+	torsoY: -2 + sin(f, 16) * 1.5,
+	headRotate: sin(f, 14) * 4,
+});
+
+/** Slumped / disappointed: shoulders down, head low, arms hanging. */
+export const slump: PoseFn = (f) => ({
+	armRight: 6,
+	armLeft: -6,
+	torsoY: 4,
+	headY: 4,
+	headRotate: -5 + sin(f, 60) * 1.5,
+});
+
+/** Talking with alternating arm gestures (explaining / bragging). */
+export const gesture: PoseFn = (f) => ({
+	armRight: 40 + Math.max(0, sin(f, 26)) * 40,
+	armLeft: -40 - Math.max(0, sin(f, 26, Math.PI)) * 40,
+	headRotate: sin(f, 26) * 4,
+	torsoY: -1,
+});
+
+/** Pointing forward/down firmly (commanding "DUDUK!"): left arm down-forward, a firm slow beat. */
+export const command: PoseFn = (f) => ({
+	armLeft: -95 + sin(f, 12) * 6,
+	armRight: 30 + breathe(f).arm,
+	torsoY: -4,
+	headRotate: 3 + sin(f, 24) * 2,
+});

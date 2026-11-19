@@ -449,6 +449,26 @@ if (!/id="REXLOX-EPISODE"/.test(root)) fail('src/Root.tsx must register the comp
 const durationInFrames = AUDIO_FRAMES + totalHold;
 ok(`REXLOX-EPISODE: ${v.width}x${v.height}, ${v.fps} fps, ${durationInFrames} frames (${(durationInFrames / FPS).toFixed(2)} s = audio ${(AUDIO_FRAMES / FPS).toFixed(2)} s + holds ${(totalHold / FPS).toFixed(2)} s), H.264 + AAC → out/REXLOX_${timeline.episode}.mp4`);
 
+/* ---------- 10. Dependencies ---------- */
+section('10. Dependencies (node_modules vs package.json)');
+{
+	const deps = { ...(pkg.dependencies ?? {}), ...(pkg.devDependencies ?? {}) };
+	const missingDeps = [];
+	const wrongDeps = [];
+	for (const [name, want] of Object.entries(deps)) {
+		const pj = path.join(EP, 'node_modules', name, 'package.json');
+		if (!fs.existsSync(pj)) {
+			missingDeps.push(name);
+			continue;
+		}
+		const have = JSON.parse(fs.readFileSync(pj, 'utf8')).version;
+		if (/^\d/.test(want) && have !== want) wrongDeps.push(`${name} ${have} (package.json: ${want})`);
+	}
+	if (missingDeps.length) fail(`Not installed: ${missingDeps.join(', ')} — run \`npm install\` in this folder.`);
+	if (wrongDeps.length) fail(`Wrong versions: ${wrongDeps.join('; ')} — run \`npm install\`.`);
+	if (!missingDeps.length && !wrongDeps.length) ok(`${Object.keys(deps).length} dependencies installed at the pinned versions (Remotion ${deps.remotion})`);
+}
+
 /* ---------- Write generated data ---------- */
 if (!errors.length) {
 	const out = {
