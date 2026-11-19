@@ -36,9 +36,9 @@ export const S24 = () => {
 							{ user: 'HematRobux', text: 'baca dulu tulisannya wkwk', likes: '6,3 rb', avatar: { head: '#F2C08A', body: '#18A04E' } },
 						]}
 					/>
-					<Wallet from={-9000000} />
+					<Wallet from={-9000000} y={1470} scale={1.1} />
 					<Overlay>
-						<StickerTag x={540} y={1080} at={4} text="KOMENTAR" sub="KEDIP" color="#FFD43B" rotate={-5} />
+						<StickerTag x={800} y={760} at={4} text="KOMENTAR" sub="KEDIP" color="#FFD43B" rotate={6} />
 					</Overlay>
 					<Watermark />
 				</>

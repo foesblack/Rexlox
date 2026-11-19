@@ -14,8 +14,8 @@ import { feetFor } from './kit';
 /** EP010 shot helpers (from EP009). Real world; the Robux balance is a floating "wallet" counter (red when negative). */
 
 /** Rexlox's magic Robux wallet (screen layer). */
-export const Wallet = ({ from, to = from, at = 0, countFrames = 14, scale = 1, danger }: { from: number; to?: number; at?: number; countFrames?: number; scale?: number; danger?: boolean }) => (
-	<RobuxCounter from={from} to={to} at={at} countFrames={Math.max(1, countFrames)} y={300} scale={scale} danger={danger ?? to < 0} />
+export const Wallet = ({ from, to = from, at = 0, countFrames = 14, scale = 1, danger, y = 300 }: { from: number; to?: number; at?: number; countFrames?: number; scale?: number; danger?: boolean; y?: number }) => (
+	<RobuxCounter from={from} to={to} at={at} countFrames={Math.max(1, countFrames)} y={y} scale={scale} danger={danger ?? to < 0} />
 );
 
 /* ---------------- Classroom ---------------- */

@@ -71,15 +71,16 @@ export const Blurred = ({ px, children }: { px: number; children: ReactNode }) =
  * it. Only the YA / TIDAK buttons, and only while `buttons` > 0, are legible.
  * `pressed` 0..1 presses YA; `closing` 0..1 shrinks the window away.
  */
-export const ConfirmScreen = ({ at = 0, buttons = 0, pressed = 0, closing = 0, blur = 6 }: { at?: number; buttons?: number; pressed?: number; closing?: number; blur?: number }) => {
+export const ConfirmScreen = ({ at = 0, buttons = 0, pressed = 0, closing = 0, blur = 6, y = 760, scale = 1 }: { at?: number; buttons?: number; pressed?: number; closing?: number; blur?: number; y?: number; scale?: number }) => {
 	const frame = useCurrentFrame();
 	const { fps } = useVideoConfig();
 	const f = frame - at;
 	if (f < 0 || closing >= 1) return null;
 	const pop = spring({ frame: f, fps, config: { damping: 12, mass: 0.6 } });
-	const s = (0.4 + 0.6 * pop) * (1 - closing);
+	const s = (0.4 + 0.6 * pop) * (1 - closing) * scale;
 	const glow = 0.6 + 0.4 * Math.sin(f / 6);
-	const btnBlur = interpolate(buttons, [0, 1], [blur, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+	// The buttons are only legible while `buttons` is up ("sesaat"); otherwise they are as unreadable as the text.
+	const btnBlur = interpolate(buttons, [0, 1], [Math.max(12, blur * 2), 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
 	return (
 		<AbsoluteFill style={{ pointerEvents: 'none' }}>
 			<svg width={1080} height={1920} viewBox="0 0 1080 1920">
@@ -91,7 +92,7 @@ export const ConfirmScreen = ({ at = 0, buttons = 0, pressed = 0, closing = 0, b
 						<feGaussianBlur stdDeviation={btnBlur} />
 					</filter>
 				</defs>
-				<g transform={`translate(540 760) scale(${s})`} opacity={Math.min(1, f / 4)}>
+				<g transform={`translate(540 ${y}) scale(${s})`} opacity={Math.min(1, f / 4)}>
 					<rect x={-420} y={-330} width={840} height={660} rx={40} fill="#7FDCD6" opacity={0.18 * glow} />
 					<rect x={-390} y={-300} width={780} height={600} rx={34} fill="rgba(15, 18, 28, 0.92)" stroke="#7FDCD6" strokeWidth={8} />
 					<rect x={-390} y={-300} width={780} height={100} rx={34} fill="#2865E8" />

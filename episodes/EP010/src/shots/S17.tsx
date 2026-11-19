@@ -60,12 +60,12 @@ const ConfirmAt = ({ press }: { press: number }) => {
 	const f = useCurrentFrame();
 	// "sesaat": the buttons sharpen between ~12 and ~44, the text stays a blur.
 	const buttons = ramp(f, 10, 18) * (1 - ramp(f, press + 4, press + 12));
-	return <ConfirmScreen at={-60} buttons={buttons} pressed={ramp(f, press - 1, press + 2)} />;
+	return <ConfirmScreen at={-60} buttons={buttons} pressed={ramp(f, press - 1, press + 2)} y={600} scale={0.78} />;
 };
 
 const Closing = () => {
 	const f = useCurrentFrame();
-	return <ConfirmScreen at={-80} buttons={0} pressed={1} closing={ramp(f, 2, 10)} />;
+	return <ConfirmScreen at={-80} buttons={0} pressed={1} closing={ramp(f, 2, 10)} y={600} scale={0.78} />;
 };
 
 const Focus = () => {

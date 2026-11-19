@@ -32,7 +32,7 @@ export const S15 = () => {
 				}
 				screen={
 					<>
-						<ConfirmScreen at={KETEMU} buttons={0} />
+						<ConfirmScreen at={KETEMU} buttons={0} y={600} scale={0.78} />
 						<Overlay>
 							<ComicText text="KETEMU!" x={540} y={300} at={KETEMU} life={22} size={110} color="#5EEA6A" />
 						</Overlay>
