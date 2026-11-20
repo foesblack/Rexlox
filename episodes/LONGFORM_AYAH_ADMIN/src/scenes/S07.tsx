@@ -25,14 +25,14 @@ export const S07 = () => {
 
 	const sneezeAt = cr.s + 30;
 	const rexKeys: Key[] = [
-		[0, 4010],
-		[cr.s, 4010],
+		[0, 3920],
+		[cr.s, 3920],
 		[cr.e - 1, 3420],
 		[cr.e, -2250],
 	];
 	const ayahKeys: Key[] = [
-		[0, 4240],
-		[cr.s + 4, 4240],
+		[0, 4330],
+		[cr.s + 4, 4330],
 		[sneezeAt - 4, 3980],
 		[sneezeAt + 18, 3980],
 		[cr.e - 1, 3700],

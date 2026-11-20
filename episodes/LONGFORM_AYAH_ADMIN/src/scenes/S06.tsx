@@ -29,8 +29,8 @@ export const S06 = () => {
 	const A004 = sc.line('S06_A004');
 	const R005 = sc.line('S06_R005');
 
-	const rexX = TABLE_X - 110;
-	const ayahX = TABLE_X + 120;
+	const rexX = TABLE_X - 200;
+	const ayahX = TABLE_X + 210;
 	const pos = { REXLOX: at(rexX, GROUND), AYAH: at(ayahX, GROUND) };
 	const cast: CastMember[] = [
 		{ who: 'AYAH', pos: pos.AYAH, side: -1, basePose: crouch, actions: [{ from: A001.s + 10, to: q.e, pose: press(12), expr: 'kaget' }] },

@@ -26,7 +26,7 @@ export const S08 = () => {
 	const R003 = sc.line('S08_R003');
 	const R004 = sc.line('S08_R004');
 
-	const pos = { REXLOX: at(4120, GROUND), AYAH: at(4360, GROUND) };
+	const pos = { REXLOX: at(3760, GROUND), AYAH: at(4380, GROUND) };
 	const cast: CastMember[] = [
 		{
 			who: 'AYAH',
@@ -86,7 +86,7 @@ export const S08 = () => {
 							bigTone="info"
 						/>
 					) : null}
-					<Pop text="DUK... DUK..." x={1900} y={520} at={A002.s + 10} life={46} size={170} color="#FFFFFF" />
+					<Pop text="DUK... DUK..." x={2900} y={1000} at={A002.s + 10} life={46} size={170} color="#FFFFFF" />
 				</Screen>
 			}
 		/>

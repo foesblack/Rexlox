@@ -55,14 +55,14 @@ export const S05 = () => {
 		[ch.s, 3500],
 		[A004.s + 30, 3900],
 		[R004.e - 10, 3900],
-		[R004.e + 24, TABLE_X - 110],
+		[R004.e + 24, TABLE_X - 200],
 	];
 	const ayahKeys: Key[] = [
 		[0, 3000],
 		[ch.s + 6, 3000],
 		[A004.e, 3700],
 		[R004.e, 3700],
-		[R004.e + 34, TABLE_X + 120],
+		[R004.e + 34, TABLE_X + 210],
 	];
 	const budiKeys: Key[] = [
 		[0, 2600],

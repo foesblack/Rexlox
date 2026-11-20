@@ -27,12 +27,12 @@ export const surface = (x: number, stairs = 1) => {
 };
 
 /** A path whose feet follow the stairs / beam (eased x, y from the surface, softened). */
-const climber = (keys: Key[], u: number): CastPos => {
+const climber = (keys: Key[], u: number, built: (f: number) => number): CastPos => {
 	const px = path(keys, GROUND, u);
 	return (f) => {
 		// Average the surface over a few frames so steps are climbed, not snapped.
 		let h = 0;
-		for (let k = -3; k <= 3; k++) h += surface(px(f + k).x);
+		for (let k = -3; k <= 3; k++) h += surface(px(f + k).x, built(f + k));
 		return { x: px(f).x, y: GROUND - h / 7, u };
 	};
 };
@@ -48,6 +48,8 @@ export const S03 = () => {
 	const A003 = sc.line('S03_A003');
 	const A004 = sc.line('S03_A004');
 
+	// Stairs only exist once the books are stacked (feet stay on the ground before that).
+	const built = (fr: number) => (e01(fr, R004.e - 20, st.s + 14) >= 0.999 ? 1 : 0);
 	const stairsP = e01(f, R004.e - 20, st.s + 14);
 	const rexKeys: Key[] = [
 		[0, 1700],
@@ -59,14 +61,14 @@ export const S03 = () => {
 		[st.s + 90, 2900],
 	];
 	const budiKeys: Key[] = [
-		[0, 1350],
+		[0, 900],
 		[st.s + 10, 1000],
 		[st.s + 52, 1840],
 		[st.s + 84, 2700],
 		[A003.s + 30, 3150],
 	];
 	const sintaKeys: Key[] = [
-		[0, 1500],
+		[0, 1020],
 		[st.s + 30, 1000],
 		[st.s + 72, 1840],
 		[A003.s + 16, 2700],
@@ -77,12 +79,12 @@ export const S03 = () => {
 		[A003.e, 700],
 		[A003.e + 50, 1250],
 	];
-	const pos = { REXLOX: climber(rexKeys, U), AYAH: path(ayahKeys, GROUND) };
+	const pos = { REXLOX: climber(rexKeys, U, built), AYAH: path(ayahKeys, GROUND) };
 
 	const cast: CastMember[] = [
 		{ who: 'DANI', pos: at(560, GROUND, UN), side: 1, actions: [{ from: hw.e, to: 9999, pose: playDevice, expr: 'penasaran' }] },
-		{ who: 'BUDI', pos: climber(budiKeys, UN), anim: moving(budiKeys), side: -1, actions: [{ from: R004.e, to: st.s, pose: build, expr: 'senang' }] },
-		{ who: 'SINTA', pos: climber(sintaKeys, UN), anim: moving(sintaKeys), side: -1, actions: [{ from: R004.e + 10, to: st.s + 20, pose: build, expr: 'senang' }] },
+		{ who: 'BUDI', pos: climber(budiKeys, UN, built), anim: moving(budiKeys), side: -1, actions: [{ from: R004.e, to: st.s, pose: build, expr: 'senang' }] },
+		{ who: 'SINTA', pos: climber(sintaKeys, UN, built), anim: moving(sintaKeys), side: -1, actions: [{ from: R004.e + 10, to: st.s + 20, pose: build, expr: 'senang' }] },
 		{
 			who: 'AYAH',
 			pos: pos.AYAH,
