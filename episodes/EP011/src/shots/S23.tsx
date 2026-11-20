@@ -48,7 +48,7 @@ const End = () => {
 			<Actor spec={AYAH} x={330} y={feetFor(1.0, 1300, AYAH_H2F)} unit={1.0} seed={13} pose={flail} expr="kaget" />
 			<Actor spec={REXLOX} x={760} y={feetFor(1.0, 1080)} unit={1.0} seed={1} pose={wail} expr="sedih" tears={{ mode: 'flood', at: -30, robux: true, coin: 'fall', floorY: 1100 }} />
 			<Overlay>
-				<CoinFlood level={620 + Math.sin(f / 24) * 8} floorY={1700} seed={6} />
+				<CoinFlood level={520 + Math.sin(f / 24) * 8} floorY={1700} seed={6} />
 			</Overlay>
 		</HomeScene>
 	);

@@ -17,7 +17,9 @@ const sin = (f: number, period: number, phase = 0) => Math.sin((f / period) * Ma
 export const SadMovie = ({ x, y, w, h, t }: { x: number; y: number; w: number; h: number; t: number }) => {
 	const cx = x + w / 2;
 	const ground = y + h * 0.78;
-	const boatX = x + w * 0.62 + t * 1.2;
+	const boatX = x + w * 0.62 + t * 1.2 * (h / 278);
+	// Designed at TV size (278 px high): scale the characters with the screen.
+	const k = h / 278;
 	return (
 		<g>
 			<rect x={x} y={y} width={w} height={h} fill="#2B3A67" />
@@ -33,7 +35,7 @@ export const SadMovie = ({ x, y, w, h, t }: { x: number; y: number; w: number; h
 			<rect x={x + w * 0.2} y={y + h * 0.25} width={10} height={ground - y - h * 0.25} fill="#1E1A26" />
 			<path d={`M${x + w * 0.2 + 5} ${y + h * 0.27} L${x + w * 0.08} ${ground} L${x + w * 0.36} ${ground} Z`} fill="#FFE066" opacity={0.25} />
 			{/* Puppy (blocky, own design) waving */}
-			<g transform={`translate(${x + w * 0.26} ${ground})`}>
+			<g transform={`translate(${x + w * 0.26} ${ground}) scale(${k})`}>
 				<rect x={-30} y={-60} width={60} height={46} rx={10} fill="#C98A4B" stroke={INK} strokeWidth={4} />
 				<rect x={-26} y={-104} width={52} height={46} rx={10} fill="#D9A066" stroke={INK} strokeWidth={4} />
 				<rect x={-34} y={-104} width={14} height={30} rx={6} fill="#8A5A3A" stroke={INK} strokeWidth={3} />
@@ -45,12 +47,12 @@ export const SadMovie = ({ x, y, w, h, t }: { x: number; y: number; w: number; h
 				<rect x={24} y={-56} width={12} height={34} rx={5} fill="#C98A4B" stroke={INK} strokeWidth={3} transform={`rotate(${-140 + sin(t, 16) * 20} 30 -52)`} />
 			</g>
 			{/* Paper boat drifting away */}
-			<g transform={`translate(${boatX} ${ground + 16 + sin(t, 24) * 4})`}>
+			<g transform={`translate(${boatX} ${ground + 16 * k + sin(t, 24) * 4 * k}) scale(${k})`}>
 				<path d="M-40 0 L40 0 L28 18 L-28 18 Z" fill="#FFFFFF" stroke={INK} strokeWidth={4} />
 				<path d="M0 -40 L0 0 L-26 0 Z" fill="#FFFFFF" stroke={INK} strokeWidth={4} />
 			</g>
 			{/* Subtitles of the movie */}
-			<text x={cx} y={y + h - 16} textAnchor="middle" fontFamily={UI.fontFamily} fontWeight={FONT.bold} fontSize={Math.max(16, h * 0.07)} fill="#FFFFFF">
+			<text x={cx} y={y + h - 16} textAnchor="middle" fontFamily={UI.fontFamily} fontWeight={FONT.bold} fontSize={Math.max(14, Math.min(h * 0.06, w / 20))} fill="#FFFFFF">
 				Selamat tinggal, kapal kecilku...
 			</text>
 		</g>

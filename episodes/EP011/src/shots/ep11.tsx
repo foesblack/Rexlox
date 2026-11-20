@@ -151,6 +151,7 @@ export const SofaRex = ({
 	laptop = true,
 	screen,
 	extra,
+	rexX = 760,
 }: {
 	pose?: PoseFn;
 	expr?: ActorProps['expr'];
@@ -163,14 +164,16 @@ export const SofaRex = ({
 	/** Content drawn over the laptop screen (centered, 228×142 units). */
 	screen?: ReactNode;
 	extra?: ReactNode;
+	/** Rexlox seat x (760 = right seat; the laptop follows). */
+	rexX?: number;
 }) => (
 	<HomeScene>
-		<Actor spec={REXLOX} x={760} y={feetFor(0.95, 1150)} unit={0.95} seed={1} pose={pose} expr={expr} blinks={blinks} blinkFrames={4} tears={tears} quiver={quiver} eyesClosed={eyesClosed} fx={fx} />
+		<Actor spec={REXLOX} x={rexX} y={feetFor(0.95, 1150)} unit={0.95} seed={1} pose={pose} expr={expr} blinks={blinks} blinkFrames={4} tears={tears} quiver={quiver} eyesClosed={eyesClosed} fx={fx} />
 		<SofaSeatFront y={1360} />
-		{laptop ? <Laptop x={760} y={1352} s={0.8} /> : null}
+		{laptop ? <Laptop x={rexX} y={1352} s={0.8} /> : null}
 		{laptop && screen ? (
 			<Overlay>
-				<g transform="translate(760 1260) scale(0.8)">{screen}</g>
+				<g transform={`translate(${rexX} 1260) scale(0.8)`}>{screen}</g>
 			</Overlay>
 		) : null}
 		{extra}

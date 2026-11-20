@@ -19,12 +19,12 @@ export const S22 = () => {
 	const c41 = c(41).s;
 	return (
 		<>
-			<CutShot from={0} to={c41} keys={cam(0.95, 1.02, 0, 0)} world={<Sinking from={560} to={760} span={c41} />} screen={<Wallet from={60000000} to={80000000} countFrames={c41} />} />
+			<CutShot from={0} to={c41} keys={cam(0.95, 1.02, 0, 0)} world={<Sinking from={380} to={520} span={c41} />} screen={<Wallet from={60000000} to={80000000} countFrames={c41} />} />
 			<CutShot
 				from={c41}
 				to={len}
 				keys={cam(1.1, 1.25, -120, -80)}
-				world={<Sinking from={760} to={900} span={len - c41} />}
+				world={<Sinking from={520} to={600} span={len - c41} />}
 				screen={
 					<>
 						<Wallet from={80000000} to={99000000} countFrames={len - c41} />

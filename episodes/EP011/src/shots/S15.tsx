@@ -18,12 +18,13 @@ const Arrive = ({ span }: { span: number }) => {
 	return (
 		<SofaRex
 			laptop={false}
+			rexX={330}
 			pose={seq([[0, slump], [30, headTurn(1, 30)]], 8)}
 			expr={[
 				[0, 'sedih'],
 				[30, 'kaget'],
 			]}
-			extra={<Actor spec={AYAH} x={1240 - p * 230} y={feetFor(1.0, 1180, AYAH_H2F)} unit={1.0} seed={13} anim={(t) => (t < 40 ? 'walk' : 'idle')} pose={showCard} hold="score" holdArm="left" expr="penasaran" enter={0} />}
+			extra={<Actor spec={AYAH} x={1240 - p * 480} y={feetFor(1.0, 1180, AYAH_H2F)} unit={1.0} seed={13} anim={(t) => (t < 40 ? 'walk' : 'idle')} pose={showCard} hold="score" holdArm="left" expr="penasaran" enter={0} />}
 		/>
 	);
 };

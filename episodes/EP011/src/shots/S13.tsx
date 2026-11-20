@@ -24,9 +24,9 @@ const Scene = () => {
 			<Actor spec={REXLOX} x={330} y={feetFor(1.15, 1100)} unit={1.15} seed={1} pose={offer} expr="senang" />
 			<Overlay>
 				<g transform={`translate(0 ${(1 - pop) * 300})`} opacity={pop}>
-					<TissueBox x={760} y={1260} s={1.2} t={f} />
+					<TissueBox x={800} y={1500} s={1.35} t={f} />
 				</g>
-				<StickerTag x={760} y={880} at={10} text="1 TISU" sub="GRATIS" />
+				<StickerTag x={800} y={1020} at={10} text="1 TISU" sub="GRATIS" />
 			</Overlay>
 		</HomeScene>
 	);
