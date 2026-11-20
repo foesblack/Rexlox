@@ -1,0 +1,29 @@
+PAKET AUDIO DAN ARAHAN CLAUDE — REXLOX AYAH JADI ADMIN 4K
+
+103 MP3 individual, 10 scene, 3 speaker, tanpa narator.
+Durasi timeline REFERENSI AWAL, bukan batas film: 388.533 detik (6.48 menit), 11656 frame @30fps.
+INI PAKET INPUT PRODUKSI CLAUDE. Bukan video yang sudah dirender atau proyek kode jadi.
+Target render Claude 3840x2160 4K; tidak ada klaim video 4K sudah dibuat.
+
+Lampirkan ZIP dan salin PROMPT_CLAUDE_LONGFORM.txt ke sesi Claude dengan repo Rexlox.
+Baca naskah.txt, timing.json dan dialogue_manifest.json. Audio per dialog di audio/dialogue/.
+SRT lokal per file di subtitles/dialogue/; narasi.srt adalah SRT GLOBAL meskipun nama
+berkas memakai 'narasi'. Isi film tetap tanpa narator. dialogue_global.srt identik.
+Untuk mendengar alur, gunakan audio/reference_timeline.mp3. Jangan double-play reference
+bersama file individual. Master MP3 tidak diubah/ditimpa.
+
+Durasi bersumber audio aktual. Jeda aksi adalah keputusan editing yang eksplisit.
+Posisi scene/shot, ekspresi dan panduan word activity ada di timing.json.
+Subtitle mempertahankan teks naskah; alignment audio menggunakan Whisper lokal.
+Pemeriksaan ASR bukan penilaian artistik atau verifikasi viseme fonem.
+Original dan verification menyimpan provenance/hasil pemeriksaan untuk audit.
+
+Gunakan timeline ini sebagai dasar; sutradarai ulang jeda aksi bila diperlukan. blocking_ESTIMASI_BUKAN_TIMING_FINAL.json
+dan rencana_adegan.txt adalah acuan awal; angka estimasinya tidak menggantikan timing.json.
+
+REVISI PACING V2
+Tidak memaksa durasi 6:29. Film boleh lebih panjang sesuai kebutuhan adegan.
+Adegan tanpa dialog dengan SFX, ambience atau musik diperbolehkan. Tidak perlu narasi
+untuk setiap aksi. Baca bagian PACING pada PROMPT_CLAUDE_LONGFORM.txt.
+Setelah retiming, Claude wajib menyusun ulang timeline dan SRT GLOBAL, sementara
+timestamp lokal dan MP3 individual dipertahankan. Tidak ada audio baru dibuat pada revisi ini.

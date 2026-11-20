@@ -1,0 +1,104 @@
+dialogue_id,scene_id,turn,speaker,voice,expression,text,audio_file,duration_ms,local_speech_start_ms,local_speech_end_ms,global_start_ms,global_end_ms,global_start_frame
+S01_R001,S01,1,REXLOX,Rehan,[shocked],Yah! Kenapa semua pemain pakai seragam?!,audio/dialogue/S01_R001.mp3,3161,0,3120,0,3161,0
+S01_A001,S01,2,AYAH,Mizani,[confident],"Mulai sekarang, sebelum main, kerjakan PR.",audio/dialogue/S01_A001.mp3,3474,0,3160,3867,7341,116
+S01_R002,S01,3,REXLOX,Rehan,[panicked],"Ini Roblox, Yah! Bukan sekolah tambahan!",audio/dialogue/S01_R002.mp3,3082,0,2700,7633,10716,229
+S01_A002,S01,4,AYAH,Mizani,[pleased],Tenang. Ayah cuma jadi admin dua puluh empat jam.,audio/dialogue/S01_A002.mp3,3631,0,3600,11000,14631,330
+S01_R003,S01,5,REXLOX,Rehan,[worried],Aku cuma ngajarin ayah login. Kok satu server jadi begini?!,audio/dialogue/S01_R003.mp3,4676,0,4600,14900,19576,447
+S02_A001,S02,1,AYAH,Mizani,[skeptical],Main lompat-lompatan terus. Memangnya susah?,audio/dialogue/S02_A001.mp3,3318,0,3100,20367,23684,611
+S02_R001,S02,2,REXLOX,Rehan,[playful],"Coba, Yah. Lantai merah jangan diinjak.",audio/dialogue/S02_R001.mp3,3788,0,3560,23967,27754,719
+S02_A002,S02,3,AYAH,Mizani,[confident],Ayah dulu juara lompat waktu sekolah.,audio/dialogue/S02_A002.mp3,2586,0,2400,28033,30619,841
+S02_A003,S02,4,AYAH,Mizani,[surprised],Lho! Baru jalan sudah jatuh?!,audio/dialogue/S02_A003.mp3,2508,0,2380,32033,34541,961
+S02_R002,S02,5,REXLOX,Rehan,[amused],Itu lantai merah yang barusan aku bilang.,audio/dialogue/S02_R002.mp3,3318,0,2900,34833,38151,1045
+S02_A004,S02,6,AYAH,Mizani,[curious],Ada hadiah pemain pertama. Pilih topi bebek atau admin?,audio/dialogue/S02_A004.mp3,4206,0,3820,38433,42639,1153
+S02_R003,S02,7,REXLOX,Rehan,[casual],Topi bebek aja. Yang satunya bisa mengubah seluruh server.,audio/dialogue/S02_R003.mp3,4598,0,4180,42933,47531,1288
+S02_A005,S02,8,AYAH,Mizani,[pleased],"Nah, bagus. Ayah ubah jadi lebih tertib.",audio/dialogue/S02_A005.mp3,3788,0,3500,47800,51588,1434
+S02_R004,S02,9,REXLOX,Rehan,[alarmed],"Yah, jangan pencet yang itu!",audio/dialogue/S02_R004.mp3,2429,0,2000,51867,54296,1556
+S02_A006,S02,10,AYAH,Mizani,[satisfied],Sudah.,audio/dialogue/S02_A006.mp3,1489,0,840,54567,56056,1637
+S02_I001,S02,11,IBU,Zorin,[dry],"Jangan sampai permainan orang lain ikut berantakan, ya.",audio/dialogue/S02_I001.mp3,3396,0,2920,56333,59729,1690
+S02_A007,S02,12,AYAH,Mizani,[confident],Percaya sama ayah. Ayah cuma memperbaiki sedikit.,audio/dialogue/S02_A007.mp3,3553,0,3320,60000,63553,1800
+S03_R001,S03,1,REXLOX,Rehan,[incredulous],Lima puluh soal untuk buka gerbang?!,audio/dialogue/S03_R001.mp3,2926,0,2700,64333,67259,1930
+S03_A001,S03,2,AYAH,Mizani,[matter-of-fact],"Sekalian latihan. Main dapat, pintar dapat.",audio/dialogue/S03_A001.mp3,3474,0,3440,67533,71008,2026
+S03_R002,S03,3,REXLOX,Rehan,[protesting],Tapi mereka datang buat main bareng!,audio/dialogue/S03_R002.mp3,2586,0,2560,71300,73886,2139
+S03_A002,S03,4,AYAH,Mizani,[stern],Yang sudah selesai boleh lewat.,audio/dialogue/S03_A002.mp3,2038,0,1860,74167,76204,2225
+S03_R003,S03,5,REXLOX,Rehan,[thinking],"Boleh lewat, kan? Ayah nggak bilang harus lewat bawah.",audio/dialogue/S03_R003.mp3,3971,0,3720,76500,80471,2295
+S03_R004,S03,6,REXLOX,Rehan,[excited],Teman-teman! Susun bukunya jadi tangga!,audio/dialogue/S03_R004.mp3,3004,0,2600,80767,83771,2423
+S03_A003,S03,7,AYAH,Mizani,[shocked],Lho! PR ayah malah dijadikan jembatan!,audio/dialogue/S03_A003.mp3,2926,0,2620,85800,88726,2574
+S03_R005,S03,8,REXLOX,Rehan,[cheeky],"Tetap kepakai, Yah. Pelajaran membangun.",audio/dialogue/S03_R005.mp3,3631,0,3300,89733,93364,2692
+S03_A004,S03,9,AYAH,Mizani,[determined],"Kalau begitu, ayah matikan lompatnya.",audio/dialogue/S03_A004.mp3,2691,0,2440,93633,96324,2809
+S03_R006,S03,10,REXLOX,Rehan,[urgent],Tunggu! Ini permainan obby!,audio/dialogue/S03_R006.mp3,2508,0,2220,96600,99108,2898
+S04_R001,S04,1,REXLOX,Rehan,[frustrated],Nah. Sekarang nggak ada yang bisa lewat.,audio/dialogue/S04_R001.mp3,3239,0,2860,99900,103139,2997
+S04_A001,S04,2,AYAH,Mizani,[confident],Bisa. Ayah buatkan jembatan.,audio/dialogue/S04_A001.mp3,2586,0,2400,103433,106019,3103
+S04_R002,S04,3,REXLOX,Rehan,[warning],Ukurannya jangan terlalu...,audio/dialogue/S04_R002.mp3,2351,0,2100,106300,108651,3189
+S04_R003,S04,4,REXLOX,Rehan,[shouting],BESAR!,audio/dialogue/S04_R003.mp3,1306,0,880,108933,110239,3268
+S04_A002,S04,5,AYAH,Mizani,[embarrassed],Ini jembatan atau jalan tol?,audio/dialogue/S04_A002.mp3,2847,0,2600,112667,115514,3380
+S04_R004,S04,6,REXLOX,Rehan,[urgent],Pencet undo! Yang panah melingkar!,audio/dialogue/S04_R004.mp3,2769,0,2260,115800,118569,3474
+S04_A003,S04,7,AYAH,Mizani,[relieved],Oh. Bisa dibatalkan.,audio/dialogue/S04_A003.mp3,2273,0,2000,118867,121139,3566
+S04_R005,S04,8,REXLOX,Rehan,[curious],Rumah di sebelah arena itu punya siapa?,audio/dialogue/S04_R005.mp3,3239,0,2680,122167,125406,3665
+S04_A004,S04,9,AYAH,Mizani,[proud],Punya ayah. Tadi ayah bangun. Ada teras buat baca koran.,audio/dialogue/S04_A004.mp3,4519,0,4200,125700,130219,3771
+S04_R006,S04,10,REXLOX,Rehan,[amused],Di Roblox juga masih baca koran?,audio/dialogue/S04_R006.mp3,2769,0,2340,130500,133269,3915
+S04_A005,S04,11,AYAH,Mizani,[warm],Ada kamar kamu juga. Dekat jendela.,audio/dialogue/S04_A005.mp3,2586,0,2280,133567,136153,4007
+S04_R007,S04,12,REXLOX,Rehan,[soft],Oh... ayah bikinin buat kita?,audio/dialogue/S04_R007.mp3,3161,0,2580,136433,139594,4093
+S04_A006,S04,13,AYAH,Mizani,[pleased],Iya. Tinggal bereskan buku-buku berserakan ini.,audio/dialogue/S04_A006.mp3,3396,0,3040,139867,143263,4196
+S05_A001,S05,1,AYAH,Mizani,[satisfied],"Pembersih otomatis. Sekali tekan, semuanya rapi.",audio/dialogue/S05_A001.mp3,3971,0,3780,144467,148437,4334
+S05_R001,S05,2,REXLOX,Rehan,[uneasy],"Yah, coba baca tulisan kecilnya dulu.",audio/dialogue/S05_R001.mp3,3971,0,3320,149267,153237,4478
+S05_A002,S05,3,AYAH,Mizani,[casual],Sudah ayah tekan.,audio/dialogue/S05_A002.mp3,2116,0,1660,153533,155649,4606
+S05_R002,S05,4,REXLOX,Rehan,[alarmed],Hapus semua objek bergerak?! Kita juga bergerak!,audio/dialogue/S05_R002.mp3,3709,0,3320,155933,159643,4678
+S05_A003,S05,5,AYAH,Mizani,[confused],Masa pemain dianggap sampah?,audio/dialogue/S05_A003.mp3,2351,0,2060,159933,162284,4798
+S05_R003,S05,6,REXLOX,Rehan,[panicked],"Tanya sapunya, Yah! Itu mengejar kita!",audio/dialogue/S05_R003.mp3,2926,0,2380,162567,165492,4877
+S05_A004,S05,7,AYAH,Mizani,[shouting],MINGGIR! AYAH YANG BELI SAPUNYA!,audio/dialogue/S05_A004.mp3,2586,0,2560,167500,170086,5025
+S05_R004,S05,8,REXLOX,Rehan,[urgent],Jangan lari lurus! Sembunyi di balik meja!,audio/dialogue/S05_R004.mp3,2926,0,2400,171900,174826,5157
+S05_R005,S05,9,REXLOX,Rehan,[breathless],Pemain yang kena dipindah ke ruang tunggu. Gerbangnya ikut terkunci.,audio/dialogue/S05_R005.mp3,5878,0,5400,175100,180978,5253
+S05_A005,S05,10,AYAH,Mizani,[worried],"Ayah mau bikin rapi, bukan bikin semua orang keluar.",audio/dialogue/S05_A005.mp3,3866,0,3280,181600,185466,5448
+S06_R001,S06,1,REXLOX,Rehan,[urgent],Matikan pembersihnya!,audio/dialogue/S06_R001.mp3,1646,0,1160,186233,187879,5587
+S06_A001,S06,2,AYAH,Mizani,[flustered],"Iya! Biar ayah hentikan, tambah meja, buka gerbang...",audio/dialogue/S06_A001.mp3,3971,0,3860,188167,192137,5645
+S06_R002,S06,3,REXLOX,Rehan,[shouting],"Satu-satu, Yah!",audio/dialogue/S06_R002.mp3,1959,0,1260,194167,196126,5825
+S06_A002,S06,4,AYAH,Mizani,[worried],Kenapa panelnya merah semua?,audio/dialogue/S06_A002.mp3,2116,0,1500,196733,198849,5902
+S06_R003,S06,5,REXLOX,Rehan,[reading],Perintah bertabrakan. Kontrol baru dikunci sampai antrean selesai.,audio/dialogue/S06_R003.mp3,5329,0,4940,199133,204462,5974
+S06_A003,S06,6,AYAH,Mizani,[impatient],"Tinggal tunggu sebentar, kan?",audio/dialogue/S06_A003.mp3,1959,0,1920,204733,206693,6142
+S06_R004,S06,7,REXLOX,Rehan,[disbelieving],Sisa antrean... dua puluh tiga jam!,audio/dialogue/S06_R004.mp3,3553,0,3160,206967,210519,6209
+S06_A004,S06,8,AYAH,Mizani,[quiet],Oh.,audio/dialogue/S06_A004.mp3,993,0,400,210800,211793,6324
+S06_R005,S06,9,REXLOX,Rehan,[thinking],Ada reset sesi. Semua perubahan admin hari ini dibatalkan.,audio/dialogue/S06_R005.mp3,4676,0,4440,212800,217476,6384
+S06_A005,S06,10,AYAH,Mizani,[hopeful],Bagus. Tekan saja.,audio/dialogue/S06_A005.mp3,2038,0,2000,217767,219804,6533
+S06_R006,S06,11,REXLOX,Rehan,[hesitant],Termasuk rumah yang ayah bangun.,audio/dialogue/S06_R006.mp3,3082,0,2660,220100,223182,6603
+S07_A001,S07,1,AYAH,Mizani,[disappointed],Semuanya? Terasnya juga?,audio/dialogue/S07_A001.mp3,2586,0,2340,223967,226553,6719
+S07_R001,S07,2,REXLOX,Rehan,[gentle],"Iya, Yah. Rumah ini dibuat setelah ayah jadi admin.",audio/dialogue/S07_R001.mp3,4676,0,4080,227867,232543,6836
+S07_A002,S07,3,AYAH,Mizani,[soft],Ayah baru pasang jendela kamar kamu.,audio/dialogue/S07_A002.mp3,2769,0,2300,232833,235602,6985
+S07_R002,S07,4,REXLOX,Rehan,[warm],Aku lihat. Warnanya biru.,audio/dialogue/S07_R002.mp3,3004,0,2600,235900,238904,7077
+S07_A003,S07,5,AYAH,Mizani,[considering],"Kalau tunggu besok, rumahnya masih ada.",audio/dialogue/S07_A003.mp3,3161,0,3140,239200,242361,7176
+S07_R003,S07,6,REXLOX,Rehan,[serious],Tapi teman-temanku nggak bisa main sampai besok.,audio/dialogue/S07_R003.mp3,3396,0,3080,242633,246029,7279
+S07_A004,S07,7,AYAH,Mizani,[quiet],"Ayah malah bikin mereka menunggu, ya.",audio/dialogue/S07_A004.mp3,2586,0,2300,246733,249319,7402
+S07_R004,S07,8,REXLOX,Rehan,[gentle],Kita bisa bangun rumah lagi. Bareng-bareng.,audio/dialogue/S07_R004.mp3,3396,0,2980,249600,252996,7488
+S07_A005,S07,9,AYAH,Mizani,[resolved],"Kalau begitu, kita reset. Ayah yang bereskan.",audio/dialogue/S07_A005.mp3,3474,0,3200,253267,256741,7598
+S08_A001,S08,1,AYAH,Mizani,[determined],Kenapa resetnya harus di pos sana?,audio/dialogue/S08_A001.mp3,2273,0,1780,258067,260339,7742
+S08_R001,S08,2,REXLOX,Rehan,[reading],Harus dikonfirmasi pemilik admin. Berarti ayah yang pencet.,audio/dialogue/S08_R001.mp3,4676,0,4440,260633,265309,7819
+S08_A002,S08,3,AYAH,Mizani,[trying],"Ayah lompat... oh, iya. Ayah sendiri yang matikan.",audio/dialogue/S08_A002.mp3,4833,0,4620,265600,270433,7968
+S08_R002,S08,4,REXLOX,Rehan,[thinking],Kita masih punya meja dan buku.,audio/dialogue/S08_R002.mp3,2847,0,2340,270700,273547,8121
+S08_A003,S08,5,AYAH,Mizani,[skeptical],Mau kerjakan PR sekarang?,audio/dialogue/S08_A003.mp3,2273,0,1740,273833,276106,8215
+S08_R003,S08,6,REXLOX,Rehan,[confident],Bukan. Bikin jembatan. Yang ukurannya benar.,audio/dialogue/S08_R003.mp3,4284,0,3960,276400,280684,8292
+S08_A004,S08,7,AYAH,Mizani,[amused],Jangan sampai jadi jalan tol lagi.,audio/dialogue/S08_A004.mp3,2429,0,2100,280967,283396,8429
+S08_R004,S08,8,REXLOX,Rehan,[focused],Aku alihkan sapunya pakai buku. Ayah dorong meja ke tepi.,audio/dialogue/S08_R004.mp3,4833,0,4520,283667,288499,8510
+S08_A005,S08,9,AYAH,Mizani,[concerned],Kamu yakin?,audio/dialogue/S08_A005.mp3,1306,0,800,290500,291806,8715
+S08_R005,S08,10,REXLOX,Rehan,[playful],Ayah yang bilang bukunya harus kepakai.,audio/dialogue/S08_R005.mp3,3239,0,2840,292100,295339,8763
+S09_R001,S09,1,REXLOX,Rehan,[calling],"Sini, sapu! Bukunya bergerak di sini!",audio/dialogue/S09_R001.mp3,3318,0,2740,297367,300684,8921
+S09_A001,S09,2,AYAH,Mizani,[focused],Sedikit lagi. Meja ini kok goyang?,audio/dialogue/S09_A001.mp3,3161,0,3140,303700,306861,9111
+S09_R002,S09,3,REXLOX,Rehan,[urgent],Pegang pinggirnya! Jangan lompat!,audio/dialogue/S09_R002.mp3,2508,0,2200,308067,310574,9242
+S09_A002,S09,4,AYAH,Mizani,[determined],Sudah! Ayah sampai!,audio/dialogue/S09_A002.mp3,1881,0,1700,310867,312747,9326
+S09_R003,S09,5,REXLOX,Rehan,[alarmed],Bukunya nyangkut! Sapunya balik ke ayah!,audio/dialogue/S09_R003.mp3,3239,0,2820,313033,316273,9391
+S09_A003,S09,6,AYAH,Mizani,[reading],Batalkan seluruh perubahan admin?,audio/dialogue/S09_A003.mp3,2273,0,1880,317500,319773,9525
+S09_R004,S09,7,REXLOX,Rehan,[shouting],"IYA, YAH!",audio/dialogue/S09_R004.mp3,1646,0,1240,320067,321712,9602
+S09_A004,S09,8,AYAH,Mizani,[nervous],Rumahnya kelihatan dari sini.,audio/dialogue/S09_A004.mp3,3082,0,2760,322000,325082,9660
+S09_R005,S09,9,REXLOX,Rehan,[reassuring],Nanti aku bantu bikin lagi!,audio/dialogue/S09_R005.mp3,2116,0,1520,326500,328616,9795
+S09_A005,S09,10,AYAH,Mizani,[resolved],Oke. Kita mulai dari awal.,audio/dialogue/S09_A005.mp3,2273,0,2140,328900,331173,9867
+S10_R001,S10,1,REXLOX,Rehan,[relieved],Bisa lompat lagi! Teman-teman juga sudah kembali!,audio/dialogue/S10_R001.mp3,4049,0,3540,334200,338249,10026
+S10_A001,S10,2,AYAH,Mizani,[checking],Tombol admin ayah hilang.,audio/dialogue/S10_A001.mp3,2429,0,2240,339267,341696,10178
+S10_R002,S10,3,REXLOX,Rehan,[explaining],Resetnya sekaligus mengakhiri hadiah admin. Nggak harus tunggu besok.,audio/dialogue/S10_R002.mp3,4989,0,4680,341967,346956,10259
+S10_A002,S10,4,AYAH,Mizani,[reflective],"Ayah kira kalau semua ikut aturan ayah, mainnya jadi lebih enak.",audio/dialogue/S10_A002.mp3,4754,0,4620,347233,351988,10417
+S10_R003,S10,5,REXLOX,Rehan,[gentle],"Kalau semuanya ayah yang tentukan, kami mainnya apa?",audio/dialogue/S10_R003.mp3,4441,0,3840,352267,356707,10568
+S10_A003,S10,6,AYAH,Mizani,[warm],Iya juga. Sekarang ajari ayah main yang benar.,audio/dialogue/S10_A003.mp3,3866,0,3680,357000,360866,10710
+S10_R004,S10,7,REXLOX,Rehan,[excited],"Kita bangun rumah dulu. Kali ini ayah bikin teras, aku bikin kamar.",audio/dialogue/S10_R004.mp3,5251,0,4860,361133,366384,10834
+S10_A004,S10,8,AYAH,Mizani,[playful],Terasnya yang besar. Buat baca koran.,audio/dialogue/S10_A004.mp3,3239,0,3200,369400,372639,11082
+S10_I001,S10,9,IBU,Zorin,[calling],Mainnya sudah selesai? PR-nya bagaimana?,audio/dialogue/S10_I001.mp3,3082,0,2620,373267,376349,11198
+S10_R005,S10,10,REXLOX,Rehan,[hopeful],"Yang itu bisa di-reset juga, Bu?",audio/dialogue/S10_R005.mp3,2691,0,2260,376633,379324,11299
+S10_I002,S10,11,IBU,Zorin,[dry],Bisa. Ulang dari soal nomor satu.,audio/dialogue/S10_I002.mp3,2769,0,2260,379600,382369,11388
+S10_A005,S10,12,AYAH,Mizani,[amused],Nah. Admin yang asli sudah datang.,audio/dialogue/S10_A005.mp3,3474,0,3220,382900,386374,11487
+S10_R006,S10,13,REXLOX,Rehan,[dismayed],Yaaah!,audio/dialogue/S10_R006.mp3,1567,0,940,386667,388234,11600

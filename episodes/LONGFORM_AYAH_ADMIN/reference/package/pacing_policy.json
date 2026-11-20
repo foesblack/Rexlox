@@ -1,0 +1,23 @@
+{
+  "version": 2,
+  "fixed_runtime_required": false,
+  "reference_duration_seconds": 388.533,
+  "reference_duration_is_target": false,
+  "allow_longer_film": true,
+  "allow_dialogue_free_action_scenes": true,
+  "allow_sfx_ambience_music": true,
+  "allow_filler_to_reach_length": false,
+  "allow_dialogue_speed_changes": false,
+  "allow_new_tts": false,
+  "allow_paid_sfx_generation": false,
+  "preserve_individual_audio_and_local_timestamps": true,
+  "on_retiming_update": [
+    "global_audio_positions",
+    "global_srt",
+    "shots",
+    "camera",
+    "sfx_music_cues",
+    "duration_frames",
+    "reference_mix_if_used"
+  ]
+}

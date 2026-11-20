@@ -1,0 +1,49 @@
+S01 — AYAH MENGAMBIL ALIH
+LOKASI: Sekolah di dalam server
+BLOCKING SEMENTARA: 0.00–16.80 detik
+AKSI: Cold open. Bel berbunyi. Rexlox dan pemain lain berdiri di lapangan obby memakai seragam. Ayah memegang panel ADMIN. Buka dengan aksi tanpa logo channel. Tampilkan wajah Rexlox dan panel Ayah dalam tiga detik pertama.
+
+S02 — SALAH PILIH HADIAH
+LOKASI: Rumah, beberapa menit sebelumnya
+BLOCKING SEMENTARA: 16.80–52.80 detik
+AKSI: Satu transisi bertuliskan BEBERAPA MENIT SEBELUMNYA. Rexlox menunjukkan game buatan fiksi di tablet kepada Ayah. Hadiah pemain pertama punya dua pilihan: topi bebek dan ADMIN 24 JAM. Ibu beraktivitas di latar. Setelah pilihan hadiah, cerita berjalan maju tanpa kilas balik lagi.
+
+S03 — PR SEBELUM MAIN
+LOKASI: Sekolah di dalam server
+BLOCKING SEMENTARA: 52.80–82.60 detik
+AKSI: Kembali ke posisi cold open, tetapi jangan ulang dialog S01. Ayah menerapkan /homework. Gerbang obby terkunci sampai soal dijawab. Pemain NPC tidak bersuara. Rexlox membangun tangga dari buku PR lalu melewati gerbang. Ayah mengira fitur lompat penyebab kenakalan.
+
+S04 — TIDAK BOLEH LOMPAT
+LOKASI: Obby yang sama, zona jurang
+BLOCKING SEMENTARA: 82.60–116.80 detik
+AKSI: Panel /jump off. Tunjukkan kaki Rexlox mencoba melompat namun tidak meninggalkan lantai. Jurang kecil menghalangi semua pemain. Ayah membuat jembatan balok raksasa; geometrinya menutup gerbang dan menyenggol rumah baru yang dibangunnya di tepi arena. Rumah diperkenalkan sekarang untuk taruhan emosional di akhir. Tombol UNDO PERUBAHAN TERAKHIR diperlihatkan di panel.
+
+S05 — PEMBERSIH TERLALU RAJIN
+LOKASI: Sekolah dan halaman obby
+BLOCKING SEMENTARA: 116.80–151.00 detik
+AKSI: Ayah mengaktifkan mode bersih otomatis. Panel jelas menulis: HAPUS SEMUA OBJEK BERGERAK. Rexlox belum sempat membaca sampai Ayah mengonfirmasi. Sapu balok atau robot sederhana membersihkan buku, lalu mengejar pemain. Pemain yang tersapu dipindahkan ke zona tunggu, bukan mati atau hilang akun. Hindari kerumunan rumit; tiga NPC cukup.
+
+S06 — LIMA PERINTAH SEKALIGUS
+LOKASI: Balik meja, panel admin
+BLOCKING SEMENTARA: 151.00–176.80 detik
+AKSI: Ayah mencoba memperbaiki dengan cepat. Perintah freeze, spawn meja, lock gerbang masuk antrean; tidak perlu karakter menjelaskan semuanya panjang. Antrean memenuhi panel. Mode darurat mengunci perubahan baru. Perlihatkan dua opsi: TUNGGU ANTREAN SELESAI atau RESET SESI. Reset tidak menghapus akun, Robux, atau aset di luar server fiksi ini.
+
+S07 — RUMAH DI TEPI ARENA
+LOKASI: Rumah virtual, bersebelahan dengan obby
+BLOCKING SEMENTARA: 176.80–203.40 detik
+AKSI: Mereka mencapai rumah dengan merangkak melewati balik meja. Pembersih masih mengikuti objek bergerak. Sisipkan komedi visual ayah menahan kumis saat bersin; jangan memperpanjang reaksi kosong. Rumah tampak sederhana, bukan mansion. Koran di kursi dan dua kamar memberi bobot emosional tanpa pidato.
+
+S08 — TOMBOL YANG TIDAK TERJANGKAU
+LOKASI: Jalur menuju pusat obby
+BLOCKING SEMENTARA: 203.40–234.20 detik
+AKSI: Tombol reset fisik menyala di pos admin seberang jurang. Panel menjelaskan reset perlu konfirmasi pemilik di pos. /jump masih off dan perintah baru terkunci. Solusi memakai objek yang sudah ada: buku dan meja. Ayah dan Rexlox mendorong meja sebagai pijakan, bukan spawn objek baru. Pembersih mengejar buku bergerak; mekaniknya sudah diperkenalkan S05.
+
+S09 — AYAH MENEKAN RESET
+LOKASI: Jurang kecil dan pos admin
+BLOCKING SEMENTARA: 234.20–264.20 detik
+AKSI: Rexlox menggeser buku untuk mengalihkan pembersih. Ayah melintasi meja. Satu buku tersangkut dan arah pembersih berbalik. Tampilkan geografi jelas dalam wide shot sebelum close-up. Countdown singkat berasal dari konfirmasi reset, bukan batas waktu baru. Ayah hanya bisa menekan reset jika tidak tersapu lebih dulu.
+
+S10 — MAIN BERSAMA
+LOKASI: Obby pulih, lalu rumah nyata
+BLOCKING SEMENTARA: 264.20–306.80 detik
+AKSI: Reset selesai sebelum sapu menyentuh Ayah. Buku, seragam, sapu, panel dan rumah virtual hilang. Pemain kembali dari ruang tunggu, tombol lompat aktif. Badge admin hangus sebagai bagian reset; masa 24 jam sengaja diakhiri Ayah, bukan waktu yang tiba-tiba lewat. Rexlox membuka mode bangun biasa: mereka membangun bersama tanpa admin. Penutup kembali ke rumah nyata dan koran Ayah untuk callback. Tidak ada CTA yang memotong resolusi.

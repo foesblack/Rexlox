@@ -1,0 +1,7 @@
+ATURAN TERBARU — 20 NOVEMBER 2026
+Pengguna mengizinkan audio dibuat seperlunya memakai saldo ElevenLabs yang ada.
+Satu generasi per dialog, satu MP3 per dialog; tidak batch per speaker untuk dipotong.
+Voice: Rexlox=Rehan, Ayah=Mizani, Ibu/Ibu Guru=Zorin, narator=Ganesh (tidak dipakai di film ini).
+Semua file asli disalin tanpa perubahan. Tidak ada transkripsi/SRT berbayar ElevenLabs.
+SRT/timestamp dibuat lokal. Jangan menghasilkan ulang audio tanpa instruksi pengguna.
+Target proyek Claude: longform 4K UHD 3840x2160 16:9 30fps, bukan Shorts.

@@ -1,0 +1,480 @@
+REXLOX LONGFORM — AYAH JADI ADMIN — NASKAH V1
+Judul: Bagaimana Jika AYAH Jadi ADMIN ROBLOX Selama 24 Jam?!
+Cerita fiksi orisinal; format 16:9, 3840x2160, 30 fps.
+Tanpa narator. Roblox R6 3D; lanjutkan pipeline Three.js terakhir yang disetujui.
+Status: 103 audio individual selesai; timestamp dan SRT dibuat dari audio aktual. Paket input Claude, belum video render.
+Tag ekspresi adalah arahan, tidak dibaca. Nama speaker/ID tidak dibaca.
+Durasi timeline audio produksi: 388.533 detik. Gunakan timing.json sebagai master, bukan estimasi lama.
+
+========================================================================
+S01 — AYAH MENGAMBIL ALIH
+LOKASI: Sekolah di dalam server
+[ON SCREEN / AKSI — TIDAK DIBACA]
+Cold open. Bel berbunyi. Rexlox dan pemain lain berdiri di lapangan obby memakai seragam. Ayah memegang panel ADMIN. Buka dengan aksi tanpa logo channel. Tampilkan wajah Rexlox dan panel Ayah dalam tiga detik pertama.
+
+S01_R001 | REXLOX — Rehan
+[shocked]
+Yah! Kenapa semua pemain pakai seragam?!
+
+S01_A001 | AYAH — Mizani
+[confident]
+Mulai sekarang, sebelum main, kerjakan PR.
+
+S01_R002 | REXLOX — Rehan
+[panicked]
+Ini Roblox, Yah! Bukan sekolah tambahan!
+
+S01_A002 | AYAH — Mizani
+[pleased]
+Tenang. Ayah cuma jadi admin dua puluh empat jam.
+
+S01_R003 | REXLOX — Rehan
+[worried]
+Aku cuma ngajarin ayah login. Kok satu server jadi begini?!
+
+========================================================================
+S02 — SALAH PILIH HADIAH
+LOKASI: Rumah, beberapa menit sebelumnya
+[ON SCREEN / AKSI — TIDAK DIBACA]
+Satu transisi bertuliskan BEBERAPA MENIT SEBELUMNYA. Rexlox menunjukkan game buatan fiksi di tablet kepada Ayah. Hadiah pemain pertama punya dua pilihan: topi bebek dan ADMIN 24 JAM. Ibu beraktivitas di latar. Setelah pilihan hadiah, cerita berjalan maju tanpa kilas balik lagi.
+
+S02_A001 | AYAH — Mizani
+[skeptical]
+Main lompat-lompatan terus. Memangnya susah?
+
+S02_R001 | REXLOX — Rehan
+[playful]
+Coba, Yah. Lantai merah jangan diinjak.
+
+S02_A002 | AYAH — Mizani
+[confident]
+Ayah dulu juara lompat waktu sekolah.
+
+S02_A003 | AYAH — Mizani
+[surprised]
+Lho! Baru jalan sudah jatuh?!
+
+S02_R002 | REXLOX — Rehan
+[amused]
+Itu lantai merah yang barusan aku bilang.
+
+S02_A004 | AYAH — Mizani
+[curious]
+Ada hadiah pemain pertama. Pilih topi bebek atau admin?
+
+S02_R003 | REXLOX — Rehan
+[casual]
+Topi bebek aja. Yang satunya bisa mengubah seluruh server.
+
+S02_A005 | AYAH — Mizani
+[pleased]
+Nah, bagus. Ayah ubah jadi lebih tertib.
+
+S02_R004 | REXLOX — Rehan
+[alarmed]
+Yah, jangan pencet yang itu!
+
+S02_A006 | AYAH — Mizani
+[satisfied]
+Sudah.
+
+S02_I001 | IBU — Zorin
+[dry]
+Jangan sampai permainan orang lain ikut berantakan, ya.
+
+S02_A007 | AYAH — Mizani
+[confident]
+Percaya sama ayah. Ayah cuma memperbaiki sedikit.
+
+========================================================================
+S03 — PR SEBELUM MAIN
+LOKASI: Sekolah di dalam server
+[ON SCREEN / AKSI — TIDAK DIBACA]
+Kembali ke posisi cold open, tetapi jangan ulang dialog S01. Ayah menerapkan /homework. Gerbang obby terkunci sampai soal dijawab. Pemain NPC tidak bersuara. Rexlox membangun tangga dari buku PR lalu melewati gerbang. Ayah mengira fitur lompat penyebab kenakalan.
+
+S03_R001 | REXLOX — Rehan
+[incredulous]
+Lima puluh soal untuk buka gerbang?!
+
+S03_A001 | AYAH — Mizani
+[matter-of-fact]
+Sekalian latihan. Main dapat, pintar dapat.
+
+S03_R002 | REXLOX — Rehan
+[protesting]
+Tapi mereka datang buat main bareng!
+
+S03_A002 | AYAH — Mizani
+[stern]
+Yang sudah selesai boleh lewat.
+
+S03_R003 | REXLOX — Rehan
+[thinking]
+Boleh lewat, kan? Ayah nggak bilang harus lewat bawah.
+
+S03_R004 | REXLOX — Rehan
+[excited]
+Teman-teman! Susun bukunya jadi tangga!
+
+S03_A003 | AYAH — Mizani
+[shocked]
+Lho! PR ayah malah dijadikan jembatan!
+
+S03_R005 | REXLOX — Rehan
+[cheeky]
+Tetap kepakai, Yah. Pelajaran membangun.
+
+S03_A004 | AYAH — Mizani
+[determined]
+Kalau begitu, ayah matikan lompatnya.
+
+S03_R006 | REXLOX — Rehan
+[urgent]
+Tunggu! Ini permainan obby!
+
+========================================================================
+S04 — TIDAK BOLEH LOMPAT
+LOKASI: Obby yang sama, zona jurang
+[ON SCREEN / AKSI — TIDAK DIBACA]
+Panel /jump off. Tunjukkan kaki Rexlox mencoba melompat namun tidak meninggalkan lantai. Jurang kecil menghalangi semua pemain. Ayah membuat jembatan balok raksasa; geometrinya menutup gerbang dan menyenggol rumah baru yang dibangunnya di tepi arena. Rumah diperkenalkan sekarang untuk taruhan emosional di akhir. Tombol UNDO PERUBAHAN TERAKHIR diperlihatkan di panel.
+
+S04_R001 | REXLOX — Rehan
+[frustrated]
+Nah. Sekarang nggak ada yang bisa lewat.
+
+S04_A001 | AYAH — Mizani
+[confident]
+Bisa. Ayah buatkan jembatan.
+
+S04_R002 | REXLOX — Rehan
+[warning]
+Ukurannya jangan terlalu...
+
+S04_R003 | REXLOX — Rehan
+[shouting]
+BESAR!
+
+S04_A002 | AYAH — Mizani
+[embarrassed]
+Ini jembatan atau jalan tol?
+
+S04_R004 | REXLOX — Rehan
+[urgent]
+Pencet undo! Yang panah melingkar!
+
+S04_A003 | AYAH — Mizani
+[relieved]
+Oh. Bisa dibatalkan.
+
+S04_R005 | REXLOX — Rehan
+[curious]
+Rumah di sebelah arena itu punya siapa?
+
+S04_A004 | AYAH — Mizani
+[proud]
+Punya ayah. Tadi ayah bangun. Ada teras buat baca koran.
+
+S04_R006 | REXLOX — Rehan
+[amused]
+Di Roblox juga masih baca koran?
+
+S04_A005 | AYAH — Mizani
+[warm]
+Ada kamar kamu juga. Dekat jendela.
+
+S04_R007 | REXLOX — Rehan
+[soft]
+Oh... ayah bikinin buat kita?
+
+S04_A006 | AYAH — Mizani
+[pleased]
+Iya. Tinggal bereskan buku-buku berserakan ini.
+
+========================================================================
+S05 — PEMBERSIH TERLALU RAJIN
+LOKASI: Sekolah dan halaman obby
+[ON SCREEN / AKSI — TIDAK DIBACA]
+Ayah mengaktifkan mode bersih otomatis. Panel jelas menulis: HAPUS SEMUA OBJEK BERGERAK. Rexlox belum sempat membaca sampai Ayah mengonfirmasi. Sapu balok atau robot sederhana membersihkan buku, lalu mengejar pemain. Pemain yang tersapu dipindahkan ke zona tunggu, bukan mati atau hilang akun. Hindari kerumunan rumit; tiga NPC cukup.
+
+S05_A001 | AYAH — Mizani
+[satisfied]
+Pembersih otomatis. Sekali tekan, semuanya rapi.
+
+S05_R001 | REXLOX — Rehan
+[uneasy]
+Yah, coba baca tulisan kecilnya dulu.
+
+S05_A002 | AYAH — Mizani
+[casual]
+Sudah ayah tekan.
+
+S05_R002 | REXLOX — Rehan
+[alarmed]
+Hapus semua objek bergerak?! Kita juga bergerak!
+
+S05_A003 | AYAH — Mizani
+[confused]
+Masa pemain dianggap sampah?
+
+S05_R003 | REXLOX — Rehan
+[panicked]
+Tanya sapunya, Yah! Itu mengejar kita!
+
+S05_A004 | AYAH — Mizani
+[shouting]
+MINGGIR! AYAH YANG BELI SAPUNYA!
+
+S05_R004 | REXLOX — Rehan
+[urgent]
+Jangan lari lurus! Sembunyi di balik meja!
+
+S05_R005 | REXLOX — Rehan
+[breathless]
+Pemain yang kena dipindah ke ruang tunggu. Gerbangnya ikut terkunci.
+
+S05_A005 | AYAH — Mizani
+[worried]
+Ayah mau bikin rapi, bukan bikin semua orang keluar.
+
+========================================================================
+S06 — LIMA PERINTAH SEKALIGUS
+LOKASI: Balik meja, panel admin
+[ON SCREEN / AKSI — TIDAK DIBACA]
+Ayah mencoba memperbaiki dengan cepat. Perintah freeze, spawn meja, lock gerbang masuk antrean; tidak perlu karakter menjelaskan semuanya panjang. Antrean memenuhi panel. Mode darurat mengunci perubahan baru. Perlihatkan dua opsi: TUNGGU ANTREAN SELESAI atau RESET SESI. Reset tidak menghapus akun, Robux, atau aset di luar server fiksi ini.
+
+S06_R001 | REXLOX — Rehan
+[urgent]
+Matikan pembersihnya!
+
+S06_A001 | AYAH — Mizani
+[flustered]
+Iya! Biar ayah hentikan, tambah meja, buka gerbang...
+
+S06_R002 | REXLOX — Rehan
+[shouting]
+Satu-satu, Yah!
+
+S06_A002 | AYAH — Mizani
+[worried]
+Kenapa panelnya merah semua?
+
+S06_R003 | REXLOX — Rehan
+[reading]
+Perintah bertabrakan. Kontrol baru dikunci sampai antrean selesai.
+
+S06_A003 | AYAH — Mizani
+[impatient]
+Tinggal tunggu sebentar, kan?
+
+S06_R004 | REXLOX — Rehan
+[disbelieving]
+Sisa antrean... dua puluh tiga jam!
+
+S06_A004 | AYAH — Mizani
+[quiet]
+Oh.
+
+S06_R005 | REXLOX — Rehan
+[thinking]
+Ada reset sesi. Semua perubahan admin hari ini dibatalkan.
+
+S06_A005 | AYAH — Mizani
+[hopeful]
+Bagus. Tekan saja.
+
+S06_R006 | REXLOX — Rehan
+[hesitant]
+Termasuk rumah yang ayah bangun.
+
+========================================================================
+S07 — RUMAH DI TEPI ARENA
+LOKASI: Rumah virtual, bersebelahan dengan obby
+[ON SCREEN / AKSI — TIDAK DIBACA]
+Mereka mencapai rumah dengan merangkak melewati balik meja. Pembersih masih mengikuti objek bergerak. Sisipkan komedi visual ayah menahan kumis saat bersin; jangan memperpanjang reaksi kosong. Rumah tampak sederhana, bukan mansion. Koran di kursi dan dua kamar memberi bobot emosional tanpa pidato.
+
+S07_A001 | AYAH — Mizani
+[disappointed]
+Semuanya? Terasnya juga?
+
+S07_R001 | REXLOX — Rehan
+[gentle]
+Iya, Yah. Rumah ini dibuat setelah ayah jadi admin.
+
+S07_A002 | AYAH — Mizani
+[soft]
+Ayah baru pasang jendela kamar kamu.
+
+S07_R002 | REXLOX — Rehan
+[warm]
+Aku lihat. Warnanya biru.
+
+S07_A003 | AYAH — Mizani
+[considering]
+Kalau tunggu besok, rumahnya masih ada.
+
+S07_R003 | REXLOX — Rehan
+[serious]
+Tapi teman-temanku nggak bisa main sampai besok.
+
+S07_A004 | AYAH — Mizani
+[quiet]
+Ayah malah bikin mereka menunggu, ya.
+
+S07_R004 | REXLOX — Rehan
+[gentle]
+Kita bisa bangun rumah lagi. Bareng-bareng.
+
+S07_A005 | AYAH — Mizani
+[resolved]
+Kalau begitu, kita reset. Ayah yang bereskan.
+
+========================================================================
+S08 — TOMBOL YANG TIDAK TERJANGKAU
+LOKASI: Jalur menuju pusat obby
+[ON SCREEN / AKSI — TIDAK DIBACA]
+Tombol reset fisik menyala di pos admin seberang jurang. Panel menjelaskan reset perlu konfirmasi pemilik di pos. /jump masih off dan perintah baru terkunci. Solusi memakai objek yang sudah ada: buku dan meja. Ayah dan Rexlox mendorong meja sebagai pijakan, bukan spawn objek baru. Pembersih mengejar buku bergerak; mekaniknya sudah diperkenalkan S05.
+
+S08_A001 | AYAH — Mizani
+[determined]
+Kenapa resetnya harus di pos sana?
+
+S08_R001 | REXLOX — Rehan
+[reading]
+Harus dikonfirmasi pemilik admin. Berarti ayah yang pencet.
+
+S08_A002 | AYAH — Mizani
+[trying]
+Ayah lompat... oh, iya. Ayah sendiri yang matikan.
+
+S08_R002 | REXLOX — Rehan
+[thinking]
+Kita masih punya meja dan buku.
+
+S08_A003 | AYAH — Mizani
+[skeptical]
+Mau kerjakan PR sekarang?
+
+S08_R003 | REXLOX — Rehan
+[confident]
+Bukan. Bikin jembatan. Yang ukurannya benar.
+
+S08_A004 | AYAH — Mizani
+[amused]
+Jangan sampai jadi jalan tol lagi.
+
+S08_R004 | REXLOX — Rehan
+[focused]
+Aku alihkan sapunya pakai buku. Ayah dorong meja ke tepi.
+
+S08_A005 | AYAH — Mizani
+[concerned]
+Kamu yakin?
+
+S08_R005 | REXLOX — Rehan
+[playful]
+Ayah yang bilang bukunya harus kepakai.
+
+========================================================================
+S09 — AYAH MENEKAN RESET
+LOKASI: Jurang kecil dan pos admin
+[ON SCREEN / AKSI — TIDAK DIBACA]
+Rexlox menggeser buku untuk mengalihkan pembersih. Ayah melintasi meja. Satu buku tersangkut dan arah pembersih berbalik. Tampilkan geografi jelas dalam wide shot sebelum close-up. Countdown singkat berasal dari konfirmasi reset, bukan batas waktu baru. Ayah hanya bisa menekan reset jika tidak tersapu lebih dulu.
+
+S09_R001 | REXLOX — Rehan
+[calling]
+Sini, sapu! Bukunya bergerak di sini!
+
+S09_A001 | AYAH — Mizani
+[focused]
+Sedikit lagi. Meja ini kok goyang?
+
+S09_R002 | REXLOX — Rehan
+[urgent]
+Pegang pinggirnya! Jangan lompat!
+
+S09_A002 | AYAH — Mizani
+[determined]
+Sudah! Ayah sampai!
+
+S09_R003 | REXLOX — Rehan
+[alarmed]
+Bukunya nyangkut! Sapunya balik ke ayah!
+
+S09_A003 | AYAH — Mizani
+[reading]
+Batalkan seluruh perubahan admin?
+
+S09_R004 | REXLOX — Rehan
+[shouting]
+IYA, YAH!
+
+S09_A004 | AYAH — Mizani
+[nervous]
+Rumahnya kelihatan dari sini.
+
+S09_R005 | REXLOX — Rehan
+[reassuring]
+Nanti aku bantu bikin lagi!
+
+S09_A005 | AYAH — Mizani
+[resolved]
+Oke. Kita mulai dari awal.
+
+========================================================================
+S10 — MAIN BERSAMA
+LOKASI: Obby pulih, lalu rumah nyata
+[ON SCREEN / AKSI — TIDAK DIBACA]
+Reset selesai sebelum sapu menyentuh Ayah. Buku, seragam, sapu, panel dan rumah virtual hilang. Pemain kembali dari ruang tunggu, tombol lompat aktif. Badge admin hangus sebagai bagian reset; masa 24 jam sengaja diakhiri Ayah, bukan waktu yang tiba-tiba lewat. Rexlox membuka mode bangun biasa: mereka membangun bersama tanpa admin. Penutup kembali ke rumah nyata dan koran Ayah untuk callback. Tidak ada CTA yang memotong resolusi.
+
+S10_R001 | REXLOX — Rehan
+[relieved]
+Bisa lompat lagi! Teman-teman juga sudah kembali!
+
+S10_A001 | AYAH — Mizani
+[checking]
+Tombol admin ayah hilang.
+
+S10_R002 | REXLOX — Rehan
+[explaining]
+Resetnya sekaligus mengakhiri hadiah admin. Nggak harus tunggu besok.
+
+S10_A002 | AYAH — Mizani
+[reflective]
+Ayah kira kalau semua ikut aturan ayah, mainnya jadi lebih enak.
+
+S10_R003 | REXLOX — Rehan
+[gentle]
+Kalau semuanya ayah yang tentukan, kami mainnya apa?
+
+S10_A003 | AYAH — Mizani
+[warm]
+Iya juga. Sekarang ajari ayah main yang benar.
+
+S10_R004 | REXLOX — Rehan
+[excited]
+Kita bangun rumah dulu. Kali ini ayah bikin teras, aku bikin kamar.
+
+S10_A004 | AYAH — Mizani
+[playful]
+Terasnya yang besar. Buat baca koran.
+
+S10_I001 | IBU — Zorin
+[calling]
+Mainnya sudah selesai? PR-nya bagaimana?
+
+S10_R005 | REXLOX — Rehan
+[hopeful]
+Yang itu bisa di-reset juga, Bu?
+
+S10_I002 | IBU — Zorin
+[dry]
+Bisa. Ulang dari soal nomor satu.
+
+S10_A005 | AYAH — Mizani
+[amused]
+Nah. Admin yang asli sudah datang.
+
+S10_R006 | REXLOX — Rehan
+[dismayed]
+Yaaah!
+

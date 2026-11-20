@@ -1,0 +1,6 @@
+# Dialogue MP3s are checked by SHA-256 against reference/package/dialogue_manifest.json: keep them byte-for-byte.
+*.mp3 binary
+*.wav binary
+*.woff2 binary
+public/subtitles/** -text
+reference/package/** -text

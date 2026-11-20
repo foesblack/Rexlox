@@ -1,0 +1,12 @@
+Pilihan utama adalah percakapan pembuka S01, formula The Reveal:
+langsung perlihatkan hasil aturan Ayah dan reaksi Rexlox; tidak menunggu intro/penjelasan.
+Alternatif: "Aku cuma ngajarin ayah login. Kenapa sekarang satu server berubah jadi sekolah?"
+Formula The Question. Jangan ganti naskah otomatis hanya untuk mengejar skor alat bahasa Inggris.
+Skor alat adalah heuristik teks, bukan peluang viral atau ukuran retensi.
+
+Dua skor alat tertinggi (seri dipertahankan sesuai urutan masukan):
+43/100 — Ayah jadi admin Roblox selama 24 jam. Kenapa semua pemain malah minta diselamatkan?
+Panel: {"SPECIFICITY": 68, "ADDRESS": 26, "STAKES": 36, "CURIOSITY": 42, "BREVITY": 100}
+36/100 — Yah! Kenapa semua pemain pakai seragam?! Mulai sekarang, sebelum main, kerjakan PR.
+Panel: {"SPECIFICITY": 52, "ADDRESS": 26, "STAKES": 22, "CURIOSITY": 24, "BREVITY": 100}
+Pilihan editorial tetap cold open percakapan S01, dengan visual akibat aturan Ayah.

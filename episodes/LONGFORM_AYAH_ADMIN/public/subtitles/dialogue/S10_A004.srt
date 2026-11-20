@@ -1,0 +1,3 @@
+1
+00:00:00,000 --> 00:00:03,200
+Terasnya yang besar. Buat baca koran.

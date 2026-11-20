@@ -1,0 +1,117 @@
+{
+  "warning": "Estimasi untuk blocking. Jangan dipakai sebagai SRT atau timing audio final.",
+  "estimate_method": "150 kata/menit + alokasi aksi per scene; ukur ulang setelah MP3 final tersedia.",
+  "estimated_total_seconds": 306.8,
+  "scenes": [
+    {
+      "scene_id": "S01",
+      "title": "AYAH MENGAMBIL ALIH",
+      "location": "Sekolah di dalam server",
+      "action": "Cold open. Bel berbunyi. Rexlox dan pemain lain berdiri di lapangan obby memakai seragam. Ayah memegang panel ADMIN. Buka dengan aksi tanpa logo channel. Tampilkan wajah Rexlox dan panel Ayah dalam tiga detik pertama.",
+      "estimated_start_seconds": 0,
+      "estimated_end_seconds": 16.8,
+      "timing_type": "BLOCKING_ESTIMATE_NOT_AUDIO_SYNC",
+      "spoken_word_count": 37,
+      "action_allowance_seconds": 2
+    },
+    {
+      "scene_id": "S02",
+      "title": "SALAH PILIH HADIAH",
+      "location": "Rumah, beberapa menit sebelumnya",
+      "action": "Satu transisi bertuliskan BEBERAPA MENIT SEBELUMNYA. Rexlox menunjukkan game buatan fiksi di tablet kepada Ayah. Hadiah pemain pertama punya dua pilihan: topi bebek dan ADMIN 24 JAM. Ibu beraktivitas di latar. Setelah pilihan hadiah, cerita berjalan maju tanpa kilas balik lagi.",
+      "estimated_start_seconds": 16.8,
+      "estimated_end_seconds": 52.8,
+      "timing_type": "BLOCKING_ESTIMATE_NOT_AUDIO_SYNC",
+      "spoken_word_count": 75,
+      "action_allowance_seconds": 6
+    },
+    {
+      "scene_id": "S03",
+      "title": "PR SEBELUM MAIN",
+      "location": "Sekolah di dalam server",
+      "action": "Kembali ke posisi cold open, tetapi jangan ulang dialog S01. Ayah menerapkan /homework. Gerbang obby terkunci sampai soal dijawab. Pemain NPC tidak bersuara. Rexlox membangun tangga dari buku PR lalu melewati gerbang. Ayah mengira fitur lompat penyebab kenakalan.",
+      "estimated_start_seconds": 52.8,
+      "estimated_end_seconds": 82.6,
+      "timing_type": "BLOCKING_ESTIMATE_NOT_AUDIO_SYNC",
+      "spoken_word_count": 57,
+      "action_allowance_seconds": 7
+    },
+    {
+      "scene_id": "S04",
+      "title": "TIDAK BOLEH LOMPAT",
+      "location": "Obby yang sama, zona jurang",
+      "action": "Panel /jump off. Tunjukkan kaki Rexlox mencoba melompat namun tidak meninggalkan lantai. Jurang kecil menghalangi semua pemain. Ayah membuat jembatan balok raksasa; geometrinya menutup gerbang dan menyenggol rumah baru yang dibangunnya di tepi arena. Rumah diperkenalkan sekarang untuk taruhan emosional di akhir. Tombol UNDO PERUBAHAN TERAKHIR diperlihatkan di panel.",
+      "estimated_start_seconds": 82.6,
+      "estimated_end_seconds": 116.8,
+      "timing_type": "BLOCKING_ESTIMATE_NOT_AUDIO_SYNC",
+      "spoken_word_count": 68,
+      "action_allowance_seconds": 7
+    },
+    {
+      "scene_id": "S05",
+      "title": "PEMBERSIH TERLALU RAJIN",
+      "location": "Sekolah dan halaman obby",
+      "action": "Ayah mengaktifkan mode bersih otomatis. Panel jelas menulis: HAPUS SEMUA OBJEK BERGERAK. Rexlox belum sempat membaca sampai Ayah mengonfirmasi. Sapu balok atau robot sederhana membersihkan buku, lalu mengejar pemain. Pemain yang tersapu dipindahkan ke zona tunggu, bukan mati atau hilang akun. Hindari kerumunan rumit; tiga NPC cukup.",
+      "estimated_start_seconds": 116.8,
+      "estimated_end_seconds": 151.0,
+      "timing_type": "BLOCKING_ESTIMATE_NOT_AUDIO_SYNC",
+      "spoken_word_count": 63,
+      "action_allowance_seconds": 9
+    },
+    {
+      "scene_id": "S06",
+      "title": "LIMA PERINTAH SEKALIGUS",
+      "location": "Balik meja, panel admin",
+      "action": "Ayah mencoba memperbaiki dengan cepat. Perintah freeze, spawn meja, lock gerbang masuk antrean; tidak perlu karakter menjelaskan semuanya panjang. Antrean memenuhi panel. Mode darurat mengunci perubahan baru. Perlihatkan dua opsi: TUNGGU ANTREAN SELESAI atau RESET SESI. Reset tidak menghapus akun, Robux, atau aset di luar server fiksi ini.",
+      "estimated_start_seconds": 151.0,
+      "estimated_end_seconds": 176.8,
+      "timing_type": "BLOCKING_ESTIMATE_NOT_AUDIO_SYNC",
+      "spoken_word_count": 52,
+      "action_allowance_seconds": 5
+    },
+    {
+      "scene_id": "S07",
+      "title": "RUMAH DI TEPI ARENA",
+      "location": "Rumah virtual, bersebelahan dengan obby",
+      "action": "Mereka mencapai rumah dengan merangkak melewati balik meja. Pembersih masih mengikuti objek bergerak. Sisipkan komedi visual ayah menahan kumis saat bersin; jangan memperpanjang reaksi kosong. Rumah tampak sederhana, bukan mansion. Koran di kursi dan dua kamar memberi bobot emosional tanpa pidato.",
+      "estimated_start_seconds": 176.8,
+      "estimated_end_seconds": 203.4,
+      "timing_type": "BLOCKING_ESTIMATE_NOT_AUDIO_SYNC",
+      "spoken_word_count": 54,
+      "action_allowance_seconds": 5
+    },
+    {
+      "scene_id": "S08",
+      "title": "TOMBOL YANG TIDAK TERJANGKAU",
+      "location": "Jalur menuju pusat obby",
+      "action": "Tombol reset fisik menyala di pos admin seberang jurang. Panel menjelaskan reset perlu konfirmasi pemilik di pos. /jump masih off dan perintah baru terkunci. Solusi memakai objek yang sudah ada: buku dan meja. Ayah dan Rexlox mendorong meja sebagai pijakan, bukan spawn objek baru. Pembersih mengejar buku bergerak; mekaniknya sudah diperkenalkan S05.",
+      "estimated_start_seconds": 203.4,
+      "estimated_end_seconds": 234.2,
+      "timing_type": "BLOCKING_ESTIMATE_NOT_AUDIO_SYNC",
+      "spoken_word_count": 62,
+      "action_allowance_seconds": 6
+    },
+    {
+      "scene_id": "S09",
+      "title": "AYAH MENEKAN RESET",
+      "location": "Jurang kecil dan pos admin",
+      "action": "Rexlox menggeser buku untuk mengalihkan pembersih. Ayah melintasi meja. Satu buku tersangkut dan arah pembersih berbalik. Tampilkan geografi jelas dalam wide shot sebelum close-up. Countdown singkat berasal dari konfirmasi reset, bukan batas waktu baru. Ayah hanya bisa menekan reset jika tidak tersapu lebih dulu.",
+      "estimated_start_seconds": 234.2,
+      "estimated_end_seconds": 264.2,
+      "timing_type": "BLOCKING_ESTIMATE_NOT_AUDIO_SYNC",
+      "spoken_word_count": 45,
+      "action_allowance_seconds": 12
+    },
+    {
+      "scene_id": "S10",
+      "title": "MAIN BERSAMA",
+      "location": "Obby pulih, lalu rumah nyata",
+      "action": "Reset selesai sebelum sapu menyentuh Ayah. Buku, seragam, sapu, panel dan rumah virtual hilang. Pemain kembali dari ruang tunggu, tombol lompat aktif. Badge admin hangus sebagai bagian reset; masa 24 jam sengaja diakhiri Ayah, bukan waktu yang tiba-tiba lewat. Rexlox membuka mode bangun biasa: mereka membangun bersama tanpa admin. Penutup kembali ke rumah nyata dan koran Ayah untuk callback. Tidak ada CTA yang memotong resolusi.",
+      "estimated_start_seconds": 264.2,
+      "estimated_end_seconds": 306.8,
+      "timing_type": "BLOCKING_ESTIMATE_NOT_AUDIO_SYNC",
+      "spoken_word_count": 89,
+      "action_allowance_seconds": 7
+    }
+  ]
+}
