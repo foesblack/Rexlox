@@ -245,6 +245,9 @@ const longest = shots.map((s, i) => {
 	const b = i === shots.length - 1 ? mp3.durationMs : cues[shots[i + 1].first - 1]?.startMs ?? 0;
 	return { id: s.id, ms: b - a };
 });
+const badShots = longest.filter((s) => !(s.ms > 0));
+if (badShots.length) fail(`Shots with zero or negative duration: ${badShots.map((s) => s.id).join(', ')}`);
+else ok(`All ${longest.length} shots have a positive duration (no negative or empty scenes)`);
 const maxShot = longest.reduce((m, s) => (s.ms > m.ms ? s : m), { id: '', ms: 0 });
 ok(`${shots.length} shots cover all ${cues.length} cues; longest shot ${maxShot.id} = ${(maxShot.ms / 1000).toFixed(2)} s (inner cuts/camera moves keep it moving)`);
 ok(`${timeline.sfx.length} SFX placed, all files present, max volume ${Math.max(...timeline.sfx.map((s) => s.volume))} < narration ${NARR}`);

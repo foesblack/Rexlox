@@ -429,3 +429,40 @@ export const command: PoseFn = (f) => ({
 	torsoY: -4,
 	headRotate: 3 + sin(f, 24) * 2,
 });
+
+/* ---------- EP011 gestures ---------- */
+
+/** Crying with both hands at the face (rubbing the eyes), shoulders shaking slowly. */
+export const cryHands: PoseFn = (f) => ({
+	armRight: 148 + sin(f, 14) * 6,
+	armLeft: -148 - sin(f, 14, 0.8) * 6,
+	torsoY: 2 + sin(f, 10) * 2,
+	headRotate: sin(f, 20) * 3,
+	headY: 2,
+});
+
+/** Wailing: head back, arms hanging out, body shaking (big cry). */
+export const wail: PoseFn = (f) => ({
+	armRight: 40 + sin(f, 12) * 10,
+	armLeft: -40 - sin(f, 12, 0.6) * 10,
+	torsoY: -4 + sin(f, 9) * 2,
+	headRotate: sin(f, 16) * 5,
+	headY: -4,
+});
+
+/** Flailing for help (stuck in the coins): both arms waving high, alternating. */
+export const flail: PoseFn = (f) => ({
+	armRight: 130 + sin(f, 12) * 24,
+	armLeft: -130 + sin(f, 12, Math.PI) * 24,
+	headRotate: sin(f, 16) * 6,
+	torsoY: -2 + sin(f, 8) * 2,
+});
+
+/** Trying hard to cry: squeezing, shoulders up, fists by the face (pair with quiver + eyesClosed). */
+export const strain: PoseFn = (f) => ({
+	armRight: 110 + sin(f, 10) * 6,
+	armLeft: -110 - sin(f, 10, 0.5) * 6,
+	torsoY: -6 + sin(f, 8) * 1.5,
+	headY: 3,
+	headRotate: sin(f, 22) * 2,
+});

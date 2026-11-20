@@ -17,6 +17,8 @@ import {
 } from '../master';
 import { useMouthOpen, type Speaker } from '../engine';
 import { CarKey, Deed, ExamPaper, PrincipalCard, SneakerBox } from '../props/Ep9Props';
+import { ScorePaper } from '../props/Ep11Props';
+import { EYE_SPOTS, TearLayer, rotateAroundNeck, type TearOptions } from './Tears';
 
 /**
  * Actor: one master R6 character placed in a shot.
@@ -35,7 +37,7 @@ import { CarKey, Deed, ExamPaper, PrincipalCard, SneakerBox } from '../props/Ep9
  */
 
 /** Props a hand can hold. hammer follows the arm; the others stay upright (EP009: ID card, deed, shoe box, car key, exam paper). */
-export type HoldKind = 'hammer' | 'card' | 'deed' | 'sneakers' | 'key' | 'paper';
+export type HoldKind = 'hammer' | 'card' | 'deed' | 'sneakers' | 'key' | 'paper' | 'score';
 
 export type ExprKey = [frame: number, expression: Expression];
 /** idle / walk come from the master rig; run = the master walk cycle at double speed (EP008); none = master pose. */
@@ -83,6 +85,10 @@ export type ActorProps = {
 	blinkFrames?: number;
 	/** Extra eye closure 0..1 (sleepy / squeezing the eyes shut). */
 	eyesClosed?: number;
+	/** Tears from the eyes (EP011): forming / drip / stream / flood, optionally turning into Robux. */
+	tears?: TearOptions;
+	/** 0..1 trembling frown (trying to cry). */
+	quiver?: number;
 	style?: CSSProperties;
 };
 
@@ -159,6 +165,8 @@ export const Actor = ({
 	blinks,
 	blinkFrames = 6,
 	eyesClosed = 0,
+	tears,
+	quiver = 0,
 	style,
 }: ActorProps) => {
 	const frame = useCurrentFrame();
@@ -210,13 +218,37 @@ export const Actor = ({
 		face = withBlink(face, blinkPulse((frame + seed * 23) % period, period - 8, 6));
 	}
 	if (eyesClosed > 0) face = withBlink(face, eyesClosed);
-	const talking = open > 0 ? withMouth(spec, [ex.from, ex.to], talkMouth(ex.to, open)) : spec;
+	const talking =
+		open > 0
+			? withMouth(spec, [ex.from, ex.to], talkMouth(ex.to, open))
+			: quiver > 0
+				? withMouth(spec, [ex.from, ex.to], {
+						// Trembling frown (trying hard to cry): slow-ish wobble, never a jitter.
+						kind: 'curve',
+						x1: 300 + Math.sin(frame / 2.6) * 4 * quiver,
+						y1: 314,
+						cx: 331,
+						cy: 296 + Math.sin(frame / 1.9) * 7 * quiver,
+						x2: 362 - Math.sin(frame / 2.6 + 1) * 4 * quiver,
+						y2: 314,
+					})
+				: spec;
 
 	// Placement: feet at (x, y)
 	const v = info.view;
 	const left = x - (info.anchors.feet.x - v.x) * unit;
 	const top = y - (info.anchors.feet.y - v.y) * unit;
 	const head = info.anchors.hairTop;
+
+	/** Tear origins (frame px) under both eyes for frame t, following the head pose (EP011). */
+	const eyesAt = (t: number) => {
+		const q = t === frame ? p : poseAt(t);
+		const place = (pt: { x: number; y: number }) => {
+			const r = rotateAroundNeck(pt, q.headRotate);
+			return { x: left + (r.x + q.bodyX - v.x) * unit, y: top + (r.y + q.bodyY + q.torsoY + q.headY - v.y) * unit };
+		};
+		return { left: place(EYE_SPOTS.left), right: place(EYE_SPOTS.right), unit };
+	};
 
 	return (
 		<>
@@ -263,6 +295,11 @@ export const Actor = ({
 					))}
 				</svg>
 			) : null}
+			{tears ? (
+				<svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: 'absolute', inset: 0, overflow: 'visible', pointerEvents: 'none' }}>
+					<TearLayer opts={tears} eyes={eyesAt} />
+				</svg>
+			) : null}
 		</>
 	);
 };
@@ -302,6 +339,10 @@ const HeldProp = ({ kind, angle, x, y, armLength, unit }: { kind: HoldKind; angl
 					) : kind === 'sneakers' ? (
 						<g transform="translate(0 -40)">
 							<SneakerBox s={0.72} />
+						</g>
+					) : kind === 'score' ? (
+						<g transform="translate(0 -100)">
+							<ScorePaper s={0.62} />
 						</g>
 					) : kind === 'key' ? (
 						<g transform="translate(0 -40)">

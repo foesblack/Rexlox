@@ -1,0 +1,36 @@
+{
+  "name": "rexlox-ep011",
+  "version": "1.0.0",
+  "private": true,
+  "description": "REXLOX EP011 — Bagaimana Jika Setiap Kamu MENANGIS, Air Matamu Jadi ROBUX?! (Remotion, SVG 2D, gaya v2, 1080x1920, 30 fps)",
+  "scripts": {
+    "dev": "node scripts/sync-master.mjs && remotion studio src/index.ts",
+    "sync": "node scripts/sync-master.mjs",
+    "browser": "remotion browser ensure",
+    "validate": "node scripts/sync-master.mjs && node scripts/validate.mjs && tsc --noEmit",
+    "typecheck": "tsc --noEmit",
+    "test": "npm run validate && npm run typecheck",
+    "still": "node scripts/sync-master.mjs && node scripts/validate.mjs && node scripts/still.mjs",
+    "render:test": "npm run validate && node scripts/render.mjs --test",
+    "render": "npm run validate && node scripts/render.mjs",
+    "preview": "node scripts/sync-master.mjs && remotion render src/index.ts StyleV2Preview out/StyleV2Preview.mp4 --codec=h264",
+    "sfx": "node scripts/make-sfx.mjs",
+    "semua": "npm install && npm run render",
+    "all": "npm install && npm run render"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.543",
+    "@remotion/fonts": "4.0.543",
+    "@remotion/media-utils": "4.0.543",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.543",
+    "@fontsource/lilita-one": "5.3.0"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "typescript": "5.9.3",
+    "playwright": "1.55.0"
+  }
+}
