@@ -23,7 +23,7 @@ export const SHOTS: ShotSpec[] = [
 	},
 	{ id: 'S08-02', from: 'line:S08_A001-2', framing: 'MEDIUM 3/4', ...ayah34, purpose: 'Pertanyaan Ayah', action: 'Ayah menunjuk pos di seberang', audio: 'S08_A001' },
 	{
-		id: 'S08-03',
+		id: 'S08-03', anchor: 'panel',
 		from: 'line:S08_R001+20',
 		framing: 'INSERT',
 		cam: [17.4, 2.3, 3.2],

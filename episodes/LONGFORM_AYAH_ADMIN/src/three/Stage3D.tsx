@@ -1,11 +1,12 @@
 import { ThreeCanvas } from '@remotion/three';
 import { useThree } from '@react-three/fiber';
-import type { ReactNode } from 'react';
+import { useLayoutEffect, useRef, type ReactNode } from 'react';
 import { AbsoluteFill, Easing, random, useCurrentFrame } from 'remotion';
 import * as THREE from 'three';
 import { H, W } from '../engine';
 import type { CastFrame, Member3D, Vec3 } from './performer';
 import { Rig3D } from './Rig3D';
+import { paintPanel, paintTablet, panelHeight, type PanelData, type TabletScreen } from './props3d';
 import type { Ref, ShotSpec, V3 } from './shotTypes';
 
 /**
@@ -38,8 +39,24 @@ export const makeResolver =
 
 const EASE = Easing.inOut(Easing.cubic);
 
-/** Current camera (position, look-at, fov) from the shot list; hard cuts between shots. */
-export const cameraAt = (shots: ResolvedShot[], f: number, cast: Record<string, CastFrame>) => {
+/** A prop the camera can frame along its facing (panel / tablet screen). */
+export type Anchor = { pos: V3; normal: V3; dist?: number };
+
+const wrapA = (x: number) => (Number.isFinite(x) ? x - Math.PI * 2 * Math.floor((x + Math.PI) / (Math.PI * 2)) : 0);
+const FACE_CAST = ['REXLOX', 'AYAH', 'IBU'];
+
+/**
+ * Current camera (position, look-at, fov) from the shot list; hard cuts between shots.
+ *
+ * Shots are authored in world coordinates, then CORRECTED against the real
+ * performance so the intent survives motion:
+ *  - INSERT shots with `anchor` sit on the prop's actual screen normal (text readable);
+ *  - CLOSE / MEDIUM 3/4 shots find their subject (main character nearest the
+ *    authored look point) and keep the authored distance/height, but the camera
+ *    angle is clamped to within ±50° of where that character's FACE points at the
+ *    start of the shot — the face is always seen (no blank side of the head).
+ */
+export const cameraAt = (shots: ResolvedShot[], f: number, cast: Record<string, CastFrame>, castAtStart?: (fr: number) => Record<string, CastFrame>, anchors: Record<string, Anchor> = {}) => {
 	let cur = shots[0];
 	for (const s of shots) if (s.s <= f) cur = s;
 	const t = EASE(Math.min(1, Math.max(0, (f - cur.s) / Math.max(1, cur.e - cur.s))));
@@ -50,6 +67,44 @@ export const cameraAt = (shots: ResolvedShot[], f: number, cast: Record<string, 
 		const p = cast[cur.track].pose;
 		pos = [pos[0] + p.x, pos[1] + p.y, pos[2] + p.z];
 		look = [look[0] + p.x, look[1] + p.y, look[2] + p.z];
+	} else if (cur.anchor && anchors[cur.anchor]) {
+		const an = anchors[cur.anchor];
+		const d0 = Math.hypot(cur.cam[0] - cur.look[0], cur.cam[1] - cur.look[1], cur.cam[2] - cur.look[2]);
+		const d1 = cur.cam2 ? Math.hypot(cur.cam2[0] - cur.look[0], cur.cam2[1] - cur.look[1], cur.cam2[2] - cur.look[2]) : d0;
+		const d = an.dist ?? cur.dist ?? d0 + (d1 - d0) * t;
+		const n = an.normal;
+		const nl = Math.hypot(n[0], n[1], n[2]) || 1;
+		look = an.pos;
+		pos = [an.pos[0] + (n[0] / nl) * d, an.pos[1] + (n[1] / nl) * d + 0.04, an.pos[2] + (n[2] / nl) * d];
+	} else if ((cur.framing === 'CLOSE' || cur.framing === 'MEDIUM 3/4') && castAtStart) {
+		const start = castAtStart(cur.s);
+		let who: string | null = null;
+		let best = 2.2;
+		for (const k of FACE_CAST) {
+			const c = start[k];
+			if (!c || c.visible <= 0) continue;
+			const dd = Math.hypot(c.pose.x - cur.look[0], c.pose.z - cur.look[2]);
+			if (dd < best) {
+				best = dd;
+				who = k;
+			}
+		}
+		if (who) {
+			const p0 = start[who].pose;
+			const facing = p0.yaw + p0.twist + p0.headYaw;
+			const vx = pos[0] - look[0];
+			const vz = pos[2] - look[2];
+			const hd = Math.hypot(vx, vz);
+			const rel = wrapA(Math.atan2(vx, vz) - facing);
+			const lim = 0.87;
+			const clamped = Math.max(-lim, Math.min(lim, rel));
+			const ang = facing + clamped;
+			const p = cast[who] ? cast[who].pose : p0;
+			const lx = p.x + (look[0] - p0.x);
+			const lz = p.z + (look[2] - p0.z);
+			look = [lx, look[1], lz];
+			pos = [lx + Math.sin(ang) * hd, pos[1], lz + Math.cos(ang) * hd];
+		}
 	}
 	const fov = cur.fov2 !== undefined ? (cur.fov ?? 35) + (cur.fov2 - (cur.fov ?? 35)) * t : cur.fov ?? 35;
 	if (cur.shake) {
@@ -70,6 +125,51 @@ const CameraRig = ({ pos, look, fov }: { pos: Vec3; look: Vec3; fov: number }) =
 	camera.lookAt(look[0], look[1], look[2]);
 	camera.updateProjectionMatrix();
 	return null;
+};
+
+export type InsertContent = { type: 'panel'; data: PanelData } | { type: 'tablet'; screen: TabletScreen };
+
+/**
+ * UI close-up for INSERT shots on a screen (ADMIN panel / tablet): the same
+ * content as the in-world prop, painted full-size over the dimmed 3D frame so
+ * every word is readable (no occlusion by heads or arms).
+ */
+const ScreenInsert = ({ content, k }: { content: InsertContent; k: number }) => {
+	const ref = useRef<HTMLCanvasElement>(null);
+	const isPanel = content.type === 'panel';
+	const cw = isPanel ? 1280 : 1200;
+	const ch = content.type === 'panel' ? panelHeight(content.data) : 800;
+	useLayoutEffect(() => {
+		if (!ref.current) return;
+		if (content.type === 'panel') paintPanel(ref.current, content.data);
+		else paintTablet(ref.current, content.screen);
+	});
+	const dispW = isPanel ? 2100 : 2070;
+	const dispH = (dispW * ch) / cw;
+	const s = 0.92 + 0.08 * k;
+	return (
+		<AbsoluteFill style={{ pointerEvents: 'none', opacity: k }}>
+			<AbsoluteFill style={{ background: 'radial-gradient(ellipse at center, rgba(15,18,28,0.55) 0%, rgba(15,18,28,0.82) 75%)' }} />
+			<div
+				style={{
+					position: 'absolute',
+					left: W / 2 - (dispW + (isPanel ? 0 : 120)) / 2,
+					top: H / 2 - (dispH + (isPanel ? 0 : 120)) / 2 - 60,
+					width: dispW + (isPanel ? 0 : 120),
+					height: dispH + (isPanel ? 0 : 120),
+					transform: `scale(${s})`,
+					borderRadius: isPanel ? 48 : 70,
+					background: isPanel ? 'transparent' : '#2B2238',
+					boxShadow: isPanel ? '0 0 80px rgba(127,220,214,0.55)' : '0 30px 80px rgba(0,0,0,0.6)',
+					display: 'flex',
+					alignItems: 'center',
+					justifyContent: 'center',
+				}}
+			>
+				<canvas ref={ref} width={cw} height={ch} style={{ width: dispW, height: dispH, borderRadius: isPanel ? 40 : 18 }} />
+			</div>
+		</AbsoluteFill>
+	);
 };
 
 export type LightPreset = 'arena' | 'home' | 'homeEvening' | 'emergency';
@@ -119,9 +219,15 @@ export const Stage3D = ({
 	background,
 	children,
 	overlay,
+	castAtStart,
+	anchors,
+	inserts,
 }: {
 	members: Member3D[];
 	cast: Record<string, CastFrame>;
+	castAtStart?: (fr: number) => Record<string, CastFrame>;
+	anchors?: Record<string, Anchor>;
+	inserts?: Record<string, InsertContent>;
 	shots: ResolvedShot[];
 	light: LightPreset;
 	background: string;
@@ -129,7 +235,9 @@ export const Stage3D = ({
 	overlay?: ReactNode;
 }) => {
 	const f = useCurrentFrame();
-	const cam = cameraAt(shots, f, cast);
+	// Screen inserts are shown as UI close-ups; the 3D camera then keeps its authored framing behind the dimmer.
+	const camAnchors = inserts && anchors ? Object.fromEntries(Object.entries(anchors).filter(([k]) => !(k in inserts))) : anchors;
+	const cam = cameraAt(shots, f, cast, castAtStart, camAnchors);
 	return (
 		<AbsoluteFill style={{ backgroundColor: background }}>
 			<ThreeCanvas width={W} height={H} shadows gl={{ antialias: true, preserveDrawingBuffer: true }} camera={{ fov: cam.fov, position: cam.pos }}>
@@ -143,6 +251,7 @@ export const Stage3D = ({
 					return <Rig3D key={m.who} spec={m.spec} pose={c.pose} face={c.face} visible={c.visible} />;
 				})}
 			</ThreeCanvas>
+			{cam.shot.anchor && inserts && inserts[cam.shot.anchor] ? <ScreenInsert content={inserts[cam.shot.anchor]} k={Math.min(1, (f - cam.shot.s + 1) / 5, (cam.shot.e - f) / 4)} /> : null}
 			{overlay}
 		</AbsoluteFill>
 	);

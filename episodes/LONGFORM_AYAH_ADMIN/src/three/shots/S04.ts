@@ -90,7 +90,7 @@ export const SHOTS: ShotSpec[] = [
 		audio: 'S04_R004',
 	},
 	{
-		id: 'S04-09',
+		id: 'S04-09', anchor: 'panel',
 		from: 'lineEnd:S04_R004-16',
 		framing: 'INSERT',
 		cam: [17.3, 2.3, 2.1],

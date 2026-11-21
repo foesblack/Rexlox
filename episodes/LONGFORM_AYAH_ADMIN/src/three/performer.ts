@@ -52,10 +52,8 @@ export type Line = { s: number; e: number; d: Dialogue };
 const EASE = Easing.inOut(Easing.cubic);
 const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
 const wrap = (a: number) => {
-	let x = a;
-	while (x > Math.PI) x -= Math.PI * 2;
-	while (x < -Math.PI) x += Math.PI * 2;
-	return x;
+	if (!Number.isFinite(a)) return 0;
+	return a - Math.PI * 2 * Math.floor((a + Math.PI) / (Math.PI * 2));
 };
 
 /** Position at frame f from path keys (eased between keys). */

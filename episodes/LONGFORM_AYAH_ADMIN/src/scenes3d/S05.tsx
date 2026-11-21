@@ -2,11 +2,11 @@ import { random } from 'remotion';
 import { e01 } from '../scenes/common';
 import * as M from '../three/motion';
 import { pathAt, type Member3D, type PathKey } from '../three/performer';
-import { Book3D, Broom3D, HoloPanel, Table3D } from '../three/props3d';
+import { Book3D, Broom3D, HoloPanel, Table3D, type PanelData } from '../three/props3d';
 import { A, Arena3D } from '../three/sets3d';
 import { SHOTS } from '../three/shots/S05.ts';
 import { Pop, Screen } from '../ui';
-import { inFront, Scene3D, showFrom, spec, still, useScene3D } from './common3d';
+import { Scene3D, inFront, panelAnchor, showFrom, spec, still, useScene3D } from './common3d';
 
 /**
  * S05 — PEMBERSIH TERLALU RAJIN (3D). The broom robot first targets moving
@@ -196,10 +196,22 @@ export const S05 = () => {
 		{ who: 'SINTA_W', spec: spec('SINTA'), path: still(3.6, -6.4, wy), yaw: [[0, -0.3]], visible: showFrom(sintaGone + 6), look: [[0, null]], acts: [{ from: 0, to: 99999, clip: M.shrug }], talk: false, listenTurn: false, seed: 9 },
 	];
 
+	const panelData: PanelData = {
+			rows: [{ cmd: '/clean otomatis', state: f >= pressHit ? 'on' : 'queue', note: 'catatan kecil: HAPUS SEMUA OBJEK BERGERAK' }],
+			big: f >= R002.s ? 'HAPUS SEMUA OBJEK BERGERAK' : undefined,
+			bigTone: 'danger',
+			mode: f >= R002.s ? 'warning' : 'normal',
+			buttons: f < R002.s ? [{ label: 'AKTIFKAN', tone: 'ok' }] : undefined,
+			pick: f >= A001.e ? 0 : undefined,
+			press: 1 - Math.min(1, Math.abs(f - pressHit) / 6),
+		};
+
 	return (
 		<Scene3D
 			members={members}
 			shots={SHOTS}
+			inserts={{ panel: { type: 'panel', data: panelData } }}
+			anchors={(cast) => ({ panel: panelAnchor(inFront(cast.AYAH.pose, 0.85, 2.15, 0.35), cast.AYAH.pose.yaw - 0.7) })}
 			light="arena"
 			background="#8FD0FF"
 			world={(cast) => {
@@ -236,15 +248,7 @@ export const S05 = () => {
 							yaw={ay.yaw - 0.7}
 							width={1.9}
 							show={e01(f, pn.s, pn.s + 8) * (1 - e01(f, R002.e, R002.e + 10))}
-							data={{
-								rows: [{ cmd: '/clean otomatis', state: f >= pressHit ? 'on' : 'queue', note: 'catatan kecil: HAPUS SEMUA OBJEK BERGERAK' }],
-								big: f >= R002.s ? 'HAPUS SEMUA OBJEK BERGERAK' : undefined,
-								bigTone: 'danger',
-								mode: f >= R002.s ? 'warning' : 'normal',
-								buttons: f < R002.s ? [{ label: 'AKTIFKAN', tone: 'ok' }] : undefined,
-								pick: f >= A001.e ? 0 : undefined,
-								press: 1 - Math.min(1, Math.abs(f - pressHit) / 6),
-							}}
+							data={panelData}
 						/>
 					</>
 				);

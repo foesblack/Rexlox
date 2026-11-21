@@ -2,11 +2,11 @@ import { e01, p01 } from '../scenes/common';
 import { H, W } from '../engine';
 import * as M from '../three/motion';
 import { pathAt, type Member3D, type PathKey } from '../three/performer';
-import { Book3D, Broom3D, HoloPanel, Table3D, TABLE } from '../three/props3d';
+import { Book3D, Broom3D, HoloPanel, Table3D, TABLE, type PanelData } from '../three/props3d';
 import { Arena3D } from '../three/sets3d';
 import { SHOTS } from '../three/shots/S09.ts';
 import { Countdown, ResetWave } from '../ui';
-import { Scene3D, spec, useScene3D } from './common3d';
+import { Scene3D, panelAnchor, spec, useScene3D } from './common3d';
 import { T1 } from './S05';
 import { BOOKPILE } from './S08';
 
@@ -184,10 +184,24 @@ export const S09 = () => {
 	const b = bp(f);
 	const bq = bp(f - 2);
 	const byaw = Math.hypot(b[0] - bq[0], b[2] - bq[2]) > 0.004 ? Math.atan2(b[0] - bq[0], b[2] - bq[2]) : Math.PI / 2;
+	const panelData: PanelData = {
+			title: 'KONFIRMASI RESET',
+			mode: 'confirm',
+			rows: [{ cmd: 'Batalkan seluruh' }, { cmd: 'perubahan admin?' }],
+			buttons: [
+				{ label: 'YA', tone: 'danger' },
+				{ label: 'TIDAK', tone: 'neutral' },
+			],
+			pick: f >= R004.s + 10 ? 0 : undefined,
+			press: 1 - Math.min(1, Math.abs(f - pressHit) / 6),
+		};
+
 	return (
 		<Scene3D
 			members={members}
 			shots={SHOTS}
+			inserts={{ panel: { type: 'panel', data: panelData } }}
+			anchors={() => ({ panel: panelAnchor([25.4, 2.35, 1.1], -0.35) })}
 			light="arena"
 			background="#8FD0FF"
 			world={() => (
@@ -218,17 +232,7 @@ export const S09 = () => {
 								yaw={-0.35}
 								width={1.7}
 								show={e01(f, A003.s - 6, A003.s + 4) * (1 - e01(f, waveAt + 20, waveAt + 34))}
-								data={{
-									title: 'KONFIRMASI RESET',
-									mode: 'confirm',
-									rows: [{ cmd: 'Batalkan seluruh' }, { cmd: 'perubahan admin?' }],
-									buttons: [
-										{ label: 'YA', tone: 'danger' },
-										{ label: 'TIDAK', tone: 'neutral' },
-									],
-									pick: f >= R004.s + 10 ? 0 : undefined,
-									press: 1 - Math.min(1, Math.abs(f - pressHit) / 6),
-								}}
+								data={panelData}
 							/>
 						</group>
 					) : null}

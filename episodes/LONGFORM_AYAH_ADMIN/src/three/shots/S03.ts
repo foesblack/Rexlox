@@ -144,7 +144,7 @@ export const SHOTS: ShotSpec[] = [
 		audio: 'S03_A004',
 	},
 	{
-		id: 'S03-14',
+		id: 'S03-14', anchor: 'panel',
 		from: 'event:S03_jumpoff',
 		framing: 'INSERT',
 		cam: [2.0, 2.35, 2.6],

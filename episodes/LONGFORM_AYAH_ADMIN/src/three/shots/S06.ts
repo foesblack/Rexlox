@@ -22,7 +22,7 @@ export const SHOTS: ShotSpec[] = [
 		audio: 'S06_A001 + ketukan',
 	},
 	{
-		id: 'S06-03',
+		id: 'S06-03', anchor: 'panel',
 		from: 'line:S06_A001+62',
 		framing: 'INSERT',
 		...panelInsert,
@@ -32,7 +32,7 @@ export const SHOTS: ShotSpec[] = [
 	},
 	{ id: 'S06-04', from: 'line:S06_R002-2', framing: 'CLOSE', ...rexC, purpose: 'Rexlox: satu-satu!', action: 'Rexlox menahan lengan Ayah', audio: 'S06_R002' },
 	{
-		id: 'S06-05',
+		id: 'S06-05', anchor: 'panel',
 		from: 'event:S06_queue',
 		framing: 'INSERT',
 		...panelInsert,
@@ -57,7 +57,7 @@ export const SHOTS: ShotSpec[] = [
 	{ id: 'S06-08', from: 'line:S06_A003-2', framing: 'MEDIUM 3/4', ...ayahC, purpose: 'Harapan naif', action: 'Ayah menoleh ke Rexlox', audio: 'S06_A003' },
 	{ id: 'S06-09', from: 'line:S06_R004-2', framing: 'CLOSE', ...rexC, purpose: 'Tak percaya', action: 'Rexlox menoleh perlahan ke panel', audio: 'S06_R004' },
 	{
-		id: 'S06-10',
+		id: 'S06-10', anchor: 'panel',
 		from: 'line:S06_R004+60',
 		framing: 'INSERT',
 		cam: [15.65, 1.35, 5.1],
@@ -78,7 +78,7 @@ export const SHOTS: ShotSpec[] = [
 		audio: 'S06_A004 (musik turun)',
 		hold: true,
 	},
-	{ id: 'S06-12', from: 'event:S06_options', framing: 'INSERT', ...panelInsert, purpose: 'Dua pilihan', action: 'TUNGGU ANTREAN / RESET SESI; catatan: akun & Robux aman', prop: 'panel holo' },
+	{ id: 'S06-12', anchor: 'panel', from: 'event:S06_options', framing: 'INSERT', ...panelInsert, purpose: 'Dua pilihan', action: 'TUNGGU ANTREAN / RESET SESI; catatan: akun & Robux aman', prop: 'panel holo' },
 	{ id: 'S06-13', from: 'line:S06_R005+30', framing: 'TWO-SHOT', ...two, cam2: [14.6, 1.0, 6.6], purpose: 'Rexlox menjelaskan reset', action: 'Rexlox menunjuk tombol RESET SESI', audio: 'S06_R005' },
 	{ id: 'S06-14', from: 'line:S06_A005-2', framing: 'MEDIUM 3/4', ...ayahC, purpose: 'Ayah lega', action: 'Ayah hendak menekan', audio: 'S06_A005' },
 	{

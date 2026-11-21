@@ -130,7 +130,7 @@ export const SHOTS: ShotSpec[] = [
 		audio: 'S09_R003 + sapu',
 	},
 	{
-		id: 'S09-12',
+		id: 'S09-12', anchor: 'panel',
 		from: 'line:S09_A003-2',
 		framing: 'OTS',
 		cam: [23.5, 2.6, 2.1],

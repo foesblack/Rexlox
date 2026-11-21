@@ -7,7 +7,7 @@ const wide = wideOn(1.5, -2, 26, 7.5, 2.2, 42);
 
 export const SHOTS: ShotSpec[] = [
 	{
-		id: 'S01-01',
+		id: 'S01-01', anchor: 'panel',
 		from: 0,
 		framing: 'INSERT',
 		cam: [2.45, 2.3, 2.55],

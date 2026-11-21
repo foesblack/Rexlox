@@ -102,8 +102,8 @@ Rentang global 2:39.3–3:27.6 (1448 frame). 17 shot.
 | S05-07 | 469–537 (2:54.9) | 2.3 s | CLOSE | (19.4, 2.0, 2.6) → (18.0, 1.9, 0.6) (30°) | Rexlox sadar bahaya | Rexlox menoleh ke sapu |  |  |  |  |
 | S05-08 | 537–616 (2:57.2) | 2.6 s | MEDIUM 3/4 | (19.8, 2.3, -0.6) → (16.6, 2.1, 0.2) (30°) | Ayah bingung | Ayah mengangkat bahu; di belakang sapu melahap buku |  |  |  | S05_A003 |
 | S05-09 | 616–766 (2:59.8) | 5.0 s | LOW | (16.2, 0.6, 3.0) → (17.4, 1.3, -0.6) (36°) | Sapu berbalik ke pemain | Lampu sapu merah, badan berputar ke arah kamera/pemain |  |  |  | S05_R003 |
-| S05-10 | 766–839 (3:04.8) | 2.4 s | TRACK | ikut REXLOX: (0.6, 2.2, 6.4) → (-1.4, 1.2, 0.0) (38°) | Kejaran dimulai | Rexlox lari ke kiri, sapu di belakang; Ayah tertinggal |  |  |  | langkah + sapu mendekat |
-| S05-11 | 839–971 (3:07.3) | 4.4 s | TRACK | ikut AYAH: (3.0, 2.3, 5.0) → (0.0, 1.6, 0.0) (36°) | Ayah lari lurus terus | Ayah berteriak, sapu tepat di belakangnya |  |  |  | S05_A004 |
+| S05-10 | 766–839 (3:04.8) | 2.4 s | TRACK | ikut REXLOX: (0.6, 4.2, 8.4) → (-1.4, 1.1, 0.0) (36°) | Kejaran dimulai | Rexlox lari ke kiri, sapu di belakang; Ayah tertinggal |  |  |  | langkah + sapu mendekat |
+| S05-11 | 839–971 (3:07.3) | 4.4 s | TRACK | ikut AYAH: (2.6, 4.4, 8.0) → (0.0, 1.3, 0.0) (34°) | Ayah lari lurus terus | Ayah berteriak, sapu tepat di belakangnya |  |  |  | S05_A004 |
 | S05-12 | 971–1017 (3:11.7) | 1.5 s | MEDIUM 3/4 | (12.8, 1.8, 5.6) → (13.7, 1.6, 2.4) (30°) | Rexlox memberi arah | Rexlox di sisi meja melambai, menunjuk ke bawah meja |  |  |  | S05_R004 |
 | S05-13 | 1017–1069 (3:13.2) | 1.7 s | WIDE | (12.6, 3.4, 13.8) → (12.6, 1.3, 2.2) (40°) | Ayah terlambat berbelok lalu menyelam ke bawah meja | Ayah berbalik, lari ke meja, merunduk; Rexlox sudah di bawah |  |  |  |  |
 | S05-14 | 1069–1127 (3:14.9) | 1.9 s | WIDE | (11.5, 3.0, 11.0)→(10.5, 4.5, 11.0) → (12.0, 1.2, 0.0)→(4.5, 6.5, -6.0) (40°) | NPC tersapu dipindah ke ruang tunggu (bukan hilang) | Budi dan Sinta tersapu, muncul di ruang tunggu melayang |  |  |  | poof ×2 |

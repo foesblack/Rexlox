@@ -22,6 +22,9 @@ export type ShotSpec = {
 	cam2?: V3;
 	look2?: V3;
 	fov2?: number;
+	/** INSERT on a prop: the camera sits on the prop's real screen normal (scene anchor), at the authored distance or `dist`. */
+	anchor?: string;
+	dist?: number;
 	/** Camera + look offsets are relative to this cast member's position (tracking). */
 	track?: string;
 	/** Small decaying shake at the cut (impacts only). */

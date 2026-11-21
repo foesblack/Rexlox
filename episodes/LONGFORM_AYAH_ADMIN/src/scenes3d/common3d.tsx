@@ -5,7 +5,7 @@ import { SPECS } from '../stage';
 import { evaluateCast, type CastFrame, type Member3D, type PathKey, type Vec3 } from '../three/performer';
 import { bodyOf, type Pose3D } from '../three/Rig3D';
 import type { ShotSpec } from '../three/shotTypes';
-import { makeResolver, resolveShots, Stage3D, type LightPreset } from '../three/Stage3D';
+import { makeResolver, resolveShots, Stage3D, type Anchor, type InsertContent, type LightPreset } from '../three/Stage3D';
 
 /**
  * Shared wrapper for the ten 3D scenes: resolves the manual shot list against
@@ -31,6 +31,8 @@ export const Scene3D = ({
 	background,
 	world,
 	overlay,
+	anchors,
+	inserts,
 }: {
 	members: Member3D[];
 	shots: ShotSpec[];
@@ -38,12 +40,26 @@ export const Scene3D = ({
 	background: string;
 	world: (cast: Record<string, CastFrame>, f: number) => ReactNode;
 	overlay?: ReactNode;
+	/** Props the INSERT shots frame along their real facing (panel, tablet…). */
+	anchors?: (cast: Record<string, CastFrame>, f: number) => Record<string, Anchor>;
+	/** Full-size UI close-ups for INSERT shots with a matching `anchor` (panel / tablet content). */
+	inserts?: Record<string, InsertContent>;
 }) => {
 	const { sc, f, lines, R } = useScene3D();
 	const cast = evaluateCast(members, lines, f, sc.start);
 	const resolved = resolveShots(shots, R, sc.len);
 	return (
-		<Stage3D members={members} cast={cast} shots={resolved} light={light} background={background} overlay={overlay}>
+		<Stage3D
+			members={members}
+			cast={cast}
+			shots={resolved}
+			light={light}
+			background={background}
+			overlay={overlay}
+			castAtStart={(fr) => evaluateCast(members, lines, fr, sc.start)}
+			anchors={anchors ? anchors(cast, f) : undefined}
+			inserts={inserts}
+		>
 			{world(cast, f)}
 		</Stage3D>
 	);
@@ -97,4 +113,27 @@ export const handsOf = (p: Pose3D, who: string): { L: Vec3; R: Vec3; mid: Vec3 }
 	const L = hand(1);
 	const R = hand(-1);
 	return { L, R, mid: [(L[0] + R[0]) / 2, (L[1] + R[1]) / 2, (L[2] + R[2]) / 2] };
+};
+
+/** Anchor for a holo panel placed like HoloPanel(pos, yaw): screen faces +Z rotated by yaw. */
+export const panelAnchor = (pos: Vec3, yaw: number): Anchor => ({ pos, normal: [Math.sin(yaw), 0, Math.cos(yaw)] });
+
+/** Anchor for a tablet screen: group yaw, then tilt about X (screen normal tilts up for negative tilt). */
+export const screenAnchor = (pos: Vec3, yaw: number, tilt: number): Anchor => ({ pos, normal: [Math.sin(yaw) * Math.cos(tilt), -Math.sin(tilt), Math.cos(yaw) * Math.cos(tilt)] });
+
+/**
+ * Over-the-shoulder anchor for a device a character holds facing themself:
+ * the camera sits behind/above the holder's shoulder and looks at the screen.
+ */
+export const overShoulderAnchor = (target: Vec3, p: Pose3D, who: string, side: 1 | -1 = -1): Anchor => {
+	const B = bodyOf(SPECS[who]);
+	const hy = p.y + B.height - B.headH * 0.5 + p.hipY;
+	const fx = Math.sin(p.yaw);
+	const fz = Math.cos(p.yaw);
+	// character's right = -local X → world (-cos yaw, +sin yaw)
+	const rx = -Math.cos(p.yaw) * side * -1;
+	const rz = Math.sin(p.yaw) * side * -1;
+	const cam: Vec3 = [p.x - fx * 0.45 + rx * 0.42, hy + 0.32, p.z - fz * 0.45 + rz * 0.42];
+	const v: Vec3 = [cam[0] - target[0], cam[1] - target[1], cam[2] - target[2]];
+	return { pos: target, normal: v, dist: Math.hypot(v[0], v[1], v[2]) };
 };

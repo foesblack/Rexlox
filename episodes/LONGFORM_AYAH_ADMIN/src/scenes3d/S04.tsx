@@ -2,10 +2,10 @@ import { random } from 'remotion';
 import { e01 } from '../scenes/common';
 import * as M from '../three/motion';
 import type { Member3D } from '../three/performer';
-import { Book3D, HoloPanel } from '../three/props3d';
+import { Book3D, HoloPanel, type PanelData } from '../three/props3d';
 import { Arena3D } from '../three/sets3d';
 import { SHOTS } from '../three/shots/S04.ts';
-import { inFront, Scene3D, spec, useScene3D } from './common3d';
+import { Scene3D, inFront, panelAnchor, spec, useScene3D } from './common3d';
 
 /**
  * S04 — TIDAK BOLEH LOMPAT (3D). Feet try to push off but stay on the floor;
@@ -167,10 +167,22 @@ export const S04 = () => {
 	];
 
 	const books = Array.from({ length: 7 }, (_, i) => ({ x: 14.5 + random(`s4b${i}`) * 4, z: -2.5 + random(`s4z${i}`) * 3.5, yaw: random(`s4y${i}`) * 3 }));
+	const panelData: PanelData = {
+			rows: [
+				{ cmd: '/jump', state: 'off' },
+				{ cmd: '/spawn jembatan', state: f >= R002.s + 34 && f < undoAt ? 'on' : 'off', note: f >= R002.s + 34 ? 'ukuran: 18 × 7 × 9' : undefined },
+			],
+			buttons: f >= R004.s ? [{ label: '↶ UNDO PERUBAHAN TERAKHIR', tone: 'ok' }] : undefined,
+			pick: f >= R004.s + 20 ? 0 : undefined,
+			press: 1 - Math.min(1, Math.abs(f - undoAt) / 6),
+		};
+
 	return (
 		<Scene3D
 			members={members}
 			shots={SHOTS}
+			inserts={{ panel: { type: 'panel', data: panelData } }}
+			anchors={(cast) => ({ panel: panelAnchor(inFront(cast.AYAH.pose, 0.85, 2.15, 0.35), cast.AYAH.pose.yaw - 0.7) })}
 			light="arena"
 			background="#8FD0FF"
 			world={(cast) => {
@@ -186,15 +198,7 @@ export const S04 = () => {
 							yaw={ay.yaw - 0.7}
 							width={1.8}
 							show={e01(f, A001.s + 24, A001.s + 34) * (1 - e01(f, A003.e, A003.e + 10))}
-							data={{
-								rows: [
-									{ cmd: '/jump', state: 'off' },
-									{ cmd: '/spawn jembatan', state: f >= R002.s + 34 && f < undoAt ? 'on' : 'off', note: f >= R002.s + 34 ? 'ukuran: 18 × 7 × 9' : undefined },
-								],
-								buttons: f >= R004.s ? [{ label: '↶ UNDO PERUBAHAN TERAKHIR', tone: 'ok' }] : undefined,
-								pick: f >= R004.s + 20 ? 0 : undefined,
-								press: 1 - Math.min(1, Math.abs(f - undoAt) / 6),
-							}}
+							data={panelData}
 						/>
 					</>
 				);

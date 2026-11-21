@@ -1,10 +1,10 @@
 import * as M from '../three/motion';
 import type { Member3D } from '../three/performer';
-import { HoloPanel } from '../three/props3d';
+import { HoloPanel, type PanelData } from '../three/props3d';
 import { Arena3D } from '../three/sets3d';
 import { SHOTS } from '../three/shots/S01.ts';
 import { Watermark4K } from '../ui';
-import { inFront, Scene3D, spec, still, useScene3D } from './common3d';
+import { Scene3D, inFront, panelAnchor, spec, still, useScene3D } from './common3d';
 
 /**
  * S01 — AYAH MENGAMBIL ALIH (3D). Cold open on the consequence: Ayah's hand
@@ -58,8 +58,10 @@ export const S01 = () => {
 			],
 			look: [
 				[0, [1.4, 2.1, 0.45]],
-				[bell.s + 20, 'BUDI'],
-				[R001.s + 50, 'AYAH'],
+				[bell.s + 8, 'BUDI'],
+				[R001.s, 'AYAH'],
+				[R001.s + 40, 'BUDI'],
+				[R001.s + 64, 'AYAH'],
 				[R003.s + 64, 'BUDI'],
 			],
 			acts: [
@@ -115,16 +117,25 @@ export const S01 = () => {
 		},
 	];
 
+	const homework = f >= A001.s + 24;
+	const panelData: PanelData = {
+			rows: [
+				{ cmd: '/seragam semua', state: f >= 12 ? 'on' : 'queue' },
+				...(homework ? [{ cmd: '/homework', state: 'on' as const, note: 'kerjakan PR sebelum main' }] : []),
+			],
+		};
+
 	return (
 		<Scene3D
 			members={members}
 			shots={SHOTS}
+			inserts={{ panel: { type: 'panel', data: panelData } }}
+			anchors={(cast) => ({ panel: panelAnchor(inFront(cast.AYAH.pose, 0.85, 2.15, 0.35), cast.AYAH.pose.yaw - 0.7) })}
 			light="arena"
 			background="#8FD0FF"
 			world={(cast) => {
 				const ay = cast.AYAH.pose;
 				const pos = inFront(ay, 0.85, 2.15, 0.35);
-				const homework = f >= A001.s + 24;
 				return (
 					<>
 						<Arena3D f={f} st={{ bell: f < bell.e + 40 ? 1 : 0, schoolMode: 1, gateLocked: 0 }} />
@@ -133,12 +144,7 @@ export const S01 = () => {
 							yaw={ay.yaw - 0.7}
 							width={1.8}
 							show={Math.min(1, (f + 6) / 6)}
-							data={{
-								rows: [
-									{ cmd: '/seragam semua', state: f >= 12 ? 'on' : 'queue' },
-									...(homework ? [{ cmd: '/homework', state: 'on' as const, note: 'kerjakan PR sebelum main' }] : []),
-								],
-							}}
+							data={panelData}
 						/>
 					</>
 				);

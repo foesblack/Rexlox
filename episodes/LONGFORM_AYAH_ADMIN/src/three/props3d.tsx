@@ -103,7 +103,17 @@ export type PanelData = {
 const QUEUE = ['/clean stop', '/spawn meja', '/gate open', '/freeze', '/clean stop', '/gate lock', '/spawn meja', '/undo', '/freeze'];
 
 /** Paint the panel (same content/colours as the 2D AdminPanel) on a canvas. */
-const paintPanel = (c: HTMLCanvasElement, d: PanelData) => {
+/** Canvas height (px at 1280 wide) that fits the panel content. */
+export const panelHeight = (d: PanelData) => {
+	let y = 160;
+	for (const r of d.rows) y += r.note ? 126 : 100;
+	if (d.big) y += 140;
+	y += Math.min(9, Math.floor(d.queue ?? 0)) * 64;
+	if (d.buttons) y += 190;
+	return Math.max(420, Math.min(1280, y + 40));
+};
+
+export const paintPanel = (c: HTMLCanvasElement, d: PanelData) => {
 	const ctx = c.getContext('2d')!;
 	const w = c.width;
 	const h = c.height;
@@ -237,7 +247,7 @@ export const HoloPanel = ({ pos, yaw = 0, width = 2.4, data, show = 1 }: { pos: 
 
 export type TabletScreen = { mode: 'obby' | 'prize' | 'off'; t: number; fall?: number; pick?: number; press?: number };
 
-const paintTablet = (c: HTMLCanvasElement, s: TabletScreen) => {
+export const paintTablet = (c: HTMLCanvasElement, s: TabletScreen) => {
 	const ctx = c.getContext('2d')!;
 	const w = c.width;
 	const h = c.height;

@@ -2,10 +2,10 @@ import { e01 } from '../scenes/common';
 import * as M from '../three/motion';
 import type { Clip } from '../three/motion';
 import type { Member3D } from '../three/performer';
-import { Broom3D, HoloPanel, Table3D } from '../three/props3d';
+import { Broom3D, HoloPanel, Table3D, type PanelData } from '../three/props3d';
 import { Arena3D } from '../three/sets3d';
 import { SHOTS } from '../three/shots/S06.ts';
-import { inFront, Scene3D, spec, still, useScene3D } from './common3d';
+import { Scene3D, inFront, panelAnchor, spec, still, useScene3D } from './common3d';
 import { T1, UNDER } from './S05';
 
 /**
@@ -101,10 +101,34 @@ export const S06 = () => {
 	const bx = 14.6 + Math.sin((f - 40) / 110) * 6.5;
 	const bz = 7.2 + Math.cos((f - 40) / 70) * 1.2;
 	const byaw = Math.cos((f - 40) / 110) >= 0 ? Math.PI / 2 : -Math.PI / 2;
+	const panelData: PanelData = {
+			title: emergency > 0.5 ? 'MODE DARURAT' : 'PANEL ADMIN — 24 JAM',
+			mode: emergency > 0.5 ? 'error' : f >= A001.s + 20 ? 'warning' : 'normal',
+			flash: Math.abs(Math.sin(f / 8)),
+			rows: showButtons
+				? [{ cmd: 'RESET SESI', state: 'warn', note: 'akun, Robux & aset di luar server ini tetap aman' }]
+				: [
+						{ cmd: '/clean otomatis', state: 'on' },
+						{ cmd: '/freeze', state: queued > 0 ? 'queue' : undefined },
+					],
+			big,
+			bigTone: 'danger',
+			queue: showButtons ? 0 : queued,
+			buttons: showButtons
+				? [
+						{ label: 'TUNGGU ANTREAN', tone: 'neutral' },
+						{ label: 'RESET SESI', tone: 'danger' },
+					]
+				: undefined,
+			pick: f >= R005.s + 40 ? 1 : undefined,
+		};
+
 	return (
 		<Scene3D
 			members={members}
 			shots={SHOTS}
+			inserts={{ panel: { type: 'panel', data: panelData } }}
+			anchors={(cast) => ({ panel: panelAnchor(inFront(cast.AYAH.pose, 0.95, 1.3, 0.25), cast.AYAH.pose.yaw - 0.35) })}
 			light={emergency > 0.5 ? 'emergency' : 'arena'}
 			background="#8FD0FF"
 			world={(cast) => {
@@ -119,27 +143,7 @@ export const S06 = () => {
 							yaw={ay.yaw - 0.35}
 							width={1.4}
 							show={1}
-							data={{
-								title: emergency > 0.5 ? 'MODE DARURAT' : 'PANEL ADMIN — 24 JAM',
-								mode: emergency > 0.5 ? 'error' : f >= A001.s + 20 ? 'warning' : 'normal',
-								flash: Math.abs(Math.sin(f / 8)),
-								rows: showButtons
-									? [{ cmd: 'RESET SESI', state: 'warn', note: 'akun, Robux & aset di luar server ini tetap aman' }]
-									: [
-											{ cmd: '/clean otomatis', state: 'on' },
-											{ cmd: '/freeze', state: queued > 0 ? 'queue' : undefined },
-										],
-								big,
-								bigTone: 'danger',
-								queue: showButtons ? 0 : queued,
-								buttons: showButtons
-									? [
-											{ label: 'TUNGGU ANTREAN', tone: 'neutral' },
-											{ label: 'RESET SESI', tone: 'danger' },
-										]
-									: undefined,
-								pick: f >= R005.s + 40 ? 1 : undefined,
-							}}
+							data={panelData}
 						/>
 					</>
 				);

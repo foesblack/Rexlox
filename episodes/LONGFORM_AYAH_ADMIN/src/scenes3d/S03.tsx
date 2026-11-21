@@ -3,10 +3,10 @@ import { e01 } from '../scenes/common';
 import * as M from '../three/motion';
 import type { Act, Member3D, PathKey } from '../three/performer';
 import { mat, rbox } from '../three/Rig3D';
-import { Book3D, BOOK, HoloPanel } from '../three/props3d';
+import { Book3D, BOOK, HoloPanel, type PanelData } from '../three/props3d';
 import { Arena3D } from '../three/sets3d';
 import { SHOTS } from '../three/shots/S03.ts';
-import { handsOf, inFront, Scene3D, spec, still, useScene3D } from './common3d';
+import { Scene3D, handsOf, inFront, panelAnchor, spec, still, useScene3D } from './common3d';
 
 /**
  * S03 — PR SEBELUM MAIN (3D). /homework drops bars on the obby gate and rains
@@ -186,10 +186,25 @@ export const S03 = () => {
 	const total = COLS.reduce((a, c) => a + Math.round(c.h / BOOK.h) * 2, 0);
 	const placed = stackP * total;
 
+	const panelData: PanelData = {
+			rows:
+				f >= jo.s
+					? [
+							{ cmd: '/homework', state: 'on' },
+							{ cmd: '/jump', state: 'off', note: 'semua pemain tidak bisa lompat' },
+						]
+					: [
+							{ cmd: '/seragam semua', state: 'on' },
+							{ cmd: '/homework', state: 'on', note: 'gerbang obby: jawab 50 soal' },
+						],
+		};
+
 	return (
 		<Scene3D
 			members={members}
 			shots={SHOTS}
+			inserts={{ panel: { type: 'panel', data: panelData } }}
+			anchors={(cast) => ({ panel: panelAnchor(inFront(cast.AYAH.pose, 0.85, 2.15, 0.35), cast.AYAH.pose.yaw - 0.7) })}
 			light="arena"
 			background="#8FD0FF"
 			world={(cast) => {
@@ -225,18 +240,7 @@ export const S03 = () => {
 							yaw={ay.yaw - 0.7}
 							width={1.8}
 							show={f < R001.e + 30 ? Math.min(1, (f + 1) / 6) : e01(f, A004.s + 10, A004.s + 20)}
-							data={{
-								rows:
-									f >= jo.s
-										? [
-												{ cmd: '/homework', state: 'on' },
-												{ cmd: '/jump', state: 'off', note: 'semua pemain tidak bisa lompat' },
-											]
-										: [
-												{ cmd: '/seragam semua', state: 'on' },
-												{ cmd: '/homework', state: 'on', note: 'gerbang obby: jawab 50 soal' },
-											],
-							}}
+							data={panelData}
 						/>
 					</>
 				);

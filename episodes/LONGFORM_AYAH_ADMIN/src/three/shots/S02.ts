@@ -52,7 +52,7 @@ export const SHOTS: ShotSpec[] = [
 		audio: 'S02_A002',
 	},
 	{
-		id: 'S02-05',
+		id: 'S02-05', anchor: 'tablet',
 		from: 'event:S02_fall-30',
 		framing: 'INSERT',
 		...tabletInsert,
@@ -92,7 +92,7 @@ export const SHOTS: ShotSpec[] = [
 		audio: 'S02_A004',
 	},
 	{
-		id: 'S02-09',
+		id: 'S02-09', anchor: 'tablet',
 		from: 'line:S02_A004+45',
 		framing: 'INSERT',
 		...tabletInsert,
@@ -129,7 +129,7 @@ export const SHOTS: ShotSpec[] = [
 		audio: 'S02_R004',
 	},
 	{
-		id: 'S02-13',
+		id: 'S02-13', anchor: 'tablet',
 		from: 'event:S02_press-10',
 		framing: 'INSERT',
 		cam: [-1.35, 2.3, -1.6],

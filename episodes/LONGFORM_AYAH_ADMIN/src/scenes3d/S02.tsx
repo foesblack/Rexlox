@@ -1,11 +1,11 @@
 import { e01 } from '../scenes/common';
 import * as M from '../three/motion';
 import type { Member3D } from '../three/performer';
-import { Tablet3D } from '../three/props3d';
+import { Tablet3D, type TabletScreen } from '../three/props3d';
 import { Home3D, HOME } from '../three/sets3d';
 import { SHOTS } from '../three/shots/S02.ts';
 import { TitleCard } from '../ui';
-import { handsOf, Scene3D, spec, still, useScene3D } from './common3d';
+import { Scene3D, handsOf, overShoulderAnchor, screenAnchor, spec, still, useScene3D } from './common3d';
 
 /**
  * S02 — SALAH PILIH HADIAH (home, 3D). Rexlox walks in with the tablet and
@@ -118,10 +118,25 @@ export const S02 = () => {
 	];
 
 	const fallP = e01(f, fall.s + 18, fall.s + 50);
+	const screen: TabletScreen =
+		f < A004.s + 30
+			? { mode: 'obby', t: Math.max(0, f - (handover + 20)), fall: fallP }
+			: { mode: 'prize', t: f, pick: f >= A005.s + 40 ? 1 : -1, press: 1 - Math.min(1, Math.abs(f - pressHit) / 6) };
+
 	return (
 		<Scene3D
 			members={members}
 			shots={SHOTS}
+			inserts={{ tablet: { type: 'tablet', screen } }}
+			anchors={(cast) => {
+				const holder = f < handover ? 'REXLOX' : 'AYAH';
+				const p = cast[holder].pose;
+				const yaw = holder === 'REXLOX' ? p.yaw : p.yaw + Math.PI;
+				const tilt = holder === 'REXLOX' ? -0.2 : -0.75;
+				const mid = handsOf(p, holder).mid;
+				// Ayah holds the screen toward himself: frame it over his shoulder. Rexlox shows it to Ayah: frame the screen face.
+				return { tablet: holder === 'AYAH' ? overShoulderAnchor(mid, p, 'AYAH', -1) : screenAnchor(mid, yaw, tilt) };
+			}}
 			light="home"
 			background="#FBE7C1"
 			world={(cast) => {
@@ -131,10 +146,6 @@ export const S02 = () => {
 				// Rexlox shows the screen to Ayah; Ayah holds it facing himself, tilted up.
 				const yaw = holder === 'REXLOX' ? p.yaw : p.yaw + Math.PI;
 				const tilt = holder === 'REXLOX' ? -0.2 : -0.75;
-				const screen =
-					f < A004.s + 30
-						? { mode: 'obby' as const, t: Math.max(0, f - (handover + 20)), fall: fallP }
-						: { mode: 'prize' as const, t: f, pick: f >= A005.s + 40 ? 1 : -1, press: 1 - Math.min(1, Math.abs(f - pressHit) / 6) };
 				return (
 					<>
 						<Home3D f={f} />

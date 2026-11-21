@@ -1,10 +1,10 @@
 import { e01 } from '../scenes/common';
 import * as M from '../three/motion';
 import type { Member3D } from '../three/performer';
-import { Book3D, Broom3D, HoloPanel, TABLE, Table3D } from '../three/props3d';
+import { Book3D, Broom3D, HoloPanel, TABLE, Table3D, type PanelData } from '../three/props3d';
 import { Arena3D } from '../three/sets3d';
 import { SHOTS } from '../three/shots/S08.ts';
-import { inFront, Scene3D, spec, useScene3D } from './common3d';
+import { Scene3D, inFront, panelAnchor, spec, useScene3D } from './common3d';
 import { T1 } from './S05';
 
 /**
@@ -124,10 +124,22 @@ export const S08 = () => {
 		},
 	];
 
+	const panelData: PanelData = {
+			mode: 'warning',
+			rows: [
+				{ cmd: '/jump', state: 'off' },
+				{ cmd: 'perintah baru', state: 'locked' },
+				{ cmd: 'RESET SESI', state: 'warn', note: 'reset perlu konfirmasi pemilik di pos' },
+			],
+			big: 'KONFIRMASI PEMILIK DI POS',
+		};
+
 	return (
 		<Scene3D
 			members={members}
 			shots={SHOTS}
+			inserts={{ panel: { type: 'panel', data: panelData } }}
+			anchors={(cast) => ({ panel: panelAnchor(inFront(cast.AYAH.pose, 0.85, 2.15, 0.35), cast.AYAH.pose.yaw - 0.7) })}
 			light="arena"
 			background="#8FD0FF"
 			world={(cast) => {
@@ -145,15 +157,7 @@ export const S08 = () => {
 							yaw={ay.yaw - 0.7}
 							width={1.8}
 							show={e01(f, R001.s, R001.s + 8) * (1 - e01(f, R002.s, R002.s + 10))}
-							data={{
-								mode: 'warning',
-								rows: [
-									{ cmd: '/jump', state: 'off' },
-									{ cmd: 'perintah baru', state: 'locked' },
-									{ cmd: 'RESET SESI', state: 'warn', note: 'reset perlu konfirmasi pemilik di pos' },
-								],
-								big: 'KONFIRMASI PEMILIK DI POS',
-							}}
+							data={panelData}
 						/>
 					</>
 				);
