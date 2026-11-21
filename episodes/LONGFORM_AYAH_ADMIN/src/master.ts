@@ -50,3 +50,8 @@ export { RobloxPlaza, PLAZA_SPAWN } from '../../../src/sets/RobloxPlaza';
 export { Classroom, ClassroomForeground } from '../../../src/sets/Classroom';
 export { Cloud, Tree, SetSvg, Sky, PAD, INK, OW } from '../../../src/sets/SetSvg';
 export { AYAH_TUKANG } from '../../../src/characters/presets/ayahTukang';
+
+/* ---------- Longform 3D adaptation (src/three): read-only access to master data ---------- */
+export { computeLayout, H as BODY_H, REF as BODY_REF } from '../../../src/characters/base/layout';
+export { buildFacePoses, resolveFace, FACE_POSES, EYE_CENTERS_X, BROW_HALF_SPAN, type FacePoses, type ResolvedFace, type BrowPose, type EyePose } from '../../../src/characters/base/face/expressions';
+export type { AnyDecal, Decal, Geom } from '../../../src/characters/base/types';

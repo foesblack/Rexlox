@@ -125,7 +125,10 @@ else pass('format 3840×2160 (4K UHD 16:9), 30 fps');
 const root = rd('src/Root.tsx');
 if (!root.includes("'REXLOX-LONGFORM-AYAH-ADMIN'") || !/width=\{W\}/.test(root) || !/height=\{H\}/.test(root)) fail('Root.tsx: composition REXLOX-LONGFORM-AYAH-ADMIN tidak terdaftar dengan W×H');
 else pass('composition REXLOX-LONGFORM-AYAH-ADMIN terdaftar');
-for (const s of tl.scenes) if (!fs.existsSync(path.join(EP, `src/scenes/${s.id}.tsx`))) fail(`komponen adegan hilang: src/scenes/${s.id}.tsx`);
+for (const s of tl.scenes) if (!fs.existsSync(path.join(EP, `src/scenes3d/${s.id}.tsx`))) fail(`komponen adegan 3D hilang: src/scenes3d/${s.id}.tsx`);
+const film = rd('src/Film.tsx');
+if ((film.match(/from '\.\/scenes3d\/S\d\d'/g) ?? []).length !== 10) fail('Film.tsx tidak memakai 10 adegan 3D (src/scenes3d)');
+else pass('Film.tsx memakai 10 adegan 3D (src/scenes3d)');
 
 /* 6. Cues */
 const resolvable = (ref) => {
@@ -165,8 +168,13 @@ for (const p of srcOnly) {
 		fail(`${rel}: impor preset karakter langsung (harus lewat src/master.ts)`);
 		lockBad++;
 	}
-	if (/from ['"](three|@react-three|babylonjs)/.test(s)) {
-		fail(`${rel}: library 3D dilarang`);
+	// 3D revision (owner request): 3D only through three / @react-three/fiber / @remotion/three, deterministic per frame.
+	if (/from ['"](babylonjs|@babylonjs|cannon|@react-three\/cannon|@react-three\/rapier)/.test(s)) {
+		fail(`${rel}: engine/physics 3D lain tidak dipakai (hasil harus deterministik)`);
+		lockBad++;
+	}
+	if ((rel.includes(`three${path.sep}`) || rel.includes(`scenes3d${path.sep}`)) && /Math\.random\(|Date\.now\(|performance\.now\(|useFrame\(/.test(s)) {
+		fail(`${rel}: sumber waktu/acak non-deterministik (Math.random / Date.now / performance.now / useFrame)`);
 		lockBad++;
 	}
 }
@@ -177,12 +185,15 @@ for (const p of srcFiles) {
 	if (/[A-Z]:\\\\|[A-Z]:\/(Users|Rexlox)|\/home\/\w+\//.test(s)) fail(`${rel}: path absolut`);
 	if (/(sk-[A-Za-z0-9]{20,}|xi-api-key|ELEVEN(LABS)?_API_KEY\s*=|AKIA[0-9A-Z]{16}|ghp_[A-Za-z0-9]{30,})/.test(s)) fail(`${rel}: kemungkinan kredensial`);
 }
-if (!lockBad) pass('karakter master hanya lewat src/master.ts; tanpa 3D; tanpa path absolut / kredensial');
+if (!lockBad) pass('karakter master hanya lewat src/master.ts; 3D deterministik (tanpa Math.random/Date.now/useFrame); tanpa path absolut / kredensial');
 
 /* 8. package.json */
 const pkg = json('package.json');
 for (const s of ['validate', 'still', 'render:test', 'render']) if (!pkg.scripts?.[s]) fail(`package.json: script "${s}" hilang`);
-for (const d of ['remotion', '@remotion/cli', 'react', 'react-dom']) if (!pkg.dependencies?.[d]) fail(`package.json: dependency ${d} hilang`);
+for (const d of ['remotion', '@remotion/cli', 'react', 'react-dom', 'three', '@react-three/fiber', '@remotion/three']) if (!pkg.dependencies?.[d]) fail(`package.json: dependency ${d} hilang`);
+if (!/setChromiumOpenGlRenderer\('angle'\)/.test(rd('remotion.config.ts'))) fail('remotion.config.ts: renderer WebGL (angle) belum diset');
+const models = fs.existsSync(path.join(EP, 'public')) ? fs.readdirSync(path.join(EP, 'public'), { recursive: true }).filter((n) => /\.(glb|gltf|fbx|blend|obj)$/i.test(String(n))) : [];
+if (models.length) fail(`model 3D eksternal ditemukan di public/: ${models.join(', ')} (rig harus adaptasi kode dari master)`);
 if (!pkg.devDependencies?.playwright) fail('package.json: playwright (untuk `npx playwright install chromium`) hilang');
 if (!errors.some((e) => e.startsWith('package.json'))) pass('package.json: script validate / still / render:test / render + dependencies lengkap');
 

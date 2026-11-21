@@ -3,19 +3,20 @@ import { AbsoluteFill, Html5Audio, interpolate, Sequence, staticFile, useCurrent
 import { DURATION, FPS, H, SceneProvider, TL, W } from './engine';
 import { CAPTION_FONT } from './fonts';
 import cuesJson from './data/cues.json';
-import { S01 } from './scenes/S01';
-import { S02 } from './scenes/S02';
-import { S03 } from './scenes/S03';
-import { S04 } from './scenes/S04';
-import { S05 } from './scenes/S05';
-import { S06 } from './scenes/S06';
-import { S07 } from './scenes/S07';
-import { S08 } from './scenes/S08';
-import { S09 } from './scenes/S09';
-import { S10 } from './scenes/S10';
+import { S01 } from './scenes3d/S01';
+import { S02 } from './scenes3d/S02';
+import { S03 } from './scenes3d/S03';
+import { S04 } from './scenes3d/S04';
+import { S05 } from './scenes3d/S05';
+import { S06 } from './scenes3d/S06';
+import { S07 } from './scenes3d/S07';
+import { S08 } from './scenes3d/S08';
+import { S09 } from './scenes3d/S09';
+import { S10 } from './scenes3d/S10';
 
 /**
- * The whole longform film (3840×2160, 30 fps). One production timeline
+ * The whole longform film (3840×2160, 30 fps) — 3D revision: scenes are
+ * Roblox R6 3D (src/scenes3d, src/three); the 2D scenes stay in src/scenes as the previous version. One production timeline
  * (src/data/production_timeline.json) drives scenes, the 103 individual
  * dialogue MP3s, captions, music and SFX — for preview and render alike.
  * audio/reference_timeline.mp3 is NOT used (reference only, never double-played).

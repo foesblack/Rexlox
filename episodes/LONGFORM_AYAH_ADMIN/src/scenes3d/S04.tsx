@@ -1,0 +1,204 @@
+import { random } from 'remotion';
+import { e01 } from '../scenes/common';
+import * as M from '../three/motion';
+import type { Member3D } from '../three/performer';
+import { Book3D, HoloPanel } from '../three/props3d';
+import { Arena3D } from '../three/sets3d';
+import { SHOTS } from '../three/shots/S04.ts';
+import { inFront, Scene3D, spec, useScene3D } from './common3d';
+
+/**
+ * S04 — TIDAK BOLEH LOMPAT (3D). Feet try to push off but stay on the floor;
+ * the chasm is revealed from Rexlox's eyeline. Ayah walks through the bars
+ * (admin), spawns a bridge that is a WALL (everyone is shoved back), presses
+ * UNDO, and they notice the house he built — porch, newspaper, blue window.
+ */
+export const S04 = () => {
+	const { L, E, f } = useScene3D();
+	const tj = E('S04_tryjump');
+	const un = E('S04_undo');
+	const R001 = L('S04_R001');
+	const A001 = L('S04_A001');
+	const R002 = L('S04_R002');
+	const R003 = L('S04_R003');
+	const A002 = L('S04_A002');
+	const R004 = L('S04_R004');
+	const A003 = L('S04_A003');
+	const R005 = L('S04_R005');
+	const A004 = L('S04_A004');
+	const R006 = L('S04_R006');
+	const A005 = L('S04_A005');
+	const R007 = L('S04_R007');
+	const A006 = L('S04_A006');
+
+	const slam = R003.s + 2;
+	const undoAt = R004.e + 2;
+	const grow = e01(f, R002.s + 34, slam + 4) * (1 - e01(f, undoAt + 6, undoAt + 40));
+	const houseLook: [number, number, number] = [-22, 2.4, -2.5];
+
+	const members: Member3D[] = [
+		{
+			who: 'AYAH',
+			spec: spec('AYAH'),
+			path: [
+				[0, 6.4, 0.4],
+				[A001.s - 40, 6.4, 0.4],
+				[A001.s + 20, 16.0, 0.0],
+				[slam, 16.0, 0.0],
+				[slam + 10, 15.2, 0.1],
+			],
+			gait: 'walk',
+			yaw: [
+				[0, 1.5],
+				[A001.s + 26, 1.35],
+			],
+			look: [
+				[0, 'speaker'],
+				[A001.s + 30, [16.8, 2.15, 0.4]],
+				[R002.s + 10, [22, 3.5, 0]],
+				[R004.s, 'REXLOX'],
+				[R004.e - 20, [16.8, 2.15, 0.4]],
+				[un.s, houseLook],
+				[R005.e, 'REXLOX'],
+				[A004.s + 30, houseLook],
+				[A004.e - 20, 'REXLOX'],
+				[A005.s + 10, houseLook],
+				[R006.s, 'REXLOX'],
+				[A006.s + 40, [17.6, 0.3, -1.6]],
+			],
+			acts: [
+				{ from: A001.s + 30, to: R002.s + 34, clip: M.panicTyping },
+				{ from: slam, to: slam + 30, clip: M.startle, blendIn: 2 },
+				{ from: A002.s, to: A002.e, clip: M.shrug },
+				{ from: undoAt - 22, to: undoAt + 10, clip: M.pressAt(22, 'L', 1.35) },
+				{ from: A004.s, to: A004.s + 50, clip: M.proudStance },
+				{ from: A004.s + 50, to: A004.e, clip: M.explain('L') },
+				{ from: A006.s + 40, to: A006.e, clip: M.point('R', -0.4) },
+			],
+			seed: 13,
+		},
+		{
+			who: 'REXLOX',
+			spec: spec('REXLOX'),
+			path: [
+				[0, 18.2, 0.6],
+				[slam, 18.2, 0.6],
+				[slam + 10, 17.3, 0.9],
+				[A003.s, 17.3, 0.9],
+				[A003.s + 30, 18.0, 0.6],
+			],
+			yaw: [
+				[0, Math.PI / 2],
+				[R001.s + 10, -1.4],
+				[un.s + 12, -1.7],
+				[R006.s, -1.4],
+			],
+			look: [
+				[0, [21, 0.2, 0.6]],
+				[tj.e - 10, [18.2, 0.1, 0.9]],
+				[R001.s, [25.5, 1.4, 0]],
+				[R001.s + 50, 'AYAH'],
+				[R003.s, [22, 4.5, 0]],
+				[R004.s, 'AYAH'],
+				[un.s, houseLook],
+				[R005.e, 'AYAH'],
+				[A004.s + 30, houseLook],
+				[R006.s, 'AYAH'],
+				[A005.s + 10, houseLook],
+				[R007.s, 'AYAH'],
+			],
+			acts: [
+				{ from: tj.s, to: tj.e, clip: M.tryJump, blendIn: 3 },
+				{ from: tj.e, to: R001.s + 30, clip: M.lookAtFeet },
+				{ from: R002.s, to: R003.s, clip: M.explain('R') },
+				{ from: slam, to: slam + 40, clip: M.startle, blendIn: 1 },
+				{ from: R004.s, to: R004.e, clip: M.point('R', 0.1) },
+				{ from: R005.s, to: R005.s + 50, clip: M.point('L', 0.1) },
+				{ from: R007.s, to: R007.e, clip: M.slump },
+			],
+			expr: [
+				[R007.s, 'senang'],
+				[R007.e, 'auto'],
+			],
+			seed: 1,
+		},
+		{
+			who: 'BUDI',
+			spec: spec('BUDI'),
+			path: [
+				[0, 18.3, -2.0],
+				[slam, 18.3, -2.0],
+				[slam + 12, 17.5, -2.7],
+			],
+			yaw: [[0, Math.PI / 2]],
+			look: [
+				[0, [21, 0.2, -2.0]],
+				[R003.s, [22, 4.5, 0]],
+				[un.s, houseLook],
+			],
+			acts: [
+				{ from: tj.s + 6, to: tj.e + 10, clip: M.tryJump },
+				{ from: slam, to: slam + 40, clip: M.startle, blendIn: 1 },
+			],
+			talk: false,
+			seed: 7,
+		},
+		{
+			who: 'SINTA',
+			spec: spec('SINTA'),
+			path: [
+				[0, 18.0, 2.3],
+				[slam, 18.0, 2.3],
+				[slam + 12, 17.0, 2.9],
+			],
+			yaw: [[0, Math.PI / 2 - 0.3]],
+			look: [
+				[0, [21, 0.2, 2.3]],
+				[R003.s, [22, 4.5, 0]],
+				[un.s, houseLook],
+			],
+			acts: [
+				{ from: tj.s + 12, to: tj.e + 16, clip: M.tryJump },
+				{ from: slam, to: slam + 40, clip: M.handsOnHead, blendIn: 1 },
+			],
+			talk: false,
+			seed: 9,
+		},
+	];
+
+	const books = Array.from({ length: 7 }, (_, i) => ({ x: 14.5 + random(`s4b${i}`) * 4, z: -2.5 + random(`s4z${i}`) * 3.5, yaw: random(`s4y${i}`) * 3 }));
+	return (
+		<Scene3D
+			members={members}
+			shots={SHOTS}
+			light="arena"
+			background="#8FD0FF"
+			world={(cast) => {
+				const ay = cast.AYAH.pose;
+				return (
+					<>
+						<Arena3D f={f} st={{ schoolMode: 1, gateLocked: 1, bridge: grow, houseBlueGlow: e01(f, A005.s, A005.s + 30) * (1 - e01(f, A005.e, A005.e + 30)) }} />
+						{books.map((b, i) => (
+							<Book3D key={i} pos={[b.x, 0, b.z]} yaw={b.yaw} color={i + 2} />
+						))}
+						<HoloPanel
+							pos={inFront(ay, 0.85, 2.15, 0.35)}
+							yaw={ay.yaw - 0.7}
+							width={1.8}
+							show={e01(f, A001.s + 24, A001.s + 34) * (1 - e01(f, A003.e, A003.e + 10))}
+							data={{
+								rows: [
+									{ cmd: '/jump', state: 'off' },
+									{ cmd: '/spawn jembatan', state: f >= R002.s + 34 && f < undoAt ? 'on' : 'off', note: f >= R002.s + 34 ? 'ukuran: 18 × 7 × 9' : undefined },
+								],
+								buttons: f >= R004.s ? [{ label: '↶ UNDO PERUBAHAN TERAKHIR', tone: 'ok' }] : undefined,
+								pick: f >= R004.s + 20 ? 0 : undefined,
+								press: 1 - Math.min(1, Math.abs(f - undoAt) / 6),
+							}}
+						/>
+					</>
+				);
+			}}
+		/>
+	);
+};

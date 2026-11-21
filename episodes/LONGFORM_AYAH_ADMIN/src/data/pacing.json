@@ -1,32 +1,167 @@
 {
-  "note": "Authored dialogue-free action windows (pacing v2). Each insert adds `frames` of silent action BEFORE a dialogue (`before`) or right AFTER a dialogue's audio (`after`). scripts/build-timeline.mjs shifts every later audio, scene, shot, cue and subtitle; local MP3 timestamps never change. Nothing here is filler: every window shows an action the story needs.",
-  "inserts": [
-    { "id": "S01_bell", "before": "S01_R001", "frames": 24, "desc": "Cold open: the school bell rings over the obby; uniforms and Ayah's ADMIN panel are on screen at once." },
-    { "id": "S02_flashback", "before": "S02_A001", "frames": 54, "desc": "Card 'BEBERAPA MENIT SEBELUMNYA', then the real living room: Rexlox shows Ayah the tablet." },
-    { "id": "S02_fall", "before": "S02_A003", "frames": 66, "desc": "Ayah's avatar walks two steps and drops through the red floor on the tablet." },
-    { "id": "S02_press", "before": "S02_A006", "frames": 18, "desc": "Ayah's finger hits ADMIN 24 JAM instead of the duck hat." },
-    { "id": "S03_homework", "before": "S03_R001", "frames": 48, "desc": "Back in the server: /homework is applied, the obby gate locks with a 50-question sign." },
-    { "id": "S03_stairs", "before": "S03_A003", "frames": 96, "desc": "Rexlox and the players stack homework books into a staircase and climb over the gate." },
-    { "id": "S03_jumpoff", "before": "S03_R006", "frames": 24, "desc": "Panel: /jump off." },
-    { "id": "S04_tryjump", "before": "S04_R001", "frames": 60, "desc": "Players try to jump at the chasm; their feet never leave the floor." },
-    { "id": "S04_bridge", "before": "S04_A002", "frames": 30, "desc": "A gigantic block bridge slams in, covering the gate and nudging the new house." },
-    { "id": "S04_undo", "before": "S04_R005", "frames": 40, "desc": "UNDO: the bridge vanishes; the camera discovers Ayah's house at the arena edge." },
-    { "id": "S05_panel", "before": "S05_A001", "frames": 30, "desc": "Panel insert: AUTO CLEAN — HAPUS SEMUA OBJEK BERGERAK." },
-    { "id": "S05_on", "before": "S05_R002", "frames": 30, "desc": "The block broom wakes up and sweeps the books away." },
-    { "id": "S05_chase", "before": "S05_A004", "frames": 45, "desc": "The broom chases the players across the yard." },
-    { "id": "S05_sweep", "before": "S05_R005", "frames": 60, "desc": "Swept players pop into the RUANG TUNGGU box; Rexlox and Ayah dive behind a table." },
-    { "id": "S06_queue", "before": "S06_A002", "frames": 30, "desc": "Commands pile up in the panel queue; it turns red." },
-    { "id": "S06_options", "before": "S06_R005", "frames": 20, "desc": "Two buttons appear: TUNGGU ANTREAN SELESAI / RESET SESI." },
-    { "id": "S07_crawl", "before": "S07_A001", "frames": 66, "desc": "They crawl behind the tables to the house; Ayah holds in a sneeze while the broom passes." },
-    { "id": "S07_pause", "before": "S07_A005", "frames": 36, "desc": "Ayah looks at the porch, the newspaper and the blue window; a quiet beat before deciding." },
-    { "id": "S08_post", "before": "S08_A001", "frames": 36, "desc": "Wide: the glowing reset post across the chasm." },
-    { "id": "S09_setup", "before": "S09_R001", "frames": 45, "desc": "Rexlox slides a book to lure the broom; Ayah pushes the table to the edge." },
-    { "id": "S09_cross", "before": "S09_A002", "frames": 54, "desc": "Ayah crawls across the wobbling table, holding the edges." },
-    { "id": "S09_stuck", "before": "S09_R003", "frames": 20, "desc": "The book jams; the broom turns toward Ayah." },
-    { "id": "S09_lastlook", "before": "S09_A005", "frames": 54, "desc": "Ayah looks at the house one last time while the broom comes closer." },
-    { "id": "S09_reset", "after": "S09_A005", "frames": 110, "desc": "He presses RESET: confirmation countdown, the broom freezes inches away, a reset wave washes everything back." },
-    { "id": "S10_return", "before": "S10_R001", "frames": 30, "desc": "Players pop back from the waiting room; a jump works again." },
-    { "id": "S10_build", "before": "S10_I001", "frames": 90, "desc": "Normal build mode: Rexlox and Ayah build a small house together; then back to the real living room." },
-    { "id": "S10_end", "after": "S10_R006", "frames": 45, "desc": "Closing reaction in the living room, then out (no end screen)." }
-  ]
+	"note": "Authored dialogue-free action windows (pacing v2). Each insert adds `frames` of silent action BEFORE a dialogue (`before`) or right AFTER a dialogue's audio (`after`). scripts/build-timeline.mjs shifts every later audio, scene, shot, cue and subtitle; local MP3 timestamps never change. Nothing here is filler: every window shows an action the story needs.",
+	"inserts": [
+		{
+			"id": "S01_bell",
+			"before": "S01_R001",
+			"frames": 24,
+			"desc": "Cold open: the school bell rings over the obby; uniforms and Ayah's ADMIN panel are on screen at once."
+		},
+		{
+			"id": "S02_flashback",
+			"before": "S02_A001",
+			"frames": 54,
+			"desc": "Card 'BEBERAPA MENIT SEBELUMNYA', then the real living room: Rexlox shows Ayah the tablet."
+		},
+		{
+			"id": "S02_fall",
+			"before": "S02_A003",
+			"frames": 66,
+			"desc": "Ayah's avatar walks two steps and drops through the red floor on the tablet."
+		},
+		{
+			"id": "S02_press",
+			"before": "S02_A006",
+			"frames": 18,
+			"desc": "Ayah's finger hits ADMIN 24 JAM instead of the duck hat."
+		},
+		{
+			"id": "S03_homework",
+			"before": "S03_R001",
+			"frames": 48,
+			"desc": "Back in the server: /homework is applied, the obby gate locks with a 50-question sign."
+		},
+		{
+			"id": "S03_stairs",
+			"before": "S03_A003",
+			"frames": 96,
+			"desc": "Rexlox and the players stack homework books into a staircase and climb over the gate."
+		},
+		{
+			"id": "S03_jumpoff",
+			"before": "S03_R006",
+			"frames": 24,
+			"desc": "Panel: /jump off."
+		},
+		{
+			"id": "S04_tryjump",
+			"before": "S04_R001",
+			"frames": 60,
+			"desc": "Players try to jump at the chasm; their feet never leave the floor."
+		},
+		{
+			"id": "S04_bridge",
+			"before": "S04_A002",
+			"frames": 30,
+			"desc": "A gigantic block bridge slams in, covering the gate and nudging the new house."
+		},
+		{
+			"id": "S04_undo",
+			"before": "S04_R005",
+			"frames": 40,
+			"desc": "UNDO: the bridge vanishes; the camera discovers Ayah's house at the arena edge."
+		},
+		{
+			"id": "S05_panel",
+			"before": "S05_A001",
+			"frames": 30,
+			"desc": "Panel insert: AUTO CLEAN — HAPUS SEMUA OBJEK BERGERAK."
+		},
+		{
+			"id": "S05_on",
+			"before": "S05_R002",
+			"frames": 30,
+			"desc": "The block broom wakes up and sweeps the books away."
+		},
+		{
+			"id": "S05_chase",
+			"before": "S05_A004",
+			"frames": 75,
+			"desc": "The broom chases the players across the yard (tracking; Rexlox cuts back to the table, Ayah keeps running straight)."
+		},
+		{
+			"id": "S05_sweep",
+			"before": "S05_R005",
+			"frames": 60,
+			"desc": "Swept players pop into the RUANG TUNGGU box; Rexlox and Ayah dive behind a table."
+		},
+		{
+			"id": "S06_queue",
+			"before": "S06_A002",
+			"frames": 30,
+			"desc": "Commands pile up in the panel queue; it turns red."
+		},
+		{
+			"id": "S06_options",
+			"before": "S06_R005",
+			"frames": 20,
+			"desc": "Two buttons appear: TUNGGU ANTREAN SELESAI / RESET SESI."
+		},
+		{
+			"id": "S07_crawl",
+			"before": "S07_A001",
+			"frames": 126,
+			"desc": "They crawl out from under the table behind the obby blocks; Ayah fights a sneeze, both freeze while the broom turns, then a time cut to the house."
+		},
+		{
+			"id": "S07_pause",
+			"before": "S07_A005",
+			"frames": 36,
+			"desc": "Ayah looks at the porch, the newspaper and the blue window; a quiet beat before deciding."
+		},
+		{
+			"id": "S08_post",
+			"before": "S08_A001",
+			"frames": 36,
+			"desc": "Wide: the glowing reset post across the chasm."
+		},
+		{
+			"id": "S09_setup",
+			"before": "S09_R001",
+			"frames": 45,
+			"desc": "Rexlox slides a book to lure the broom; Ayah pushes the table to the edge."
+		},
+		{
+			"id": "S09_cross",
+			"before": "S09_A002",
+			"frames": 84,
+			"desc": "Ayah crawls across the flipped table over the chasm; it wobbles under his weight, he grips the legs."
+		},
+		{
+			"id": "S09_stuck",
+			"before": "S09_R003",
+			"frames": 20,
+			"desc": "The book jams; the broom turns toward Ayah."
+		},
+		{
+			"id": "S09_lastlook",
+			"before": "S09_A005",
+			"frames": 54,
+			"desc": "Ayah looks at the house one last time while the broom comes closer."
+		},
+		{
+			"id": "S09_reset",
+			"after": "S09_A005",
+			"frames": 110,
+			"desc": "He presses RESET: confirmation countdown, the broom freezes inches away, a reset wave washes everything back."
+		},
+		{
+			"id": "S10_return",
+			"before": "S10_R001",
+			"frames": 30,
+			"desc": "Players pop back from the waiting room; a jump works again."
+		},
+		{
+			"id": "S10_build",
+			"before": "S10_I001",
+			"frames": 120,
+			"desc": "Normal build mode: Rexlox, Ayah and the returned players build a small house together; then back to the real living room."
+		},
+		{
+			"id": "S10_end",
+			"after": "S10_R006",
+			"frames": 45,
+			"desc": "Closing reaction in the living room, then out (no end screen)."
+		}
+	]
 }

@@ -14,3 +14,15 @@
 | Set, props, panel, efek | Digambar dengan kode SVG di `src/`. | Karya sendiri. Tidak memakai gambar AI, aset 3D, logo atau artwork pihak lain. |
 
 Panel ADMIN, "Roblox", obby dan server dalam cerita adalah **fiksi**. Panel tersebut hadiah dalam game buatan cerita, bukan alat admin platform sungguhan. Reset di cerita tidak menghapus akun, Robux, atau aset di luar server fiksi.
+
+## Revisi 3D (21 Nov 2026)
+
+| Paket | Versi | Lisensi |
+|---|---|---|
+| three | 0.186.0 | MIT |
+| @react-three/fiber | 9.8.1 | MIT |
+| @remotion/three | 4.0.543 | Remotion License (sama dengan paket Remotion lain di proyek ini) |
+
+Semua geometri 3D (karakter, set, props) dibuat dengan kode di `src/three/`. Tidak ada model 3D eksternal (.glb/.gltf/.fbx/.blend), tekstur unduhan, atau gambar AI.
+
+`REXLOX_KONSEP_3D_KOMEDI.png` dari paket revisi hanya acuan suasana. Gambar itu **tidak** disalin ke repo dan **tidak** dipakai sebagai frame.

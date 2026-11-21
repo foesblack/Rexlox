@@ -1,0 +1,262 @@
+import { random } from 'remotion';
+import { e01 } from '../scenes/common';
+import * as M from '../three/motion';
+import { pathAt, type Member3D, type PathKey } from '../three/performer';
+import { Book3D, Broom3D, HoloPanel, Table3D } from '../three/props3d';
+import { A, Arena3D } from '../three/sets3d';
+import { SHOTS } from '../three/shots/S05.ts';
+import { Pop, Screen } from '../ui';
+import { inFront, Scene3D, showFrom, spec, still, useScene3D } from './common3d';
+
+/**
+ * S05 — PEMBERSIH TERLALU RAJIN (3D). The broom robot first targets moving
+ * BOOKS, then turns to the PLAYERS. Clear route: Rexlox runs left, cuts back
+ * to the table; Ayah keeps running straight (late turn), then dives under the
+ * table too. Budi and Sinta get swept and reappear in the floating waiting
+ * room (not hurt, not deleted). Under the table: shoulder contact, space kept.
+ */
+export const T1 = { x: 14.6, z: 3.4 };
+export const UNDER = { rex: { x: 14.15, z: 3.35 }, ayah: { x: 15.1, z: 3.45 } };
+
+/** The S04 books (same seeds) lying in the field. */
+export const fieldBooks = () => Array.from({ length: 7 }, (_, i) => ({ x: 14.5 + random(`s4b${i}`) * 4, z: -2.5 + random(`s4z${i}`) * 3.5, yaw: random(`s4y${i}`) * 3 }));
+
+export const S05 = () => {
+	const { L, E, f } = useScene3D();
+	const pn = E('S05_panel');
+	const on = E('S05_on');
+	const ch = E('S05_chase');
+	const sw = E('S05_sweep');
+	const A001 = L('S05_A001');
+	const R001 = L('S05_R001');
+	const A002 = L('S05_A002');
+	const R002 = L('S05_R002');
+	const A003 = L('S05_A003');
+	const R003 = L('S05_R003');
+	const A004 = L('S05_A004');
+	const R004 = L('S05_R004');
+	const R005 = L('S05_R005');
+	const A005 = L('S05_A005');
+
+	const pressHit = R001.e - 8;
+	const ayahTurn = R004.s + 20;
+	const ayahDive = R004.e - 8;
+	const rexDive = R004.s + 60;
+
+	const books = fieldBooks();
+	const broom: PathKey[] = [
+		[on.s, 12.0, -1.5],
+		[on.s + 50, books[0].x, books[0].z],
+		[on.s + 95, books[1].x, books[1].z],
+		[on.s + 140, books[2].x, books[2].z],
+		[on.s + 185, books[3].x, books[3].z],
+		[R003.s - 10, books[4].x, books[4].z],
+		[R003.s + 70, 18.2, -0.6],
+		[ch.s + 10, 16.6, 0.3],
+		[A004.e, 10.6, 0.4],
+		[ayahTurn + 20, 9.6, 0.6],
+		[sw.s, 10.8, -1.6],
+		[sw.e, 13.6, 0.9],
+		[R005.e, 16.6, -0.4],
+		[A005.e, 12.4, -1.8],
+	];
+	const bp = (fr: number) => pathAt(broom, fr);
+
+	const budiPath: PathKey[] = [
+		[0, 13.0, -2.3],
+		[ch.s, 13.0, -2.3],
+		[ch.s + 40, 11.0, -2.6],
+		[A004.e, 11.4, -1.5],
+		[sw.s + 10, 11.6, -1.7],
+	];
+	const sintaPath: PathKey[] = [
+		[0, 15.4, -2.8],
+		[ch.s, 15.4, -2.8],
+		[ch.s + 50, 12.6, 1.3],
+		[sw.s + 30, 13.1, 1.0],
+	];
+	const sweptAt = (path: PathKey[]) => {
+		for (let k = sw.s - 20; k < sw.e + 40; k++) {
+			const p = pathAt(path, k);
+			const b = bp(k);
+			if (Math.hypot(p[0] - b[0], p[2] - b[2]) < 1.3) return k;
+		}
+		return sw.e;
+	};
+	const budiGone = sweptAt(budiPath);
+	const sintaGone = sweptAt(sintaPath);
+	const daniGone = on.s + 60;
+	const wy = A.waiting.y + 0.15;
+
+	const members: Member3D[] = [
+		{
+			who: 'AYAH',
+			spec: spec('AYAH'),
+			path: [
+				[0, 16.6, 0.2],
+				[ch.s + 6, 16.6, 0.2],
+				[A004.e, 10.4, 0.3],
+				[ayahTurn, 9.8, 0.5],
+				[ayahTurn + 12, 9.8, 0.5],
+				[ayahDive, UNDER.ayah.x, UNDER.ayah.z],
+			],
+			gait: (fr) => (fr > ch.s ? 'run' : 'walk'),
+			yaw: [
+				[0, 1.2],
+				[ch.s + 6, 1.2],
+				[ayahDive + 6, 0.15],
+			],
+			look: [
+				[0, [17.4, 2.1, 0.6]],
+				[R001.s, 'REXLOX'],
+				[pressHit - 20, [17.4, 2.1, 0.6]],
+				[A002.s, 'REXLOX'],
+				[on.s, [12.0, 1.2, -1.5]],
+				[R002.s, 'REXLOX'],
+				[A003.s, [14.8, 1.0, -1.8]],
+				[ch.s, null],
+				[ayahTurn - 10, 'REXLOX'],
+				[ayahDive, 'REXLOX'],
+				[A005.s, null],
+			],
+			acts: [
+				{ from: pn.s, to: A001.e, clip: M.proudStance },
+				{ from: pressHit - 20, to: pressHit + 10, clip: M.pressAt(20, 'L', 1.35) },
+				{ from: A003.s, to: A003.e, clip: M.shrug },
+				{ from: ch.s + 6, to: ayahTurn, clip: M.flailRun },
+				{ from: ayahDive - 6, to: 99999, clip: M.duck, blendIn: 4 },
+				{ from: A005.s, to: A005.e, clip: M.slump },
+			],
+			seed: 13,
+		},
+		{
+			who: 'REXLOX',
+			spec: spec('REXLOX'),
+			path: [
+				[0, 18.0, 0.6],
+				[R003.s + 20, 18.0, 0.6],
+				[ch.s, 17.0, 0.4],
+				[ch.s + 40, 12.8, -0.9],
+				[ch.s + 75, 13.7, 2.4],
+				[rexDive - 10, 13.7, 2.4],
+				[rexDive + 6, UNDER.rex.x, UNDER.rex.z],
+			],
+			gait: (fr) => (fr > ch.s - 5 ? 'run' : 'walk'),
+			yaw: [
+				[0, -1.6],
+				[R001.s + 6, -1.9],
+				[R002.s + 40, -2.2],
+				[ch.s + 75, -0.9],
+				[rexDive + 8, 0.15],
+			],
+			look: [
+				[0, 'speaker'],
+				[R001.s, [17.4, 2.1, 0.6]],
+				[R002.s + 50, [12.0, 1.2, -1.5]],
+				[R003.s, [17.4, 1.2, -0.6]],
+				[ch.s, null],
+				[ch.s + 75, 'AYAH'],
+				[R005.s, 'AYAH'],
+			],
+			acts: [
+				{ from: R001.s + 10, to: R001.e - 10, clip: M.reachLow },
+				{ from: R002.s, to: R002.s + 50, clip: M.startle, blendIn: 2 },
+				{ from: R003.s, to: R003.e, clip: M.handsOnHead },
+				{ from: R004.s, to: rexDive - 8, clip: M.callOver },
+				{ from: rexDive - 6, to: 99999, clip: M.duck, blendIn: 3 },
+				{ from: R005.s, to: R005.e, clip: M.explain('L'), blendIn: 8 },
+			],
+			seed: 1,
+		},
+		{
+			who: 'BUDI',
+			spec: spec('BUDI'),
+			path: budiPath,
+			gait: 'run',
+			visible: (fr) => (fr < budiGone ? 1 : 0),
+			look: [[0, [12, 1.2, -1.5]]],
+			acts: [{ from: ch.s, to: 99999, clip: M.flailRun }],
+			talk: false,
+			seed: 7,
+		},
+		{
+			who: 'SINTA',
+			spec: spec('SINTA'),
+			path: sintaPath,
+			gait: 'run',
+			visible: (fr) => (fr < sintaGone ? 1 : 0),
+			look: [[0, [12, 1.2, -1.5]]],
+			acts: [{ from: ch.s, to: 99999, clip: M.handsOnHead }],
+			talk: false,
+			seed: 9,
+		},
+		// In the waiting room (floating box): same NPCs, small and safe, pressing on the glass.
+		{ who: 'DANI_W', spec: spec('DANI'), path: still(0.4, -6.4, wy), yaw: [[0, 0.3]], visible: showFrom(daniGone + 6), look: [[0, null]], acts: [{ from: 0, to: 99999, clip: M.protest }], talk: false, listenTurn: false, seed: 11 },
+		{ who: 'BUDI_W', spec: spec('BUDI'), path: still(2.0, -6.3, wy), yaw: [[0, 0]], visible: showFrom(budiGone + 6), look: [[0, null]], acts: [{ from: 0, to: 99999, clip: M.handsOnHead }], talk: false, listenTurn: false, seed: 7 },
+		{ who: 'SINTA_W', spec: spec('SINTA'), path: still(3.6, -6.4, wy), yaw: [[0, -0.3]], visible: showFrom(sintaGone + 6), look: [[0, null]], acts: [{ from: 0, to: 99999, clip: M.shrug }], talk: false, listenTurn: false, seed: 9 },
+	];
+
+	return (
+		<Scene3D
+			members={members}
+			shots={SHOTS}
+			light="arena"
+			background="#8FD0FF"
+			world={(cast) => {
+				const ay = cast.AYAH.pose;
+				const b = bp(f);
+				const bPrev = bp(f - 2);
+				const byaw = Math.hypot(b[0] - bPrev[0], b[2] - bPrev[2]) > 0.005 ? Math.atan2(b[0] - bPrev[0], b[2] - bPrev[2]) : Math.atan2(16 - b[0], 2 - b[2]);
+				return (
+					<>
+						<Arena3D f={f} st={{ schoolMode: 1, gateLocked: 1, waiting: e01(f, on.s + 20, on.s + 40) }} />
+						{books.map((bk, i) => {
+							let k0 = -1;
+							for (let k = on.s; k <= f; k++) {
+								const q = bp(k);
+								if (Math.hypot(q[0] - bk.x, q[2] - bk.z) < 1.0) {
+									k0 = k;
+									break;
+								}
+							}
+							const gone = k0 < 0 ? 0 : Math.min(1, (f - k0) / 18);
+							if (gone >= 1) return null;
+							const fx = k0 < 0 ? bk.x : b[0] + Math.sin(byaw) * 1.1;
+							const fz = k0 < 0 ? bk.z : b[2] + Math.cos(byaw) * 1.1;
+							return (
+								<group key={i} scale={1 - gone}>
+									<Book3D pos={[fx, gone * 0.6, fz]} yaw={bk.yaw + gone * 4} color={i + 2} />
+								</group>
+							);
+						})}
+						<Table3D pos={[T1.x, 0, T1.z]} />
+						{f >= on.s ? <Broom3D pos={b} yaw={byaw} t={f} scale={Math.min(1, (f - on.s) / 8)} /> : null}
+						<HoloPanel
+							pos={inFront(ay, 0.85, 2.15, 0.35)}
+							yaw={ay.yaw - 0.7}
+							width={1.9}
+							show={e01(f, pn.s, pn.s + 8) * (1 - e01(f, R002.e, R002.e + 10))}
+							data={{
+								rows: [{ cmd: '/clean otomatis', state: f >= pressHit ? 'on' : 'queue', note: 'catatan kecil: HAPUS SEMUA OBJEK BERGERAK' }],
+								big: f >= R002.s ? 'HAPUS SEMUA OBJEK BERGERAK' : undefined,
+								bigTone: 'danger',
+								mode: f >= R002.s ? 'warning' : 'normal',
+								buttons: f < R002.s ? [{ label: 'AKTIFKAN', tone: 'ok' }] : undefined,
+								pick: f >= A001.e ? 0 : undefined,
+								press: 1 - Math.min(1, Math.abs(f - pressHit) / 6),
+							}}
+						/>
+					</>
+				);
+			}}
+			overlay={
+				<Screen>
+					<Pop text="POOF!" x={1500} y={520} at={budiGone} life={22} size={170} color="#7FDCD6" />
+					<Pop text="POOF!" x={2400} y={480} at={sintaGone} life={22} size={170} color="#7FDCD6" />
+					<Pop text="BZZT!" x={1900} y={420} at={on.s + 2} life={22} size={170} color="#FFD43B" />
+				</Screen>
+			}
+		/>
+	);
+};
+

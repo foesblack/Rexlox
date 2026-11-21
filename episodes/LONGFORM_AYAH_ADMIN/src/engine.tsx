@@ -82,16 +82,8 @@ export const useScene = () => {
 
 /* ---------------- Lip-sync from word_activity ---------------- */
 
-/**
- * Mouth open 0..1 for a speaker at the current (scene-relative) frame: a
- * smooth bump inside each word of their active line (audio-derived word
- * activity; a guide, not phoneme visemes). 0 when they are not speaking.
- */
-export const useMouthOpen = (speaker: Speaker | undefined): number => {
-	const s = useContext(SceneCtx);
-	const frame = useCurrentFrame();
-	if (!speaker || !s) return 0;
-	const g = frame + s.start;
+/** Pure version (global frame): mouth open 0..1 for a speaker. Used by the 3D performers. */
+export const mouthOpenAt = (speaker: string, g: number): number => {
 	const d = TL.dialogues.find((x) => x.speaker === speaker && g >= x.startFrame && g < x.startFrame + x.durationFrames);
 	if (!d) return 0;
 	const ms = ((g - d.startFrame) * 1000) / FPS;
@@ -105,6 +97,32 @@ export const useMouthOpen = (speaker: Speaker | undefined): number => {
 		open = Math.max(open, Math.sin(Math.PI * t) * syll);
 	}
 	return Math.min(1, open);
+};
+
+/** Word stress pulses 0..1 (start of each word) for a speaker at global frame g — for small gesture accents. */
+export const wordAccentAt = (speaker: string, g: number): number => {
+	const d = TL.dialogues.find((x) => x.speaker === speaker && g >= x.startFrame && g < x.startFrame + x.durationFrames);
+	if (!d) return 0;
+	const ms = ((g - d.startFrame) * 1000) / FPS;
+	let a = 0;
+	for (const w of d.words) {
+		if (w.w.length < 4) continue; // accents on content words only
+		const t = (ms - w.s) / 260;
+		if (t >= 0 && t < 1) a = Math.max(a, Math.sin(Math.PI * t));
+	}
+	return a;
+};
+
+/**
+ * Mouth open 0..1 for a speaker at the current (scene-relative) frame: a
+ * smooth bump inside each word of their active line (audio-derived word
+ * activity; a guide, not phoneme visemes). 0 when they are not speaking.
+ */
+export const useMouthOpen = (speaker: Speaker | undefined): number => {
+	const s = useContext(SceneCtx);
+	const frame = useCurrentFrame();
+	if (!speaker || !s) return 0;
+	return mouthOpenAt(speaker, frame + s.start);
 };
 
 /** Who is speaking at the current scene frame (or null). */
