@@ -8,7 +8,7 @@ import type { CastFrame, Member3D, Vec3 } from './performer';
 import { Rig3D } from './Rig3D';
 import { paintPanel, paintTablet, panelHeight, type PanelData, type TabletScreen } from './props3d';
 import type { Ref, ShotSpec, V3 } from './shotTypes';
-import { directCamera } from './director';
+import { directCamera, foregroundBlock } from './director';
 
 /**
  * One 3D scene: ThreeCanvas (Remotion drives every frame; nothing depends on
@@ -39,6 +39,41 @@ export const makeResolver =
 	};
 
 const EASE = Easing.inOut(Easing.cubic);
+
+/**
+ * Keeps the camera out of the characters (smooth, no popping):
+ *  1. clearance — every visible character is a vertical capsule (r 1.15); when
+ *     the camera comes closer, it backs away from the look point in
+ *     proportion to the overlap (a runner passing by never fills the frame);
+ *  2. line of sight — when a character's head/chest comes close to the line
+ *     camera → look point (and is not the subject at the look point), the
+ *     camera rises in proportion, looking over them.
+ */
+const clearCharacters = (pos0: V3, look: V3, cast: Record<string, CastFrame>, fov: number): V3 => {
+	let pos: V3 = [...pos0];
+	const R = 1.15;
+	const members = Object.values(cast).filter((c) => c.visible > 0);
+	for (let it = 0; it < 3; it++) {
+		let push = 0;
+		for (const c of members) {
+			const top = c.pose.y + 2.7 + Math.max(0, c.pose.hipY);
+			const dy = pos[1] < c.pose.y ? c.pose.y - pos[1] : pos[1] > top ? pos[1] - top : 0;
+			const d = Math.hypot(pos[0] - c.pose.x, pos[2] - c.pose.z, dy);
+			if (d < R) push = Math.max(push, R - d);
+		}
+		if (push <= 0) break;
+		const vx = pos[0] - look[0];
+		const vy = pos[1] - look[1];
+		const vz = pos[2] - look[2];
+		const L = Math.hypot(vx, vy, vz) || 1;
+		const k = (push * 1.6) / L;
+		pos = [pos[0] + vx * k, pos[1] + vy * k + push * 0.4, pos[2] + vz * k];
+	}
+	// Foreground blockers (someone between the lens and the subject, inside the picture): rise over them.
+	const sev = foregroundBlock(pos, look, fov, cast, (_k, c) => Math.hypot(c.pose.x - look[0], c.pose.z - look[2]) < 0.9);
+	const lift = sev * 1.8;
+	return [pos[0], pos[1] + lift, pos[2]];
+};
 
 /** A prop the camera can frame along its facing (panel / tablet screen). */
 export type Anchor = { pos: V3; normal: V3; dist?: number };
@@ -87,6 +122,7 @@ export const cameraAt = (shots: ResolvedShot[], f: number, cast: Record<string, 
 		}
 	}
 	const fov = cur.fov2 !== undefined ? (cur.fov ?? 35) + (cur.fov2 - (cur.fov ?? 35)) * t : cur.fov ?? 35;
+	if (cur.framing !== 'INSERT') pos = clearCharacters(pos, look, cast, fov);
 	if (cur.shake) {
 		const k = f - cur.s;
 		const amp = cur.shake * 0.01 * Math.max(0, 1 - k / 12);
@@ -112,8 +148,8 @@ const isSetPiece = (m: THREE.Mesh) => {
 
 /**
  * Applies the camera. Spring arm: a ray from the look point toward the camera;
- * if a set piece (wall, sofa, house, tree…) is in between, the camera moves in
- * front of it, so it never sits inside geometry or shows a blank wall.
+ * if the camera sits inside or right behind a set piece (wall, sofa, house…),
+ * it moves just in front of it, so it never shows the inside of geometry.
  * Characters are ignored here (the director handles them per shot). Runs in a
  * layout effect, i.e. after the scene is mounted and before @remotion/three advances.
  */
@@ -132,7 +168,10 @@ const CameraRig = ({ pos, look, fov }: { pos: Vec3; look: Vec3; fov: number }) =
 			RAY.near = 0;
 			RAY.far = dist - 0.55;
 			const hit = RAY.intersectObjects(scene.children, true).find((h) => !isCharacter(h.object) && (h.object as THREE.Mesh).isMesh && isSetPiece(h.object as THREE.Mesh));
-			if (hit) p = l.clone().add(dir.multiplyScalar(Math.max(0.9, hit.distance + 0.55 - 0.3)));
+			// Only when the camera itself is inside / right behind a set piece (hit within 1 unit of the camera):
+			// a table or fence between camera and subject is a normal foreground, not a reason to zoom into a face.
+			const camGap = hit ? RAY.far - hit.distance : 99;
+			if (hit && camGap < 1.0) p = l.clone().add(dir.multiplyScalar(Math.max(1.6, hit.distance + 0.55 - 0.25)));
 		}
 		camera.position.copy(p);
 		camera.fov = fov;

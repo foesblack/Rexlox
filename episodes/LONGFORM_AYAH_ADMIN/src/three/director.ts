@@ -79,7 +79,62 @@ const subjectsFor = (shot: ResolvedShot, start: Record<string, CastFrame>): stri
 		.map((k) => ({ k, d: Math.hypot(start[k].pose.x - shot.look[0], start[k].pose.z - shot.look[2]) }))
 		.filter((o) => o.d < (want === 2 ? 4.5 : 2.6))
 		.sort((a, b) => a.d - b.d);
-	return near.slice(0, want).map((o) => o.k);
+	if (near.length >= want) return near.slice(0, want).map((o) => o.k);
+	// Fallback: the speaker of the shot's line (audio 'S10_A004' → AYAH), then the nearest others.
+	const sp = /^S\d+_([ARI])\d+/.exec(shot.audio ?? '')?.[1];
+	const speaker = sp === 'A' ? 'AYAH' : sp === 'R' ? 'REXLOX' : sp === 'I' ? 'IBU' : null;
+	const out = near.map((o) => o.k);
+	if (speaker && start[speaker] && start[speaker].visible > 0 && !out.includes(speaker)) out.unshift(speaker);
+	if (out.length < want && out.length > 0) {
+		const c = start[out[0]].pose;
+		const others = MAIN.filter((k) => !out.includes(k) && start[k] && start[k].visible > 0)
+			.map((k) => ({ k, d: Math.hypot(start[k].pose.x - c.x, start[k].pose.z - c.z) }))
+			.filter((o) => o.d < 4.5)
+			.sort((x, y) => x.d - y.d);
+		for (const o of others) if (out.length < want) out.push(o.k);
+	}
+	return out.slice(0, want);
+};
+
+/**
+ * How much other characters fill the frame in front of the subject (0 = clear, 1 = right
+ * in front of the lens). A character counts when it is inside the picture and nearer than
+ * 60% of the subject distance — e.g. someone standing beside the camera.
+ */
+export const foregroundBlock = (cam: V3, look: V3, fov: number, cast: Record<string, CastFrame>, skip: (k: string, c: CastFrame) => boolean): number => {
+	const fx = look[0] - cam[0];
+	const fy = look[1] - cam[1];
+	const fz = look[2] - cam[2];
+	const D = Math.hypot(fx, fy, fz) || 1;
+	const ux = fx / D;
+	const uy = fy / D;
+	const uz = fz / D;
+	const tanV = Math.tan(((fov / 2) * Math.PI) / 180);
+	const tanH = tanV * (16 / 9);
+	let sev = 0;
+	for (const [k, c] of Object.entries(cast)) {
+		if (c.visible <= 0 || skip(k, c)) continue;
+		const hy = MAIN.includes(k) ? c.pose.hipY : 0;
+		const pts: V3[] = [
+			[c.head[0], c.head[1] + hy, c.head[2]],
+			[c.pose.x, c.pose.y + 1.3 + hy, c.pose.z],
+			[c.pose.x, c.pose.y + 0.5, c.pose.z],
+		];
+		for (const p of pts) {
+			const vx = p[0] - cam[0];
+			const vy = p[1] - cam[1];
+			const vz = p[2] - cam[2];
+			const a = vx * ux + vy * uy + vz * uz;
+			if (a < 0.15 || a > D * 0.6) continue;
+			// Position in the picture (right / up components), with ~0.5 unit body half-width.
+			const rx = uz;
+			const rz = -ux;
+			const lat = Math.abs(vx * rx + vz * rz) - 0.5;
+			const up = Math.abs(vy - a * uy) - 0.5;
+			if (lat < a * tanH * 0.85 && up < a * tanV * 0.9) sev = Math.max(sev, 1 - a / (D * 0.6));
+		}
+	}
+	return sev;
 };
 
 /** Is the segment camera → target blocked by another visible character (head or chest)? */
@@ -118,7 +173,11 @@ const planShot = (shot: ResolvedShot, castAtStart: (fr: number) => Record<string
 	let az = azAuthored;
 	let V = SIZE[shot.framing] ?? 2.3;
 	let dist = V / 2 / tanH;
+	// Never farther than the authored camera (+15%): the authored distances respect the set
+	// (back wall, sofa, house). The standard size is used when it fits.
+	const hdA = Math.hypot(shot.cam[0] - c0.x, shot.cam[2] - c0.z);
 	if (who.length === 1) {
+		dist = Math.min(dist, Math.max(hdA * 1.15, 1.9));
 		// Average face direction over the shot, so a head turn mid-shot is still seen.
 		const len = Math.max(1, shot.e - shot.s);
 		let sx = 0;
@@ -150,7 +209,7 @@ const planShot = (shot: ResolvedShot, castAtStart: (fr: number) => Record<string
 		az = perp + Math.max(-0.7, Math.min(0.7, wrapA(azAuthored - perp) * 0.6));
 		const tanW = tanH * (16 / 9);
 		const needW = sep * Math.abs(Math.cos(az - perp)) + 2.0;
-		dist = Math.max(dist, needW / 2 / tanW);
+		dist = Math.min(Math.max(dist, needW / 2 / tanW), Math.max(hdA * 1.25, 2.4));
 		V = Math.max(V, dist * tanH * 2);
 	}
 	if (shot.framing === 'OTS' && who.length === 2) {
@@ -166,27 +225,48 @@ const planShot = (shot: ResolvedShot, castAtStart: (fr: number) => Record<string
 		const uz = B.z - A.z;
 		// Which side of the A→B line is the authored camera on?
 		const side = Math.sign(-uz * (shot.cam[0] - A.x) + ux * (shot.cam[2] - A.z)) || 1;
-		return { who: [shoulder, faceK], az: 0, drift: side, dist: 1.7, V: 1.6, camLift: 0.2, fov: shot.fov ?? 30, ots: true };
+		return { who: [shoulder, faceK], az: 0, drift: side, dist: 2.3, V: 1.6, camLift: 0.15, fov: shot.fov ?? 30, ots: true };
 	}
-	// Occlusion: same side only — small turns, then a little higher.
+	// Occlusion over the WHOLE shot (people walk in): same side only — small turns, then higher.
+	const len = Math.max(1, shot.e - shot.s);
+	const samples = [0, 0.25, 0.5, 0.75, 0.98].map((q) => (q === 0 ? start : castAtStart(shot.s + Math.floor(len * q))));
 	let camLift = 0.05;
-	const target: V3 = [c0.x, c0.y, c0.z];
 	const tries: [number, number][] = [
 		[0, 0.05],
-		[0.22, 0.05],
-		[-0.22, 0.05],
-		[0, 0.55],
-		[0.35, 0.6],
-		[0, 1.0],
+		[0.25, 0.05],
+		[-0.25, 0.05],
+		[0.45, 0.1],
+		[-0.45, 0.1],
+		[0, 0.6],
+		[0.3, 0.8],
+		[-0.3, 0.8],
+		[0, 1.2],
 	];
+	let best = { a: az, lift: 0.05, sev: 99 };
 	for (const [da, lift] of tries) {
 		const a = az + da;
-		const cam: V3 = [c0.x + Math.sin(a) * dist, c0.y + lift, c0.z + Math.cos(a) * dist];
-		if (!blockedBy(cam, target, start, who)) {
-			az = a;
-			camLift = lift;
-			break;
+		let sev = 0;
+		for (const smp of samples) {
+			const ce = centreOf(smp, who) ?? c0;
+			const tgt: V3 = [ce.x, ce.y - V * 0.17, ce.z];
+			const cam: V3 = [ce.x + Math.sin(a) * dist, ce.y + lift, ce.z + Math.cos(a) * dist];
+			const fb = foregroundBlock(cam, tgt, fov, smp, (k) => who.includes(k));
+			sev = Math.max(sev, fb, blockedBy(cam, [ce.x, ce.y, ce.z], smp, who) ? 0.5 : 0);
 		}
+		if (sev < best.sev - 0.02) best = { a, lift, sev };
+		if (sev === 0) break;
+	}
+	az = best.a;
+	camLift = best.lift;
+	// Still blocked (a partner stands right in front of a single subject): frame both as a two-shot.
+	if (who.length === 1 && best.sev > 0.35 && shot.framing !== 'TWO-SHOT') {
+		const c = start[who[0]].pose;
+		const partner = Object.keys(start)
+			.filter((k) => k !== who[0] && start[k].visible > 0)
+			.map((k) => ({ k, d: Math.hypot(start[k].pose.x - c.x, start[k].pose.z - c.z) }))
+			.filter((o) => o.d < 3.2)
+			.sort((x, y) => x.d - y.d)[0];
+		if (partner) return planShot({ ...shot, framing: 'TWO-SHOT', subject: [who[0], partner.k] }, castAtStart);
 	}
 	const drift = Math.sign(wrapA(azAuthored - az)) || (random(`drift-${shot.id}`) < 0.5 ? -1 : 1);
 	return { who, az, drift, dist, V, camLift, fov };
@@ -224,7 +304,7 @@ export const directCamera = (
 		const back = plan.dist * (1.04 - 0.08 * t);
 		const ay = headY(A, plan.who[0]);
 		const by = headY(B, plan.who[1]);
-		const pos: V3 = [A.pose.x - ux * back + px * 0.8, ay + plan.camLift, A.pose.z - uz * back + pz * 0.8];
+		const pos: V3 = [A.pose.x - ux * back + px * 1.7, ay + plan.camLift, A.pose.z - uz * back + pz * 1.7];
 		return { pos, look: [B.pose.x, by - 0.2, B.pose.z], fov: plan.fov };
 	}
 	// Smoothed subject centre: now + 5 and 10 frames ago (clamped to the shot), no jitter on walks.

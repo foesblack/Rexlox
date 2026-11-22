@@ -95,9 +95,12 @@ export const SHOTS: ShotSpec[] = [
 		id: 'S05-09',
 		from: 'line:S05_R003-2',
 		framing: 'LOW',
-		cam: [16.2, 0.55, 3.0],
-		look: [17.4, 1.3, -0.6],
-		fov: 36,
+		// Revised after the test render: the old ground-level camera sat among the players and
+		// was filled by their bodies. Now a low-ish three-quarter from outside the group.
+		cam: [14.2, 1.3, 6.6],
+		look: [17.4, 1.2, -0.6],
+		fov: 32,
+		cam2: [14.6, 1.2, 6.0],
 		purpose: 'Sapu berbalik ke pemain',
 		action: 'Lampu sapu merah, badan berputar ke arah kamera/pemain',
 		audio: 'S05_R003',

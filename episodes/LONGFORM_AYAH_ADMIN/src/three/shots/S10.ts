@@ -60,7 +60,7 @@ export const SHOTS: ShotSpec[] = [
 		action: 'Balok rumah naik satu per satu; Budi, Sinta, Dani membantu',
 		audio: 'palu ×3',
 	},
-	{ id: 'S10-12', from: 'event:S10_build+32', framing: 'CLOSE', cam: [6.7, 3.0, -1.8], look: [6.0, 2.8, -4.5], fov: 30, purpose: 'Jendela biru dipasang Rexlox sendiri', action: 'Blok jendela biru masuk ke tempatnya', prop: 'blok jendela biru' },
+	{ id: 'S10-12', fixed: true, from: 'event:S10_build+32', framing: 'CLOSE', cam: [10.2, 3.4, 2.6], look: [6.0, 2.7, -4.5], fov: 26, cam2: [9.8, 3.3, 2.0], purpose: 'Jendela biru dipasang Rexlox sendiri', action: 'Blok jendela biru masuk ke tempatnya', prop: 'blok jendela biru' },
 	{ id: 'S10-13', from: 'event:S10_build+62', framing: 'WIDE', cam: [3.6, 3.8, 11.5], look: [4.0, 2.2, -4.5], fov: 40, purpose: 'Rumah jadi', action: 'Semua bersorak di depan rumah baru' },
 	{
 		id: 'S10-14',

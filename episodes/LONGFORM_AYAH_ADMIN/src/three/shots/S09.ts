@@ -167,7 +167,7 @@ export const SHOTS: ShotSpec[] = [
 		framing: 'POV',
 		cam: [24.5, 2.4, 0.5],
 		look: houseP,
-		fov: 13,
+		fov: 20,
 		purpose: 'Pandangan ke rumah (lensa panjang)',
 		action: 'Rumah kecil di ujung arena, jendela biru',
 	},
