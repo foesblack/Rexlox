@@ -111,9 +111,90 @@ export const Arena3D = ({ f, st }: { f: number; st: ArenaState }) => {
 			<House3D pos={[A.house.x, 0, A.house.z]} show={house} glowBlue={houseBlueGlow} />
 			<WaitingRoom3D pos={[A.waiting.x, A.waiting.y, A.waiting.z]} show={waiting} />
 			<GiantBridge3D pos={[A.bridge.x, 0, A.bridge.z]} grow={bridge} />
+			<ArenaDecor f={f} />
 		</group>
 	);
 };
+
+/**
+ * Background dressing for the arena (revision 22 Nov 2026): the first render's
+ * wide shots were mostly empty grass. Fences, bushes, flower patches, lamp
+ * posts and a row of distant block houses give every frame depth layers
+ * (foreground path · mid fences/bushes · far houses/hills). Everything stays
+ * behind z ≈ −6 or far to the sides, away from the action lane (z −3…3) and
+ * the chasm (x 19…22), so no geography changes.
+ */
+const DECOR_HOUSES: [number, number, string, string][] = [
+	[-44, -34, '#FF8A65', '#D7343F'],
+	[-30, -38, '#9ED8FF', '#2F4FC0'],
+	[12, -36, '#FFD43B', '#E0A800'],
+	[26, -40, '#C9B8FF', '#6A5BC8'],
+	[42, -34, '#8FE3A8', '#2E8B57'],
+	[58, -38, '#FFB3C7', '#D7343F'],
+];
+const BUSHES: [number, number, number][] = [
+	[-12, -7, 1.1], [-9, -8, 0.8], [-1, -7.5, 1.0], [4, -8, 1.2], [9.5, -7.4, 0.9], [14, -8.2, 1.1], [24, -7.2, 1.0], [29, -8, 1.3],
+	[-16, 6, 1.2], [-14, 8, 0.9], [30, 6.5, 1.1], [34, 8, 0.9],
+];
+const FLOWERS: [number, number][] = [
+	[-8, -6.2], [-4.5, -6.5], [2, -6.1], [6.5, -6.4], [12, -6.3], [16.5, -6.2], [24.5, -6.4], [28, -6.2],
+];
+const FLOWER_COLORS = ['#FF4B5C', '#FFD43B', '#FF8AC4', '#FFFFFF', '#9A8DF0'];
+
+const Fence = ({ x0, x1, z }: { x0: number; x1: number; z: number }) => {
+	const n = Math.max(1, Math.round((x1 - x0) / 1.2));
+	return (
+		<group>
+			{Array.from({ length: n + 1 }, (_, i) => (
+				<mesh key={i} castShadow position={[x0 + ((x1 - x0) * i) / n, 0.45, z]} geometry={rbox(0.16, 0.9, 0.16, 0.02)} material={mat('#FFFFFF', 0.6)} />
+			))}
+			{[0.35, 0.7].map((y) => (
+				<mesh key={y} castShadow position={[(x0 + x1) / 2, y, z]} geometry={rbox(x1 - x0, 0.1, 0.08, 0.01)} material={mat('#F4F1EA', 0.6)} />
+			))}
+		</group>
+	);
+};
+
+export const ArenaDecor = ({ f }: { f: number }) => (
+	<group>
+		{/* fences behind the action lane (gap over the chasm) */}
+		<Fence x0={-14} x1={18} z={-6.6} />
+		<Fence x0={23} x1={36} z={-6.6} />
+		{BUSHES.map(([x, z, k], i) => (
+			<group key={i} position={[x, 0, z]} scale={k}>
+				<mesh castShadow receiveShadow geometry={rbox(1.4, 0.9, 1.1, 0.25)} material={mat('#3FA046', 0.95)} position={[0, 0.45, 0]} />
+				<mesh castShadow geometry={rbox(0.9, 0.7, 0.9, 0.25)} material={mat('#56C25A', 0.95)} position={[0.45, 0.75, 0.1]} />
+			</group>
+		))}
+		{FLOWERS.map(([x, z], i) => (
+			<group key={i} position={[x, 0, z]}>
+				{[0, 1, 2, 3].map((j) => (
+					<group key={j} position={[(j - 1.5) * 0.35, 0, ((j * 7) % 3) * 0.2 - 0.2]} rotation={[0, 0, Math.sin(f / 30 + i + j) * 0.08]}>
+						<mesh geometry={rbox(0.05, 0.4, 0.05, 0.01)} material={mat('#3B8A2C')} position={[0, 0.2, 0]} />
+						<mesh geometry={rbox(0.2, 0.14, 0.2, 0.05)} material={mat(FLOWER_COLORS[(i + j) % FLOWER_COLORS.length], 0.6)} position={[0, 0.45, 0]} />
+					</group>
+				))}
+			</group>
+		))}
+		{/* lamp posts along the path */}
+		{[-6, 4, 14, 30].map((x) => (
+			<group key={x} position={[x, 0, -4.6]}>
+				<mesh castShadow geometry={rbox(0.14, 3.4, 0.14, 0.02)} material={mat('#4C5566')} position={[0, 1.7, 0]} />
+				<mesh geometry={rbox(0.5, 0.4, 0.5, 0.08)} material={LAMP_DAY} position={[0, 3.5, 0]} />
+			</group>
+		))}
+		{/* distant block houses (behind the hills' foot, in the haze) */}
+		{DECOR_HOUSES.map(([x, z, wall, roof], i) => (
+			<group key={i} position={[x, 0, z]}>
+				<mesh castShadow receiveShadow geometry={rbox(6, 4, 5, 0.06)} material={mat(wall, 0.85)} position={[0, 2, 0]} />
+				<mesh castShadow geometry={rbox(6.8, 0.8, 5.8, 0.1)} material={mat(roof, 0.8)} position={[0, 4.4, 0]} />
+				{[-1.6, 1.6].map((wx) => (
+					<mesh key={wx} geometry={rbox(1.1, 1.0, 0.05, 0.02)} material={mat('#BFE6FF', 0.3)} position={[wx, 2.4, 2.53]} />
+				))}
+			</group>
+		))}
+	</group>
+);
 
 /* ---------------- HOME ---------------- */
 

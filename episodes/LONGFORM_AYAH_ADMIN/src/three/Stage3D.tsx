@@ -8,6 +8,7 @@ import type { CastFrame, Member3D, Vec3 } from './performer';
 import { Rig3D } from './Rig3D';
 import { paintPanel, paintTablet, panelHeight, type PanelData, type TabletScreen } from './props3d';
 import type { Ref, ShotSpec, V3 } from './shotTypes';
+import { directCamera } from './director';
 
 /**
  * One 3D scene: ThreeCanvas (Remotion drives every frame; nothing depends on
@@ -42,9 +43,6 @@ const EASE = Easing.inOut(Easing.cubic);
 /** A prop the camera can frame along its facing (panel / tablet screen). */
 export type Anchor = { pos: V3; normal: V3; dist?: number };
 
-const wrapA = (x: number) => (Number.isFinite(x) ? x - Math.PI * 2 * Math.floor((x + Math.PI) / (Math.PI * 2)) : 0);
-const FACE_CAST = ['REXLOX', 'AYAH', 'IBU'];
-const FACE_CACHE = new Map<string, { who: string | null; facing: number; p0: { x: number; z: number } }>();
 
 /**
  * Current camera (position, look-at, fov) from the shot list; hard cuts between shots.
@@ -52,10 +50,9 @@ const FACE_CACHE = new Map<string, { who: string | null; facing: number; p0: { x
  * Shots are authored in world coordinates, then CORRECTED against the real
  * performance so the intent survives motion:
  *  - INSERT shots with `anchor` sit on the prop's actual screen normal (text readable);
- *  - CLOSE / MEDIUM 3/4 shots find their subject (main character nearest the
- *    authored look point) and keep the authored distance/height, but the camera
- *    angle is clamped to within ±50° of where that character's FACE points at the
- *    start of the shot — the face is always seen (no blank side of the head).
+ *  - CLOSE / MEDIUM 3/4 / TWO-SHOT / OTS shots are framed by the director
+ *    (director.ts): live subjects, standard sizes, authored side kept;
+ *  - other shots without their own move get one slow push-in.
  */
 export const cameraAt = (shots: ResolvedShot[], f: number, cast: Record<string, CastFrame>, castAtStart?: (fr: number) => Record<string, CastFrame>, anchors: Record<string, Anchor> = {}) => {
 	let cur = shots[0];
@@ -77,78 +74,16 @@ export const cameraAt = (shots: ResolvedShot[], f: number, cast: Record<string, 
 		const nl = Math.hypot(n[0], n[1], n[2]) || 1;
 		look = an.pos;
 		pos = [an.pos[0] + (n[0] / nl) * d, an.pos[1] + (n[1] / nl) * d + 0.04, an.pos[2] + (n[2] / nl) * d];
-	} else if ((cur.framing === 'CLOSE' || cur.framing === 'MEDIUM 3/4') && castAtStart && !cur.fixed) {
-		// Subject + its average face direction over the shot (cached per shot).
-		let info = FACE_CACHE.get(cur.id);
-		if (!info) {
-			const start = castAtStart(cur.s);
-			let who: string | null = null;
-			let best = 2.2;
-			for (const k of FACE_CAST) {
-				const c = start[k];
-				if (!c || c.visible <= 0) continue;
-				const dd = Math.hypot(c.pose.x - cur.look[0], c.pose.z - cur.look[2]);
-				if (dd < best) {
-					best = dd;
-					who = k;
-				}
-			}
-			let sx = 0;
-			let sz = 0;
-			if (who) {
-				const len = Math.max(1, cur.e - cur.s);
-				for (const q of [0, 0.3, 0.6, 0.95]) {
-					const c = q === 0 ? start[who] : castAtStart(cur.s + Math.floor(len * q))[who];
-					if (!c) continue;
-					const fa = c.pose.yaw + c.pose.twist + c.pose.headYaw;
-					sx += Math.sin(fa);
-					sz += Math.cos(fa);
-				}
-			}
-			info = { who, facing: Math.atan2(sx, sz), p0: who ? { x: start[who].pose.x, z: start[who].pose.z } : { x: 0, z: 0 } };
-			FACE_CACHE.set(cur.id, info);
-		}
-		if (info.who) {
-			const who = info.who;
-			const vx = pos[0] - look[0];
-			const vz = pos[2] - look[2];
-			const hd = Math.hypot(vx, vz);
-			const rel = wrapA(Math.atan2(vx, vz) - info.facing);
-			const lim = 0.52;
-			const clamped = Math.max(-lim, Math.min(lim, rel));
-			const p = cast[who] ? cast[who].pose : { x: info.p0.x, z: info.p0.z };
-			const lx = p.x + (look[0] - info.p0.x);
-			const lz = p.z + (look[2] - info.p0.z);
-			const target: V3 = [lx, look[1], lz];
-			// Avoid other characters between the camera and the face: try the authored side,
-			// the mirrored side, then a higher camera.
-			const blocked = (c: V3) => {
-				for (const [k, o] of Object.entries(cast)) {
-					if (k === who || o.visible <= 0) continue;
-					const pts: V3[] = [o.head, [o.head[0], o.head[1] + 0.5, o.head[2]], [o.pose.x, o.pose.y + 1.3, o.pose.z]];
-					for (const h0 of pts) {
-						const h: V3 = [h0[0], h0[1] + (k === 'AYAH' || k === 'REXLOX' || k === 'IBU' ? o.pose.hipY : 0), h0[2]];
-						const dx = target[0] - c[0];
-						const dy = target[1] - c[1];
-						const dz = target[2] - c[2];
-						const L2 = dx * dx + dy * dy + dz * dz;
-						const u = Math.max(0, Math.min(1, ((h[0] - c[0]) * dx + (h[1] - c[1]) * dy + (h[2] - c[2]) * dz) / L2));
-						if (u > 0.92) continue;
-						const qx = c[0] + dx * u - h[0];
-						const qy = c[1] + dy * u - h[1];
-						const qz = c[2] + dz * u - h[2];
-						if (qx * qx + qy * qy + qz * qz < 0.62 * 0.62) return true;
-					}
-				}
-				return false;
-			};
-			const at = (ang: number, dy: number, dist: number): V3 => [lx + Math.sin(ang) * dist, pos[1] + dy, lz + Math.cos(ang) * dist];
-			const cands: V3[] = [at(info.facing + clamped, 0, hd), at(info.facing - clamped, 0, hd), at(info.facing, 0, hd), at(info.facing + clamped * 0.5, 0.9, hd * 0.85), at(info.facing, 1.2, hd * 0.8)];
-			const authored: V3 = [pos[0] + (lx - look[0]), pos[1], pos[2] + (lz - look[2])];
-			cands.push(at(info.facing + clamped * 1.6, 0.3, hd), at(info.facing - clamped * 1.6, 0.3, hd), authored);
-			const high = at(info.facing, 1.7, hd * 1.15);
-			pos = cands.find((c) => !blocked(c)) ?? (blocked(high) ? at(info.facing + clamped, 2.6, hd * 1.4) : high);
-			look = target;
+	} else if (castAtStart) {
+		// Character shots: the director frames the live subjects (see director.ts).
+		const d = directCamera(cur, f, cast, castAtStart);
+		if (d) {
+			pos = d.pos;
+			look = d.look;
+		} else if (!cur.cam2 && !cur.look2 && !cur.fixed && cur.framing !== 'INSERT') {
+			// Authored shots without their own move still get one slow push-in (never a frozen frame).
+			const k = 0.07 * t;
+			pos = [pos[0] + (look[0] - pos[0]) * k, pos[1] + (look[1] - pos[1]) * k, pos[2] + (look[2] - pos[2]) * k];
 		}
 	}
 	const fov = cur.fov2 !== undefined ? (cur.fov ?? 35) + (cur.fov2 - (cur.fov ?? 35)) * t : cur.fov ?? 35;
@@ -160,15 +95,53 @@ export const cameraAt = (shots: ResolvedShot[], f: number, cast: Record<string, 
 	return { pos, look, fov, shot: cur };
 };
 
+const RAY = new THREE.Raycaster();
+const isCharacter = (o: THREE.Object3D | null): boolean => {
+	for (let p = o; p; p = p.parent) if (p.userData?.character || p.userData?.noCollide) return true;
+	return false;
+};
+
+/** Only big geometry counts (walls, sofa, house…): small hand props never push the camera around. */
+const isSetPiece = (m: THREE.Mesh) => {
+	const g = m.geometry;
+	if (!g) return false;
+	if (!g.boundingSphere) g.computeBoundingSphere();
+	const sc = m.getWorldScale(new THREE.Vector3());
+	return (g.boundingSphere?.radius ?? 0) * Math.max(sc.x, sc.y, sc.z) > 0.7;
+};
+
+/**
+ * Applies the camera. Spring arm: a ray from the look point toward the camera;
+ * if a set piece (wall, sofa, house, tree…) is in between, the camera moves in
+ * front of it, so it never sits inside geometry or shows a blank wall.
+ * Characters are ignored here (the director handles them per shot). Runs in a
+ * layout effect, i.e. after the scene is mounted and before @remotion/three advances.
+ */
 const CameraRig = ({ pos, look, fov }: { pos: Vec3; look: Vec3; fov: number }) => {
 	const camera = useThree((s) => s.camera) as THREE.PerspectiveCamera;
-	camera.position.set(pos[0], pos[1], pos[2]);
-	camera.fov = fov;
-	camera.near = 0.1;
-	camera.far = 400;
-	camera.aspect = W / H;
-	camera.lookAt(look[0], look[1], look[2]);
-	camera.updateProjectionMatrix();
+	const scene = useThree((s) => s.scene);
+	useLayoutEffect(() => {
+		let p = new THREE.Vector3(pos[0], pos[1], pos[2]);
+		const l = new THREE.Vector3(look[0], look[1], look[2]);
+		const dir = p.clone().sub(l);
+		const dist = dir.length();
+		if (dist > 0.8) {
+			dir.normalize();
+			scene.updateMatrixWorld(true);
+			RAY.set(l.clone().add(dir.clone().multiplyScalar(0.55)), dir);
+			RAY.near = 0;
+			RAY.far = dist - 0.55;
+			const hit = RAY.intersectObjects(scene.children, true).find((h) => !isCharacter(h.object) && (h.object as THREE.Mesh).isMesh && isSetPiece(h.object as THREE.Mesh));
+			if (hit) p = l.clone().add(dir.multiplyScalar(Math.max(0.9, hit.distance + 0.55 - 0.3)));
+		}
+		camera.position.copy(p);
+		camera.fov = fov;
+		camera.near = 0.2;
+		camera.far = 400;
+		camera.aspect = W / H;
+		camera.lookAt(l);
+		camera.updateProjectionMatrix();
+	});
 	return null;
 };
 
@@ -219,21 +192,30 @@ const ScreenInsert = ({ content, k }: { content: InsertContent; k: number }) => 
 
 export type LightPreset = 'arena' | 'home' | 'homeEvening' | 'emergency';
 
-const Lights = ({ preset, focus }: { preset: LightPreset; focus: Vec3 }) => {
-	const sun: Vec3 = preset.startsWith('home') ? [-6, 9, 7] : [-14, 22, 16];
-	const key = preset === 'homeEvening' ? '#FFD2A1' : preset.startsWith('home') ? '#FFF1DC' : '#FFF6E5';
-	const sky = preset.startsWith('home') ? '#FFF4E6' : '#BFE3FF';
-	const groundC = preset.startsWith('home') ? '#C99A6B' : '#7DC46A';
+/**
+ * Lighting (revision 22 Nov 2026, after the flat first render): a warm, lower
+ * sun with clear cast shadows does the modelling; the hemisphere/ambient fill
+ * is much weaker so forms read as 3D; a soft cool fill from the camera side
+ * keeps faces readable; a rim light separates characters from the background.
+ */
+const Lights = ({ preset, focus, camPos }: { preset: LightPreset; focus: Vec3; camPos: Vec3 }) => {
+	const home = preset.startsWith('home');
+	const sun: Vec3 = home ? [-5, 7, 6] : [-18, 15, 13];
+	const key = preset === 'homeEvening' ? '#FFC58A' : home ? '#FFE9CC' : '#FFE7C2';
+	const sky = home ? '#FFF1DE' : '#A9D8FF';
+	const groundC = home ? '#B98A5E' : '#6FB85C';
 	const tgt = new THREE.Object3D();
 	tgt.position.set(focus[0], 0, focus[2]);
+	const fx = focus[0] + (camPos[0] - focus[0]) * 0.6;
+	const fz = focus[2] + (camPos[2] - focus[2]) * 0.6;
 	return (
 		<>
-			<hemisphereLight args={[sky, groundC, preset.startsWith('home') ? 1.05 : 1.15]} />
-			<ambientLight intensity={0.18} />
+			<hemisphereLight args={[sky, groundC, home ? 0.6 : 0.65]} />
+			<ambientLight intensity={0.06} />
 			<primitive object={tgt} />
 			<directionalLight
 				position={[focus[0] + sun[0], sun[1], focus[2] + sun[2]]}
-				intensity={preset === 'emergency' ? 2.1 : preset.startsWith('home') ? 1.9 : 2.5}
+				intensity={preset === 'emergency' ? 2.4 : home ? 2.7 : 3.1}
 				color={key}
 				castShadow
 				target={tgt}
@@ -241,6 +223,7 @@ const Lights = ({ preset, focus }: { preset: LightPreset; focus: Vec3 }) => {
 				shadow-mapSize-height={4096}
 				shadow-bias={-0.0004}
 				shadow-normalBias={0.02}
+				shadow-radius={4}
 				shadow-camera-left={-16}
 				shadow-camera-right={16}
 				shadow-camera-top={16}
@@ -248,13 +231,33 @@ const Lights = ({ preset, focus }: { preset: LightPreset; focus: Vec3 }) => {
 				shadow-camera-near={1}
 				shadow-camera-far={90}
 			/>
-			{/* soft rim from behind to separate characters from the background */}
-			<directionalLight position={[focus[0] + 8, 7, focus[2] - 14]} intensity={preset.startsWith('home') ? 0.45 : 0.7} color={preset === 'emergency' ? '#FFB3B3' : '#E8F4FF'} />
+			{/* soft fill from the camera side (faces never go muddy) */}
+			<directionalLight position={[fx, focus[1] + 2.5, fz]} intensity={home ? 0.55 : 0.5} color="#DCEBFF" target={tgt} />
+			{/* rim from behind to separate characters from the background */}
+			<directionalLight position={[focus[0] + 8, 7, focus[2] - 14]} intensity={home ? 0.7 : 1.0} color={preset === 'emergency' ? '#FFB3B3' : '#FFF4E0'} target={tgt} />
 			{preset === 'emergency' ? <pointLight position={[focus[0], 6, focus[2] + 2]} color="#FF5A5A" intensity={14} distance={20} /> : null}
-			{preset.startsWith('home') ? <pointLight position={[0, 4.2, 1.5]} color="#FFD9A8" intensity={preset === 'homeEvening' ? 18 : 9} distance={14} /> : null}
+			{home ? <pointLight position={[0, 4.2, 1.5]} color="#FFD9A8" intensity={preset === 'homeEvening' ? 18 : 8} distance={14} /> : null}
 		</>
 	);
 };
+
+/** Sky dome with a vertical gradient (zenith → horizon) for the outdoor sets; ignored by the camera spring arm. */
+const SKY_GEO = new THREE.SphereGeometry(320, 32, 16);
+const skyMat = (top: string, horizon: string) =>
+	new THREE.ShaderMaterial({
+		side: THREE.BackSide,
+		depthWrite: false,
+		fog: false,
+		uniforms: { top: { value: new THREE.Color(top) }, horizon: { value: new THREE.Color(horizon) } },
+		vertexShader: 'varying vec3 vP; void main(){ vP = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
+		fragmentShader: 'uniform vec3 top; uniform vec3 horizon; varying vec3 vP; void main(){ float h = clamp(vP.y * 1.6, 0.0, 1.0); gl_FragColor = vec4(mix(horizon, top, pow(h, 0.7)), 1.0); }',
+	});
+const SKY_DAY = skyMat('#4FA6F0', '#D6EEFF');
+const SKY_RED = skyMat('#C24B5A', '#FFD0C8');
+
+const SkyDome = ({ center, emergency }: { center: Vec3; emergency: boolean }) => (
+	<mesh geometry={SKY_GEO} material={emergency ? SKY_RED : SKY_DAY} position={[center[0], 0, center[2]]} userData={{ noCollide: true }} renderOrder={-1} />
+);
 
 export const Stage3D = ({
 	members,
@@ -285,10 +288,16 @@ export const Stage3D = ({
 	const cam = cameraAt(shots, f, cast, castAtStart, camAnchors);
 	return (
 		<AbsoluteFill style={{ backgroundColor: background }}>
-			<ThreeCanvas width={W} height={H} shadows gl={{ antialias: true, preserveDrawingBuffer: true }} camera={{ fov: cam.fov, position: cam.pos }}>
+			<ThreeCanvas width={W} height={H} shadows="soft" gl={{ antialias: true, preserveDrawingBuffer: true }} camera={{ fov: cam.fov, position: cam.pos }}>
 				<color attach="background" args={[background]} />
 				<CameraRig pos={cam.pos} look={cam.look} fov={cam.fov} />
-				<Lights preset={light} focus={cam.look} />
+				<Lights preset={light} focus={cam.look} camPos={cam.pos} />
+				{light.startsWith('home') ? null : (
+					<>
+						<SkyDome center={cam.pos} emergency={light === 'emergency'} />
+						<fog attach="fog" args={[light === 'emergency' ? '#FFD0C8' : '#D6EEFF', 45, 170]} />
+					</>
+				)}
 				{children}
 				{members.map((m) => {
 					const c = cast[m.who];
@@ -297,6 +306,9 @@ export const Stage3D = ({
 				})}
 			</ThreeCanvas>
 			{cam.shot.anchor && inserts && inserts[cam.shot.anchor] ? <ScreenInsert content={inserts[cam.shot.anchor]} k={Math.min(1, (f - cam.shot.s + 1) / 5, (cam.shot.e - f) / 4)} /> : null}
+			{/* Cinematic grade: soft vignette + a touch of warmth (reference look) */}
+			<AbsoluteFill style={{ pointerEvents: 'none', background: 'radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 55%, rgba(20,14,30,0.28) 100%)' }} />
+			<AbsoluteFill style={{ pointerEvents: 'none', background: 'rgba(255,190,120,0.05)', mixBlendMode: 'soft-light' }} />
 			{overlay}
 		</AbsoluteFill>
 	);

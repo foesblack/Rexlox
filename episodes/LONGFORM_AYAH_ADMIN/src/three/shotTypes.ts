@@ -35,6 +35,11 @@ export type ShotSpec = {
 	prop?: string;
 	transition?: string;
 	audio?: string;
+	/**
+	 * Who the camera frames (main cast keys). Default: the main character(s)
+	 * nearest the authored look point at the start of the shot.
+	 */
+	subject?: string | string[];
 	/** Keep the authored camera exactly (no face-direction correction) — tight hand-composed spaces. */
 	fixed?: boolean;
 	/** Deliberate long hold (emotional beat) — allowed over 8 s. */

@@ -208,7 +208,7 @@ export const Rig3D = ({ spec, pose, face, visible = 1 }: { spec: CharacterSpec; 
 	const neckY = b.torsoH - 8 * U;
 	const goggles = spec.headAccessories?.find((a) => a.type === 'goggles');
 	return (
-		<group position={[p.x, p.y, p.z]} rotation={[0, p.yaw, 0]} scale={Math.min(1, visible)}>
+		<group position={[p.x, p.y, p.z]} rotation={[0, p.yaw, 0]} scale={Math.min(1, visible)} userData={{ character: true }}>
 			<group rotation={[p.rootPitch, 0, p.rootRoll]}>
 				{/* contact shadow blob (soft) */}
 				<mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.006, 0]} renderOrder={-1}>

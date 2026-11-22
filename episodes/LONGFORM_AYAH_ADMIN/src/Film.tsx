@@ -43,55 +43,63 @@ export const resolveAt = (ref: string): number => {
 	return Number(ref);
 };
 
-/** Longform captions: the active line, shown only while it is spoken; ≤ 2 lines of ~42 characters. */
+/**
+ * Longform captions (revision 22 Nov 2026, reference style): big 1–3 word
+ * chunks that follow the speech, instead of a whole sentence in two lines.
+ * Each spoken line is split into short chunks (break after punctuation, at
+ * most 3 words / ~16 letters), timed in proportion to their length between
+ * the line's speech start and end. Speaker colours stay (Ayah yellow, Ibu pink).
+ */
+type Chunk = { s: number; e: number; text: string; speaker: string };
+
+const chunkLine = (text: string): string[] => {
+	const words = text.split(/\s+/).filter(Boolean);
+	const out: string[][] = [];
+	let g: string[] = [];
+	for (const w of words) {
+		const len = [...g, w].join(' ').length;
+		if (g.length > 0 && (g.length === 3 || len > 16 || /[.!?,…]$/.test(g[g.length - 1]))) {
+			out.push(g);
+			g = [];
+		}
+		g.push(w);
+	}
+	if (g.length) out.push(g);
+	return out.map((x) => x.join(' '));
+};
+
+const CHUNKS: Chunk[] = TL.dialogues.flatMap((d) => {
+	const s0 = d.startFrame + Math.round((d.speechStartMs / 1000) * FPS);
+	const e0 = d.startFrame + Math.round((d.speechEndMs / 1000) * FPS) + 4;
+	const parts = chunkLine(d.text);
+	const weights = parts.map((p) => Math.max(5, p.length));
+	const total = weights.reduce((a, b) => a + b, 0);
+	let acc = 0;
+	return parts.map((text, i) => {
+		const s = Math.round(s0 + ((e0 - s0) * acc) / total);
+		acc += weights[i];
+		const e = i === parts.length - 1 ? e0 : Math.round(s0 + ((e0 - s0) * acc) / total);
+		return { s, e, text, speaker: d.speaker };
+	});
+});
+
 const Captions = () => {
 	const frame = useCurrentFrame();
-	const d = TL.dialogues.find((x) => {
-		const s = x.startFrame + Math.round((x.speechStartMs / 1000) * FPS);
-		const e = x.startFrame + Math.round((x.speechEndMs / 1000) * FPS) + 6;
-		return frame >= s && frame < e;
-	});
-	if (!d) return null;
-	const s = d.startFrame + Math.round((d.speechStartMs / 1000) * FPS);
-	const e = d.startFrame + Math.round((d.speechEndMs / 1000) * FPS) + 6;
-	const o = Math.min(interpolate(frame, [s, s + 4], [0, 1], { extrapolateRight: 'clamp' }), interpolate(frame, [e - 5, e], [1, 0], { extrapolateLeft: 'clamp' }));
-	// Split into at most two balanced lines.
-	const words = d.text.split(' ');
-	let lines = [d.text];
-	if (d.text.length > 42) {
-		let best = 1;
-		let bestDiff = 1e9;
-		for (let k = 1; k < words.length; k++) {
-			const a = words.slice(0, k).join(' ').length;
-			const b = words.slice(k).join(' ').length;
-			if (Math.abs(a - b) < bestDiff) {
-				bestDiff = Math.abs(a - b);
-				best = k;
-			}
-		}
-		lines = [words.slice(0, best).join(' '), words.slice(best).join(' ')];
-	}
-	const color = d.speaker === 'AYAH' ? '#FFD43B' : d.speaker === 'IBU' ? '#FF9EC8' : '#FFFFFF';
+	const c = CHUNKS.find((x) => frame >= x.s && frame < x.e);
+	if (!c) return null;
+	const k = frame - c.s;
+	// Small pop on each chunk (eased), no flicker between chunks of the same line.
+	const pop = interpolate(k, [0, 3, 6], [0.86, 1.06, 1], { extrapolateRight: 'clamp' });
+	const color = c.speaker === 'AYAH' ? '#FFD43B' : c.speaker === 'IBU' ? '#FF9EC8' : '#FFFFFF';
+	const size = Math.min(168, (W * 0.8) / Math.max(4, c.text.length * 0.55));
 	return (
-		<AbsoluteFill style={{ pointerEvents: 'none', opacity: o }}>
+		<AbsoluteFill style={{ pointerEvents: 'none' }}>
 			<svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{ position: 'absolute', inset: 0 }}>
-				{lines.map((t, i) => (
-					<text
-						key={i}
-						x={W / 2}
-						y={H - 150 - (lines.length - 1 - i) * 128}
-						textAnchor="middle"
-						fontFamily={CAPTION_FONT}
-						fontSize={108}
-						fill={color}
-						stroke="#0F121C"
-						strokeWidth={22}
-						strokeLinejoin="round"
-						paintOrder="stroke"
-					>
-						{t}
+				<g transform={`translate(${W / 2} ${H - 250}) scale(${pop})`}>
+					<text x={0} y={0} textAnchor="middle" fontFamily={CAPTION_FONT} fontSize={size} fill={color} stroke="#0F121C" strokeWidth={size * 0.2} strokeLinejoin="round" paintOrder="stroke">
+						{c.text}
 					</text>
-				))}
+				</g>
 			</svg>
 		</AbsoluteFill>
 	);
