@@ -1,12 +1,14 @@
 import { random } from 'remotion';
 import { e01 } from '../scenes/common';
+import { arenaColliders, panelCollider } from '../three/colliders';
+import { aabb } from '../three/kinematics';
 import * as M from '../three/motion';
 import type { Act, Member3D, PathKey } from '../three/performer';
 import { mat, rbox } from '../three/Rig3D';
 import { Book3D, BOOK, HoloPanel, type PanelData } from '../three/props3d';
 import { Arena3D } from '../three/sets3d';
 import { SHOTS } from '../three/shots/S03.ts';
-import { Scene3D, handsOf, inFront, panelAnchor, spec, still, useScene3D } from './common3d';
+import { Scene3D, handsOf, inFront, onRect, panelAnchor, spec, still, useScene3D } from './common3d';
 
 /**
  * S03 — PR SEBELUM MAIN (3D). /homework drops bars on the obby gate and rains
@@ -29,7 +31,7 @@ const climb = (t0: number, z: number, endX: number, endZ: number, endT: number):
 	COLS.forEach((c, i) => {
 		const t = t0 + 8 + 9 * i;
 		path.push([t, c.x, z, c.h]);
-		acts.push({ from: t - 9, to: t, clip: M.jumpOnce(0.28, 9), blendIn: 1, blendOut: 2 });
+		acts.push({ from: t - 9, to: t, clip: M.hopUp(0.28, 9), blendIn: 1, blendOut: 2 });
 	});
 	const tb = t0 + 8 + 9 * COLS.length;
 	path.push([tb + 6, 8.0, z, BEAM_TOP]);
@@ -118,7 +120,7 @@ export const S03 = () => {
 				{ from: R003.s, to: R003.e, clip: M.thinking },
 				{ from: R004.s, to: R004.s + 40, clip: M.callOver },
 				{ from: stackFrom, to: st.s - 22, clip: M.stackBooks(26) },
-				{ from: st.s - 20, to: st.s - 1, clip: M.testStep, blendIn: 3 },
+				{ from: st.s - 20, to: st.s - 1, clip: M.testStepUp(1.6), blendIn: 3 },
 				...rex.acts,
 				{ from: R005.s, to: R005.e, clip: M.explain('L') },
 				{ from: R006.s, to: R006.e, clip: M.point('L') },
@@ -203,6 +205,26 @@ export const S03 = () => {
 		<Scene3D
 			members={members}
 			shots={SHOTS}
+			checks={{
+				contacts: [
+					// Test step: right foot weighs on the first book column before the climb.
+					{ id: 'uji-anak-tangga', who: 'REXLOX', part: 'footR', frame: st.s - 20 + 13, target: onRect(COLS[0].x - 0.31, COLS[0].x + 0.31, -0.48, 0.48, COLS[0].h) },
+					// Every hop lands with the feet on the top of the next column.
+					...COLS.map((c, i) => ({ id: `mendarat-${i + 1}`, who: 'REXLOX', part: 'anyFoot' as const, frame: st.s + 8 + 9 * i, target: onRect(c.x - 0.31, c.x + 0.31, -0.48, 0.48, c.h) })),
+				],
+			}}
+			collide={(f, cast) => {
+				const sp = e01(f, stackFrom, stackTo);
+				const show = f < R001.e + 30 ? Math.min(1, (f + 1) / 6) : e01(f, A004.s + 10, A004.s + 20);
+				return [
+					...arenaColliders({ gateLocked: e01(f, hw.s + 8, hw.s + 30) }),
+					...COLS.map((c, i) => {
+						const h = Math.max(0.01, c.h * Math.min(1, Math.max(0, sp * COLS.length - i)));
+						return aabb(`stairs${i}`, c.x, h / 2, 0, 0.31, h / 2, 0.48);
+					}),
+					...(show > 0.05 && cast.AYAH ? [panelCollider(...inFront(cast.AYAH.pose, 0.45, 2.0, 1.05), cast.AYAH.pose.yaw - 0.4, 1.1)] : []),
+				];
+			}}
 			inserts={{ panel: { type: 'panel', data: panelData } }}
 			anchors={(cast) => ({ panel: panelAnchor(inFront(cast.AYAH.pose, 0.45, 2.0, 1.05), cast.AYAH.pose.yaw - 0.4) })}
 			light="arena"

@@ -68,7 +68,7 @@ export const SHOTS: ShotSpec[] = [
 		audio: 'S09_A001 + derit',
 	},
 	{
-		id: 'S09-06',
+		id: 'S09-06', exceptions: [{ rule: 'speaker', reason: 'insert beban/goyangan meja: suara Ayah off-screen' }, { rule: 'margin', reason: 'insert beban/goyangan meja: suara Ayah off-screen' }],
 		from: 'line:S09_A001+60',
 		framing: 'INSERT',
 		cam: [19.8, 1.0, 5.3],
@@ -130,7 +130,7 @@ export const SHOTS: ShotSpec[] = [
 		audio: 'S09_R003 + sapu',
 	},
 	{
-		id: 'S09-12', anchor: 'panel',
+		id: 'S09-12', exceptions: [{ rule: 'speaker', reason: 'insert UI terbaca saat kalimat: pembicara off-screen (voice-over); wajahnya terbaca di shot sebelum dan sesudah' }, { rule: 'margin', reason: 'insert UI terbaca saat kalimat: pembicara off-screen (voice-over); wajahnya terbaca di shot sebelum dan sesudah' }], anchor: 'panel',
 		from: 'line:S09_A003-2',
 		framing: 'OTS',
 		cam: [23.5, 2.6, 2.1],
@@ -162,7 +162,7 @@ export const SHOTS: ShotSpec[] = [
 		audio: 'S09_A004',
 	},
 	{
-		id: 'S09-15',
+		id: 'S09-15', exceptions: [{ rule: 'speaker', reason: 'POV ke rumah (lensa panjang): suara Ayah off-screen' }, { rule: 'margin', reason: 'POV ke rumah (lensa panjang): suara Ayah off-screen' }],
 		from: 'line:S09_A004+44',
 		framing: 'POV',
 		cam: [24.5, 2.4, 0.5],
@@ -200,7 +200,7 @@ export const SHOTS: ShotSpec[] = [
 		from: 'event:S09_reset',
 		framing: 'INSERT',
 		cam: [25.1, 2.45, 2.0],
-		look: [25.5, 1.85, 0.05],
+		look: [25.5, 1.15, 0.05],
 		fov: 28,
 		purpose: 'Tombol ditekan',
 		action: 'Tangan Ayah menekan tombol merah; countdown 3-2-1 dari konfirmasi',

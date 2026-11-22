@@ -92,7 +92,7 @@ export const SHOTS: ShotSpec[] = [
 		audio: 'S02_A004',
 	},
 	{
-		id: 'S02-09', anchor: 'tablet',
+		id: 'S02-09', exceptions: [{ rule: 'speaker', reason: 'insert UI terbaca saat kalimat: pembicara off-screen (voice-over); wajahnya terbaca di shot sebelum dan sesudah' }, { rule: 'margin', reason: 'insert UI terbaca saat kalimat: pembicara off-screen (voice-over); wajahnya terbaca di shot sebelum dan sesudah' }], anchor: 'tablet',
 		from: 'line:S02_A004+45',
 		framing: 'INSERT',
 		...tabletInsert,

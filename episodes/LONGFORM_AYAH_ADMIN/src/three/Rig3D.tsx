@@ -79,7 +79,7 @@ export const NEUTRAL: Pose3D = {
 	legROut: 0,
 };
 
-export type FaceInput = { state: FaceState; mouth: number; lookX: number; lookY: number };
+export type FaceInput = { state: FaceState; mouth: number; lookX: number; lookY: number; /** Brow lift 0..1 on stressed words. */ brow?: number };
 
 /* ---------------- shared resources ---------------- */
 
@@ -167,7 +167,7 @@ export const Rig3D = ({ spec, pose, face, visible = 1 }: { spec: CharacterSpec; 
 	const faceMat = useMemo(() => new THREE.MeshStandardMaterial({ map: fc.texture, roughness: 0.7, metalness: 0, transparent: false }), [fc]);
 
 	// Paint the face for this frame (deterministic: depends only on the inputs).
-	paintFace(fc, spec, resolveFace(face.state, poses), face.mouth, face.lookX, face.lookY);
+	paintFace(fc, spec, resolveFace(face.state, poses), face.mouth, face.lookX, face.lookY, face.brow ?? 0);
 
 	if (visible <= 0) return null;
 	const b = body;

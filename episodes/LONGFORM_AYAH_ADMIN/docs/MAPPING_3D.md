@@ -64,3 +64,11 @@ Hanya sisi depan torso yang punya detail master. Sisi lain memakai warna dasar (
 - NPC berbaju bebas di S10 (`src/npc/casual.ts`) tetap **NPC sementara**.
 
 Pemeriksaan visual identitas dari sudut tiga perempat, samping dan belakang **belum dilakukan**, karena Claude tidak menjalankan render. Lihat README untuk cara memeriksanya.
+
+## Revisi arahan produksi (22 Nov 2026)
+
+- **Kinematika murni** (`src/three/kinematics.ts`): hierarki yang sama dengan `Rig3D` menghasilkan kotak tiap bagian (kepala, rambut, torso, lengan, kaki), titik mata/mulut dari koordinat tekstur wajah, normal wajah, telapak tangan dan telapak kaki. Dipakai kamera, pemeriksa, dan penempatan prop (panel admin S01 melewati titik tangan pada frame kontak).
+- **Jongkok R6**: kaki R6 tidak punya lutut. Saat pinggul turun (`hipY` < 0) dan karakter diam, kedua kaki membuka secukupnya sehingga telapak tetap di permukaan; saat berjalan, turun kecil dari klip dibatasi −0,03 (gait yang memegang kaki). Klip jongkok/duduk (`duck`, `duckSlump`) mengatur kaki sendiri.
+- **Konvensi `headPitch`**: positif = wajah menunduk, negatif = mendongak (diverifikasi dengan FK).
+- **Meja raksasa** (`TABLE` 4,4 × 2,4, sisi bawah 2,82): muat dua karakter jongkok bahu-ke-bahu tanpa kepala menembus papan atau kaki meja. Collider memakai konstanta yang sama.
+- **Pos reset** jadi konsol setinggi tangan (tombol atas 1,05) agar tekan tombol adalah kontak tangan nyata.

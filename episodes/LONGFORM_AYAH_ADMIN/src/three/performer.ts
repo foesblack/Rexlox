@@ -93,6 +93,44 @@ export const distAt = (keys: PathKey[], f: number) => {
 	return arr[i] + (arr[i + 1] - arr[i]) * (f - keys[0][0] - i);
 };
 
+/** Walk segments of a path (between stops) as [startDist, endDist]. */
+const segCache = new WeakMap<PathKey[], [number, number][]>();
+const walkSegments = (keys: PathKey[]) => {
+	let segs = segCache.get(keys);
+	if (segs) return segs;
+	segs = [];
+	let cur: [number, number] | null = null;
+	for (let i = 0; i < keys.length - 1; i++) {
+		const a = keys[i];
+		const b = keys[i + 1];
+		const moves = Math.hypot(b[1] - a[1], b[2] - a[2]) > 0.01;
+		const d0 = distAt(keys, a[0]);
+		const d1 = distAt(keys, b[0]);
+		if (moves) {
+			if (!cur) cur = [d0, d1];
+			else cur[1] = d1;
+		} else if (cur) {
+			segs.push(cur);
+			cur = null;
+		}
+	}
+	if (cur) segs.push(cur);
+	segCache.set(keys, segs);
+	return segs;
+};
+
+/** Distance inside the current walk segment + the step length that fits it in whole steps. */
+export const stepping = (keys: PathKey[], f: number, natural: number) => {
+	const d = distAt(keys, f);
+	for (const [a, b] of walkSegments(keys)) {
+		if (d >= a - 1e-6 && d <= b + 1e-6) {
+			const n = Math.max(1, Math.round((b - a) / natural));
+			return { d: d - a, step: (b - a) / n };
+		}
+	}
+	return { d: 0, step: natural };
+};
+
 const speedAt = (keys: PathKey[], f: number) => {
 	const a = pathAt(keys, f - 1);
 	const b = pathAt(keys, f + 1);
@@ -224,6 +262,22 @@ export const evaluateCast = (members: Member3D[], lines: Line[], f: number, scen
 				yaw = a + wrap(b - a) * (span <= 14 ? t : tt);
 			} else yaw = a;
 		}
+		// After a walk the character keeps the direction it walked — unless a newer yaw key follows the walk.
+		{
+			let endF = -1e9;
+			let dir = 0;
+			for (let i = 0; i < m.path.length - 1; i++) {
+				const a = m.path[i];
+				const b = m.path[i + 1];
+				if (a[0] <= f && Math.hypot(b[1] - a[1], b[2] - a[2]) > 0.01) {
+					endF = b[0];
+					dir = Math.atan2(b[1] - a[1], b[2] - a[2]);
+				}
+			}
+			let keyF = -1e9;
+			for (const [k] of m.yaw ?? []) if (k <= f) keyF = k;
+			if (endF > keyF) yaw = dir;
+		}
 		// Moving without explicit yaw override in this span → face the travel direction (turns eased).
 		const moveDir = (() => {
 			const a = pathAt(m.path, f - 3);
@@ -231,10 +285,20 @@ export const evaluateCast = (members: Member3D[], lines: Line[], f: number, scen
 			return Math.hypot(b[0] - a[0], b[2] - a[2]) > 0.02 ? Math.atan2(b[0] - a[0], b[2] - a[2]) : null;
 		})();
 		const moveW = clamp(sp / 0.025, 0, 1);
-		if (moveDir !== null) yaw = yaw + wrap(moveDir - yaw) * (m.yaw?.length ? moveW * 0.85 : moveW);
+		// Walking: the body faces the direction of travel (steps go where the feet point → no sideways slip).
+		// It also turns BEFORE walking: 12 frames ahead it already faces the coming direction while still standing.
+		const here = pathAt(m.path, f);
+		const ahead = pathAt(m.path, f + 30);
+		const dAhead = Math.hypot(ahead[0] - here[0], ahead[2] - here[2]);
+		const behind = pathAt(m.path, f - 14);
+		const dBehind = Math.hypot(here[0] - behind[0], here[2] - behind[2]);
+		const travel = dAhead > 0.06 ? Math.atan2(ahead[0] - here[0], ahead[2] - here[2]) : dBehind > 0.06 ? Math.atan2(here[0] - behind[0], here[2] - behind[2]) : moveDir;
+		// …and keeps facing it for a moment after stopping; the turn back happens once standing still.
+		const turnW = Math.max(clamp(sp / 0.006, 0, 1), clamp(dAhead / 0.25, 0, 1), clamp(dBehind / 0.25, 0, 1));
+		if (travel !== null) yaw = yaw + wrap(travel - yaw) * turnW;
 
 		// Listener turn toward the speaker (partial, eased) when standing.
-		if (speaking && speaking.d.speaker !== m.who && base[speaking.d.speaker] && (m.listenTurn ?? true) && sp < 0.01) {
+		if (speaking && speaking.d.speaker !== m.who && base[speaking.d.speaker] && (m.listenTurn ?? true) && sp < 0.01 && turnW < 0.02) {
 			const target = base[speaking.d.speaker].pos;
 			const want = yawToward(pos, [target[0], target[2]]);
 			const k = EASE(clamp((f - speaking.s - 4) / 14, 0, 1)) * (1 - EASE(clamp((f - speaking.e + 6) / 14, 0, 1)));
@@ -253,7 +317,12 @@ export const evaluateCast = (members: Member3D[], lines: Line[], f: number, scen
 		// Locomotion.
 		const g = typeof m.gait === 'function' ? m.gait(f) : m.gait ?? 'walk';
 		if (g === 'crawl') blendInto(pose, M.crawl(distAt(m.path, f), B), 1);
-		else if (moveW > 0) blendInto(pose, M.gait(distAt(m.path, f), g, B), moveW);
+		// Locked-foot gait: always on once the character has walked (legs hold their last step when it stops).
+		else if (distAt(m.path, f) > 0) {
+			const natural = 2 * B.legVis * Math.sin(g === 'run' ? 0.6 : g === 'sneak' ? 0.3 : 0.42);
+			const st = stepping(m.path, f, natural);
+			blendInto(pose, M.gait(st.d, g, B, st.step), 1);
+		}
 
 		// Speaking gesture (one per line) + word accents — only if no action covers the line start.
 		const acts = m.acts ?? [];
@@ -278,44 +347,77 @@ export const evaluateCast = (members: Member3D[], lines: Line[], f: number, scen
 			blendInto(pose, a.clip(f - a.from, a.to - a.from, B), w);
 		}
 
-		// Look: explicit keys, else at the speaker; the speaker looks at the nearest other main character.
-		let target: Vec3 | null = null;
-		let lk: LookTarget = 'speaker';
-		if (m.look) for (const [k, v] of m.look) if (k <= f) lk = v;
-		if (Array.isArray(lk)) target = lk;
-		else if (typeof lk === 'string' && lk !== 'speaker' && base[lk]) target = base[lk].head;
-		else if (lk === 'speaker') {
-			if (speaking && speaking.d.speaker !== m.who && base[speaking.d.speaker]) target = base[speaking.d.speaker].head;
-			else if (speaking && speaking.d.speaker === m.who) {
-				const others = members.filter((o) => o.who !== m.who && ['REXLOX', 'AYAH', 'IBU'].includes(o.who) && (o.visible ? o.visible(f) > 0 : true));
+		// Look (production direction §3): EYES lead, the HEAD follows a few frames later, the TORSO last.
+		// Target per frame: explicit keys, else the speaker; the speaker looks at the nearest other main character.
+		const headOf = (who: string, fr: number): Vec3 | null => {
+			const o = members.find((x) => x.who === who);
+			if (!o) return null;
+			const ob = base[who].B;
+			const op = pathAt(o.path, fr);
+			return [op[0], op[1] + ob.height - ob.headH * 0.5, op[2]];
+		};
+		const targetAt = (fr: number): Vec3 | null => {
+			let lk: LookTarget = 'speaker';
+			if (m.look) for (const [k, v] of m.look) if (k <= fr) lk = v;
+			if (Array.isArray(lk)) return lk;
+			if (typeof lk === 'string' && lk !== 'speaker' && base[lk]) return headOf(lk, fr);
+			if (lk !== 'speaker') return null;
+			const sp = lines.find((l) => fr >= l.s && fr < l.e);
+			if (sp && sp.d.speaker !== m.who && base[sp.d.speaker]) return headOf(sp.d.speaker, fr);
+			if (sp && sp.d.speaker === m.who) {
+				const mine = pathAt(m.path, fr);
 				let best: Vec3 | null = null;
 				let bd = 1e9;
-				for (const o of others) {
-					const h = base[o.who].head;
-					const d = Math.hypot(h[0] - pos[0], h[2] - pos[2]);
+				for (const o of members) {
+					if (o.who === m.who || !['REXLOX', 'AYAH', 'IBU'].includes(o.who) || (o.visible && o.visible(fr) <= 0)) continue;
+					const h = headOf(o.who, fr);
+					if (!h) continue;
+					const d = Math.hypot(h[0] - mine[0], h[2] - mine[2]);
 					if (d < bd) {
 						bd = d;
 						best = h;
 					}
 				}
-				if (best && bd < 9) target = best;
+				return best && bd < 9 ? best : null;
 			}
-		}
+			return null;
+		};
+		const myHead: Vec3 = [pos[0], pos[1] + B.height - B.headH * 0.5 + pose.hipY, pos[2]];
+		const relAt = (fr: number) => {
+			const tg = targetAt(fr);
+			if (!tg) return { rel: 0, pitch: 0, has: false };
+			return {
+				rel: wrap(yawToward(myHead, [tg[0], tg[2]]) - pose.yaw - pose.twist),
+				pitch: Math.atan2(tg[1] - myHead[1], Math.max(0.3, Math.hypot(tg[0] - myHead[0], tg[2] - myHead[2]))),
+				has: true,
+			};
+		};
+		const avg = (frames: number[]) => {
+			let r = 0;
+			let pt = 0;
+			for (const fr of frames) {
+				const x = relAt(fr);
+				r += x.rel;
+				pt += x.pitch;
+			}
+			return { rel: r / frames.length, pitch: pt / frames.length };
+		};
 		let lookX = 0;
 		let lookY = 0;
-		if (target) {
-			const myHead: Vec3 = [pos[0], pos[1] + B.height - B.headH * 0.5 + pose.hipY, pos[2]];
-			const rel = wrap(yawToward(myHead, [target[0], target[2]]) - pose.yaw - pose.twist);
-			const dist = Math.hypot(target[0] - myHead[0], target[2] - myHead[2]);
-			const pitch = Math.atan2(target[1] - myHead[1], Math.max(0.3, dist));
-			// Staging cheat: the head turns at most ~35°, the eyes do the rest, so faces stay readable to camera.
-			const hy = clamp(rel, -0.45, 0.45);
-			const extra = rel - hy;
+		const now = relAt(f);
+		if (now.has || relAt(f - 8).has) {
+			const headLag = avg([f - 3, f - 5, f - 7, f - 9, f - 11]);
+			const torsoLag = avg([f - 8, f - 12, f - 16, f - 20]);
+			// Staging cheat: the head turns at most ~26°, the eyes do the rest, so faces stay readable to camera.
+			const hy = clamp(headLag.rel, -0.45, 0.45);
 			pose.headYaw += hy;
-			pose.twist += clamp(extra * 0.25 + hy * 0.1, -0.2, 0.2);
-			pose.headPitch += clamp(pitch, -0.6, 0.5) * 0.8;
-			lookX = clamp(-(rel - hy) * 1.4 - hy * 0.5, -1, 1);
-			lookY = clamp(-pitch * 0.6, -1, 1);
+			pose.twist += clamp((torsoLag.rel - clamp(torsoLag.rel, -0.45, 0.45)) * 0.25 + clamp(torsoLag.rel, -0.45, 0.45) * 0.1, -0.2, 0.2);
+			// headPitch > 0 = face down. The head covers part of the vertical angle (at most ~16° down, so the
+			// eyes stay readable to the camera), the pupils do the rest.
+			const hp = clamp(-headLag.pitch * 0.8, -0.4, 0.2);
+			pose.headPitch += hp;
+			lookX = clamp(-(now.rel - hy) * 1.4, -1, 1);
+			lookY = clamp(-(now.pitch + hp) * 1.6, -1, 1);
 		}
 
 		// Face: expression keys / auto from the script tags, with a blink at each change.
@@ -350,10 +452,18 @@ export const evaluateCast = (members: Member3D[], lines: Line[], f: number, scen
 			tb += 75 + Math.floor(hash(seed, ++i) * 80);
 		}
 
+		// R6 legs have no knees: a crouch (hips lowered) would push the soles into the surface. Each leg
+		// opens just enough (L forward, R back) that its sole stays on the surface it stands on.
+		if (pose.hipY < -0.015 && pose.hipY > -0.32 && g !== 'crawl' && sp < 0.004) {
+			const th = Math.acos(clamp(1 + pose.hipY / B.legVis, -1, 1));
+			if (Math.abs(pose.legLFwd) < th) pose.legLFwd = (pose.legLFwd < -0.001 ? -1 : 1) * th;
+			if (Math.abs(pose.legRFwd) < th) pose.legRFwd = (pose.legRFwd > 0.001 ? 1 : -1) * th;
+		} else if (g !== 'crawl' && sp >= 0.004 && pose.hipY < -0.03 && pose.hipY > -0.2) pose.hipY = -0.03; // walking: the gait owns the legs, no dip into the floor
+
 		const vis = m.visible ? m.visible(f) : 1;
 		out[m.who] = {
 			pose,
-			face: { state, mouth: mouthOpenAt(m.who, f + sceneStart), lookX, lookY },
+			face: { state, mouth: mouthOpenAt(m.who, f + sceneStart), lookX, lookY, brow: wordAccentAt(m.who, f + sceneStart) },
 			visible: vis,
 			head: base[m.who].head,
 		};

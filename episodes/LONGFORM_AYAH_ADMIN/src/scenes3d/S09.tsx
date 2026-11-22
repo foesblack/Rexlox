@@ -1,4 +1,5 @@
 import { e01, p01 } from '../scenes/common';
+import { arenaColliders, broomColliders, flippedTableColliders, panelCollider, tableColliders } from '../three/colliders';
 import { H, W } from '../engine';
 import * as M from '../three/motion';
 import { pathAt, type Member3D, type PathKey } from '../three/performer';
@@ -6,7 +7,7 @@ import { Book3D, Broom3D, HoloPanel, Table3D, TABLE, type PanelData } from '../t
 import { Arena3D } from '../three/sets3d';
 import { SHOTS } from '../three/shots/S09.ts';
 import { Countdown, ResetWave } from '../ui';
-import { Scene3D, panelAnchor, spec, useScene3D } from './common3d';
+import { Scene3D, panelAnchor, spec, useScene3D, onDisc, onRect } from './common3d';
 import { T1 } from './S05';
 import { BOOKPILE } from './S08';
 
@@ -72,7 +73,7 @@ export const S09 = () => {
 	];
 	const bp = (fr: number) => pathAt(broomKeys, Math.min(fr, waveAt));
 
-	const post: [number, number, number] = [25.5, 1.85, 0];
+	const post: [number, number, number] = [25.5, 1.05, 0];
 	const house: [number, number, number] = [-22, 2.5, -2.5];
 
 	const members: Member3D[] = [
@@ -92,7 +93,7 @@ export const S09 = () => {
 				[cross.e - 10, 22.3, 3.4, boardTop],
 				[cross.e, 22.9, 3.2],
 				[A002.e, 22.9, 3.2],
-				[A003.s - 20, 24.75, 0.45],
+				[A003.s - 20, 24.55, -0.75],
 			],
 			gait: (fr) => (fr >= A001.s && fr < cross.e ? 'crawl' : 'walk'),
 			yaw: [
@@ -185,7 +186,7 @@ export const S09 = () => {
 	const bq = bp(f - 2);
 	const byaw = Math.hypot(b[0] - bq[0], b[2] - bq[2]) > 0.004 ? Math.atan2(b[0] - bq[0], b[2] - bq[2]) : Math.PI / 2;
 	const panelData: PanelData = {
-			title: 'KONFIRMASI RESET',
+			phase: 'KONFIRMASI RESET · PEMILIK DI POS',
 			mode: 'confirm',
 			rows: [{ cmd: 'Batalkan seluruh' }, { cmd: 'perubahan admin?' }],
 			buttons: [
@@ -200,6 +201,28 @@ export const S09 = () => {
 		<Scene3D
 			members={members}
 			shots={SHOTS}
+			checks={{
+				contacts: [
+					// Table bridge: a hand is planted on the board while Ayah crawls across (palm centre ≈ 0.2 above the board).
+					...[cross.s + 8, Math.round((cross.s + cross.e) / 2), Math.round(cross.s + 0.62 * (cross.e - cross.s))].map((fr, i) => ({ id: `jembatan-tangan-${i + 1}`, who: 'AYAH', part: 'anyHand' as const, frame: fr, target: onRect(20.5 - TABLE.w / 2, 20.5 + TABLE.w / 2, T1.z - TABLE.d / 2, T1.z + TABLE.d / 2, boardTop + 0.2), tol: 0.12 })),
+					// Reset: Ayah's right hand on the red button of the post at the press frame.
+					{ id: 'reset-tombol', who: 'AYAH', part: 'handR', frame: pressHit, target: onDisc(post[0], post[2], 0.42, post[1] + 0.2), tol: 0.12 },
+				],
+				ui: [{ frame: pressHit, state: 'tombol RESET tertekan → hitung mundur', contact: 'reset-tombol' }],
+			}}
+			collide={(f) => {
+				const rst = e01(f, waveAt + 30, waveAt + 44);
+				const fl = e01(f, setup.s + 4, setup.e - 6);
+				const cx = x0 + (20.5 - x0) * e01(f, slideStart, slideEnd);
+				const show = e01(f, A003.s - 6, A003.s + 4) * (1 - e01(f, waveAt + 20, waveAt + 34));
+				const q = bp(f);
+				return [
+					...arenaColliders({ gateLocked: 1 - rst, waiting: 1 - rst, house: 1 - rst }),
+					...(rst < 1 ? (fl < 0.5 ? tableColliders('T1', cx, T1.z) : flippedTableColliders(cx, T1.z)) : []),
+					...(rst < 1 ? broomColliders(q[0], q[2]) : []),
+					...(show > 0.05 ? [panelCollider(25.4, 2.35, 1.1, -0.35, 1.7)] : []),
+				];
+			}}
 			inserts={{ panel: { type: 'panel', data: panelData } }}
 			anchors={() => ({ panel: panelAnchor([25.4, 2.35, 1.1], -0.35) })}
 			light="arena"

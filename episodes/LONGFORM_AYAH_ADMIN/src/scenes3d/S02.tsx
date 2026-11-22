@@ -1,4 +1,5 @@
 import { e01 } from '../scenes/common';
+import { homeColliders } from '../three/colliders';
 import * as M from '../three/motion';
 import type { Member3D } from '../three/performer';
 import { Tablet3D, type TabletScreen } from '../three/props3d';
@@ -127,6 +128,7 @@ export const S02 = () => {
 		<Scene3D
 			members={members}
 			shots={SHOTS}
+			collide={() => homeColliders()}
 			inserts={{ tablet: { type: 'tablet', screen } }}
 			anchors={(cast) => {
 				const holder = f < handover ? 'REXLOX' : 'AYAH';

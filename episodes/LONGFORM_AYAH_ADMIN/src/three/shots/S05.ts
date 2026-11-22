@@ -18,7 +18,7 @@ export const SHOTS: ShotSpec[] = [
 		listener: 'Rexlox curiga di samping',
 	},
 	{
-		id: 'S05-02', anchor: 'panel',
+		id: 'S05-02', exceptions: [{ rule: 'speaker', reason: 'insert UI terbaca saat kalimat: pembicara off-screen (voice-over); wajahnya terbaca di shot sebelum dan sesudah' }, { rule: 'margin', reason: 'insert UI terbaca saat kalimat: pembicara off-screen (voice-over); wajahnya terbaca di shot sebelum dan sesudah' }], anchor: 'panel',
 		from: 'line:S05_A001+20',
 		framing: 'INSERT',
 		cam: [17.85, 2.25, 2.4],
@@ -61,7 +61,7 @@ export const SHOTS: ShotSpec[] = [
 		audio: 'alert + sapu',
 	},
 	{
-		id: 'S05-06', anchor: 'panel',
+		id: 'S05-06', exceptions: [{ rule: 'speaker', reason: 'insert UI terbaca saat kalimat: pembicara off-screen (voice-over); wajahnya terbaca di shot sebelum dan sesudah' }, { rule: 'margin', reason: 'insert UI terbaca saat kalimat: pembicara off-screen (voice-over); wajahnya terbaca di shot sebelum dan sesudah' }], anchor: 'panel',
 		from: 'line:S05_R002-2',
 		framing: 'INSERT',
 		cam: [17.95, 2.25, 2.3],
@@ -171,7 +171,7 @@ export const SHOTS: ShotSpec[] = [
 		audio: 'S05_R005',
 	},
 	{
-		id: 'S05-16',
+		id: 'S05-16', exceptions: [{ rule: 'speaker', reason: 'insert akibat (gerbang terkunci): suara Rexlox off-screen' }, { rule: 'margin', reason: 'insert akibat (gerbang terkunci): suara Rexlox off-screen' }],
 		from: 'line:S05_R005+90',
 		framing: 'INSERT',
 		cam: [4.6, 7.8, -1.2],

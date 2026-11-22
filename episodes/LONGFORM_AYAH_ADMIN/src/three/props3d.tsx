@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 import * as THREE from 'three';
 import { mat, rbox } from './Rig3D';
+import { paintAdminUI, uiHeight, type UIData, type UIRow } from './adminUI';
 import type { Vec3 } from './performer';
 
 /**
@@ -34,7 +35,6 @@ const roofGeo = (r: number, h: number) => {
 };
 
 const LILITA = '"Lilita One", "Fredoka", sans-serif';
-const MONO = 'Consolas, "Courier New", monospace';
 const INK = '#0F121C';
 
 /* ---------------- canvas text helpers ---------------- */
@@ -86,135 +86,11 @@ const Sign = ({ lines, w, h, pos, rot = [0, 0, 0], bg, fg, border }: { lines: st
 
 /* ---------------- ADMIN panel (hologram in the world) ---------------- */
 
-export type PanelRow = { cmd: string; state?: 'on' | 'off' | 'warn' | 'queue' | 'locked'; note?: string };
-export type PanelData = {
-	title?: string;
-	rows: PanelRow[];
-	big?: string;
-	bigTone?: 'info' | 'danger' | 'ok';
-	buttons?: { label: string; tone: 'ok' | 'danger' | 'neutral' }[];
-	pick?: number;
-	press?: number;
-	queue?: number;
-	mode?: 'normal' | 'warning' | 'error' | 'confirm';
-	flash?: number;
-};
-
-const QUEUE = ['/clean stop', '/spawn meja', '/gate open', '/freeze', '/clean stop', '/gate lock', '/spawn meja', '/undo', '/freeze'];
-
-/** Paint the panel (same content/colours as the 2D AdminPanel) on a canvas. */
-/** Canvas height (px at 1280 wide) that fits the panel content. */
-export const panelHeight = (d: PanelData) => {
-	let y = 160;
-	for (const r of d.rows) y += r.note ? 126 : 100;
-	if (d.big) y += 140;
-	y += Math.min(9, Math.floor(d.queue ?? 0)) * 64;
-	if (d.buttons) y += 190;
-	return Math.max(420, Math.min(1280, y + 40));
-};
-
-export const paintPanel = (c: HTMLCanvasElement, d: PanelData) => {
-	const ctx = c.getContext('2d')!;
-	const w = c.width;
-	const h = c.height;
-	ctx.clearRect(0, 0, w, h);
-	const header = d.mode === 'error' ? '#E63946' : d.mode === 'warning' ? '#FF8A1E' : d.mode === 'confirm' ? '#2F4FC0' : '#1F9E4A';
-	ctx.fillStyle = 'rgba(16,22,36,0.92)';
-	ctx.beginPath();
-	ctx.roundRect(6, 6, w - 12, h - 12, 40);
-	ctx.fill();
-	ctx.lineWidth = 10;
-	ctx.strokeStyle = d.mode === 'error' ? '#FF6B6B' : '#7FDCD6';
-	ctx.stroke();
-	ctx.globalAlpha = d.mode === 'error' ? 0.65 + 0.35 * (d.flash ?? 1) : 1;
-	ctx.fillStyle = header;
-	ctx.beginPath();
-	ctx.roundRect(6, 6, w - 12, 120, [40, 40, 0, 0]);
-	ctx.fill();
-	ctx.globalAlpha = 1;
-	ctx.fillStyle = '#FFFFFF';
-	ctx.font = `64px ${LILITA}`;
-	ctx.textBaseline = 'middle';
-	ctx.fillText(d.title ?? 'PANEL ADMIN — 24 JAM', 50, 68);
-	let y = 160;
-	for (const r of d.rows) {
-		ctx.fillStyle = 'rgba(255,255,255,0.08)';
-		ctx.beginPath();
-		ctx.roundRect(30, y, w - 60, r.note ? 112 : 86, 18);
-		ctx.fill();
-		ctx.fillStyle = '#E6EDF7';
-		ctx.font = `bold 52px ${MONO}`;
-		ctx.fillText(r.cmd, 60, y + 44);
-		if (r.state) {
-			const col = r.state === 'on' ? '#5EEA6A' : r.state === 'off' ? '#FF4B5C' : r.state === 'warn' ? '#FFB347' : r.state === 'locked' ? '#9AA6B8' : '#7FDCD6';
-			ctx.fillStyle = col;
-			ctx.beginPath();
-			ctx.roundRect(w - 250, y + 14, 190, 60, 30);
-			ctx.fill();
-			ctx.fillStyle = INK;
-			ctx.font = `40px ${LILITA}`;
-			ctx.textAlign = 'center';
-			ctx.fillText(r.state === 'on' ? 'ON' : r.state === 'off' ? 'OFF' : r.state === 'warn' ? '!' : r.state === 'locked' ? 'KUNCI' : 'ANTRE', w - 155, y + 45);
-			ctx.textAlign = 'left';
-		}
-		if (r.note) {
-			ctx.fillStyle = '#9AA6B8';
-			ctx.font = `30px ${LILITA}`;
-			ctx.fillText(r.note, 60, y + 92);
-		}
-		y += r.note ? 126 : 100;
-	}
-	if (d.big) {
-		const col = d.bigTone === 'danger' ? '#FF4B5C' : d.bigTone === 'ok' ? '#5EEA6A' : '#FFD43B';
-		ctx.fillStyle = col;
-		ctx.globalAlpha = 0.18;
-		ctx.beginPath();
-		ctx.roundRect(30, y + 6, w - 60, 120, 22);
-		ctx.fill();
-		ctx.globalAlpha = 1;
-		ctx.fillStyle = col;
-		ctx.font = `60px ${LILITA}`;
-		ctx.textAlign = 'center';
-		ctx.fillText(d.big, w / 2, y + 68);
-		ctx.textAlign = 'left';
-		y += 140;
-	}
-	const q = Math.min(9, Math.floor(d.queue ?? 0));
-	for (let i = 0; i < q; i++) {
-		ctx.globalAlpha = Math.min(1, (d.queue ?? 0) - i);
-		ctx.fillStyle = '#E63946';
-		ctx.beginPath();
-		ctx.roundRect(30, y, w - 60, 56, 14);
-		ctx.fill();
-		ctx.fillStyle = '#FFFFFF';
-		ctx.font = `bold 38px ${MONO}`;
-		ctx.fillText(`${QUEUE[i]} — ANTRE`, 54, y + 30);
-		y += 64;
-	}
-	ctx.globalAlpha = 1;
-	if (d.buttons) {
-		const bw = (w - 60 - 30 * (d.buttons.length - 1)) / d.buttons.length;
-		d.buttons.forEach((b, i) => {
-			const col = b.tone === 'danger' ? '#E63946' : b.tone === 'ok' ? '#3FBF4F' : '#4C7BE8';
-			const x = 30 + i * (bw + 30);
-			const pr = d.pick === i ? (d.press ?? 0) : 0;
-			ctx.fillStyle = col;
-			ctx.beginPath();
-			ctx.roundRect(x + pr * 8, y + 20 + pr * 8, bw - pr * 16, 140 - pr * 16, 30);
-			ctx.fill();
-			if (d.pick === i) {
-				ctx.strokeStyle = '#FFD43B';
-				ctx.lineWidth = 12;
-				ctx.stroke();
-			}
-			ctx.fillStyle = '#FFFFFF';
-			ctx.font = `52px ${LILITA}`;
-			ctx.textAlign = 'center';
-			ctx.fillText(b.label, x + bw / 2, y + 92);
-			ctx.textAlign = 'left';
-		});
-	}
-};
+export type PanelRow = UIRow;
+export type PanelData = UIData;
+/** The REXLOX admin UI (adminUI.ts) — one painter for the world panel and the insert card. */
+export const paintPanel = paintAdminUI;
+export const panelHeight = uiHeight;
 
 /** Floating holographic ADMIN panel (world object, faces +Z rotated by yaw). Size in world units. */
 export const HoloPanel = ({ pos, yaw = 0, width = 2.4, data, show = 1 }: { pos: Vec3; yaw?: number; width?: number; data: PanelData; show?: number }) => {
@@ -370,7 +246,11 @@ export const Book3D = ({ pos, yaw = 0, color = 0, tilt = 0 }: { pos: Vec3; yaw?:
 );
 
 /** School table (big, Roblox scale). pos = floor center. Characters fit under it. */
-export const TABLE = { w: 3.8, d: 2.0, h: 2.3, top: 0.18, leg: 0.18 };
+/**
+ * Giant Roblox table, sized for two ducking R6 characters underneath (S05):
+ * underside 2.82 (ducked hair tops ≤ 2.2, tilted heads included), legs 4.0 × 2.0 apart.
+ */
+export const TABLE = { w: 4.4, d: 2.4, h: 3.0, top: 0.18, leg: 0.18 };
 export const Table3D = ({ pos, yaw = 0, roll = 0, pitch = 0 }: { pos: Vec3; yaw?: number; roll?: number; pitch?: number }) => (
 	<group position={pos} rotation={[pitch, yaw, roll]}>
 		<mesh castShadow receiveShadow geometry={rbox(TABLE.w, TABLE.top, TABLE.d, 0.04)} material={mat('#C98A4B', 0.8)} position={[0, TABLE.h - TABLE.top / 2, 0]} />
@@ -454,14 +334,15 @@ export const Gate3D = ({ pos, locked }: { pos: Vec3; locked: number }) => (
 /** Admin post with the physical RESET button. */
 export const ResetPost3D = ({ pos, glow, press, t }: { pos: Vec3; glow: number; press: number; t: number }) => (
 	<group position={pos}>
-		<mesh castShadow receiveShadow geometry={rbox(1.3, 1.6, 1.3, 0.08)} material={mat('#6E7888', 0.6)} position={[0, 0.8, 0]} />
-		<mesh castShadow geometry={rbox(1.5, 0.2, 1.5, 0.06)} material={mat('#9AA6B8', 0.6)} position={[0, 1.7, 0]} />
-		<mesh castShadow position={[0, 1.83 - press * 0.1, 0]} material={emissiveMat('#E63946', '#FF2030', 0.35 * glow * (0.7 + 0.3 * Math.sin(t / 8)))}>
-			<cylinderGeometry args={[0.42, 0.48, 0.28, 32]} />
+		{/* console at hand height (production direction: the press is a real hand contact, button top 1.05) */}
+		<mesh castShadow receiveShadow geometry={rbox(1.3, 0.8, 1.3, 0.08)} material={mat('#6E7888', 0.6)} position={[0, 0.4, 0]} />
+		<mesh castShadow geometry={rbox(1.5, 0.2, 1.5, 0.06)} material={mat('#9AA6B8', 0.6)} position={[0, 0.9, 0]} />
+		<mesh castShadow position={[0, 0.98 - press * 0.08, 0]} material={emissiveMat('#E63946', '#FF2030', 0.35 * glow * (0.7 + 0.3 * Math.sin(t / 8)))}>
+			<cylinderGeometry args={[0.42, 0.48, 0.14, 32]} />
 		</mesh>
-		<mesh castShadow geometry={rbox(0.12, 1.3, 0.12, 0.02)} material={mat('#4C5566')} position={[0, 2.35, -0.55]} />
-		<Sign lines={['RESET SESI']} w={2.0} h={0.55} pos={[0, 3.1, -0.55]} bg="#2B2238" fg="#FFD43B" />
-		{glow > 0 ? <pointLight position={[0, 2.4, 0.4]} color="#FF4B5C" intensity={6 * glow} distance={6} /> : null}
+		<mesh castShadow geometry={rbox(0.12, 1.5, 0.12, 0.02)} material={mat('#4C5566')} position={[0, 1.75, -0.55]} />
+		<Sign lines={['RESET SESI']} w={2.0} h={0.55} pos={[0, 2.6, -0.55]} bg="#2B2238" fg="#FFD43B" />
+		{glow > 0 ? <pointLight position={[0, 1.6, 0.4]} color="#FF4B5C" intensity={6 * glow} distance={6} /> : null}
 	</group>
 );
 

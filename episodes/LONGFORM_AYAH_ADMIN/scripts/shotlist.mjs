@@ -45,6 +45,10 @@ const fmt = (fr) => {
 };
 const v3 = (v) => (v ? `(${v.map((n) => Number(n).toFixed(1)).join(', ')})` : '');
 
+// Final-camera plans from the numeric checker (same camera code as the composition), when it has run.
+const repFile = path.join(EP, 'out', 'framing-report.json');
+const rep = fs.existsSync(repFile) ? JSON.parse(fs.readFileSync(repFile, 'utf8')) : [];
+const cell = (v) => (v === undefined || v === null || v === '' ? '' : String(v).replace(/\|/g, '/'));
 let md = `# Shot list — LONGFORM AYAH ADMIN (revisi 3D)\n\nDibuat otomatis oleh \`node scripts/shotlist.mjs\` dari data kamera yang sama yang dipakai composition (\`src/three/shots/Sxx.ts\`) dan production timeline. Frame relatif adegan; waktu global dalam kurung. Kamera: posisi → target, lensa = FOV vertikal (°). **Tidak ada shot otomatis**: setiap shot disutradarai manual.\n\n`;
 let total = 0;
 for (const scene of tl.scenes) {
@@ -91,6 +95,18 @@ for (const scene of tl.scenes) {
 	for (const r of rows) {
 		const cam = `${r.track ? `ikut ${r.track}: ` : ''}${v3(r.cam)}${r.cam2 ? `→${v3(r.cam2)}` : ''} → ${v3(r.look)}${r.look2 ? `→${v3(r.look2)}` : ''} (${r.fov ?? 35}°${r.fov2 ? `→${r.fov2}°` : ''})${r.shake ? ' guncang' : ''}`;
 		md += `| ${r.id} | ${r.s}–${r.e} (${fmt(scene.start + r.s)}) | ${((r.e - r.s) / FPS).toFixed(1)} s${r.hold ? ' hold' : ''} | ${r.framing} | ${cam} | ${r.purpose} | ${r.action} | ${r.listener ?? ''} | ${r.prop ?? ''} | ${r.transition ?? ''} | ${r.audio ?? ''} |\n`;
+	}
+	md += '\n';
+	// Per-shot production notes (direction §2): gaze target, prop contact, NPC business, UI state, cut reason,
+	// the FINAL camera the composition uses (director plan / repaired hand-written camera) and written exceptions.
+	const sr = rep.find((x) => x.scene === scene.id);
+	md += `**Catatan per shot** (kamera final dari \`check-framing\`${sr ? '' : ' — belum dijalankan'}):\n\n| Shot | Pandangan | Kontak prop | NPC | State UI | Alasan cut | Kamera final | Pengecualian |\n|---|---|---|---|---|---|---|---|\n`;
+	for (const r of rows) {
+		const plan = sr?.plans?.find((x) => x.shot === r.id);
+		const finalCam = r.anchor ? `jangkar ${r.anchor}` : plan ? `${plan.note}${plan.clean ? '' : ' (belum bersih)'}` : 'tertulis';
+		const ots = r.ots ? `; OTS bahu ${r.ots.shoulder} → wajah ${r.ots.face}` : '';
+		const ex = (r.exceptions ?? []).filter((x) => x.rule === 'speaker').map((x) => x.reason).join('; ');
+		md += `| ${r.id} | ${cell(r.gaze)} | ${cell(r.contact)} | ${cell(r.npc)} | ${cell(r.ui)} | ${cell(r.cut)} | ${cell(finalCam + ots)} | ${cell(ex)} |\n`;
 	}
 	md += '\n';
 }

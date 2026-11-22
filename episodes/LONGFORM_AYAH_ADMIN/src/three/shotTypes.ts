@@ -40,6 +40,16 @@ export type ShotSpec = {
 	 * nearest the authored look point at the start of the shot.
 	 */
 	subject?: string | string[];
+	/** OTS roles: whose shoulder is in the foreground, whose face is framed. */
+	ots?: { shoulder: string; face: string };
+	/** Explicit, written exceptions to the framing rules (rule = clearance | speaker | margin | ots | ui | ui-label), optional frame range. */
+	exceptions?: { rule: string; from?: Ref; to?: Ref; reason: string }[];
+	/** Production notes per shot (shot list): gaze targets, prop contact, NPC response, reason for the cut, UI state, cue. */
+	gaze?: string;
+	contact?: string;
+	npc?: string;
+	cut?: string;
+	ui?: string;
 	/** Keep the authored camera exactly (no face-direction correction) — tight hand-composed spaces. */
 	fixed?: boolean;
 	/** Deliberate long hold (emotional beat) — allowed over 8 s. */

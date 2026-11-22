@@ -29,7 +29,7 @@ export const SHOTS: ShotSpec[] = [
 		action: 'Rexlox menatap kakinya',
 	},
 	{
-		id: 'S04-03',
+		id: 'S04-03', exceptions: [{ rule: 'speaker', reason: 'POV Rexlox: kamera = mata Rexlox, wajahnya sengaja tidak terlihat' }, { rule: 'margin', reason: 'POV Rexlox: kamera = mata Rexlox, wajahnya sengaja tidak terlihat' }],
 		from: 'line:S04_R001-2',
 		framing: 'POV',
 		cam: [16.4, 2.5, 1.9],
@@ -90,7 +90,7 @@ export const SHOTS: ShotSpec[] = [
 		audio: 'S04_R004',
 	},
 	{
-		id: 'S04-09', anchor: 'panel',
+		id: 'S04-09', exceptions: [{ rule: 'speaker', reason: 'insert kontak: jari menekan UNDO (sisipan ≤ 1 dtk), suara Rexlox off-screen' }, { rule: 'margin', reason: 'insert kontak: jari menekan UNDO (sisipan ≤ 1 dtk), suara Rexlox off-screen' }], anchor: 'panel',
 		from: 'lineEnd:S04_R004-16',
 		framing: 'INSERT',
 		cam: [17.3, 2.3, 2.1],
@@ -139,7 +139,7 @@ export const SHOTS: ShotSpec[] = [
 		audio: 'S04_A004',
 	},
 	{
-		id: 'S04-14',
+		id: 'S04-14', exceptions: [{ rule: 'speaker', reason: 'insert set (teras/kursi/koran): suara Ayah off-screen' }, { rule: 'margin', reason: 'insert set (teras/kursi/koran): suara Ayah off-screen' }],
 		from: 'line:S04_A004+50',
 		framing: 'INSERT',
 		cam: [-23.9, 1.9, 4.6],
@@ -160,7 +160,7 @@ export const SHOTS: ShotSpec[] = [
 		audio: 'S04_R006',
 	},
 	{
-		id: 'S04-16',
+		id: 'S04-16', exceptions: [{ rule: 'speaker', reason: 'insert set (jendela kamar): suara Ayah off-screen' }, { rule: 'margin', reason: 'insert set (jendela kamar): suara Ayah off-screen' }],
 		from: 'line:S04_A005-2',
 		framing: 'INSERT',
 		cam: [-18.3, 2.55, 3.6],

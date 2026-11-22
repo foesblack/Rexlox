@@ -1,4 +1,5 @@
 import { e01 } from '../scenes/common';
+import { arenaColliders, broomColliders, panelCollider, tableColliders } from '../three/colliders';
 import * as M from '../three/motion';
 import type { Clip } from '../three/motion';
 import type { Member3D } from '../three/performer';
@@ -102,7 +103,7 @@ export const S06 = () => {
 	const bz = 7.2 + Math.cos((f - 40) / 70) * 1.2;
 	const byaw = Math.cos((f - 40) / 110) >= 0 ? Math.PI / 2 : -Math.PI / 2;
 	const panelData: PanelData = {
-			title: emergency > 0.5 ? 'MODE DARURAT' : 'PANEL ADMIN — 24 JAM',
+			phase: emergency > 0.5 ? 'MODE DARURAT · KONTROL DIKUNCI' : undefined,
 			mode: emergency > 0.5 ? 'error' : f >= A001.s + 20 ? 'warning' : 'normal',
 			flash: Math.abs(Math.sin(f / 8)),
 			rows: showButtons
@@ -127,6 +128,12 @@ export const S06 = () => {
 		<Scene3D
 			members={members}
 			shots={SHOTS}
+			collide={(f, cast) => [
+				...arenaColliders({ gateLocked: 1, waiting: 1 }),
+				...tableColliders('T1', T1.x, T1.z),
+				...broomColliders(14.6 + Math.sin((f - 40) / 110) * 6.5, 7.2 + Math.cos((f - 40) / 70) * 1.2),
+				...(cast.AYAH ? [panelCollider(...inFront(cast.AYAH.pose, 0.55, 1.05, 0.95), cast.AYAH.pose.yaw - 0.3, 0.8)] : []),
+			]}
 			inserts={{ panel: { type: 'panel', data: panelData } }}
 			anchors={(cast) => ({ panel: panelAnchor(inFront(cast.AYAH.pose, 0.55, 1.05, 0.95), cast.AYAH.pose.yaw - 0.3) })}
 			light={emergency > 0.5 ? 'emergency' : 'arena'}

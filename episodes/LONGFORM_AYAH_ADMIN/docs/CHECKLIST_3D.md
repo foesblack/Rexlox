@@ -33,3 +33,15 @@ Satu-satunya perilaku otomatis yang tersisa: gestur bicara (satu gestur per kali
 - **Teknis render:**
   - Pencahayaan, bayangan dan performa WebGL 4K belum diukur.
   - Kecepatan render tergantung GPU.
+
+## Pemeriksaan numerik arahan produksi (tanpa render)
+
+Jalankan `node scripts/check-framing.mjs` (semua adegan, ±10 menit) atau `node scripts/check-framing.mjs S01 S05`. Hasil: `docs/FRAMING_REPORT.md` + `out/framing-report.json`. Yang diuji pada **setiap frame**, dengan kamera final (director → clearance → spring arm → shake), termasuk OTS dan kamera tertulis:
+
+- mata + mulut pembicara terlihat dan menghadap lensa; margin wajah 5 % samping / 6 % atas; tidak di bawah caption;
+- clearance kamera ≥ 0,25 lebar kepala; bahu OTS ≤ 20 % di tepi bingkai (uji: rambut Rexlox menutup Ayah = ditolak, bahu bersih di tepi = diterima);
+- panel UI tidak masuk slot caption; insert UI layar penuh selalu di atas pita caption; label ≥ 24 px @1080p; kontras teks ≥ 4,5 : 1;
+- kontak tangan/kaki ↔ prop pada frame dampak (S01 toggle ×3, S03 uji anak tangga + 8 pendaratan, S05 panel darurat, S09 jembatan meja ×3 + tombol reset, S10 tangan di bahu) dan state UI ±1 frame dari kontak;
+- slip kaki saat menapak, kaki di bawah permukaan, tumpang-tindih geometri (info).
+
+Urutan perbaikan otomatis kamera: kamera tertulis → geser sisi sumbu yang sama → naik → lebar → rendah (di bawah meja) → OTS dengan karakter di depan sebagai bahu → medium tiga perempat pembicara. Shot yang tetap gagal tercatat di laporan dengan shot, frame, penghalang, dan nilai terburuk.

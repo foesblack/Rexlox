@@ -1,11 +1,12 @@
 import { e01 } from '../scenes/common';
+import { arenaColliders, homeColliders } from '../three/colliders';
 import * as M from '../three/motion';
 import type { Member3D } from '../three/performer';
 import { mat, rbox } from '../three/Rig3D';
 import { BuildHouse3D, signTexture } from '../three/props3d';
 import { Arena3D, Home3D, HOME } from '../three/sets3d';
 import { SHOTS } from '../three/shots/S10.ts';
-import { handsOf, Scene3D, showFrom, spec, still, useScene3D } from './common3d';
+import { handsOf, onPartTop, Scene3D, showFrom, spec, still, useScene3D } from './common3d';
 
 /**
  * S10 — MAIN BERSAMA (3D). After the reset the set visibly changes back and
@@ -60,8 +61,8 @@ export const S10 = () => {
 				[0, 24.75, 0.45],
 				[jumpA, 23.0, 0.0],
 				[jumpA + 8, 23.0, 0.0],
-				[jumpA + 36, 17.9, -0.4],
-				[R004.s + 30, 17.9, -0.4],
+				[jumpA + 36, 16.85, -1.2],
+				[R004.s + 30, 16.85, -1.2],
 				[A004.s - 10, BUILD.x - 2.4, BUILD.z + 2.1],
 			],
 			yaw: [
@@ -71,7 +72,7 @@ export const S10 = () => {
 			],
 			look: [
 				[0, 'REXLOX'],
-				[A001.s, [17.9 + 0.5, 2.1, 0.1]],
+				[A001.s, [16.85 + 0.5, 2.1, -0.7]],
 				[R002.s, 'REXLOX'],
 				[A004.s, [BUILD.x - 2.2, 0.8, BUILD.z + 0.6]],
 			],
@@ -79,7 +80,7 @@ export const S10 = () => {
 				{ from: jumpA + 6, to: jumpA + 40, clip: M.jumpOnce(1.6, 32), blendIn: 2 },
 				{ from: A001.s, to: A001.s + 60, clip: M.reachLow },
 				{ from: A002.s, to: A002.e, clip: M.slump },
-				{ from: A003.s + 20, to: A003.e, clip: M.handOnShoulder('L') },
+				{ from: A003.s + 20, to: A003.e, clip: M.handOnShoulder('L', 1.95) },
 				{ from: A004.s, to: home, clip: M.build(20) },
 			],
 			seed: 13,
@@ -203,6 +204,8 @@ export const S10 = () => {
 		<Scene3D
 			members={inGame ? game : homeCast}
 			shots={SHOTS}
+			checks={{ contacts: inGame ? [{ id: 'tangan-di-bahu', who: 'AYAH', part: 'handL', frame: A003.s + 40, target: onPartTop('REXLOX', 'torso'), tol: 0.12 }] : [] }}
+			collide={(f) => (f < bd.e ? arenaColliders({ gateLocked: 0, house: 0 }) : homeColliders())}
 			light={inGame ? 'arena' : 'homeEvening'}
 			background={inGame ? '#8FD0FF' : '#FBE7C1'}
 			world={(cast) => {

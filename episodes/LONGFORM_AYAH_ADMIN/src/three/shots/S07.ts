@@ -54,7 +54,7 @@ export const SHOTS: ShotSpec[] = [
 		audio: 'S07_A001 (musik emosional masuk pelan)',
 	},
 	{
-		id: 'S07-06',
+		id: 'S07-06', exceptions: [{ rule: 'speaker', reason: 'insert koran: suara Ayah off-screen' }, { rule: 'margin', reason: 'insert koran: suara Ayah off-screen' }],
 		from: 'line:S07_A001+40',
 		framing: 'INSERT',
 		cam: [-23.9, 1.75, 2.8],
@@ -68,7 +68,7 @@ export const SHOTS: ShotSpec[] = [
 	{ id: 'S07-07', from: 'line:S07_R001-2', framing: 'MEDIUM 3/4', ...rexRev, purpose: 'Rexlox lembut menjelaskan', action: 'Rexlox menatap Ayah', audio: 'S07_R001' },
 	{ id: 'S07-08', from: 'line:S07_A002-2', framing: 'MEDIUM 3/4', ...q34(-20.6, 2.5, Math.PI - 0.3, 1, 3.4, 2.25, 2.1), purpose: 'Ayah berjalan ke jendela kamar', action: 'Ayah berhenti di bawah jendela biru', audio: 'S07_A002' },
 	{
-		id: 'S07-09',
+		id: 'S07-09', exceptions: [{ rule: 'speaker', reason: 'insert jendela (dolly): suara Ayah off-screen' }, { rule: 'margin', reason: 'insert jendela (dolly): suara Ayah off-screen' }],
 		from: 'line:S07_A002+40',
 		framing: 'INSERT',
 		cam: [-18.6, 2.5, 3.2],

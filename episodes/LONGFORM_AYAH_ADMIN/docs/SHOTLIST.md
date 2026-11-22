@@ -8,14 +8,27 @@ Rentang global 0:00.0–0:20.7 (620 frame). 8 shot.
 
 | Shot | Frame | Durasi | Framing | Kamera → target (lensa) | Tujuan | Aksi utama | Pendengar | Prop | Transisi | Audio |
 |---|---|---|---|---|---|---|---|---|---|---|
-| S01-01 | 0–18 (0:00.0) | 0.6 s | INSERT | (2.5, 2.3, 2.5)→(2.3, 2.3, 2.3) → (1.4, 2.1, 0.5) (32°) | Buka dari dampak: perintah admin ditekan | Tangan Ayah menekan /seragam semua di panel; baris berubah ON |  | panel holo ADMIN | cut on press | bel sekolah + notif panel |
-| S01-02 | 18–107 (0:00.6) | 3.0 s | MEDIUM 3/4 | (2.5, 2.0, 3.9)→(2.7, 2.0, 3.7) → (4.5, 1.9, 1.2)→(4.5, 1.9, 1.2) (30°) | Wajah Rexlox dalam 1 detik pertama; reaksi kaget | Rexlox tersentak, menoleh ke NPC berseragam di sebelahnya | Budi menunduk melihat seragamnya |  |  | S01_R001 |
-| S01-03 | 107–138 (0:03.6) | 1.0 s | WIDE | (1.5, 7.5, 17.0)→(0.0, 6.7, 15.5) → (1.5, 2.2, -2.0) (42°) | Geografi: obby berubah jadi sekolah | Lapangan dengan NPC berseragam, spanduk SEKOLAH SERVER, menara bel; Ayah kiri, Rexlox kanan | NPC bereaksi berbeda (Budi bingung, Sinta bangga, Dani lesu) |  |  |  |
-| S01-04 | 138–251 (0:04.6) | 3.8 s | OTS | (6.2, 2.5, 0.8) → (0.5, 2.2, 0.4) (28°) | Ayah mengumumkan aturan PR | Ayah bangga, tangan di pinggang lalu menunjuk panel | bahu Rexlox di foreground |  |  | S01_A001 |
-| S01-05 | 251–352 (0:08.4) | 3.4 s | CLOSE | (3.0, 2.1, 2.7) → (4.5, 2.0, 1.2) (30°) | Panik Rexlox | Kedua tangan ke kepala |  |  |  | S01_R002 |
-| S01-06 | 352–469 (0:11.7) | 3.9 s | TWO-SHOT | (2.6, 2.3, 8.2)→(2.4, 2.3, 7.6) → (2.6, 1.6, 0.7) (34°) | Ayah menenangkan, kontras dua sikap | Ayah mengetuk panel dengan santai; Rexlox mengikuti dengan pandangan tak percaya | Sinta di latar memutar badan memamerkan seragam |  |  | S01_A002 |
-| S01-07 | 469–572 (0:15.6) | 3.4 s | TRACK | ikut REXLOX: (-1.9, 2.1, 3.1) → (0.0, 1.8, 0.0) (32°) | Rexlox mengeluh sambil melangkah ke arah lapangan | Rexlox berjalan dua langkah, menunjuk ke NPC |  |  |  | S01_R003 |
-| S01-08 | 572–620 (0:19.1) | 1.6 s | WIDE | (6.6, 3.2, 7.5)→(6.2, 3.6, 7.0) → (-4.5, 3.4, -9.0) (40°) | Reverse ke sekolah sebelum kilas balik | Dari belakang Rexlox: Ayah, NPC berseragam, menara bel |  |  | cut ke kartu BEBERAPA MENIT SEBELUMNYA |  |
+| S01-01 | 0–24 (0:00.0) | 0.8 s | INSERT | (-0.4, 2.4, 1.6) → (-0.2, 1.6, 1.2) (34°) | (a) Kausalitas: tangan Ayah menekan toggle | Tangan kanan Ayah turun ke toggle /seragam semua; tombol masuk |  |  |  | klik toggle @12 + bel sekolah |
+| S01-02 | 24–78 (0:00.8) | 1.8 s | MEDIUM 3/4 | (2.0, 2.0, 4.6) → (3.0, 1.9, 1.4) (30°) | (b) Rexlox melirik lencana NPC sebelum protes | Mata Rexlox ke lencana Budi, kepala menyusul, lalu berbalik ke Ayah: “Yah! Kenapa…” |  |  |  | S01_R001 |
+| S01-03 | 78–138 (0:02.6) | 2.0 s | WIDE | (1.6, 4.4, 11.2) → (1.6, 1.9, -1.6) (40°) | (c) Geografi: semua pemain kini berseragam | Budi menarik lengan baju, Sinta memeriksa lencana, Dani (belakang kiri) baru sadar lalu kaget |  |  |  | akhir S01_R001 |
+| S01-04 | 138–251 (0:04.6) | 3.8 s | OTS | (4.2, 2.3, 3.4) → (0.4, 2.2, 0.8) (30°) | (d) Ayah menyampaikan aturan PR, muka terbaca | Ayah menekan /homework di panel samping torsonya @182 lalu bicara ke Rexlox | bahu Rexlox di tepi kanan bingkai (≤ 20 %) |  |  | S01_A001 + klik @182 |
+| S01-05 | 251–352 (0:08.4) | 3.4 s | MEDIUM 3/4 | (2.2, 2.0, 4.4) → (3.0, 1.9, 1.4) (30°) | (e) Protes Rexlox | Antisipasi (turun sedikit) → kedua tangan naik di SAMPING kepala, berhenti di luar muka → turun |  |  |  | S01_R002 |
+| S01-06 | 352–469 (0:11.7) | 3.9 s | TWO-SHOT | (1.7, 2.3, 7.8) → (1.7, 1.7, 1.1) (32°) | (f) Ayah santai, Rexlox menimbang | Ayah mengetuk panel di samping torso @398 (timer 24 jam berjalan); Rexlox menggeser berat badan dan menatap Ayah |  |  |  | S01_A002 + ketuk @398 |
+| S01-07 | 469–561 (0:15.6) | 3.1 s | MEDIUM 3/4 | (2.4, 2.0, 5.2) → (3.4, 1.9, 2.0) (30°) | (g) Rexlox melangkah dan menunjuk lapangan | Dua langkah ke depan (kaki menapak terkunci), lengan kanan menunjuk ke samping-belakang: pemain menuju sekolah |  |  |  | S01_R003 |
+| S01-08 | 561–620 (0:18.7) | 2.0 s | WIDE | (6.6, 3.6, 9.6)→(6.2, 3.9, 9.0) → (0.0, 2.0, -3.5) (40°) | (h) Akibat terlihat di lapangan dan sekolah | Budi dan Sinta membawa buku PR ke pintu sekolah; Dani menyusul; spanduk SEKOLAH SERVER |  |  |  | akhir S01_R003 |
+
+**Catatan per shot** (kamera final dari `check-framing`):
+
+| Shot | Pandangan | Kontak prop | NPC | State UI | Alasan cut | Kamera final | Pengecualian |
+|---|---|---|---|---|---|---|---|
+| S01-01 | Ayah → toggle | tangan kanan Ayah ↔ toggle seragam @12 |  | seragam NONAKTIF → AKTIF @12; kartu SERAGAM AKTIF muncul | cut tepat setelah dampak + 12 frame settle, ke reaksi | jangkar panel |  |
+| S01-02 | Rexlox: lencana Budi (26–44) → Ayah |  | Budi merapikan lengan di belakang (kedalaman tengah) | kartu SERAGAM AKTIF masih tampil (hold ≥ 1 dtk kumulatif) | cut saat pandangan Rexlox kembali ke Ayah — ke geografi | rencana utama |  |
+| S01-03 | Rexlox → Ayah; Sinta → lencananya; Dani → bajunya (telat) |  | tiga reaksi berbeda di tiga kedalaman |  | cut ke pengumuman Ayah saat ia mulai bicara | kamera tertulis |  |
+| S01-04 | Ayah: panel (170–188) → Rexlox | tangan kanan Ayah ↔ toggle homework @182 |  | /homework NONAKTIF → AKTIF @182 | cut setelah kalimat selesai, ke reaksi Rexlox | OTS bahu REXLOX mundur 1.6 offset 1.5 naik 0 lensa 34° pan 0.26; OTS bahu REXLOX → wajah AYAH |  |
+| S01-05 | Rexlox → Ayah |  |  |  | cut saat tangan sudah turun (settle) | naik 0.4 |  |
+| S01-06 | Ayah: Rexlox → panel (385–400) → Rexlox; Rexlox → Ayah | tangan kanan Ayah ↔ tombol timer @398 | Sinta di latar memamerkan lencana ke Budi | tahap: TIMER 24 JAM BERJALAN @398 | cut saat Rexlox mulai melangkah | rencana utama |  |
+| S01-07 | Rexlox: Ayah → kelompok NPC → Ayah |  |  |  | cut ke akibat di lapangan mengikuti arah tunjuk | geser -11° |  |
+| S01-08 | Rexlox → sekolah; NPC → pintu sekolah |  | jalur berbeda: Budi lurus, Sinta melengkung, Dani berlari kecil |  | cut ke kartu BEBERAPA MENIT SEBELUMNYA (S02) | kamera tertulis |  |
 
 ## S02 — SALAH PILIH HADIAH
 
@@ -40,6 +53,27 @@ Rentang global 0:20.7–1:09.2 (1457 frame). 16 shot.
 | S02-15 | 1230–1340 (1:01.7) | 3.7 s | OTS | (2.2, 2.5, 1.6) → (6.7, 2.0, -3.9) (30°) | Ibu memberi peringatan dari dapur | Ibu muncul di pintu dapur, lap di tangan | kepala Ayah dan Rexlox menoleh ke dapur |  |  | S02_I001 |
 | S02-16 | 1340–1457 (1:05.3) | 3.9 s | TWO-SHOT | (-0.2, 2.3, 4.6)→(-0.2, 2.2, 3.6) → (-0.2, 1.6, -2.0) (32°) | Ayah meyakinkan; Rexlox tidak yakin | Ayah menepuk dada; Rexlox menutup wajah |  |  | cut kembali ke server | S02_A007 |
 
+**Catatan per shot** (kamera final dari `check-framing`):
+
+| Shot | Pandangan | Kontak prop | NPC | State UI | Alasan cut | Kamera final | Pengecualian |
+|---|---|---|---|---|---|---|---|
+| S02-01 |  |  |  |  |  | kamera tertulis |  |
+| S02-02 |  |  |  |  |  | naik 0.4 |  |
+| S02-03 |  |  |  |  |  | medium bersih (ganti OTS) sapu +39° naik 0.1 (belum bersih) |  |
+| S02-04 |  |  |  |  |  | geser +22° |  |
+| S02-05 |  |  |  |  |  | jangkar tablet |  |
+| S02-06 |  |  |  |  |  | lebar ×2 |  |
+| S02-07 |  |  |  |  |  | lebar ×1.3 +14° |  |
+| S02-08 |  |  |  |  |  | rencana utama |  |
+| S02-09 |  |  |  |  |  | jangkar tablet | insert UI terbaca saat kalimat: pembicara off-screen (voice-over); wajahnya terbaca di shot sebelum dan sesudah |
+| S02-10 |  |  |  |  |  | sapu +30° naik 0.6 (belum bersih) |  |
+| S02-11 |  |  |  |  |  | lebar ×1.3 |  |
+| S02-12 |  |  |  |  |  | lebar ×1.6 +14° (belum bersih) |  |
+| S02-13 |  |  |  |  |  | jangkar tablet |  |
+| S02-14 |  |  |  |  |  | rencana utama |  |
+| S02-15 |  |  |  |  |  | authored |  |
+| S02-16 |  |  |  |  |  | rencana utama |  |
+
 ## S03 — PR SEBELUM MAIN
 
 Rentang global 1:09.2–1:50.4 (1235 frame). 15 shot.
@@ -61,6 +95,26 @@ Rentang global 1:09.2–1:50.4 (1235 frame). 15 shot.
 | S03-13 | 1036–1127 (1:43.8) | 3.0 s | MEDIUM 3/4 | (3.8, 2.3, -0.3)→(3.4, 2.3, -0.2) → (0.5, 2.0, 0.4)→(0.5, 2.0, 0.4) (30°) | Keputusan baru | Ayah menatap panel dan mengetik |  |  |  | S03_A004 |
 | S03-14 | 1127–1149 (1:46.8) | 0.7 s | INSERT | (2.0, 2.4, 2.6) → (1.4, 2.1, 0.5) (30°) | /jump OFF | Panel: baris /jump berubah OFF |  | panel holo |  | buzzer |
 | S03-15 | 1149–1235 (1:47.5) | 2.9 s | CLOSE | (7.9, 2.0, 2.6)→(8.2, 2.0, 2.3) → (9.8, 1.9, 0.8) (28°) | Peringatan: ini permainan obby! | Rexlox memegang jeruji, mendesak |  |  |  | S03_R006 |
+
+**Catatan per shot** (kamera final dari `check-framing`):
+
+| Shot | Pandangan | Kontak prop | NPC | State UI | Alasan cut | Kamera final | Pengecualian |
+|---|---|---|---|---|---|---|---|
+| S03-01 |  |  |  |  |  | kamera tertulis |  |
+| S03-02 |  |  |  |  |  | rencana utama |  |
+| S03-03 |  |  |  |  |  | authored |  |
+| S03-04 |  |  |  |  |  | lebar ×1.3 |  |
+| S03-05 |  |  |  |  |  | rencana utama |  |
+| S03-06 |  |  |  |  |  | medium 3/4 pembicara (ganti tertulis) sapu -30° naik 0.1 |  |
+| S03-07 |  |  |  |  |  | naik 0.4 (belum bersih) |  |
+| S03-08 |  |  |  |  |  | kamera tertulis |  |
+| S03-09 |  |  |  |  |  | tertulis |  |
+| S03-10 |  |  |  |  |  | kamera tertulis |  |
+| S03-11 |  |  |  |  |  | geser +11° |  |
+| S03-12 |  |  |  |  |  | sapu +30° naik 0.1 |  |
+| S03-13 |  |  |  |  |  | lebar ×1.6 +14° |  |
+| S03-14 |  |  |  |  |  | jangkar panel |  |
+| S03-15 |  |  |  |  |  | sapu +30° naik 0.1 (belum bersih) |  |
 
 ## S04 — TIDAK BOLEH LOMPAT
 
@@ -87,6 +141,29 @@ Rentang global 1:50.4–2:39.3 (1467 frame). 18 shot.
 | S04-17 | 1239–1342 (2:31.7) | 3.4 s hold | CLOSE | (16.5, 2.1, 1.6)→(16.6, 2.1, 1.5) → (18.2, 2.0, 0.6)→(18.2, 2.0, 0.6) (30°) | Terharu | Rexlox menatap Ayah, pelan |  |  |  | S04_R007 |
 | S04-18 | 1342–1467 (2:35.1) | 4.2 s | TWO-SHOT | (17.2, 2.5, 7.2)→(17.0, 2.5, 6.4) → (17.1, 1.6, 0.3) (32°) | Ayah kembali ke rencana “rapi” | Ayah menunjuk buku berserakan; Rexlox mengikuti pandangannya |  |  |  | S04_A006 |
 
+**Catatan per shot** (kamera final dari `check-framing`):
+
+| Shot | Pandangan | Kontak prop | NPC | State UI | Alasan cut | Kamera final | Pengecualian |
+|---|---|---|---|---|---|---|---|
+| S04-01 |  |  |  |  |  | kamera tertulis |  |
+| S04-02 |  |  |  |  |  | rencana utama |  |
+| S04-03 |  |  |  |  |  | tertulis | POV Rexlox: kamera = mata Rexlox, wajahnya sengaja tidak terlihat |
+| S04-04 |  |  |  |  |  | lebar ×1.3 |  |
+| S04-05 |  |  |  |  |  | dua bagian @305: [lebar ×1.3] → [medium bersih lebar ×2 +20°] |  |
+| S04-06 |  |  |  |  |  | tertulis geser +14° (belum bersih) |  |
+| S04-07 |  |  |  |  |  | medium 3/4 pembicara (ganti tertulis) lebar ×1.6 -14° |  |
+| S04-08 |  |  |  |  |  | dua bagian @615: [lebar ×2] → [lebar ×2 +20°] |  |
+| S04-09 |  |  |  |  |  | jangkar panel | insert kontak: jari menekan UNDO (sisipan ≤ 1 dtk), suara Rexlox off-screen |
+| S04-10 |  |  |  |  |  | tertulis geser -26° naik 0.5 lebar ×1.2 |  |
+| S04-11 |  |  |  |  |  | tertulis |  |
+| S04-12 |  |  |  |  |  | geser -11° |  |
+| S04-13 |  |  |  |  |  | rencana utama |  |
+| S04-14 |  |  |  |  |  | tertulis | insert set (teras/kursi/koran): suara Ayah off-screen |
+| S04-15 |  |  |  |  |  | geser +22° |  |
+| S04-16 |  |  |  |  |  | tertulis | insert set (jendela kamar): suara Ayah off-screen |
+| S04-17 |  |  |  |  |  | sapu -30° naik 0.6 |  |
+| S04-18 |  |  |  |  |  | sapu -39° naik 0.1 (belum bersih) |  |
+
 ## S05 — PEMBERSIH TERLALU RAJIN
 
 Rentang global 2:39.3–3:27.6 (1448 frame). 17 shot.
@@ -101,7 +178,7 @@ Rentang global 2:39.3–3:27.6 (1448 frame). 17 shot.
 | S05-06 | 417–469 (2:53.2) | 1.7 s | INSERT | (17.9, 2.3, 2.3) → (17.4, 2.1, 0.6) (28°) | Bacaan penting: kita juga bergerak | Panel merah: HAPUS SEMUA OBJEK BERGERAK |  | panel holo |  | S05_R002 |
 | S05-07 | 469–537 (2:54.9) | 2.3 s | CLOSE | (19.4, 2.0, 2.6) → (18.0, 1.9, 0.6) (30°) | Rexlox sadar bahaya | Rexlox menoleh ke sapu |  |  |  |  |
 | S05-08 | 537–616 (2:57.2) | 2.6 s | MEDIUM 3/4 | (19.8, 2.3, -0.6) → (16.6, 2.1, 0.2) (30°) | Ayah bingung | Ayah mengangkat bahu; di belakang sapu melahap buku |  |  |  | S05_A003 |
-| S05-09 | 616–766 (2:59.8) | 5.0 s | LOW | (16.2, 0.6, 3.0) → (17.4, 1.3, -0.6) (36°) | Sapu berbalik ke pemain | Lampu sapu merah, badan berputar ke arah kamera/pemain |  |  |  | S05_R003 |
+| S05-09 | 616–766 (2:59.8) | 5.0 s | LOW | (14.2, 1.3, 6.6)→(14.6, 1.2, 6.0) → (17.4, 1.2, -0.6) (32°) | Sapu berbalik ke pemain | Lampu sapu merah, badan berputar ke arah kamera/pemain |  |  |  | S05_R003 |
 | S05-10 | 766–839 (3:04.8) | 2.4 s | TRACK | ikut REXLOX: (0.6, 4.2, 8.4) → (-1.4, 1.1, 0.0) (36°) | Kejaran dimulai | Rexlox lari ke kiri, sapu di belakang; Ayah tertinggal |  |  |  | langkah + sapu mendekat |
 | S05-11 | 839–971 (3:07.3) | 4.4 s | TRACK | ikut AYAH: (2.6, 4.4, 8.0) → (0.0, 1.3, 0.0) (34°) | Ayah lari lurus terus | Ayah berteriak, sapu tepat di belakangnya |  |  |  | S05_A004 |
 | S05-12 | 971–1017 (3:11.7) | 1.5 s | MEDIUM 3/4 | (12.8, 1.8, 5.6) → (13.7, 1.6, 2.4) (30°) | Rexlox memberi arah | Rexlox di sisi meja melambai, menunjuk ke bawah meja |  |  |  | S05_R004 |
@@ -110,6 +187,28 @@ Rentang global 2:39.3–3:27.6 (1448 frame). 17 shot.
 | S05-15 | 1127–1219 (3:16.9) | 3.1 s | LOW | (14.6, 1.1, 7.0) → (14.6, 1.1, 3.4) (30°) | Di bawah meja: ruang sempit, kontak bahu | Rexlox menjelaskan sambil berbisik; bahu bersentuhan |  |  |  | S05_R005 |
 | S05-16 | 1219–1322 (3:19.9) | 3.4 s | INSERT | (4.6, 7.8, -1.2) → (2.0, 7.4, -7.0) (32°) | Akibat: pemain menunggu, gerbang ikut terkunci | Dani, Budi, Sinta di ruang tunggu, menempel kaca |  |  |  |  |
 | S05-17 | 1322–1448 (3:23.4) | 4.2 s hold | CLOSE | (16.1, 1.1, 5.4) → (15.3, 1.4, 3.4) (30°) | Ayah menyesal | Ayah menunduk di bawah meja |  |  |  | S05_A005 |
+
+**Catatan per shot** (kamera final dari `check-framing`):
+
+| Shot | Pandangan | Kontak prop | NPC | State UI | Alasan cut | Kamera final | Pengecualian |
+|---|---|---|---|---|---|---|---|
+| S05-01 |  |  |  |  |  | lebar ×2 +20° |  |
+| S05-02 |  |  |  |  |  | jangkar panel | insert UI terbaca saat kalimat: pembicara off-screen (voice-over); wajahnya terbaca di shot sebelum dan sesudah |
+| S05-03 |  |  |  |  |  | medium bersih (ganti OTS) lebar ×1.6 (belum bersih) |  |
+| S05-04 |  |  |  |  |  | medium 3/4 pembicara (ganti tertulis) lebar ×2 -20° (belum bersih) |  |
+| S05-05 |  |  |  |  |  | kamera tertulis |  |
+| S05-06 |  |  |  |  |  | jangkar panel | insert UI terbaca saat kalimat: pembicara off-screen (voice-over); wajahnya terbaca di shot sebelum dan sesudah |
+| S05-07 |  |  |  |  |  | lebar ×1.6 +14° (belum bersih) |  |
+| S05-08 |  |  |  |  |  | dua bagian @577: [sapu +39° naik 0.1] → [geser +22°] (belum bersih) |  |
+| S05-09 |  |  |  |  |  | tertulis geser -14° naik 1 lebar ×1.2 (belum bersih) |  |
+| S05-10 |  |  |  |  |  | kamera tertulis |  |
+| S05-11 |  |  |  |  |  | medium 3/4 pembicara (ganti tertulis) geser +22° (belum bersih) |  |
+| S05-12 |  |  |  |  |  | lebar ×1.3 -14° (belum bersih) |  |
+| S05-13 |  |  |  |  |  | tertulis geser +23° (belum bersih) |  |
+| S05-14 |  |  |  |  |  | kamera tertulis |  |
+| S05-15 |  |  |  |  |  | tertulis lebar ×1.25 |  |
+| S05-16 |  |  |  |  |  | tertulis | insert akibat (gerbang terkunci): suara Rexlox off-screen |
+| S05-17 |  |  |  |  |  | medium 3/4 pembicara (ganti tertulis) sapu +39° naik 0.1 (belum bersih) |  |
 
 ## S06 — LIMA PERINTAH SEKALIGUS
 
@@ -132,6 +231,26 @@ Rentang global 3:27.6–4:07.0 (1182 frame). 15 shot.
 | S06-13 | 892–1009 (3:57.3) | 3.9 s | TWO-SHOT | (14.6, 1.1, 8.4)→(14.6, 1.1, 7.6) → (14.7, 1.3, 4.2) (30°) | Rexlox menjelaskan reset | Rexlox menunjuk tombol RESET SESI |  |  |  | S06_R005 |
 | S06-14 | 1009–1079 (4:01.2) | 2.3 s | MEDIUM 3/4 | (16.6, 1.4, 6.7) → (15.3, 1.4, 4.3) (30°) | Ayah lega | Ayah hendak menekan |  |  |  | S06_A005 |
 | S06-15 | 1079–1182 (4:03.5) | 3.4 s | CLOSE | (12.8, 1.4, 6.6)→(13.3, 1.4, 5.9) → (13.8, 1.4, 4.2) (30°) | Taruhan emosional | Rexlox ragu; Ayah menoleh ke arah rumah |  |  | cut ke perjalanan ke rumah | S06_R006 |
+
+**Catatan per shot** (kamera final dari `check-framing`):
+
+| Shot | Pandangan | Kontak prop | NPC | State UI | Alasan cut | Kamera final | Pengecualian |
+|---|---|---|---|---|---|---|---|
+| S06-01 |  |  |  |  |  | tertulis geser +26° naik 1 lebar ×1.2 |  |
+| S06-02 |  |  |  |  |  | medium 3/4 pembicara (ganti tertulis) lebar ×1.3 -14° |  |
+| S06-03 |  |  |  |  |  | jangkar panel | insert UI terbaca saat kalimat: pembicara off-screen (voice-over); wajahnya terbaca di shot sebelum dan sesudah |
+| S06-04 |  |  |  |  |  | tertulis geser +7° |  |
+| S06-05 |  |  |  |  |  | jangkar panel |  |
+| S06-06 |  |  |  |  |  | medium 3/4 pembicara (ganti tertulis) lebar ×2 (belum bersih) |  |
+| S06-07 |  |  |  |  |  | tertulis geser +7° |  |
+| S06-08 |  |  |  |  |  | tertulis geser -14° naik 1 lebar ×1.2 |  |
+| S06-09 |  |  |  |  |  | medium 3/4 pembicara (ganti tertulis) naik 0.4 |  |
+| S06-10 |  |  |  |  |  | jangkar panel | insert UI terbaca saat kalimat: pembicara off-screen (voice-over); wajahnya terbaca di shot sebelum dan sesudah |
+| S06-11 |  |  |  |  |  | tertulis geser -14° naik 1 lebar ×1.2 |  |
+| S06-12 |  |  |  |  |  | jangkar panel | insert UI terbaca saat kalimat: pembicara off-screen (voice-over); wajahnya terbaca di shot sebelum dan sesudah |
+| S06-13 |  |  |  |  |  | tertulis geser -7° |  |
+| S06-14 |  |  |  |  |  | medium 3/4 pembicara (ganti tertulis) sapu -39° naik 0.6 |  |
+| S06-15 |  |  |  |  |  | medium 3/4 pembicara (ganti tertulis) sapu +30° naik 0.6 |  |
 
 ## S07 — RUMAH DI TEPI ARENA
 
@@ -156,6 +275,27 @@ Rentang global 4:07.0–4:46.5 (1185 frame). 16 shot.
 | S07-15 | 1020–1054 (4:41.0) | 1.1 s hold | CLOSE | (-19.7, 2.3, 0.4)→(-19.8, 2.3, 0.9) → (-19.9, 2.2, 2.4) (30°) | Jeda keputusan (tanpa dialog) | Ayah menatap rumah terakhir kali, napas panjang |  |  |  | musik turun |
 | S07-16 | 1054–1185 (4:42.1) | 4.4 s | MEDIUM 3/4 | (-18.4, 2.3, 4.6) → (-20.3, 2.0, 2.5) (32°) | Keputusan: reset | Ayah berbalik ke Rexlox, mengangguk mantap |  |  |  | S07_A005 |
 
+**Catatan per shot** (kamera final dari `check-framing`):
+
+| Shot | Pandangan | Kontak prop | NPC | State UI | Alasan cut | Kamera final | Pengecualian |
+|---|---|---|---|---|---|---|---|
+| S07-01 |  |  |  |  |  | rencana utama |  |
+| S07-02 |  |  |  |  |  | kamera tertulis |  |
+| S07-03 |  |  |  |  |  | authored |  |
+| S07-04 |  |  |  |  |  | kamera tertulis |  |
+| S07-05 |  |  |  |  |  | medium 3/4 pembicara (ganti tertulis) lebar ×2 -20° (belum bersih) |  |
+| S07-06 |  |  |  |  |  | tertulis | insert koran: suara Ayah off-screen |
+| S07-07 |  |  |  |  |  | naik 0.4 (belum bersih) |  |
+| S07-08 |  |  |  |  |  | sapu -30° naik 0.1 |  |
+| S07-09 |  |  |  |  |  | tertulis | insert jendela (dolly): suara Ayah off-screen |
+| S07-10 |  |  |  |  |  | sapu +30° naik 0.6 |  |
+| S07-11 |  |  |  |  |  | dua bagian @648: [OTS bahu REXLOX mundur 1.6 offset 1.5 naik 0.25 lensa 34° pan 0.30] → [OTS bahu REXLOX mundur 1.6 offset 1.5 naik 0 lensa 34° pan 0.25] (belum bersih) |  |
+| S07-12 |  |  |  |  |  | naik 0.8 |  |
+| S07-13 |  |  |  |  |  | ruang kepala +11° (belum bersih) |  |
+| S07-14 |  |  |  |  |  | lebar ×2 +20° (belum bersih) |  |
+| S07-15 |  |  |  |  |  | rencana utama |  |
+| S07-16 |  |  |  |  |  | naik 0.8 |  |
+
 ## S08 — TOMBOL YANG TIDAK TERJANGKAU
 
 Rentang global 4:46.5–5:27.0 (1215 frame). 12 shot.
@@ -174,6 +314,23 @@ Rentang global 4:46.5–5:27.0 (1215 frame). 12 shot.
 | S08-10 | 817–1022 (5:13.7) | 6.8 s | OTS | (11.2, 2.4, 4.6) → (17.5, 1.0, 1.5) (36°) | Rencana dengan geografi jelas | Rexlox menunjuk buku (alihkan sapu), lalu meja → tepi jurang |  |  |  | S08_R004 |
 | S08-11 | 1022–1070 (5:20.5) | 1.6 s | CLOSE | (14.5, 2.4, 4.3) → (13.4, 2.3, 2.3) (30°) | Ayah khawatir | Ayah menatap Rexlox |  |  |  | S08_A005 |
 | S08-12 | 1070–1215 (5:22.1) | 4.8 s | LOW | (19.4, 1.1, 7.6)→(19.6, 1.1, 7.0) → (15.2, 1.2, 3.4) (36°) | Mendorong bersama | Keduanya mendorong meja; meja meluncur ke arah jurang |  |  |  | S08_R005 + gesekan meja |
+
+**Catatan per shot** (kamera final dari `check-framing`):
+
+| Shot | Pandangan | Kontak prop | NPC | State UI | Alasan cut | Kamera final | Pengecualian |
+|---|---|---|---|---|---|---|---|
+| S08-01 |  |  |  |  |  | kamera tertulis |  |
+| S08-02 |  |  |  |  |  | lebar ×1.3 |  |
+| S08-03 |  |  |  |  |  | jangkar panel | insert UI terbaca saat kalimat: pembicara off-screen (voice-over); wajahnya terbaca di shot sebelum dan sesudah |
+| S08-04 |  |  |  |  |  | lebar ×1.3 -14° |  |
+| S08-05 |  |  |  |  |  | dua bagian @352: [medium 3/4 pembicara (ganti tertulis) lebar ×1.3] → [tertulis lebar ×1.25] (belum bersih) |  |
+| S08-06 |  |  |  |  |  | tertulis | POV Ayah menilai benda: Rexlox bicara di luar fokus |
+| S08-07 |  |  |  |  |  | geser +22° |  |
+| S08-08 |  |  |  |  |  | sapu -30° naik 0.1 |  |
+| S08-09 |  |  |  |  |  | rencana utama |  |
+| S08-10 |  |  |  |  |  | medium bersih (ganti OTS) lebar ×2 +20° (belum bersih) |  |
+| S08-11 |  |  |  |  |  | lebar ×1.6 -14° (belum bersih) |  |
+| S08-12 |  |  |  |  |  | tertulis geser -14° (belum bersih) |  |
 
 ## S09 — AYAH MENEKAN RESET
 
@@ -195,13 +352,39 @@ Rentang global 5:27.0–6:14.2 (1418 frame). 21 shot.
 | S09-12 | 766–843 (5:52.5) | 2.6 s | OTS | (23.5, 2.6, 2.1) → (25.4, 2.1, 0.9) (32°) | Konfirmasi reset terbaca | Panel: Batalkan seluruh perubahan admin? YA / TIDAK |  | panel holo, tombol reset |  | S09_A003 |
 | S09-13 | 843–901 (5:55.1) | 1.9 s | MEDIUM 3/4 | (20.4, 2.0, -2.5) → (18.0, 1.8, -0.8) (30°) | Desakan | Rexlox di tepi jurang berteriak IYA |  |  |  | S09_R004 |
 | S09-14 | 901–947 (5:57.0) | 1.5 s | CLOSE | (23.4, 2.3, 1.6) → (24.8, 2.3, 0.4) (30°) | Rumah terlihat dari pos | Ayah menoleh ke kiri |  |  |  | S09_A004 |
-| S09-15 | 947–1036 (5:58.5) | 3.0 s | POV | (24.5, 2.4, 0.5) → (-22.0, 2.5, -2.5) (13°) | Pandangan ke rumah (lensa panjang) | Rumah kecil di ujung arena, jendela biru |  |  |  |  |
+| S09-15 | 947–1036 (5:58.5) | 3.0 s | POV | (24.5, 2.4, 0.5) → (-22.0, 2.5, -2.5) (20°) | Pandangan ke rumah (lensa panjang) | Rumah kecil di ujung arena, jendela biru |  |  |  |  |
 | S09-16 | 1036–1110 (6:01.5) | 2.5 s | MEDIUM 3/4 | (20.6, 2.0, -2.7) → (18.0, 1.8, -0.8) (30°) | Janji membangun lagi | Rexlox mengangguk, tangan terbuka |  |  |  | S09_R005 |
 | S09-17 | 1110–1162 (6:04.0) | 1.7 s hold | CLOSE | (26.0, 2.3, 2.2)→(25.7, 2.3, 1.8) → (24.8, 2.3, 0.4) (28°) | Keputusan: close-up singkat | Ayah menatap rumah sekali lagi, lalu kembali ke tombol |  |  |  |  |
 | S09-18 | 1162–1233 (6:05.7) | 2.4 s | MEDIUM 3/4 | (23.0, 2.2, 3.6) → (25.0, 1.8, 0.2) (32°) | Tangan menuju tombol | “Oke. Kita mulai dari awal.” tangan terangkat ke tombol |  |  |  | S09_A005 |
-| S09-19 | 1233–1247 (6:08.1) | 0.5 s | INSERT | (25.1, 2.5, 2.0) → (25.5, 1.9, 0.1) (28°) | Tombol ditekan | Tangan Ayah menekan tombol merah; countdown 3-2-1 dari konfirmasi |  |  |  | klik + tik |
+| S09-19 | 1233–1247 (6:08.1) | 0.5 s | INSERT | (25.1, 2.5, 2.0) → (25.5, 1.1, 0.1) (28°) | Tombol ditekan | Tangan Ayah menekan tombol merah; countdown 3-2-1 dari konfirmasi |  |  |  | klik + tik |
 | S09-20 | 1247–1299 (6:08.5) | 1.7 s | WIDE | (21.4, 4.0, 12.4) → (22.6, 1.2, 1.6) (38°) | Balapan: sapu di atas meja vs countdown | Sapu menyeberang meja; Ayah memejam; sapu membeku sebelum menyentuh |  |  |  |  |
 | S09-21 | 1299–1418 (6:10.3) | 4.0 s | WIDE | (19.5, 5.0, 15.0)→(18.5, 7.0, 21.0) → (12.0, 2.4, -3.0) (42°) guncang | Gelombang reset | Gelombang putih; seragam, sapu, meja, panel, rumah virtual hilang |  |  |  | reset |
+
+**Catatan per shot** (kamera final dari `check-framing`):
+
+| Shot | Pandangan | Kontak prop | NPC | State UI | Alasan cut | Kamera final | Pengecualian |
+|---|---|---|---|---|---|---|---|
+| S09-01 |  |  |  |  |  | kamera tertulis |  |
+| S09-02 |  |  |  |  |  | medium 3/4 pembicara (ganti tertulis) sapu -39° naik 0.6 (belum bersih) |  |
+| S09-03 |  |  |  |  |  | medium 3/4 pembicara (ganti tertulis) lebar ×2 (belum bersih) |  |
+| S09-04 |  |  |  |  |  | kamera tertulis |  |
+| S09-05 |  |  |  |  |  | lebar ×2 |  |
+| S09-06 |  |  |  |  |  | tertulis | insert beban/goyangan meja: suara Ayah off-screen |
+| S09-07 |  |  |  |  |  | rencana utama |  |
+| S09-08 |  |  |  |  |  | kamera tertulis |  |
+| S09-09 |  |  |  |  |  | tinggi lebar +17° (belum bersih) |  |
+| S09-10 |  |  |  |  |  | tertulis |  |
+| S09-11 |  |  |  |  |  | dua bagian @699: [medium bersih (ganti OTS) sapu -39° naik 0.1] → [OTS bahu AYAH mundur 1.6 offset 0.7 naik 0 lensa 34° pan 0.28] (belum bersih) |  |
+| S09-12 |  |  |  |  |  | jangkar panel | insert UI terbaca saat kalimat: pembicara off-screen (voice-over); wajahnya terbaca di shot sebelum dan sesudah |
+| S09-13 |  |  |  |  |  | naik 0.4 |  |
+| S09-14 |  |  |  |  |  | sapu -39° naik 0.1 |  |
+| S09-15 |  |  |  |  |  | tertulis | POV ke rumah (lensa panjang): suara Ayah off-screen |
+| S09-16 |  |  |  |  |  | rencana utama |  |
+| S09-17 |  |  |  |  |  | rencana utama |  |
+| S09-18 |  |  |  |  |  | dua bagian @1198: [lebar ×1.6 +14°] → [lebar ×2 +20°] (belum bersih) |  |
+| S09-19 |  |  |  |  |  | tertulis |  |
+| S09-20 |  |  |  |  |  | kamera tertulis |  |
+| S09-21 |  |  |  |  |  | kamera tertulis |  |
 
 ## S10 — MAIN BERSAMA
 
@@ -212,15 +395,15 @@ Rentang global 6:14.2–7:15.3 (1832 frame). 19 shot.
 | S10-01 | 0–43 (6:14.2) | 1.4 s | WIDE | (11.5, 5.2, 16.5)→(12.5, 4.6, 15.0) → (12.0, 1.6, -1.0) (42°) | Perubahan set jelas setelah reset | Spanduk sekolah, jeruji, ruang tunggu, sapu, rumah virtual hilang; pemain muncul kembali |  |  |  | pop ×3, musik hangat |
 | S10-02 | 43–107 (6:15.7) | 2.1 s | MEDIUM 3/4 | (18.0, 2.0, 2.8) → (16.3, 1.9, -0.4) (34°) | Lompat kembali bisa | Rexlox melompat sungguhan, bersorak |  |  |  | S10_R001 |
 | S10-03 | 107–195 (6:17.8) | 2.9 s | WIDE | (20.5, 2.8, 11.0) → (20.6, 1.8, 0.0) (36°) | Ayah melompat menyeberang jurang (tanpa admin) | Ayah ancang-ancang lalu lompat dari pos ke sisi Rexlox |  |  |  |  |
-| S10-04 | 195–276 (6:20.7) | 2.7 s | MEDIUM 3/4 | (16.3, 2.3, 2.6) → (17.9, 2.1, -0.4) (30°) | Tombol admin hilang | Ayah meraba udara tempat panel dulu |  |  |  | S10_A001 |
+| S10-04 | 195–276 (6:20.7) | 2.7 s | MEDIUM 3/4 | (15.3, 2.3, 1.8) → (16.9, 2.1, -1.2) (30°) | Tombol admin hilang | Ayah meraba udara tempat panel dulu |  |  |  | S10_A001 |
 | S10-05 | 276–434 (6:23.4) | 5.3 s | TWO-SHOT | (17.1, 2.5, 7.2) → (17.1, 1.7, -0.4) (32°) | Penjelasan: hadiah berakhir karena pilihan Ayah | Rexlox menjelaskan; Ayah mengangguk |  |  |  | S10_R002 |
-| S10-06 | 434–585 (6:28.7) | 5.0 s hold | CLOSE | (16.0, 2.4, 2.4) → (17.9, 2.3, -0.4) (30°) | Refleksi Ayah | Ayah menunduk sebentar |  |  |  | S10_A002 |
+| S10-06 | 434–585 (6:28.7) | 5.0 s hold | CLOSE | (16.0, 2.4, 2.4) → (16.9, 2.3, -1.2) (30°) | Refleksi Ayah | Ayah menunduk sebentar |  |  |  | S10_A002 |
 | S10-07 | 585–727 (6:33.7) | 4.7 s hold | CLOSE | (18.4, 2.0, -0.7) → (16.3, 2.0, -0.4) (30°) | Pertanyaan lembut Rexlox | Rexlox menatap Ayah |  |  |  | S10_R003 |
 | S10-08 | 727–851 (6:38.5) | 4.1 s | MEDIUM 3/4 | (16.2, 2.5, 3.0) → (17.6, 2.0, -0.4) (32°) | Ayah minta diajari | Tangan Ayah di bahu Rexlox |  |  |  | S10_A003 |
 | S10-09 | 851–1099 (6:42.6) | 8.3 s hold | TRACK | ikut REXLOX: (2.4, 2.5, 6.0) → (-1.6, 1.4, 0.0) (36°) | Berjalan bersama ke tempat membangun | Rexlox memimpin, Ayah mengikuti; NPC bergabung |  |  |  | S10_R004 |
 | S10-10 | 1099–1217 (6:50.9) | 3.9 s | MEDIUM 3/4 | (4.8, 2.3, -1.2) → (1.6, 1.9, -2.4) (30°) | Ayah memilih teras | Ayah memasang balok teras dengan palu |  |  |  | S10_A004 |
 | S10-11 | 1217–1249 (6:54.8) | 1.1 s | WIDE | (4.2, 4.2, 9.5) → (4.0, 2.0, -4.5) (40°) | Montase membangun bersama | Balok rumah naik satu per satu; Budi, Sinta, Dani membantu |  |  |  | palu ×3 |
-| S10-12 | 1249–1279 (6:55.9) | 1.0 s | CLOSE | (6.7, 3.0, -1.8) → (6.0, 2.8, -4.5) (30°) | Jendela biru dipasang Rexlox sendiri | Blok jendela biru masuk ke tempatnya |  | blok jendela biru |  |  |
+| S10-12 | 1249–1279 (6:55.9) | 1.0 s | CLOSE | (10.2, 3.4, 2.6)→(9.8, 3.3, 2.0) → (6.0, 2.7, -4.5) (26°) | Jendela biru dipasang Rexlox sendiri | Blok jendela biru masuk ke tempatnya |  | blok jendela biru |  |  |
 | S10-13 | 1279–1335 (6:56.9) | 1.9 s | WIDE | (3.6, 3.8, 11.5) → (4.0, 2.2, -4.5) (40°) | Rumah jadi | Semua bersorak di depan rumah baru |  |  |  |  |
 | S10-14 | 1335–1436 (6:58.7) | 3.4 s | WIDE | (1.2, 3.1, 8.8) → (1.0, 1.6, -2.2) (38°) | Kembali ke rumah nyata (callback koran) | Ayah membaca koran di sofa; Ibu datang membawa PR |  |  | cut dari game ke rumah | S10_I001 |
 | S10-15 | 1436–1525 (7:02.1) | 3.0 s | MEDIUM 3/4 | (2.1, 2.0, 0.4) → (0.9, 1.8, -2.3) (30°) | Harapan Rexlox | Rexlox menoleh ke Ibu penuh harap |  |  |  | S10_R005 |
@@ -228,5 +411,29 @@ Rentang global 6:14.2–7:15.3 (1832 frame). 19 shot.
 | S10-17 | 1624–1737 (7:08.4) | 3.8 s | CLOSE | (-1.9, 2.0, -0.2) → (-0.9, 1.9, -2.3) (30°) | Ayah geli | Ayah menurunkan koran, tertawa |  |  |  | S10_A005 |
 | S10-18 | 1737–1787 (7:12.1) | 1.7 s | CLOSE | (1.8, 2.0, -0.3) → (0.9, 1.9, -2.3) (30°) | Punchline | Rexlox lemas |  |  |  | S10_R006 |
 | S10-19 | 1787–1832 (7:13.8) | 1.5 s | WIDE | (1.0, 3.0, 9.4)→(1.0, 3.2, 10.6) → (1.0, 1.6, -2.0) (38°) | Penutup | Ibu menyerahkan PR, Ayah tertawa, Rexlox merosot di sofa |  |  | selesai (tanpa CTA) |  |
+
+**Catatan per shot** (kamera final dari `check-framing`):
+
+| Shot | Pandangan | Kontak prop | NPC | State UI | Alasan cut | Kamera final | Pengecualian |
+|---|---|---|---|---|---|---|---|
+| S10-01 |  |  |  |  |  | kamera tertulis |  |
+| S10-02 |  |  |  |  |  | tinggi lebar -17° (belum bersih) |  |
+| S10-03 |  |  |  |  |  | medium 3/4 pembicara (ganti tertulis) sapu -39° naik 0.6 (belum bersih) |  |
+| S10-04 |  |  |  |  |  | lebar ×1.6 -14° (belum bersih) |  |
+| S10-05 |  |  |  |  |  | rencana utama |  |
+| S10-06 |  |  |  |  |  | medium 3/4 pembicara (ganti tertulis) sapu +39° naik 0.1 (belum bersih) |  |
+| S10-07 |  |  |  |  |  | lebar ×2 -20° (belum bersih) |  |
+| S10-08 |  |  |  |  |  | medium 3/4 pembicara (ganti tertulis) sapu +39° naik 0.1 (belum bersih) |  |
+| S10-09 |  |  |  |  |  | dua bagian @975: [medium 3/4 pembicara (ganti tertulis) sapu +39° naik 0.1] → [medium 3/4 pembicara (ganti tertulis) naik 0.8] (belum bersih) |  |
+| S10-10 |  |  |  |  |  | sapu +30° naik 0.1 |  |
+| S10-11 |  |  |  |  |  | kamera tertulis |  |
+| S10-12 |  |  |  |  |  | kamera tertulis |  |
+| S10-13 |  |  |  |  |  | kamera tertulis |  |
+| S10-14 |  |  |  |  |  | kamera tertulis |  |
+| S10-15 |  |  |  |  |  | geser -11° |  |
+| S10-16 |  |  |  |  |  | sapu -30° naik 0.1 |  |
+| S10-17 |  |  |  |  |  | lebar ×1.6 |  |
+| S10-18 |  |  |  |  |  | naik 0.8 |  |
+| S10-19 |  |  |  |  |  | kamera tertulis |  |
 
 Total: 157 shot manual di 10 adegan.

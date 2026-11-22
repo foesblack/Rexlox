@@ -23,7 +23,7 @@ export const SHOTS: ShotSpec[] = [
 	},
 	{ id: 'S08-02', from: 'line:S08_A001-2', framing: 'MEDIUM 3/4', ...ayah34, purpose: 'Pertanyaan Ayah', action: 'Ayah menunjuk pos di seberang', audio: 'S08_A001' },
 	{
-		id: 'S08-03', anchor: 'panel',
+		id: 'S08-03', exceptions: [{ rule: 'speaker', reason: 'insert UI terbaca saat kalimat: pembicara off-screen (voice-over); wajahnya terbaca di shot sebelum dan sesudah' }, { rule: 'margin', reason: 'insert UI terbaca saat kalimat: pembicara off-screen (voice-over); wajahnya terbaca di shot sebelum dan sesudah' }], anchor: 'panel',
 		from: 'line:S08_R001+20',
 		framing: 'INSERT',
 		cam: [17.4, 2.3, 3.2],
@@ -47,7 +47,7 @@ export const SHOTS: ShotSpec[] = [
 		audio: 'S08_A002',
 	},
 	{
-		id: 'S08-06',
+		id: 'S08-06', exceptions: [{ rule: 'speaker', reason: 'POV Ayah menilai benda: Rexlox bicara di luar fokus' }, { rule: 'margin', reason: 'POV Ayah menilai benda: Rexlox bicara di luar fokus' }],
 		from: 'line:S08_R002-2',
 		framing: 'POV',
 		cam: [17.6, 2.4, 1.0],

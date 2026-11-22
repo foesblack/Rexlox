@@ -1,4 +1,5 @@
 import { e01 } from '../scenes/common';
+import { arenaColliders, broomColliders, panelCollider, tableColliders } from '../three/colliders';
 import * as M from '../three/motion';
 import type { Member3D } from '../three/performer';
 import { Book3D, Broom3D, HoloPanel, TABLE, Table3D, type PanelData } from '../three/props3d';
@@ -138,6 +139,15 @@ export const S08 = () => {
 		<Scene3D
 			members={members}
 			shots={SHOTS}
+			collide={(f, cast) => {
+				const show = e01(f, R001.s, R001.s + 8) * (1 - e01(f, R002.s, R002.s + 10));
+				return [
+					...arenaColliders({ gateLocked: 1, waiting: 1 }),
+					...tableColliders('T1', tx(f), T1.z),
+					...broomColliders(8.6 + Math.sin(f / 90) * 2.4, -1.5),
+					...(show > 0.05 && cast.AYAH ? [panelCollider(...inFront(cast.AYAH.pose, 0.45, 2.0, 1.05), cast.AYAH.pose.yaw - 0.4, 1.1)] : []),
+				];
+			}}
 			inserts={{ panel: { type: 'panel', data: panelData } }}
 			anchors={(cast) => ({ panel: panelAnchor(inFront(cast.AYAH.pose, 0.45, 2.0, 1.05), cast.AYAH.pose.yaw - 0.4) })}
 			light="arena"
