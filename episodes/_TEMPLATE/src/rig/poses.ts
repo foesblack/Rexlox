@@ -596,3 +596,98 @@ export const typing: PoseFn = (f) => ({
 	headY: 3,
 	headRotate: 3 + sin(f, 40) * 2,
 });
+
+/* ---------- EP013 gestures (room Obby; smooth, SCENE_STYLE.md §0.13) ---------- */
+
+/** Anticipation before a jump: knees bent (body dips), arms swing back/down, head forward. */
+export const crouch: PoseFn = (f) => ({
+	bodyY: 34 + sin(f, 30) * 2,
+	torsoY: 6,
+	armRight: -18 + sin(f, 24) * 4,
+	armLeft: 18 - sin(f, 24) * 4,
+	headY: 4,
+	headRotate: sin(f, 40) * 2,
+});
+
+/** In the air: arms thrown up, legs tucked. */
+export const airborne: PoseFn = (f) => ({
+	armRight: 150 + sin(f, 16) * 6,
+	armLeft: -150 - sin(f, 16) * 6,
+	legRightLift: 22,
+	legLeftLift: 22,
+	torsoY: -4,
+	headRotate: sin(f, 20) * 3,
+});
+
+/**
+ * Landing at local frame `at`: a soft squash (body dips, arms out for balance)
+ * that recovers into `rest`. Small impact, R6 proportions untouched (only
+ * pose offsets, no scaling).
+ */
+export const land =
+	(at: number, rest: PoseFn = proud): PoseFn =>
+	(f, base) => {
+		const t = f - at;
+		const r = rest(f, base);
+		if (t < 0) return airborne(f, base);
+		// Dip in over 4 frames, then recover exponentially (≈ 0.3 s).
+		const dip = Math.exp(-t / 8) * Math.min(1, t / 4);
+		return {
+			...r,
+			bodyY: (r.bodyY ?? 0) + dip * 30,
+			torsoY: (r.torsoY ?? 0) + dip * 6,
+			armRight: (r.armRight ?? base.armRight) * (1 - dip) + 80 * dip,
+			armLeft: (r.armLeft ?? base.armLeft) * (1 - dip) - 80 * dip,
+		};
+	};
+
+/** Balancing on a small or wobbly platform: arms out, slow tilt from side to side. */
+export const balance: PoseFn = (f) => ({
+	armRight: 88 + sin(f, 26) * 14,
+	armLeft: -88 + sin(f, 26) * 14,
+	headRotate: sin(f, 26, 0.4) * 6,
+	bodyX: sin(f, 26) * 8,
+	torsoY: -2,
+});
+
+/** Hanging on to a ledge (nearly fell): both arms straight up, body low, legs kicking slowly. */
+export const hang: PoseFn = (f) => ({
+	armRight: 168,
+	armLeft: -168,
+	torsoY: 4,
+	headY: 4,
+	legRightLift: Math.max(0, sin(f, 18)) * 18,
+	legLeftLift: Math.max(0, -sin(f, 18)) * 18,
+	headRotate: sin(f, 30) * 3,
+});
+
+/** Hungry: both hands on the belly, slumped, slow sway. */
+export const hungry: PoseFn = (f) => ({
+	armRight: 34 + sin(f, 40) * 3,
+	armLeft: -34 - sin(f, 40) * 3,
+	torsoY: 6,
+	headY: 5,
+	headRotate: -5 + sin(f, 60) * 2,
+});
+
+/** Seated at a table eating: the right hand brings food to the mouth every `period` frames (eased). */
+export const eat =
+	(period = 40): PoseFn =>
+	(f) => {
+		const t = ((f % period) + period) % period / period;
+		const up = t < 0.4 ? ease(t / 0.4) : t < 0.6 ? 1 : 1 - ease((t - 0.6) / 0.4);
+		return {
+			armRight: 40 + up * 105,
+			armLeft: -50 + sin(f, 50) * 2,
+			headY: 2 - up * 2,
+			headRotate: -2 + up * 3,
+		};
+	};
+
+/** Reading a newspaper held up in front with both hands (pair with the Newspaper prop). */
+export const readPaper: PoseFn = (f) => ({
+	armRight: 70 + sin(f, 60) * 2,
+	armLeft: -70 - sin(f, 60) * 2,
+	headRotate: -3 + sin(f, 70) * 2,
+	headY: 2,
+});

@@ -174,7 +174,9 @@ const naskah = fs.readFileSync(path.join(PUB, 'naskah.txt'), 'utf8').replace(/\r
 // Split the script into speaker blocks. Accepted headers: "[NARATOR — GANESH]" (EP007+) or "NARATOR (GANESH)".
 const blocks = [];
 let current = null;
-for (const line of naskah.split('\n')) {
+// EP013: production scripts may end with "LAMPIRAN ACUAN REPOSITORY" (copies of repo docs) — not dialogue.
+const naskahBody = naskah.split(/\n\s*LAMPIRAN ACUAN REPOSITORY/)[0];
+for (const line of naskahBody.split('\n')) {
 	// Header styles seen so far:
 	//   EP007/008  [NARATOR — GANESH]
 	//   EP009      **[NARATOR — GANESH]**          (Markdown bold)
@@ -189,6 +191,14 @@ for (const line of naskah.split('\n')) {
 		/^\[([A-Z ]+ — [A-Z ]+)\]$/.exec(t) ??
 		(/^[A-Z ]+\([A-Z ]+\)$/.test(t) ? [t, t] : null) ??
 		(ep10 && ep10[1] !== 'VISUAL' ? [t, `${ep10[1]} — ${ep10[2].toUpperCase()}`] : null);
+	//   EP013      [NARATOR — GANESH] [excited] Teks yang dibacakan…   (header + direction + text on one line)
+	const ep13 = /^\[([A-Z][A-Z ]*[A-Z]) [—–-] ([A-Za-z]+)\]\s*((?:\[[^\]]*\]\s*)*)(\S.*)$/.exec(t);
+	if (ep13) {
+		current = { speaker: `${ep13[1]} — ${ep13[2].toUpperCase()}`, text: '' };
+		blocks.push(current);
+		current.text += ` ${ep13[4].replace(/\[[^\]]*\]/g, ' ')}`;
+		continue;
+	}
 	if (head) {
 		current = { speaker: head[1], text: '' };
 		blocks.push(current);
