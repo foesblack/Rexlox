@@ -204,7 +204,7 @@ export const S03 = () => {
 			members={members}
 			shots={SHOTS}
 			inserts={{ panel: { type: 'panel', data: panelData } }}
-			anchors={(cast) => ({ panel: panelAnchor(inFront(cast.AYAH.pose, 0.85, 2.15, 0.35), cast.AYAH.pose.yaw - 0.7) })}
+			anchors={(cast) => ({ panel: panelAnchor(inFront(cast.AYAH.pose, 0.45, 2.0, 1.05), cast.AYAH.pose.yaw - 0.4) })}
 			light="arena"
 			background="#8FD0FF"
 			world={(cast) => {
@@ -236,9 +236,9 @@ export const S03 = () => {
 							<Book3D pos={[0, -0.05, 0.05]} color={3} tilt={-1.1} />
 						</group>
 						<HoloPanel
-							pos={inFront(ay, 0.85, 2.15, 0.35)}
-							yaw={ay.yaw - 0.7}
-							width={1.8}
+							pos={inFront(ay, 0.45, 2.0, 1.05)}
+							yaw={ay.yaw - 0.4}
+							width={1.1}
 							show={f < R001.e + 30 ? Math.min(1, (f + 1) / 6) : e01(f, A004.s + 10, A004.s + 20)}
 							data={panelData}
 						/>

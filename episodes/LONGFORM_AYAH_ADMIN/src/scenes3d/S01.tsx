@@ -26,7 +26,7 @@ export const S01 = () => {
 			who: 'AYAH',
 			spec: spec('AYAH'),
 			path: still(0.5, 0.4),
-			yaw: [[0, 1.15]],
+			yaw: [[0, 0.9]],
 			look: [
 				[0, [1.4, 2.1, 0.45]],
 				[bell.e + 6, 'speaker'],
@@ -53,8 +53,8 @@ export const S01 = () => {
 				[R003.s + 62, 3.3, 2.1],
 			],
 			yaw: [
-				[0, -1.25],
-				[R003.s + 70, -1.0],
+				[0, -0.95],
+				[R003.s + 70, -0.8],
 			],
 			look: [
 				[0, [1.4, 2.1, 0.45]],
@@ -130,7 +130,7 @@ export const S01 = () => {
 			members={members}
 			shots={SHOTS}
 			inserts={{ panel: { type: 'panel', data: panelData } }}
-			anchors={(cast) => ({ panel: panelAnchor(inFront(cast.AYAH.pose, 0.85, 2.15, 0.35), cast.AYAH.pose.yaw - 0.7) })}
+			anchors={(cast) => ({ panel: panelAnchor(inFront(cast.AYAH.pose, 0.45, 2.0, 1.05), cast.AYAH.pose.yaw - 0.4) })}
 			light="arena"
 			background="#8FD0FF"
 			world={(cast) => {
@@ -141,8 +141,8 @@ export const S01 = () => {
 						<Arena3D f={f} st={{ bell: f < bell.e + 40 ? 1 : 0, schoolMode: 1, gateLocked: 0 }} />
 						<HoloPanel
 							pos={pos}
-							yaw={ay.yaw - 0.7}
-							width={1.8}
+							yaw={ay.yaw - 0.4}
+							width={1.1}
 							show={Math.min(1, (f + 6) / 6)}
 							data={panelData}
 						/>

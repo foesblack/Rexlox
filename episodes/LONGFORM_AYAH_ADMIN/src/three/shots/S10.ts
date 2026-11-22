@@ -2,7 +2,7 @@ import { q34, type ShotSpec } from '../shotTypes.ts';
 
 /**
  * S10 — MAIN BERSAMA. Restored arena (no uniforms, panel, broom, house, table).
- * Rexlox (16.8, 0.8); Ayah jumps back across the chasm to (17.6, −0.6).
+ * Rexlox (16.3, −0.4); Ayah jumps back across the chasm to (17.9, −0.4).
  * Build site (4.0, −4.5). Then HOME (evening): Ayah (−0.9, −2.3) and Rexlox
  * (0.9, −2.3) on the sofa; Ibu from the kitchen to (2.6, −0.4).
  */
@@ -19,7 +19,7 @@ export const SHOTS: ShotSpec[] = [
 		action: 'Spanduk sekolah, jeruji, ruang tunggu, sapu, rumah virtual hilang; pemain muncul kembali',
 		audio: 'pop ×3, musik hangat',
 	},
-	{ id: 'S10-02', from: 'line:S10_R001-2', framing: 'MEDIUM 3/4', ...q34(16.8, 0.8, -0.6, 1, 3.6, 2.0, 1.9, 34), purpose: 'Lompat kembali bisa', action: 'Rexlox melompat sungguhan, bersorak', audio: 'S10_R001' },
+	{ id: 'S10-02', from: 'line:S10_R001-2', framing: 'MEDIUM 3/4', ...q34(16.3, -0.4, 1.1, -1, 3.6, 2.0, 1.9, 34), purpose: 'Lompat kembali bisa', action: 'Rexlox melompat sungguhan, bersorak', audio: 'S10_R001' },
 	{
 		id: 'S10-03',
 		from: 'line:S10_R001+62',
@@ -30,11 +30,11 @@ export const SHOTS: ShotSpec[] = [
 		purpose: 'Ayah melompat menyeberang jurang (tanpa admin)',
 		action: 'Ayah ancang-ancang lalu lompat dari pos ke sisi Rexlox',
 	},
-	{ id: 'S10-04', from: 'line:S10_A001-2', framing: 'MEDIUM 3/4', ...q34(17.6, -0.6, -1.2, 1, 3.4, 2.3, 2.1), purpose: 'Tombol admin hilang', action: 'Ayah meraba udara tempat panel dulu', audio: 'S10_A001' },
-	{ id: 'S10-05', from: 'line:S10_R002-2', framing: 'TWO-SHOT', cam: [17.0, 2.5, 7.6], look: [17.2, 1.7, 0.1], fov: 32, purpose: 'Penjelasan: hadiah berakhir karena pilihan Ayah', action: 'Rexlox menjelaskan; Ayah mengangguk', audio: 'S10_R002' },
-	{ id: 'S10-06', from: 'line:S10_A002-2', framing: 'CLOSE', ...q34(17.6, -0.6, -1.2, 1, 2.2, 2.3, 2.25, 30), purpose: 'Refleksi Ayah', action: 'Ayah menunduk sebentar', audio: 'S10_A002', hold: true },
-	{ id: 'S10-07', from: 'line:S10_R003-2', framing: 'CLOSE', ...q34(16.8, 0.8, 1.9, -1, 2.1, 2.05, 2.0, 30), purpose: 'Pertanyaan lembut Rexlox', action: 'Rexlox menatap Ayah', audio: 'S10_R003', hold: true },
-	{ id: 'S10-08', from: 'line:S10_A003-2', framing: 'MEDIUM 3/4', ...q34(17.6, -0.6, -1.2, 1, 3.2, 2.3, 2.0), purpose: 'Ayah minta diajari', action: 'Tangan Ayah di bahu Rexlox', audio: 'S10_A003' },
+	{ id: 'S10-04', from: 'line:S10_A001-2', framing: 'MEDIUM 3/4', ...q34(17.9, -0.4, -1.1, 1, 3.4, 2.3, 2.1), purpose: 'Tombol admin hilang', action: 'Ayah meraba udara tempat panel dulu', audio: 'S10_A001' },
+	{ id: 'S10-05', from: 'line:S10_R002-2', framing: 'TWO-SHOT', cam: [17.1, 2.5, 7.2], look: [17.1, 1.7, -0.4], fov: 32, purpose: 'Penjelasan: hadiah berakhir karena pilihan Ayah', action: 'Rexlox menjelaskan; Ayah mengangguk', audio: 'S10_R002' },
+	{ id: 'S10-06', fixed: true, from: 'line:S10_A002-2', framing: 'CLOSE', cam: [16.0, 2.35, 2.35], look: [17.9, 2.3, -0.4], fov: 30, purpose: 'Refleksi Ayah', action: 'Ayah menunduk sebentar', audio: 'S10_A002', hold: true },
+	{ id: 'S10-07', from: 'line:S10_R003-2', framing: 'CLOSE', ...q34(16.3, -0.4, 1.1, 1, 2.1, 2.05, 2.0, 30), purpose: 'Pertanyaan lembut Rexlox', action: 'Rexlox menatap Ayah', audio: 'S10_R003', hold: true },
+	{ id: 'S10-08', fixed: true, from: 'line:S10_A003-2', framing: 'MEDIUM 3/4', cam: [16.2, 2.5, 3.0], look: [17.6, 2.0, -0.4], fov: 32, purpose: 'Ayah minta diajari', action: 'Tangan Ayah di bahu Rexlox', audio: 'S10_A003' },
 	{
 		id: 'S10-09',
 		from: 'line:S10_R004-2',

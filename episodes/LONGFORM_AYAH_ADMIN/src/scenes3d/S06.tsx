@@ -128,7 +128,7 @@ export const S06 = () => {
 			members={members}
 			shots={SHOTS}
 			inserts={{ panel: { type: 'panel', data: panelData } }}
-			anchors={(cast) => ({ panel: panelAnchor(inFront(cast.AYAH.pose, 0.95, 1.3, 0.25), cast.AYAH.pose.yaw - 0.35) })}
+			anchors={(cast) => ({ panel: panelAnchor(inFront(cast.AYAH.pose, 0.55, 1.05, 0.95), cast.AYAH.pose.yaw - 0.3) })}
 			light={emergency > 0.5 ? 'emergency' : 'arena'}
 			background="#8FD0FF"
 			world={(cast) => {
@@ -139,9 +139,9 @@ export const S06 = () => {
 						<Table3D pos={[T1.x, 0, T1.z]} />
 						<Broom3D pos={[bx, 0, bz]} yaw={byaw} t={f} />
 						<HoloPanel
-							pos={inFront(ay, 0.95, 1.3, 0.25)}
-							yaw={ay.yaw - 0.35}
-							width={1.4}
+							pos={inFront(ay, 0.55, 1.05, 0.95)}
+							yaw={ay.yaw - 0.3}
+							width={0.8}
 							show={1}
 							data={panelData}
 						/>

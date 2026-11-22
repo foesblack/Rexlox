@@ -39,6 +39,7 @@ if (valid.length === 0) {
 const npx = (args) => spawnSync('npx', args, { cwd: EP, stdio: 'inherit', shell: process.platform === 'win32' });
 
 console.log('[still] bundling sekali → build/');
+fs.rmSync(path.join(EP, 'build'), { recursive: true, force: true }); // always a fresh bundle of the current code
 let r = npx(['remotion', 'bundle', 'src/index.ts', '--out-dir=build']);
 if (r.status !== 0) process.exit(r.status ?? 1);
 

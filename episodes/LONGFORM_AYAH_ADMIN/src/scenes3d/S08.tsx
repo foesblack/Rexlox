@@ -139,7 +139,7 @@ export const S08 = () => {
 			members={members}
 			shots={SHOTS}
 			inserts={{ panel: { type: 'panel', data: panelData } }}
-			anchors={(cast) => ({ panel: panelAnchor(inFront(cast.AYAH.pose, 0.85, 2.15, 0.35), cast.AYAH.pose.yaw - 0.7) })}
+			anchors={(cast) => ({ panel: panelAnchor(inFront(cast.AYAH.pose, 0.45, 2.0, 1.05), cast.AYAH.pose.yaw - 0.4) })}
 			light="arena"
 			background="#8FD0FF"
 			world={(cast) => {
@@ -153,9 +153,9 @@ export const S08 = () => {
 						))}
 						<Broom3D pos={[8.6 + Math.sin(f / 90) * 2.4, 0, -1.5]} yaw={Math.cos(f / 90) > 0 ? Math.PI / 2 : -Math.PI / 2} t={f} />
 						<HoloPanel
-							pos={inFront(ay, 0.85, 2.15, 0.35)}
-							yaw={ay.yaw - 0.7}
-							width={1.8}
+							pos={inFront(ay, 0.45, 2.0, 1.05)}
+							yaw={ay.yaw - 0.4}
+							width={1.1}
 							show={e01(f, R001.s, R001.s + 8) * (1 - e01(f, R002.s, R002.s + 10))}
 							data={panelData}
 						/>

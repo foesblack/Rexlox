@@ -44,6 +44,7 @@ export type Anchor = { pos: V3; normal: V3; dist?: number };
 
 const wrapA = (x: number) => (Number.isFinite(x) ? x - Math.PI * 2 * Math.floor((x + Math.PI) / (Math.PI * 2)) : 0);
 const FACE_CAST = ['REXLOX', 'AYAH', 'IBU'];
+const FACE_CACHE = new Map<string, { who: string | null; facing: number; p0: { x: number; z: number } }>();
 
 /**
  * Current camera (position, look-at, fov) from the shot list; hard cuts between shots.
@@ -76,34 +77,78 @@ export const cameraAt = (shots: ResolvedShot[], f: number, cast: Record<string, 
 		const nl = Math.hypot(n[0], n[1], n[2]) || 1;
 		look = an.pos;
 		pos = [an.pos[0] + (n[0] / nl) * d, an.pos[1] + (n[1] / nl) * d + 0.04, an.pos[2] + (n[2] / nl) * d];
-	} else if ((cur.framing === 'CLOSE' || cur.framing === 'MEDIUM 3/4') && castAtStart) {
-		const start = castAtStart(cur.s);
-		let who: string | null = null;
-		let best = 2.2;
-		for (const k of FACE_CAST) {
-			const c = start[k];
-			if (!c || c.visible <= 0) continue;
-			const dd = Math.hypot(c.pose.x - cur.look[0], c.pose.z - cur.look[2]);
-			if (dd < best) {
-				best = dd;
-				who = k;
+	} else if ((cur.framing === 'CLOSE' || cur.framing === 'MEDIUM 3/4') && castAtStart && !cur.fixed) {
+		// Subject + its average face direction over the shot (cached per shot).
+		let info = FACE_CACHE.get(cur.id);
+		if (!info) {
+			const start = castAtStart(cur.s);
+			let who: string | null = null;
+			let best = 2.2;
+			for (const k of FACE_CAST) {
+				const c = start[k];
+				if (!c || c.visible <= 0) continue;
+				const dd = Math.hypot(c.pose.x - cur.look[0], c.pose.z - cur.look[2]);
+				if (dd < best) {
+					best = dd;
+					who = k;
+				}
 			}
+			let sx = 0;
+			let sz = 0;
+			if (who) {
+				const len = Math.max(1, cur.e - cur.s);
+				for (const q of [0, 0.3, 0.6, 0.95]) {
+					const c = q === 0 ? start[who] : castAtStart(cur.s + Math.floor(len * q))[who];
+					if (!c) continue;
+					const fa = c.pose.yaw + c.pose.twist + c.pose.headYaw;
+					sx += Math.sin(fa);
+					sz += Math.cos(fa);
+				}
+			}
+			info = { who, facing: Math.atan2(sx, sz), p0: who ? { x: start[who].pose.x, z: start[who].pose.z } : { x: 0, z: 0 } };
+			FACE_CACHE.set(cur.id, info);
 		}
-		if (who) {
-			const p0 = start[who].pose;
-			const facing = p0.yaw + p0.twist + p0.headYaw;
+		if (info.who) {
+			const who = info.who;
 			const vx = pos[0] - look[0];
 			const vz = pos[2] - look[2];
 			const hd = Math.hypot(vx, vz);
-			const rel = wrapA(Math.atan2(vx, vz) - facing);
-			const lim = 0.87;
+			const rel = wrapA(Math.atan2(vx, vz) - info.facing);
+			const lim = 0.52;
 			const clamped = Math.max(-lim, Math.min(lim, rel));
-			const ang = facing + clamped;
-			const p = cast[who] ? cast[who].pose : p0;
-			const lx = p.x + (look[0] - p0.x);
-			const lz = p.z + (look[2] - p0.z);
-			look = [lx, look[1], lz];
-			pos = [lx + Math.sin(ang) * hd, pos[1], lz + Math.cos(ang) * hd];
+			const p = cast[who] ? cast[who].pose : { x: info.p0.x, z: info.p0.z };
+			const lx = p.x + (look[0] - info.p0.x);
+			const lz = p.z + (look[2] - info.p0.z);
+			const target: V3 = [lx, look[1], lz];
+			// Avoid other characters between the camera and the face: try the authored side,
+			// the mirrored side, then a higher camera.
+			const blocked = (c: V3) => {
+				for (const [k, o] of Object.entries(cast)) {
+					if (k === who || o.visible <= 0) continue;
+					const pts: V3[] = [o.head, [o.head[0], o.head[1] + 0.5, o.head[2]], [o.pose.x, o.pose.y + 1.3, o.pose.z]];
+					for (const h0 of pts) {
+						const h: V3 = [h0[0], h0[1] + (k === 'AYAH' || k === 'REXLOX' || k === 'IBU' ? o.pose.hipY : 0), h0[2]];
+						const dx = target[0] - c[0];
+						const dy = target[1] - c[1];
+						const dz = target[2] - c[2];
+						const L2 = dx * dx + dy * dy + dz * dz;
+						const u = Math.max(0, Math.min(1, ((h[0] - c[0]) * dx + (h[1] - c[1]) * dy + (h[2] - c[2]) * dz) / L2));
+						if (u > 0.92) continue;
+						const qx = c[0] + dx * u - h[0];
+						const qy = c[1] + dy * u - h[1];
+						const qz = c[2] + dz * u - h[2];
+						if (qx * qx + qy * qy + qz * qz < 0.62 * 0.62) return true;
+					}
+				}
+				return false;
+			};
+			const at = (ang: number, dy: number, dist: number): V3 => [lx + Math.sin(ang) * dist, pos[1] + dy, lz + Math.cos(ang) * dist];
+			const cands: V3[] = [at(info.facing + clamped, 0, hd), at(info.facing - clamped, 0, hd), at(info.facing, 0, hd), at(info.facing + clamped * 0.5, 0.9, hd * 0.85), at(info.facing, 1.2, hd * 0.8)];
+			const authored: V3 = [pos[0] + (lx - look[0]), pos[1], pos[2] + (lz - look[2])];
+			cands.push(at(info.facing + clamped * 1.6, 0.3, hd), at(info.facing - clamped * 1.6, 0.3, hd), authored);
+			const high = at(info.facing, 1.7, hd * 1.15);
+			pos = cands.find((c) => !blocked(c)) ?? (blocked(high) ? at(info.facing + clamped, 2.6, hd * 1.4) : high);
+			look = target;
 		}
 	}
 	const fov = cur.fov2 !== undefined ? (cur.fov ?? 35) + (cur.fov2 - (cur.fov ?? 35)) * t : cur.fov ?? 35;

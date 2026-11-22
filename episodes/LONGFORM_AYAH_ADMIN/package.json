@@ -17,7 +17,8 @@
     "semua": "npm install && npm run render",
     "all": "npm install && npm run render",
     "music": "node scripts/make-music.mjs",
-    "shotlist": "node --no-warnings scripts/shotlist.mjs"
+    "shotlist": "node --no-warnings scripts/shotlist.mjs",
+    "render:chunks": "npm run validate && node scripts/render-chunks.mjs"
   },
   "dependencies": {
     "@fontsource/lilita-one": "5.3.0",

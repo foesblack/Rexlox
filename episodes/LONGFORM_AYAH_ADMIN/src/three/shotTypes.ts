@@ -35,6 +35,8 @@ export type ShotSpec = {
 	prop?: string;
 	transition?: string;
 	audio?: string;
+	/** Keep the authored camera exactly (no face-direction correction) — tight hand-composed spaces. */
+	fixed?: boolean;
 	/** Deliberate long hold (emotional beat) — allowed over 8 s. */
 	hold?: boolean;
 };

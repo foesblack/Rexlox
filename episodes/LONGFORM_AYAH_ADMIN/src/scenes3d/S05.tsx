@@ -16,7 +16,7 @@ import { Scene3D, inFront, panelAnchor, showFrom, spec, still, useScene3D } from
  * room (not hurt, not deleted). Under the table: shoulder contact, space kept.
  */
 export const T1 = { x: 14.6, z: 3.4 };
-export const UNDER = { rex: { x: 14.15, z: 3.35 }, ayah: { x: 15.1, z: 3.45 } };
+export const UNDER = { rex: { x: 13.85, z: 3.35 }, ayah: { x: 15.35, z: 3.45 } };
 
 /** The S04 books (same seeds) lying in the field. */
 export const fieldBooks = () => Array.from({ length: 7 }, (_, i) => ({ x: 14.5 + random(`s4b${i}`) * 4, z: -2.5 + random(`s4z${i}`) * 3.5, yaw: random(`s4y${i}`) * 3 }));
@@ -211,7 +211,7 @@ export const S05 = () => {
 			members={members}
 			shots={SHOTS}
 			inserts={{ panel: { type: 'panel', data: panelData } }}
-			anchors={(cast) => ({ panel: panelAnchor(inFront(cast.AYAH.pose, 0.85, 2.15, 0.35), cast.AYAH.pose.yaw - 0.7) })}
+			anchors={(cast) => ({ panel: panelAnchor(inFront(cast.AYAH.pose, 0.45, 2.0, 1.05), cast.AYAH.pose.yaw - 0.4) })}
 			light="arena"
 			background="#8FD0FF"
 			world={(cast) => {
@@ -244,9 +244,9 @@ export const S05 = () => {
 						<Table3D pos={[T1.x, 0, T1.z]} />
 						{f >= on.s ? <Broom3D pos={b} yaw={byaw} t={f} scale={Math.min(1, (f - on.s) / 8)} /> : null}
 						<HoloPanel
-							pos={inFront(ay, 0.85, 2.15, 0.35)}
-							yaw={ay.yaw - 0.7}
-							width={1.9}
+							pos={inFront(ay, 0.45, 2.0, 1.05)}
+							yaw={ay.yaw - 0.4}
+							width={1.15}
 							show={e01(f, pn.s, pn.s + 8) * (1 - e01(f, R002.e, R002.e + 10))}
 							data={panelData}
 						/>

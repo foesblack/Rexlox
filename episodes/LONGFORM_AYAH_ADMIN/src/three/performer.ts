@@ -238,7 +238,7 @@ export const evaluateCast = (members: Member3D[], lines: Line[], f: number, scen
 			const target = base[speaking.d.speaker].pos;
 			const want = yawToward(pos, [target[0], target[2]]);
 			const k = EASE(clamp((f - speaking.s - 4) / 14, 0, 1)) * (1 - EASE(clamp((f - speaking.e + 6) / 14, 0, 1)));
-			yaw += wrap(want - yaw) * 0.4 * k;
+			yaw += wrap(want - yaw) * 0.22 * k;
 		}
 		pose.yaw = yaw;
 
@@ -308,12 +308,13 @@ export const evaluateCast = (members: Member3D[], lines: Line[], f: number, scen
 			const rel = wrap(yawToward(myHead, [target[0], target[2]]) - pose.yaw - pose.twist);
 			const dist = Math.hypot(target[0] - myHead[0], target[2] - myHead[2]);
 			const pitch = Math.atan2(target[1] - myHead[1], Math.max(0.3, dist));
-			const hy = clamp(rel, -1.1, 1.1);
+			// Staging cheat: the head turns at most ~35°, the eyes do the rest, so faces stay readable to camera.
+			const hy = clamp(rel, -0.45, 0.45);
 			const extra = rel - hy;
-			pose.headYaw += hy * 0.85;
-			pose.twist += clamp(extra * 0.5 + hy * 0.12, -0.4, 0.4);
+			pose.headYaw += hy;
+			pose.twist += clamp(extra * 0.25 + hy * 0.1, -0.2, 0.2);
 			pose.headPitch += clamp(pitch, -0.6, 0.5) * 0.8;
-			lookX = clamp(-(rel - hy * 0.85) * 1.2, -1, 1);
+			lookX = clamp(-(rel - hy) * 1.4 - hy * 0.5, -1, 1);
 			lookY = clamp(-pitch * 0.6, -1, 1);
 		}
 
