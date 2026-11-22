@@ -466,3 +466,133 @@ export const strain: PoseFn = (f) => ({
 	headY: 3,
 	headRotate: sin(f, 22) * 2,
 });
+
+/* ---------- EP012 gestures (Ibu ikut main Roblox; all smooth, SCENE_STYLE.md §0.13) ---------- */
+
+/** Walking backward by mistake (anim="walk"): arms forward and a bit up, leaning back, unsure head wobble. */
+export const walkBack: PoseFn = (f) => ({
+	armRight: 55 + sin(f, 30) * 8,
+	armLeft: -55 + sin(f, 30, 1.2) * 8,
+	torsoY: 2,
+	headRotate: -4 + sin(f, 40) * 4,
+});
+
+/**
+ * Bumping into something behind (at local frame `at`): an eased jolt forward,
+ * arms fly up, head snaps, then it settles into the given `rest` pose.
+ */
+export const bump =
+	(at: number, rest: PoseFn = shock): PoseFn =>
+	(f, base) => {
+		const t = f - at;
+		if (t < 0) return walkBack(f, base);
+		const k = Math.exp(-t / 10);
+		const jolt = Math.sin(Math.min(1, t / 6) * Math.PI) * k;
+		const r = rest(f, base);
+		return {
+			...r,
+			bodyX: (r.bodyX ?? 0) + jolt * 18,
+			bodyY: (r.bodyY ?? 0) - jolt * 20,
+			headRotate: (r.headRotate ?? 0) + jolt * 10,
+			armRight: (r.armRight ?? base.armRight) + jolt * 30,
+			armLeft: (r.armLeft ?? base.armLeft) - jolt * 30,
+		};
+	};
+
+/** Bargaining: one hand chops forward on the words (palm out), the other on the hip — a firm, slow beat. */
+export const bargain: PoseFn = (f) => {
+	const beat = Math.max(0, sin(f, 16));
+	return {
+		armLeft: -70 - beat * 28,
+		armRight: 34 + breathe(f).arm,
+		torsoY: -2 + beat * 1.5,
+		headRotate: 4 + sin(f, 16) * 3,
+		bodyX: beat * 4,
+	};
+};
+
+/** "Beli dua!": hand raised high showing two fingers, small wiggle. */
+export const raiseTwo: PoseFn = (f) => ({
+	armLeft: -150 + sin(f, 12) * 6,
+	armRight: 24 + breathe(f).arm,
+	headRotate: -5 + sin(f, 30) * 2,
+	torsoY: -3,
+});
+
+/** Open arms for a hug (CTA): both arms wide, gentle sway, warm lean. */
+export const offerHug: PoseFn = (f) => ({
+	armRight: 98 + sin(f, 36) * 8,
+	armLeft: -98 - sin(f, 36, 0.4) * 8,
+	torsoY: -3 + sin(f, 46) * 1.5,
+	headRotate: sin(f, 50) * 3,
+	bodyY: -Math.abs(sin(f, 72)) * 6,
+});
+
+/** Apologizing: bowing (head and torso down), hands together in front, slow nod. */
+export const bow: PoseFn = (f) => ({
+	armRight: 26,
+	armLeft: -26,
+	torsoY: 10 + Math.max(0, sin(f, 30)) * 4,
+	headY: 10,
+	headRotate: sin(f, 60) * 2,
+	bodyY: 8,
+});
+
+/**
+ * Tug-of-war over a sword: arms reach toward the opponent (`dir` 1 = pulling
+ * from the image left toward the right), leaning back, rhythmic heave.
+ */
+export const tug =
+	(dir: 1 | -1, phase = 0): PoseFn =>
+	(f) => {
+		const heave = sin(f + phase, 20);
+		return {
+			// Reaching toward the opponent: the arm on that side is horizontal (±90°), the other hangs.
+			armRight: dir === 1 ? 26 + heave * 4 : 88 + heave * 6,
+			armLeft: dir === 1 ? -88 - heave * 6 : -26 - heave * 4,
+			bodyX: -dir * (6 + heave * 10),
+			torsoY: -2 + Math.abs(heave) * 2,
+			headRotate: -dir * (6 + heave * 3),
+		};
+	};
+
+/** Lifting a carpet (at local frame `at`): crouch and grab low, then swing both arms up. */
+export const liftCarpet =
+	(at: number): PoseFn =>
+	(f) => {
+		const down = ease((f - (at - 16)) / 12);
+		const up = ease((f - at) / 12);
+		return {
+			bodyY: 46 * down * (1 - up * 0.8),
+			torsoY: 6 * down * (1 - up),
+			armRight: 18 + 50 * down + 70 * up,
+			armLeft: -18 - 50 * down - 70 * up,
+			headY: 4 * down * (1 - up),
+			headRotate: sin(f, 40) * 2,
+		};
+	};
+
+/** Pointing at the own eyes ("pakai MATA!"): left hand raised beside the eyes, smug head tilt. */
+export const pointEyes: PoseFn = (f) => ({
+	armLeft: -162 + sin(f, 24) * 3,
+	armRight: 30 + breathe(f).arm,
+	headRotate: 6 + sin(f, 36) * 2,
+	torsoY: -3,
+});
+
+/** Tired walk-in with a bag (anim="walk", slow): shoulders low, bag arm hanging, head drooping. Use hold="briefcase". */
+export const tiredBag: PoseFn = (f) => ({
+	armRight: 4 + sin(f, 50) * 2,
+	armLeft: -10 - breathe(f).arm,
+	torsoY: 5,
+	headY: 5,
+	headRotate: -6 + sin(f, 70) * 2,
+});
+
+/** Typing on a laptop on the lap, totally absorbed (Ibu bargaining online). */
+export const typing: PoseFn = (f) => ({
+	armRight: 44 + Math.max(0, sin(f, 8)) * 8,
+	armLeft: -44 - Math.max(0, sin(f, 8, Math.PI)) * 8,
+	headY: 3,
+	headRotate: 3 + sin(f, 40) * 2,
+});

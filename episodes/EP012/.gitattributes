@@ -1,0 +1,5 @@
+# Final episode inputs are checked by SHA-256 (scripts/input.lock.json): keep them byte-for-byte.
+public/narasi.mp3 binary
+public/narasi.srt -text
+public/naskah.txt -text
+public/sfx/*.wav binary

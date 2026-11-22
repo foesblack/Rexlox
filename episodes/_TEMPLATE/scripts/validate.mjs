@@ -180,16 +180,19 @@ for (const line of naskah.split('\n')) {
 	//   EP009      **[NARATOR — GANESH]**          (Markdown bold)
 	//   EP010      NARATOR — Ganesh (antusias) [excited]   (voice name in any case, notes after it)
 	// Lines starting with "VISUAL" are directions, not dialogue.
+	//   EP012      [NARATOR - Ganesh]                (ASCII hyphen, voice name in any case)
 	const t = line.trim().replace(/^\*+|\*+$/g, '').trim();
+	const ep12 = /^\[([A-Z][A-Z ]*[A-Z])\s+[-–—]\s+([A-Za-z]+)\]$/.exec(t);
 	const ep10 = /^([A-Z][A-Z ]*[A-Z]) — ([A-Za-z]+)\s*(\([^)]*\))?\s*(\[[^\]]*\])?$/.exec(t);
 	const head =
+		(ep12 ? [t, `${ep12[1]} — ${ep12[2].toUpperCase()}`] : null) ??
 		/^\[([A-Z ]+ — [A-Z ]+)\]$/.exec(t) ??
 		(/^[A-Z ]+\([A-Z ]+\)$/.test(t) ? [t, t] : null) ??
 		(ep10 && ep10[1] !== 'VISUAL' ? [t, `${ep10[1]} — ${ep10[2].toUpperCase()}`] : null);
 	if (head) {
 		current = { speaker: head[1], text: '' };
 		blocks.push(current);
-	} else if (/^VISUAL\b/.test(t) || /^(HOOK|DAY \d+)$/.test(t)) {
+	} else if (/^VISUAL\b/.test(t) || /^(HOOK|DAY \d+|ENDING|CTA)$/.test(t)) {
 		// stage direction / section heading: not spoken
 	} else if (current && t && !/^\[.*\]$/.test(t) && !/^DAY \d+$/.test(t)) {
 		current.text += ` ${t.replace(/\[[^\]]*\]/g, ' ')}`;

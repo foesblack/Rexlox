@@ -18,6 +18,7 @@ import {
 import { useMouthOpen, type Speaker } from '../engine';
 import { CarKey, Deed, ExamPaper, PrincipalCard, SneakerBox } from '../props/Ep9Props';
 import { ScorePaper } from '../props/Ep11Props';
+import { Briefcase, DominoCrown, DuckHat, GoldenKey } from '../props/Ep12Props';
 import { EYE_SPOTS, TearLayer, rotateAroundNeck, type TearOptions } from './Tears';
 
 /**
@@ -37,7 +38,9 @@ import { EYE_SPOTS, TearLayer, rotateAroundNeck, type TearOptions } from './Tear
  */
 
 /** Props a hand can hold. hammer follows the arm; the others stay upright (EP009: ID card, deed, shoe box, car key, exam paper). */
-export type HoldKind = 'hammer' | 'card' | 'deed' | 'sneakers' | 'key' | 'paper' | 'score';
+export type HoldKind = 'hammer' | 'card' | 'deed' | 'sneakers' | 'key' | 'paper' | 'score' | 'goldkey' | 'briefcase';
+/** Accessory worn on top of the head (EP012); follows headRotate / headY around the neck pivot. */
+export type HatKind = 'duck' | 'domino';
 
 export type ExprKey = [frame: number, expression: Expression];
 /** idle / walk come from the master rig; run = the master walk cycle at double speed (EP008); none = master pose. */
@@ -89,6 +92,10 @@ export type ActorProps = {
 	tears?: TearOptions;
 	/** 0..1 trembling frown (trying to cry). */
 	quiver?: number;
+	/** Accessory on the head (EP012: duck hat, Domino Crown). */
+	hat?: HatKind;
+	/** 0..1 pop-in of the hat (0 = not worn). */
+	hatIn?: number;
 	style?: CSSProperties;
 };
 
@@ -167,6 +174,8 @@ export const Actor = ({
 	eyesClosed = 0,
 	tears,
 	quiver = 0,
+	hat,
+	hatIn = 1,
 	style,
 }: ActorProps) => {
 	const frame = useCurrentFrame();
@@ -295,6 +304,21 @@ export const Actor = ({
 					))}
 				</svg>
 			) : null}
+			{hat && hatIn > 0
+				? (() => {
+						// Head top (master anchor), rotated with the head around the neck pivot, then moved with the body.
+						const crown = rotateAroundNeck({ x: 330, y: head.y + 6 }, p.headRotate);
+						const hx = left + (crown.x + p.bodyX - v.x) * unit;
+						const hyFrame = top + (crown.y + p.bodyY + p.torsoY + p.headY - v.y) * unit;
+						return (
+							<svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: 'absolute', inset: 0, overflow: 'visible', pointerEvents: 'none' }}>
+								<g transform={`translate(${hx} ${hyFrame}) rotate(${p.headRotate}) scale(${unit * (0.6 + 0.4 * hatIn)})`} opacity={Math.min(1, hatIn * 2)}>
+									{hat === 'duck' ? <DuckHat s={0.9} t={frame} /> : <DominoCrown s={0.55} t={frame} glow={0} />}
+								</g>
+							</svg>
+						);
+					})()
+				: null}
 			{tears ? (
 				<svg width={1080} height={1920} viewBox="0 0 1080 1920" style={{ position: 'absolute', inset: 0, overflow: 'visible', pointerEvents: 'none' }}>
 					<TearLayer opts={tears} eyes={eyesAt} />
@@ -343,6 +367,14 @@ const HeldProp = ({ kind, angle, x, y, armLength, unit }: { kind: HoldKind; angl
 					) : kind === 'score' ? (
 						<g transform="translate(0 -100)">
 							<ScorePaper s={0.62} />
+						</g>
+					) : kind === 'goldkey' ? (
+						<g transform="translate(0 -60) rotate(12)">
+							<GoldenKey s={0.55} />
+						</g>
+					) : kind === 'briefcase' ? (
+						<g transform="translate(0 -6)">
+							<Briefcase s={0.9} />
 						</g>
 					) : kind === 'key' ? (
 						<g transform="translate(0 -40)">

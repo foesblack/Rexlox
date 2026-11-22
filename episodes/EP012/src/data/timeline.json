@@ -1,0 +1,659 @@
+{
+  "episode": "EP012",
+  "title": "Bagaimana Jika IBU Kamu Ikut Main ROBLOX?!",
+  "video": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "audio": {
+    "narration": "narasi.mp3",
+    "srt": "narasi.srt",
+    "script": "naskah.txt",
+    "narrationVolume": 1
+  },
+  "speakers": {
+    "NARATOR": "NARATOR — GANESH",
+    "REXLOX": "REXLOX — REHAN",
+    "IBU": "IBU — ZORIN",
+    "AYAH": "AYAH — MIZANI"
+  },
+  "cueSpeaker": {
+    "1": "NARATOR",
+    "2": "REXLOX",
+    "3": "IBU",
+    "4": "NARATOR",
+    "5": "NARATOR",
+    "6": "IBU",
+    "7": "REXLOX",
+    "8": "NARATOR",
+    "9": "NARATOR",
+    "10": "NARATOR",
+    "11": "NARATOR",
+    "12": "IBU",
+    "13": "IBU",
+    "14": "IBU",
+    "15": "NARATOR",
+    "16": "NARATOR",
+    "17": "REXLOX",
+    "18": "IBU",
+    "19": "NARATOR",
+    "20": "NARATOR",
+    "21": "IBU",
+    "22": "IBU",
+    "23": "NARATOR",
+    "24": "NARATOR",
+    "25": "NARATOR",
+    "26": "REXLOX",
+    "27": "NARATOR",
+    "28": "NARATOR",
+    "29": "NARATOR",
+    "30": "REXLOX",
+    "31": "IBU",
+    "32": "NARATOR",
+    "33": "NARATOR",
+    "34": "NARATOR",
+    "35": "REXLOX",
+    "36": "IBU",
+    "37": "NARATOR",
+    "38": "AYAH",
+    "39": "IBU",
+    "40": "IBU",
+    "41": "AYAH",
+    "42": "REXLOX",
+    "43": "REXLOX",
+    "44": "NARATOR"
+  },
+  "shots": [
+    {
+      "id": "S01",
+      "first": 1,
+      "last": 1,
+      "title": "Hook: Ibu ikut main Roblox?"
+    },
+    {
+      "id": "S02",
+      "first": 2,
+      "last": 3,
+      "title": "Rexlox mengejek, Ibu mau coba"
+    },
+    {
+      "id": "S03",
+      "first": 4,
+      "last": 5,
+      "title": "Hari 1: Ibu jalan mundur"
+    },
+    {
+      "id": "S04",
+      "first": 6,
+      "last": 6,
+      "title": "Nabrak pohon"
+    },
+    {
+      "id": "S05",
+      "first": 7,
+      "last": 7,
+      "title": "Rexlox: pencet W"
+    },
+    {
+      "id": "S06",
+      "first": 8,
+      "last": 8,
+      "title": "Ibu akhirnya bisa jalan"
+    },
+    {
+      "id": "S07",
+      "first": 9,
+      "last": 9,
+      "title": "Misi: kunci emas hilang"
+    },
+    {
+      "id": "S08",
+      "first": 10,
+      "last": 11,
+      "title": "Hari 2: topi bebek 1.000 R$"
+    },
+    {
+      "id": "S09",
+      "first": 12,
+      "last": 14,
+      "title": "SERIBU?! menawar 200"
+    },
+    {
+      "id": "S10",
+      "first": 15,
+      "last": 16,
+      "title": "Penjual terdiam, lalu setuju"
+    },
+    {
+      "id": "S11",
+      "first": 17,
+      "last": 18,
+      "title": "Bisa ditawar?! Namanya juga Ibu"
+    },
+    {
+      "id": "S12",
+      "first": 19,
+      "last": 20,
+      "title": "Hari 3: berebut pedang"
+    },
+    {
+      "id": "S13",
+      "first": 21,
+      "last": 22,
+      "title": "Ibu menegur: GANTIAN"
+    },
+    {
+      "id": "S14",
+      "first": 23,
+      "last": 23,
+      "title": "Minta maaf"
+    },
+    {
+      "id": "S15",
+      "first": 24,
+      "last": 25,
+      "title": "Satu server memanggil IBU"
+    },
+    {
+      "id": "S16",
+      "first": 26,
+      "last": 26,
+      "title": "Rexlox: bukan sekolah!"
+    },
+    {
+      "id": "S17",
+      "first": 27,
+      "last": 27,
+      "title": "CTA: pelukan dari Ibu"
+    },
+    {
+      "id": "S18",
+      "first": 28,
+      "last": 29,
+      "title": "Hari 4: Rexlox menyerah"
+    },
+    {
+      "id": "S19",
+      "first": 30,
+      "last": 31,
+      "title": "Kunci nggak ketemu, Ibu bantu"
+    },
+    {
+      "id": "S20",
+      "first": 32,
+      "last": 33,
+      "title": "Tiga langkah, angkat karpet"
+    },
+    {
+      "id": "S21",
+      "first": 34,
+      "last": 35,
+      "title": "KETEMU! dari tadi di situ"
+    },
+    {
+      "id": "S22",
+      "first": 36,
+      "last": 36,
+      "title": "Pakai MATA!"
+    },
+    {
+      "id": "S23",
+      "first": 37,
+      "last": 37,
+      "title": "Malamnya: Ayah pulang"
+    },
+    {
+      "id": "S24",
+      "first": 38,
+      "last": 38,
+      "title": "Ayah: makan malamnya mana?"
+    },
+    {
+      "id": "S25",
+      "first": 39,
+      "last": 40,
+      "title": "Ibu nawar Domino Crown"
+    },
+    {
+      "id": "S26",
+      "first": 41,
+      "last": 41,
+      "title": "Ayah kaget, tas jatuh"
+    },
+    {
+      "id": "S27",
+      "first": 42,
+      "last": 43,
+      "title": "Rexlox tertawa: pasar vs Roblox"
+    },
+    {
+      "id": "S28",
+      "first": 44,
+      "last": 44,
+      "title": "Ajakan komentar IBU"
+    }
+  ],
+  "sfx": [
+    {
+      "file": "whoosh.wav",
+      "cue": 1,
+      "offsetMs": 0,
+      "volume": 0.12
+    },
+    {
+      "file": "pop.wav",
+      "cue": 1,
+      "offsetMs": 1500,
+      "volume": 0.12
+    },
+    {
+      "file": "laugh.wav",
+      "cue": 2,
+      "offsetMs": 300,
+      "volume": 0.07
+    },
+    {
+      "file": "pop.wav",
+      "cue": 3,
+      "offsetMs": 0,
+      "volume": 0.12
+    },
+    {
+      "file": "whoosh.wav",
+      "cue": 4,
+      "offsetMs": 0,
+      "volume": 0.18
+    },
+    {
+      "file": "steps.wav",
+      "cue": 5,
+      "offsetMs": 300,
+      "volume": 0.12
+    },
+    {
+      "file": "boing.wav",
+      "cue": 5,
+      "offsetMs": 1700,
+      "volume": 0.1
+    },
+    {
+      "file": "thud.wav",
+      "cue": 6,
+      "offsetMs": 100,
+      "volume": 0.2
+    },
+    {
+      "file": "boing.wav",
+      "cue": 6,
+      "offsetMs": 400,
+      "volume": 0.12
+    },
+    {
+      "file": "laugh.wav",
+      "cue": 7,
+      "offsetMs": 0,
+      "volume": 0.07
+    },
+    {
+      "file": "click.wav",
+      "cue": 7,
+      "offsetMs": 1200,
+      "volume": 0.18
+    },
+    {
+      "file": "steps.wav",
+      "cue": 8,
+      "offsetMs": 0,
+      "volume": 0.12
+    },
+    {
+      "file": "steps.wav",
+      "cue": 8,
+      "offsetMs": 1200,
+      "volume": 0.12
+    },
+    {
+      "file": "ding.wav",
+      "cue": 8,
+      "offsetMs": 2000,
+      "volume": 0.12
+    },
+    {
+      "file": "rise.wav",
+      "cue": 9,
+      "offsetMs": 0,
+      "volume": 0.12
+    },
+    {
+      "file": "sparkle.wav",
+      "cue": 9,
+      "offsetMs": 1400,
+      "volume": 0.1
+    },
+    {
+      "file": "whoosh.wav",
+      "cue": 10,
+      "offsetMs": 0,
+      "volume": 0.18
+    },
+    {
+      "file": "ding.wav",
+      "cue": 11,
+      "offsetMs": 300,
+      "volume": 0.1
+    },
+    {
+      "file": "pop.wav",
+      "cue": 11,
+      "offsetMs": 2700,
+      "volume": 0.14
+    },
+    {
+      "file": "slam.wav",
+      "cue": 12,
+      "offsetMs": 0,
+      "volume": 0.14
+    },
+    {
+      "file": "notify.wav",
+      "cue": 13,
+      "offsetMs": 0,
+      "volume": 0.14
+    },
+    {
+      "file": "notify.wav",
+      "cue": 14,
+      "offsetMs": 0,
+      "volume": 0.14
+    },
+    {
+      "file": "tick.wav",
+      "cue": 15,
+      "offsetMs": 300,
+      "volume": 0.1
+    },
+    {
+      "file": "tick.wav",
+      "cue": 15,
+      "offsetMs": 900,
+      "volume": 0.1
+    },
+    {
+      "file": "register.wav",
+      "cue": 16,
+      "offsetMs": 200,
+      "volume": 0.22
+    },
+    {
+      "file": "ding.wav",
+      "cue": 16,
+      "offsetMs": 400,
+      "volume": 0.12
+    },
+    {
+      "file": "boing.wav",
+      "cue": 17,
+      "offsetMs": 0,
+      "volume": 0.14
+    },
+    {
+      "file": "pop.wav",
+      "cue": 18,
+      "offsetMs": 200,
+      "volume": 0.12
+    },
+    {
+      "file": "sparkle.wav",
+      "cue": 18,
+      "offsetMs": 400,
+      "volume": 0.08
+    },
+    {
+      "file": "whoosh.wav",
+      "cue": 19,
+      "offsetMs": 0,
+      "volume": 0.18
+    },
+    {
+      "file": "scratch.wav",
+      "cue": 20,
+      "offsetMs": 300,
+      "volume": 0.12
+    },
+    {
+      "file": "slam.wav",
+      "cue": 21,
+      "offsetMs": 0,
+      "volume": 0.16
+    },
+    {
+      "file": "pop.wav",
+      "cue": 22,
+      "offsetMs": 0,
+      "volume": 0.14
+    },
+    {
+      "file": "ding.wav",
+      "cue": 23,
+      "offsetMs": 600,
+      "volume": 0.1
+    },
+    {
+      "file": "notify.wav",
+      "cue": 24,
+      "offsetMs": 300,
+      "volume": 0.14
+    },
+    {
+      "file": "notify.wav",
+      "cue": 24,
+      "offsetMs": 1200,
+      "volume": 0.14
+    },
+    {
+      "file": "cheer.wav",
+      "cue": 24,
+      "offsetMs": 1800,
+      "volume": 0.1
+    },
+    {
+      "file": "notify.wav",
+      "cue": 25,
+      "offsetMs": 0,
+      "volume": 0.14
+    },
+    {
+      "file": "notify.wav",
+      "cue": 25,
+      "offsetMs": 900,
+      "volume": 0.14
+    },
+    {
+      "file": "notify.wav",
+      "cue": 25,
+      "offsetMs": 1700,
+      "volume": 0.14
+    },
+    {
+      "file": "alert.wav",
+      "cue": 26,
+      "offsetMs": 0,
+      "volume": 0.14
+    },
+    {
+      "file": "pop.wav",
+      "cue": 27,
+      "offsetMs": 200,
+      "volume": 0.14
+    },
+    {
+      "file": "click.wav",
+      "cue": 27,
+      "offsetMs": 1600,
+      "volume": 0.18
+    },
+    {
+      "file": "whoosh.wav",
+      "cue": 28,
+      "offsetMs": 0,
+      "volume": 0.18
+    },
+    {
+      "file": "thud.wav",
+      "cue": 29,
+      "offsetMs": 900,
+      "volume": 0.12
+    },
+    {
+      "file": "buzzer.wav",
+      "cue": 30,
+      "offsetMs": 300,
+      "volume": 0.12
+    },
+    {
+      "file": "pop.wav",
+      "cue": 31,
+      "offsetMs": 300,
+      "volume": 0.12
+    },
+    {
+      "file": "steps.wav",
+      "cue": 32,
+      "offsetMs": 0,
+      "volume": 0.14
+    },
+    {
+      "file": "pop.wav",
+      "cue": 32,
+      "offsetMs": 400,
+      "volume": 0.1
+    },
+    {
+      "file": "pop.wav",
+      "cue": 32,
+      "offsetMs": 1000,
+      "volume": 0.1
+    },
+    {
+      "file": "pop.wav",
+      "cue": 32,
+      "offsetMs": 1600,
+      "volume": 0.1
+    },
+    {
+      "file": "whoosh.wav",
+      "cue": 33,
+      "offsetMs": 300,
+      "volume": 0.12
+    },
+    {
+      "file": "reveal.wav",
+      "cue": 34,
+      "offsetMs": 0,
+      "volume": 0.2
+    },
+    {
+      "file": "sparkle.wav",
+      "cue": 34,
+      "offsetMs": 100,
+      "volume": 0.14
+    },
+    {
+      "file": "cheer.wav",
+      "cue": 34,
+      "offsetMs": 600,
+      "volume": 0.1
+    },
+    {
+      "file": "boing.wav",
+      "cue": 35,
+      "offsetMs": 0,
+      "volume": 0.14
+    },
+    {
+      "file": "ting.wav",
+      "cue": 36,
+      "offsetMs": 700,
+      "volume": 0.14
+    },
+    {
+      "file": "whoosh.wav",
+      "cue": 37,
+      "offsetMs": 0,
+      "volume": 0.14
+    },
+    {
+      "file": "door.wav",
+      "cue": 37,
+      "offsetMs": 1000,
+      "volume": 0.14
+    },
+    {
+      "file": "steps.wav",
+      "cue": 38,
+      "offsetMs": 0,
+      "volume": 0.12
+    },
+    {
+      "file": "click.wav",
+      "cue": 39,
+      "offsetMs": 300,
+      "volume": 0.14
+    },
+    {
+      "file": "notify.wav",
+      "cue": 40,
+      "offsetMs": 300,
+      "volume": 0.12
+    },
+    {
+      "file": "sparkle.wav",
+      "cue": 40,
+      "offsetMs": 900,
+      "volume": 0.1
+    },
+    {
+      "file": "bagdrop.wav",
+      "cue": 41,
+      "offsetMs": 200,
+      "volume": 0.22
+    },
+    {
+      "file": "slam.wav",
+      "cue": 41,
+      "offsetMs": 300,
+      "volume": 0.16
+    },
+    {
+      "file": "laugh.wav",
+      "cue": 42,
+      "offsetMs": 0,
+      "volume": 0.08
+    },
+    {
+      "file": "whoosh.wav",
+      "cue": 43,
+      "offsetMs": 1100,
+      "volume": 0.12
+    },
+    {
+      "file": "pop.wav",
+      "cue": 43,
+      "offsetMs": 1300,
+      "volume": 0.12
+    },
+    {
+      "file": "pop.wav",
+      "cue": 43,
+      "offsetMs": 2600,
+      "volume": 0.12
+    },
+    {
+      "file": "notify.wav",
+      "cue": 44,
+      "offsetMs": 400,
+      "volume": 0.16
+    }
+  ]
+}
