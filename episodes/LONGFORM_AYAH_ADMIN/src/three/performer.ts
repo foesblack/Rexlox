@@ -1,4 +1,4 @@
-import { blinkEye, expressionChannels, faceAt, resolveAct, type FaceActOut, type FaceChannels, type FaceKey } from './faceAct';
+import { blinkEye, exprAct, faceAt, listenAct, resolveAct, speakAct, type FaceActOut, type FaceChannels, type FaceKey } from './faceAct';
 import { Easing } from 'remotion';
 import { listenFace, speakPose } from '../acting';
 import { expressionChange, staticFace, withBlink, type CharacterSpec, type Expression, type FaceState } from '../master';
@@ -45,7 +45,7 @@ export type Member3D = {
 	 * staggered. When set it replaces `expr` and the automatic per-line expressions.
 	 */
 	face?: FaceKey[];
-	/** Keep the expression keys (manual + per line) but play them through the staggered channels. */
+	/** Layered acting from the script tags (default). `false` = the old whole-expression blend. */
 	layered?: boolean;
 	/** Speaks with auto gestures (main cast). */
 	talk?: boolean;
@@ -450,11 +450,22 @@ export const evaluateCast = (members: Member3D[], lines: Line[], f: number, scen
 		for (let k = 0; k < effective.length; k++) if (effective[k][0] <= f) ci = k;
 		const cur = effective[ci];
 		const prev = effective[Math.max(0, ci - 1)];
-		let state: FaceState = m.face ? staticFace('senang') : expressionChange({ frame: f, at: cur[0], from: prev[1], to: cur[1], durationInFrames: 8, blink: prev[1] !== cur[1] && !m.layered });
-		// Layered face: directed keys, or the expression keys played channel by channel.
+		// Layered acting is the default (approved for every scene): directed keys (`face`) or keys built
+		// from the script tags + hand-keyed expressions; `layered: false` keeps the old whole-face blend.
+		const layered = m.face !== undefined || m.layered !== false;
+		let state: FaceState = layered ? staticFace('senang') : expressionChange({ frame: f, at: cur[0], from: prev[1], to: cur[1], durationInFrames: 8, blink: prev[1] !== cur[1] });
 		let act: FaceActOut | undefined;
-		if (m.face || m.layered) {
-			const keys: [number, FaceChannels][] = m.face ? m.face.map(([k, a]) => [k, resolveAct(a, m.spec)]) : effective.map(([k, e]) => [k, expressionChannels(e, m.spec)]);
+		if (layered) {
+			const auto: FaceKey[] = [[-9999, { eyes: 'open', brows: 'neutral', mouth: 'closed' }]];
+			for (const l of lines) {
+				if (manualAt(l.s) !== 'auto') continue;
+				if (l.d.speaker === m.who) {
+					auto.push([l.s - 2, speakAct(l.d.expression)]);
+					auto.push([l.e + 10, { eyes: 'listen', mouth: 'closed' }]);
+				} else auto.push([l.s + 8, listenAct(l.d.expression)]);
+			}
+			for (const [k, v] of manual) if (v !== 'auto') auto.push([k, exprAct(v)]);
+			const keys: [number, FaceChannels][] = (m.face ?? auto).map(([k, a]) => [k, resolveAct(a, m.spec)]);
 			keys.sort((a, b) => a[0] - b[0]);
 			act = faceAt(keys, f, m.spec);
 			// a blink only where a directed key asks for one (a thought / decision beat)

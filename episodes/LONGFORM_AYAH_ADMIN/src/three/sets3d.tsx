@@ -115,6 +115,7 @@ export const Arena3D = ({ f, st }: { f: number; st: ArenaState }) => {
 			<WaitingRoom3D pos={[A.waiting.x, A.waiting.y, A.waiting.z]} show={waiting} />
 			<GiantBridge3D pos={[A.bridge.x, 0, A.bridge.z]} grow={bridge} />
 			<ArenaDecor f={f} />
+			<SchoolGrounds3D f={f} />
 		</group>
 	);
 };

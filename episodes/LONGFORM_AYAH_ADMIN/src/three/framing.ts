@@ -218,8 +218,10 @@ export const evaluateFrame = (fi: FrameInput): { v: Violation[]; score: number }
 		];
 		const toCam = cp.clone().sub(k.mouth).normalize();
 		const facing = toCam.dot(k.faceN);
-		if (facing < RULES.faceFacingMinCos) v.push({ rule: 'face-turned', value: facing, who: sp });
-		score += Math.max(0, RULES.faceFacingMinCos - facing) * 6;
+		// Scenes with the headroom opt-in read faces stricter: the speaker within ~63° of the lens.
+		const minCos = fi.headroom ? 0.45 : RULES.faceFacingMinCos;
+		if (facing < minCos) v.push({ rule: 'face-turned', value: facing, who: sp });
+		score += Math.max(0, minCos - facing) * 6;
 		for (const [name, p] of marks) {
 			const pr = project(cam, p);
 			if (!pr.inFront || pr.x < 0 || pr.x > 1 || pr.y < 0 || pr.y > 1) {
@@ -264,9 +266,26 @@ export const evaluateFrame = (fi: FrameInput): { v: Violation[]; score: number }
 		const eyes = [project(cam, k.eyeR), project(cam, k.eyeL)];
 		if (!eyes.some((q) => q.inFront && q.x > 0 && q.x < 1 && q.y > 0 && q.y < 1)) continue;
 		const top = project(cam, k.headTop);
-		if (top.inFront && top.y < 0.02) {
-			v.push({ rule: 'head-cut-top', value: top.y, who });
-			score += (0.02 - top.y) * 25;
+		if (top.inFront && top.y < 0.02) v.push({ rule: 'head-cut-top', value: top.y, who });
+		// planning aims for ≥ 4 % so a chosen camera is never right at the limit
+		if (top.inFront && top.y < 0.04) score += (0.04 - top.y) * 25;
+	}
+	// 2d. No big back of a main character's head (opt-in): a head larger than 12 % of the frame
+	// height turned away from the lens reads as a blocker, not a person (OTS shoulder excepted).
+	for (const who of fi.headroom ?? []) {
+		const k = fi.kin[who];
+		if (!k || who === fi.otsShoulder) continue;
+		const ys = k.headCorners.map((c) => project(cam, c));
+		if (!ys.every((q) => q.inFront)) continue;
+		const xs = ys.map((q) => q.x);
+		if (Math.max(...xs) < 0 || Math.min(...xs) > 1) continue;
+		const hh = Math.max(...ys.map((q) => q.y)) - Math.min(...ys.map((q) => q.y));
+		if (hh < 0.12) continue;
+		const toCam = cp.clone().sub(k.mouth).normalize();
+		const facing = toCam.dot(k.faceN);
+		if (facing < 0.15) {
+			v.push({ rule: 'face-away', value: facing, who, detail: `kepala ${(hh * 100).toFixed(0)} % tinggi bingkai` });
+			score += (0.15 - facing) * 8;
 		}
 	}
 	// 2c. Foreground crowd (opt-in): others between the camera and the speaker filling the frame.

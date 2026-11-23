@@ -156,3 +156,101 @@ export const blinkEye = (e: EyePose, blink: number): EyePose => {
 	if (b <= 0) return e;
 	return { ...e, upperLid: lerp(e.upperLid, 1.08, b), upperLidTilt: lerp(e.upperLidTilt, 0, b), upperLidCurve: lerp(e.upperLidCurve, 1, b) };
 };
+
+/* ---------- automatic acting from the script tags (all scenes, revision 23 Nov 2026) ---------- */
+
+const A = (eyes: EyeAct, brows: BrowAct, mouth: MouthAct): FaceAct => ({ eyes, brows, mouth });
+const SPEAK_ACT: Record<string, FaceAct> = {
+	// sure / stating
+	confident: A('firm', 'firm', 'firm'),
+	determined: A('firm', 'firm', 'firm'),
+	stern: A('firm', 'firm', 'firm'),
+	serious: A('firm', 'firm', 'firm'),
+	resolved: A('firm', 'firm', 'closed'),
+	'matter-of-fact': A('listen', 'neutral', 'firm'),
+	explaining: A('open', 'up', 'closed'),
+	warning: A('firm', 'firm', 'firm'),
+	// pleased / light
+	pleased: A('pleased', 'pleased', 'smallSmile'),
+	satisfied: A('pleased', 'pleased', 'smallSmile'),
+	proud: A('pleased', 'up', 'smallSmile'),
+	amused: A('pleased', 'pleased', 'smile'),
+	playful: A('pleased', 'skeptic', 'smug'),
+	cheeky: A('smug', 'skeptic', 'smug'),
+	excited: A('wide', 'up', 'smile'),
+	warm: A('pleased', 'pleased', 'smallSmile'),
+	gentle: A('listen', 'pleased', 'smallSmile'),
+	reassuring: A('listen', 'pleased', 'smallSmile'),
+	relieved: A('pleased', 'worried', 'smallSmile'),
+	hopeful: A('open', 'up', 'smallSmile'),
+	casual: A('open', 'neutral', 'closed'),
+	calling: A('open', 'up', 'closed'),
+	// doubt / thought
+	skeptical: A('smug', 'skeptic', 'firm'),
+	dry: A('smug', 'neutral', 'firm'),
+	curious: A('open', 'skeptic', 'closed'),
+	thinking: A('focus', 'skeptic', 'closed'),
+	considering: A('focus', 'skeptic', 'closed'),
+	reading: A('focus', 'focus', 'closed'),
+	focused: A('focus', 'focus', 'closed'),
+	checking: A('focus', 'focus', 'closed'),
+	trying: A('focus', 'focus', 'firm'),
+	// surprise / alarm
+	shocked: A('wide', 'up', 'open'),
+	surprised: A('wide', 'up', 'open'),
+	alarmed: A('wide', 'worried', 'open'),
+	panicked: A('wide', 'worried', 'open'),
+	shouting: A('wide', 'firm', 'open'),
+	urgent: A('wide', 'firm', 'firm'),
+	incredulous: A('wide', 'skeptic', 'open'),
+	disbelieving: A('wide', 'skeptic', 'open'),
+	breathless: A('wide', 'worried', 'open'),
+	flustered: A('wide', 'worried', 'firm'),
+	// low / worried
+	worried: A('listen', 'worried', 'closed'),
+	concerned: A('listen', 'worried', 'closed'),
+	uneasy: A('listen', 'worried', 'firm'),
+	nervous: A('listen', 'worried', 'firm'),
+	hesitant: A('listen', 'worried', 'closed'),
+	soft: A('listen', 'worried', 'closed'),
+	quiet: A('listen', 'worried', 'closed'),
+	disappointed: A('listen', 'worried', 'firm'),
+	dismayed: A('wide', 'worried', 'firm'),
+	embarrassed: A('listen', 'worried', 'smallSmile'),
+	confused: A('open', 'skeptic', 'closed'),
+	reflective: A('listen', 'neutral', 'closed'),
+	// pushing back
+	protesting: A('wide', 'firm', 'firm'),
+	frustrated: A('firm', 'firm', 'firm'),
+	impatient: A('firm', 'firm', 'firm'),
+};
+const tagKey = (expression: string) => expression.replace(/[[\]]/g, '').trim().toLowerCase();
+
+/** The speaker's face for a line (silent mouth = between words; speech opens it from the audio). */
+export const speakAct = (expression: string): FaceAct => SPEAK_ACT[tagKey(expression)] ?? A('open', 'neutral', 'closed');
+
+const LISTEN_WIDE = new Set(['shouting', 'alarmed', 'panicked', 'urgent', 'shocked', 'incredulous', 'disbelieving', 'flustered', 'surprised', 'breathless']);
+const LISTEN_GLAD = new Set(['amused', 'playful', 'cheeky', 'excited', 'relieved', 'warm', 'pleased', 'satisfied', 'proud', 'calling']);
+const LISTEN_LOW = new Set(['soft', 'quiet', 'disappointed', 'hesitant', 'gentle', 'reflective', 'worried', 'concerned', 'uneasy', 'nervous', 'dismayed']);
+const LISTEN_FIRM = new Set(['stern', 'frustrated', 'protesting', 'impatient', 'warning', 'confident', 'determined']);
+
+/** A listener's reaction to a line — mouth CLOSED (only speakers move their mouth). */
+export const listenAct = (expression: string): FaceAct => {
+	const t = tagKey(expression);
+	if (LISTEN_WIDE.has(t)) return A('wide', 'up', 'closed');
+	if (LISTEN_GLAD.has(t)) return A('pleased', 'pleased', 'smallSmile');
+	if (LISTEN_LOW.has(t)) return A('listen', 'worried', 'closed');
+	if (LISTEN_FIRM.has(t)) return A('listen', 'firm', 'firm');
+	return A('listen', 'up', 'closed');
+};
+
+const EXPR_ACT: Record<Expression, FaceAct> = {
+	senang: A('pleased', 'pleased', 'smallSmile'),
+	sedih: A('listen', 'worried', 'firm'),
+	kaget: A('wide', 'up', 'open'),
+	marah: A('firm', 'firm', 'firm'),
+	tekad: A('firm', 'firm', 'smug'),
+	penasaran: A('open', 'skeptic', 'closed'),
+};
+/** A hand-keyed master expression played as a directed face (no open grin as a resting face). */
+export const exprAct = (e: Expression): FaceAct => EXPR_ACT[e];

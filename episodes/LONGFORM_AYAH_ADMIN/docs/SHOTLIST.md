@@ -14,7 +14,7 @@ Rentang global 0:00.0–0:20.7 (620 frame). 9 shot.
 | S01-04 | 94–138 (0:03.1) | 1.5 s | WIDE | (1.6, 4.4, 11.2) → (1.6, 1.9, -1.6) (40°) | (c) Geografi: semua pemain kini berseragam | Budi menarik lengan baju, Sinta memeriksa lencana, Dani (belakang kiri) baru sadar lalu kaget; Ayah berbalik ke panelnya dan menekan AKTIFKAN untuk /homework @126 |  |  |  | akhir S01_R001 + klik @126 |
 | S01-05 | 138–251 (0:04.6) | 3.8 s | OTS | (4.2, 2.3, 3.4) → (0.4, 2.2, 0.8) (30°) | (d) Ayah menyampaikan aturan PR, muka terbaca | Ayah sudah menghadap Rexlox: yakin dan tegas (alis turun, mulut datar di antara kata), SATU ketukan tangan ke bawah di “kerjakan PR”, lalu tangan turun | bahu Rexlox di tepi kanan bingkai (≤ 20 %) |  |  | S01_A001 |
 | S01-06 | 251–349 (0:08.4) | 3.3 s | MEDIUM 3/4 | (2.2, 2.0, 4.4) → (3.0, 1.9, 1.4) (30°) | (e) Protes Rexlox | Antisipasi (turun sedikit) → kedua tangan naik di SAMPING kepala, berhenti di luar muka → turun |  |  |  | S01_R002 |
-| S01-07 | 349–469 (0:11.6) | 4.0 s | TWO-SHOT | (-1.8, 2.1, 6.6) → (1.0, 1.7, 1.0) (32°) | (f) Ayah santai, Rexlox menimbang | Jeda reaksi Ayah (kepala miring, kedip, satu alis naik) lalu menjawab setengah menghadap panelnya, sok yakin; satu-satunya gestur = menekan MULAI (/timer 24 jam) @398, lalu settle; Rexlox menggeser berat badan dan menatap Ayah |  |  |  | S01_A002 + ketuk @398 |
+| S01-07 | 349–469 (0:11.6) | 4.0 s | TWO-SHOT | (0.4, 2.2, 7.4) → (1.4, 1.7, 1.0) (32°) | (f) Ayah santai, Rexlox menimbang | Jeda reaksi Ayah (kepala miring, kedip, satu alis naik) lalu menjawab setengah menghadap panelnya, sok yakin; satu-satunya gestur = menekan MULAI (/timer 24 jam) @398, lalu settle; Rexlox menggeser berat badan dan menatap Ayah |  |  |  | S01_A002 + ketuk @398 |
 | S01-08 | 469–561 (0:15.6) | 3.1 s | MEDIUM 3/4 | (2.4, 2.0, 5.2) → (3.4, 1.9, 2.0) (30°) | (g) Rexlox melangkah dan menunjuk lapangan | Dua langkah ke depan (kaki menapak terkunci), lengan kanan menunjuk ke samping-belakang: pemain menuju sekolah |  |  |  | S01_R003 |
 | S01-09 | 561–620 (0:18.7) | 2.0 s | WIDE | (6.6, 3.6, 9.6)→(6.2, 3.9, 9.0) → (0.0, 2.0, -3.5) (40°) | (h) Akibat terlihat di lapangan dan sekolah | Budi, Sinta dan Dani membawa buku PR lewat gerbang pagar ke jalan batu menuju pintu sekolah; papan PENGUMUMAN “PR DULU, BARU MAIN” di tepi jalan; Ayah menonton akibatnya dengan tangan di pinggang, mengangguk puas |  |  |  | akhir S01_R003 |
 
@@ -24,12 +24,12 @@ Rentang global 0:00.0–0:20.7 (620 frame). 9 shot.
 |---|---|---|---|---|---|---|---|
 | S01-01 | Ayah → panel (mata dulu, kepala menyusul ≤ 26°) | lengan kanan Ayah mendekati tombol (kontak @22, di shot berikut) |  | panel fokus: ADMIN · 24 JAM, /seragam semua, AKTIFKAN, STATUS: NONAKTIF | cut saat tangan tiba di depan tombol, sebelum dampak — ke insert | jangkar ayahPanel |  |
 | S01-02 | Ayah → panel | lengan kanan Ayah ↔ tombol aksi @22 |  | STATUS: NONAKTIF → AKTIF @22 (ikon ✕ → ✓, bar biru → hijau) | cut setelah status terbaca ≥ 0,5 dtk tanpa tangan — ke reaksi Rexlox | jangkar panelFace | pre-lap: “Yah!” Rexlox mulai di atas insert sebab-akibat; wajahnya tampil di shot berikut (cut @50) |
-| S01-03 | Rexlox: lencana Budi (50–64) → Ayah |  | Budi merapikan lengan di belakang (kedalaman tengah) |  | cut saat pandangan Rexlox kembali ke Ayah — ke geografi | tinggi lebar |  |
-| S01-04 | Rexlox → Ayah; Ayah: Rexlox → panel (88–130) → Rexlox; Sinta → lencananya; Dani → bajunya (telat) | lengan kanan Ayah ↔ tombol aksi @126 | tiga reaksi berbeda di tiga kedalaman | /homework: STATUS NONAKTIF → AKTIF @126 (kecil, geografi; terbaca lagi di S01-05) | cut ke pengumuman Ayah saat ia mulai bicara | tertulis geser -14° |  |
-| S01-05 | Ayah → Rexlox (badan ikut menghadap) |  |  | /homework: STATUS AKTIF (panel di samping Ayah) | cut setelah kalimat selesai, ke reaksi Rexlox | medium bersih (ganti OTS) naik 0.4; OTS bahu REXLOX → wajah AYAH |  |
-| S01-06 | Rexlox → Ayah; Ayah (di luar bingkai) diam, mata mengikuti Rexlox |  |  |  | cut saat tangan sudah turun (settle) | tinggi lebar +17° |  |
-| S01-07 | Ayah: Rexlox → panel (368–402) → Rexlox; Rexlox → Ayah | lengan kanan Ayah ↔ tombol aksi @398 | Sinta di latar memamerkan lencana ke Budi | /timer 24 jam: STATUS BERJALAN @398 | cut saat Rexlox mulai melangkah | geser +22° |  |
-| S01-08 | Rexlox: Ayah → kelompok NPC → Ayah |  |  |  | cut ke akibat di lapangan mengikuti arah tunjuk | lebar ×1.3 |  |
+| S01-03 | Rexlox: lencana Budi (50–64) → Ayah |  | Budi merapikan lengan di belakang (kedalaman tengah) |  | cut saat pandangan Rexlox kembali ke Ayah — ke geografi | lebar ×1.6 |  |
+| S01-04 | Rexlox → Ayah; Ayah: Rexlox → panel (88–130) → Rexlox; Sinta → lencananya; Dani → bajunya (telat) | lengan kanan Ayah ↔ tombol aksi @126 | tiga reaksi berbeda di tiga kedalaman | /homework: STATUS NONAKTIF → AKTIF @126 (kecil, geografi; terbaca lagi di S01-05) | cut ke pengumuman Ayah saat ia mulai bicara | kamera tertulis |  |
+| S01-05 | Ayah → Rexlox (badan ikut menghadap) |  |  | /homework: STATUS AKTIF (panel di samping Ayah) | cut setelah kalimat selesai, ke reaksi Rexlox | medium bersih (ganti OTS) sapu -30° naik 0.1; OTS bahu REXLOX → wajah AYAH |  |
+| S01-06 | Rexlox → Ayah; Ayah (di luar bingkai) diam, mata mengikuti Rexlox |  |  |  | cut saat tangan sudah turun (settle) | lebar ×1.6 |  |
+| S01-07 | Ayah: Rexlox → panel (368–402) → Rexlox; Rexlox → Ayah | lengan kanan Ayah ↔ tombol aksi @398 | Sinta di latar memamerkan lencana ke Budi | /timer 24 jam: STATUS BERJALAN @398 | cut saat Rexlox mulai melangkah | rencana utama |  |
+| S01-08 | Rexlox: Ayah → kelompok NPC → Ayah |  |  |  | cut ke akibat di lapangan mengikuti arah tunjuk | dua bagian @515: [lebar ×1.3] → [lebar ×1.6 -14°] |  |
 | S01-09 | Rexlox → sekolah; NPC → pintu sekolah; Ayah → Budi → Sinta (akibat perintahnya) |  | urutan jalan berbeda: Budi paling depan, Sinta menyusul, Dani terakhir |  | cut ke kartu BEBERAPA MENIT SEBELUMNYA (S02) | kamera tertulis |  |
 
 ## S02 — SALAH PILIH HADIAH
@@ -59,22 +59,22 @@ Rentang global 0:20.7–1:09.2 (1457 frame). 16 shot.
 
 | Shot | Pandangan | Kontak prop | NPC | State UI | Alasan cut | Kamera final | Pengecualian |
 |---|---|---|---|---|---|---|---|
-| S02-01 |  |  |  |  |  | kamera tertulis |  |
-| S02-02 |  |  |  |  |  | naik 0.4 |  |
-| S02-03 |  |  |  |  |  | medium bersih (ganti OTS) sapu +39° naik 0.1 (belum bersih) |  |
-| S02-04 |  |  |  |  |  | geser +22° |  |
+| S02-01 |  |  |  |  |  | tertulis geser -23° |  |
+| S02-02 |  |  |  |  |  | lebar ×1.3 -14° (belum bersih) |  |
+| S02-03 |  |  |  |  |  | OTS bahu AYAH mundur 1.6 offset 1.5 naik 0.25 lensa 34° pan 0.32 (belum bersih) |  |
+| S02-04 |  |  |  |  |  | OTS bahu REXLOX mundur 1.6 offset 0.7 naik 0 lensa 34° pan 0.54 (belum bersih) |  |
 | S02-05 |  |  |  |  |  | jangkar tablet |  |
-| S02-06 |  |  |  |  |  | lebar ×2 |  |
-| S02-07 |  |  |  |  |  | lebar ×1.3 +14° |  |
-| S02-08 |  |  |  |  |  | rencana utama |  |
+| S02-06 |  |  |  |  |  | lebar ×1.6 -14° (belum bersih) |  |
+| S02-07 |  |  |  |  |  | OTS bahu AYAH mundur 3.8 offset 1.5 naik 0.25 lensa 22° pan 0.33 (belum bersih) |  |
+| S02-08 |  |  |  |  |  | naik 0.8 (belum bersih) |  |
 | S02-09 |  |  |  |  |  | jangkar tablet | insert UI terbaca saat kalimat: pembicara off-screen (voice-over); wajahnya terbaca di shot sebelum dan sesudah |
-| S02-10 |  |  |  |  |  | sapu +30° naik 0.6 (belum bersih) |  |
-| S02-11 |  |  |  |  |  | lebar ×1.3 |  |
-| S02-12 |  |  |  |  |  | lebar ×1.6 +14° (belum bersih) |  |
+| S02-10 |  |  |  |  |  | OTS bahu AYAH mundur 3 offset 1.5 naik 0 lensa 26° pan 0.40 (belum bersih) |  |
+| S02-11 |  |  |  |  |  | OTS bahu REXLOX mundur 1.6 offset 1.5 naik 0 lensa 34° pan 0.37 (belum bersih) |  |
+| S02-12 |  |  |  |  |  | OTS bahu AYAH mundur 2.2 offset 1.5 naik 0.25 lensa 30° pan 0.45 (belum bersih) |  |
 | S02-13 |  |  |  |  |  | jangkar tablet |  |
-| S02-14 |  |  |  |  |  | rencana utama |  |
+| S02-14 |  |  |  |  |  | tinggi lebar -17° (belum bersih) |  |
 | S02-15 |  |  |  |  |  | authored |  |
-| S02-16 |  |  |  |  |  | rencana utama |  |
+| S02-16 |  |  |  |  |  | sapu -30° naik 0.6 (belum bersih) |  |
 
 ## S03 — PR SEBELUM MAIN
 
@@ -102,21 +102,21 @@ Rentang global 1:09.2–1:50.4 (1235 frame). 15 shot.
 
 | Shot | Pandangan | Kontak prop | NPC | State UI | Alasan cut | Kamera final | Pengecualian |
 |---|---|---|---|---|---|---|---|
-| S03-01 |  |  |  |  |  | kamera tertulis |  |
-| S03-02 |  |  |  |  |  | rencana utama |  |
+| S03-01 |  |  |  |  |  | tertulis lebar ×1.25 |  |
+| S03-02 |  |  |  |  |  | lebar ×1.6 |  |
 | S03-03 |  |  |  |  |  | authored |  |
-| S03-04 |  |  |  |  |  | lebar ×1.3 |  |
-| S03-05 |  |  |  |  |  | rencana utama |  |
-| S03-06 |  |  |  |  |  | medium 3/4 pembicara (ganti tertulis) sapu -30° naik 0.1 |  |
-| S03-07 |  |  |  |  |  | naik 0.4 (belum bersih) |  |
-| S03-08 |  |  |  |  |  | kamera tertulis |  |
+| S03-04 |  |  |  |  |  | lebar ×2 |  |
+| S03-05 |  |  |  |  |  | geser +11° |  |
+| S03-06 |  |  |  |  |  | medium 3/4 pembicara (ganti tertulis) lebar ×1.3 (belum bersih) |  |
+| S03-07 |  |  |  |  |  | dua bagian @601: [rendah -0.7 -14°] → [sapu -30° naik 0.1] (belum bersih) |  |
+| S03-08 |  |  |  |  |  | tertulis rendah -0.8 geser -14° (belum bersih) |  |
 | S03-09 |  |  |  |  |  | tertulis |  |
-| S03-10 |  |  |  |  |  | kamera tertulis |  |
-| S03-11 |  |  |  |  |  | geser +11° |  |
-| S03-12 |  |  |  |  |  | sapu +30° naik 0.1 |  |
+| S03-10 |  |  |  |  |  | tertulis lebar ×1.5 (belum bersih) |  |
+| S03-11 |  |  |  |  |  | lebar ×1.3 +14° |  |
+| S03-12 |  |  |  |  |  | sapu +30° naik 0.1 (belum bersih) |  |
 | S03-13 |  |  |  |  |  | lebar ×1.6 +14° |  |
 | S03-14 |  |  |  |  |  | jangkar panel |  |
-| S03-15 |  |  |  |  |  | sapu +30° naik 0.1 (belum bersih) |  |
+| S03-15 |  |  |  |  |  | lebar ×2 (belum bersih) |  |
 
 ## S04 — TIDAK BOLEH LOMPAT
 
@@ -147,23 +147,23 @@ Rentang global 1:50.4–2:39.3 (1467 frame). 18 shot.
 
 | Shot | Pandangan | Kontak prop | NPC | State UI | Alasan cut | Kamera final | Pengecualian |
 |---|---|---|---|---|---|---|---|
-| S04-01 |  |  |  |  |  | kamera tertulis |  |
-| S04-02 |  |  |  |  |  | rencana utama |  |
+| S04-01 |  |  |  |  |  | tertulis geser +23° (belum bersih) |  |
+| S04-02 |  |  |  |  |  | lebar ×1.6 |  |
 | S04-03 |  |  |  |  |  | tertulis | POV Rexlox: kamera = mata Rexlox, wajahnya sengaja tidak terlihat |
-| S04-04 |  |  |  |  |  | lebar ×1.3 |  |
-| S04-05 |  |  |  |  |  | dua bagian @305: [lebar ×1.3] → [medium bersih lebar ×2 +20°] |  |
+| S04-04 |  |  |  |  |  | OTS bahu REXLOX mundur 1.6 offset 1.5 naik 0.25 lensa 34° pan 0.16 (belum bersih) |  |
+| S04-05 |  |  |  |  |  | OTS bahu AYAH mundur 1.6 offset 1.5 naik 0.25 lensa 34° pan 0.37 (belum bersih) |  |
 | S04-06 |  |  |  |  |  | tertulis geser +14° (belum bersih) |  |
 | S04-07 |  |  |  |  |  | medium 3/4 pembicara (ganti tertulis) lebar ×1.6 -14° |  |
-| S04-08 |  |  |  |  |  | dua bagian @615: [lebar ×2] → [lebar ×2 +20°] |  |
+| S04-08 |  |  |  |  |  | lebar ×2 (belum bersih) |  |
 | S04-09 |  |  |  |  |  | jangkar panel | insert kontak: jari menekan UNDO (sisipan ≤ 1 dtk), suara Rexlox off-screen |
 | S04-10 |  |  |  |  |  | tertulis geser -26° naik 0.5 lebar ×1.2 |  |
 | S04-11 |  |  |  |  |  | tertulis |  |
-| S04-12 |  |  |  |  |  | geser -11° |  |
-| S04-13 |  |  |  |  |  | rencana utama |  |
+| S04-12 |  |  |  |  |  | dua bagian @864: [lebar ×1.6 -14°] → [OTS bahu AYAH mundur 1.6 offset 1.5 naik 0 lensa 34° pan 0.21] |  |
+| S04-13 |  |  |  |  |  | geser -11° |  |
 | S04-14 |  |  |  |  |  | tertulis | insert set (teras/kursi/koran): suara Ayah off-screen |
-| S04-15 |  |  |  |  |  | geser +22° |  |
+| S04-15 |  |  |  |  |  | lebar ×2 (belum bersih) |  |
 | S04-16 |  |  |  |  |  | tertulis | insert set (jendela kamar): suara Ayah off-screen |
-| S04-17 |  |  |  |  |  | sapu -30° naik 0.6 |  |
+| S04-17 |  |  |  |  |  | lebar ×2 -20° (belum bersih) |  |
 | S04-18 |  |  |  |  |  | sapu -39° naik 0.1 (belum bersih) |  |
 
 ## S05 — PEMBERSIH TERLALU RAJIN
@@ -194,23 +194,23 @@ Rentang global 2:39.3–3:27.6 (1448 frame). 17 shot.
 
 | Shot | Pandangan | Kontak prop | NPC | State UI | Alasan cut | Kamera final | Pengecualian |
 |---|---|---|---|---|---|---|---|
-| S05-01 |  |  |  |  |  | lebar ×2 +20° |  |
+| S05-01 |  |  |  |  |  | OTS bahu REXLOX mundur 1.6 offset 1.1 naik 0.25 lensa 34° pan 0.39 (belum bersih) |  |
 | S05-02 |  |  |  |  |  | jangkar panel | insert UI terbaca saat kalimat: pembicara off-screen (voice-over); wajahnya terbaca di shot sebelum dan sesudah |
-| S05-03 |  |  |  |  |  | medium bersih (ganti OTS) lebar ×1.6 (belum bersih) |  |
-| S05-04 |  |  |  |  |  | medium 3/4 pembicara (ganti tertulis) lebar ×2 -20° (belum bersih) |  |
-| S05-05 |  |  |  |  |  | kamera tertulis |  |
+| S05-03 |  |  |  |  |  | OTS bahu AYAH mundur 3.8 offset 1.1 naik 0.25 lensa 22° pan 0.35 (belum bersih) |  |
+| S05-04 |  |  |  |  |  | kamera tertulis (belum bersih) |  |
+| S05-05 |  |  |  |  |  | tertulis geser +7° |  |
 | S05-06 |  |  |  |  |  | jangkar panel | insert UI terbaca saat kalimat: pembicara off-screen (voice-over); wajahnya terbaca di shot sebelum dan sesudah |
-| S05-07 |  |  |  |  |  | lebar ×1.6 +14° (belum bersih) |  |
-| S05-08 |  |  |  |  |  | dua bagian @577: [sapu +39° naik 0.1] → [geser +22°] (belum bersih) |  |
-| S05-09 |  |  |  |  |  | tertulis geser -14° naik 1 lebar ×1.2 (belum bersih) |  |
-| S05-10 |  |  |  |  |  | kamera tertulis |  |
-| S05-11 |  |  |  |  |  | medium 3/4 pembicara (ganti tertulis) geser +22° (belum bersih) |  |
+| S05-07 |  |  |  |  |  | OTS bahu AYAH mundur 3.8 offset 1.1 naik 0.25 lensa 22° pan 0.35 (belum bersih) |  |
+| S05-08 |  |  |  |  |  | OTS bahu REXLOX mundur 3.8 offset 1.5 naik 0.25 lensa 22° pan 0.30 (belum bersih) |  |
+| S05-09 |  |  |  |  |  | medium 3/4 pembicara (ganti tertulis) lebar ×2 (belum bersih) |  |
+| S05-10 |  |  |  |  |  | tertulis geser -26° naik 0.5 lebar ×1.2 (belum bersih) |  |
+| S05-11 |  |  |  |  |  | medium 3/4 pembicara (ganti tertulis) lebar ×2 +20° (belum bersih) |  |
 | S05-12 |  |  |  |  |  | lebar ×1.3 -14° (belum bersih) |  |
 | S05-13 |  |  |  |  |  | tertulis geser +23° (belum bersih) |  |
 | S05-14 |  |  |  |  |  | kamera tertulis |  |
-| S05-15 |  |  |  |  |  | tertulis lebar ×1.25 |  |
+| S05-15 |  |  |  |  |  | tertulis geser +14° naik 0.5 lebar ×1.2 |  |
 | S05-16 |  |  |  |  |  | tertulis | insert akibat (gerbang terkunci): suara Rexlox off-screen |
-| S05-17 |  |  |  |  |  | medium 3/4 pembicara (ganti tertulis) sapu +39° naik 0.1 (belum bersih) |  |
+| S05-17 |  |  |  |  |  | medium 3/4 pembicara (ganti tertulis) lebar ×2 (belum bersih) |  |
 
 ## S06 — LIMA PERINTAH SEKALIGUS
 
@@ -241,16 +241,16 @@ Rentang global 3:27.6–4:07.0 (1182 frame). 15 shot.
 | S06-01 |  |  |  |  |  | tertulis geser +26° naik 1 lebar ×1.2 |  |
 | S06-02 |  |  |  |  |  | medium 3/4 pembicara (ganti tertulis) lebar ×1.3 -14° |  |
 | S06-03 |  |  |  |  |  | jangkar panel | insert UI terbaca saat kalimat: pembicara off-screen (voice-over); wajahnya terbaca di shot sebelum dan sesudah |
-| S06-04 |  |  |  |  |  | tertulis geser +7° |  |
+| S06-04 |  |  |  |  |  | tertulis lebar ×1.25 |  |
 | S06-05 |  |  |  |  |  | jangkar panel |  |
-| S06-06 |  |  |  |  |  | medium 3/4 pembicara (ganti tertulis) lebar ×2 (belum bersih) |  |
-| S06-07 |  |  |  |  |  | tertulis geser +7° |  |
-| S06-08 |  |  |  |  |  | tertulis geser -14° naik 1 lebar ×1.2 |  |
+| S06-06 |  |  |  |  |  | medium 3/4 pembicara (ganti tertulis) lebar ×2 +20° (belum bersih) |  |
+| S06-07 |  |  |  |  |  | medium 3/4 pembicara (ganti tertulis) geser +11° |  |
+| S06-08 |  |  |  |  |  | tertulis geser -26° naik 0.5 lebar ×1.2 |  |
 | S06-09 |  |  |  |  |  | medium 3/4 pembicara (ganti tertulis) naik 0.4 |  |
 | S06-10 |  |  |  |  |  | jangkar panel | insert UI terbaca saat kalimat: pembicara off-screen (voice-over); wajahnya terbaca di shot sebelum dan sesudah |
-| S06-11 |  |  |  |  |  | tertulis geser -14° naik 1 lebar ×1.2 |  |
+| S06-11 |  |  |  |  |  | tertulis rendah -0.4 geser -14° (belum bersih) |  |
 | S06-12 |  |  |  |  |  | jangkar panel | insert UI terbaca saat kalimat: pembicara off-screen (voice-over); wajahnya terbaca di shot sebelum dan sesudah |
-| S06-13 |  |  |  |  |  | tertulis geser -7° |  |
+| S06-13 |  |  |  |  |  | tertulis lebar ×1.25 |  |
 | S06-14 |  |  |  |  |  | medium 3/4 pembicara (ganti tertulis) sapu -39° naik 0.6 |  |
 | S06-15 |  |  |  |  |  | medium 3/4 pembicara (ganti tertulis) sapu +30° naik 0.6 |  |
 
@@ -281,22 +281,22 @@ Rentang global 4:07.0–4:46.5 (1185 frame). 16 shot.
 
 | Shot | Pandangan | Kontak prop | NPC | State UI | Alasan cut | Kamera final | Pengecualian |
 |---|---|---|---|---|---|---|---|
-| S07-01 |  |  |  |  |  | rencana utama |  |
-| S07-02 |  |  |  |  |  | kamera tertulis |  |
+| S07-01 |  |  |  |  |  | sapu -39° naik 0.1 (belum bersih) |  |
+| S07-02 |  |  |  |  |  | tertulis geser -26° naik 1 lebar ×1.2 (belum bersih) |  |
 | S07-03 |  |  |  |  |  | authored |  |
-| S07-04 |  |  |  |  |  | kamera tertulis |  |
-| S07-05 |  |  |  |  |  | medium 3/4 pembicara (ganti tertulis) lebar ×2 -20° (belum bersih) |  |
+| S07-04 |  |  |  |  |  | tertulis geser -26° naik 0.5 lebar ×1.2 (belum bersih) |  |
+| S07-05 |  |  |  |  |  | medium 3/4 pembicara (ganti tertulis) sapu -30° naik 0.1 (belum bersih) |  |
 | S07-06 |  |  |  |  |  | tertulis | insert koran: suara Ayah off-screen |
-| S07-07 |  |  |  |  |  | naik 0.4 (belum bersih) |  |
-| S07-08 |  |  |  |  |  | sapu -30° naik 0.1 |  |
+| S07-07 |  |  |  |  |  | ruang kepala +11° (belum bersih) |  |
+| S07-08 |  |  |  |  |  | sapu -30° naik 0.1 (belum bersih) |  |
 | S07-09 |  |  |  |  |  | tertulis | insert jendela (dolly): suara Ayah off-screen |
-| S07-10 |  |  |  |  |  | sapu +30° naik 0.6 |  |
-| S07-11 |  |  |  |  |  | dua bagian @648: [OTS bahu REXLOX mundur 1.6 offset 1.5 naik 0.25 lensa 34° pan 0.30] → [OTS bahu REXLOX mundur 1.6 offset 1.5 naik 0 lensa 34° pan 0.25] (belum bersih) |  |
-| S07-12 |  |  |  |  |  | naik 0.8 |  |
-| S07-13 |  |  |  |  |  | ruang kepala +11° (belum bersih) |  |
-| S07-14 |  |  |  |  |  | lebar ×2 +20° (belum bersih) |  |
-| S07-15 |  |  |  |  |  | rencana utama |  |
-| S07-16 |  |  |  |  |  | naik 0.8 |  |
+| S07-10 |  |  |  |  |  | OTS bahu AYAH mundur 1.6 offset 1.5 naik 0.25 lensa 34° pan 0.38 (belum bersih) |  |
+| S07-11 |  |  |  |  |  | OTS bahu REXLOX mundur 2.2 offset 1.5 naik 0.25 lensa 30° pan 0.30 (belum bersih) |  |
+| S07-12 |  |  |  |  |  | ruang kepala +11° (belum bersih) |  |
+| S07-13 |  |  |  |  |  | OTS bahu REXLOX mundur 2.2 offset 1.5 naik 0.25 lensa 30° pan 0.30 (belum bersih) |  |
+| S07-14 |  |  |  |  |  | sapu -39° naik 0.1 (belum bersih) |  |
+| S07-15 |  |  |  |  |  | OTS bahu REXLOX mundur 3.8 offset 1.5 naik 0.25 lensa 22° pan 0.32 (belum bersih) |  |
+| S07-16 |  |  |  |  |  | lebar ×2 +20° (belum bersih) |  |
 
 ## S08 — TOMBOL YANG TIDAK TERJANGKAU
 
@@ -321,18 +321,18 @@ Rentang global 4:46.5–5:27.0 (1215 frame). 12 shot.
 
 | Shot | Pandangan | Kontak prop | NPC | State UI | Alasan cut | Kamera final | Pengecualian |
 |---|---|---|---|---|---|---|---|
-| S08-01 |  |  |  |  |  | kamera tertulis |  |
-| S08-02 |  |  |  |  |  | lebar ×1.3 |  |
+| S08-01 |  |  |  |  |  | tertulis geser +23° |  |
+| S08-02 |  |  |  |  |  | lebar ×1.6 |  |
 | S08-03 |  |  |  |  |  | jangkar panel | insert UI terbaca saat kalimat: pembicara off-screen (voice-over); wajahnya terbaca di shot sebelum dan sesudah |
-| S08-04 |  |  |  |  |  | lebar ×1.3 -14° |  |
-| S08-05 |  |  |  |  |  | dua bagian @352: [medium 3/4 pembicara (ganti tertulis) lebar ×1.3] → [tertulis lebar ×1.25] (belum bersih) |  |
+| S08-04 |  |  |  |  |  | lebar ×1.6 -14° (belum bersih) |  |
+| S08-05 |  |  |  |  |  | medium 3/4 pembicara (ganti tertulis) sapu +39° naik 0.1 (belum bersih) |  |
 | S08-06 |  |  |  |  |  | tertulis | POV Ayah menilai benda: Rexlox bicara di luar fokus |
-| S08-07 |  |  |  |  |  | geser +22° |  |
-| S08-08 |  |  |  |  |  | sapu -30° naik 0.1 |  |
-| S08-09 |  |  |  |  |  | rencana utama |  |
-| S08-10 |  |  |  |  |  | medium bersih (ganti OTS) lebar ×2 +20° (belum bersih) |  |
+| S08-07 |  |  |  |  |  | dua bagian @561: [OTS bahu REXLOX mundur 1.6 offset 1.5 naik 0 lensa 34° pan 0.23] → [lebar ×1.3 -14°] (belum bersih) |  |
+| S08-08 |  |  |  |  |  | dua bagian @668: [lebar ×2 -20°] → [lebar ×1.6] (belum bersih) |  |
+| S08-09 |  |  |  |  |  | rendah -0.35 -14° (belum bersih) |  |
+| S08-10 |  |  |  |  |  | medium bersih (ganti OTS) lebar ×2 -20° (belum bersih) |  |
 | S08-11 |  |  |  |  |  | lebar ×1.6 -14° (belum bersih) |  |
-| S08-12 |  |  |  |  |  | tertulis geser -14° (belum bersih) |  |
+| S08-12 |  |  |  |  |  | tertulis rendah -0.8 geser -14° (belum bersih) |  |
 
 ## S09 — AYAH MENEKAN RESET
 
@@ -366,26 +366,26 @@ Rentang global 5:27.0–6:14.2 (1418 frame). 21 shot.
 
 | Shot | Pandangan | Kontak prop | NPC | State UI | Alasan cut | Kamera final | Pengecualian |
 |---|---|---|---|---|---|---|---|
-| S09-01 |  |  |  |  |  | kamera tertulis |  |
-| S09-02 |  |  |  |  |  | medium 3/4 pembicara (ganti tertulis) sapu -39° naik 0.6 (belum bersih) |  |
-| S09-03 |  |  |  |  |  | medium 3/4 pembicara (ganti tertulis) lebar ×2 (belum bersih) |  |
+| S09-01 |  |  |  |  |  | tertulis lebar ×1.5 (belum bersih) |  |
+| S09-02 |  |  |  |  |  | medium 3/4 pembicara (ganti tertulis) sapu -39° naik 0.1 (belum bersih) |  |
+| S09-03 |  |  |  |  |  | medium 3/4 pembicara (ganti tertulis) lebar ×2 -20° (belum bersih) |  |
 | S09-04 |  |  |  |  |  | kamera tertulis |  |
-| S09-05 |  |  |  |  |  | lebar ×2 |  |
+| S09-05 |  |  |  |  |  | lebar ×2 (belum bersih) |  |
 | S09-06 |  |  |  |  |  | tertulis | insert beban/goyangan meja: suara Ayah off-screen |
-| S09-07 |  |  |  |  |  | rencana utama |  |
-| S09-08 |  |  |  |  |  | kamera tertulis |  |
-| S09-09 |  |  |  |  |  | tinggi lebar +17° (belum bersih) |  |
+| S09-07 |  |  |  |  |  | lebar ×1.3 |  |
+| S09-08 |  |  |  |  |  | tertulis rendah -0.8 geser +14° (belum bersih) |  |
+| S09-09 |  |  |  |  |  | tinggi lebar -17° (belum bersih) |  |
 | S09-10 |  |  |  |  |  | tertulis |  |
-| S09-11 |  |  |  |  |  | dua bagian @699: [medium bersih (ganti OTS) sapu -39° naik 0.1] → [OTS bahu AYAH mundur 1.6 offset 0.7 naik 0 lensa 34° pan 0.28] (belum bersih) |  |
+| S09-11 |  |  |  |  |  | medium bersih (ganti OTS) sapu +39° naik 0.6 (belum bersih) |  |
 | S09-12 |  |  |  |  |  | jangkar panel | insert UI terbaca saat kalimat: pembicara off-screen (voice-over); wajahnya terbaca di shot sebelum dan sesudah |
-| S09-13 |  |  |  |  |  | naik 0.4 |  |
-| S09-14 |  |  |  |  |  | sapu -39° naik 0.1 |  |
+| S09-13 |  |  |  |  |  | lebar ×1.6 -14° |  |
+| S09-14 |  |  |  |  |  | lebar ×2 -20° (belum bersih) |  |
 | S09-15 |  |  |  |  |  | tertulis | POV ke rumah (lensa panjang): suara Ayah off-screen |
-| S09-16 |  |  |  |  |  | rencana utama |  |
-| S09-17 |  |  |  |  |  | rencana utama |  |
+| S09-16 |  |  |  |  |  | lebar ×1.6 |  |
+| S09-17 |  |  |  |  |  | naik 0.8 |  |
 | S09-18 |  |  |  |  |  | dua bagian @1198: [lebar ×1.6 +14°] → [lebar ×2 +20°] (belum bersih) |  |
 | S09-19 |  |  |  |  |  | tertulis |  |
-| S09-20 |  |  |  |  |  | kamera tertulis |  |
+| S09-20 |  |  |  |  |  | tertulis lebar ×1.25 |  |
 | S09-21 |  |  |  |  |  | kamera tertulis |  |
 
 ## S10 — MAIN BERSAMA
@@ -419,23 +419,23 @@ Rentang global 6:14.2–7:15.3 (1832 frame). 19 shot.
 | Shot | Pandangan | Kontak prop | NPC | State UI | Alasan cut | Kamera final | Pengecualian |
 |---|---|---|---|---|---|---|---|
 | S10-01 |  |  |  |  |  | kamera tertulis |  |
-| S10-02 |  |  |  |  |  | tinggi lebar -17° (belum bersih) |  |
-| S10-03 |  |  |  |  |  | medium 3/4 pembicara (ganti tertulis) sapu -39° naik 0.6 (belum bersih) |  |
-| S10-04 |  |  |  |  |  | lebar ×1.6 -14° (belum bersih) |  |
-| S10-05 |  |  |  |  |  | rencana utama |  |
+| S10-02 |  |  |  |  |  | lebar ×2 -20° (belum bersih) |  |
+| S10-03 |  |  |  |  |  | dua bagian @151: [tertulis geser -26° naik 1 lebar ×1.2] → [tertulis lebar ×1.25] (belum bersih) |  |
+| S10-04 |  |  |  |  |  | sapu +39° naik 0.1 (belum bersih) |  |
+| S10-05 |  |  |  |  |  | geser +22° |  |
 | S10-06 |  |  |  |  |  | medium 3/4 pembicara (ganti tertulis) sapu +39° naik 0.1 (belum bersih) |  |
 | S10-07 |  |  |  |  |  | lebar ×2 -20° (belum bersih) |  |
-| S10-08 |  |  |  |  |  | medium 3/4 pembicara (ganti tertulis) sapu +39° naik 0.1 (belum bersih) |  |
-| S10-09 |  |  |  |  |  | dua bagian @975: [medium 3/4 pembicara (ganti tertulis) sapu +39° naik 0.1] → [medium 3/4 pembicara (ganti tertulis) naik 0.8] (belum bersih) |  |
-| S10-10 |  |  |  |  |  | sapu +30° naik 0.1 |  |
+| S10-08 |  |  |  |  |  | medium 3/4 pembicara (ganti tertulis) sapu +30° naik 0.1 (belum bersih) |  |
+| S10-09 |  |  |  |  |  | medium 3/4 pembicara (ganti tertulis) geser -22° (belum bersih) |  |
+| S10-10 |  |  |  |  |  | sapu +39° naik 0.6 (belum bersih) |  |
 | S10-11 |  |  |  |  |  | kamera tertulis |  |
-| S10-12 |  |  |  |  |  | kamera tertulis |  |
+| S10-12 |  |  |  |  |  | tertulis geser -26° naik 0.5 lebar ×1.2 (belum bersih) |  |
 | S10-13 |  |  |  |  |  | kamera tertulis |  |
-| S10-14 |  |  |  |  |  | kamera tertulis |  |
-| S10-15 |  |  |  |  |  | geser -11° |  |
-| S10-16 |  |  |  |  |  | sapu -30° naik 0.1 |  |
-| S10-17 |  |  |  |  |  | lebar ×1.6 |  |
-| S10-18 |  |  |  |  |  | naik 0.8 |  |
-| S10-19 |  |  |  |  |  | kamera tertulis |  |
+| S10-14 |  |  |  |  |  | tertulis geser +14° |  |
+| S10-15 |  |  |  |  |  | OTS bahu IBU mundur 1.6 offset 1.5 naik 0 lensa 34° pan 0.30 (belum bersih) |  |
+| S10-16 |  |  |  |  |  | OTS bahu REXLOX mundur 2.2 offset 1.5 naik 0.25 lensa 30° pan 0.29 (belum bersih) |  |
+| S10-17 |  |  |  |  |  | lebar ×1.6 -14° |  |
+| S10-18 |  |  |  |  |  | OTS bahu IBU mundur 1.6 offset 1.5 naik 0.25 lensa 34° pan 0.32 (belum bersih) |  |
+| S10-19 |  |  |  |  |  | tertulis lebar ×1.5 |  |
 
 Total: 158 shot manual di 10 adegan.

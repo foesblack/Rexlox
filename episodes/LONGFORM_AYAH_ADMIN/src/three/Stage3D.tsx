@@ -143,7 +143,7 @@ const Lights = ({ preset, focus, camPos }: { preset: LightPreset; focus: Vec3; c
 	 * sky fill is cut back (it flattened everything), the rim is stronger so characters separate
 	 * from the lighter, hazier background.
 	 */
-	const crisp = preset === 'arenaKey';
+	const crisp = preset === 'arenaKey' || preset === 'arena';
 	const sun: Vec3 = home ? [-5, 7, 6] : crisp ? [-15, 12, 15] : [-18, 15, 13];
 	const key = preset === 'homeEvening' ? '#FFC58A' : home ? '#FFE9CC' : '#FFE7C2';
 	const sky = home ? '#FFF1DE' : '#A9D8FF';
@@ -245,7 +245,7 @@ export const Stage3D = ({
 				{light.startsWith('home') ? null : (
 					<>
 						<SkyDome center={cam.pos} emergency={light === 'emergency'} />
-						<fog attach="fog" args={[light === 'emergency' ? '#FFD0C8' : '#D6EEFF', light === 'arenaKey' ? 30 : 45, light === 'arenaKey' ? 150 : 170]} />
+						<fog attach="fog" args={[light === 'emergency' ? '#FFD0C8' : '#D6EEFF', light === 'arenaKey' || light === 'arena' ? 30 : 45, light === 'arenaKey' || light === 'arena' ? 150 : 170]} />
 					</>
 				)}
 				{children}

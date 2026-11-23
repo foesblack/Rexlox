@@ -160,7 +160,10 @@ export const Scene3D = ({
 	contactShadows?: boolean;
 }) => {
 	const { sc, f, lines, R } = useScene3D();
-	const ctx = makeCtx(sc.id, members, lines, sc.start, collide, R, { headroom, crowd });
+	// The S01 quality bar applies to every scene (owner approval, 23 Nov 2026): hair headroom for the
+	// main cast present, foreground crowd ≤ 12 %, contact shadows. A scene may still override.
+	const mainCast = members.filter((m) => ['REXLOX', 'AYAH', 'IBU'].includes(m.who)).map((m) => m.who);
+	const ctx = makeCtx(sc.id, members, lines, sc.start, collide, R, { headroom: headroom ?? mainCast, crowd: crowd ?? 0.12 });
 	const cast = ctx.castAt(f);
 	const resolved = resolveShots(shots, R, sc.len);
 	const wld = ctx.worldAt(f);
@@ -170,7 +173,7 @@ export const Scene3D = ({
 		return null;
 	}
 	return (
-		<Stage3D members={members} cast={cast} shots={resolved} light={light} background={background} overlay={overlay} ctx={ctx} world={wld} anchors={anc} inserts={inserts} contactShadows={contactShadows}>
+		<Stage3D members={members} cast={cast} shots={resolved} light={light} background={background} overlay={overlay} ctx={ctx} world={wld} anchors={anc} inserts={inserts} contactShadows={contactShadows ?? true}>
 			{world(cast, f)}
 		</Stage3D>
 	);

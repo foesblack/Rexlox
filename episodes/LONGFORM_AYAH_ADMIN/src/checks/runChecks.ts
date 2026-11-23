@@ -174,7 +174,8 @@ export const run = (only: string[] = []) => {
 				}
 			}
 			// Acting: silent mouths, listeners' eyelines.
-			if (out.checks.acting) {
+			const acting = out.checks.acting ?? { listeners: out.members.filter((x) => ['REXLOX', 'AYAH', 'IBU'].includes(x.who)).map((x) => x.who) };
+			{
 				const lines = TL.dialogues.filter((d) => d.scene === sc.id).map((d) => ({ who: d.speaker, s: d.startFrame - sc.start, e: d.startFrame - sc.start + d.durationFrames }));
 				for (const [who, c] of Object.entries(out.cast)) {
 					if (c.visible <= 0 || c.face.mouth <= 0.06) continue;
@@ -183,7 +184,7 @@ export const run = (only: string[] = []) => {
 				}
 				const cur = lines.find((l) => f >= l.s && f < l.e);
 				if (cur && kin[cur.who])
-					for (const who of out.checks.acting.listeners) {
+					for (const who of acting.listeners) {
 						if (who === cur.who || !kin[who]) continue;
 						const m = out.members.find((x) => x.who === who);
 						let lk: unknown = 'speaker';

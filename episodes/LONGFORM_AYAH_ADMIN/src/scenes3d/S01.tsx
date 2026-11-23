@@ -9,7 +9,7 @@ import { aabb, kinematics } from '../three/kinematics';
 import * as M from '../three/motion';
 import { evaluateCast, type Member3D, type PathKey } from '../three/performer';
 import { Book3D } from '../three/props3d';
-import { Arena3D, SchoolGrounds3D } from '../three/sets3d';
+import { Arena3D } from '../three/sets3d';
 import { ContactShadow } from '../three/Stage3D';
 import { OPEN, SHOTS } from '../three/shots/S01.ts';
 import type { V3 } from '../three/shotTypes';
@@ -59,21 +59,27 @@ export const S01 = () => {
 	const panelLook = loc(-1.75, 1.45, -0.1);
 	const REX: V3 = [3.0, 0, 1.4];
 	// Eyelines: Rexlox turned 36° off Ayah toward the camera, Ayah squared to Rexlox while stating the rule.
-	const REX_YAW = -1.25;
-	const TO_REX = 1.1; // 14° cheat toward the camera, still squared to Rexlox
+	// Cheated eyelines (film staging): each looks at a point just in front of the other, toward the
+	// camera, so both faces read in 3/4 from the camera side instead of in profile.
+	const AT_REX: V3 = [REX[0] - 0.5, 2.2, REX[2] + 2.0];
+	const AT_AYAH: V3 = [AYAH[0] + 0.5, 2.2, AYAH[2] + 2.0];
+	const REX_YAW = -0.95; // 52° off Ayah: head + eyes still reach him, the face stays readable from the front
+	const TO_REX = 0.85; // body 28° cheated toward the camera; the head turns the rest of the way to Rexlox
 	const schoolDoor: V3 = [-6, 1.6, -9.3];
 	// (h) the players take the walk to the school door (SchoolGrounds3D): field → gate → door.
 	const budiPath: PathKey[] = [
-		[0, 4.6, -0.6],
+		[0, 5.4, 2.7], // front-right of Rexlox: his glance at Budi's badge plays toward the camera
 		// ONE segment per walk: path keys ease in/out, so a corner key would stop the walker (foot slip)
-		[R003.s + 26, 4.6, -0.6],
+		[A002.s + 40, 5.4, 2.7],
+		[A002.s + 90, 4.1, -0.8], // steps back toward Sinta (she shows him her badge), clear of Rexlox's step
+		[R003.s + 26, 4.1, -0.8],
 		[R003.s + 150, -4.0, -5.2],
 	];
 	const sintaPath: PathKey[] = [
-		[0, 6.2, 1.9],
-		[A002.s + 20, 6.2, 1.9],
-		[A002.s + 60, 5.9, 1.1],
-		[R003.s + 44, 5.9, 1.1],
+		[0, 7.0, 0.6],
+		[A002.s + 20, 7.0, 0.6],
+		[A002.s + 60, 7.2, -0.2],
+		[R003.s + 44, 7.2, -0.2],
 		[R003.s + 150, -1.7, -3.7], // passes Ayah's hands-on-hips pose with a clear gap
 	];
 	const daniPath: PathKey[] = [
@@ -115,20 +121,19 @@ export const S01 = () => {
 				[C_TIMER - 22, YP],
 				[C_TIMER + 16, YP],
 				[C_TIMER + 30, 0.95],
-				[R003.s + 20, 0.95],
-				[R003.s + 36, 1.25],
+				// watching the players: the body stays open to the camera, head + eyes follow them
 			],
 			look: [
 				[-40, panelLook],
 				[C_SERAGAM + 4, 'BUDI'],
 				[C_SERAGAM + 40, 'SINTA'],
-				[R001.s + 58, 'REXLOX'],
+				[R001.s + 58, AT_REX],
 				[C_HOMEWORK - 38, panelLook],
-				[C_HOMEWORK + 6, 'REXLOX'],
+				[C_HOMEWORK + 6, AT_REX],
 				[C_TIMER - 26, panelLook],
-				[C_TIMER + 4, 'REXLOX'],
-				[R003.s + 24, 'BUDI'],
-				[R003.s + 70, 'SINTA'],
+				[C_TIMER + 4, AT_REX],
+				[R003.s + 24, 'SINTA'],
+				[R003.s + 70, 'BUDI'],
 				[R003.e - 26, 'REXLOX'],
 			],
 			face: [
@@ -174,9 +179,9 @@ export const S01 = () => {
 				[R003.s + 84, -0.25],
 			],
 			look: [
-				[0, [4.75, 1.45, -0.35]],
-				[R001.s + 40, 'AYAH'],
-				[A002.s + 20, 'AYAH'],
+				[0, [5.5, 1.45, 3.0]], // Budi's badge
+				[R001.s + 40, AT_AYAH],
+				[A002.s + 20, AT_AYAH],
 				[R003.s + 60, [0.5, 1.6, -5.5]],
 				[R003.s + 78, null],
 			],
@@ -330,9 +335,6 @@ export const S01 = () => {
 	const standH = standTop[1] - 0.02;
 	const props = [
 		aabb('panelStand', stand[0], standH / 2, stand[2], 0.06, standH / 2, 0.06),
-		aabb('flagpole', -9.3, 3.1, -8.1, 0.35, 3.1, 0.35),
-		aabb('noticeBoard', -3.15, 1.2, -7.7, 1.1, 1.2, 0.2, -0.55),
-		aabb('bench', -8.3, 0.6, -5.0, 0.95, 0.6, 0.35, 0.9),
 	];
 
 	return (
@@ -371,7 +373,6 @@ export const S01 = () => {
 			world={(cast) => (
 				<>
 					<Arena3D f={f} st={{ bell: f < bell.e + 40 ? 1 : 0, schoolMode: 1, gateLocked: 0 }} />
-					<SchoolGrounds3D f={f} />
 					<AdminPanel3D frame={panel} data={ui} show={1} pressed={{ aksi: pressedAll }} />
 					<group position={stand}>
 						<mesh castShadow position={[0, standH / 2, 0]}>

@@ -35,6 +35,10 @@ export const arenaColliders = (st: ArenaColliderState = {}): OBB[] => {
 		aabb('school', -6, 2.75, -12, 6, 2.75, 2.5),
 		aabb('schoolRoof', -6, 6.7, -12, 6.2, 1.2, 2.6),
 		aabb('bellTower', -1.5, 4.5, -12.5, 1.1, 4.5, 1.1),
+		// school grounds (sets3d SchoolGrounds3D)
+		aabb('flagpole', -9.3, 3.1, -8.1, 0.35, 3.1, 0.35),
+		aabb('noticeBoard', -3.15, 1.2, -7.7, 1.1, 1.2, 0.2, -0.55),
+		aabb('bench', -8.3, 0.6, -5.0, 0.95, 0.6, 0.35, 0.9),
 		// gate
 		aabb('gatePostN', 8, 2.5, -2.7, 0.3, 2.5, 0.3),
 		aabb('gatePostS', 8, 2.5, 2.7, 0.3, 2.5, 0.3),

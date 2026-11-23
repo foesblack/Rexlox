@@ -123,9 +123,9 @@ export const SHOTS: ShotSpec[] = [
 		to: 'lineEnd:S01_A002+6',
 		framing: 'TWO-SHOT',
 		subject: ['AYAH', 'REXLOX'],
-		// from the panel side, so the timer status is near the lens and readable
-		cam: [-1.8, 2.1, 6.6],
-		look: [1.0, 1.7, 1.0],
+		// from the front, a little to the panel side: both faces read, the timer status stays near the lens
+		cam: [0.4, 2.2, 7.4],
+		look: [1.4, 1.7, 1.0],
 		fov: 32,
 		purpose: '(f) Ayah santai, Rexlox menimbang',
 		action: 'Jeda reaksi Ayah (kepala miring, kedip, satu alis naik) lalu menjawab setengah menghadap panelnya, sok yakin; satu-satunya gestur = menekan MULAI (/timer 24 jam) @398, lalu settle; Rexlox menggeser berat badan dan menatap Ayah',
