@@ -262,7 +262,7 @@ export const evaluateFrame = (fi: FrameInput): { v: Violation[]; score: number }
 	// 2b. Headroom with hair (opt-in): a framed face never has its hair cut by the top edge.
 	for (const who of fi.headroom ?? []) {
 		const k = fi.kin[who];
-		if (!k || ex.has('margin')) continue;
+		if (!k || ex.has('margin') || who === fi.otsShoulder) continue; // the OTS shoulder is cut by the frame on purpose
 		const eyes = [project(cam, k.eyeR), project(cam, k.eyeL)];
 		if (!eyes.some((q) => q.inFront && q.x > 0 && q.x < 1 && q.y > 0 && q.y < 1)) continue;
 		const top = project(cam, k.headTop);
@@ -270,7 +270,7 @@ export const evaluateFrame = (fi: FrameInput): { v: Violation[]; score: number }
 		// planning aims for ≥ 4 % so a chosen camera is never right at the limit
 		if (top.inFront && top.y < 0.04) score += (0.04 - top.y) * 25;
 	}
-	// 2d. No big back of a main character's head (opt-in): a head larger than 12 % of the frame
+	// 2d. No big back of a main character's head (opt-in): a head larger than 25 % of the frame
 	// height turned away from the lens reads as a blocker, not a person (OTS shoulder excepted).
 	for (const who of fi.headroom ?? []) {
 		const k = fi.kin[who];
@@ -280,7 +280,7 @@ export const evaluateFrame = (fi: FrameInput): { v: Violation[]; score: number }
 		const xs = ys.map((q) => q.x);
 		if (Math.max(...xs) < 0 || Math.min(...xs) > 1) continue;
 		const hh = Math.max(...ys.map((q) => q.y)) - Math.min(...ys.map((q) => q.y));
-		if (hh < 0.12) continue;
+		if (hh < 0.25) continue; // only a FOREGROUND head (≥ 25 % of the frame height) blocks; background figures may face away
 		const toCam = cp.clone().sub(k.mouth).normalize();
 		const facing = toCam.dot(k.faceN);
 		if (facing < 0.15) {

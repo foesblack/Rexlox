@@ -45,6 +45,12 @@ export type Member3D = {
 	 * staggered. When set it replaces `expr` and the automatic per-line expressions.
 	 */
 	face?: FaceKey[];
+	/**
+	 * Cheated eyeline (film staging): when this character looks at a MAIN cast member, it looks at a
+	 * point `cheat` units in front of them toward the camera side (+Z). Default 1.4 for the main cast,
+	 * 0 for everyone else — partners then read in 3/4 instead of profile.
+	 */
+	cheat?: number;
 	/** Layered acting from the script tags (default). `false` = the old whole-expression blend. */
 	layered?: boolean;
 	/** Speaks with auto gestures (main cast). */
@@ -58,6 +64,9 @@ export type Member3D = {
 export type Line = { s: number; e: number; d: Dialogue };
 
 const EASE = Easing.inOut(Easing.cubic);
+export const MAIN_CAST = ['REXLOX', 'AYAH', 'IBU'];
+/** Eyeline cheat toward the camera side for looks at the main cast (see Member3D.cheat). */
+export const cheatOf = (m: { who: string; cheat?: number }) => m.cheat ?? (MAIN_CAST.includes(m.who) ? 1.4 : 0);
 const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
 const wrap = (a: number) => {
 	if (!Number.isFinite(a)) return 0;
@@ -308,9 +317,13 @@ export const evaluateCast = (members: Member3D[], lines: Line[], f: number, scen
 		// Listener turn toward the speaker (partial, eased) when standing.
 		if (speaking && speaking.d.speaker !== m.who && base[speaking.d.speaker] && (m.listenTurn ?? true) && sp < 0.01 && turnW < 0.02) {
 			const target = base[speaking.d.speaker].pos;
-			const want = yawToward(pos, [target[0], target[2]]);
+			const want = yawToward(pos, [target[0], target[2] + (MAIN_CAST.includes(speaking.d.speaker) ? cheatOf(m) : 0)]);
 			const k = EASE(clamp((f - speaking.s - 4) / 14, 0, 1)) * (1 - EASE(clamp((f - speaking.e + 6) / 14, 0, 1)));
-			yaw += wrap(want - yaw) * 0.22 * k;
+			// Partial turn (22 %), but always enough that head (±26°) + eyes can still reach the speaker:
+			// the body never leaves more than ~69° for them to cover.
+			const d = wrap(want - yaw);
+			const frac = Math.abs(d) > 1.2 ? Math.max(0.22, 1 - 1.2 / Math.abs(d)) : 0.22;
+			yaw += d * frac * k;
 		}
 		pose.yaw = yaw;
 
@@ -362,7 +375,8 @@ export const evaluateCast = (members: Member3D[], lines: Line[], f: number, scen
 			if (!o) return null;
 			const ob = base[who].B;
 			const op = pathAt(o.path, fr);
-			return [op[0], op[1] + ob.height - ob.headH * 0.5, op[2]];
+			const ch = MAIN_CAST.includes(who) ? cheatOf(m) : 0;
+			return [op[0], op[1] + ob.height - ob.headH * 0.5, op[2] + ch];
 		};
 		const targetAt = (fr: number): Vec3 | null => {
 			let lk: LookTarget = 'speaker';

@@ -182,6 +182,15 @@ export const Scene3D = ({
 /** Point in front of a character at hand height (for held props / panels). */
 export const inFront = (p: Pose3D, dist: number, h: number, side = 0): Vec3 => [p.x + Math.sin(p.yaw) * dist + Math.cos(p.yaw) * side, p.y + h, p.z + Math.cos(p.yaw) * dist - Math.sin(p.yaw) * side];
 
+/**
+ * Ayah's hologram panel, S01 layout for every scene: upright at his RIGHT side, a little behind the
+ * shoulder line, its face turned 50° from his forward toward his left (toward the camera side and
+ * him). It stays clear of his head, his arms and the partner on his left; he works it with a
+ * sideways reach (M.panicTypingSide / M.pressPanel).
+ */
+export const sidePanel = (p: Pose3D, side: 'R' | 'L' = 'R'): { pos: Vec3; yaw: number } =>
+	side === 'R' ? { pos: inFront(p, -0.2, 1.75, -1.7), yaw: p.yaw + 0.87 } : { pos: inFront(p, -0.2, 1.75, 1.7), yaw: p.yaw - 0.87 }; // shoulder height: clear of the caption band in a medium
+
 /** Stand still at (x, z) for the whole scene. */
 export const still = (x: number, z: number, y = 0): PathKey[] => [[0, x, z, y]];
 

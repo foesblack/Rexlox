@@ -31,6 +31,7 @@ export const SHOTS: ShotSpec[] = [
 		id: 'S03-03',
 		from: 'line:S03_A001-2',
 		framing: 'OTS',
+		ots: { shoulder: 'REXLOX', face: 'AYAH' },
 		...ots(5.0, 1.6, 0.5, 0.4, -1, 2.45, 2.2, 1.4),
 		purpose: 'Ayah membela aturan',
 		action: 'Ayah menjelaskan dengan santai',
@@ -70,6 +71,7 @@ export const SHOTS: ShotSpec[] = [
 	},
 	{
 		id: 'S03-07',
+		exceptions: [{ rule: 'speaker', from: 'lineEnd:S03_R004-22', reason: 'aksi: di akhir kalimat “ayo!” Rexlox sudah berbalik ke tumpukan buku untuk mulai menyusun — wajahnya terbaca sepanjang kalimat sebelumnya' }],
 		from: 'line:S03_R004-2',
 		framing: 'MEDIUM 3/4',
 		...q34(4.6, 0.9, 0.3, -1, 4.2, 2.0, 1.7, 34),

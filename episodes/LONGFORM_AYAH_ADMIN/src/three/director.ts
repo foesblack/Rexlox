@@ -213,7 +213,7 @@ const scorePlan = (plan: AnyPlan, shot: ResolvedShot, ctx: DirectorCtx, stride: 
 			world,
 			speaker: sp.speaker,
 			captionOn: sp.caption,
-			otsShoulder: plan.kind === 'ots' ? plan.shoulder : null,
+			otsShoulder: plan.kind === 'ots' ? plan.shoulder : shot.ots?.shoulder ?? null,
 			except: ctx.exceptAt(shot, fr),
 			headroom: ctx.headroom,
 			crowd: ctx.crowd,
@@ -239,6 +239,7 @@ const planOnce = (shot: ResolvedShot, ctx: DirectorCtx): Plan | null => {
 		if (!c0) return;
 		const azA = Math.atan2(shot.cam[0] - c0.x, shot.cam[2] - c0.z);
 		let az = azA;
+		let faceAz: number | null = null;
 		let V = SIZE[framing] ?? 2.3;
 		let dist = V / 2 / tanH;
 		const hdA = Math.hypot(shot.cam[0] - c0.x, shot.cam[2] - c0.z);
@@ -254,6 +255,7 @@ const planOnce = (shot: ResolvedShot, ctx: DirectorCtx): Plan | null => {
 				sz += Math.cos(facingOf(c));
 			}
 			const F = Math.atan2(sx, sz);
+			faceAz = F;
 			az = F + Math.max(-MAX_TURN, Math.min(MAX_TURN, wrapA(azA - F)));
 		} else {
 			const a = start[who[0]].pose;
@@ -293,6 +295,12 @@ const planOnce = (shot: ResolvedShot, ctx: DirectorCtx): Plan | null => {
 		for (const da of [0, 0.25, -0.25]) for (const lift of [-0.35, -0.7]) add(da, lift, 1, ` rendah ${lift}${da ? ` ${da > 0 ? '+' : ''}${Math.round((da * 180) / Math.PI)}°` : ''}`);
 		for (const da of [0, 0.3, -0.3]) add(da, 1.2, 1.4, ` tinggi lebar${da ? ` ${da > 0 ? '+' : ''}${Math.round((da * 180) / Math.PI)}°` : ''}`);
 		for (const da of [0, 0.35, -0.35]) cands.push({ p: { kind: 'orbit', who, az: az + da, drift, dist: dist * 2, V: V * 2, lift: 0.3, fov, ly: 0.05 }, note: `${note} lebar ×2${da ? ` ${da > 0 ? '+' : ''}${Math.round((da * 180) / Math.PI)}°` : ''}` });
+		// Face side (S01-standard revision): when the hand-written camera sits on the wrong side of the
+		// subject, every variant above sees the back of the head — so also try straight from where the
+		// face points (±20°, ±35°), at the same size and one step wider.
+		if (faceAz !== null)
+			for (const da of [0, 0.35, -0.35, 0.6, -0.6])
+				for (const k of [1, 1.3]) cands.push({ p: { kind: 'orbit', who, az: faceAz + da, drift, dist: dist * k, V: V * k, lift: 0.1, fov, ly: 0.05 }, note: `${note} sisi wajah${da ? ` ${da > 0 ? '+' : ''}${Math.round((da * 180) / Math.PI)}°` : ''}${k > 1 ? ` lebar ×${k}` : ''}` });
 	};
 
 	// Over-the-shoulder candidates: for each distance / lens / height the look is panned away from the

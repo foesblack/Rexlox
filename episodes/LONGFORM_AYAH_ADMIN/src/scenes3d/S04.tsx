@@ -6,7 +6,7 @@ import type { Member3D } from '../three/performer';
 import { Book3D, HoloPanel, type PanelData } from '../three/props3d';
 import { Arena3D } from '../three/sets3d';
 import { SHOTS } from '../three/shots/S04.ts';
-import { Scene3D, inFront, panelAnchor, spec, useScene3D } from './common3d';
+import { Scene3D, panelAnchor, spec, useScene3D, sidePanel } from './common3d';
 
 /**
  * S04 — TIDAK BOLEH LOMPAT (3D). Feet try to push off but stay on the floor;
@@ -49,26 +49,27 @@ export const S04 = () => {
 				[slam + 10, 15.2, 0.1],
 			],
 			gait: 'walk',
+			// V staging with Rexlox (S01 standard): bodies opened toward the camera, eyelines cheated
 			yaw: [
 				[0, 1.5],
-				[A001.s + 26, 1.35],
+				[A001.s + 26, 0.85],
 			],
 			look: [
 				[0, 'speaker'],
-				[A001.s + 30, [16.8, 2.15, 0.4]],
+				[A001.s + 30, [16.97, 1.75, -1.41]], // the side panel
 				[R002.s + 10, [22, 3.5, 0]],
 				[R004.s, 'REXLOX'],
-				[R004.e - 20, [16.8, 2.15, 0.4]],
+				[R004.e - 20, [16.97, 1.75, -1.41]],
 				[un.s, houseLook],
 				[R005.e, 'REXLOX'],
 				[A004.s + 30, houseLook],
 				[A004.e - 20, 'REXLOX'],
 				[A005.s + 10, houseLook],
 				[R006.s, 'REXLOX'],
-				[A006.s + 40, [17.6, 0.3, -1.6]],
+				[A006.s + 40, [17.2, 0.3, 2.0]], // the spot he points at, in front of him (face stays to the camera)
 			],
 			acts: [
-				{ from: A001.s + 30, to: R002.s + 34, clip: M.panicTyping },
+				{ from: A001.s + 30, to: R002.s + 34, clip: M.panicTypingSide },
 				{ from: slam, to: slam + 30, clip: M.startle, blendIn: 2 },
 				{ from: A002.s, to: A002.e, clip: M.shrug },
 				{ from: undoAt - 22, to: undoAt + 10, clip: M.pressAt(22, 'L', 1.35) },
@@ -85,14 +86,14 @@ export const S04 = () => {
 				[0, 18.2, 0.6],
 				[slam, 18.2, 0.6],
 				[slam + 10, 17.3, 0.9],
-				[A003.s, 17.3, 0.9],
-				[A003.s + 30, 18.0, 0.6],
+				[A003.e, 17.3, 0.9], // listens to Ayah standing, steps back after her line
+				[A003.e + 30, 18.0, 0.6],
 			],
 			yaw: [
 				[0, Math.PI / 2],
-				[R001.s + 10, -1.4],
-				[un.s + 12, -1.7],
-				[R006.s, -1.4],
+				[R001.s + 10, -0.85],
+				[un.s + 12, -1.1],
+				[R006.s, -0.85],
 			],
 			look: [
 				[0, [21, 0.2, 0.6]],
@@ -185,10 +186,10 @@ export const S04 = () => {
 			collide={(f, cast) => {
 				const g = e01(f, R002.s + 34, slam + 4) * (1 - e01(f, undoAt + 6, undoAt + 40));
 				const show = e01(f, A001.s + 24, A001.s + 34) * (1 - e01(f, A003.e, A003.e + 10));
-				return [...arenaColliders({ gateLocked: 1, bridge: g }), ...(show > 0.05 && cast.AYAH ? [panelCollider(...inFront(cast.AYAH.pose, 0.45, 2.0, 1.05), cast.AYAH.pose.yaw - 0.4, 1.1)] : [])];
+				return [...arenaColliders({ gateLocked: 1, bridge: g }), ...(show > 0.05 && cast.AYAH ? [panelCollider(...sidePanel(cast.AYAH.pose, 'L').pos, sidePanel(cast.AYAH.pose, 'L').yaw, 1.1)] : [])];
 			}}
 			inserts={{ panel: { type: 'panel', data: panelData } }}
-			anchors={(cast) => ({ panel: panelAnchor(inFront(cast.AYAH.pose, 0.45, 2.0, 1.05), cast.AYAH.pose.yaw - 0.4) })}
+			anchors={(cast) => ({ panel: panelAnchor(sidePanel(cast.AYAH.pose, 'L').pos, sidePanel(cast.AYAH.pose, 'L').yaw) })}
 			light="arena"
 			background="#8FD0FF"
 			world={(cast) => {
@@ -200,8 +201,8 @@ export const S04 = () => {
 							<Book3D key={i} pos={[b.x, 0, b.z]} yaw={b.yaw} color={i + 2} />
 						))}
 						<HoloPanel
-							pos={inFront(ay, 0.45, 2.0, 1.05)}
-							yaw={ay.yaw - 0.4}
+							pos={sidePanel(ay, 'L').pos}
+							yaw={sidePanel(ay, 'L').yaw}
 							width={1.1}
 							show={e01(f, A001.s + 24, A001.s + 34) * (1 - e01(f, A003.e, A003.e + 10))}
 							data={panelData}

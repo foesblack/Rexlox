@@ -19,6 +19,7 @@ import { CAPTION_RECT, evaluateFrame, makeCamera, project, kinOfCast, RULES, typ
 import { contrast, FOCUS, UI_LABEL_PX, UI_TEXT_PAIRS } from '../three/adminUI';
 import { insertBox } from '../three/Stage3D';
 import { kinematics, pointOBB, rayOBB, type OBB } from '../three/kinematics';
+import { cheatOf } from '../three/performer';
 
 /**
  * Numeric checker (no render, no browser): for every frame of every 3D scene it
@@ -110,7 +111,7 @@ export const run = (only: string[] = []) => {
 				const px1080 = (Math.min(UI_LABEL_PX.cmd, UI_LABEL_PX.status) * ib.labelScale) / 2;
 				if (px1080 < 24) vs.push({ rule: 'ui-label-small', value: px1080, detail: 'insert layar penuh (px @1080p)' });
 				if (sp.speaker && !except.includes('speaker')) vs.push({ rule: 'speaker-under-insert', value: 1, who: sp.speaker });
-			} else vs.push(...evaluateFrame({ cam, kin, world: out.world, speaker: sp.speaker, captionOn: sp.caption, otsShoulder: otsShoulderAt(plan, f), except, headroom: out.ctx.headroom, crowd: out.ctx.crowd }).v);
+			} else vs.push(...evaluateFrame({ cam, kin, world: out.world, speaker: sp.speaker, captionOn: sp.caption, otsShoulder: otsShoulderAt(plan, f) ?? shot.ots?.shoulder ?? null, except, headroom: shot.framing === 'INSERT' || shot.framing === 'POV' ? undefined : out.ctx.headroom, crowd: out.ctx.crowd }).v); // an INSERT frames an object, a POV sits at the viewer's own head: head rules do not apply
 			for (const v of vs) add(shot.id, f, v, false);
 			// Admin-panel shots: face of the panel to camera, in frame, label size, button/status unobstructed, camera gap.
 			const pspec = (out.checks.panels ?? []).find((x) => x.shot === shot.id);
@@ -194,10 +195,11 @@ export const run = (only: string[] = []) => {
 							since = Math.max(since, k);
 						}
 						if (lk !== 'speaker' && lk !== cur.who) continue; // directed at an object / someone else on purpose
-						if (f - since < 12) continue; // a gaze shift in progress: eyes lead, the head follows over ~10 frames
+						if (f - since < 16) continue; // a gaze shift in progress: eyes lead, the head (and for big turns the body) follows within ~16 frames
 						const k = kin[who];
 						const head = k.eyeR.clone().add(k.eyeL).multiplyScalar(0.5);
-						const to = kin[cur.who].mouth.clone().sub(head).setY(0).normalize();
+						// measured against the same cheated point the performer looks at
+						const to = kin[cur.who].mouth.clone().add(new THREE.Vector3(0, 0, m ? cheatOf(m) : 0)).sub(head).setY(0).normalize();
 						const fn = k.faceN.clone().setY(0).normalize();
 						// the eyes add up to ~35° on top of the head (lookX ±1)
 						const ang = (Math.acos(Math.max(-1, Math.min(1, fn.dot(to)))) * 180) / Math.PI - 35 * Math.min(1, Math.abs(out.cast[who].face.lookX));

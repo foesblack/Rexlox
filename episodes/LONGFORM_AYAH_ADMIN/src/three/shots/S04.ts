@@ -5,14 +5,14 @@ import { frameH, push, q34, wideOn, type ShotSpec } from '../shotTypes.ts';
  * Ayah walks through the gate (admin) to (16.0, 0.0). Giant bridge x 19.3–37.3.
  * House far left at (-22, -3): porch chair ≈ (-24.6, 0.6), blue window ≈ (-18.9, 2.9, -0.5).
  */
-const rex = (side: 1 | -1, d = 3.1) => q34(18.2, 0.6, -1.4, side, d, 2.0, 1.8);
-const ayah = q34(16.0, 0.0, 1.35, 1, 3.4, 2.35, 2.1);
+const rex = (side: 1 | -1, d = 3.1) => q34(18.2, 0.6, -0.85, side, d, 2.0, 1.8); // V staging: Rexlox opened to the camera
+const ayah = q34(16.0, 0.0, 0.85, -1, 3.4, 2.35, 2.1); // V staging: Ayah opened to the camera
 
 export const SHOTS: ShotSpec[] = [
 	{
 		id: 'S04-01',
 		from: 0,
-		framing: 'LOW',
+		framing: 'INSERT', // a low detail of the feet (was LOW): an object/action insert, not a face shot
 		cam: [16.9, 0.45, 2.7],
 		look: [18.3, 0.35, 0.5],
 		fov: 34,
@@ -53,7 +53,7 @@ export const SHOTS: ShotSpec[] = [
 		id: 'S04-05',
 		from: 'line:S04_R002-2',
 		framing: 'CLOSE',
-		...frameH(18.2, 0.6, -1.4, 0.55, 1.2, 2.0),
+		...frameH(18.2, 0.6, -0.85, 0.55, 1.2, 2.0),
 		purpose: 'Peringatan ukuran',
 		action: 'Rexlox mengangkat tangan menahan',
 		audio: 'S04_R002',
@@ -62,8 +62,9 @@ export const SHOTS: ShotSpec[] = [
 		id: 'S04-06',
 		from: 'line:S04_R003-2',
 		framing: 'WIDE',
-		...wideOn(22, 2, 28, 5.2, 3.4, 42),
-		cam2: [22, 6.0, 27],
+		// centred a little left so the bridge's near corner does not hide Rexlox shouting at its foot
+		...wideOn(20, 2, 28, 5.2, 3.4, 42),
+		cam2: [20, 6.0, 27],
 		shake: 18,
 		purpose: 'Jembatan raksasa muncul, menghalangi arena',
 		action: 'Balok raksasa menyembur dari tanah; semua terdorong mundur',
@@ -154,7 +155,7 @@ export const SHOTS: ShotSpec[] = [
 		id: 'S04-15',
 		from: 'line:S04_R006-2',
 		framing: 'CLOSE',
-		...frameH(18.2, 0.6, -1.4, 0.4, 1.15, 2.0),
+		...frameH(18.2, 0.6, -0.85, 0.4, 1.15, 2.0),
 		purpose: 'Geli',
 		action: 'Rexlox tertawa kecil',
 		audio: 'S04_R006',
@@ -176,8 +177,8 @@ export const SHOTS: ShotSpec[] = [
 		id: 'S04-17',
 		from: 'line:S04_R007-2',
 		framing: 'CLOSE',
-		...frameH(18.2, 0.6, -1.4, 0.35, 1.05, 2.0),
-		...push(frameH(18.2, 0.6, -1.4, 0.35, 1.05, 2.0), 0.08),
+		...frameH(18.2, 0.6, -0.85, 0.35, 1.05, 2.0),
+		...push(frameH(18.2, 0.6, -0.85, 0.35, 1.05, 2.0), 0.08),
 		purpose: 'Terharu',
 		action: 'Rexlox menatap Ayah, pelan',
 		audio: 'S04_R007',

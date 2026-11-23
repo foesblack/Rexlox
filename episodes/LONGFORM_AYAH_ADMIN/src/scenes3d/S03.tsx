@@ -8,7 +8,7 @@ import { mat, rbox } from '../three/Rig3D';
 import { Book3D, BOOK, HoloPanel, type PanelData } from '../three/props3d';
 import { Arena3D } from '../three/sets3d';
 import { SHOTS } from '../three/shots/S03.ts';
-import { Scene3D, handsOf, inFront, onRect, panelAnchor, spec, still, useScene3D } from './common3d';
+import { Scene3D, handsOf, onRect, panelAnchor, spec, still, useScene3D, sidePanel } from './common3d';
 
 /**
  * S03 — PR SEBELUM MAIN (3D). /homework drops bars on the obby gate and rains
@@ -59,7 +59,7 @@ export const S03 = () => {
 
 	const stackFrom = R004.e - 4;
 	const stackTo = st.s - 18;
-	const rex = climb(st.s, 0, 9.8, 0.8, st.s + 8 + 9 * 8 + 60);
+	const rex = climb(st.s, 0, 9.8, 0.8, st.s + 8 + 9 * 8 + 44); // stops sooner so he can turn to Ayah's shout
 	const budi = climb(st.s + 34, 0, 10.6, -1.2, st.s + 34 + 8 + 72 + 70);
 	const sinta = climb(st.s + 66, 0, 11.2, 1.6, st.s + 66 + 8 + 72 + 70);
 
@@ -68,19 +68,19 @@ export const S03 = () => {
 			who: 'AYAH',
 			spec: spec('AYAH'),
 			path: still(0.5, 0.4),
-			yaw: [[0, 1.15]],
+			yaw: [[0, 0.8]], // opened toward the camera (V with Rexlox); the eyeline cheat carries the look
 			look: [
 				[0, [8, 2.6, 0]],
 				[R001.s, 'speaker'],
 				[st.s, 'REXLOX'],
-				[A004.s + 20, [1.4, 2.1, 0.45]],
+				[A004.s + 20, [-0.83, 1.75, 1.48]], // the side panel
 				[R006.s, 'REXLOX'],
 			],
 			acts: [
 				{ from: hw.s - 10, to: hw.e, clip: M.command },
 				{ from: A002.s, to: A002.e, clip: M.point('L', 0.1) },
 				{ from: A003.s, to: A003.e, clip: M.handsOnHead },
-				{ from: A004.s + 20, to: jo.e, clip: M.panicTyping },
+				{ from: A004.s + 20, to: jo.e, clip: M.panicTypingSide },
 			],
 			seed: 13,
 		},
@@ -88,20 +88,19 @@ export const S03 = () => {
 			who: 'REXLOX',
 			spec: spec('REXLOX'),
 			path: [
-				[0, 5.0, 1.6],
-				[R004.s, 5.0, 1.6],
-				[R004.s + 30, 4.6, 0.9],
+				// already at the book pile: no step away from the camera while he calls his friends
+				[0, 4.6, 0.9],
 				[stackFrom, 4.6, 0.9],
 				[st.s - 20, 3.0, 0.4],
 				[st.s - 1, 3.0, 0],
 				...rex.path.slice(1),
 			],
 			yaw: [
-				[0, -1.3],
+				[0, -0.85],
 				[R004.s + 30, 0.3],
-				[stackFrom + 10, 1.4],
+				[stackFrom + 10, 0.95], // stacks facing the books but open to the camera
 				[st.s - 20, 1.57],
-				[rex.path[rex.path.length - 1][0] + 4, -1.6],
+				[rex.path[rex.path.length - 1][0] + 4, -0.4], // behind the bars: body to the camera, head + eyes to Ayah
 			],
 			look: [
 				[0, [8, 2.6, 0]],
@@ -112,7 +111,7 @@ export const S03 = () => {
 				[stackFrom, [5.2, 0.6, 0]],
 				[st.s - 20, [3.6, 0.7, 0]],
 				[st.s, null],
-				[A003.s, 'AYAH'],
+				[A003.s + 24, 'AYAH'], // lands first (he is mid-jump at her shout), then turns to her
 			],
 			acts: [
 				{ from: hw.s + 6, to: R001.s, clip: M.startle },
@@ -222,11 +221,11 @@ export const S03 = () => {
 						const h = Math.max(0.01, c.h * Math.min(1, Math.max(0, sp * COLS.length - i)));
 						return aabb(`stairs${i}`, c.x, h / 2, 0, 0.31, h / 2, 0.48);
 					}),
-					...(show > 0.05 && cast.AYAH ? [panelCollider(...inFront(cast.AYAH.pose, 0.45, 2.0, 1.05), cast.AYAH.pose.yaw - 0.4, 1.1)] : []),
+					...(show > 0.05 && cast.AYAH ? [panelCollider(...sidePanel(cast.AYAH.pose).pos, sidePanel(cast.AYAH.pose).yaw, 1.1)] : []),
 				];
 			}}
 			inserts={{ panel: { type: 'panel', data: panelData } }}
-			anchors={(cast) => ({ panel: panelAnchor(inFront(cast.AYAH.pose, 0.45, 2.0, 1.05), cast.AYAH.pose.yaw - 0.4) })}
+			anchors={(cast) => ({ panel: panelAnchor(sidePanel(cast.AYAH.pose).pos, sidePanel(cast.AYAH.pose).yaw) })}
 			light="arena"
 			background="#8FD0FF"
 			world={(cast) => {
@@ -258,8 +257,8 @@ export const S03 = () => {
 							<Book3D pos={[0, -0.05, 0.05]} color={3} tilt={-1.1} />
 						</group>
 						<HoloPanel
-							pos={inFront(ay, 0.45, 2.0, 1.05)}
-							yaw={ay.yaw - 0.4}
+							pos={sidePanel(ay).pos}
+							yaw={sidePanel(ay).yaw}
 							width={1.1}
 							show={f < R001.e + 30 ? Math.min(1, (f + 1) / 6) : e01(f, A004.s + 10, A004.s + 20)}
 							data={panelData}

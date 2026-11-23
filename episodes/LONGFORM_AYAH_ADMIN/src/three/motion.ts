@@ -217,6 +217,24 @@ export const pressPanel =
 		return o;
 	};
 
+/**
+ * Panic typing on the SIDE panel (sidePanel): the right arm out sideways to the panel face, quick
+ * taps that speed up, the left hand going to the head, body leaning toward the panel.
+ */
+export const panicTypingSide: Clip = (t, len) => {
+	const k = seg(t, 0, 8) * (1 - seg(t, len - 10, len));
+	const speed = 1 + 2 * (t / Math.max(1, len));
+	const tap = Math.max(0, Math.sin(((t * speed) / 8) * Math.PI));
+	return {
+		armROut: (1.2 - 0.12 * tap) * k,
+		armRFwd: (-0.15 + 0.1 * tap) * k,
+		armLFwd: 1.9 * k * seg(t, 10, 22),
+		armLOut: 0.35 * k * seg(t, 10, 22),
+		tilt: 0.08 * k,
+		lean: 0.06 * k,
+	};
+};
+
 /** Tapping several commands on a floating panel, faster and faster (panic). */
 export const panicTyping: Clip = (t, len) => {
 	const speed = 1 + 2 * (t / Math.max(1, len));

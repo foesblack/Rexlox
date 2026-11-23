@@ -56,7 +56,7 @@ export const S02 = () => {
 			acts: [
 				{ from: -20, to: 99999, clip: seat, blendIn: 1 },
 				{ from: A001.s + 10, to: A001.e, clip: M.thinking },
-				{ from: R001.s + 20, to: A002.s, clip: M.bendToLook },
+				{ from: R001.s + 20, to: A002.s - 8, clip: M.bendToLook }, // upright again before he speaks
 				{ from: handover - 6, to: fall.e, clip: M.holdDevice },
 				{ from: fall.e, to: A003.s + 40, clip: M.startle, blendIn: 2 },
 				{ from: A003.s + 40, to: prs.s - 20, clip: M.holdDevice },
@@ -70,20 +70,22 @@ export const S02 = () => {
 			who: 'REXLOX',
 			spec: spec('REXLOX'),
 			path: [
-				[0, 5.6, 1.2],
-				[22, 5.6, 1.2],
-				[A001.s + 60, 0.6, -1.7],
+				// enters from the back of the room (kitchen side) walking TOWARD the camera, not past it
+				[0, 4.6, -3.4],
+				[22, 4.6, -3.4],
+				[A001.s + 46, 1.0, -1.05], // in front of the sofa beside the coffee table: clear of the seat and of Ayah's arms
 			],
 			yaw: [
 				[0, -2.0],
-				[A001.s + 64, -1.9],
+				// at the sofa he opens toward the camera (V staging with Ayah); the eyeline cheat does the rest
+				[A001.s + 50, -1.3],
 			],
 			look: [
-				[0, [-0.9, 2.0, -2.3]],
+				[0, [-0.9, 2.0, -0.9]], // Ayah, cheated toward the camera like every eyeline
 				[R001.s, 'AYAH'],
 				[A002.e, [-0.75, 1.4, -1.5]],
 				[A003.s, 'AYAH'],
-				[I001.s, 'IBU'],
+				[I001.s - 14, 'IBU'], // turns as she calls (anticipation)
 				[A007.s, 'AYAH'],
 			],
 			acts: [

@@ -5,7 +5,7 @@ import type { Member3D } from '../three/performer';
 import { Book3D, Broom3D, HoloPanel, TABLE, Table3D, type PanelData } from '../three/props3d';
 import { Arena3D } from '../three/sets3d';
 import { SHOTS } from '../three/shots/S08.ts';
-import { Scene3D, inFront, panelAnchor, spec, useScene3D } from './common3d';
+import { Scene3D, panelAnchor, spec, useScene3D, sidePanel } from './common3d';
 import { T1 } from './S05';
 
 /**
@@ -60,7 +60,7 @@ export const S08 = () => {
 				[R001.s + 50, -0.9],
 				[A002.s + 16, Math.PI / 2],
 				[A002.e, -0.9],
-				[R003.s + 75, 0.9],
+				[R003.s + 75, -0.7], // turned to Rexlox on his left-front, opened to the camera
 				[push0, Math.PI / 2],
 			],
 			look: [
@@ -89,15 +89,16 @@ export const S08 = () => {
 				[R002.s + 30, 16.6, 2.0],
 				[R003.s + 30, pushX(test) + 0.05, 3.2],
 				[R004.s, pushX(test), 3.2],
-				[R004.s + 20, 12.8, 2.4],
-				[R005.s + 10, 12.8, 2.4],
+				// 1.8 from Ayah (was 0.6: his head covered Rexlox's face), V staging toward the camera
+				[R004.s + 20, 11.7, 3.0],
+				[R005.s + 10, 11.7, 3.0],
 				[push0, pushX(push0), 2.9],
 				[sc.len, pushX(sc.len), 2.9],
 			],
 			yaw: [
 				[0, 1.0],
 				[R003.s + 34, Math.PI / 2],
-				[R004.s + 24, 0.9],
+				[R004.s + 24, 0.6],
 				[push0, Math.PI / 2],
 			],
 			look: [
@@ -145,11 +146,11 @@ export const S08 = () => {
 					...arenaColliders({ gateLocked: 1, waiting: 1 }),
 					...tableColliders('T1', tx(f), T1.z),
 					...broomColliders(8.6 + Math.sin(f / 90) * 2.4, -1.5),
-					...(show > 0.05 && cast.AYAH ? [panelCollider(...inFront(cast.AYAH.pose, 0.45, 2.0, 1.05), cast.AYAH.pose.yaw - 0.4, 1.1)] : []),
+					...(show > 0.05 && cast.AYAH ? [panelCollider(...sidePanel(cast.AYAH.pose, 'L').pos, sidePanel(cast.AYAH.pose, 'L').yaw, 1.1)] : []),
 				];
 			}}
 			inserts={{ panel: { type: 'panel', data: panelData } }}
-			anchors={(cast) => ({ panel: panelAnchor(inFront(cast.AYAH.pose, 0.45, 2.0, 1.05), cast.AYAH.pose.yaw - 0.4) })}
+			anchors={(cast) => ({ panel: panelAnchor(sidePanel(cast.AYAH.pose, 'L').pos, sidePanel(cast.AYAH.pose, 'L').yaw) })}
 			light="arena"
 			background="#8FD0FF"
 			world={(cast) => {
@@ -163,8 +164,8 @@ export const S08 = () => {
 						))}
 						<Broom3D pos={[8.6 + Math.sin(f / 90) * 2.4, 0, -1.5]} yaw={Math.cos(f / 90) > 0 ? Math.PI / 2 : -Math.PI / 2} t={f} />
 						<HoloPanel
-							pos={inFront(ay, 0.45, 2.0, 1.05)}
-							yaw={ay.yaw - 0.4}
+							pos={sidePanel(ay, 'L').pos}
+							yaw={sidePanel(ay, 'L').yaw}
 							width={1.1}
 							show={e01(f, R001.s, R001.s + 8) * (1 - e01(f, R002.s, R002.s + 10))}
 							data={panelData}
