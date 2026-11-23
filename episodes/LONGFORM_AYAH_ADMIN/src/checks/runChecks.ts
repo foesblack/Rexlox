@@ -16,9 +16,9 @@ import { CAPTURE } from '../scenes3d/common3d';
 import { cameraAt } from '../three/camera';
 import { otsShoulderAt, plansReport } from '../three/director';
 import { CAPTION_RECT, evaluateFrame, makeCamera, project, kinOfCast, RULES, type Violation } from '../three/framing';
-import { contrast, UI_LABEL_PX, UI_TEXT_PAIRS } from '../three/adminUI';
+import { contrast, FOCUS, UI_LABEL_PX, UI_TEXT_PAIRS } from '../three/adminUI';
 import { insertBox } from '../three/Stage3D';
-import { kinematics, type OBB } from '../three/kinematics';
+import { kinematics, pointOBB, rayOBB, type OBB } from '../three/kinematics';
 
 /**
  * Numeric checker (no render, no browser): for every frame of every 3D scene it
@@ -32,10 +32,10 @@ const SCENES: Record<string, FC> = { S01, S02, S03, S04, S05, S06, S07, S08, S09
 type Agg = { shot: string; rule: string; first: number; worst: number; worstFrame: number; count: number; who?: string; occluder?: string; detail?: string; excepted?: boolean };
 
 /** Smaller = worse for these rules (distances / shares); larger = worse for the others. */
-const LOWER_IS_WORSE = new Set(['clearance', 'face-turned', 'face-margin', 'landmark-occluded', 'ots-shoulder-not-edge']);
+const LOWER_IS_WORSE = new Set(['clearance', 'face-turned', 'face-margin', 'landmark-occluded', 'ots-shoulder-not-edge', 'panel-label-small', 'panel-clearance']);
 
 export const run = (only: string[] = []) => {
-	const report: { scene: string; frames: number; shots: number; violations: Agg[]; exceptions: { shot: string; rule: string; from: number; to: number; reason: string }[]; contacts: unknown[]; ui: unknown[]; feet: unknown[]; penetration: unknown[]; plans: { shot: string; note: string; clean: boolean }[]; shotInfo: { id: string; s: number; e: number; framing: string; mode: string; speakers: string[] }[]; uiLabelPx: Record<string, number> }[] = [];
+	const report: { scene: string; frames: number; shots: number; violations: Agg[]; exceptions: { shot: string; rule: string; from: number; to: number; reason: string }[]; contacts: unknown[]; ui: unknown[]; feet: unknown[]; penetration: unknown[]; plans: { shot: string; note: string; clean: boolean }[]; panelStats: Record<string, { maxAngle: number; minPx: number; maxHidden: number; minGap: number }>; shotInfo: { id: string; s: number; e: number; framing: string; mode: string; speakers: string[] }[]; uiLabelPx: Record<string, number> }[] = [];
 	for (const sc of TL.scenes) {
 		if (only.length && !only.includes(sc.id)) continue;
 		const Scene = SCENES[sc.id];
@@ -50,6 +50,7 @@ export const run = (only: string[] = []) => {
 		let shotsN = 0;
 		let exceptions: { shot: string; rule: string; from: number; to: number; reason: string }[] = [];
 		const uiPx = new Map<string, { px: number; frame: number }>();
+		const panelStats: Record<string, { maxAngle: number; minPx: number; maxHidden: number; minGap: number }> = {};
 		let shotInfo: { id: string; s: number; e: number; framing: string; mode: string; speakers: string[] }[] = [];
 		let contacts: { id: string; frame: number; dist: number; ok: boolean }[] = [];
 		let ui: { frame: number; state: string; contact: string; ok: boolean; delta: number }[] = [];
@@ -111,6 +112,79 @@ export const run = (only: string[] = []) => {
 				if (sp.speaker && !except.includes('speaker')) vs.push({ rule: 'speaker-under-insert', value: 1, who: sp.speaker });
 			} else vs.push(...evaluateFrame({ cam, kin, world: out.world, speaker: sp.speaker, captionOn: sp.caption, otsShoulder: otsShoulderAt(plan, f), except }).v);
 			for (const v of vs) add(shot.id, f, v, false);
+			// Admin-panel shots: face of the panel to camera, in frame, label size, button/status unobstructed, camera gap.
+			const pspec = (out.checks.panels ?? []).find((x) => x.shot === shot.id);
+			const pan = out.world.find((w) => w.name === 'uiPanel');
+			if (pspec && pan && !insertOn) {
+				const c3 = makeCamera(cam);
+				const cp = c3.position.clone();
+				const k = (2 * pan.h[0]) / 1280;
+				const at = (x: number, y: number) => pan.c.clone().addScaledVector(pan.ax[0], (x - 640) * k).addScaledVector(pan.ax[1], (FOCUS.h / 2 - y) * k);
+				const view = pan.c.clone().sub(cp).normalize();
+				const ang = (Math.acos(Math.min(1, Math.max(-1, -view.dot(pan.ax[2])))) * 180) / Math.PI;
+				const st = (panelStats[shot.id] ??= { maxAngle: 0, minPx: Infinity, maxHidden: 0, minGap: Infinity });
+				st.maxAngle = Math.max(st.maxAngle, +ang.toFixed(1));
+				if (ang > pspec.maxAngle) add(shot.id, f, { rule: 'panel-angle', value: ang, detail: `sudut kamera ke normal panel (°), batas ${pspec.maxAngle}` }, false);
+				const corners = [at(0, 0), at(1280, 0), at(0, FOCUS.h), at(1280, FOCUS.h)].map((p) => project(c3, p));
+				const offs = corners.filter((q) => !q.inFront || q.x < 0 || q.x > 1 || q.y < 0 || q.y > 1).length;
+				if (offs) add(shot.id, f, { rule: 'panel-offscreen', value: offs, detail: 'sudut panel di luar bingkai' }, false);
+				const l = project(c3, at(0, FOCUS.h / 2));
+				const r = project(c3, at(1280, FOCUS.h / 2));
+				const px = ((pan.labelPx ?? UI_LABEL_PX.status) * Math.abs(r.x - l.x) * 1920) / 1280;
+				st.minPx = Math.min(st.minPx, +px.toFixed(1));
+				if (px < pspec.minPx) add(shot.id, f, { rule: 'panel-label-small', value: px, detail: `label terkecil px @1080p, batas ${pspec.minPx}` }, false);
+				const gap = pointOBB(cp, pan);
+				st.minGap = Math.min(st.minGap, +gap.toFixed(2));
+				if (gap < RULES.camClearance) add(shot.id, f, { rule: 'panel-clearance', value: gap, occluder: 'uiPanel' }, false);
+				// Button label (not the pressed end) + status bar sampled on a grid; a body part or prop between the camera and a sample hides it.
+				if (pspec.clearFrom === undefined || f >= pspec.clearFrom) {
+					const B = FOCUS.button;
+					const S = FOCUS.status;
+					const samples: THREE.Vector3[] = [];
+					for (let i = 0; i < 7; i++)
+						for (let j = 0; j < 3; j++) {
+							samples.push(at(FOCUS.cx - 260 + (520 * i) / 6, B.y0 + 40 + ((B.y1 - B.y0 - 80) * j) / 2)); // button LABEL (the arm presses the button's end)
+							samples.push(at(S.x0 + 30 + ((S.x1 - S.x0 - 60) * i) / 6, S.y0 + 30 + ((S.y1 - S.y0 - 60) * j) / 2)); // status bar (icon + text)
+						}
+					const occ: { name: string; b: OBB }[] = [];
+					for (const [who, kk] of Object.entries(kin)) for (const b of kk.parts) occ.push({ name: `${who}.${b.name}`, b });
+					for (const b of out.world) if (b !== pan) occ.push({ name: b.name, b });
+					let hidden = 0;
+					let by = '';
+					for (const p of samples) {
+						const d = p.clone().sub(cp);
+						const dist = d.length();
+						d.divideScalar(dist);
+						for (const o of occ) {
+							const t = rayOBB(cp, d, o.b);
+							if (t < dist - 0.02) {
+								hidden++;
+								by = o.name;
+								break;
+							}
+						}
+					}
+					st.maxHidden = Math.max(st.maxHidden, +(hidden / samples.length).toFixed(3));
+					if (hidden) add(shot.id, f, { rule: 'panel-info-occluded', value: hidden / samples.length, occluder: by, detail: 'bagian tombol/status tertutup' }, false);
+				}
+				// The character beside the panel: eyes + mouth readable, face margins (same rules as a speaker).
+				if (pspec.face) {
+					const fv = evaluateFrame({ cam, kin, world: out.world, speaker: pspec.face, captionOn: sp.caption, otsShoulder: null, except: [] }).v;
+					for (const v of fv) if (['face-turned', 'landmark-offscreen', 'landmark-occluded', 'landmark-under-caption', 'face-margin'].includes(v.rule) && !vs.some((x) => x.rule === v.rule && x.who === v.who)) add(shot.id, f, { ...v, rule: `panel-${v.rule}` }, false);
+				}
+			}
+			// No body part crosses the panel, except the pressing arm inside its written windows.
+			for (const panB of out.world.filter((w) => w.name === 'uiPanel')) {
+				for (const [who, kk] of Object.entries(kin))
+					for (const part of kk.parts) {
+						if ((out.checks.panelTouch ?? []).some((x) => x.who === who && x.part === part.name && x.windows.some(([a, b]) => f >= a && f <= b))) continue;
+						if (!obbOverlap(part, panB, 0)) continue;
+						const key = `panelbody|${who}.${part.name}`;
+						const a = aggs.get(key);
+						if (!a) aggs.set(key, { shot: shot.id, rule: 'panel-body-intersect', first: f, worst: 1, worstFrame: f, count: 1, who: `${who}.${part.name}`, occluder: 'uiPanel' });
+						else a.count++;
+					}
+			}
 			// World panel label size (px at 1080p) in shots where the UI state must be read.
 			if (!insertOn && shot.ui) {
 				const c3 = makeCamera(cam);
@@ -119,7 +193,7 @@ export const run = (only: string[] = []) => {
 					const l = project(c3, b.c.clone().addScaledVector(b.ax[0], -b.h[0]));
 					const r = project(c3, b.c.clone().addScaledVector(b.ax[0], b.h[0]));
 					if (!l.inFront || !r.inFront) continue;
-					const px = (UI_LABEL_PX.status * Math.abs(r.x - l.x) * 1920) / 1280;
+					const px = ((b.labelPx ?? UI_LABEL_PX.status) * Math.abs(r.x - l.x) * 1920) / 1280;
 					if (px > best.px) best = { px, frame: f };
 				}
 				uiPx.set(shot.id, best);
@@ -136,6 +210,13 @@ export const run = (only: string[] = []) => {
 					const tb = new THREE.Vector3(...c.target(out.cast, [b.x, b.y, b.z]));
 					return a.distanceTo(ta) <= b.distanceTo(tb) ? { p: a, t: ta } : { p: b, t: tb };
 				};
+				if (c.part === 'armL' || c.part === 'armR') {
+					const arm = k.parts.find((b) => b.name === c.part)!;
+					const tgt = new THREE.Vector3(...c.target(out.cast, [arm.c.x, arm.c.y, arm.c.z]));
+					rec.dist = pointOBB(tgt, arm);
+					rec.ok = rec.dist <= (c.tol ?? RULES.contactTol);
+					continue;
+				}
 				const pt = c.part === 'anyHand' ? pick(k.handL, k.handR) : c.part === 'anyFoot' ? pick(k.footL, k.footR) : null;
 				const p = pt ? pt.p : k[c.part as 'handL'];
 				const t = pt ? pt.t : new THREE.Vector3(...c.target(out.cast, [p.x, p.y, p.z]));
@@ -220,7 +301,7 @@ export const run = (only: string[] = []) => {
 		}
 		const viol = [...aggs.values()];
 		const plans = [...plansReport().entries()].filter(([k]) => k.startsWith(`${sc.id}:`)).map(([k, p]) => ({ shot: k.split(':')[1], note: p ? (p as { note: string }).note : 'authored', clean: p ? (p as { clean: boolean }).clean : true }));
-		report.push({ scene: sc.id, frames: len, shots: shotsN, violations: viol, exceptions, contacts, ui, feet, penetration: [...pen.values()].sort((a, b) => b.count - a.count), plans, shotInfo, uiLabelPx: Object.fromEntries([...uiPx].map(([k, v]) => [k, +v.px.toFixed(1)])) });
+		report.push({ scene: sc.id, frames: len, shots: shotsN, violations: viol, exceptions, contacts, ui, feet, penetration: [...pen.values()].sort((a, b) => b.count - a.count), plans, panelStats, shotInfo, uiLabelPx: Object.fromEntries([...uiPx].map(([k, v]) => [k, +v.px.toFixed(1)])) });
 	}
 	return report;
 };
@@ -271,3 +352,37 @@ export const debugPlans = () => [...plansReport().entries()].map(([k, p]) => ({ 
 
 /** Contrast of every text/background pair of the admin UI (≥ 4.5 : 1). */
 export const contrastReport = () => UI_TEXT_PAIRS.map(([name, fg, bg]) => ({ name, fg, bg, ratio: +contrast(fg, bg).toFixed(2), ok: contrast(fg, bg) >= 4.5 }));
+
+/** Debug: signed distance (along the panel normal) of each arm-block corner to the uiPanel plane, per part. */
+export const debugPanel = (scene: string, f: number, who: string) => {
+	const sc = TL.scenes.find((s) => s.id === scene)!;
+	CAPTURE.scene = sc;
+	CAPTURE.f = f;
+	renderToString(createElement(SCENES[scene]));
+	const out = CAPTURE.out!;
+	const pan = out.world.find((w) => w.name === 'uiPanel')!;
+	const c = out.cast[who];
+	const k = kinematics(out.ctx.specs[who], c.pose, c.visible);
+	const res: Record<string, string> = {};
+	for (const part of k.parts) {
+		let mn = Infinity;
+		let inside = false;
+		for (const sx of [-1, 1]) for (const sy of [-1, 1]) for (const sz of [-1, 1]) {
+			const p = part.c.clone().addScaledVector(part.ax[0], sx * part.h[0]).addScaledVector(part.ax[1], sy * part.h[1]).addScaledVector(part.ax[2], sz * part.h[2]);
+			const d = p.clone().sub(pan.c);
+			const dn = d.dot(pan.ax[2]);
+			if (dn < mn) {
+				mn = dn;
+				inside = Math.abs(d.dot(pan.ax[0])) <= pan.h[0] && Math.abs(d.dot(pan.ax[1])) <= pan.h[1];
+			}
+		}
+		res[part.name] = `${mn.toFixed(3)}${inside ? ' (di dalam bidang panel)' : ''}`;
+		if (part.name === 'armR')
+			for (const sx of [-1, 1]) for (const sy of [-1, 1]) for (const sz of [-1, 1]) {
+				const p = part.c.clone().addScaledVector(part.ax[0], sx * part.h[0]).addScaledVector(part.ax[1], sy * part.h[1]).addScaledVector(part.ax[2], sz * part.h[2]);
+				const d = p.clone().sub(pan.c);
+				res[`c${sx}${sy}${sz}`] = `n ${d.dot(pan.ax[2]).toFixed(3)} u ${d.dot(pan.ax[0]).toFixed(2)} v ${d.dot(pan.ax[1]).toFixed(2)}`;
+			}
+	}
+	return { armRFwd: +c.pose.armRFwd.toFixed(3), armROut: +c.pose.armROut.toFixed(3), twist: +c.pose.twist.toFixed(3), yaw: +c.pose.yaw.toFixed(3), res };
+};

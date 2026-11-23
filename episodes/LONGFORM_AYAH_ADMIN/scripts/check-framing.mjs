@@ -32,7 +32,7 @@ const stubFonts = {
 };
 
 await build({
-	stdin: { contents: "export { run, debugPose, debugPlans, contrastReport } from './src/checks/runChecks.ts'; export { otsTests, otsProbe, gaitProbe, pitchProbe } from './src/checks/framingTests.ts';", resolveDir: EP, loader: 'ts' },
+	stdin: { contents: "export { run, debugPose, debugPlans, debugPanel, contrastReport } from './src/checks/runChecks.ts'; export { otsTests, otsProbe, gaitProbe, pitchProbe } from './src/checks/framingTests.ts';", resolveDir: EP, loader: 'ts' },
 	bundle: true,
 	platform: 'node',
 	format: 'esm',
@@ -96,6 +96,7 @@ for (const s of rep) {
 	if (Object.keys(s.uiLabelPx ?? {}).length) md += `**Ukuran label panel (px @1080p, terbesar per shot UI; min 24):** ${Object.entries(s.uiLabelPx).map(([k, v]) => `${k} ${v}`).join(', ')}.
 
 `;
+	if (Object.keys(s.panelStats ?? {}).length) md += '**Shot panel admin** (sudut kamera ke normal panel terbesar, label terkecil px @1080p, porsi tombol/status tertutup terbesar, jarak kamera–panel terkecil): ' + Object.entries(s.panelStats).map(([k, v]) => `${k} ${v.maxAngle}° · ${v.minPx} px · ${(v.maxHidden * 100).toFixed(0)} % · ${v.minGap}`).join('; ') + '.' + String.fromCharCode(10, 10);
 	const planBad = s.plans.filter((p) => !p.clean);
 	md += `**Rencana kamera director:** ${s.plans.length} shot karakter; ${s.plans.filter((p) => p.note !== 'rencana utama').length} memakai alternatif (${s.plans.filter((p) => p.note !== 'rencana utama').map((p) => `${p.shot}: ${p.note}`).join('; ') || '—'}); tidak bersih: ${planBad.map((p) => p.shot).join(', ') || '—'}.\n\n`;
 	if (s.penetration.length) md += `**Tumpang-tindih geometri (info, bukan gagal):** ${s.penetration.slice(0, 12).map((p) => `${p.a} × ${p.b} (${p.count} frame, mulai ${p.first})`).join('; ')}${s.penetration.length > 12 ? ` … (+${s.penetration.length - 12})` : ''}.\n\n`;

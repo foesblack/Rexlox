@@ -47,11 +47,21 @@ export const useScene3D = () => {
 /** Declared contacts / UI state changes of a scene, checked numerically (scripts/check-framing.mjs). */
 export type SceneChecks = {
 	/** Hand / foot ↔ prop contact at an impact frame (scene-relative). */
-	contacts?: { id: string; who: string; part: 'handL' | 'handR' | 'footL' | 'footR' | 'anyHand' | 'anyFoot'; frame: number; target: (cast: Record<string, CastFrame>, part: Vec3) => Vec3; tol?: number }[];
+	/** `armL`/`armR` = the whole arm block (its nearest point to the target) — a press with the end of an R6 arm. */
+	contacts?: { id: string; who: string; part: 'handL' | 'handR' | 'footL' | 'footR' | 'anyHand' | 'anyFoot' | 'armL' | 'armR'; frame: number; target: (cast: Record<string, CastFrame>, part: Vec3) => Vec3; tol?: number }[];
 	/** UI state changes; each must coincide with a contact (± 1 frame). */
 	ui?: { frame: number; state: string; contact: string }[];
 	/** Intended body ↔ prop overlaps (written, with frame ranges): pairs the interpenetration test skips. */
 	intended?: { who: string; part: string; with: string; from: number; to: number; reason: string }[];
+	/**
+	 * Admin-panel shots (S01 fix): per frame of the shot the camera must see the panel's face
+	 * (angle to its normal ≤ maxAngle°), all four corners in frame, the smallest action label
+	 * ≥ minPx at 1080p, the button + status free of any body part from `clearFrom` on, camera
+	 * ≥ 0.25 from the panel, and (face) the character's eyes + mouth readable as for a speaker.
+	 */
+	panels?: { shot: string; maxAngle: number; minPx: number; clearFrom?: number; face?: string }[];
+	/** Body parts that may touch the panel plane (the pressing arm) and when; every other overlap fails. */
+	panelTouch?: { who: string; part: string; windows: [number, number][] }[];
 };
 
 /** Contact target on a horizontal rectangle (top surface): the part point clamped into it, at height y. */

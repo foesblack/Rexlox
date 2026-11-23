@@ -4,31 +4,33 @@ Dibuat otomatis oleh `node scripts/shotlist.mjs` dari data kamera yang sama yang
 
 ## S01 — AYAH MENGAMBIL ALIH
 
-Rentang global 0:00.0–0:20.7 (620 frame). 8 shot.
+Rentang global 0:00.0–0:20.7 (620 frame). 9 shot.
 
 | Shot | Frame | Durasi | Framing | Kamera → target (lensa) | Tujuan | Aksi utama | Pendengar | Prop | Transisi | Audio |
 |---|---|---|---|---|---|---|---|---|---|---|
-| S01-01 | 0–24 (0:00.0) | 0.8 s | INSERT | (-0.4, 2.4, 1.6) → (-0.2, 1.6, 1.2) (34°) | (a) Kausalitas: tangan Ayah menekan toggle | Tangan kanan Ayah turun ke toggle /seragam semua; tombol masuk |  |  |  | klik toggle @12 + bel sekolah |
-| S01-02 | 24–78 (0:00.8) | 1.8 s | MEDIUM 3/4 | (2.0, 2.0, 4.6) → (3.0, 1.9, 1.4) (30°) | (b) Rexlox melirik lencana NPC sebelum protes | Mata Rexlox ke lencana Budi, kepala menyusul, lalu berbalik ke Ayah: “Yah! Kenapa…” |  |  |  | S01_R001 |
-| S01-03 | 78–138 (0:02.6) | 2.0 s | WIDE | (1.6, 4.4, 11.2) → (1.6, 1.9, -1.6) (40°) | (c) Geografi: semua pemain kini berseragam | Budi menarik lengan baju, Sinta memeriksa lencana, Dani (belakang kiri) baru sadar lalu kaget |  |  |  | akhir S01_R001 |
-| S01-04 | 138–251 (0:04.6) | 3.8 s | OTS | (4.2, 2.3, 3.4) → (0.4, 2.2, 0.8) (30°) | (d) Ayah menyampaikan aturan PR, muka terbaca | Ayah menekan /homework di panel samping torsonya @182 lalu bicara ke Rexlox | bahu Rexlox di tepi kanan bingkai (≤ 20 %) |  |  | S01_A001 + klik @182 |
-| S01-05 | 251–352 (0:08.4) | 3.4 s | MEDIUM 3/4 | (2.2, 2.0, 4.4) → (3.0, 1.9, 1.4) (30°) | (e) Protes Rexlox | Antisipasi (turun sedikit) → kedua tangan naik di SAMPING kepala, berhenti di luar muka → turun |  |  |  | S01_R002 |
-| S01-06 | 352–469 (0:11.7) | 3.9 s | TWO-SHOT | (1.7, 2.3, 7.8) → (1.7, 1.7, 1.1) (32°) | (f) Ayah santai, Rexlox menimbang | Ayah mengetuk panel di samping torso @398 (timer 24 jam berjalan); Rexlox menggeser berat badan dan menatap Ayah |  |  |  | S01_A002 + ketuk @398 |
-| S01-07 | 469–561 (0:15.6) | 3.1 s | MEDIUM 3/4 | (2.4, 2.0, 5.2) → (3.4, 1.9, 2.0) (30°) | (g) Rexlox melangkah dan menunjuk lapangan | Dua langkah ke depan (kaki menapak terkunci), lengan kanan menunjuk ke samping-belakang: pemain menuju sekolah |  |  |  | S01_R003 |
-| S01-08 | 561–620 (0:18.7) | 2.0 s | WIDE | (6.6, 3.6, 9.6)→(6.2, 3.9, 9.0) → (0.0, 2.0, -3.5) (40°) | (h) Akibat terlihat di lapangan dan sekolah | Budi dan Sinta membawa buku PR ke pintu sekolah; Dani menyusul; spanduk SEKOLAH SERVER |  |  |  | akhir S01_R003 |
+| S01-01 | 0–17 (0:00.0) | 0.6 s | MEDIUM 3/4 | (1.9, 2.0, 4.6) → (-0.3, 1.8, 1.2) (30°) | (a1) Ayah, tangannya dan panel dalam satu bingkai | Ayah melirik panel di samping kanannya, tangan kanan terangkat lalu mendekati ujung tombol AKTIFKAN |  |  |  | bel sekolah |
+| S01-02 | 17–50 (0:00.6) | 1.1 s | INSERT | (-0.2, 1.5, 3.2) → (-1.2, 1.5, 1.6) (34°) | (a2) Kausalitas: tekan → status berubah, terbaca di ponsel | Ujung lengan Ayah menekan ujung kanan tombol AKTIFKAN @22, tombol masuk, STATUS: NONAKTIF → AKTIF; lengan mundur, panel bersih |  |  |  | klik tombol @22 + “Yah!” (pre-lap) |
+| S01-03 | 50–94 (0:01.7) | 1.5 s | MEDIUM 3/4 | (2.0, 2.0, 4.6) → (3.0, 1.9, 1.4) (30°) | (b) Rexlox melirik lencana NPC sebelum protes | Mata Rexlox ke lencana Budi, kepala menyusul, lalu berbalik ke Ayah: “Yah! Kenapa…” |  |  |  | S01_R001 |
+| S01-04 | 94–138 (0:03.1) | 1.5 s | WIDE | (1.6, 4.4, 11.2) → (1.6, 1.9, -1.6) (40°) | (c) Geografi: semua pemain kini berseragam | Budi menarik lengan baju, Sinta memeriksa lencana, Dani (belakang kiri) baru sadar lalu kaget |  |  |  | akhir S01_R001 |
+| S01-05 | 138–251 (0:04.6) | 3.8 s | OTS | (4.2, 2.3, 3.4) → (0.4, 2.2, 0.8) (30°) | (d) Ayah menyampaikan aturan PR, muka terbaca | Ayah berbalik ke panel di samping kanannya, menekan AKTIFKAN untuk /homework @182, lalu bicara ke Rexlox | bahu Rexlox di tepi kanan bingkai (≤ 20 %) |  |  | S01_A001 + klik @182 |
+| S01-06 | 251–352 (0:08.4) | 3.4 s | MEDIUM 3/4 | (2.2, 2.0, 4.4) → (3.0, 1.9, 1.4) (30°) | (e) Protes Rexlox | Antisipasi (turun sedikit) → kedua tangan naik di SAMPING kepala, berhenti di luar muka → turun |  |  |  | S01_R002 |
+| S01-07 | 352–469 (0:11.7) | 3.9 s | TWO-SHOT | (1.7, 2.3, 7.8) → (1.7, 1.7, 1.1) (32°) | (f) Ayah santai, Rexlox menimbang | Ayah menekan MULAI (/timer 24 jam) di panel samping kanannya @398; Rexlox menggeser berat badan dan menatap Ayah |  |  |  | S01_A002 + ketuk @398 |
+| S01-08 | 469–561 (0:15.6) | 3.1 s | MEDIUM 3/4 | (2.4, 2.0, 5.2) → (3.4, 1.9, 2.0) (30°) | (g) Rexlox melangkah dan menunjuk lapangan | Dua langkah ke depan (kaki menapak terkunci), lengan kanan menunjuk ke samping-belakang: pemain menuju sekolah |  |  |  | S01_R003 |
+| S01-09 | 561–620 (0:18.7) | 2.0 s | WIDE | (6.6, 3.6, 9.6)→(6.2, 3.9, 9.0) → (0.0, 2.0, -3.5) (40°) | (h) Akibat terlihat di lapangan dan sekolah | Budi dan Sinta membawa buku PR ke pintu sekolah; Dani menyusul; spanduk SEKOLAH SERVER |  |  |  | akhir S01_R003 |
 
 **Catatan per shot** (kamera final dari `check-framing`):
 
 | Shot | Pandangan | Kontak prop | NPC | State UI | Alasan cut | Kamera final | Pengecualian |
 |---|---|---|---|---|---|---|---|
-| S01-01 | Ayah → toggle | tangan kanan Ayah ↔ toggle seragam @12 |  | seragam NONAKTIF → AKTIF @12; kartu SERAGAM AKTIF muncul | cut tepat setelah dampak + 12 frame settle, ke reaksi | jangkar panel |  |
-| S01-02 | Rexlox: lencana Budi (26–44) → Ayah |  | Budi merapikan lengan di belakang (kedalaman tengah) | kartu SERAGAM AKTIF masih tampil (hold ≥ 1 dtk kumulatif) | cut saat pandangan Rexlox kembali ke Ayah — ke geografi | rencana utama |  |
-| S01-03 | Rexlox → Ayah; Sinta → lencananya; Dani → bajunya (telat) |  | tiga reaksi berbeda di tiga kedalaman |  | cut ke pengumuman Ayah saat ia mulai bicara | kamera tertulis |  |
-| S01-04 | Ayah: panel (170–188) → Rexlox | tangan kanan Ayah ↔ toggle homework @182 |  | /homework NONAKTIF → AKTIF @182 | cut setelah kalimat selesai, ke reaksi Rexlox | OTS bahu REXLOX mundur 1.6 offset 1.5 naik 0 lensa 34° pan 0.26; OTS bahu REXLOX → wajah AYAH |  |
-| S01-05 | Rexlox → Ayah |  |  |  | cut saat tangan sudah turun (settle) | naik 0.4 |  |
-| S01-06 | Ayah: Rexlox → panel (385–400) → Rexlox; Rexlox → Ayah | tangan kanan Ayah ↔ tombol timer @398 | Sinta di latar memamerkan lencana ke Budi | tahap: TIMER 24 JAM BERJALAN @398 | cut saat Rexlox mulai melangkah | rencana utama |  |
-| S01-07 | Rexlox: Ayah → kelompok NPC → Ayah |  |  |  | cut ke akibat di lapangan mengikuti arah tunjuk | geser -11° |  |
-| S01-08 | Rexlox → sekolah; NPC → pintu sekolah |  | jalur berbeda: Budi lurus, Sinta melengkung, Dani berlari kecil |  | cut ke kartu BEBERAPA MENIT SEBELUMNYA (S02) | kamera tertulis |  |
+| S01-01 | Ayah → panel (mata dulu, kepala menyusul ≤ 26°) | lengan kanan Ayah mendekati tombol (kontak @22, di shot berikut) |  | panel fokus: ADMIN · 24 JAM, /seragam semua, AKTIFKAN, STATUS: NONAKTIF | cut saat tangan tiba di depan tombol, sebelum dampak — ke insert | jangkar ayahPanel |  |
+| S01-02 | Ayah → panel | lengan kanan Ayah ↔ tombol aksi @22 |  | STATUS: NONAKTIF → AKTIF @22 (ikon ✕ → ✓, bar biru → hijau) | cut setelah status terbaca ≥ 0,5 dtk tanpa tangan — ke reaksi Rexlox | jangkar panelFace | pre-lap: “Yah!” Rexlox mulai di atas insert sebab-akibat; wajahnya tampil di shot berikut (cut @50) |
+| S01-03 | Rexlox: lencana Budi (50–64) → Ayah |  | Budi merapikan lengan di belakang (kedalaman tengah) | panel di luar bingkai; STATUS: AKTIF sudah terbaca di insert | cut saat pandangan Rexlox kembali ke Ayah — ke geografi | rencana utama |  |
+| S01-04 | Rexlox → Ayah; Sinta → lencananya; Dani → bajunya (telat) |  | tiga reaksi berbeda di tiga kedalaman |  | cut ke pengumuman Ayah saat ia mulai bicara | kamera tertulis |  |
+| S01-05 | Ayah: panel (144–188) → Rexlox | lengan kanan Ayah ↔ tombol aksi @182 |  | /homework: STATUS NONAKTIF → AKTIF @182 | cut setelah kalimat selesai, ke reaksi Rexlox | medium bersih (ganti OTS) geser -11°; OTS bahu REXLOX → wajah AYAH |  |
+| S01-06 | Rexlox → Ayah |  |  |  | cut saat tangan sudah turun (settle) | naik 0.4 |  |
+| S01-07 | Ayah: Rexlox → panel (385–400) → Rexlox; Rexlox → Ayah | lengan kanan Ayah ↔ tombol aksi @398 | Sinta di latar memamerkan lencana ke Budi | /timer 24 jam: STATUS BERJALAN @398 | cut saat Rexlox mulai melangkah | rencana utama |  |
+| S01-08 | Rexlox: Ayah → kelompok NPC → Ayah |  |  |  | cut ke akibat di lapangan mengikuti arah tunjuk | geser -11° |  |
+| S01-09 | Rexlox → sekolah; NPC → pintu sekolah |  | jalur berbeda: Budi lurus, Sinta melengkung, Dani berlari kecil |  | cut ke kartu BEBERAPA MENIT SEBELUMNYA (S02) | kamera tertulis |  |
 
 ## S02 — SALAH PILIH HADIAH
 
@@ -436,4 +438,4 @@ Rentang global 6:14.2–7:15.3 (1832 frame). 19 shot.
 | S10-18 |  |  |  |  |  | naik 0.8 |  |
 | S10-19 |  |  |  |  |  | kamera tertulis |  |
 
-Total: 157 shot manual di 10 adegan.
+Total: 158 shot manual di 10 adegan.

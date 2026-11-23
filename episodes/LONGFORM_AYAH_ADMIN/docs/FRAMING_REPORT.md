@@ -16,39 +16,42 @@ Kontras UI (≥ 4,5 : 1):
 | kartu info | #FFFFFF | #14304F | 13.41 | lulus |
 | status bahaya | #FF8A8A | #0B1626 | 8 | lulus |
 | status peringatan | #FFD27A | #0B1626 | 12.75 | lulus |
+| tombol aksi | #0B1626 | #5EEAD4 | 12.27 | lulus |
+| status nonaktif | #B8C7DA | #14304F | 7.81 | lulus |
 
 Uji OTS: tolak kepala/rambut Rexlox menutup Ayah = **lulus**, terima bahu bersih di tepi = **lulus**.
 
 ## S01
 
-620 frame, 8 shot. Pelanggaran: **0**. Kontak: 3/3 lulus. State UI: 3/3 lulus. Slip kaki > 0,05: 0.
+620 frame, 9 shot. Pelanggaran: **0**. Kontak: 3/3 lulus. State UI: 3/3 lulus. Slip kaki > 0,05: 0.
 
 **Pengecualian tertulis:**
 
 | Shot | Aturan | Frame | Alasan |
 |---|---|---|---|
-| S01-04 | ui-label | 138–251 | panel sekunder di sisi bingkai, wajah pembicara = fokus; perubahan state terbaca lewat ikon ✓/✕, warna saklar dan tombol fisik yang menyala, bukan teks |
-| S01-06 | ui-label | 352–469 | panel sekunder di sisi bingkai, wajah pembicara = fokus; perubahan state terbaca lewat ikon ✓/✕, warna saklar dan tombol fisik yang menyala, bukan teks |
+| S01-02 | speaker | 24–50 | pre-lap: “Yah!” Rexlox mulai di atas insert sebab-akibat; wajahnya tampil di shot berikut (cut @50) |
 
 **Kontak:**
 
 | Kontak | Frame | Jarak | Hasil |
 |---|---|---|---|
-| seragam | 12 | 0.000 | lulus |
+| seragam | 22 | 0.000 | lulus |
 | homework | 182 | 0.000 | lulus |
-| timer | 398 | 0.000 | lulus |
+| timer | 398 | 0.001 | lulus |
 
 **State UI:**
 
 | Frame | State | Kontak | Selisih | Hasil |
 |---|---|---|---|---|
-| 12 | seragam AKTIF + kartu SERAGAM AKTIF | seragam | 0 | lulus |
-| 182 | homework AKTIF | homework | 0 | lulus |
-| 398 | timer 24 jam berjalan | timer | 0 | lulus |
+| 22 | /seragam semua: STATUS NONAKTIF → AKTIF | seragam | 0 | lulus |
+| 182 | /homework: STATUS NONAKTIF → AKTIF | homework | 0 | lulus |
+| 398 | /timer 24 jam: STATUS BERJALAN | timer | 0 | lulus |
 
-**Ukuran label panel (px @1080p, terbesar per shot UI; min 24):** S01-01 33.6, S01-02 31.4, S01-04 8.5, S01-06 16.1.
+**Ukuran label panel (px @1080p, terbesar per shot UI; min 24):** S01-01 32.4, S01-02 75.4, S01-03 93.5, S01-05 30, S01-07 36.
 
-**Rencana kamera director:** 7 shot karakter; 5 memakai alternatif (S01-03: kamera tertulis; S01-04: OTS bahu REXLOX mundur 1.6 offset 1.5 naik 0 lensa 34° pan 0.26; S01-05: naik 0.4; S01-07: geser -11°; S01-08: kamera tertulis); tidak bersih: —.
+**Shot panel admin** (sudut kamera ke normal panel terbesar, label terkecil px @1080p, porsi tombol/status tertutup terbesar, jarak kamera–panel terkecil): S01-01 34.9° · 32.4 px · 0 % · 4.13; S01-02 0.3° · 71.8 px · 0 % · 1.88.
+
+**Rencana kamera director:** 7 shot karakter; 5 memakai alternatif (S01-04: kamera tertulis; S01-05: medium bersih (ganti OTS) geser -11°; S01-06: naik 0.4; S01-08: geser -11°; S01-09: kamera tertulis); tidak bersih: —.
 
 **Tumpang-tindih geometri (info, bukan gagal):** SINTA.armL × DANI.armR (29 frame, mulai 567); SINTA.torso × DANI.armR (25 frame, mulai 595); SINTA.armL × DANI.head (23 frame, mulai 597); SINTA.head × DANI.armR (20 frame, mulai 600); SINTA.armL × DANI.torso (20 frame, mulai 600); SINTA.legL × DANI.legR (19 frame, mulai 601); SINTA.torso × DANI.legR (16 frame, mulai 603); SINTA.legL × DANI.torso (15 frame, mulai 605); SINTA.hair × DANI.hair (14 frame, mulai 606); SINTA.hair × DANI.head (13 frame, mulai 607); SINTA.torso × DANI.torso (13 frame, mulai 607); BUDI.torso × DANI.armR (12 frame, mulai 541) … (+25).
 
@@ -80,10 +83,14 @@ Uji OTS: tolak kepala/rambut Rexlox menutup Ayah = **lulus**, terima bahu bersih
 
 ## S03
 
-1235 frame, 15 shot. Pelanggaran: **4**. Kontak: 9/9 lulus. State UI: 0/0 lulus. Slip kaki > 0,05: 13.
+1235 frame, 15 shot. Pelanggaran: **8**. Kontak: 9/9 lulus. State UI: 0/0 lulus. Slip kaki > 0,05: 13.
 
 | Shot | Aturan | Siapa | Frame pertama | Frame terburuk | Nilai terburuk | Penghalang | Jumlah frame |
 |---|---|---|---|---|---|---|---|
+| S03-01 | panel-body-intersect | AYAH.armL | 0 | 0 | 1.000 | uiPanel | 125 |
+| S03-01 | panel-body-intersect | AYAH.head | 7 | 7 | 1.000 | uiPanel | 187 |
+| S03-02 | panel-body-intersect | AYAH.torso | 68 | 68 | 1.000 | uiPanel | 250 |
+| S03-03 | panel-body-intersect | AYAH.hair | 163 | 163 | 1.000 | uiPanel | 184 |
 | S03-03 | landmark-occluded | AYAH.eyeL | 249 | 249 | 3.415 | AYAH.hair | 7 |
 | S03-03 | landmark-occluded | AYAH.mouth | 249 | 249 | 3.012 | AYAH.hair | 17 |
 | S03-07 | face-turned | REXLOX | 556 | 556 | -0.134 |  | 11 |
@@ -125,10 +132,14 @@ Uji OTS: tolak kepala/rambut Rexlox menutup Ayah = **lulus**, terima bahu bersih
 
 ## S04
 
-1467 frame, 18 shot. Pelanggaran: **6**. Kontak: 0/0 lulus. State UI: 0/0 lulus. Slip kaki > 0,05: 0.
+1467 frame, 18 shot. Pelanggaran: **10**. Kontak: 0/0 lulus. State UI: 0/0 lulus. Slip kaki > 0,05: 0.
 
 | Shot | Aturan | Siapa | Frame pertama | Frame terburuk | Nilai terburuk | Penghalang | Jumlah frame |
 |---|---|---|---|---|---|---|---|
+| S04-04 | panel-body-intersect | AYAH.head | 211 | 211 | 1.000 | uiPanel | 270 |
+| S04-04 | panel-body-intersect | AYAH.torso | 213 | 213 | 1.000 | uiPanel | 470 |
+| S04-04 | panel-body-intersect | AYAH.hair | 214 | 214 | 1.000 | uiPanel | 156 |
+| S04-04 | panel-body-intersect | AYAH.armL | 214 | 214 | 1.000 | uiPanel | 168 |
 | S04-06 | face-turned | REXLOX | 346 | 347 | -0.565 |  | 5 |
 | S04-06 | landmark-occluded | REXLOX.eyeR | 346 | 346 | 19 | giantBridge | 8 |
 | S04-06 | landmark-occluded | REXLOX.eyeL | 346 | 351 | 19 | giantBridge | 8 |
@@ -155,17 +166,23 @@ Uji OTS: tolak kepala/rambut Rexlox menutup Ayah = **lulus**, terima bahu bersih
 
 ## S05
 
-1448 frame, 17 shot. Pelanggaran: **31**. Kontak: 1/1 lulus. State UI: 1/1 lulus. Slip kaki > 0,05: 7.
+1448 frame, 17 shot. Pelanggaran: **37**. Kontak: 1/1 lulus. State UI: 1/1 lulus. Slip kaki > 0,05: 7.
 
 | Shot | Aturan | Siapa | Frame pertama | Frame terburuk | Nilai terburuk | Penghalang | Jumlah frame |
 |---|---|---|---|---|---|---|---|
+| S05-01 | panel-body-intersect | AYAH.head | 17 | 17 | 1.000 | uiPanel | 522 |
 | S05-03 | landmark-occluded | REXLOX.eyeR | 189 | 233 | 5.698 | AYAH.torso | 98 |
 | S05-03 | landmark-occluded | REXLOX.eyeL | 189 | 233 | 5.706 | AYAH.torso | 98 |
 | S05-03 | landmark-occluded | REXLOX.mouth | 189 | 233 | 5.772 | AYAH.torso | 98 |
+| S05-03 | panel-body-intersect | REXLOX.head | 204 | 204 | 1.000 | uiPanel | 100 |
+| S05-03 | panel-body-intersect | REXLOX.hair | 204 | 204 | 1.000 | uiPanel | 100 |
+| S05-03 | panel-body-intersect | REXLOX.armR | 206 | 206 | 1.000 | uiPanel | 115 |
 | S05-04 | face-turned | REXLOX | 287 | 292 | -0.246 |  | 6 |
 | S05-04 | landmark-occluded | REXLOX.eyeR | 287 | 292 | 8.745 | AYAH.torso | 6 |
 | S05-04 | landmark-occluded | REXLOX.eyeL | 287 | 292 | 8.535 | AYAH.torso | 6 |
 | S05-04 | landmark-occluded | REXLOX.mouth | 288 | 292 | 8.819 | AYAH.torso | 5 |
+| S05-04 | panel-body-intersect | AYAH.armL | 288 | 288 | 1.000 | uiPanel | 27 |
+| S05-04 | panel-body-intersect | AYAH.torso | 292 | 292 | 1.000 | uiPanel | 16 |
 | S05-07 | landmark-occluded | REXLOX.mouth | 469 | 469 | 4.069 | broomPole | 4 |
 | S05-07 | landmark-occluded | REXLOX.eyeL | 470 | 471 | 4.119 | broomPole | 5 |
 | S05-07 | landmark-occluded | REXLOX.eyeR | 498 | 499 | 4.113 | broomPole | 2 |
@@ -230,10 +247,14 @@ Uji OTS: tolak kepala/rambut Rexlox menutup Ayah = **lulus**, terima bahu bersih
 
 ## S06
 
-1182 frame, 15 shot. Pelanggaran: **1**. Kontak: 0/0 lulus. State UI: 0/0 lulus. Slip kaki > 0,05: 0.
+1182 frame, 15 shot. Pelanggaran: **5**. Kontak: 0/0 lulus. State UI: 0/0 lulus. Slip kaki > 0,05: 0.
 
 | Shot | Aturan | Siapa | Frame pertama | Frame terburuk | Nilai terburuk | Penghalang | Jumlah frame |
 |---|---|---|---|---|---|---|---|
+| S06-01 | panel-body-intersect | AYAH.armL | 0 | 0 | 1.000 | uiPanel | 1182 |
+| S06-01 | panel-body-intersect | AYAH.head | 18 | 18 | 1.000 | uiPanel | 384 |
+| S06-01 | panel-body-intersect | AYAH.torso | 43 | 43 | 1.000 | uiPanel | 543 |
+| S06-04 | panel-body-intersect | AYAH.hair | 271 | 271 | 1.000 | uiPanel | 28 |
 | S06-06 | ui-over-caption |  | 360 | 408 | 0.826 |  | 49 |
 
 **Pengecualian tertulis:**
@@ -297,10 +318,14 @@ Uji OTS: tolak kepala/rambut Rexlox menutup Ayah = **lulus**, terima bahu bersih
 
 ## S08
 
-1215 frame, 12 shot. Pelanggaran: **13**. Kontak: 0/0 lulus. State UI: 0/0 lulus. Slip kaki > 0,05: 1.
+1215 frame, 12 shot. Pelanggaran: **17**. Kontak: 0/0 lulus. State UI: 0/0 lulus. Slip kaki > 0,05: 1.
 
 | Shot | Aturan | Siapa | Frame pertama | Frame terburuk | Nilai terburuk | Penghalang | Jumlah frame |
 |---|---|---|---|---|---|---|---|
+| S08-02 | panel-body-intersect | AYAH.head | 130 | 130 | 1.000 | uiPanel | 72 |
+| S08-02 | panel-body-intersect | AYAH.torso | 130 | 130 | 1.000 | uiPanel | 74 |
+| S08-02 | panel-body-intersect | AYAH.armL | 136 | 136 | 1.000 | uiPanel | 279 |
+| S08-04 | panel-body-intersect | AYAH.hair | 219 | 219 | 1.000 | uiPanel | 100 |
 | S08-05 | landmark-occluded | AYAH.eyeL | 355 | 355 | 4.534 | uiPanel | 11 |
 | S08-05 | landmark-occluded | AYAH.eyeR | 413 | 417 | 4.929 | AYAH.head | 6 |
 | S08-06 | ui-over-caption |  | 430 | 437 | 1.435 |  | 8 |

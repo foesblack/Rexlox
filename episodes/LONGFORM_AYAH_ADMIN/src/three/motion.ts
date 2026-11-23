@@ -173,6 +173,50 @@ export const pressAt =
 		return out;
 	};
 
+/**
+ * Press on an upright panel at the side (S01 focus panel): anticipation (arm draws in,
+ * shoulder dips) → reach to a hover pose just in front of the button → press, contact
+ * exactly at `at` with the arm at (fwd, out) → hold 3 frames → settle back.
+ */
+export const pressPanel =
+	(at: number, side: 'L' | 'R', fwd: number, out: number, hoverFwd = 0.15, hoverTilt = 0.16): Clip =>
+	(t) => {
+		// A sideways press runs along the arm's own axis, so the arm cannot leave the panel by rotating:
+		// the upper body leans AWAY (side tilt) at the hover and leans into the press — the shoulder
+		// carries the hand onto the button and back off it (anticipation → action → settle).
+		const ant = seg(t, at - 26, at - 17);
+		const reach = seg(t, at - 17, at - 6);
+		const hit = easeIn((t - (at - 6)) / 6);
+		const lift = seg(t, at + 3, at + 8);
+		const rec = seg(t, at + 8, at + 18);
+		let F: number;
+		let O: number;
+		if (t < at - 17) {
+			F = mix(0, -0.12, ant);
+			O = mix(0, 0.04, ant);
+		} else if (t < at - 6) {
+			F = mix(-0.12, fwd + hoverFwd, reach);
+			O = mix(0.04, out, reach);
+		} else if (t < at + 3) {
+			F = t < at ? mix(fwd + hoverFwd, fwd, hit) : fwd;
+			O = out;
+		} else {
+			F = mix(mix(fwd, fwd + hoverFwd, lift), -0.05, rec);
+			O = mix(out, 0.1, rec);
+		}
+		const lean = 0.05 * (t < at ? seg(t, at - 26, at - 6) : 1 - rec) - 0.03 * ant * (1 - reach);
+		const away = t < at - 6 ? reach : t < at ? 1 - hit : t < at + 3 ? 0 : lift * (1 - rec);
+		const o: Partial<Pose3D> = { lean, tilt: (side === 'R' ? 1 : -1) * hoverTilt * away };
+		if (side === 'R') {
+			o.armRFwd = F;
+			o.armROut = O;
+		} else {
+			o.armLFwd = F;
+			o.armLOut = O;
+		}
+		return o;
+	};
+
 /** Tapping several commands on a floating panel, faster and faster (panic). */
 export const panicTyping: Clip = (t, len) => {
 	const speed = 1 + 2 * (t / Math.max(1, len));

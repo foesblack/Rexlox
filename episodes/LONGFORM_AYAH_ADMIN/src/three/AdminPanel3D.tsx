@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import * as THREE from 'three';
-import { paintAdminUI, uiHeight, type UIData } from './adminUI';
+import { FOCUS, FOCUS_MIN_PX, paintAdminUI, UI_LABEL_PX, uiHeight, type UIData } from './adminUI';
 import { aabb, type OBB } from './kinematics';
 import { mat, rbox } from './Rig3D';
 import type { V3 } from './shotTypes';
@@ -60,6 +60,37 @@ export const panelThrough = (points: { id: string; at: V3 }[], facing: V3, minW 
 	return { center, u, v, n, w, h, buttons: points };
 };
 
+/**
+ * Upright panel for the FOCUS layout (production fix S01): the plane is given
+ * explicitly — normal `n` (horizontal, toward the camera side) and the world
+ * point where the fingertip touches the action button — instead of being fitted
+ * through hand points (which made it lean and face the user's head). The touch
+ * point sits at the button's end on the `touchSide` (+1 = right edge as seen from
+ * the front, −1 = left), so the hand never covers the label or the status.
+ */
+export const panelFocus = (touch: V3, nIn: V3, w: number, touchSide: 1 | -1, id = 'aksi'): PanelFrame => {
+	const n = norm([nIn[0], 0, nIn[2]]);
+	const u = norm(cross([0, 1, 0], n));
+	const v: V3 = [0, 1, 0];
+	const k = w / 1280;
+	const h = FOCUS.h * k;
+	const b = FOCUS.button;
+	const tx = (touchSide > 0 ? b.x1 - FOCUS.touchInset : b.x0 + FOCUS.touchInset) - 640;
+	const ty = FOCUS.h / 2 - (b.y0 + b.y1) / 2; // canvas y down → +v up
+	const du = tx * k;
+	const dv = ty * k;
+	const center: V3 = [touch[0] - u[0] * du - v[0] * dv, touch[1] - u[1] * du - v[1] * dv, touch[2] - u[2] * du - v[2] * dv];
+	return { center, u, v, n, w, h, buttons: [{ id, at: touch }] };
+};
+
+/** World point of a focus-layout element (canvas px at 1280 wide, y down) on the panel. */
+export const panelPoint = (p: PanelFrame, x: number, y: number): V3 => {
+	const k = p.w / 1280;
+	const du = (x - 640) * k;
+	const dv = (FOCUS.h / 2 - y) * k;
+	return [p.center[0] + p.u[0] * du + p.v[0] * dv, p.center[1] + p.u[1] * du + p.v[1] * dv, p.center[2] + p.u[2] * du + p.v[2] * dv];
+};
+
 /** Share of the panel height the (top-aligned) UI content really fills. */
 export const panelFill = (p: PanelFrame, data?: UIData) => (data ? Math.min(1, uiHeight(data) / Math.round((1280 * p.h) / p.w)) : 1);
 
@@ -69,17 +100,19 @@ export const panelFrameCollider = (p: PanelFrame, data?: UIData): OBB => {
 	const dy = (p.h - p.h * fill) / 2;
 	const o = aabb('uiPanel', p.center[0] + p.v[0] * dy, p.center[1] + p.v[1] * dy, p.center[2] + p.v[2] * dy, p.w / 2, (p.h * fill) / 2, 0.02);
 	o.ax = [new THREE.Vector3(...p.u), new THREE.Vector3(...p.v), new THREE.Vector3(...p.n)];
+	o.labelPx = data?.focus ? FOCUS_MIN_PX : UI_LABEL_PX.status;
 	return o;
 };
 
 export const AdminPanel3D = ({ frame, data, show = 1, pressed = {} }: { frame: PanelFrame; data: UIData; show?: number; pressed?: Record<string, number> }) => {
-	const px = 1280;
+	// Focus panels are read in close-up: a 2× canvas keeps the text sharp at 4K.
+	const px = data.focus ? 2560 : 1280;
 	const canvas = useMemo(() => {
 		const c = document.createElement('canvas');
 		c.width = px;
 		c.height = Math.round((px * frame.h) / frame.w);
 		return c;
-	}, [frame.w, frame.h]);
+	}, [frame.w, frame.h, px]);
 	const tex = useMemo(() => {
 		const t = new THREE.CanvasTexture(canvas);
 		t.colorSpace = THREE.SRGBColorSpace;
@@ -93,7 +126,7 @@ export const AdminPanel3D = ({ frame, data, show = 1, pressed = {} }: { frame: P
 		return new THREE.Quaternion().setFromRotationMatrix(m);
 	}, [frame]);
 	if (show <= 0) return null;
-	const fill = Math.min(1, uiHeight(data) / canvas.height);
+	const fill = Math.min(1, (uiHeight(data) * (px / 1280)) / canvas.height);
 	return (
 		<group>
 			<group position={frame.center} quaternion={q} scale={0.7 + 0.3 * Math.min(1, show)}>

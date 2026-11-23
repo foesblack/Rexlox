@@ -27,7 +27,35 @@ export type UIData = {
 	queue?: number;
 	mode?: 'normal' | 'warning' | 'error' | 'confirm';
 	flash?: number;
+	/**
+	 * Focus layout (one action, read on a phone): short title, ONE command, a big
+	 * action button and a status bar. Replaces rows/card/phase when set.
+	 */
+	focus?: UIFocus;
 };
+
+export type UIFocus = { cmd: string; action: string; on: boolean; status?: string; press?: number };
+
+/**
+ * Focus layout in canvas px at 1280 wide (y down). The scene places the panel so
+ * the hand touches the button's INNER end (`touchX` side), clear of its label.
+ */
+export const FOCUS = {
+	h: 690,
+	/** Text column centre: all text sits in the outer ~70 %, away from the pressing arm's side. */
+	cx: 470,
+	/** Half width of the text column (px) — the checker samples this band for occlusion. */
+	half: 410,
+	header: { y0: 4, y1: 132, px: 64 },
+	cmd: { y: 212, px: 84 },
+	/** The button runs to the panel edge on the presser's side; its label stays in the text column. */
+	button: { x0: 60, x1: 1230, y0: 290, y1: 480, px: 100 },
+	status: { x0: 50, x1: 890, y0: 512, y1: 660, px: 80 },
+	/** Touch point (button end, outside the label) — px from the button's edge. */
+	touchInset: 100,
+} as const;
+/** Smallest action label of the focus layout (px at 1280 wide). */
+export const FOCUS_MIN_PX = Math.min(FOCUS.cmd.px, FOCUS.button.px, FOCUS.status.px);
 
 export const UI_COLORS = {
 	bg: '#0B1626',
@@ -70,6 +98,8 @@ export const UI_TEXT_PAIRS: [string, string, string][] = [
 	['kartu info', UI_COLORS.text, UI_COLORS.cardInfo],
 	['status bahaya', UI_COLORS.danger, UI_COLORS.bg],
 	['status peringatan', UI_COLORS.warn, UI_COLORS.bg],
+	['tombol aksi', UI_COLORS.bg, UI_COLORS.teal],
+	['status nonaktif', UI_COLORS.sub, UI_COLORS.cardInfo],
 ];
 
 /** Canvas px of the main action labels (commands / status / card) at 1280 px width. */
@@ -82,6 +112,7 @@ const STATUS_TEXT: Record<UIRowState, string> = { on: 'AKTIF', off: 'NONAKTIF', 
 
 /** Height (px at 1280 wide) that fits the content. */
 export const uiHeight = (d: UIData) => {
+	if (d.focus) return FOCUS.h;
 	let y = 118;
 	if (d.phase) y += 58;
 	for (const r of d.rows) y += r.note ? 132 : 104;
@@ -133,10 +164,18 @@ const icon = (ctx: CanvasRenderingContext2D, x: number, y: number, s: number, st
 
 export const paintAdminUI = (c: HTMLCanvasElement, d: UIData) => {
 	const ctx = c.getContext('2d')!;
-	const w = c.width;
-	const h = Math.min(c.height, uiHeight(d));
-	const C = UI_COLORS;
+	// Layout is in 1280-wide units; larger canvases (sharper text on close-ups) are scaled.
+	const sc = c.width / 1280;
+	ctx.setTransform(1, 0, 0, 1, 0, 0);
 	ctx.clearRect(0, 0, c.width, c.height);
+	ctx.setTransform(sc, 0, 0, sc, 0, 0);
+	const w = 1280;
+	const h = Math.min(c.height / sc, uiHeight(d));
+	const C = UI_COLORS;
+	if (d.focus) {
+		paintFocus(ctx, w, h, d.title ?? 'ADMIN · 24 JAM', d.focus);
+		return;
+	}
 	// body
 	ctx.fillStyle = C.bg;
 	ctx.globalAlpha = 0.96;
@@ -269,4 +308,77 @@ export const paintAdminUI = (c: HTMLCanvasElement, d: UIData) => {
 			ctx.textAlign = 'left';
 		});
 	}
+};
+
+/** Focus layout: title, one command, big action button, status bar (all ≥ 64 px at 1280). */
+const paintFocus = (ctx: CanvasRenderingContext2D, w: number, h: number, title: string, f: UIFocus) => {
+	const C = UI_COLORS;
+	const L = FOCUS;
+	ctx.fillStyle = C.bg;
+	ctx.beginPath();
+	ctx.roundRect(4, 4, w - 8, h - 8, 32);
+	ctx.fill();
+	ctx.lineWidth = 6;
+	ctx.strokeStyle = C.line;
+	ctx.stroke();
+	// header
+	ctx.fillStyle = C.header;
+	ctx.beginPath();
+	ctx.roundRect(4, L.header.y0, w - 8, L.header.y1 - L.header.y0, [32, 32, 0, 0]);
+	ctx.fill();
+	ctx.fillStyle = C.teal;
+	for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) ctx.fillRect(40 + i * 22, 36 + j * 22, 16, 16);
+	ctx.fillStyle = C.text;
+	ctx.font = `${L.header.px}px ${HEAD}`;
+	ctx.textBaseline = 'middle';
+	ctx.textAlign = 'center';
+	ctx.fillText(title, L.cx + 30, (L.header.y0 + L.header.y1) / 2 + 2);
+	// command
+	ctx.font = `bold ${L.cmd.px}px ${MONO}`;
+	ctx.fillText(f.cmd, L.cx, L.cmd.y);
+	// action button (pressed = inset + yellow ring)
+	const b = L.button;
+	const pr = Math.max(0, Math.min(1, f.press ?? 0));
+	ctx.fillStyle = C.teal;
+	ctx.beginPath();
+	ctx.roundRect(b.x0 + pr * 10, b.y0 + pr * 10, b.x1 - b.x0 - pr * 20, b.y1 - b.y0 - pr * 20, 36);
+	ctx.fill();
+	if (pr > 0.05) {
+		ctx.lineWidth = 10;
+		ctx.strokeStyle = C.warn;
+		ctx.stroke();
+	}
+	ctx.fillStyle = C.bg;
+	ctx.font = `${b.px}px ${HEAD}`;
+	ctx.fillText(f.action, L.cx, (b.y0 + b.y1) / 2 + 4);
+	// grip marks at the pressed end (reads as the physical key)
+	ctx.strokeStyle = C.bg;
+	ctx.lineWidth = 8;
+	ctx.lineCap = 'round';
+	for (let i = 0; i < 3; i++) {
+		const gx = b.x1 - L.touchInset - 40 + i * 40;
+		ctx.beginPath();
+		ctx.moveTo(gx, b.y0 + 55);
+		ctx.lineTo(gx, b.y1 - 55);
+		ctx.stroke();
+	}
+	// status bar: text + icon (readable without colour)
+	const s = L.status;
+	ctx.fillStyle = f.on ? C.cardOk : C.cardInfo;
+	ctx.beginPath();
+	ctx.roundRect(s.x0, s.y0, s.x1 - s.x0, s.y1 - s.y0, 26);
+	ctx.fill();
+	ctx.lineWidth = 5;
+	ctx.strokeStyle = f.on ? C.line : C.sub;
+	ctx.stroke();
+	const label = `STATUS: ${f.status ?? (f.on ? 'AKTIF' : 'NONAKTIF')}`;
+	ctx.font = `${s.px}px ${HEAD}`;
+	const tw = ctx.measureText ? ctx.measureText(label).width : label.length * s.px * 0.55;
+	const ic = 76;
+	const x0 = (s.x0 + s.x1) / 2 - (tw + ic + 28) / 2;
+	icon(ctx, x0, (s.y0 + s.y1) / 2 - ic / 2, ic, f.on ? 'on' : 'off', f.on ? C.teal : C.sub);
+	ctx.fillStyle = f.on ? C.text : C.sub;
+	ctx.textAlign = 'left';
+	ctx.fillText(label, x0 + ic + 28, (s.y0 + s.y1) / 2 + 4);
+	ctx.textAlign = 'left';
 };

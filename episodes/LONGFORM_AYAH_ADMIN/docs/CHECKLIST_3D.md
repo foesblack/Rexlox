@@ -45,3 +45,25 @@ Jalankan `node scripts/check-framing.mjs` (semua adegan, ±10 menit) atau `node 
 - slip kaki saat menapak, kaki di bawah permukaan, tumpang-tindih geometri (info).
 
 Urutan perbaikan otomatis kamera: kamera tertulis → geser sisi sumbu yang sama → naik → lebar → rendah (di bawah meja) → OTS dengan karakter di depan sebagai bahu → medium tiga perempat pembicara. Shot yang tetap gagal tercatat di laporan dengan shot, frame, penghalang, dan nilai terburuk.
+
+### Shot panel admin (S01-01, S01-02)
+
+`checks.panels` per frame shot:
+- sudut kamera ke normal panel: medium ≤ 40°, insert ≤ 12°;
+- keempat sudut panel di dalam bingkai;
+- label terkecil: medium ≥ 24 px @1080p, insert ≥ 48 px @1080p (terbaca di ponsel);
+- label tombol dan bar status tidak tertutup bagian tubuh atau prop (grid sampel, raycast). Di insert ini berlaku mulai 15 frame setelah tekan;
+- jarak kamera–panel ≥ 0,25;
+- medium: mata dan mulut Ayah terlihat dan margin wajah terpenuhi, dengan aturan yang sama seperti untuk pembicara.
+
+`checks.panelTouch`: tidak ada bagian tubuh yang memotong panel, kecuali lengan penekan di jendela ±8/+6 frame sekitar kontak.
+
+Kontak `armR` diukur sebagai jarak dari tombol ke balok lengan.
+
+Hasil per shot tercatat di `FRAMING_REPORT.md` (baris "Shot panel admin").
+
+**Cek mata pada cuplikan** (belum dilakukan, butuh render):
+- panel tegak dan menghadap kamera;
+- tidak ada lengan yang tembus;
+- teks tajam;
+- tombol masuk tepat saat status berganti.

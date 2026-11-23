@@ -10,7 +10,7 @@ import { bodyOf, U, type Pose3D } from './Rig3D';
  * so both test exactly what the renderer draws.
  */
 
-export type OBB = { name: string; c: THREE.Vector3; ax: [THREE.Vector3, THREE.Vector3, THREE.Vector3]; h: [number, number, number] };
+export type OBB = { name: string; c: THREE.Vector3; ax: [THREE.Vector3, THREE.Vector3, THREE.Vector3]; h: [number, number, number]; /** UI panels: smallest action label, canvas px at 1280 wide. */ labelPx?: number };
 
 export type Kin = {
 	parts: OBB[];

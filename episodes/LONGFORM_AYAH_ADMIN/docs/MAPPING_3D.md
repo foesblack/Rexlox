@@ -72,3 +72,14 @@ Pemeriksaan visual identitas dari sudut tiga perempat, samping dan belakang **be
 - **Konvensi `headPitch`**: positif = wajah menunduk, negatif = mendongak (diverifikasi dengan FK).
 - **Meja raksasa** (`TABLE` 4,4 × 2,4, sisi bawah 2,82): muat dua karakter jongkok bahu-ke-bahu tanpa kepala menembus papan atau kaki meja. Collider memakai konstanta yang sama.
 - **Pos reset** jadi konsol setinggi tangan (tombol atas 1,05) agar tekan tombol adalah kontak tangan nyata.
+
+## Perbaikan shot panel admin S01 (23 Nov 2026)
+
+- **Panel fokus** (`UIData.focus`, `adminUI.ts`): judul `ADMIN · 24 JAM`, satu perintah, tombol aksi besar, bar status (ikon ✓/✕ + teks). Label terkecil 80 px pada lebar 1280; kanvas 2560 px agar tajam di 4K. Semua teks ada di kolom luar (`FOCUS.cx`), tombol memanjang ke tepi sisi lengan, dan lengan menekan **ujung** tombol, bukan labelnya.
+- **Bidang panel eksplisit** (`panelFocus`): tegak, normal mendatar dan diatur sendiri, tidak lagi dipasang lewat tiga titik tangan yang membuat panel miring dan menghadap kepala. Titik sentuh = sudut ujung lengan yang paling depan pada frame kontak (FK rig). Bidang melewati titik itu, sehingga lengan menyentuh tombol dan tidak menembus panel.
+- **Blocking Ayah**: posisi seperti presenter (yaw 0,3 saat menekan). Panel tegak di sisi kanannya, sedikit di belakang garis bahu, menghadap 40° dari sumbu kirinya ke depan. Bahu berada di sisi depan bidang, jadi lengan masuk ke muka panel.
+- **Gerak tekan** (`M.pressPanel`): antisipasi → badan condong menjauh (tilt) saat hover 12 cm di depan tombol → condong ke panel, kontak tepat di frame tekan → tahan 3 frame → lepas ke depan → turun. Lengan R6 pendek dan menekan searah sumbunya, jadi rotasi bahu saja tidak bisa menjauhkannya dari panel; yang membawa tangan adalah bahu.
+- **Kamera pembuka** (anchor, bukan director):
+  - S01-01 medium 3/4 di antara normal panel dan arah depan Ayah. Jaraknya dicari supaya kepala dan keempat sudut panel masuk margin.
+  - S01-02 insert tepat di normal panel (≈ 0°), push 2,0 → 1,9, panel sedikit tinggi agar pita caption bebas.
+- **Waktu**: tekan pindah dari @12 ke @22, supaya urutan lihat → dekati → tekan → status muat di dua shot. Dialog dan audio tidak berubah. "Yah!" (R001 @24) pre-lap di atas insert dengan pengecualian tertulis.

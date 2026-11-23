@@ -3,34 +3,59 @@ import { wideOn, type ShotSpec } from '../shotTypes.ts';
 /**
  * S01 — AYAH MENGAMBIL ALIH (production direction, beat order a–h).
  * Blocking (+Z = camera side, the axis Ayah ↔ Rexlox is never crossed):
- *   Ayah (0.4, 0.8) yaw 0.75 — admin panel at his RIGHT side (camera-left), out of the face line
+ *   Ayah (0.4, 0.8) yaw 0.75 (0.3 while pressing) — admin panel upright at his RIGHT side, facing the camera side
  *   Rexlox (3.0, 1.4) yaw −0.7 → steps to (3.6, 2.3) on R003
  *   Budi mid-depth right (4.6, −0.6) · Sinta front-right (6.2, 1.9) · Dani enters far-left at the back, late
  * Character shots are framed live by the director (framing.ts rules); cam/look below
  * fix the side of the line and the intent.
  */
+/**
+ * Opening timing (frames, scene-relative) + the medium camera's lens. The press moved 12 → 22 so the
+ * look → reach → press → status beat fits a readable medium (0–17) and a perpendicular insert (17–50);
+ * Rexlox's first line (R001 @24) pre-laps over the insert (written exception).
+ */
+export const OPEN = { press: 22, medEnd: 17, insEnd: 50, medFov: 30, medLift: 0.25, medTurn: 0.4 } as const;
+
 export const SHOTS: ShotSpec[] = [
 	{
 		id: 'S01-01',
 		from: 0,
-		to: 24, // press @12 + 12 frames settle, cut before Rexlox's first word (R001 @24)
-		framing: 'INSERT',
-		anchor: 'panel',
-		cam: [-0.4, 2.4, 1.6],
-		look: [-0.2, 1.6, 1.2],
-		fov: 34,
-		purpose: '(a) Kausalitas: tangan Ayah menekan toggle',
-		action: 'Tangan kanan Ayah turun ke toggle /seragam semua; tombol masuk',
-		contact: 'tangan kanan Ayah ↔ toggle seragam @12',
-		ui: 'seragam NONAKTIF → AKTIF @12; kartu SERAGAM AKTIF muncul',
-		gaze: 'Ayah → toggle',
-		cut: 'cut tepat setelah dampak + 12 frame settle, ke reaksi',
-		audio: 'klik toggle @12 + bel sekolah',
+		to: OPEN.medEnd,
+		framing: 'MEDIUM 3/4',
+		anchor: 'ayahPanel',
+		cam: [1.9, 2.0, 4.6],
+		look: [-0.3, 1.8, 1.2],
+		fov: OPEN.medFov,
+		purpose: '(a1) Ayah, tangannya dan panel dalam satu bingkai',
+		action: 'Ayah melirik panel di samping kanannya, tangan kanan terangkat lalu mendekati ujung tombol AKTIFKAN',
+		contact: 'lengan kanan Ayah mendekati tombol (kontak @22, di shot berikut)',
+		ui: 'panel fokus: ADMIN · 24 JAM, /seragam semua, AKTIFKAN, STATUS: NONAKTIF',
+		gaze: 'Ayah → panel (mata dulu, kepala menyusul ≤ 26°)',
+		cut: 'cut saat tangan tiba di depan tombol, sebelum dampak — ke insert',
+		audio: 'bel sekolah',
 	},
 	{
 		id: 'S01-02',
-		from: 24,
-		to: 'line:S01_R001+54',
+		from: OPEN.medEnd,
+		to: OPEN.insEnd,
+		framing: 'INSERT',
+		anchor: 'panelFace',
+		cam: [-0.2, 1.5, 3.2],
+		look: [-1.2, 1.5, 1.6],
+		fov: 34,
+		exceptions: [{ rule: 'speaker', from: 'line:S01_R001', reason: 'pre-lap: “Yah!” Rexlox mulai di atas insert sebab-akibat; wajahnya tampil di shot berikut (cut @50)' }],
+		purpose: '(a2) Kausalitas: tekan → status berubah, terbaca di ponsel',
+		action: 'Ujung lengan Ayah menekan ujung kanan tombol AKTIFKAN @22, tombol masuk, STATUS: NONAKTIF → AKTIF; lengan mundur, panel bersih',
+		contact: 'lengan kanan Ayah ↔ tombol aksi @22',
+		ui: 'STATUS: NONAKTIF → AKTIF @22 (ikon ✕ → ✓, bar biru → hijau)',
+		gaze: 'Ayah → panel',
+		cut: 'cut setelah status terbaca ≥ 0,5 dtk tanpa tangan — ke reaksi Rexlox',
+		audio: 'klik tombol @22 + “Yah!” (pre-lap)',
+	},
+	{
+		id: 'S01-03',
+		from: OPEN.insEnd,
+		to: 'line:S01_R001+70',
 		framing: 'MEDIUM 3/4',
 		subject: 'REXLOX',
 		cam: [2.0, 2.0, 4.6],
@@ -38,15 +63,15 @@ export const SHOTS: ShotSpec[] = [
 		fov: 30,
 		purpose: '(b) Rexlox melirik lencana NPC sebelum protes',
 		action: 'Mata Rexlox ke lencana Budi, kepala menyusul, lalu berbalik ke Ayah: “Yah! Kenapa…”',
-		gaze: 'Rexlox: lencana Budi (26–44) → Ayah',
+		gaze: 'Rexlox: lencana Budi (50–64) → Ayah',
 		npc: 'Budi merapikan lengan di belakang (kedalaman tengah)',
-		ui: 'kartu SERAGAM AKTIF masih tampil (hold ≥ 1 dtk kumulatif)',
+		ui: 'panel di luar bingkai; STATUS: AKTIF sudah terbaca di insert',
 		cut: 'cut saat pandangan Rexlox kembali ke Ayah — ke geografi',
 		audio: 'S01_R001',
 	},
 	{
-		id: 'S01-03',
-		from: 'line:S01_R001+54',
+		id: 'S01-04',
+		from: 'line:S01_R001+70',
 		to: 'line:S01_A001-2',
 		framing: 'WIDE',
 		...wideOn(1.6, -1.6, 16.5, 4.4, 1.9, 40),
@@ -58,8 +83,7 @@ export const SHOTS: ShotSpec[] = [
 		audio: 'akhir S01_R001',
 	},
 	{
-		id: 'S01-04',
-		exceptions: [{ rule: 'ui-label', reason: 'panel sekunder di sisi bingkai, wajah pembicara = fokus; perubahan state terbaca lewat ikon ✓/✕, warna saklar dan tombol fisik yang menyala, bukan teks' }],
+		id: 'S01-05',
 		from: 'line:S01_A001-2',
 		to: 'lineEnd:S01_A001+6',
 		framing: 'OTS',
@@ -68,16 +92,16 @@ export const SHOTS: ShotSpec[] = [
 		look: [0.4, 2.2, 0.8],
 		fov: 30,
 		purpose: '(d) Ayah menyampaikan aturan PR, muka terbaca',
-		action: 'Ayah menekan /homework di panel samping torsonya @182 lalu bicara ke Rexlox',
+		action: 'Ayah berbalik ke panel di samping kanannya, menekan AKTIFKAN untuk /homework @182, lalu bicara ke Rexlox',
 		listener: 'bahu Rexlox di tepi kanan bingkai (≤ 20 %)',
-		contact: 'tangan kanan Ayah ↔ toggle homework @182',
-		ui: '/homework NONAKTIF → AKTIF @182',
-		gaze: 'Ayah: panel (170–188) → Rexlox',
+		contact: 'lengan kanan Ayah ↔ tombol aksi @182',
+		ui: '/homework: STATUS NONAKTIF → AKTIF @182',
+		gaze: 'Ayah: panel (144–188) → Rexlox',
 		cut: 'cut setelah kalimat selesai, ke reaksi Rexlox',
 		audio: 'S01_A001 + klik @182',
 	},
 	{
-		id: 'S01-05',
+		id: 'S01-06',
 		from: 'lineEnd:S01_A001+6',
 		to: 'lineEnd:S01_R002+6',
 		framing: 'MEDIUM 3/4',
@@ -92,8 +116,7 @@ export const SHOTS: ShotSpec[] = [
 		audio: 'S01_R002',
 	},
 	{
-		id: 'S01-06',
-		exceptions: [{ rule: 'ui-label', reason: 'panel sekunder di sisi bingkai, wajah pembicara = fokus; perubahan state terbaca lewat ikon ✓/✕, warna saklar dan tombol fisik yang menyala, bukan teks' }],
+		id: 'S01-07',
 		from: 'lineEnd:S01_R002+6',
 		to: 'lineEnd:S01_A002+6',
 		framing: 'TWO-SHOT',
@@ -102,16 +125,16 @@ export const SHOTS: ShotSpec[] = [
 		look: [1.7, 1.7, 1.1],
 		fov: 32,
 		purpose: '(f) Ayah santai, Rexlox menimbang',
-		action: 'Ayah mengetuk panel di samping torso @398 (timer 24 jam berjalan); Rexlox menggeser berat badan dan menatap Ayah',
-		contact: 'tangan kanan Ayah ↔ tombol timer @398',
-		ui: 'tahap: TIMER 24 JAM BERJALAN @398',
+		action: 'Ayah menekan MULAI (/timer 24 jam) di panel samping kanannya @398; Rexlox menggeser berat badan dan menatap Ayah',
+		contact: 'lengan kanan Ayah ↔ tombol aksi @398',
+		ui: '/timer 24 jam: STATUS BERJALAN @398',
 		gaze: 'Ayah: Rexlox → panel (385–400) → Rexlox; Rexlox → Ayah',
 		npc: 'Sinta di latar memamerkan lencana ke Budi',
 		cut: 'cut saat Rexlox mulai melangkah',
 		audio: 'S01_A002 + ketuk @398',
 	},
 	{
-		id: 'S01-07',
+		id: 'S01-08',
 		from: 'lineEnd:S01_A002+6',
 		to: 'line:S01_R003+90',
 		framing: 'MEDIUM 3/4',
@@ -126,7 +149,7 @@ export const SHOTS: ShotSpec[] = [
 		audio: 'S01_R003',
 	},
 	{
-		id: 'S01-08',
+		id: 'S01-09',
 		from: 'line:S01_R003+90',
 		framing: 'WIDE',
 		cam: [6.6, 3.6, 9.6],
