@@ -73,8 +73,9 @@ export const S05 = () => {
 	const sintaPath: PathKey[] = [
 		[0, 15.4, -2.8],
 		[ch.s, 15.4, -2.8],
-		[ch.s + 50, 12.6, 1.3],
-		[sw.s + 30, 13.1, 1.0],
+		// flees behind-left, on the broom's sweep line (she stood 0.45 from Rexlox's spot and hid his face)
+		[ch.s + 50, 11.6, -0.4],
+		[sw.s + 30, 11.9, -0.7],
 	];
 	const sweptAt = (path: PathKey[]) => {
 		for (let k = sw.s - 20; k < sw.e + 40; k++) {

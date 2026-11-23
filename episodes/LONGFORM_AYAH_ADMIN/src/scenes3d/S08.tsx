@@ -86,7 +86,7 @@ export const S08 = () => {
 			spec: spec('REXLOX'),
 			path: [
 				[0, 16.6, 2.0],
-				[A003.e, 16.6, 2.0], // listens to Ayah standing; walks to the table on his own line
+				[A003.e + 16, 16.6, 2.0], // listens to Ayah standing (the turn toward the walk starts after her line); walks on his own line
 				[R003.s + 30, pushX(test) + 0.05, 3.2],
 				[R004.s - 26, pushX(test), 3.2],
 				// 1.8 from Ayah (was 0.6: his head covered Rexlox's face), V staging; arrives BEFORE his line

@@ -60,6 +60,7 @@ export const SHOTS: ShotSpec[] = [
 	},
 	{
 		id: 'S04-06',
+		exceptions: [{ rule: 'speaker', from: 'line:S04_R003', to: 'line:S04_R003+14', reason: 'wide reveal: jembatan raksasa muncul saat Rexlox mulai berteriak; 14 frame pertama wajahnya tertutup jembatan/Sinta, lalu terbaca' }],
 		from: 'line:S04_R003-2',
 		framing: 'WIDE',
 		// centred a little left so the bridge's near corner does not hide Rexlox shouting at its foot
@@ -85,7 +86,10 @@ export const SHOTS: ShotSpec[] = [
 		id: 'S04-08',
 		from: 'line:S04_R004-2',
 		framing: 'MEDIUM 3/4',
-		...rex(1),
+		subject: 'REXLOX',
+		cam: [16.3, 2.1, 4.0], // Rexlox's face side, Ayah not in the line (an OTS over Ayah pushed the face to the edge)
+		look: [17.4, 1.95, 0.85],
+		fov: 30,
 		purpose: 'Instruksi undo',
 		action: 'Rexlox menunjuk panel Ayah',
 		audio: 'S04_R004',
@@ -155,7 +159,10 @@ export const SHOTS: ShotSpec[] = [
 		id: 'S04-15',
 		from: 'line:S04_R006-2',
 		framing: 'CLOSE',
-		...frameH(18.2, 0.6, -0.85, 0.4, 1.15, 2.0),
+		subject: 'REXLOX',
+		cam: [16.5, 2.1, 3.7], // Rexlox's face side, Ayah not in the line
+		look: [17.4, 2.0, 0.85],
+		fov: 30,
 		purpose: 'Geli',
 		action: 'Rexlox tertawa kecil',
 		audio: 'S04_R006',

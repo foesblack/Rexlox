@@ -189,7 +189,7 @@ export const S10 = () => {
 			yaw: [
 				[0, Math.PI],
 				[I001.s - 30, Math.PI],
-				[I001.s + 64, -2.3],
+				[I001.s + 64, -0.9], // arrives facing Ayah and Rexlox, open to the camera (was −2.3: her back)
 			],
 			look: [
 				[0, [7, 1.3, -6]],

@@ -462,7 +462,7 @@ export const slump: Clip = (t) => {
 /** Slump while still ducked under something (keeps the duck height, head and shoulders drop). */
 export const duckSlump: Clip = (t, l, B) => {
 	const k = seg(t, 0, 22);
-	return { ...duck(99, l, B), headPitch: 0.3 * k, armLFwd: 0.25 + 0.08 * k, armRFwd: 0.25 + 0.08 * k };
+	return { ...duck(99, l, B), headPitch: 0.12 * k, armLFwd: 0.25 + 0.08 * k, armRFwd: 0.25 + 0.08 * k };
 };
 
 /** Hand on someone's shoulder (side = which own arm; reach inward). */

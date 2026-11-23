@@ -45,8 +45,7 @@ export const S04 = () => {
 				[0, 6.4, 0.4],
 				[A001.s - 40, 6.4, 0.4],
 				[A001.s + 20, 16.0, 0.0],
-				[slam, 16.0, 0.0],
-				[slam + 10, 15.2, 0.1],
+				[slam, 16.0, 0.0], // startles in place (a step back swung his side panel and turned him away)
 			],
 			gait: 'walk',
 			// V staging with Rexlox (S01 standard): bodies opened toward the camera, eyelines cheated
@@ -129,9 +128,9 @@ export const S04 = () => {
 			who: 'BUDI',
 			spec: spec('BUDI'),
 			path: [
-				[0, 18.3, -2.0],
+				[0, 18.8, -2.6], // clear of Ayah's side panel
 				[slam, 18.3, -2.0],
-				[slam + 12, 17.5, -2.7],
+				[slam + 12, 18.2, -3.2],
 			],
 			yaw: [[0, Math.PI / 2]],
 			look: [
