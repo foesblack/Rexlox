@@ -1,11 +1,12 @@
 import { e01 } from '../scenes/common';
+import { arenaColliders, homeColliders } from '../three/colliders';
 import * as M from '../three/motion';
 import type { Member3D } from '../three/performer';
 import { mat, rbox } from '../three/Rig3D';
 import { BuildHouse3D, signTexture } from '../three/props3d';
 import { Arena3D, Home3D, HOME } from '../three/sets3d';
 import { SHOTS } from '../three/shots/S10.ts';
-import { handsOf, Scene3D, showFrom, spec, still, useScene3D } from './common3d';
+import { handsOf, onPartTop, Scene3D, showFrom, spec, still, useScene3D } from './common3d';
 
 /**
  * S10 — MAIN BERSAMA (3D). After the reset the set visibly changes back and
@@ -60,26 +61,36 @@ export const S10 = () => {
 				[0, 24.75, 0.45],
 				[jumpA, 23.0, 0.0],
 				[jumpA + 8, 23.0, 0.0],
-				[jumpA + 36, 17.9, -0.4],
-				[R004.s + 30, 17.9, -0.4],
+				[jumpA + 36, 16.85, -1.2],
+				// steps in to Rexlox for the hand on his shoulder (A003), stays there for Rexlox's answer
+				[A003.s - 4, 16.85, -1.2],
+				[A003.s + 14, 15.72, -1.1],
+				// steps back out after the hand on the shoulder: standing that close put his head in front of Rexlox's face
+				[A003.e + 4, 15.72, -1.1],
+				[A003.e + 22, 16.6, -1.25],
+				[R004.e + 10, 16.6, -1.25], // listens to Rexlox's whole line standing, then walks to the build spot
 				[A004.s - 10, BUILD.x - 2.4, BUILD.z + 2.1],
 			],
 			yaw: [
 				[0, -Math.PI / 2],
-				[jumpA + 40, -1.1],
+				[jumpA + 40, -0.9], // V staging toward the camera
+				[A003.e + 18, -0.9], // after stepping back: facing Rexlox again (else he keeps the step's facing)
 				[A004.s, 0.6],
 			],
 			look: [
 				[0, 'REXLOX'],
-				[A001.s, [17.9 + 0.5, 2.1, 0.1]],
+				[A001.s, [16.2, 2.1, 0.2]], // the ground at his front, toward the camera
 				[R002.s, 'REXLOX'],
+				// hand on the shoulder (they stand 0.9 apart): his eyeline cheats well in front of Rexlox so his face turns out
+				[A003.s, [14.9, 2.2, 0.5]],
+				[A003.e + 4, 'REXLOX'],
 				[A004.s, [BUILD.x - 2.2, 0.8, BUILD.z + 0.6]],
 			],
 			acts: [
 				{ from: jumpA + 6, to: jumpA + 40, clip: M.jumpOnce(1.6, 32), blendIn: 2 },
 				{ from: A001.s, to: A001.s + 60, clip: M.reachLow },
 				{ from: A002.s, to: A002.e, clip: M.slump },
-				{ from: A003.s + 20, to: A003.e, clip: M.handOnShoulder('L') },
+				{ from: A003.s + 20, to: A003.e, clip: M.handOnShoulder('R', 1.95) },
 				{ from: A004.s, to: home, clip: M.build(20) },
 			],
 			seed: 13,
@@ -89,13 +100,14 @@ export const S10 = () => {
 			spec: spec('REXLOX'),
 			path: [
 				[0, 18.0, -0.8],
-				[ret.e, 16.3, -0.4],
-				[R004.s + 20, 16.3, -0.4],
+				// 2 units beside Ayah at the same depth (was 1 unit, in front of him: one face always hid the other)
+				[ret.e, 14.8, -1.0],
+				[R004.e + 10, 14.8, -1.0], // says his line standing (walking turned him away), then goes to build
 				[A004.s - 20, BUILD.x + 2.2, BUILD.z + 2.0],
 			],
 			yaw: [
 				[0, -0.6],
-				[jumpA + 40, 1.1],
+				[jumpA + 40, 0.9], // V staging toward the camera
 				[A004.s, -0.5],
 			],
 			look: [
@@ -119,7 +131,7 @@ export const S10 = () => {
 				path: [
 					[0, 11.6 + i * 1.3, -3.2 + i * 0.3],
 					[R004.s + 40 + i * 10, 11.6 + i * 1.3, -3.2 + i * 0.3],
-					[bd.s - 10, BUILD.x - 1 + i * 1.2, BUILD.z + 3.2],
+					[bd.s - 10, BUILD.x + 0.5 + i * 1.2, BUILD.z - 1.4], // behind the build site (in front they hid Ayah's face)
 				],
 				visible: showFrom(ret.s + 4 + i * 8, 99999, 6),
 				look: [
@@ -177,18 +189,20 @@ export const S10 = () => {
 			spec: spec('IBU'),
 			path: [
 				[0, 7, -5.6],
-				[I001.s - 30, 7, -5.6],
+				[I001.s - 44, 7, -5.6], // a slower walk to the doorway (a short fast one slid the planted foot)
 				[I001.s + 10, 6.6, -3.7],
+				[I001.s + 16, 6.6, -3.7], // planted stop in the doorway before she walks in
 				[I001.s + 60, 2.6, -0.4],
 			],
 			yaw: [
 				[0, Math.PI],
 				[I001.s - 30, Math.PI],
-				[I001.s + 64, -2.3],
+				[I001.s + 64, -0.9], // arrives facing Ayah and Rexlox, open to the camera (was −2.3: her back)
 			],
 			look: [
 				[0, [7, 1.3, -6]],
-				[I001.s - 10, 'AYAH'],
+				[I001.s - 30, null], // looks where she walks (not back at the stove)
+				[I001.s + 64, 'AYAH'], // looks where she walks first, then at Ayah once she has arrived
 				[R005.s, 'REXLOX'],
 			],
 			acts: [
@@ -203,6 +217,8 @@ export const S10 = () => {
 		<Scene3D
 			members={inGame ? game : homeCast}
 			shots={SHOTS}
+			checks={{ contacts: inGame ? [{ id: 'tangan-di-bahu', who: 'AYAH', part: 'handR', frame: A003.s + 40, target: onPartTop('REXLOX', 'torso'), tol: 0.12 }] : [] }}
+			collide={(f) => (f < bd.e ? arenaColliders({ gateLocked: 0, house: 0 }) : homeColliders())}
 			light={inGame ? 'arena' : 'homeEvening'}
 			background={inGame ? '#8FD0FF' : '#FBE7C1'}
 			world={(cast) => {

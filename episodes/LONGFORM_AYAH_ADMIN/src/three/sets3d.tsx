@@ -1,6 +1,9 @@
 import * as THREE from 'three';
 import { mat, rbox } from './Rig3D';
-import { Cloud3D, Gate3D, GiantBridge3D, House3D, ResetPost3D, School3D, Tree3D, WaitingRoom3D } from './props3d';
+import { Cloud3D, Gate3D, GiantBridge3D, House3D, ResetPost3D, School3D, Sign, Tree3D, WaitingRoom3D } from './props3d';
+import { ContactShadow } from './Stage3D';
+
+const INK3 = '#0F121C';
 
 /**
  * The two 3D sets. ONE fixed geography for the whole film so the chasm,
@@ -112,6 +115,7 @@ export const Arena3D = ({ f, st }: { f: number; st: ArenaState }) => {
 			<WaitingRoom3D pos={[A.waiting.x, A.waiting.y, A.waiting.z]} show={waiting} />
 			<GiantBridge3D pos={[A.bridge.x, 0, A.bridge.z]} grow={bridge} />
 			<ArenaDecor f={f} />
+			<SchoolGrounds3D f={f} />
 		</group>
 	);
 };
@@ -157,8 +161,15 @@ const Fence = ({ x0, x1, z }: { x0: number; x1: number; z: number }) => {
 
 export const ArenaDecor = ({ f }: { f: number }) => (
 	<group>
-		{/* fences behind the action lane (gap over the chasm) */}
-		<Fence x0={-14} x1={18} z={-6.6} />
+		{/* fences behind the action lane (gap over the chasm, a gate onto the school walk at x −7.6…−4.4) */}
+		<Fence x0={-14} x1={-7.6} z={-6.6} />
+		<Fence x0={-4.4} x1={18} z={-6.6} />
+		{[-7.6, -4.4].map((x) => (
+			<group key={x} position={[x, 0, -6.6]}>
+				<mesh castShadow receiveShadow geometry={rbox(0.36, 1.4, 0.36, 0.04)} material={mat('#F4F1EA', 0.6)} position={[0, 0.7, 0]} />
+				<mesh castShadow geometry={rbox(0.46, 0.14, 0.46, 0.03)} material={mat('#E9C46A', 0.6)} position={[0, 1.46, 0]} />
+			</group>
+		))}
 		<Fence x0={23} x1={36} z={-6.6} />
 		{BUSHES.map(([x, z, k], i) => (
 			<group key={i} position={[x, 0, z]} scale={k}>
@@ -300,6 +311,124 @@ export const Home3D = ({ f, evening = false }: { f: number; evening?: boolean })
 					<cylinderGeometry args={[0.25, 0.45, 0.5, 20]} />
 				</mesh>
 			</group>
+		</group>
+	);
+};
+
+/* ---------------- S01 school grounds (production revision, 23 Nov 2026) ---------------- */
+
+/**
+ * Dressing that turns the empty field in front of the school into a place, without changing the
+ * geography: a stone walk from the field to the school door through the fence gate (where the
+ * players go with their books in S01 h), curbs that give the grass a real edge, and a few school
+ * props that belong there (flagpole, notice board "PR DULU, BARU MAIN", bench, bike rack). Trees
+ * are placed on purpose: large ones frame the school's flanks, smaller ones recede behind it.
+ * Every prop drops a soft contact shadow.
+ */
+const WALK: [number, number][] = [
+	[-6, -9.15],
+	[-6, -7.3],
+	[-4.7, -5.5],
+	[-2.7, -3.4],
+	[-1.7, -1.6],
+];
+export const SCHOOL_WALK = WALK;
+
+const Seg = ({ a, b, w, y, h, color, inset = 0 }: { a: [number, number]; b: [number, number]; w: number; y: number; h: number; color: string; inset?: number }) => {
+	const dx = b[0] - a[0];
+	const dz = b[1] - a[1];
+	const len = Math.hypot(dx, dz) + inset;
+	return <mesh receiveShadow castShadow={h > 0.04} position={[(a[0] + b[0]) / 2, y, (a[1] + b[1]) / 2]} rotation={[0, Math.atan2(dx, dz), 0]} geometry={rbox(w, h, len, 0.01)} material={mat(color, 0.9)} />;
+};
+
+export const SchoolGrounds3D = ({ f }: { f: number }) => {
+	const off = (a: [number, number], b: [number, number], d: number): [[number, number], [number, number]] => {
+		const dx = b[0] - a[0];
+		const dz = b[1] - a[1];
+		const l = Math.hypot(dx, dz) || 1;
+		const nx = dz / l;
+		const nz = -dx / l;
+		return [
+			[a[0] + nx * d, a[1] + nz * d],
+			[b[0] + nx * d, b[1] + nz * d],
+		];
+	};
+	return (
+		<group>
+			{/* walk: pale stone slab with a joint every metre, curbs on both sides */}
+			{WALK.slice(0, -1).map((a, i) => {
+				const b = WALK[i + 1];
+				const len = Math.hypot(b[0] - a[0], b[1] - a[1]);
+				const n = Math.max(1, Math.round(len));
+				return (
+					<group key={i}>
+						<Seg a={a} b={b} w={1.7} y={0.02} h={0.04} color="#E6D9BF" inset={0.3} />
+						{Array.from({ length: n - 1 }, (_, j) => {
+							const t = (j + 1) / n;
+							const p: [number, number] = [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+							const q: [number, number] = [p[0] + (b[0] - a[0]) * 0.02, p[1] + (b[1] - a[1]) * 0.02];
+							return <Seg key={j} a={p} b={q} w={1.66} y={0.043} h={0.004} color="#CDBF9F" />;
+						})}
+						{[-0.92, 0.92].map((d) => {
+							const [p, q] = off(a, b, d);
+							return <Seg key={d} a={p} b={q} w={0.16} y={0.04} h={0.08} color="#B9AB8C" inset={0.2} />;
+						})}
+					</group>
+				);
+			})}
+			{/* curbs: the grass meets the checker field at a real edge */}
+			{[-1.56, 1.56].map((z) => (
+				<mesh key={z} receiveShadow castShadow position={[8, 0.03, z]} geometry={rbox(22.2, 0.06, 0.14, 0.01)} material={mat('#E8E2D0', 0.85)} />
+			))}
+			<mesh receiveShadow castShadow position={[-3.06, 0.03, 0]} geometry={rbox(0.14, 0.06, 3.26, 0.01)} material={mat('#E8E2D0', 0.85)} />
+			{/* flagpole by the school, flag in the wind */}
+			<group position={[-9.3, 0, -8.1]}>
+				<mesh castShadow receiveShadow geometry={rbox(0.7, 0.25, 0.7, 0.04)} material={mat('#CFC6B8', 0.9)} position={[0, 0.12, 0]} />
+				<mesh castShadow geometry={rbox(0.12, 6.2, 0.12, 0.02)} material={mat('#DCE3EC', 0.4)} position={[0, 3.2, 0]} />
+				<group position={[0.06, 5.8, 0]} rotation={[0, Math.sin(f / 14) * 0.2, 0]}>
+					<mesh castShadow geometry={rbox(1.3, 0.42, 0.03, 0.01)} material={mat('#E63946', 0.7)} position={[0.66, 0.21, 0]} />
+					<mesh castShadow geometry={rbox(1.3, 0.42, 0.03, 0.01)} material={mat('#FFFFFF', 0.7)} position={[0.66, -0.21, 0]} />
+				</group>
+				<ContactShadow pos={[0, 0.013, 0]} w={1.3} d={1.3} opacity={0.35} />
+			</group>
+			{/* notice board beside the walk: the new rule, readable in the wide shot */}
+			<group position={[-3.15, 0, -7.7]} rotation={[0, -0.55, 0]}>
+				{[-0.95, 0.95].map((x) => (
+					<mesh key={x} castShadow geometry={rbox(0.14, 2.1, 0.14, 0.02)} material={mat('#8A5A3A')} position={[x, 1.05, 0]} />
+				))}
+				<Sign lines={['PENGUMUMAN', 'PR DULU, BARU MAIN']} w={2.1} h={1.0} pos={[0, 1.65, 0.08]} bg="#FFFDF2" fg="#2F4FC0" border={INK3} />
+				<ContactShadow pos={[0, 0.013, 0]} w={2.5} d={0.8} opacity={0.32} />
+			</group>
+			{/* bench facing the walk */}
+			<group position={[-8.3, 0, -5.0]} rotation={[0, 0.9, 0]}>
+				<mesh castShadow receiveShadow geometry={rbox(1.9, 0.12, 0.6, 0.02)} material={mat('#B07A50', 0.8)} position={[0, 0.62, 0]} />
+				<mesh castShadow geometry={rbox(1.9, 0.5, 0.1, 0.02)} material={mat('#B07A50', 0.8)} position={[0, 1.0, -0.26]} />
+				{[-0.8, 0.8].map((x) => (
+					<mesh key={x} castShadow geometry={rbox(0.12, 0.6, 0.5, 0.02)} material={mat('#4C5566')} position={[x, 0.3, 0]} />
+				))}
+				<ContactShadow pos={[0, 0.013, 0]} w={2.3} d={1.0} opacity={0.38} />
+			</group>
+			{/* bike rack at the school wall */}
+			<group position={[-10.6, 0, -9.0]}>
+				{[0, 1, 2, 3].map((i) => (
+					<mesh key={i} castShadow geometry={rbox(0.08, 0.7, 0.6, 0.03)} material={mat('#4C5566', 0.5)} position={[i * 0.45, 0.35, 0]} />
+				))}
+				<mesh castShadow geometry={rbox(1.5, 0.06, 0.06, 0.01)} material={mat('#4C5566', 0.5)} position={[0.68, 0.66, 0]} />
+				<ContactShadow pos={[0.68, 0.013, 0]} w={2.0} d={0.9} opacity={0.3} />
+			</group>
+			{/* directed trees: big ones frame the school's flanks, smaller ones recede behind it */}
+			<Tree3D pos={[-14.2, 0, -9.4]} s={1.6} />
+			<Tree3D pos={[2.4, 0, -10.6]} s={1.2} />
+			<Tree3D pos={[6.4, 0, -13.8]} s={0.95} />
+			<Tree3D pos={[10.2, 0, -16.2]} s={0.8} />
+			<Tree3D pos={[-18.5, 0, -14.5]} s={1.1} />
+			{[
+				[-14.2, -9.4, 1.6],
+				[2.4, -10.6, 1.2],
+				[6.4, -13.8, 0.95],
+			].map(([x, z, k]) => (
+				<ContactShadow key={x} pos={[x, 0.013, z]} w={3.2 * k} d={3.2 * k} opacity={0.3} />
+			))}
 		</group>
 	);
 };

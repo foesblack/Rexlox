@@ -249,7 +249,7 @@ const INK = OUTLINE.color;
  * (gaze, −1..1). Shapes follow Face.tsx of the master (brows, eyes + lids,
  * mouths, glasses, lashes, stubble).
  */
-export const paintFace = (fc: FaceCanvas, spec: CharacterSpec, rf: ResolvedFace, mouthOpen: number, lookX: number, lookY: number) => {
+export const paintFace = (fc: FaceCanvas, spec: CharacterSpec, rf: ResolvedFace, mouthOpen: number, lookX: number, lookY: number, browLift = 0) => {
 	const ctx = fc.canvas.getContext('2d')!;
 	ctx.setTransform(PX, 0, 0, PX, -HEAD_BOX.x * PX, -HEAD_BOX.y * PX);
 	ctx.fillStyle = spec.skin.base;
@@ -364,7 +364,10 @@ export const paintFace = (fc: FaceCanvas, spec: CharacterSpec, rf: ResolvedFace,
 	ctx.lineWidth = face.brow?.width ?? 13;
 	ctx.lineCap = 'round';
 	EYE_CENTERS_X.forEach((cx, idx) => {
-		const b = idx === 0 ? rf.brow : rf.browImageRight;
+		const b0 = idx === 0 ? rf.brow : rf.browImageRight;
+		// Brows lift on stressed words (follows the dialogue), lids open a touch with them.
+		const lift = 7 * Math.max(0, Math.min(1, browLift));
+		const b = { outerY: b0.outerY - lift * 0.8, innerY: b0.innerY - lift, ctrlY: b0.ctrlY - lift * 1.2 };
 		const inner = idx === 0 ? 1 : -1;
 		const xi = cx + inner * BROW_HALF_SPAN;
 		const xo = cx - inner * BROW_HALF_SPAN;

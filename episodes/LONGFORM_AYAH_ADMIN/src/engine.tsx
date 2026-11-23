@@ -66,6 +66,11 @@ export const SceneProvider = ({ scene, children }: { scene: SceneInfo; children:
 export const useScene = () => {
 	const s = useContext(SceneCtx);
 	if (!s) throw new Error('useScene() outside a scene');
+	return sceneApi(s);
+};
+
+/** Pure scene helpers (same as useScene, without React) — used by the numeric checker. */
+export const sceneApi = (s: SceneInfo) => {
 	const lines = TL.dialogues.filter((d) => d.scene === s.id);
 	const line = (id: string) => {
 		const d = dialogue(id);
@@ -181,3 +186,17 @@ export const Svg4K = ({ children }: { children: ReactNode }) => (
 		</svg>
 	</AbsoluteFill>
 );
+
+/** Speech window of each dialogue (global frames) = when its caption shows (Film.tsx). */
+export const SPEECH = TL.dialogues.map((d) => ({
+	id: d.id,
+	speaker: d.speaker,
+	s: d.startFrame + Math.round((d.speechStartMs / 1000) * FPS),
+	e: d.startFrame + Math.round((d.speechEndMs / 1000) * FPS) + 4,
+}));
+
+/** Who is speaking (and whether a caption shows) at a global frame. */
+export const speechAtGlobal = (g: number) => {
+	const d = SPEECH.find((x) => g >= x.s && g < x.e);
+	return { speaker: d ? d.speaker : null, caption: !!d, id: d?.id ?? null };
+};

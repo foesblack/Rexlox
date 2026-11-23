@@ -1,4 +1,5 @@
 import * as M from '../three/motion';
+import { arenaColliders, broomColliders, tableColliders } from '../three/colliders';
 import type { Member3D } from '../three/performer';
 import { Broom3D, Table3D } from '../three/props3d';
 import { Arena3D } from '../three/sets3d';
@@ -38,13 +39,14 @@ export const S07 = () => {
 	const members: Member3D[] = [
 		{
 			who: 'AYAH',
+			cheat: -1.4, // the house scene is filmed from the house side (−Z): eyelines cheat toward it
 			spec: spec('AYAH'),
 			path: [
 				[0, UNDER.ayah.x, UNDER.ayah.z],
 				[cr.s, UNDER.ayah.x - 0.6, UNDER.ayah.z + 0.2],
-				[sneezeAt - 4, 12.8, 4.2],
-				[freezeEnd, 12.8, 4.2],
-				[cr.e - 1, 11.6, 4.3],
+				[sneezeAt - 4, 12.2, 3.75], // out between the legs (TABLE legs at z 2.4 / 4.4)
+				[freezeEnd, 12.2, 3.75],
+				[cr.e - 1, 11.0, 3.8],
 				[cr.e, -23.0, 3.0],
 				[A001.s + 10, -23.0, 3.0],
 				[A001.s + 40, -24.1, 1.6, 0.25],
@@ -55,8 +57,9 @@ export const S07 = () => {
 			yaw: [
 				[0, 0.15],
 				[cr.s + 6, -Math.PI / 2],
-				[cr.e, Math.PI],
-				[A002.s + 56, Math.PI],
+				// V toward the house-side cameras and toward Rexlox (he stands at −X)
+				[cr.e, -2.69],
+				[A002.s + 56, -2.69],
 				[A005.s + 30, Math.PI / 2 + 0.25],
 			],
 			look: [
@@ -88,23 +91,25 @@ export const S07 = () => {
 		},
 		{
 			who: 'REXLOX',
+			cheat: -1.4, // the house scene is filmed from the house side (−Z): eyelines cheat toward it
 			spec: spec('REXLOX'),
 			path: [
 				[0, UNDER.rex.x, UNDER.rex.z],
 				[cr.s - 4, UNDER.rex.x - 0.4, UNDER.rex.z + 0.1],
-				[sneezeAt - 4, 11.7, 4.0],
-				[freezeEnd, 11.7, 4.0],
-				[cr.e - 1, 10.6, 4.1],
+				[sneezeAt - 4, 11.1, 2.95],
+				[freezeEnd, 11.1, 2.95],
+				[cr.e - 1, 10.0, 2.9],
 				[cr.e, -21.6, 3.2],
-				[R004.s - 10, -21.6, 3.2],
-				[R004.s + 26, -20.9, 2.6],
+				[R004.s - 44, -21.6, 3.2],
+				[R004.s - 10, -21.3, 2.7], // 1.4 from Ayah (was 1.0); repositions BEFORE his line
 			],
 			gait: (fr) => (fr < cr.e ? 'crawl' : 'walk'),
 			yaw: [
 				[0, 0.15],
 				[cr.s + 2, -Math.PI / 2],
 				[cr.e, -2.1],
-				[R004.s + 30, Math.PI],
+				[A002.s + 60, 2.5], // Ayah has gone to the window (+X): turns to him
+				[R004.s - 6, 2.69], // V toward the house-side cameras and toward Ayah (+X)
 				[A005.s + 30, -Math.PI / 2 - 0.3],
 			],
 			look: [
@@ -136,6 +141,11 @@ export const S07 = () => {
 		<Scene3D
 			members={members}
 			shots={SHOTS}
+			collide={(f) => [
+				...arenaColliders({ gateLocked: 1, waiting: 1 }),
+				...tableColliders('T1', T1.x, T1.z),
+				...broomColliders(f < sneezeAt ? 10.2 - (f - cr.s) * 0.02 : f < freezeEnd ? 9.8 + (f - sneezeAt) * 0.04 : f < cr.e + 2 ? 10.7 + (f - freezeEnd) * 0.05 : 4 + Math.sin(f / 90) * 3, f < cr.e + 2 ? -1.0 : 1),
+			]}
 			light="arena"
 			background="#8FD0FF"
 			world={() => (

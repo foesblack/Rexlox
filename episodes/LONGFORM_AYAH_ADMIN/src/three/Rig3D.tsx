@@ -2,6 +2,7 @@ import { useMemo } from 'react';
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { buildFacePoses, computeLayout, resolveFace, type CharacterSpec, type FaceState } from '../master';
+import type { FaceActOut } from './faceAct';
 import { makeFaceCanvas, paintFace, svgShape, torsoFrontTexture } from './paint';
 
 /**
@@ -79,7 +80,7 @@ export const NEUTRAL: Pose3D = {
 	legROut: 0,
 };
 
-export type FaceInput = { state: FaceState; mouth: number; lookX: number; lookY: number };
+export type FaceInput = { state: FaceState; mouth: number; lookX: number; lookY: number; /** Brow lift 0..1 on stressed words. */ brow?: number; /** Layered face channels (faceAct.ts), replacing the whole-expression blend. */ act?: FaceActOut };
 
 /* ---------------- shared resources ---------------- */
 
@@ -167,7 +168,9 @@ export const Rig3D = ({ spec, pose, face, visible = 1 }: { spec: CharacterSpec; 
 	const faceMat = useMemo(() => new THREE.MeshStandardMaterial({ map: fc.texture, roughness: 0.7, metalness: 0, transparent: false }), [fc]);
 
 	// Paint the face for this frame (deterministic: depends only on the inputs).
-	paintFace(fc, spec, resolveFace(face.state, poses), face.mouth, face.lookX, face.lookY);
+	const rf0 = resolveFace(face.state, poses);
+	const rf = face.act ? { ...rf0, eye: face.act.eye, brow: face.act.brow, browImageRight: face.act.browR, mouths: face.act.mouths, fx: face.act.fx as typeof rf0.fx } : rf0;
+	paintFace(fc, spec, rf, face.mouth, face.lookX, face.lookY, face.brow ?? 0);
 
 	if (visible <= 0) return null;
 	const b = body;

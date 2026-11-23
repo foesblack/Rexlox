@@ -22,7 +22,7 @@ export const SHOTS: ShotSpec[] = [
 		audio: 'S06_A001 + ketukan',
 	},
 	{
-		id: 'S06-03', fixed: true, anchor: 'panel',
+		id: 'S06-03', exceptions: [{ rule: 'speaker', reason: 'insert UI terbaca saat kalimat: pembicara off-screen (voice-over); wajahnya terbaca di shot sebelum dan sesudah' }, { rule: 'margin', reason: 'insert UI terbaca saat kalimat: pembicara off-screen (voice-over); wajahnya terbaca di shot sebelum dan sesudah' }], fixed: true, anchor: 'panel',
 		from: 'line:S06_A001+62',
 		framing: 'INSERT',
 		...panelInsert,
@@ -44,9 +44,11 @@ export const SHOTS: ShotSpec[] = [
 	{
 		id: 'S06-06', fixed: true,
 		from: 'line:S06_A002-2',
-		framing: 'OTS',
-		cam: [13.6, 1.6, 3.3],
-		look: [15.4, 1.2, 5.0],
+		// a medium from the front (the OTS from under the table pushed his face to the edge, into the caption band)
+		framing: 'MEDIUM 3/4',
+		subject: 'AYAH',
+		cam: [16.6, 1.5, 6.7],
+		look: [15.3, 1.45, 3.1],
 		fov: 32,
 		purpose: 'Sadar masalah',
 		action: 'Ayah menatap panel merah',
@@ -57,7 +59,7 @@ export const SHOTS: ShotSpec[] = [
 	{ id: 'S06-08', fixed: true, from: 'line:S06_A003-2', framing: 'MEDIUM 3/4', ...ayahC, purpose: 'Harapan naif', action: 'Ayah menoleh ke Rexlox', audio: 'S06_A003' },
 	{ id: 'S06-09', fixed: true, from: 'line:S06_R004-2', framing: 'CLOSE', ...rexC, purpose: 'Tak percaya', action: 'Rexlox menoleh perlahan ke panel', audio: 'S06_R004' },
 	{
-		id: 'S06-10', fixed: true, anchor: 'panel',
+		id: 'S06-10', exceptions: [{ rule: 'speaker', reason: 'insert UI terbaca saat kalimat: pembicara off-screen (voice-over); wajahnya terbaca di shot sebelum dan sesudah' }, { rule: 'margin', reason: 'insert UI terbaca saat kalimat: pembicara off-screen (voice-over); wajahnya terbaca di shot sebelum dan sesudah' }], fixed: true, anchor: 'panel',
 		from: 'line:S06_R004+60',
 		framing: 'INSERT',
 		cam: [15.65, 1.35, 5.1],
@@ -78,7 +80,7 @@ export const SHOTS: ShotSpec[] = [
 		audio: 'S06_A004 (musik turun)',
 		hold: true,
 	},
-	{ id: 'S06-12', fixed: true, anchor: 'panel', from: 'event:S06_options', framing: 'INSERT', ...panelInsert, purpose: 'Dua pilihan', action: 'TUNGGU ANTREAN / RESET SESI; catatan: akun & Robux aman', prop: 'panel holo' },
+	{ id: 'S06-12', exceptions: [{ rule: 'speaker', reason: 'insert UI terbaca saat kalimat: pembicara off-screen (voice-over); wajahnya terbaca di shot sebelum dan sesudah' }, { rule: 'margin', reason: 'insert UI terbaca saat kalimat: pembicara off-screen (voice-over); wajahnya terbaca di shot sebelum dan sesudah' }], fixed: true, anchor: 'panel', from: 'event:S06_options', framing: 'INSERT', ...panelInsert, purpose: 'Dua pilihan', action: 'TUNGGU ANTREAN / RESET SESI; catatan: akun & Robux aman', prop: 'panel holo' },
 	{ id: 'S06-13', fixed: true, from: 'line:S06_R005+30', framing: 'TWO-SHOT', ...two, cam2: [14.6, 1.1, 7.6], purpose: 'Rexlox menjelaskan reset', action: 'Rexlox menunjuk tombol RESET SESI', audio: 'S06_R005' },
 	{ id: 'S06-14', fixed: true, from: 'line:S06_A005-2', framing: 'MEDIUM 3/4', ...ayahC, purpose: 'Ayah lega', action: 'Ayah hendak menekan', audio: 'S06_A005' },
 	{

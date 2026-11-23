@@ -1,11 +1,14 @@
 import type { ReactNode } from 'react';
 import { useCurrentFrame } from 'remotion';
-import { useScene } from '../engine';
+import { sceneApi, speechAtGlobal, useScene, type SceneInfo } from '../engine';
+import type { CharacterSpec } from '../master';
+import type { DirectorCtx } from '../three/director';
+import { kinematics, type OBB } from '../three/kinematics';
 import { SPECS } from '../stage';
 import { evaluateCast, type CastFrame, type Member3D, type PathKey, type Vec3 } from '../three/performer';
 import { bodyOf, type Pose3D } from '../three/Rig3D';
-import type { ShotSpec } from '../three/shotTypes';
-import { makeResolver, resolveShots, Stage3D, type Anchor, type InsertContent, type LightPreset } from '../three/Stage3D';
+import type { Ref, ShotSpec } from '../three/shotTypes';
+import { makeResolver, resolveShots, Stage3D, type Anchor, type InsertContent, type LightPreset, type ResolvedShot } from '../three/Stage3D';
 
 /**
  * Shared wrapper for the ten 3D scenes: resolves the manual shot list against
@@ -16,12 +19,110 @@ import { makeResolver, resolveShots, Stage3D, type Anchor, type InsertContent, t
 
 export const spec = (k: string) => SPECS[k];
 
+/**
+ * Capture mode (numeric checker, Node): when set, scenes are evaluated without
+ * React hooks or rendering — Scene3D stores its inputs and the camera context
+ * in `CAPTURE.out` and returns null. Nothing here changes the rendered film.
+ */
+export type CaptureOut = {
+	members: Member3D[];
+	cast: Record<string, CastFrame>;
+	shots: ResolvedShot[];
+	ctx: DirectorCtx;
+	world: OBB[];
+	anchors: Record<string, Anchor>;
+	inserts: Record<string, InsertContent>;
+	checks: SceneChecks;
+};
+export const CAPTURE: { scene: SceneInfo | null; f: number; out: CaptureOut | null } = { scene: null, f: 0, out: null };
+
 export const useScene3D = () => {
-	const sc = useScene();
-	const f = useCurrentFrame();
+	const sc = CAPTURE.scene ? sceneApi(CAPTURE.scene) : useScene();
+	const f = CAPTURE.scene ? CAPTURE.f : useCurrentFrame();
 	const lines = sc.lines.map((d) => sc.line(d.id));
 	const R = makeResolver(sc.line, sc.ev);
 	return { sc, f, lines, R, L: (id: string) => sc.line(id), E: (n: string) => sc.ev(n) };
+};
+
+/** Declared contacts / UI state changes of a scene, checked numerically (scripts/check-framing.mjs). */
+export type SceneChecks = {
+	/** Hand / foot ↔ prop contact at an impact frame (scene-relative). */
+	/** `armL`/`armR` = the whole arm block (its nearest point to the target) — a press with the end of an R6 arm. */
+	contacts?: { id: string; who: string; part: 'handL' | 'handR' | 'footL' | 'footR' | 'anyHand' | 'anyFoot' | 'armL' | 'armR'; frame: number; target: (cast: Record<string, CastFrame>, part: Vec3) => Vec3; tol?: number }[];
+	/** UI state changes; each must coincide with a contact (± 1 frame). */
+	ui?: { frame: number; state: string; contact: string }[];
+	/** Intended body ↔ prop overlaps (written, with frame ranges): pairs the interpenetration test skips. */
+	intended?: { who: string; part: string; with: string; from: number; to: number; reason: string }[];
+	/**
+	 * Admin-panel shots (S01 fix): per frame of the shot the camera must see the panel's face
+	 * (angle to its normal ≤ maxAngle°), all four corners in frame, the smallest action label
+	 * ≥ minPx at 1080p, the button + status free of any body part from `clearFrom` on, camera
+	 * ≥ 0.25 from the panel, and (face) the character's eyes + mouth readable as for a speaker.
+	 */
+	panels?: { shot: string; maxAngle: number; minPx: number; clearFrom?: number; face?: string }[];
+	/**
+	 * Acting checks (S01 revision): mouths open only inside the character's own lines, and every
+	 * listed listener whose look target is the speaker really faces them (head + eyes ≤ 60°).
+	 */
+	acting?: { listeners: string[] };
+	/** Body parts that may touch the panel plane (the pressing arm) and when; every other overlap fails. */
+	panelTouch?: { who: string; part: string; windows: [number, number][] }[];
+};
+
+/** Contact target on a horizontal rectangle (top surface): the part point clamped into it, at height y. */
+export const onRect = (x0: number, x1: number, z0: number, z1: number, y: number) => (_c: Record<string, CastFrame>, q: Vec3): Vec3 => [Math.min(x1, Math.max(x0, q[0])), y, Math.min(z1, Math.max(z0, q[2]))];
+/** Contact target on an upright panel (centre, yaw of its normal, size): the part point projected onto it and clamped. */
+export const onPanel = (c: Vec3, yaw: number, w: number, h: number) => (_c: Record<string, CastFrame>, q: Vec3): Vec3 => {
+	const ux = Math.cos(yaw);
+	const uz = -Math.sin(yaw);
+	const du = (q[0] - c[0]) * ux + (q[2] - c[2]) * uz;
+	const u = Math.min(w / 2, Math.max(-w / 2, du));
+	const v = Math.min(h / 2, Math.max(-h / 2, q[1] - c[1]));
+	return [c[0] + ux * u, c[1] + v, c[2] + uz * u];
+};
+/** Contact target on the top face of another character's body part (e.g. a shoulder = top of the torso), palm centre `lift` above it. */
+export const onPartTop = (who: string, part: string, lift = 0.2) => (c: Record<string, CastFrame>, q: Vec3): Vec3 => {
+	const o = kinematics(SPECS[who], c[who].pose).parts.find((b) => b.name === part)!;
+	const d = [q[0] - o.c.x, q[1] - o.c.y, q[2] - o.c.z];
+	const along = (i: number) => d[0] * o.ax[i].x + d[1] * o.ax[i].y + d[2] * o.ax[i].z;
+	const u = Math.max(-o.h[0], Math.min(o.h[0], along(0)));
+	const w = Math.max(-o.h[2], Math.min(o.h[2], along(2)));
+	const t = o.c.clone().addScaledVector(o.ax[0], u).addScaledVector(o.ax[1], o.h[1]).addScaledVector(o.ax[2], w);
+	return [t.x, t.y + lift, t.z];
+};
+/** Contact target on a horizontal disc (a round button top). */
+export const onDisc = (cx: number, cz: number, r: number, y: number) => (_c: Record<string, CastFrame>, q: Vec3): Vec3 => {
+	const dx = q[0] - cx;
+	const dz = q[2] - cz;
+	const d = Math.hypot(dx, dz);
+	const k = d > r ? r / d : 1;
+	return [cx + dx * k, y, cz + dz * k];
+};
+
+/** Director context of a scene (shared by the render and the checker). */
+const makeCtx = (key: string, members: Member3D[], lines: ReturnType<typeof useScene3D>['lines'], start: number, worldAt: (fr: number, cast: Record<string, CastFrame>) => OBB[], R: (r: Ref) => number, rules: { headroom?: string[]; crowd?: number } = {}): DirectorCtx => {
+	const cache = new Map<number, Record<string, CastFrame>>();
+	const castAt = (fr: number) => {
+		let c = cache.get(fr);
+		if (!c) {
+			c = evaluateCast(members, lines, fr, start);
+			cache.set(fr, c);
+		}
+		return c;
+	};
+	const specs: Record<string, CharacterSpec> = {};
+	for (const m of members) specs[m.who] = m.spec;
+	return {
+		key,
+		castAt,
+		specs,
+		worldAt: (fr) => worldAt(fr, castAt(fr)),
+		speechAt: (fr) => speechAtGlobal(fr + start),
+		exceptAt: (shot, fr) =>
+			(shot.exceptions ?? []).filter((x) => (x.from === undefined || fr >= R(x.from)) && (x.to === undefined || fr < R(x.to))).map((x) => x.rule),
+		headroom: rules.headroom,
+		crowd: rules.crowd,
+	};
 };
 
 export const Scene3D = ({
@@ -33,6 +134,11 @@ export const Scene3D = ({
 	overlay,
 	anchors,
 	inserts,
+	collide,
+	checks,
+	headroom,
+	crowd,
+	contactShadows,
 }: {
 	members: Member3D[];
 	shots: ShotSpec[];
@@ -44,22 +150,30 @@ export const Scene3D = ({
 	anchors?: (cast: Record<string, CastFrame>, f: number) => Record<string, Anchor>;
 	/** Full-size UI close-ups for INSERT shots with a matching `anchor` (panel / tablet content). */
 	inserts?: Record<string, InsertContent>;
+	/** Set / prop / world-UI boxes at a frame (camera spring arm + checker). */
+	collide: (f: number, cast: Record<string, CastFrame>) => OBB[];
+	checks?: SceneChecks;
+	/** Opt-in framing rules: hair-top headroom for these characters, max foreground crowd share. */
+	headroom?: string[];
+	crowd?: number;
+	/** Soft contact shadows under every character's feet. */
+	contactShadows?: boolean;
 }) => {
 	const { sc, f, lines, R } = useScene3D();
-	const cast = evaluateCast(members, lines, f, sc.start);
+	// The S01 quality bar applies to every scene (owner approval, 23 Nov 2026): hair headroom for the
+	// main cast present, foreground crowd ≤ 12 %, contact shadows. A scene may still override.
+	const mainCast = members.filter((m) => ['REXLOX', 'AYAH', 'IBU'].includes(m.who)).map((m) => m.who);
+	const ctx = makeCtx(sc.id, members, lines, sc.start, collide, R, { headroom: headroom ?? mainCast, crowd: crowd ?? 0.12 });
+	const cast = ctx.castAt(f);
 	const resolved = resolveShots(shots, R, sc.len);
+	const wld = ctx.worldAt(f);
+	const anc = anchors ? anchors(cast, f) : {};
+	if (CAPTURE.scene) {
+		CAPTURE.out = { members, cast, shots: resolved, ctx, world: wld, anchors: anc, inserts: inserts ?? {}, checks: checks ?? {} };
+		return null;
+	}
 	return (
-		<Stage3D
-			members={members}
-			cast={cast}
-			shots={resolved}
-			light={light}
-			background={background}
-			overlay={overlay}
-			castAtStart={(fr) => evaluateCast(members, lines, fr, sc.start)}
-			anchors={anchors ? anchors(cast, f) : undefined}
-			inserts={inserts}
-		>
+		<Stage3D members={members} cast={cast} shots={resolved} light={light} background={background} overlay={overlay} ctx={ctx} world={wld} anchors={anc} inserts={inserts} contactShadows={contactShadows ?? true}>
 			{world(cast, f)}
 		</Stage3D>
 	);
@@ -67,6 +181,15 @@ export const Scene3D = ({
 
 /** Point in front of a character at hand height (for held props / panels). */
 export const inFront = (p: Pose3D, dist: number, h: number, side = 0): Vec3 => [p.x + Math.sin(p.yaw) * dist + Math.cos(p.yaw) * side, p.y + h, p.z + Math.cos(p.yaw) * dist - Math.sin(p.yaw) * side];
+
+/**
+ * Ayah's hologram panel, S01 layout for every scene: upright at his RIGHT side, a little behind the
+ * shoulder line, its face turned 50° from his forward toward his left (toward the camera side and
+ * him). It stays clear of his head, his arms and the partner on his left; he works it with a
+ * sideways reach (M.panicTypingSide / M.pressPanel).
+ */
+export const sidePanel = (p: Pose3D, side: 'R' | 'L' = 'R', lat = 1.7, turn = 0.87): { pos: Vec3; yaw: number } =>
+	side === 'R' ? { pos: inFront(p, -0.2, 1.75, -lat), yaw: p.yaw + turn } : { pos: inFront(p, -0.2, 1.75, lat), yaw: p.yaw - turn }; // shoulder height: clear of the caption band in a medium
 
 /** Stand still at (x, z) for the whole scene. */
 export const still = (x: number, z: number, y = 0): PathKey[] => [[0, x, z, y]];
@@ -133,7 +256,8 @@ export const overShoulderAnchor = (target: Vec3, p: Pose3D, who: string, side: 1
 	// character's right = -local X → world (-cos yaw, +sin yaw)
 	const rx = -Math.cos(p.yaw) * side * -1;
 	const rz = Math.sin(p.yaw) * side * -1;
-	const cam: Vec3 = [p.x - fx * 0.45 + rx * 0.42, hy + 0.32, p.z - fz * 0.45 + rz * 0.42];
+	// beside and above the shoulder, outside the head box + 0.25 head-width clearance
+	const cam: Vec3 = [p.x - fx * 0.6 + rx * 0.95, hy + 0.5, p.z - fz * 0.6 + rz * 0.95];
 	const v: Vec3 = [cam[0] - target[0], cam[1] - target[1], cam[2] - target[2]];
 	return { pos: target, normal: v, dist: Math.hypot(v[0], v[1], v[2]) };
 };

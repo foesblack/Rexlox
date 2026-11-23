@@ -1,11 +1,11 @@
-import { frameH, ots, push, q34, type ShotSpec } from '../shotTypes.ts';
+import { frameH, push, q34, type ShotSpec } from '../shotTypes.ts';
 
 /**
  * S02 — SALAH PILIH HADIAH (home). Ayah seated (−0.9, −2.3) yaw 0 · Rexlox
- * stands at his right (0.6, −1.7) yaw −1.9 · Ibu in the kitchen (7, −5.7) → doorway (6.6, −3.7).
+ * stands at his front-right (1.0, −1.05) yaw −1.3 (opened toward the camera, cheated eyeline) · Ibu in the kitchen (7, −5.7) → doorway (6.6, −3.7).
  */
 const ayah34 = q34(-0.9, -2.3, 0, -1, 3.2, 2.0, 1.8);
-const rex34 = q34(0.6, -1.7, -1.9, 1, 3.1, 2.0, 1.85);
+const rex34 = q34(1.0, -1.05, -1.3, 1, 3.1, 2.0, 1.85);
 const tabletInsert = { cam: [-1.55, 2.55, -1.75] as [number, number, number], look: [-0.75, 1.45, -1.45] as [number, number, number], fov: 26 };
 
 export const SHOTS: ShotSpec[] = [
@@ -34,8 +34,12 @@ export const SHOTS: ShotSpec[] = [
 	{
 		id: 'S02-03',
 		from: 'line:S02_R001-2',
-		framing: 'OTS',
-		...ots(-0.9, -2.3, 0.6, -1.7, 1, 2.45, 1.9, 1.3),
+		// two-shot from the front: an OTS over SEATED Ayah cannot hold standing Rexlox's face (fix order: last step)
+		framing: 'TWO-SHOT',
+		subject: ['REXLOX', 'AYAH'],
+		cam: [-2.4, 2.4, 3.8], // front-LEFT: Rexlox (right of Ayah, looking left) opens to the lens
+		look: [0.0, 1.7, -1.8],
+		fov: 32,
 		purpose: 'Rexlox mengajari',
 		action: 'Rexlox menyodorkan tablet ke Ayah; Ayah membungkuk melihat layar',
 		prop: 'tablet',
@@ -65,7 +69,7 @@ export const SHOTS: ShotSpec[] = [
 		id: 'S02-06',
 		from: 'line:S02_A003-2',
 		framing: 'CLOSE',
-		...frameH(-0.9, -2.3, 0, -0.35, 1.15, 2.0),
+		...frameH(-0.9, -2.3, 0, -0.35, 1.25, 2.0),
 		purpose: 'Kaget gagal',
 		action: 'Ayah tersentak mundur ke sandaran',
 		audio: 'S02_A003',
@@ -84,15 +88,15 @@ export const SHOTS: ShotSpec[] = [
 		id: 'S02-08',
 		from: 'line:S02_A004-2',
 		framing: 'TWO-SHOT',
-		cam: [-0.1, 2.5, 4.2],
-		look: [-0.2, 1.6, -2.0],
+		cam: [-2.4, 2.4, 3.8], // front-LEFT: Rexlox (right of Ayah, looking left) opens to the lens
+		look: [0.0, 1.7, -1.8],
 		fov: 32,
 		purpose: 'Hadiah pemain pertama muncul',
 		action: 'Ayah membungkuk ke tablet; Rexlox ikut melongok dari samping',
 		audio: 'S02_A004',
 	},
 	{
-		id: 'S02-09', anchor: 'tablet',
+		id: 'S02-09', exceptions: [{ rule: 'speaker', reason: 'insert UI terbaca saat kalimat: pembicara off-screen (voice-over); wajahnya terbaca di shot sebelum dan sesudah' }, { rule: 'margin', reason: 'insert UI terbaca saat kalimat: pembicara off-screen (voice-over); wajahnya terbaca di shot sebelum dan sesudah' }], anchor: 'tablet',
 		from: 'line:S02_A004+45',
 		framing: 'INSERT',
 		...tabletInsert,
@@ -103,8 +107,12 @@ export const SHOTS: ShotSpec[] = [
 	{
 		id: 'S02-10',
 		from: 'line:S02_R003-2',
-		framing: 'CLOSE',
-		...frameH(0.6, -1.7, -1.9, 1.0, 1.15, 2.0),
+		// front two-shot, tight: an OTS over seated Ayah loses standing Rexlox's face
+		framing: 'TWO-SHOT',
+		subject: ['REXLOX', 'AYAH'],
+		cam: [-2.4, 2.4, 3.8], // front-LEFT: Rexlox (right of Ayah, looking left) opens to the lens
+		look: [0.0, 1.7, -1.8],
+		fov: 30,
 		purpose: 'Rexlox menyarankan topi bebek',
 		action: 'Rexlox menjelaskan dengan satu gestur',
 		audio: 'S02_R003',
@@ -121,9 +129,12 @@ export const SHOTS: ShotSpec[] = [
 	{
 		id: 'S02-12',
 		from: 'line:S02_R004-2',
-		framing: 'CLOSE',
-		...frameH(0.6, -1.7, -1.9, 0.9, 1.25, 2.0),
-		...push(frameH(0.6, -1.7, -1.9, 0.9, 1.25, 2.0), 0.12),
+		framing: 'TWO-SHOT',
+		subject: ['REXLOX', 'AYAH'],
+		cam: [-2.4, 2.4, 3.8], // front-LEFT: Rexlox (right of Ayah, looking left) opens to the lens
+		look: [0.0, 1.7, -1.8],
+		cam2: [-2.2, 2.35, 3.3],
+		fov: 30,
 		purpose: 'Peringatan panik',
 		action: 'Rexlox meraih ke arah tablet',
 		audio: 'S02_R004',
@@ -166,10 +177,10 @@ export const SHOTS: ShotSpec[] = [
 		id: 'S02-16',
 		from: 'line:S02_A007-2',
 		framing: 'TWO-SHOT',
-		cam: [-0.2, 2.3, 4.6],
-		look: [-0.2, 1.6, -2.0],
+		cam: [-2.4, 2.4, 3.8], // front-LEFT: Rexlox (right of Ayah, looking left) opens to the lens
+		look: [0.0, 1.7, -1.8],
 		fov: 32,
-		cam2: [-0.2, 2.2, 3.6],
+		cam2: [-2.2, 2.35, 3.3],
 		purpose: 'Ayah meyakinkan; Rexlox tidak yakin',
 		action: 'Ayah menepuk dada; Rexlox menutup wajah',
 		audio: 'S02_A007',

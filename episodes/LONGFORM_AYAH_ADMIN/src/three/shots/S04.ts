@@ -1,18 +1,18 @@
-import { frameH, push, q34, wideOn, type ShotSpec } from '../shotTypes.ts';
+import { frameH, q34, wideOn, type ShotSpec } from '../shotTypes.ts';
 
 /**
  * S04 — TIDAK BOLEH LOMPAT. Chasm x 19–22. Rexlox at the edge (18.2, 0.6),
  * Ayah walks through the gate (admin) to (16.0, 0.0). Giant bridge x 19.3–37.3.
  * House far left at (-22, -3): porch chair ≈ (-24.6, 0.6), blue window ≈ (-18.9, 2.9, -0.5).
  */
-const rex = (side: 1 | -1, d = 3.1) => q34(18.2, 0.6, -1.4, side, d, 2.0, 1.8);
-const ayah = q34(16.0, 0.0, 1.35, 1, 3.4, 2.35, 2.1);
+const rex = (side: 1 | -1, d = 3.1) => q34(18.2, 0.6, -0.85, side, d, 2.0, 1.8); // V staging: Rexlox opened to the camera
+const ayah = q34(16.0, 0.0, 0.85, -1, 3.4, 2.35, 2.1); // V staging: Ayah opened to the camera
 
 export const SHOTS: ShotSpec[] = [
 	{
 		id: 'S04-01',
 		from: 0,
-		framing: 'LOW',
+		framing: 'INSERT', // a low detail of the feet (was LOW): an object/action insert, not a face shot
 		cam: [16.9, 0.45, 2.7],
 		look: [18.3, 0.35, 0.5],
 		fov: 34,
@@ -29,7 +29,7 @@ export const SHOTS: ShotSpec[] = [
 		action: 'Rexlox menatap kakinya',
 	},
 	{
-		id: 'S04-03',
+		id: 'S04-03', exceptions: [{ rule: 'speaker', reason: 'POV Rexlox: kamera = mata Rexlox, wajahnya sengaja tidak terlihat' }, { rule: 'margin', reason: 'POV Rexlox: kamera = mata Rexlox, wajahnya sengaja tidak terlihat' }],
 		from: 'line:S04_R001-2',
 		framing: 'POV',
 		cam: [16.4, 2.5, 1.9],
@@ -42,9 +42,12 @@ export const SHOTS: ShotSpec[] = [
 	},
 	{
 		id: 'S04-04',
+		exceptions: [{ rule: 'ui', from: 'line:S04_A001+30', to: 'line:S04_A001+50', reason: 'aksi: Ayah mengetik di panel samping yang dekat kamera; tepi bawah panel masuk pita caption sesaat' }, { rule: 'speaker', from: 'line:S04_A001-2', to: 'line:S04_A001+14', reason: 'transisi: Ayah baru tiba di sebelah Rexlox saat kalimatnya dimulai; rambut Rexlox lewat di depan wajahnya sesaat' }],
 		from: 'line:S04_A001-2',
 		framing: 'MEDIUM 3/4',
-		...ayah,
+		cam: [17.9, 2.3, 2.8], // between his front and Rexlox (who stays off the line): his face while he types on the side panel
+		look: [16.0, 2.1, 0.0],
+		fov: 30,
 		purpose: 'Ayah datang dengan solusi admin',
 		action: 'Ayah berjalan menembus jeruji (admin) dan mengetik panel',
 		audio: 'S04_A001',
@@ -53,17 +56,19 @@ export const SHOTS: ShotSpec[] = [
 		id: 'S04-05',
 		from: 'line:S04_R002-2',
 		framing: 'CLOSE',
-		...frameH(18.2, 0.6, -1.4, 0.55, 1.2, 2.0),
+		...frameH(18.2, 0.6, -0.85, 0.55, 1.2, 2.0),
 		purpose: 'Peringatan ukuran',
 		action: 'Rexlox mengangkat tangan menahan',
 		audio: 'S04_R002',
 	},
 	{
 		id: 'S04-06',
+		exceptions: [{ rule: 'speaker', from: 'line:S04_R003', to: 'line:S04_R003+14', reason: 'wide reveal: jembatan raksasa muncul saat Rexlox mulai berteriak; 14 frame pertama wajahnya tertutup jembatan/Sinta, lalu terbaca' }],
 		from: 'line:S04_R003-2',
 		framing: 'WIDE',
-		...wideOn(22, 2, 28, 5.2, 3.4, 42),
-		cam2: [22, 6.0, 27],
+		// centred a little left so the bridge's near corner does not hide Rexlox shouting at its foot
+		...wideOn(20, 2, 28, 5.2, 3.4, 42),
+		cam2: [20, 6.0, 27],
 		shake: 18,
 		purpose: 'Jembatan raksasa muncul, menghalangi arena',
 		action: 'Balok raksasa menyembur dari tanah; semua terdorong mundur',
@@ -84,13 +89,16 @@ export const SHOTS: ShotSpec[] = [
 		id: 'S04-08',
 		from: 'line:S04_R004-2',
 		framing: 'MEDIUM 3/4',
-		...rex(1),
+		subject: 'REXLOX',
+		cam: [16.3, 2.1, 4.0], // Rexlox's face side, Ayah not in the line (an OTS over Ayah pushed the face to the edge)
+		look: [17.4, 1.95, 0.85],
+		fov: 30,
 		purpose: 'Instruksi undo',
 		action: 'Rexlox menunjuk panel Ayah',
 		audio: 'S04_R004',
 	},
 	{
-		id: 'S04-09', anchor: 'panel',
+		id: 'S04-09', exceptions: [{ rule: 'speaker', reason: 'insert kontak: jari menekan UNDO (sisipan ≤ 1 dtk), suara Rexlox off-screen' }, { rule: 'margin', reason: 'insert kontak: jari menekan UNDO (sisipan ≤ 1 dtk), suara Rexlox off-screen' }], anchor: 'panel',
 		from: 'lineEnd:S04_R004-16',
 		framing: 'INSERT',
 		cam: [17.3, 2.3, 2.1],
@@ -139,7 +147,7 @@ export const SHOTS: ShotSpec[] = [
 		audio: 'S04_A004',
 	},
 	{
-		id: 'S04-14',
+		id: 'S04-14', exceptions: [{ rule: 'speaker', reason: 'insert set (teras/kursi/koran): suara Ayah off-screen' }, { rule: 'margin', reason: 'insert set (teras/kursi/koran): suara Ayah off-screen' }],
 		from: 'line:S04_A004+50',
 		framing: 'INSERT',
 		cam: [-23.9, 1.9, 4.6],
@@ -154,13 +162,16 @@ export const SHOTS: ShotSpec[] = [
 		id: 'S04-15',
 		from: 'line:S04_R006-2',
 		framing: 'CLOSE',
-		...frameH(18.2, 0.6, -1.4, 0.4, 1.15, 2.0),
+		subject: 'REXLOX',
+		cam: [16.5, 2.1, 3.7], // Rexlox's face side, Ayah not in the line
+		look: [17.4, 2.0, 0.85],
+		fov: 30,
 		purpose: 'Geli',
 		action: 'Rexlox tertawa kecil',
 		audio: 'S04_R006',
 	},
 	{
-		id: 'S04-16',
+		id: 'S04-16', exceptions: [{ rule: 'speaker', reason: 'insert set (jendela kamar): suara Ayah off-screen' }, { rule: 'margin', reason: 'insert set (jendela kamar): suara Ayah off-screen' }],
 		from: 'line:S04_A005-2',
 		framing: 'INSERT',
 		cam: [-18.3, 2.55, 3.6],
@@ -176,8 +187,11 @@ export const SHOTS: ShotSpec[] = [
 		id: 'S04-17',
 		from: 'line:S04_R007-2',
 		framing: 'CLOSE',
-		...frameH(18.2, 0.6, -1.4, 0.35, 1.05, 2.0),
-		...push(frameH(18.2, 0.6, -1.4, 0.35, 1.05, 2.0), 0.08),
+		subject: 'REXLOX',
+		cam: [16.5, 2.1, 3.7], // Rexlox's face side, Ayah off the line
+		look: [17.4, 2.0, 0.85],
+		cam2: [16.6, 2.1, 3.4],
+		fov: 30,
 		purpose: 'Terharu',
 		action: 'Rexlox menatap Ayah, pelan',
 		audio: 'S04_R007',

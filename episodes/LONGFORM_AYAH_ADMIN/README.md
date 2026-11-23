@@ -69,7 +69,8 @@ npm run render
 | Perintah | Isi |
 |---|---|
 | `npm run validate` | Cek non-render: sinkron master, timeline vs referensi, SHA-256 103 MP3, urutan scene → turn, SRT global, 4K/30 fps, composition, 10 adegan 3D di Film.tsx, cue musik/SFX, character lock, 3D deterministik (tanpa Math.random/Date.now/useFrame), tanpa model eksternal/path absolut/kredensial, shot list manual (semua ref valid, tanpa autoShots), `tsc` |
-| `npm run shotlist` | Tulis ulang `docs/SHOTLIST.md` dari data kamera |
+| `npm run check:framing` | Pemeriksaan numerik setiap frame (framing, occlusion, OTS, kontak, state UI, kontras, kaki) dengan kamera final; tulis `docs/FRAMING_REPORT.md` (±10 menit, tanpa render) |
+| `npm run shotlist` | Tulis ulang `docs/SHOTLIST.md` dari data kamera + catatan per shot (pandangan, kontak, NPC, UI, alasan cut, kamera final dari laporan) |
 | `npm run timeline` | Bangun ulang production timeline + SRT global dari `reference/package/timing.json` + `src/data/pacing.json` |
 | `npm run render:test -- <opening\|chase\|climax\|ending>` | Cuplikan uji setengah ukuran |
 | `npm run render` | Film penuh 4K |

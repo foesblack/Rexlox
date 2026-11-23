@@ -6,7 +6,6 @@ import { q34, wideOn, type ShotSpec } from '../shotTypes.ts';
  * blue window ≈ (−18.9, 2.9, −0.5). Ayah ends below the blue window (−19.9, 2.4),
  * Rexlox at his left (−20.9, 2.6), both facing the house; reverse shots from the porch side.
  */
-const rexRev = q34(-21.6, 3.2, -2.1, -1, 3.2, 1.95, 1.8);
 const ayahRev = { cam: [-19.7, 2.25, 0.4] as [number, number, number], look: [-19.9, 2.2, 2.4] as [number, number, number], fov: 30 };
 
 export const SHOTS: ShotSpec[] = [
@@ -45,7 +44,7 @@ export const SHOTS: ShotSpec[] = [
 		transition: 'time cut',
 	},
 	{
-		id: 'S07-05',
+		id: 'S07-05', exceptions: [{ rule: 'speaker', from: 'line:S07_A001', to: 'line:S07_A001+12', reason: 'aksi: Ayah dan Rexlox tiba di rumah dan masih membelakangi kamera saat kalimat Ayah dimulai (wide kedatangan, 12 frame)' }],
 		from: 'line:S07_A001-2',
 		framing: 'WIDE',
 		...wideOn(-21.5, 1.5, 15, 3.0, 2.2, 38),
@@ -54,7 +53,7 @@ export const SHOTS: ShotSpec[] = [
 		audio: 'S07_A001 (musik emosional masuk pelan)',
 	},
 	{
-		id: 'S07-06',
+		id: 'S07-06', exceptions: [{ rule: 'speaker', reason: 'insert koran: suara Ayah off-screen' }, { rule: 'margin', reason: 'insert koran: suara Ayah off-screen' }],
 		from: 'line:S07_A001+40',
 		framing: 'INSERT',
 		cam: [-23.9, 1.75, 2.8],
@@ -65,10 +64,10 @@ export const SHOTS: ShotSpec[] = [
 		action: 'Tangan Ayah menyentuh koran',
 		prop: 'koran, kursi',
 	},
-	{ id: 'S07-07', from: 'line:S07_R001-2', framing: 'MEDIUM 3/4', ...rexRev, purpose: 'Rexlox lembut menjelaskan', action: 'Rexlox menatap Ayah', audio: 'S07_R001' },
-	{ id: 'S07-08', from: 'line:S07_A002-2', framing: 'MEDIUM 3/4', ...q34(-20.6, 2.5, Math.PI - 0.3, 1, 3.4, 2.25, 2.1), purpose: 'Ayah berjalan ke jendela kamar', action: 'Ayah berhenti di bawah jendela biru', audio: 'S07_A002' },
+	{ id: 'S07-07', from: 'line:S07_R001-2', framing: 'MEDIUM 3/4', subject: 'REXLOX', cam: [-25.4, 2.1, 2.6], look: [-21.6, 1.9, 3.2], fov: 30, /* left of Ayah's porch chair: Rexlox's face side, clear of Ayah */ purpose: 'Rexlox lembut menjelaskan', action: 'Rexlox menatap Ayah', audio: 'S07_R001' },
+	{ id: 'S07-08', exceptions: [{ rule: 'speaker', from: 'line:S07_A002', to: 'line:S07_A002+3', reason: 'transisi: Ayah berdiri dari kursi teras tepat saat kalimatnya dimulai (3 frame)' }], from: 'line:S07_A002-2', framing: 'MEDIUM 3/4', ...q34(-20.6, 2.5, Math.PI - 0.3, 1, 3.4, 2.25, 2.1), purpose: 'Ayah berjalan ke jendela kamar', action: 'Ayah berhenti di bawah jendela biru', audio: 'S07_A002' },
 	{
-		id: 'S07-09',
+		id: 'S07-09', exceptions: [{ rule: 'speaker', reason: 'insert jendela (dolly): suara Ayah off-screen' }, { rule: 'margin', reason: 'insert jendela (dolly): suara Ayah off-screen' }],
 		from: 'line:S07_A002+40',
 		framing: 'INSERT',
 		cam: [-18.6, 2.5, 3.2],
@@ -79,18 +78,19 @@ export const SHOTS: ShotSpec[] = [
 		action: 'Jendela biru kamar Rexlox',
 		prop: 'jendela biru',
 	},
-	{ id: 'S07-10', from: 'line:S07_R002-2', framing: 'CLOSE', cam: [-21.2, 2.0, 0.9], look: [-20.9, 1.95, 2.6], fov: 30, purpose: 'Rexlox melihat juga', action: 'Rexlox tersenyum ke jendela', audio: 'S07_R002' },
-	{ id: 'S07-11', from: 'line:S07_A003-2', framing: 'MEDIUM 3/4', ...ayahRev, purpose: 'Godaan menunggu besok', action: 'Ayah menimbang, menatap rumah', audio: 'S07_A003' },
-	{ id: 'S07-12', from: 'line:S07_R003-2', framing: 'MEDIUM 3/4', cam: [-21.7, 2.0, 0.6], look: [-20.9, 1.9, 2.6], fov: 32, purpose: 'Rexlox mengingatkan teman-temannya', action: 'Rexlox menunjuk ke arah arena', audio: 'S07_R003' },
-	{ id: 'S07-13', from: 'line:S07_A004-2', framing: 'CLOSE', ...ayahRev, cam2: [-19.75, 2.25, 0.8], purpose: 'Ayah menyadari', action: 'Ayah menunduk', audio: 'S07_A004', hold: true },
+	{ id: 'S07-10', from: 'line:S07_R002-2', framing: 'TWO-SHOT', subject: ['AYAH', 'REXLOX'], cam: [-20.6, 2.3, 0.3], look: [-20.6, 1.9, 2.6], fov: 44, /* close pair facing each other: a front two-shot from the house side shows both faces (singles always looked across the other head) */ purpose: 'Rexlox melihat juga', action: 'Rexlox tersenyum ke jendela', audio: 'S07_R002' },
+	{ id: 'S07-11', from: 'line:S07_A003-2', framing: 'TWO-SHOT', subject: ['AYAH', 'REXLOX'], cam: [-20.6, 2.3, 0.3], look: [-20.6, 1.9, 2.6], fov: 44, /* close pair facing each other: a front two-shot from the house side shows both faces (singles always looked across the other head) */ purpose: 'Godaan menunggu besok', action: 'Ayah menimbang, menatap rumah', audio: 'S07_A003' },
+	{ id: 'S07-12', from: 'line:S07_R003-2', framing: 'TWO-SHOT', subject: ['AYAH', 'REXLOX'], cam: [-20.6, 2.3, 0.3], look: [-20.6, 1.9, 2.6], fov: 44, /* close pair facing each other: a front two-shot from the house side shows both faces (singles always looked across the other head) */ purpose: 'Rexlox mengingatkan teman-temannya', action: 'Rexlox menunjuk ke arah arena', audio: 'S07_R003' },
+	{ id: 'S07-13', from: 'line:S07_A004-2', framing: 'TWO-SHOT', subject: ['AYAH', 'REXLOX'], cam: [-20.6, 2.3, 0.3], look: [-20.6, 1.9, 2.6], fov: 44, /* close pair facing each other: a front two-shot from the house side shows both faces (singles always looked across the other head) */ cam2: [-20.6, 2.25, 0.45], purpose: 'Ayah menyadari', action: 'Ayah menunduk', audio: 'S07_A004', hold: true },
 	{
-		id: 'S07-14',
+		id: 'S07-14', exceptions: [{ rule: 'speaker', from: 'line:S07_R004+10', to: 'line:S07_R004+16', reason: 'transisi: kepala Rexlox berbalik ke Ayah (6 frame)' }],
 		from: 'line:S07_R004-2',
 		framing: 'TWO-SHOT',
-		cam: [-20.4, 2.5, 7.0],
-		look: [-20.2, 2.1, 0],
-		fov: 32,
-		cam2: [-20.4, 2.4, 6.2],
+		// from the house side like every house-scene shot: they face the house (eyelines cheat toward −Z)
+		cam: [-20.3, 2.4, 0.4],
+		look: [-20.4, 2.2, 2.8], // a little more headroom for both heads
+		fov: 48,
+		cam2: [-20.3, 2.35, 0.55],
 		purpose: 'Kontak bahu',
 		action: 'Rexlox menaruh tangan di bahu Ayah; rumah di depan mereka',
 		audio: 'S07_R004',

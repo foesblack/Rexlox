@@ -18,6 +18,7 @@
     "all": "npm install && npm run render",
     "music": "node scripts/make-music.mjs",
     "shotlist": "node --no-warnings scripts/shotlist.mjs",
+    "check:framing": "node scripts/check-framing.mjs",
     "render:chunks": "npm run validate && node scripts/render-chunks.mjs"
   },
   "dependencies": {
