@@ -30,13 +30,14 @@ Uji OTS: tolak kepala/rambut Rexlox menutup Ayah = **lulus**, terima bahu bersih
 | Shot | Aturan | Frame | Alasan |
 |---|---|---|---|
 | S01-02 | speaker | 24–50 | pre-lap: “Yah!” Rexlox mulai di atas insert sebab-akibat; wajahnya tampil di shot berikut (cut @50) |
+| S01-04 | ui-label | 94–138 | wide geografi: hanya menunjukkan bahwa Ayah menekan panel; STATUS /homework dibaca di S01-05 (≥ 24 px) |
 
 **Kontak:**
 
 | Kontak | Frame | Jarak | Hasil |
 |---|---|---|---|
 | seragam | 22 | 0.000 | lulus |
-| homework | 182 | 0.000 | lulus |
+| homework | 126 | 0.003 | lulus |
 | timer | 398 | 0.001 | lulus |
 
 **State UI:**
@@ -44,16 +45,14 @@ Uji OTS: tolak kepala/rambut Rexlox menutup Ayah = **lulus**, terima bahu bersih
 | Frame | State | Kontak | Selisih | Hasil |
 |---|---|---|---|---|
 | 22 | /seragam semua: STATUS NONAKTIF → AKTIF | seragam | 0 | lulus |
-| 182 | /homework: STATUS NONAKTIF → AKTIF | homework | 0 | lulus |
+| 126 | /homework: STATUS NONAKTIF → AKTIF | homework | 0 | lulus |
 | 398 | /timer 24 jam: STATUS BERJALAN | timer | 0 | lulus |
 
-**Ukuran label panel (px @1080p, terbesar per shot UI; min 24):** S01-01 32.4, S01-02 75.4, S01-03 93.5, S01-05 30, S01-07 36.
+**Ukuran label panel (px @1080p, terbesar per shot UI; min 24):** S01-01 32.4, S01-02 75.4, S01-04 5.5, S01-05 29.6, S01-07 38.
 
 **Shot panel admin** (sudut kamera ke normal panel terbesar, label terkecil px @1080p, porsi tombol/status tertutup terbesar, jarak kamera–panel terkecil): S01-01 34.9° · 32.4 px · 0 % · 4.13; S01-02 0.3° · 71.8 px · 0 % · 1.88.
 
-**Rencana kamera director:** 7 shot karakter; 5 memakai alternatif (S01-04: kamera tertulis; S01-05: medium bersih (ganti OTS) geser -11°; S01-06: naik 0.4; S01-08: geser -11°; S01-09: kamera tertulis); tidak bersih: —.
-
-**Tumpang-tindih geometri (info, bukan gagal):** SINTA.armL × DANI.armR (29 frame, mulai 567); SINTA.torso × DANI.armR (25 frame, mulai 595); SINTA.armL × DANI.head (23 frame, mulai 597); SINTA.head × DANI.armR (20 frame, mulai 600); SINTA.armL × DANI.torso (20 frame, mulai 600); SINTA.legL × DANI.legR (19 frame, mulai 601); SINTA.torso × DANI.legR (16 frame, mulai 603); SINTA.legL × DANI.torso (15 frame, mulai 605); SINTA.hair × DANI.hair (14 frame, mulai 606); SINTA.hair × DANI.head (13 frame, mulai 607); SINTA.torso × DANI.torso (13 frame, mulai 607); BUDI.torso × DANI.armR (12 frame, mulai 541) … (+25).
+**Rencana kamera director:** 7 shot karakter; 7 memakai alternatif (S01-03: tinggi lebar; S01-04: tertulis geser -14°; S01-05: medium bersih (ganti OTS) naik 0.4; S01-06: tinggi lebar +17°; S01-07: geser +22°; S01-08: lebar ×1.3; S01-09: kamera tertulis); tidak bersih: —.
 
 ## S02
 

@@ -153,6 +153,22 @@ export type FrameInput = {
 	otsShoulder?: string | null;
 	/** Rules switched off for this frame (explicit, written exceptions). */
 	except?: string[];
+	/**
+	 * Characters whose HAIR TOP must stay in frame (≥ 2 %) whenever their eyes are on screen
+	 * (scene opt-in; S01 revision — the head box alone let hair be cut off at the top).
+	 */
+	headroom?: string[];
+	/** Max share of the frame that OTHER characters (not the main cast listed in `headroom`) nearer than the speaker may fill (scene opt-in). */
+	crowd?: number;
+};
+
+/** Coarse screen share of a set of boxes (48 × 27 samples) — cheap enough for camera planning. */
+const coarseArea = (cam: THREE.PerspectiveCamera, boxes: OBB[]) => {
+	const polys = boxes.map((b) => hull(cam, b)).filter((p): p is [number, number][] => !!p);
+	if (!polys.length) return 0;
+	let n = 0;
+	for (let j = 0; j < 27; j++) for (let i = 0; i < 48; i++) if (polys.some((p) => inPoly(p, (i + 0.5) / 48, (j + 0.5) / 27))) n++;
+	return n / (48 * 27);
 };
 
 export const kinOfCast = (cast: Record<string, CastFrame>, specs: Record<string, CharacterSpec>) => {
@@ -238,6 +254,29 @@ export const evaluateFrame = (fi: FrameInput): { v: Violation[]; score: number }
 			const m = Math.min(x0 - RULES.faceMarginX, 1 - RULES.faceMarginX - x1, y0 - RULES.faceMarginTop);
 			if (m < 0) v.push({ rule: 'face-margin', value: Math.min(x0, 1 - x1, y0), who: sp, detail: `x ${x0.toFixed(3)}–${x1.toFixed(3)}, top ${y0.toFixed(3)}` });
 			score += Math.max(0, -m) * 20;
+		}
+	}
+
+	// 2b. Headroom with hair (opt-in): a framed face never has its hair cut by the top edge.
+	for (const who of fi.headroom ?? []) {
+		const k = fi.kin[who];
+		if (!k || ex.has('margin')) continue;
+		const eyes = [project(cam, k.eyeR), project(cam, k.eyeL)];
+		if (!eyes.some((q) => q.inFront && q.x > 0 && q.x < 1 && q.y > 0 && q.y < 1)) continue;
+		const top = project(cam, k.headTop);
+		if (top.inFront && top.y < 0.02) {
+			v.push({ rule: 'head-cut-top', value: top.y, who });
+			score += (0.02 - top.y) * 25;
+		}
+	}
+	// 2c. Foreground crowd (opt-in): others between the camera and the speaker filling the frame.
+	if (fi.crowd !== undefined && sp && !ex.has('speaker')) {
+		const ds = cp.distanceTo(fi.kin[sp].mouth);
+		const near = Object.entries(fi.kin).filter(([k, kn]) => k !== sp && !(fi.headroom ?? []).includes(k) && kn.parts.some((b) => cp.distanceTo(b.c) < ds - 0.3)).flatMap(([, kn]) => kn.parts.filter((b) => cp.distanceTo(b.c) < ds - 0.3));
+		const a = near.length ? coarseArea(cam, near) : 0;
+		if (a > fi.crowd) {
+			v.push({ rule: 'foreground-crowd', value: a, who: sp });
+			score += (a - fi.crowd) * 12;
 		}
 	}
 

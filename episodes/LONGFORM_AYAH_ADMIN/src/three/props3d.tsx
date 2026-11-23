@@ -71,7 +71,7 @@ export const signTexture = (lines: string[], opts: { w?: number; h?: number; bg?
 	return t;
 };
 
-const Sign = ({ lines, w, h, pos, rot = [0, 0, 0], bg, fg, border }: { lines: string[]; w: number; h: number; pos: Vec3; rot?: Vec3; bg?: string; fg?: string; border?: string }) => {
+export const Sign = ({ lines, w, h, pos, rot = [0, 0, 0], bg, fg, border }: { lines: string[]; w: number; h: number; pos: Vec3; rot?: Vec3; bg?: string; fg?: string; border?: string }) => {
 	const tex = signTexture(lines, { w: 1024, h: Math.round((1024 * h) / w), bg, fg, border });
 	return (
 		<group position={pos} rotation={rot}>
@@ -399,10 +399,36 @@ export const School3D = ({ pos, bell, banner }: { pos: Vec3; bell: number; banne
 	<group position={pos}>
 		<mesh castShadow receiveShadow geometry={rbox(12, 5.5, 5, 0.06)} material={mat('#F6E3C0', 0.85)} position={[0, 2.75, 0]} />
 		<mesh castShadow geometry={roofGeo(8.6, 2.4)} material={mat('#D7343F', 0.8)} position={[0, 6.7, 0]} rotation={[0, Math.PI / 4, 0]} scale={[1, 1, 0.42]} />
+		{/* windows with depth: frame proud of the wall, glass set back, a sill that catches light */}
 		{[-4.2, -2, 2, 4.2].map((x) => (
-			<mesh key={x} geometry={rbox(1.4, 1.3, 0.1, 0.02)} material={mat('#BFE6F7', 0.3)} position={[x, 3.2, 2.52]} />
+			<group key={x} position={[x, 3.2, 2.5]}>
+				<mesh geometry={rbox(1.4, 1.3, 0.06, 0.02)} material={mat('#7FA8C8', 0.25)} position={[0, 0, -0.02]} />
+				<mesh castShadow geometry={rbox(1.62, 0.12, 0.16, 0.02)} material={mat('#FFFFFF', 0.6)} position={[0, 0.71, 0.06]} />
+				<mesh castShadow geometry={rbox(1.75, 0.14, 0.3, 0.02)} material={mat('#FFFFFF', 0.6)} position={[0, -0.72, 0.12]} />
+				{[-0.75, 0.75].map((jx) => (
+					<mesh key={jx} castShadow geometry={rbox(0.12, 1.42, 0.16, 0.02)} material={mat('#FFFFFF', 0.6)} position={[jx, 0, 0.06]} />
+				))}
+				<mesh geometry={rbox(0.07, 1.3, 0.08, 0.01)} material={mat('#FFFFFF', 0.6)} position={[0, 0, 0.03]} />
+			</group>
 		))}
-		<mesh geometry={rbox(1.6, 2.6, 0.12, 0.02)} material={mat('#8A5A3A')} position={[0, 1.3, 2.53]} />
+		{/* entrance: double door inside a deep frame that stands out of the wall, canopy, two steps */}
+		<group position={[0, 0, 2.5]}>
+			<mesh geometry={rbox(1.9, 2.75, 0.05, 0.01)} material={mat('#3A2A20', 0.9)} position={[0, 1.42, 0.03]} />
+			{[-0.46, 0.46].map((dx) => (
+				<group key={dx} position={[dx, 1.36, 0.08]}>
+					<mesh geometry={rbox(0.86, 2.6, 0.08, 0.02)} material={mat('#8A5A3A', 0.8)} />
+					<mesh geometry={rbox(0.5, 0.7, 0.02, 0.01)} material={mat('#BFE6F7', 0.3)} position={[0, 0.6, 0.05]} />
+					<mesh geometry={rbox(0.08, 0.3, 0.08, 0.02)} material={mat('#E9C46A', 0.4)} position={[-dx * 0.75, -0.1, 0.07]} />
+				</group>
+			))}
+			{[-1.08, 1.08].map((jx) => (
+				<mesh key={jx} castShadow receiveShadow geometry={rbox(0.26, 3.0, 0.5, 0.03)} material={mat('#FFFFFF', 0.6)} position={[jx, 1.5, 0.22]} />
+			))}
+			<mesh castShadow receiveShadow geometry={rbox(2.6, 0.3, 0.5, 0.03)} material={mat('#FFFFFF', 0.6)} position={[0, 3.12, 0.22]} />
+			<mesh castShadow receiveShadow geometry={rbox(3.2, 0.16, 1.3, 0.03)} material={mat('#D7343F', 0.8)} position={[0, 3.45, 0.75]} />
+			<mesh castShadow receiveShadow geometry={rbox(3.2, 0.16, 1.1, 0.02)} material={mat('#CFC6B8', 0.9)} position={[0, 0.08, 0.62]} />
+			<mesh castShadow receiveShadow geometry={rbox(2.6, 0.16, 0.6, 0.02)} material={mat('#DCD4C7', 0.9)} position={[0, 0.2, 0.36]} />
+		</group>
 		<group position={[4.5, 0, -0.5]}>
 			<mesh castShadow receiveShadow geometry={rbox(2.2, 9, 2.2, 0.05)} material={mat('#F6E3C0', 0.85)} position={[0, 4.5, 0]} />
 			<mesh castShadow geometry={roofGeo(1.8, 1.6)} material={mat('#D7343F')} position={[0, 9.8, 0]} rotation={[0, Math.PI / 4, 0]} />

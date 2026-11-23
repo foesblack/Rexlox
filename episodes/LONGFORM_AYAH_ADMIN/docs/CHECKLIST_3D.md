@@ -67,3 +67,19 @@ Hasil per shot tercatat di `FRAMING_REPORT.md` (baris "Shot panel admin").
 - tidak ada lengan yang tembus;
 - teks tajam;
 - tombol masuk tepat saat status berganti.
+
+### Acting dan framing (opt-in per adegan, aktif di S01)
+
+- `headroom`: ujung rambut tokoh yang dibingkai tidak boleh terpotong tepi atas (≥ 2 %) selama matanya ada di layar. Aturan ini juga dipakai director saat memilih kamera.
+- `crowd`: NPC yang berada di antara kamera dan pembicara tidak boleh mengisi lebih dari 12 % bingkai.
+- `checks.acting.listeners`:
+  - `mouth-without-speech`: mulut terbuka hanya di dalam kalimat tokoh itu sendiri (±2 frame);
+  - `listener-not-looking`: pendengar yang target pandangannya pembicara benar-benar menghadap pembicara, dengan sisa sudut setelah mata ≤ 25°. Ada jeda 12 frame setelah pandangan berpindah.
+- Interpenetrasi S01 harus 0, termasuk NPC dengan NPC dan tubuh dengan properti baru.
+
+**Cek mata pada cuplikan** (belum dilakukan, butuh render):
+- perubahan wajah terlihat bertahap (mata → alis → mulut), tidak seperti ganti stiker;
+- mulut diam saat tidak bicara;
+- bayangan kontak terlihat di bawah kaki dan properti;
+- pintu sekolah punya kedalaman;
+- jalan batu menuju pintu terbaca di wide shot.

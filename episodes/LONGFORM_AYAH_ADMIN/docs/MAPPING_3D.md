@@ -83,3 +83,44 @@ Pemeriksaan visual identitas dari sudut tiga perempat, samping dan belakang **be
   - S01-01 medium 3/4 di antara normal panel dan arah depan Ayah. Jaraknya dicari supaya kepala dan keempat sudut panel masuk margin.
   - S01-02 insert tepat di normal panel (≈ 0°), push 2,0 → 1,9, panel sedikit tinggi agar pita caption bebas.
 - **Waktu**: tekan pindah dari @12 ke @22, supaya urutan lihat → dekati → tekan → status muat di dua shot. Dialog dan audio tidak berubah. "Yah!" (R001 @24) pre-lap di atas insert dengan pengecualian tertulis.
+
+## Revisi acting dan lingkungan S01 (23 Nov 2026)
+
+**Wajah berlapis** (`src/three/faceAct.ts`, `Member3D.face` / `layered`):
+- Mata, alis, dan mulut diam punya kunci masing-masing. Mata berubah dulu, alis menyusul 2 frame, mulut 4 frame, masing-masing selama 8 frame dengan easing.
+- Kedip hanya muncul di kunci yang memintanya (`blink: true`) dan pada kedip idle. Tidak ada lagi pergantian seluruh wajah serentak di balik kedip.
+- Semua bentuk diambil dari geometri wajah master (posisi mata, lebar alis, kurva mulut). Desain karakter tidak berubah.
+- Mulut bicara tetap hanya dibuka oleh audio (`mouthOpenAt`).
+- Kelopak atas ikut turun saat menatap ke bawah.
+- Senyum lebar bermulut terbuka milik Ayah (Senang master) tidak dipakai di S01.
+- Rexlox memakai `layered: true`: ekspresinya tetap mengikuti tag naskah, tetapi berubah bertahap per kanal.
+
+**Klip gerak baru** (`motion.ts`):
+- `firmBeat`: satu ketukan tangan tegas, lalu settle.
+- `reactBeat`: jeda reaksi, kepala miring dan dagu naik.
+- `pleasedNod`: tangan di pinggang dan dua anggukan pelan.
+
+**Waktu**: `/homework` ditekan @126, sebelum A001 (@140). Ayah sudah menghadap Rexlox saat mengucapkan aturannya. `/timer` tetap @398 sebagai satu-satunya gestur A002.
+
+**Eyeline**:
+- Rexlox yaw −1,25 (36° dari Ayah, condong ke kamera).
+- Ayah menghadap Rexlox dengan cheat 14° saat bicara.
+
+**Lingkungan** (`SchoolGrounds3D`, hanya S01):
+- jalan batu dari lapangan lewat gerbang pagar ke pintu sekolah, dengan sambungan per meter dan kerb di kedua sisi;
+- kerb di tepi lapangan;
+- tiang bendera, papan PENGUMUMAN "PR DULU, BARU MAIN", bangku, dan rak sepeda;
+- pohon besar membingkai sisi sekolah, pohon kecil makin jauh ke belakang;
+- panel admin berdiri di tiang ramping dengan alas (tidak melayang).
+
+**Perubahan bersama semua adegan**:
+- `School3D`: pintu ganda dengan kusen tebal yang menonjol dari dinding, kanopi, dua anak tangga, serta jendela berbingkai dan berambang.
+- Pagar mendapat gerbang di x −7,6…−4,4.
+
+**Cahaya** `arenaKey` (S01):
+- satu matahari utama yang lebih rendah dan lebih frontal;
+- cahaya langit dikurangi dari 0,65 ke 0,42, fill 0,36, rim 1,4;
+- kabut dimulai di 30 agar latar lebih terang dan terpisah;
+- bayangan kontak lembut di bawah kaki setiap karakter dan di bawah properti.
+
+Tidak memakai bloom, blur, atau tekstur ramai.

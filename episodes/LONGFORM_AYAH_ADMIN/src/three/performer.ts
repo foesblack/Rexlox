@@ -1,6 +1,7 @@
+import { blinkEye, expressionChannels, faceAt, resolveAct, type FaceActOut, type FaceChannels, type FaceKey } from './faceAct';
 import { Easing } from 'remotion';
 import { listenFace, speakPose } from '../acting';
-import { expressionChange, withBlink, type CharacterSpec, type Expression, type FaceState } from '../master';
+import { expressionChange, staticFace, withBlink, type CharacterSpec, type Expression, type FaceState } from '../master';
 import { mouthOpenAt, wordAccentAt, type Dialogue } from '../engine';
 import { bodyOf, NEUTRAL, type FaceInput, type Pose3D } from './Rig3D';
 import * as M from './motion';
@@ -39,6 +40,13 @@ export type Member3D = {
 	look?: [number, LookTarget][];
 	/** [frame, expression | 'auto']. */
 	expr?: [number, Expression | 'auto'][];
+	/**
+	 * Directed, layered face (faceAct.ts): eyes / brows / silent mouth keyed separately and
+	 * staggered. When set it replaces `expr` and the automatic per-line expressions.
+	 */
+	face?: FaceKey[];
+	/** Keep the expression keys (manual + per line) but play them through the staggered channels. */
+	layered?: boolean;
 	/** Speaks with auto gestures (main cast). */
 	talk?: boolean;
 	/** Turn the body partly toward whoever speaks (when not moving). Default true. */
@@ -442,7 +450,16 @@ export const evaluateCast = (members: Member3D[], lines: Line[], f: number, scen
 		for (let k = 0; k < effective.length; k++) if (effective[k][0] <= f) ci = k;
 		const cur = effective[ci];
 		const prev = effective[Math.max(0, ci - 1)];
-		let state: FaceState = expressionChange({ frame: f, at: cur[0], from: prev[1], to: cur[1], durationInFrames: 8, blink: prev[1] !== cur[1] });
+		let state: FaceState = m.face ? staticFace('senang') : expressionChange({ frame: f, at: cur[0], from: prev[1], to: cur[1], durationInFrames: 8, blink: prev[1] !== cur[1] && !m.layered });
+		// Layered face: directed keys, or the expression keys played channel by channel.
+		let act: FaceActOut | undefined;
+		if (m.face || m.layered) {
+			const keys: [number, FaceChannels][] = m.face ? m.face.map(([k, a]) => [k, resolveAct(a, m.spec)]) : effective.map(([k, e]) => [k, expressionChannels(e, m.spec)]);
+			keys.sort((a, b) => a[0] - b[0]);
+			act = faceAt(keys, f, m.spec);
+			// a blink only where a directed key asks for one (a thought / decision beat)
+			if (m.face) for (const [k, a] of m.face) if (a.blink && f >= k && f < k + 6) state = withBlink(state, Math.sin((Math.PI * (f - k)) / 6));
+		}
 		// Deterministic idle blinks.
 		let tb = 30 + Math.floor(hash(seed, 1) * 60);
 		let i = 0;
@@ -460,10 +477,15 @@ export const evaluateCast = (members: Member3D[], lines: Line[], f: number, scen
 			if (Math.abs(pose.legRFwd) < th) pose.legRFwd = (pose.legRFwd > 0.001 ? 1 : -1) * th;
 		} else if (g !== 'crawl' && sp >= 0.004 && pose.hipY < -0.03 && pose.hipY > -0.2) pose.hipY = -0.03; // walking: the gait owns the legs, no dip into the floor
 
+		if (act) {
+			// The upper lid follows a downward gaze (looking at the panel, the book, the floor).
+			const e = act.eye;
+			act = { ...act, eye: blinkEye({ ...e, upperLid: Math.max(e.upperLid, 0.22 * clamp(lookY, 0, 1)) }, state.blink) };
+		}
 		const vis = m.visible ? m.visible(f) : 1;
 		out[m.who] = {
 			pose,
-			face: { state, mouth: mouthOpenAt(m.who, f + sceneStart), lookX, lookY, brow: wordAccentAt(m.who, f + sceneStart) },
+			face: { state, mouth: mouthOpenAt(m.who, f + sceneStart), lookX, lookY, brow: wordAccentAt(m.who, f + sceneStart), act },
 			visible: vis,
 			head: base[m.who].head,
 		};

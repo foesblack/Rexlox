@@ -103,7 +103,7 @@ const ScreenInsert = ({ content, k }: { content: InsertContent; k: number }) => 
 	);
 };
 
-export type LightPreset = 'arena' | 'home' | 'homeEvening' | 'emergency';
+export type LightPreset = 'arena' | 'arenaKey' | 'home' | 'homeEvening' | 'emergency';
 
 /**
  * Lighting (revision 22 Nov 2026, after the flat first render): a warm, lower
@@ -111,9 +111,40 @@ export type LightPreset = 'arena' | 'home' | 'homeEvening' | 'emergency';
  * is much weaker so forms read as 3D; a soft cool fill from the camera side
  * keeps faces readable; a rim light separates characters from the background.
  */
+/** Soft contact shadow (radial gradient on the ground): grounds feet and props where the shadow map is too soft. */
+let blobTex: THREE.CanvasTexture | null = null;
+const blob = () => {
+	if (blobTex) return blobTex;
+	const c = document.createElement('canvas');
+	c.width = c.height = 128;
+	const g = c.getContext('2d')!;
+	const r = g.createRadialGradient(64, 64, 4, 64, 64, 62);
+	r.addColorStop(0, 'rgba(20,24,40,1)');
+	r.addColorStop(0.55, 'rgba(20,24,40,0.55)');
+	r.addColorStop(1, 'rgba(20,24,40,0)');
+	g.fillStyle = r;
+	g.fillRect(0, 0, 128, 128);
+	blobTex = new THREE.CanvasTexture(c);
+	return blobTex;
+};
+export const ContactShadow = ({ pos, yaw = 0, w, d, opacity = 0.4 }: { pos: Vec3; yaw?: number; w: number; d: number; opacity?: number }) =>
+	opacity <= 0.01 ? null : (
+		<mesh position={pos} rotation={[-Math.PI / 2, 0, yaw]} renderOrder={1} userData={{ noCollide: true }}>
+			<planeGeometry args={[w, d]} />
+			<meshBasicMaterial map={blob()} transparent opacity={opacity} depthWrite={false} toneMapped={false} />
+		</mesh>
+	);
+
 const Lights = ({ preset, focus, camPos }: { preset: LightPreset; focus: Vec3; camPos: Vec3 }) => {
 	const home = preset.startsWith('home');
-	const sun: Vec3 = home ? [-5, 7, 6] : [-18, 15, 13];
+	/**
+	 * 'arenaKey' (S01 revision): ONE clear sun does the modelling — lower and a bit more frontal
+	 * so faces get a lit side and a shade side and every foot / prop drops a readable shadow; the
+	 * sky fill is cut back (it flattened everything), the rim is stronger so characters separate
+	 * from the lighter, hazier background.
+	 */
+	const crisp = preset === 'arenaKey';
+	const sun: Vec3 = home ? [-5, 7, 6] : crisp ? [-15, 12, 15] : [-18, 15, 13];
 	const key = preset === 'homeEvening' ? '#FFC58A' : home ? '#FFE9CC' : '#FFE7C2';
 	const sky = home ? '#FFF1DE' : '#A9D8FF';
 	const groundC = home ? '#B98A5E' : '#6FB85C';
@@ -123,12 +154,12 @@ const Lights = ({ preset, focus, camPos }: { preset: LightPreset; focus: Vec3; c
 	const fz = focus[2] + (camPos[2] - focus[2]) * 0.6;
 	return (
 		<>
-			<hemisphereLight args={[sky, groundC, home ? 0.6 : 0.65]} />
-			<ambientLight intensity={0.06} />
+			<hemisphereLight args={[sky, groundC, home ? 0.6 : crisp ? 0.42 : 0.65]} />
+			<ambientLight intensity={crisp ? 0.04 : 0.06} />
 			<primitive object={tgt} />
 			<directionalLight
 				position={[focus[0] + sun[0], sun[1], focus[2] + sun[2]]}
-				intensity={preset === 'emergency' ? 2.4 : home ? 2.7 : 3.1}
+				intensity={preset === 'emergency' ? 2.4 : home ? 2.7 : crisp ? 3.6 : 3.1}
 				color={key}
 				castShadow
 				target={tgt}
@@ -145,9 +176,9 @@ const Lights = ({ preset, focus, camPos }: { preset: LightPreset; focus: Vec3; c
 				shadow-camera-far={90}
 			/>
 			{/* soft fill from the camera side (faces never go muddy) */}
-			<directionalLight position={[fx, focus[1] + 2.5, fz]} intensity={home ? 0.55 : 0.5} color="#DCEBFF" target={tgt} />
+			<directionalLight position={[fx, focus[1] + 2.5, fz]} intensity={home ? 0.55 : crisp ? 0.36 : 0.5} color="#DCEBFF" target={tgt} />
 			{/* rim from behind to separate characters from the background */}
-			<directionalLight position={[focus[0] + 8, 7, focus[2] - 14]} intensity={home ? 0.7 : 1.0} color={preset === 'emergency' ? '#FFB3B3' : '#FFF4E0'} target={tgt} />
+			<directionalLight position={[focus[0] + 8, 7, focus[2] - 14]} intensity={home ? 0.7 : crisp ? 1.4 : 1.0} color={preset === 'emergency' ? '#FFB3B3' : '#FFF4E0'} target={tgt} />
 			{preset === 'emergency' ? <pointLight position={[focus[0], 6, focus[2] + 2]} color="#FF5A5A" intensity={14} distance={20} /> : null}
 			{home ? <pointLight position={[0, 4.2, 1.5]} color="#FFD9A8" intensity={preset === 'homeEvening' ? 18 : 8} distance={14} /> : null}
 		</>
@@ -184,7 +215,9 @@ export const Stage3D = ({
 	world,
 	anchors,
 	inserts,
+	contactShadows = false,
 }: {
+	contactShadows?: boolean;
 	members: Member3D[];
 	cast: Record<string, CastFrame>;
 	/** Director context (cast per frame, specs, set boxes, speech, exceptions). */
@@ -212,7 +245,7 @@ export const Stage3D = ({
 				{light.startsWith('home') ? null : (
 					<>
 						<SkyDome center={cam.pos} emergency={light === 'emergency'} />
-						<fog attach="fog" args={[light === 'emergency' ? '#FFD0C8' : '#D6EEFF', 45, 170]} />
+						<fog attach="fog" args={[light === 'emergency' ? '#FFD0C8' : '#D6EEFF', light === 'arenaKey' ? 30 : 45, light === 'arenaKey' ? 150 : 170]} />
 					</>
 				)}
 				{children}
@@ -221,6 +254,15 @@ export const Stage3D = ({
 					if (!c || c.visible <= 0) return null;
 					return <Rig3D key={m.who} spec={m.spec} pose={c.pose} face={c.face} visible={c.visible} />;
 				})}
+				{contactShadows
+					? members.map((m) => {
+							const c = cast[m.who];
+							if (!c || c.visible <= 0) return null;
+							// fades as the body leaves the ground (hops), grows with a crouch / crawl
+							const lift = Math.max(0, c.pose.hipY);
+							return <ContactShadow key={`cs-${m.who}`} pos={[c.pose.x, c.pose.y + 0.012, c.pose.z]} yaw={c.pose.yaw} w={1.55 + Math.max(0, -c.pose.hipY) * 1.2} d={1.05} opacity={0.42 * Math.min(1, c.visible) * (1 - Math.min(1, lift * 3))} />;
+						})
+					: null}
 			</ThreeCanvas>
 			{cam.shot.anchor && inserts && inserts[cam.shot.anchor] ? <ScreenInsert content={inserts[cam.shot.anchor]} k={Math.min(1, (f - cam.shot.s + 1) / 5, (cam.shot.e - f) / 4)} /> : null}
 			{/* Cinematic grade: soft vignette + a touch of warmth (reference look) */}

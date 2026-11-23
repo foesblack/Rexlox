@@ -566,3 +566,44 @@ export const pointSide =
 		const k = backOut(t / 8, 1.3) * (1 - seg(t, len - 10, len));
 		return side === 'R' ? { armROut: 1.45 * k, armRFwd: -back * k, twist: 0.08 * k } : { armLOut: 1.45 * k, armLFwd: -back * k, twist: -0.08 * k };
 	};
+
+/* ---------- S01 acting revision (23 Nov 2026): one gesture per thought, then settle ---------- */
+
+/**
+ * Firm statement ("sebelum main, kerjakan PR"): small anticipation (hand draws back), ONE
+ * downward open-hand beat at `beat` (the stressed word), hold, then settle to the side.
+ * Torso squares up a little (no lean back), chin level.
+ */
+export const firmBeat =
+	(beat: number, side: 'L' | 'R' = 'L'): Clip =>
+	(t, len) => {
+		const up = seg(t, beat - 14, beat - 4);
+		const down = seg(t, beat - 4, beat + 2);
+		const settle = seg(t, Math.max(beat + 14, len - 16), len);
+		const F = (0.95 - 0.5 * down) * up * (1 - settle); // forearm up to chest height, one beat down
+		const o: Partial<Pose3D> = { lean: (0.04 * up + 0.03 * down) * (1 - settle), headPitch: 0.05 * down * (1 - settle) };
+		if (side === 'R') {
+			o.armRFwd = F;
+			o.armROut = -0.12 * up * (1 - settle);
+		} else {
+			o.armLFwd = F;
+			o.armLOut = -0.12 * up * (1 - settle);
+		}
+		return o;
+	};
+
+/** Listening reaction pause: the protest lands — a small head tilt and chin lift, weight back, hold. */
+export const reactBeat: Clip = (t, len) => {
+	const k = seg(t, 0, 10) * (1 - seg(t, len - 10, len));
+	return { headRoll: 0.09 * k, headPitch: -0.05 * k, lean: -0.035 * k, hipY: -0.012 * k };
+};
+
+/**
+ * Satisfied watching (players obey the rule): hands to the hips (arms out and back), chest up,
+ * weight back, and two slow nods — a still, pleased pose, unlike any speaking gesture.
+ */
+export const pleasedNod: Clip = (t, len) => {
+	const k = seg(t, 0, 12) * (1 - seg(t, len - 10, len));
+	const nod = Math.max(0, Math.sin(((t - 14) / 22) * Math.PI)) * seg(t, 14, 18) * (1 - seg(t, 58, 64));
+	return { armLFwd: -0.32 * k, armRFwd: -0.32 * k, armLOut: 0.7 * k, armROut: 0.7 * k, lean: -0.07 * k, headPitch: (-0.06 + 0.1 * nod) * k };
+};

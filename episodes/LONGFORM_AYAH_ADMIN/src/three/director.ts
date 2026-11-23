@@ -30,6 +30,9 @@ export type DirectorCtx = {
 	worldAt: (fr: number) => OBB[];
 	speechAt: (fr: number) => { speaker: string | null; caption: boolean };
 	exceptAt: (shot: ResolvedShot, fr: number) => string[];
+	/** Scene opt-ins of the framing rules (framing.ts FrameInput.headroom / crowd). */
+	headroom?: string[];
+	crowd?: number;
 };
 
 const EASE = Easing.inOut(Easing.cubic);
@@ -212,6 +215,8 @@ const scorePlan = (plan: AnyPlan, shot: ResolvedShot, ctx: DirectorCtx, stride: 
 			captionOn: sp.caption,
 			otsShoulder: plan.kind === 'ots' ? plan.shoulder : null,
 			except: ctx.exceptAt(shot, fr),
+			headroom: ctx.headroom,
+			crowd: ctx.crowd,
 		});
 		total += r.score;
 		if (r.v.length) bad++;

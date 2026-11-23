@@ -60,6 +60,11 @@ export type SceneChecks = {
 	 * ≥ 0.25 from the panel, and (face) the character's eyes + mouth readable as for a speaker.
 	 */
 	panels?: { shot: string; maxAngle: number; minPx: number; clearFrom?: number; face?: string }[];
+	/**
+	 * Acting checks (S01 revision): mouths open only inside the character's own lines, and every
+	 * listed listener whose look target is the speaker really faces them (head + eyes ≤ 60°).
+	 */
+	acting?: { listeners: string[] };
 	/** Body parts that may touch the panel plane (the pressing arm) and when; every other overlap fails. */
 	panelTouch?: { who: string; part: string; windows: [number, number][] }[];
 };
@@ -95,7 +100,7 @@ export const onDisc = (cx: number, cz: number, r: number, y: number) => (_c: Rec
 };
 
 /** Director context of a scene (shared by the render and the checker). */
-const makeCtx = (key: string, members: Member3D[], lines: ReturnType<typeof useScene3D>['lines'], start: number, worldAt: (fr: number, cast: Record<string, CastFrame>) => OBB[], R: (r: Ref) => number): DirectorCtx => {
+const makeCtx = (key: string, members: Member3D[], lines: ReturnType<typeof useScene3D>['lines'], start: number, worldAt: (fr: number, cast: Record<string, CastFrame>) => OBB[], R: (r: Ref) => number, rules: { headroom?: string[]; crowd?: number } = {}): DirectorCtx => {
 	const cache = new Map<number, Record<string, CastFrame>>();
 	const castAt = (fr: number) => {
 		let c = cache.get(fr);
@@ -115,6 +120,8 @@ const makeCtx = (key: string, members: Member3D[], lines: ReturnType<typeof useS
 		speechAt: (fr) => speechAtGlobal(fr + start),
 		exceptAt: (shot, fr) =>
 			(shot.exceptions ?? []).filter((x) => (x.from === undefined || fr >= R(x.from)) && (x.to === undefined || fr < R(x.to))).map((x) => x.rule),
+		headroom: rules.headroom,
+		crowd: rules.crowd,
 	};
 };
 
@@ -129,6 +136,9 @@ export const Scene3D = ({
 	inserts,
 	collide,
 	checks,
+	headroom,
+	crowd,
+	contactShadows,
 }: {
 	members: Member3D[];
 	shots: ShotSpec[];
@@ -143,9 +153,14 @@ export const Scene3D = ({
 	/** Set / prop / world-UI boxes at a frame (camera spring arm + checker). */
 	collide: (f: number, cast: Record<string, CastFrame>) => OBB[];
 	checks?: SceneChecks;
+	/** Opt-in framing rules: hair-top headroom for these characters, max foreground crowd share. */
+	headroom?: string[];
+	crowd?: number;
+	/** Soft contact shadows under every character's feet. */
+	contactShadows?: boolean;
 }) => {
 	const { sc, f, lines, R } = useScene3D();
-	const ctx = makeCtx(sc.id, members, lines, sc.start, collide, R);
+	const ctx = makeCtx(sc.id, members, lines, sc.start, collide, R, { headroom, crowd });
 	const cast = ctx.castAt(f);
 	const resolved = resolveShots(shots, R, sc.len);
 	const wld = ctx.worldAt(f);
@@ -155,7 +170,7 @@ export const Scene3D = ({
 		return null;
 	}
 	return (
-		<Stage3D members={members} cast={cast} shots={resolved} light={light} background={background} overlay={overlay} ctx={ctx} world={wld} anchors={anc} inserts={inserts}>
+		<Stage3D members={members} cast={cast} shots={resolved} light={light} background={background} overlay={overlay} ctx={ctx} world={wld} anchors={anc} inserts={inserts} contactShadows={contactShadows}>
 			{world(cast, f)}
 		</Stage3D>
 	);

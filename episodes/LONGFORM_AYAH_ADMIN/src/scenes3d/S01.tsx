@@ -5,11 +5,12 @@ import { AdminPanel3D, panelFocus, panelFrameCollider, panelPoint } from '../thr
 import { FOCUS } from '../three/adminUI';
 import { makeCamera, project } from '../three/framing';
 import type { UIData } from '../three/adminUI';
-import { kinematics } from '../three/kinematics';
+import { aabb, kinematics } from '../three/kinematics';
 import * as M from '../three/motion';
 import { evaluateCast, type Member3D, type PathKey } from '../three/performer';
 import { Book3D } from '../three/props3d';
-import { Arena3D } from '../three/sets3d';
+import { Arena3D, SchoolGrounds3D } from '../three/sets3d';
+import { ContactShadow } from '../three/Stage3D';
 import { OPEN, SHOTS } from '../three/shots/S01.ts';
 import type { V3 } from '../three/shotTypes';
 import { Watermark4K } from '../ui';
@@ -28,7 +29,7 @@ import { handsOf, Scene3D, spec, still, useScene3D } from './common3d';
  *  (h) wide: Budi, Sinta and Dani carry homework books to the school door
  */
 const C_SERAGAM = OPEN.press;
-const C_HOMEWORK = 182;
+const C_HOMEWORK = 126; // before A001 (@140): he sets the rule, THEN turns to Rexlox and states it
 const C_TIMER = 398;
 
 export const S01 = () => {
@@ -57,25 +58,31 @@ export const S01 = () => {
 	const panelN: V3 = [Math.cos(GAMMA) * lx[0] + Math.sin(GAMMA) * lz[0], 0, Math.cos(GAMMA) * lx[2] + Math.sin(GAMMA) * lz[2]];
 	const panelLook = loc(-1.75, 1.45, -0.1);
 	const REX: V3 = [3.0, 0, 1.4];
+	// Eyelines: Rexlox turned 36° off Ayah toward the camera, Ayah squared to Rexlox while stating the rule.
+	const REX_YAW = -1.25;
+	const TO_REX = 1.1; // 14° cheat toward the camera, still squared to Rexlox
 	const schoolDoor: V3 = [-6, 1.6, -9.3];
+	// (h) the players take the walk to the school door (SchoolGrounds3D): field → gate → door.
 	const budiPath: PathKey[] = [
 		[0, 4.6, -0.6],
-		[R003.s + 20, 4.6, -0.6],
-		[R003.s + 150, -3.6, -8.2],
+		// ONE segment per walk: path keys ease in/out, so a corner key would stop the walker (foot slip)
+		[R003.s + 26, 4.6, -0.6],
+		[R003.s + 150, -4.0, -5.2],
 	];
 	const sintaPath: PathKey[] = [
 		[0, 6.2, 1.9],
 		[A002.s + 20, 6.2, 1.9],
 		[A002.s + 60, 5.9, 1.1],
-		[R003.s + 40, 5.9, 1.1],
-		[R003.s + 150, 0.8, -7.0],
+		[R003.s + 44, 5.9, 1.1],
+		[R003.s + 150, -1.7, -3.7], // passes Ayah's hands-on-hips pose with a clear gap
 	];
 	const daniPath: PathKey[] = [
 		[0, -4.2, -3.6],
 		[R001.e - 50, -4.2, -3.6],
-		[A001.s + 10, 1.4, -2.8],
-		[R003.s + 92, 1.4, -2.8],
-		[R003.s + 150, 0.0, -6.4],
+		[A001.s + 10, 1.0, -4.4],
+		// Dani leaves first (late again, now hurrying ahead), Budi follows, Sinta last — spaced walkers
+		[R003.s + 40, 1.0, -4.4],
+		[R003.s + 150, -5.2, -6.2],
 	];
 	const daniNotice = A001.s - 14;
 
@@ -84,38 +91,69 @@ export const S01 = () => {
 			who: 'AYAH',
 			spec: spec('AYAH'),
 			path: still(AYAH[0], AYAH[2]),
-			// Body turns to the panel before each press (gaze leads: eyes go first), back to Rexlox after.
+			/*
+			 * Acting (production revision): every look, brow, eye and mouth change is tied to a beat.
+			 *  · panel: eyes on the button, head a little down, mouth closed (focus)
+			 *  · press works: small satisfied smile, eyes go to the players to see the effect
+			 *  · Rexlox shouts: Ayah watches him, amused, silent
+			 *  · sets /homework, then squares up to Rexlox: "sebelum main, kerjakan PR" — firm brows,
+			 *    flat mouth, ONE downward hand beat on the stressed words, settle
+			 *  · Rexlox protests: mouth still, eyes follow him, a reaction pause (tilt, blink) before answering
+			 *  · "admin dua puluh empat jam": a little defensive and smug (one brow up), half turned to his
+			 *    panel; the one explaining gesture is starting the timer, then settle
+			 *  · players bring out their books: he watches them, hands on hips, two slow nods, pleased
+			 */
 			yaw: [
 				[0, YP],
 				[OPEN.insEnd, YP], // hold the press stance until the insert has cut away
-				[OPEN.insEnd + 14, 0.75],
-				[C_HOMEWORK - 36, 0.75],
+				[OPEN.insEnd + 14, 0.95],
+				[C_HOMEWORK - 36, 0.95],
 				[C_HOMEWORK - 22, YP],
-				[C_HOMEWORK + 16, YP],
-				[C_HOMEWORK + 30, 0.75],
-				[C_TIMER - 36, 0.75],
+				[C_HOMEWORK + 8, YP],
+				[C_HOMEWORK + 20, TO_REX],
+				[A002.s + 4, TO_REX],
 				[C_TIMER - 22, YP],
 				[C_TIMER + 16, YP],
-				[C_TIMER + 30, 0.75],
+				[C_TIMER + 30, 0.95],
+				[R003.s + 20, 0.95],
+				[R003.s + 36, 1.25],
 			],
 			look: [
 				[-40, panelLook],
-				[C_SERAGAM + 6, 'REXLOX'],
+				[C_SERAGAM + 4, 'BUDI'],
+				[C_SERAGAM + 40, 'SINTA'],
+				[R001.s + 58, 'REXLOX'],
 				[C_HOMEWORK - 38, panelLook],
-				[C_HOMEWORK + 6, 'speaker'],
-				[C_TIMER - 38, panelLook],
-				[C_TIMER + 6, 'REXLOX'],
+				[C_HOMEWORK + 6, 'REXLOX'],
+				[C_TIMER - 26, panelLook],
+				[C_TIMER + 4, 'REXLOX'],
+				[R003.s + 24, 'BUDI'],
+				[R003.s + 70, 'SINTA'],
+				[R003.e - 26, 'REXLOX'],
+			],
+			face: [
+				[-40, { eyes: 'focus', brows: 'focus', mouth: 'closed' }],
+				[C_SERAGAM + 2, { eyes: 'pleased', brows: 'pleased', mouth: 'smallSmile' }],
+				[R001.s + 58, { eyes: 'listen', brows: 'up', mouth: 'smallSmile' }],
+				[C_HOMEWORK - 36, { eyes: 'focus', brows: 'focus', mouth: 'closed' }],
+				[C_HOMEWORK + 4, { eyes: 'firm', brows: 'firm', mouth: 'firm' }],
+				[A001.e + 6, { eyes: 'listen', brows: 'neutral', mouth: 'closed' }],
+				[R002.s + 40, { brows: 'up' }],
+				[R002.e - 10, { eyes: 'smug', brows: 'skeptic', mouth: 'smug', blink: true }],
+				[C_TIMER - 30, { eyes: 'focus' }],
+				[C_TIMER + 4, { eyes: 'smug' }],
+				[A002.e + 4, { eyes: 'listen', brows: 'neutral', mouth: 'closed' }],
+				[R003.s + 24, { eyes: 'pleased', brows: 'pleased', mouth: 'smile' }],
 			],
 			acts: [
 				{ from: C_SERAGAM - 28, to: C_SERAGAM + 16, clip: M.pressPanel(28, 'R', PRESS.fwd, PRESS.out), blendIn: 1 },
-				{ from: OPEN.insEnd + 10, to: R001.e, clip: M.proudStance },
+				{ from: OPEN.insEnd + 10, to: C_HOMEWORK - 30, clip: M.weightShift(-1) },
 				{ from: C_HOMEWORK - 28, to: C_HOMEWORK + 16, clip: M.pressPanel(28, 'R', PRESS.fwd, PRESS.out) },
+				// one firm beat on "kerjakan PR" (≈ 68 % into the line), then the hand settles
+				{ from: A001.s + 12, to: A001.e - 2, clip: M.firmBeat(Math.round((A001.e - A001.s) * 0.68) - 12, 'L') },
+				{ from: R002.e - 14, to: A002.s + 6, clip: M.reactBeat },
 				{ from: C_TIMER - 28, to: C_TIMER + 16, clip: M.pressPanel(28, 'R', PRESS.fwd, PRESS.out) },
-			],
-			expr: [
-				[-30, 'tekad'],
-				[C_SERAGAM + 10, 'senang'],
-				[A001.s, 'auto'],
+				{ from: R003.s + 28, to: R003.e + 8, clip: M.pleasedNod },
 			],
 			seed: 13,
 			// His turns toward Rexlox are keyed above; the automatic listener turn would rotate him
@@ -131,7 +169,7 @@ export const S01 = () => {
 				[R003.s + 52, 3.6, 2.3],
 			],
 			yaw: [
-				[0, -0.7],
+				[0, REX_YAW],
 				[R003.s + 56, -0.9],
 				[R003.s + 84, -0.25],
 			],
@@ -148,6 +186,8 @@ export const S01 = () => {
 				{ from: A002.s + 10, to: A002.e, clip: M.weightShift(1) },
 				{ from: R003.s + 58, to: R003.e - 4, clip: M.pointSide('R') },
 			],
+			// expressions still follow the script tags, but eyes → brows → mouth change in sequence
+			layered: true,
 			seed: 1,
 		},
 		{
@@ -158,6 +198,8 @@ export const S01 = () => {
 			look: [
 				[0, null],
 				[R001.e, 'speaker'],
+				[A001.s + 4, 'AYAH'],
+				[A001.e + 8, 'speaker'],
 				[R003.s + 20, schoolDoor],
 			],
 			acts: [
@@ -281,12 +323,23 @@ export const S01 = () => {
 	const insT = Math.min(1, Math.max(0, (f - OPEN.medEnd) / (OPEN.insEnd - OPEN.medEnd)));
 	const insLook = panelPoint(panel, 640, FOCUS.h / 2 + 30);
 	const books: Record<string, number> = { BUDI: R003.s + 20, SINTA: R003.s + 40, DANI: R003.s + 30 };
+	// The panel stands on a slim post at its OUTER half (away from the pressing arm): it is grounded
+	// (base plate + contact shadow) instead of floating, and the post never crosses Ayah's arm.
+	const standTop = panelPoint(panel, 330, FOCUS.h);
+	const stand: V3 = [standTop[0] - panel.n[0] * 0.08, 0, standTop[2] - panel.n[2] * 0.08];
+	const standH = standTop[1] - 0.02;
+	const props = [
+		aabb('panelStand', stand[0], standH / 2, stand[2], 0.06, standH / 2, 0.06),
+		aabb('flagpole', -9.3, 3.1, -8.1, 0.35, 3.1, 0.35),
+		aabb('noticeBoard', -3.15, 1.2, -7.7, 1.1, 1.2, 0.2, -0.55),
+		aabb('bench', -8.3, 0.6, -5.0, 0.95, 0.6, 0.35, 0.9),
+	];
 
 	return (
 		<Scene3D
 			members={members}
 			shots={SHOTS}
-			collide={() => [...arenaColliders({ gateLocked: 0 }), panelFrameCollider(panel, ui)]}
+			collide={() => [...arenaColliders({ gateLocked: 0 }), panelFrameCollider(panel, ui), ...props]}
 			anchors={() => ({
 				ayahPanel: { pos: medCam.look, normal: medCam.normal, dist: medCam.dist },
 				panelFace: { pos: insLook, normal: panel.n, dist: 2.0 - 0.1 * insT },
@@ -307,14 +360,30 @@ export const S01 = () => {
 					{ shot: 'S01-01', maxAngle: 40, minPx: 24, face: 'AYAH' },
 					{ shot: 'S01-02', maxAngle: 12, minPx: 48, clearFrom: C_SERAGAM + 15 },
 				],
+				acting: { listeners: ['AYAH', 'REXLOX'] },
 				panelTouch: [{ who: 'AYAH', part: 'armR', windows: [C_SERAGAM, C_HOMEWORK, C_TIMER].map((c) => [c - 8, c + 6] as [number, number]) }],
 			}}
-			light="arena"
+			light="arenaKey"
+			headroom={['AYAH', 'REXLOX']}
+			crowd={0.12}
+			contactShadows
 			background="#8FD0FF"
 			world={(cast) => (
 				<>
 					<Arena3D f={f} st={{ bell: f < bell.e + 40 ? 1 : 0, schoolMode: 1, gateLocked: 0 }} />
+					<SchoolGrounds3D f={f} />
 					<AdminPanel3D frame={panel} data={ui} show={1} pressed={{ aksi: pressedAll }} />
+					<group position={stand}>
+						<mesh castShadow position={[0, standH / 2, 0]}>
+							<boxGeometry args={[0.1, standH, 0.1]} />
+							<meshStandardMaterial color="#2A3A52" roughness={0.5} />
+						</mesh>
+						<mesh castShadow receiveShadow position={[0, 0.03, 0]}>
+							<boxGeometry args={[0.7, 0.06, 0.5]} />
+							<meshStandardMaterial color="#2A3A52" roughness={0.5} />
+						</mesh>
+						<ContactShadow pos={[0, 0.014, 0]} w={1.0} d={0.8} opacity={0.4} />
+					</group>
 					{Object.entries(books).map(([who, from]) => {
 						const c = cast[who];
 						if (!c || f < from) return null;

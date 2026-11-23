@@ -110,7 +110,7 @@ export const run = (only: string[] = []) => {
 				const px1080 = (Math.min(UI_LABEL_PX.cmd, UI_LABEL_PX.status) * ib.labelScale) / 2;
 				if (px1080 < 24) vs.push({ rule: 'ui-label-small', value: px1080, detail: 'insert layar penuh (px @1080p)' });
 				if (sp.speaker && !except.includes('speaker')) vs.push({ rule: 'speaker-under-insert', value: 1, who: sp.speaker });
-			} else vs.push(...evaluateFrame({ cam, kin, world: out.world, speaker: sp.speaker, captionOn: sp.caption, otsShoulder: otsShoulderAt(plan, f), except }).v);
+			} else vs.push(...evaluateFrame({ cam, kin, world: out.world, speaker: sp.speaker, captionOn: sp.caption, otsShoulder: otsShoulderAt(plan, f), except, headroom: out.ctx.headroom, crowd: out.ctx.crowd }).v);
 			for (const v of vs) add(shot.id, f, v, false);
 			// Admin-panel shots: face of the panel to camera, in frame, label size, button/status unobstructed, camera gap.
 			const pspec = (out.checks.panels ?? []).find((x) => x.shot === shot.id);
@@ -172,6 +172,36 @@ export const run = (only: string[] = []) => {
 					const fv = evaluateFrame({ cam, kin, world: out.world, speaker: pspec.face, captionOn: sp.caption, otsShoulder: null, except: [] }).v;
 					for (const v of fv) if (['face-turned', 'landmark-offscreen', 'landmark-occluded', 'landmark-under-caption', 'face-margin'].includes(v.rule) && !vs.some((x) => x.rule === v.rule && x.who === v.who)) add(shot.id, f, { ...v, rule: `panel-${v.rule}` }, false);
 				}
+			}
+			// Acting: silent mouths, listeners' eyelines.
+			if (out.checks.acting) {
+				const lines = TL.dialogues.filter((d) => d.scene === sc.id).map((d) => ({ who: d.speaker, s: d.startFrame - sc.start, e: d.startFrame - sc.start + d.durationFrames }));
+				for (const [who, c] of Object.entries(out.cast)) {
+					if (c.visible <= 0 || c.face.mouth <= 0.06) continue;
+					if (lines.some((l) => l.who === who && f >= l.s - 2 && f < l.e + 2)) continue;
+					add(shot.id, f, { rule: 'mouth-without-speech', value: c.face.mouth, who }, false);
+				}
+				const cur = lines.find((l) => f >= l.s && f < l.e);
+				if (cur && kin[cur.who])
+					for (const who of out.checks.acting.listeners) {
+						if (who === cur.who || !kin[who]) continue;
+						const m = out.members.find((x) => x.who === who);
+						let lk: unknown = 'speaker';
+						let since = cur.s;
+						for (const [k, v] of m?.look ?? []) if (k <= f) {
+							lk = v;
+							since = Math.max(since, k);
+						}
+						if (lk !== 'speaker' && lk !== cur.who) continue; // directed at an object / someone else on purpose
+						if (f - since < 12) continue; // a gaze shift in progress: eyes lead, the head follows over ~10 frames
+						const k = kin[who];
+						const head = k.eyeR.clone().add(k.eyeL).multiplyScalar(0.5);
+						const to = kin[cur.who].mouth.clone().sub(head).setY(0).normalize();
+						const fn = k.faceN.clone().setY(0).normalize();
+						// the eyes add up to ~35° on top of the head (lookX ±1)
+						const ang = (Math.acos(Math.max(-1, Math.min(1, fn.dot(to)))) * 180) / Math.PI - 35 * Math.min(1, Math.abs(out.cast[who].face.lookX));
+						if (ang > 25) add(shot.id, f, { rule: 'listener-not-looking', value: ang, who, detail: `ke ${cur.who}: sisa sudut setelah mata (°)` }, false);
+					}
 			}
 			// No body part crosses the panel, except the pressing arm inside its written windows.
 			for (const panB of out.world.filter((w) => w.name === 'uiPanel')) {
