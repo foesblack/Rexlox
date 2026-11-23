@@ -19,7 +19,9 @@ const EP = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
 const onlyTests = args.includes('--tests');
 const scenes = args.filter((a) => /^S\d\d$/.test(a));
-const outFile = path.join(EP, 'out', 'check-framing.bundle.mjs');
+// CF_TAG lets several scene checks run in parallel without sharing the bundle / report files.
+const TAG = process.env.CF_TAG ? `.${process.env.CF_TAG}` : '';
+const outFile = path.join(EP, 'out', `check-framing${TAG}.bundle.mjs`);
 fs.mkdirSync(path.dirname(outFile), { recursive: true });
 
 const stubFonts = {
@@ -32,7 +34,7 @@ const stubFonts = {
 };
 
 await build({
-	stdin: { contents: "export { run, debugPose, debugPlans, debugPanel, contrastReport } from './src/checks/runChecks.ts'; export { otsTests, otsProbe, gaitProbe, pitchProbe } from './src/checks/framingTests.ts';", resolveDir: EP, loader: 'ts' },
+	stdin: { contents: "export { run, debugPose, debugPlans, debugPanel, debugLook, contrastReport } from './src/checks/runChecks.ts'; export { otsTests, otsProbe, gaitProbe, pitchProbe } from './src/checks/framingTests.ts';", resolveDir: EP, loader: 'ts' },
 	bundle: true,
 	platform: 'node',
 	format: 'esm',
@@ -101,7 +103,7 @@ for (const s of rep) {
 	md += `**Rencana kamera director:** ${s.plans.length} shot karakter; ${s.plans.filter((p) => p.note !== 'rencana utama').length} memakai alternatif (${s.plans.filter((p) => p.note !== 'rencana utama').map((p) => `${p.shot}: ${p.note}`).join('; ') || '—'}); tidak bersih: ${planBad.map((p) => p.shot).join(', ') || '—'}.\n\n`;
 	if (s.penetration.length) md += `**Tumpang-tindih geometri (info, bukan gagal):** ${s.penetration.slice(0, 12).map((p) => `${p.a} × ${p.b} (${p.count} frame, mulai ${p.first})`).join('; ')}${s.penetration.length > 12 ? ` … (+${s.penetration.length - 12})` : ''}.\n\n`;
 }
-fs.writeFileSync(path.join(EP, 'out', 'framing-report.json'), JSON.stringify(rep, null, 1));
+fs.writeFileSync(path.join(EP, 'out', `framing-report${TAG}.json`), JSON.stringify(rep, null, 1));
 if (!scenes.length) fs.writeFileSync(path.join(EP, 'docs', 'FRAMING_REPORT.md'), md);
 console.log(`\n[check-framing] ${total} pelanggaran dalam ${rep.length} adegan (${((Date.now() - t0) / 1000).toFixed(0)} s). ${fail ? 'GAGAL' : 'LULUS'}`);
 process.exit(fail ? 1 : 0);

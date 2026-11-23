@@ -188,8 +188,8 @@ export const inFront = (p: Pose3D, dist: number, h: number, side = 0): Vec3 => [
  * him). It stays clear of his head, his arms and the partner on his left; he works it with a
  * sideways reach (M.panicTypingSide / M.pressPanel).
  */
-export const sidePanel = (p: Pose3D, side: 'R' | 'L' = 'R'): { pos: Vec3; yaw: number } =>
-	side === 'R' ? { pos: inFront(p, -0.2, 1.75, -1.7), yaw: p.yaw + 0.87 } : { pos: inFront(p, -0.2, 1.75, 1.7), yaw: p.yaw - 0.87 }; // shoulder height: clear of the caption band in a medium
+export const sidePanel = (p: Pose3D, side: 'R' | 'L' = 'R', lat = 1.7, turn = 0.87): { pos: Vec3; yaw: number } =>
+	side === 'R' ? { pos: inFront(p, -0.2, 1.75, -lat), yaw: p.yaw + turn } : { pos: inFront(p, -0.2, 1.75, lat), yaw: p.yaw - turn }; // shoulder height: clear of the caption band in a medium
 
 /** Stand still at (x, z) for the whole scene. */
 export const still = (x: number, z: number, y = 0): PathKey[] => [[0, x, z, y]];

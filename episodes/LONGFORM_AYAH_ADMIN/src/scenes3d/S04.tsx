@@ -53,6 +53,8 @@ export const S04 = () => {
 			yaw: [
 				[0, 1.5],
 				[A001.s + 26, 0.85],
+				// after his step back from the bridge slam he turns back to Rexlox (else he keeps the step's facing)
+				[slam + 24, 0.85],
 			],
 			look: [
 				[0, 'speaker'],
@@ -85,9 +87,8 @@ export const S04 = () => {
 			path: [
 				[0, 18.2, 0.6],
 				[slam, 18.2, 0.6],
-				[slam + 10, 17.3, 0.9],
-				[A003.e, 17.3, 0.9], // listens to Ayah standing, steps back after her line
-				[A003.e + 30, 18.0, 0.6],
+				// stays at his spot after the slam: a later step back made him turn his back (turn-before-walk) while Ayah spoke
+				[slam + 10, 17.4, 0.85],
 			],
 			yaw: [
 				[0, Math.PI / 2],

@@ -48,7 +48,7 @@ export const S06 = () => {
 			who: 'AYAH',
 			spec: spec('AYAH'),
 			path: still(UNDER.ayah.x, UNDER.ayah.z),
-			yaw: [[0, 0.15]],
+			yaw: [[0, 0.15]], // straight out from under the table: a V turned his crouched head into Rexlox's face line
 			look: [
 				[0, 'speaker'],
 				[A001.s, [15.35, 1.25, 4.3]],
@@ -132,10 +132,10 @@ export const S06 = () => {
 				...arenaColliders({ gateLocked: 1, waiting: 1 }),
 				...tableColliders('T1', T1.x, T1.z),
 				...broomColliders(14.6 + Math.sin((f - 40) / 110) * 6.5, 7.2 + Math.cos((f - 40) / 70) * 1.2),
-				...(cast.AYAH ? [panelCollider(...inFront(cast.AYAH.pose, 0.55, 1.05, 0.95), cast.AYAH.pose.yaw - 0.3, 0.8)] : []),
+				...(cast.AYAH ? [panelCollider(...inFront(cast.AYAH.pose, 0.5, 1.35, 1.6), cast.AYAH.pose.yaw - 0.35, 0.8)] : []),
 			]}
 			inserts={{ panel: { type: 'panel', data: panelData } }}
-			anchors={(cast) => ({ panel: panelAnchor(inFront(cast.AYAH.pose, 0.55, 1.05, 0.95), cast.AYAH.pose.yaw - 0.3) })}
+			anchors={(cast) => ({ panel: panelAnchor(inFront(cast.AYAH.pose, 0.5, 1.35, 1.6), cast.AYAH.pose.yaw - 0.35) })}
 			light={emergency > 0.5 ? 'emergency' : 'arena'}
 			background="#8FD0FF"
 			world={(cast) => {
@@ -146,8 +146,8 @@ export const S06 = () => {
 						<Table3D pos={[T1.x, 0, T1.z]} />
 						<Broom3D pos={[bx, 0, bz]} yaw={byaw} t={f} />
 						<HoloPanel
-							pos={inFront(ay, 0.55, 1.05, 0.95)}
-							yaw={ay.yaw - 0.3}
+							pos={inFront(ay, 0.5, 1.35, 1.6)}
+							yaw={ay.yaw - 0.35}
 							width={0.8}
 							show={1}
 							data={panelData}

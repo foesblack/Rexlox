@@ -111,7 +111,7 @@ export const run = (only: string[] = []) => {
 				const px1080 = (Math.min(UI_LABEL_PX.cmd, UI_LABEL_PX.status) * ib.labelScale) / 2;
 				if (px1080 < 24) vs.push({ rule: 'ui-label-small', value: px1080, detail: 'insert layar penuh (px @1080p)' });
 				if (sp.speaker && !except.includes('speaker')) vs.push({ rule: 'speaker-under-insert', value: 1, who: sp.speaker });
-			} else vs.push(...evaluateFrame({ cam, kin, world: out.world, speaker: sp.speaker, captionOn: sp.caption, otsShoulder: otsShoulderAt(plan, f) ?? shot.ots?.shoulder ?? null, except, headroom: shot.framing === 'INSERT' || shot.framing === 'POV' ? undefined : out.ctx.headroom, crowd: out.ctx.crowd }).v); // an INSERT frames an object, a POV sits at the viewer's own head: head rules do not apply
+			} else vs.push(...evaluateFrame({ cam, kin, world: out.world, speaker: sp.speaker, captionOn: sp.caption, otsShoulder: otsShoulderAt(plan, f) ?? shot.ots?.shoulder ?? null, except, headroom: ['INSERT', 'POV', 'TRACK'].includes(shot.framing) ? undefined : out.ctx.headroom, crowd: out.ctx.crowd, wide: shot.framing === 'WIDE' }).v); // INSERT frames an object, POV sits at the viewer's head, TRACK follows an action from behind: no head rules
 			for (const v of vs) add(shot.id, f, v, false);
 			// Admin-panel shots: face of the panel to camera, in frame, label size, button/status unobstructed, camera gap.
 			const pspec = (out.checks.panels ?? []).find((x) => x.shot === shot.id);
@@ -197,9 +197,14 @@ export const run = (only: string[] = []) => {
 						if (lk !== 'speaker' && lk !== cur.who) continue; // directed at an object / someone else on purpose
 						if (f - since < 16) continue; // a gaze shift in progress: eyes lead, the head (and for big turns the body) follows within ~16 frames
 						const k = kin[who];
-						const head = k.eyeR.clone().add(k.eyeL).multiplyScalar(0.5);
 						// measured against the same cheated point the performer looks at
-						const to = kin[cur.who].mouth.clone().add(new THREE.Vector3(0, 0, m ? cheatOf(m) : 0)).sub(head).setY(0).normalize();
+						const dd = Math.hypot(out.cast[cur.who].pose.x - out.cast[who].pose.x, out.cast[cur.who].pose.z - out.cast[who].pose.z);
+						// toward the partner's body position (what the performer aims at), not the mouth: a bending partner
+						// moves the mouth far from where the eyeline is directed
+						const pp = out.cast[cur.who].pose;
+						// from the listener's body position too (a crouching head can sit right beside the partner)
+						const me = out.cast[who].pose;
+						const to = new THREE.Vector3(pp.x - me.x, 0, pp.z + (m ? cheatOf(m, dd) : 0) - me.z).normalize();
 						const fn = k.faceN.clone().setY(0).normalize();
 						// the eyes add up to ~35° on top of the head (lookX ±1)
 						const ang = (Math.acos(Math.max(-1, Math.min(1, fn.dot(to)))) * 180) / Math.PI - 35 * Math.min(1, Math.abs(out.cast[who].face.lookX));
@@ -418,4 +423,25 @@ export const debugPanel = (scene: string, f: number, who: string) => {
 			}
 	}
 	return { armRFwd: +c.pose.armRFwd.toFixed(3), armROut: +c.pose.armROut.toFixed(3), twist: +c.pose.twist.toFixed(3), yaw: +c.pose.yaw.toFixed(3), res };
+};
+
+/** Debug: listener eyeline at a frame — body yaw, face yaw, cheated target yaw, eye offset (lookX), residual (°). */
+export const debugLook = (scene: string, f: number, who: string, to: string) => {
+	const sc = TL.scenes.find((s) => s.id === scene)!;
+	CAPTURE.scene = sc;
+	CAPTURE.f = f;
+	renderToString(createElement(SCENES[scene]));
+	const out = CAPTURE.out!;
+	const kin = Object.fromEntries(Object.entries(out.cast).map(([k, c]) => [k, kinematics(out.ctx.specs[k], c.pose, c.visible)]));
+	const k = kin[who];
+	const m = out.members.find((x) => x.who === who);
+	const head = k.eyeR.clone().add(k.eyeL).multiplyScalar(0.5);
+	const tp = out.cast[to].pose;
+	const me = out.cast[who].pose;
+	const tgt = new THREE.Vector3(tp.x - me.x, 0, tp.z + (m ? cheatOf(m, Math.hypot(tp.x - me.x, tp.z - me.z)) : 0) - me.z).normalize();
+	const fn = k.faceN.clone().setY(0).normalize();
+	const deg = (v: THREE.Vector3) => +((Math.atan2(v.x, v.z) * 180) / Math.PI).toFixed(1);
+	const ang = (Math.acos(Math.max(-1, Math.min(1, fn.dot(tgt)))) * 180) / Math.PI;
+	const c = out.cast[who];
+	return { body: +((c.pose.yaw * 180) / Math.PI).toFixed(1), face: deg(fn), target: deg(tgt), lookX: +c.face.lookX.toFixed(2), residual: +(ang - 35 * Math.min(1, Math.abs(c.face.lookX))).toFixed(1), pos: [+c.pose.x.toFixed(2), +c.pose.z.toFixed(2)], toPos: [+out.cast[to].pose.x.toFixed(2), +out.cast[to].pose.z.toFixed(2)], head: head.toArray().map((v) => +v.toFixed(2)), mouth: kin[to].mouth.toArray().map((v) => +v.toFixed(2)), cheat: m ? cheatOf(m) : 0 };
 };

@@ -99,6 +99,7 @@ export const SHOTS: ShotSpec[] = [
 	},
 	{
 		id: 'S09-09',
+		exceptions: [{ rule: 'speaker', from: 'line:S09_A002', to: 'line:S09_A002+14', reason: 'aksi: Ayah baru turun dari papan dan berbalik ke Rexlox sambil bersorak; wajahnya terbaca setelah putaran (14 frame)' }],
 		from: 'line:S09_A002-2',
 		framing: 'MEDIUM 3/4',
 		...q34(22.9, 3.0, -0.6, 1, 3.4, 2.3, 2.1),
@@ -186,6 +187,7 @@ export const SHOTS: ShotSpec[] = [
 	},
 	{
 		id: 'S09-18',
+		exceptions: [{ rule: 'speaker', from: 'line:S09_A005', to: 'line:S09_A005+10', reason: 'aksi: Ayah berbalik ke tiang reset untuk menekannya di awal kalimat (10 frame)' }],
 		from: 'line:S09_A005-2',
 		framing: 'MEDIUM 3/4',
 		cam: [23.0, 2.2, 3.6],

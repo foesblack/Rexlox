@@ -62,17 +62,20 @@ export const S10 = () => {
 				[jumpA, 23.0, 0.0],
 				[jumpA + 8, 23.0, 0.0],
 				[jumpA + 36, 16.85, -1.2],
-				[R004.s + 30, 16.85, -1.2],
+				// steps in to Rexlox for the hand on his shoulder (A003), stays there for Rexlox's answer
+				[A003.s - 4, 16.85, -1.2],
+				[A003.s + 14, 15.72, -1.1],
+				[R004.e, 15.72, -1.1], // listens to Rexlox's whole line standing, then walks to the build spot
 				[A004.s - 10, BUILD.x - 2.4, BUILD.z + 2.1],
 			],
 			yaw: [
 				[0, -Math.PI / 2],
-				[jumpA + 40, -1.1],
+				[jumpA + 40, -0.9], // V staging toward the camera
 				[A004.s, 0.6],
 			],
 			look: [
 				[0, 'REXLOX'],
-				[A001.s, [16.85 + 0.5, 2.1, -0.7]],
+				[A001.s, [16.2, 2.1, 0.2]], // the ground at his front, toward the camera
 				[R002.s, 'REXLOX'],
 				[A004.s, [BUILD.x - 2.2, 0.8, BUILD.z + 0.6]],
 			],
@@ -80,7 +83,7 @@ export const S10 = () => {
 				{ from: jumpA + 6, to: jumpA + 40, clip: M.jumpOnce(1.6, 32), blendIn: 2 },
 				{ from: A001.s, to: A001.s + 60, clip: M.reachLow },
 				{ from: A002.s, to: A002.e, clip: M.slump },
-				{ from: A003.s + 20, to: A003.e, clip: M.handOnShoulder('L', 1.95) },
+				{ from: A003.s + 20, to: A003.e, clip: M.handOnShoulder('R', 1.95) },
 				{ from: A004.s, to: home, clip: M.build(20) },
 			],
 			seed: 13,
@@ -90,13 +93,14 @@ export const S10 = () => {
 			spec: spec('REXLOX'),
 			path: [
 				[0, 18.0, -0.8],
-				[ret.e, 16.3, -0.4],
-				[R004.s + 20, 16.3, -0.4],
+				// 2 units beside Ayah at the same depth (was 1 unit, in front of him: one face always hid the other)
+				[ret.e, 14.8, -1.0],
+				[R004.e, 14.8, -1.0], // says his line standing (walking turned him away), then goes to build
 				[A004.s - 20, BUILD.x + 2.2, BUILD.z + 2.0],
 			],
 			yaw: [
 				[0, -0.6],
-				[jumpA + 40, 1.1],
+				[jumpA + 40, 0.9], // V staging toward the camera
 				[A004.s, -0.5],
 			],
 			look: [
@@ -204,7 +208,7 @@ export const S10 = () => {
 		<Scene3D
 			members={inGame ? game : homeCast}
 			shots={SHOTS}
-			checks={{ contacts: inGame ? [{ id: 'tangan-di-bahu', who: 'AYAH', part: 'handL', frame: A003.s + 40, target: onPartTop('REXLOX', 'torso'), tol: 0.12 }] : [] }}
+			checks={{ contacts: inGame ? [{ id: 'tangan-di-bahu', who: 'AYAH', part: 'handR', frame: A003.s + 40, target: onPartTop('REXLOX', 'torso'), tol: 0.12 }] : [] }}
 			collide={(f) => (f < bd.e ? arenaColliders({ gateLocked: 0, house: 0 }) : homeColliders())}
 			light={inGame ? 'arena' : 'homeEvening'}
 			background={inGame ? '#8FD0FF' : '#FBE7C1'}

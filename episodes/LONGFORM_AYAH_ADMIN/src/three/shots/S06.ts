@@ -44,9 +44,11 @@ export const SHOTS: ShotSpec[] = [
 	{
 		id: 'S06-06', fixed: true,
 		from: 'line:S06_A002-2',
-		framing: 'OTS',
-		cam: [13.6, 1.6, 3.3],
-		look: [15.4, 1.2, 5.0],
+		// a medium from the front (the OTS from under the table pushed his face to the edge, into the caption band)
+		framing: 'MEDIUM 3/4',
+		subject: 'AYAH',
+		cam: [16.6, 1.5, 6.7],
+		look: [15.3, 1.45, 3.1],
 		fov: 32,
 		purpose: 'Sadar masalah',
 		action: 'Ayah menatap panel merah',

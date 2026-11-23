@@ -65,15 +65,15 @@ export const project = (cam: THREE.PerspectiveCamera, p: THREE.Vector3) => {
 };
 
 /** First occluder on the segment camera → point (excluding names in `skip`), or null. */
-export const occluderOf = (camPos: THREE.Vector3, p: THREE.Vector3, occ: OBB[], skip: (b: OBB) => boolean): { name: string; t: number } | null => {
+export const occluderOf = (camPos: THREE.Vector3, p: THREE.Vector3, occ: OBB[], skip: (b: OBB) => boolean): { name: string; t: number; box: OBB } | null => {
 	const d = p.clone().sub(camPos);
 	const dist = d.length();
 	d.divideScalar(dist);
-	let best: { name: string; t: number } | null = null;
+	let best: { name: string; t: number; box: OBB } | null = null;
 	for (const b of occ) {
 		if (skip(b)) continue;
 		const t = rayOBB(camPos, d, b);
-		if (t < dist - 0.03 && (!best || t < best.t)) best = { name: b.name, t };
+		if (t < dist - 0.03 && (!best || t < best.t)) best = { name: b.name, t, box: b };
 	}
 	return best;
 };
@@ -158,6 +158,8 @@ export type FrameInput = {
 	 * (scene opt-in; S01 revision — the head box alone let hair be cut off at the top).
 	 */
 	headroom?: string[];
+	/** WIDE shot: faces are small — the speaker keeps the base face angle rule, not the strict one. */
+	wide?: boolean;
 	/** Max share of the frame that OTHER characters (not the main cast listed in `headroom`) nearer than the speaker may fill (scene opt-in). */
 	crowd?: number;
 };
@@ -219,7 +221,7 @@ export const evaluateFrame = (fi: FrameInput): { v: Violation[]; score: number }
 		const toCam = cp.clone().sub(k.mouth).normalize();
 		const facing = toCam.dot(k.faceN);
 		// Scenes with the headroom opt-in read faces stricter: the speaker within ~63° of the lens.
-		const minCos = fi.headroom ? 0.45 : RULES.faceFacingMinCos;
+		const minCos = fi.headroom && !fi.wide ? 0.45 : RULES.faceFacingMinCos;
 		if (facing < minCos) v.push({ rule: 'face-turned', value: facing, who: sp });
 		score += Math.max(0, minCos - facing) * 6;
 		for (const [name, p] of marks) {
@@ -231,7 +233,7 @@ export const evaluateFrame = (fi: FrameInput): { v: Violation[]; score: number }
 			}
 			const o = occluderOf(cp, p, occ, (b) => (b as OBB & { owner: string }).owner === sp && b.name === 'head');
 			if (o) {
-				const ow = occ.find((b) => b.name === o.name);
+				const ow = o.box; // the box that really blocks (not the first one with that name)
 				v.push({ rule: 'landmark-occluded', value: o.t, who: `${sp}.${name}`, occluder: ow && (ow as OBB & { owner: string }).owner ? `${(ow as OBB & { owner: string }).owner}.${o.name}` : o.name });
 				score += 4;
 			}
@@ -281,6 +283,9 @@ export const evaluateFrame = (fi: FrameInput): { v: Violation[]; score: number }
 		if (Math.max(...xs) < 0 || Math.min(...xs) > 1) continue;
 		const hh = Math.max(...ys.map((q) => q.y)) - Math.min(...ys.map((q) => q.y));
 		if (hh < 0.25) continue; // only a FOREGROUND head (≥ 25 % of the frame height) blocks; background figures may face away
+		// A foreground head cut by the side of the frame is a "dirty single" — allowed under the OTS limits
+		// (touches the edge, the character fills ≤ 20 % of the frame).
+		if ((Math.min(...xs) < RULES.otsEdge || Math.max(...xs) > 1 - RULES.otsEdge) && coarseArea(cam, k.parts) <= RULES.otsShoulderMaxArea) continue;
 		const toCam = cp.clone().sub(k.mouth).normalize();
 		const facing = toCam.dot(k.faceN);
 		if (facing < 0.15) {

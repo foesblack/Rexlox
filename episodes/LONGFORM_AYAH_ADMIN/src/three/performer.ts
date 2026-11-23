@@ -66,7 +66,12 @@ export type Line = { s: number; e: number; d: Dialogue };
 const EASE = Easing.inOut(Easing.cubic);
 export const MAIN_CAST = ['REXLOX', 'AYAH', 'IBU'];
 /** Eyeline cheat toward the camera side for looks at the main cast (see Member3D.cheat). */
-export const cheatOf = (m: { who: string; cheat?: number }) => m.cheat ?? (MAIN_CAST.includes(m.who) ? 1.4 : 0);
+export const cheatOf = (m: { who: string; cheat?: number }, dist = 99) => {
+	// never more than half the distance to the partner (close partners: a small cheat); the sign says
+	// which side the camera is on (+Z by convention, −Z where a scene films from the other side)
+	const c = m.cheat ?? (MAIN_CAST.includes(m.who) ? 1.4 : 0);
+	return Math.sign(c) * Math.min(Math.abs(c), 0.5 * dist);
+};
 const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
 const wrap = (a: number) => {
 	if (!Number.isFinite(a)) return 0;
@@ -305,7 +310,7 @@ export const evaluateCast = (members: Member3D[], lines: Line[], f: number, scen
 		// Walking: the body faces the direction of travel (steps go where the feet point → no sideways slip).
 		// It also turns BEFORE walking: 12 frames ahead it already faces the coming direction while still standing.
 		const here = pathAt(m.path, f);
-		const ahead = pathAt(m.path, f + 30);
+		const ahead = pathAt(m.path, f + 16); // turn toward a coming walk ~0.5 s ahead (30 frames turned listeners away a full second early)
 		const dAhead = Math.hypot(ahead[0] - here[0], ahead[2] - here[2]);
 		const behind = pathAt(m.path, f - 14);
 		const dBehind = Math.hypot(here[0] - behind[0], here[2] - behind[2]);
@@ -317,7 +322,7 @@ export const evaluateCast = (members: Member3D[], lines: Line[], f: number, scen
 		// Listener turn toward the speaker (partial, eased) when standing.
 		if (speaking && speaking.d.speaker !== m.who && base[speaking.d.speaker] && (m.listenTurn ?? true) && sp < 0.01 && turnW < 0.02) {
 			const target = base[speaking.d.speaker].pos;
-			const want = yawToward(pos, [target[0], target[2] + (MAIN_CAST.includes(speaking.d.speaker) ? cheatOf(m) : 0)]);
+			const want = yawToward(pos, [target[0], target[2] + (MAIN_CAST.includes(speaking.d.speaker) ? cheatOf(m, Math.hypot(target[0] - pos[0], target[2] - pos[2])) : 0)]);
 			const k = EASE(clamp((f - speaking.s - 4) / 14, 0, 1)) * (1 - EASE(clamp((f - speaking.e + 6) / 14, 0, 1)));
 			// Partial turn (22 %), but always enough that head (±26°) + eyes can still reach the speaker:
 			// the body never leaves more than ~69° for them to cover.
@@ -375,7 +380,7 @@ export const evaluateCast = (members: Member3D[], lines: Line[], f: number, scen
 			if (!o) return null;
 			const ob = base[who].B;
 			const op = pathAt(o.path, fr);
-			const ch = MAIN_CAST.includes(who) ? cheatOf(m) : 0;
+			const ch = MAIN_CAST.includes(who) ? cheatOf(m, Math.hypot(op[0] - pos[0], op[2] - pos[2])) : 0;
 			return [op[0], op[1] + ob.height - ob.headH * 0.5, op[2] + ch];
 		};
 		const targetAt = (fr: number): Vec3 | null => {

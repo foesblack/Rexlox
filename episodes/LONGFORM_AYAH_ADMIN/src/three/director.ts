@@ -217,6 +217,7 @@ const scorePlan = (plan: AnyPlan, shot: ResolvedShot, ctx: DirectorCtx, stride: 
 			except: ctx.exceptAt(shot, fr),
 			headroom: ctx.headroom,
 			crowd: ctx.crowd,
+			wide: shot.framing === 'WIDE',
 		});
 		total += r.score;
 		if (r.v.length) bad++;
@@ -327,13 +328,19 @@ const planOnce = (shot: ResolvedShot, ctx: DirectorCtx): Plan | null => {
 					let lo = 0;
 					let hi = 0.6;
 					const base: OtsPlan = { kind: 'ots', shoulder, face, side, back, offset, lift, fov: lens, eye: true, aim: 0 };
-					for (let it = 0; it < 10; it++) {
-						const mid = (lo + hi) / 2;
-						if (shoulderArea({ ...base, aim: mid }) > 0.15) lo = mid;
-						else hi = mid;
+					// two targets: 15 % (shoulder well inside the 20 % limit) and 19 % (less pan: the face is not pushed
+					// against the far edge when the pair stands close)
+					for (const target of [0.15, 0.19]) {
+						let lo2 = lo;
+						let hi2 = hi;
+						for (let it = 0; it < 10; it++) {
+							const mid = (lo2 + hi2) / 2;
+							if (shoulderArea({ ...base, aim: mid }) > target) lo2 = mid;
+							else hi2 = mid;
+						}
+						const aim = (lo2 + hi2) / 2;
+						cands.push({ p: { ...base, aim }, note: `OTS bahu ${shoulder} mundur ${back} offset ${offset} naik ${lift} lensa ${lens}° pan ${aim.toFixed(2)}` });
 					}
-					const aim = (lo + hi) / 2;
-					cands.push({ p: { ...base, aim }, note: `OTS bahu ${shoulder} mundur ${back} offset ${offset} naik ${lift} lensa ${lens}° pan ${aim.toFixed(2)}` });
 				}
 	};
 

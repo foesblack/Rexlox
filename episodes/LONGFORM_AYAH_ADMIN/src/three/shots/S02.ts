@@ -69,7 +69,7 @@ export const SHOTS: ShotSpec[] = [
 		id: 'S02-06',
 		from: 'line:S02_A003-2',
 		framing: 'CLOSE',
-		...frameH(-0.9, -2.3, 0, -0.35, 1.15, 2.0),
+		...frameH(-0.9, -2.3, 0, -0.35, 1.25, 2.0),
 		purpose: 'Kaget gagal',
 		action: 'Ayah tersentak mundur ke sandaran',
 		audio: 'S02_A003',

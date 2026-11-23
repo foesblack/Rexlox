@@ -7,7 +7,7 @@ import { Book3D, Broom3D, HoloPanel, Table3D, type PanelData } from '../three/pr
 import { A, Arena3D } from '../three/sets3d';
 import { SHOTS } from '../three/shots/S05.ts';
 import { Pop, Screen } from '../ui';
-import { Scene3D, inFront, panelAnchor, showFrom, spec, still, useScene3D, onPanel } from './common3d';
+import { Scene3D, panelAnchor, showFrom, spec, still, useScene3D, onPanel, sidePanel } from './common3d';
 
 /**
  * S05 — PEMBERSIH TERLALU RAJIN (3D). The broom robot first targets moving
@@ -94,8 +94,9 @@ export const S05 = () => {
 			who: 'AYAH',
 			spec: spec('AYAH'),
 			path: [
-				[0, 16.6, 0.2],
-				[ch.s + 6, 16.6, 0.2],
+				// right of table T1 (x 12.4–16.8), so the camera side sees him past the table, not through its legs
+				[0, 17.6, 0.2],
+				[ch.s + 6, 17.6, 0.2],
 				[A004.e, 10.4, 0.3],
 				[ayahTurn, 9.8, 0.5],
 				[ayahTurn + 12, 9.8, 0.5],
@@ -105,14 +106,14 @@ export const S05 = () => {
 			],
 			gait: (fr) => (fr > ch.s ? 'run' : 'walk'),
 			yaw: [
-				[0, 1.2],
-				[ch.s + 6, 1.2],
-				[ayahDive + 6, 0.15],
+				[0, 0.8], // V staging with Rexlox, opened to the camera
+				[ch.s + 6, 0.8],
+				[ayahDive + 14, 0.15], // straight out from under the table (a V put his crouched head in front of Rexlox's face)
 			],
 			look: [
-				[0, [17.4, 2.1, 0.6]],
+				[0, [16.41, 1.75, 1.14]],
 				[R001.s, 'REXLOX'],
-				[pressHit - 20, [17.4, 2.1, 0.6]],
+				[pressHit - 34, [16.41, 1.75, 1.14]], // the side panel
 				[A002.s, 'REXLOX'],
 				[on.s, [12.0, 1.2, -1.5]],
 				[R002.s, 'REXLOX'],
@@ -124,7 +125,7 @@ export const S05 = () => {
 			],
 			acts: [
 				{ from: pn.s, to: A001.e, clip: M.proudStance },
-				{ from: pressHit - 20, to: pressHit + 10, clip: M.pressAt(20, 'L', 1.35) },
+				{ from: pressHit - 28, to: pressHit + 16, clip: M.pressPanel(28, 'R', -0.25, 1.3) }, // S01 sideways press on the side panel
 				{ from: A003.s, to: A003.e, clip: M.shrug },
 				{ from: ch.s + 6, to: ayahTurn, clip: M.flailRun },
 				{ from: ayahDive - 16, to: 99999, clip: M.duck, blendIn: 4 },
@@ -136,8 +137,8 @@ export const S05 = () => {
 			who: 'REXLOX',
 			spec: spec('REXLOX'),
 			path: [
-				[0, 18.0, 0.6],
-				[R003.s + 20, 18.0, 0.6],
+				[0, 19.3, 0.6],
+				[R003.s + 20, 19.3, 0.6],
 				[ch.s, 17.0, 0.4],
 				[ch.s + 40, 12.8, -0.9],
 				// waits OUTSIDE the table top (edge z 2.4), ducks, then slides under
@@ -147,17 +148,17 @@ export const S05 = () => {
 			],
 			gait: (fr) => (fr > ch.s - 5 ? 'run' : 'walk'),
 			yaw: [
-				[0, -1.6],
-				[R001.s + 6, -1.9],
-				[R002.s + 40, -2.2],
+				[0, -0.45], // opened to the camera: he reads the panel by Ayah with head + eyes, the face stays readable
+				[R001.s + 6, -0.45],
+				[R002.s + 40, -0.9],
 				[ch.s + 75, -0.9],
-				[rexDive + 8, 0.15],
+				[rexDive + 16, 0.15],
 			],
 			look: [
 				[0, 'speaker'],
-				[R001.s, [17.4, 2.1, 0.6]],
+				[R001.s, [16.41, 1.75, 1.14]], // reads the side panel
 				[R002.s + 50, [12.0, 1.2, -1.5]],
-				[R003.s, [17.4, 1.2, -0.6]],
+				[R003.s, [15.5, 1.0, 0.8]], // toward the broom, on the camera side (it was behind him: face turned away)
 				[ch.s, null],
 				[ch.s + 75, 'AYAH'],
 				[R005.s, 'AYAH'],
@@ -215,8 +216,9 @@ export const S05 = () => {
 			members={members}
 			shots={SHOTS}
 			checks={{
-				contacts: [{ id: 'panel-darurat', who: 'AYAH', part: 'handL', frame: pressHit, target: (cast, q) => onPanel(inFront(cast.AYAH.pose, 0.62, 1.75, 0.74), cast.AYAH.pose.yaw - 0.4, 1.15, 1.15)(cast, q) }],
+				contacts: [{ id: 'panel-darurat', who: 'AYAH', part: 'armR', frame: pressHit, target: (cast, q) => onPanel(sidePanel(cast.AYAH.pose, 'R', 1.5, 1.2).pos, sidePanel(cast.AYAH.pose, 'R', 1.5, 1.2).yaw, 1.15, 1.15)(cast, q) }],
 				ui: [{ frame: pressHit, state: 'tombol panel tertekan', contact: 'panel-darurat' }],
+				panelTouch: [{ who: 'AYAH', part: 'armR', windows: [[pressHit - 12, pressHit + 6]] }],
 			}}
 			collide={(f, cast) => {
 				const show = e01(f, pn.s, pn.s + 8) * (1 - e01(f, R002.e, R002.e + 10));
@@ -225,11 +227,11 @@ export const S05 = () => {
 					...arenaColliders({ gateLocked: 1, waiting: e01(f, on.s + 20, on.s + 40) }),
 					...tableColliders('T1', T1.x, T1.z),
 					...(f >= on.s ? broomColliders(q[0], q[2]) : []),
-					...(show > 0.05 && cast.AYAH ? [panelCollider(...inFront(cast.AYAH.pose, 0.62, 1.75, 0.74), cast.AYAH.pose.yaw - 0.4, 1.15)] : []),
+					...(show > 0.05 && cast.AYAH ? [panelCollider(...sidePanel(cast.AYAH.pose, 'R', 1.5, 1.2).pos, sidePanel(cast.AYAH.pose, 'R', 1.5, 1.2).yaw, 1.15)] : []),
 				];
 			}}
 			inserts={{ panel: { type: 'panel', data: panelData } }}
-			anchors={(cast) => ({ panel: panelAnchor(inFront(cast.AYAH.pose, 0.62, 1.75, 0.74), cast.AYAH.pose.yaw - 0.4) })}
+			anchors={(cast) => ({ panel: panelAnchor(sidePanel(cast.AYAH.pose, 'R', 1.5, 1.2).pos, sidePanel(cast.AYAH.pose, 'R', 1.5, 1.2).yaw) })}
 			light="arena"
 			background="#8FD0FF"
 			world={(cast) => {
@@ -262,8 +264,8 @@ export const S05 = () => {
 						<Table3D pos={[T1.x, 0, T1.z]} />
 						{f >= on.s ? <Broom3D pos={b} yaw={byaw} t={f} scale={Math.min(1, (f - on.s) / 8)} /> : null}
 						<HoloPanel
-							pos={inFront(ay, 0.62, 1.75, 0.74)}
-							yaw={ay.yaw - 0.4}
+							pos={sidePanel(ay, 'R', 1.5, 1.2).pos}
+							yaw={sidePanel(ay, 'R', 1.5, 1.2).yaw}
 							width={1.15}
 							show={e01(f, pn.s, pn.s + 8) * (1 - e01(f, R002.e, R002.e + 10))}
 							data={panelData}

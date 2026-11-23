@@ -86,11 +86,11 @@ export const S08 = () => {
 			spec: spec('REXLOX'),
 			path: [
 				[0, 16.6, 2.0],
-				[R002.s + 30, 16.6, 2.0],
+				[A003.e, 16.6, 2.0], // listens to Ayah standing; walks to the table on his own line
 				[R003.s + 30, pushX(test) + 0.05, 3.2],
-				[R004.s, pushX(test), 3.2],
-				// 1.8 from Ayah (was 0.6: his head covered Rexlox's face), V staging toward the camera
-				[R004.s + 20, 11.7, 3.0],
+				[R004.s - 26, pushX(test), 3.2],
+				// 1.8 from Ayah (was 0.6: his head covered Rexlox's face), V staging; arrives BEFORE his line
+				[R004.s - 4, 11.7, 3.0],
 				[R005.s + 10, 11.7, 3.0],
 				[push0, pushX(push0), 2.9],
 				[sc.len, pushX(sc.len), 2.9],
@@ -98,7 +98,7 @@ export const S08 = () => {
 			yaw: [
 				[0, 1.0],
 				[R003.s + 34, Math.PI / 2],
-				[R004.s + 24, 0.6],
+				[R004.s, 0.6],
 				[push0, Math.PI / 2],
 			],
 			look: [

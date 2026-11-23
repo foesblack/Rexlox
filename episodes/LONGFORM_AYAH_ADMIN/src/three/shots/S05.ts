@@ -1,11 +1,11 @@
-import { ots, q34, wideOn, type ShotSpec } from '../shotTypes.ts';
+import { q34, wideOn, type ShotSpec } from '../shotTypes.ts';
 
 /**
- * S05 — PEMBERSIH TERLALU RAJIN. Ayah (16.6, 0.2) · Rexlox (18.0, 0.6) ·
+ * S05 — PEMBERSIH TERLALU RAJIN. Ayah (17.6, 0.2) · Rexlox (19.3, 0.6) (right of table T1) ·
  * cover table T1 at (14.6, 3.4) — they end UNDER it (Rexlox 14.2, Ayah 15.1).
  * Broom spawns (12, −1.5). Waiting room floats at (2, 6.5, −7).
  */
-const ayah34 = q34(16.6, 0.2, 1.2, 1, 3.3, 2.3, 2.1);
+const ayah34 = q34(17.6, 0.2, 0.8, -1, 3.3, 2.3, 2.1); // V staging (yaw 0.8); camera on his open side, clear of table T1
 
 export const SHOTS: ShotSpec[] = [
 	{
@@ -32,8 +32,12 @@ export const SHOTS: ShotSpec[] = [
 	{
 		id: 'S05-03',
 		from: 'line:S05_R001-2',
-		framing: 'OTS',
-		...ots(16.6, 0.2, 18.0, 0.6, -1, 2.5, 1.95, 1.4),
+		// front two-shot from the right of table T1 (an OTS over Ayah pushed Rexlox's face out of frame)
+		framing: 'TWO-SHOT',
+		subject: ['REXLOX', 'AYAH'],
+		cam: [19.6, 2.4, 5.2],
+		look: [18.45, 1.8, 0.4],
+		fov: 32,
 		purpose: 'Rexlox mau membaca dulu',
 		action: 'Rexlox mencondongkan badan ke panel',
 		audio: 'S05_R001',
@@ -43,8 +47,8 @@ export const SHOTS: ShotSpec[] = [
 		fixed: true,
 		from: 'lineEnd:S05_R001-22',
 		framing: 'MEDIUM 3/4',
-		cam: [17.0, 2.35, 3.9],
-		look: [16.6, 2.05, 0.2],
+		cam: [17.9, 2.35, 3.9],
+		look: [17.6, 2.05, 0.2],
 		fov: 32,
 		purpose: 'Ayah menekan sebelum Rexlox selesai',
 		action: 'Jari Ayah menekan AKTIFKAN; “Sudah ayah tekan.”',
@@ -76,8 +80,8 @@ export const SHOTS: ShotSpec[] = [
 		id: 'S05-07',
 		from: 'line:S05_R002+50',
 		framing: 'CLOSE',
-		cam: [19.4, 2.05, 2.6],
-		look: [18.0, 1.95, 0.6],
+		cam: [17.4, 2.1, 2.9], // on Rexlox's face side (he turns to −X), right of table T1
+		look: [19.3, 1.95, 0.6],
 		fov: 30,
 		purpose: 'Rexlox sadar bahaya',
 		action: 'Rexlox menoleh ke sapu',
@@ -94,13 +98,15 @@ export const SHOTS: ShotSpec[] = [
 	{
 		id: 'S05-09',
 		from: 'line:S05_R003-2',
-		framing: 'LOW',
+		framing: 'MEDIUM 3/4',
+		subject: 'REXLOX',
 		// Revised after the test render: the old ground-level camera sat among the players and
 		// was filled by their bodies. Now a low-ish three-quarter from outside the group.
-		cam: [14.2, 1.3, 6.6],
-		look: [17.4, 1.2, -0.6],
+		// low three-quarter from Rexlox's open side, in front of table T1 (the old camera looked through its legs)
+		// above Ayah's head line, on Rexlox's face side, in front of table T1
+		cam: [16.2, 2.4, 2.9],
+		look: [19.3, 1.9, 0.6],
 		fov: 32,
-		cam2: [14.6, 1.2, 6.0],
 		purpose: 'Sapu berbalik ke pemain',
 		action: 'Lampu sapu merah, badan berputar ke arah kamera/pemain',
 		audio: 'S05_R003',
@@ -121,7 +127,8 @@ export const SHOTS: ShotSpec[] = [
 		id: 'S05-11',
 		from: 'line:S05_A004-2',
 		framing: 'TRACK',
-		cam: [2.6, 4.4, 8.0],
+		// ahead of him on the left: his face while he runs toward −X, and the gate post stays out of the line
+		cam: [-2.4, 3.6, 7.6],
 		look: [0, 1.3, 0],
 		fov: 34,
 		track: 'AYAH',
@@ -133,7 +140,9 @@ export const SHOTS: ShotSpec[] = [
 		id: 'S05-12',
 		from: 'line:S05_R004-2',
 		framing: 'MEDIUM 3/4',
-		...q34(13.7, 2.4, -0.9, 1, 3.3, 1.8, 1.6),
+		cam: [11.5, 2.7, 1.0], // high enough to see over Sinta; outside table T1 (not past its legs), on Rexlox's face side
+		look: [13.4, 1.75, 1.2],
+		fov: 30,
 		purpose: 'Rexlox memberi arah',
 		action: 'Rexlox di sisi meja melambai, menunjuk ke bawah meja',
 		audio: 'S05_R004',
@@ -184,8 +193,8 @@ export const SHOTS: ShotSpec[] = [
 		id: 'S05-17', fixed: true,
 		from: 'line:S05_A005-2',
 		framing: 'CLOSE',
-		cam: [16.15, 1.15, 5.4],
-		look: [15.35, 1.45, 3.4],
+		cam: [15.0, 1.15, 5.4], // between the front legs of T1, straight at Ayah under the table
+		look: [15.3, 1.45, 3.0],
 		fov: 30,
 		purpose: 'Ayah menyesal',
 		action: 'Ayah menunduk di bawah meja',

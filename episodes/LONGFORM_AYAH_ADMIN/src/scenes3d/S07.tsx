@@ -39,6 +39,7 @@ export const S07 = () => {
 	const members: Member3D[] = [
 		{
 			who: 'AYAH',
+			cheat: -1.4, // the house scene is filmed from the house side (−Z): eyelines cheat toward it
 			spec: spec('AYAH'),
 			path: [
 				[0, UNDER.ayah.x, UNDER.ayah.z],
@@ -56,8 +57,9 @@ export const S07 = () => {
 			yaw: [
 				[0, 0.15],
 				[cr.s + 6, -Math.PI / 2],
-				[cr.e, Math.PI],
-				[A002.s + 56, Math.PI],
+				// V toward the house-side cameras and toward Rexlox (he stands at −X)
+				[cr.e, -2.69],
+				[A002.s + 56, -2.69],
 				[A005.s + 30, Math.PI / 2 + 0.25],
 			],
 			look: [
@@ -89,6 +91,7 @@ export const S07 = () => {
 		},
 		{
 			who: 'REXLOX',
+			cheat: -1.4, // the house scene is filmed from the house side (−Z): eyelines cheat toward it
 			spec: spec('REXLOX'),
 			path: [
 				[0, UNDER.rex.x, UNDER.rex.z],
@@ -98,14 +101,15 @@ export const S07 = () => {
 				[cr.e - 1, 10.0, 2.9],
 				[cr.e, -21.6, 3.2],
 				[R004.s - 10, -21.6, 3.2],
-				[R004.s + 26, -20.9, 2.6],
+				[R004.s + 26, -21.3, 2.7], // 1.4 from Ayah (was 1.0)
 			],
 			gait: (fr) => (fr < cr.e ? 'crawl' : 'walk'),
 			yaw: [
 				[0, 0.15],
 				[cr.s + 2, -Math.PI / 2],
 				[cr.e, -2.1],
-				[R004.s + 30, Math.PI],
+				[A002.s + 60, 2.5], // Ayah has gone to the window (+X): turns to him
+				[R004.s + 30, 2.69], // V toward the house-side cameras and toward Ayah (+X)
 				[A005.s + 30, -Math.PI / 2 - 0.3],
 			],
 			look: [

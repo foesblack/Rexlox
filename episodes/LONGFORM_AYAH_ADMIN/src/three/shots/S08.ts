@@ -75,9 +75,11 @@ export const SHOTS: ShotSpec[] = [
 	{
 		id: 'S08-10',
 		from: 'line:S08_R004-2',
-		framing: 'OTS',
-		cam: [11.2, 2.4, 4.6],
-		look: [17.5, 1.0, 1.5],
+		// Rexlox speaks the plan: a medium on his face side, his pointing in frame (was an OTS looking away from him)
+		framing: 'MEDIUM 3/4',
+		subject: 'REXLOX',
+		cam: [12.7, 2.1, 6.1],
+		look: [11.7, 1.9, 3.0],
 		fov: 36,
 		purpose: 'Rencana dengan geografi jelas',
 		action: 'Rexlox menunjuk buku (alihkan sapu), lalu meja → tepi jurang',

@@ -102,9 +102,10 @@ export const S09 = () => {
 				[slideStart, Math.PI / 2],
 				[A002.s + 10, -0.6],
 				[A003.s - 16, Math.PI / 2],
-				[A004.s + 30, -2.2],
-				[R005.s + 20, -1.6],
-				[last.s + 20, -2.3],
+				// remembering the house far off to −X: body only to −1.4 (profile at most), never his back to the camera
+				[A004.s - 4, -1.4], // turned from the post before his line, not 30 frames into it
+				[R005.s + 20, -1.0],
+				[last.s + 20, -1.4],
 				[A005.s + 10, Math.PI / 2],
 			],
 			look: [
@@ -143,8 +144,11 @@ export const S09 = () => {
 			spec: spec('REXLOX'),
 			path: [
 				[0, x0 + 0.4, 5.0],
-				[setup.e, x0 + 0.4, 5.0],
-				[R001.s, 13.9, 2.3],
+				// walks to his spot during the setup (two keys on one frame made him jump 3 units)
+				[setup.s + 4, x0 + 0.4, 5.0],
+				[setup.e, 13.9, 2.3],
+				// arrives right after his line and STANDS while Ayah crosses and talks (a slow walk kept him turned away)
+				[R001.e + 30, 12.9, 1.6],
 				[R002.s, 12.9, 1.6],
 				[R002.e, 12.4, 1.2],
 				[R003.s + 16, 12.4, 1.2],
@@ -154,7 +158,8 @@ export const S09 = () => {
 			gait: (fr) => (fr >= R001.s && fr < R002.e ? 'sneak' : 'run'),
 			yaw: [
 				[0, Math.PI],
-				[R001.s, -2.2],
+				[R001.s, -0.9], // speaks opened to the camera (was −2.2: back to the lens)
+				[A001.s - 10, 0.9], // turns to watch Ayah cross the plank (+X), opened to the camera
 				[R003.s + 20, Math.PI / 2],
 				[R004.s - 6, Math.PI / 2],
 			],

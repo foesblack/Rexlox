@@ -78,7 +78,7 @@ export const S02 = () => {
 			yaw: [
 				[0, -2.0],
 				// at the sofa he opens toward the camera (V staging with Ayah); the eyeline cheat does the rest
-				[A001.s + 50, -1.3],
+				[A001.s + 50, -1.1],
 			],
 			look: [
 				[0, [-0.9, 2.0, -0.9]], // Ayah, cheated toward the camera like every eyeline
