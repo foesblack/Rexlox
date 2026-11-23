@@ -51,8 +51,8 @@ export const S08 = () => {
 				[R003.s + 20, 17.6, 1.2],
 				[R003.s + 70, 13.4, 2.3],
 				[R005.s, 13.4, 2.3],
-				[push0, pushX(push0), 3.9],
-				[sc.len, pushX(sc.len), 3.9],
+				[push0, pushX(push0), 2.9], // far side of the table: the speaking Rexlox pushes on the camera side
+				[sc.len, pushX(sc.len), 2.9],
 			],
 			yaw: [
 				[0, 1.4],
@@ -92,8 +92,8 @@ export const S08 = () => {
 				// 1.8 from Ayah (was 0.6: his head covered Rexlox's face), V staging; arrives BEFORE his line
 				[R004.s - 4, 11.7, 3.0],
 				[R005.s + 10, 11.7, 3.0],
-				[push0, pushX(push0), 2.9],
-				[sc.len, pushX(sc.len), 2.9],
+				[push0, pushX(push0), 3.9],
+				[sc.len, pushX(sc.len), 3.9],
 			],
 			yaw: [
 				[0, 1.0],

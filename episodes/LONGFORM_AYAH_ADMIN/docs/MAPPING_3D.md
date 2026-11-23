@@ -124,3 +124,27 @@ Pemeriksaan visual identitas dari sudut tiga perempat, samping dan belakang **be
 - bayangan kontak lembut di bawah kaki setiap karakter dan di bawah properti.
 
 Tidak memakai bloom, blur, atau tekstur ramai.
+
+## Gaya S01 untuk semua adegan (23 Nov 2026, disetujui pemilik)
+
+- **Wajah berlapis di semua adegan:**
+  - Ekspresi tiap tokoh dibuat otomatis dari tag naskah tiap kalimat (`speakAct`/`listenAct`) dan dari ekspresi yang ditulis manual (`exprAct`).
+  - Senyum lebar bermulut terbuka tidak dipakai sebagai wajah dasar.
+  - Mulut hanya bergerak saat tokoh bicara.
+- **Pandangan dicondongkan ke kamera** (`Member3D.cheat`):
+  - Tokoh utama menatap titik sedikit di depan lawan bicara, ke arah kamera (+Z, atau −Z untuk adegan rumah S07).
+  - Besarnya paling banyak setengah jarak antara keduanya.
+- **Posisi V:** pasangan berdiri membuka ke arah kamera, bukan saling menyamping.
+- **Penonton menoleh ke pembicara:** cukup jauh supaya kepala dan mata bisa menjangkau pembicara.
+- **Antisipasi sebelum berjalan:** tokoh mulai menghadap arah jalan 16 frame sebelumnya (dulu 30).
+- **Jalan dipindah keluar dari dialog:** jalan di tengah kalimat membuat tokoh berbalik dari kamera.
+- **Kunci arah setelah melangkah:** tanpa kunci yaw setelah melangkah, tokoh tetap menghadap arah langkahnya.
+- **Panel Ayah** (`sidePanel`): ditempatkan di samping, mengikuti S01, dan diketik dengan jangkauan ke samping (`panicTypingSide` / `pressPanel`).
+- **Kamera otomatis:**
+  - mencoba sudut dari arah wajah;
+  - punya varian OTS dengan geseran lebih kecil (bahu 19 %);
+  - mengizinkan kepala penghalang di tepi bingkai (≤ 20 %);
+  - wide shot memakai batas wajah dasar;
+  - shot INSERT, POV dan TRACK tidak terkena aturan kepala;
+  - TRACK yang `fixed` dipakai persis seperti tertulis.
+- **Pengecualian baru:** `away` (membelakangi kamera saat berjalan pergi tanpa dialog) dan `listener` (pandangan saat antisipasi). Semuanya tertulis per shot beserta alasannya.

@@ -43,8 +43,8 @@ export const S04 = () => {
 			spec: spec('AYAH'),
 			path: [
 				[0, 6.4, 0.4],
-				[A001.s - 40, 6.4, 0.4],
-				[A001.s + 20, 16.0, 0.0],
+				[A001.s - 56, 6.4, 0.4],
+				[A001.s + 2, 16.0, 0.0], // arrives as his line starts (not still walking into it)
 				[slam, 16.0, 0.0], // startles in place (a step back swung his side panel and turned him away)
 			],
 			gait: 'walk',
@@ -57,10 +57,10 @@ export const S04 = () => {
 			],
 			look: [
 				[0, 'speaker'],
-				[A001.s + 30, [16.97, 1.75, -1.41]], // the side panel
-				[R002.s + 10, [22, 3.5, 0]],
+				[A001.s + 30, [15.2, 1.75, 0.9]], // the side panel (his right, toward the camera side): he types facing the lens
+				[R002.s + 10, [19, 3.5, 3.0]], // the bridge, cheated toward the camera (he speaks while looking)
 				[R004.s, 'REXLOX'],
-				[R004.e - 20, [16.97, 1.75, -1.41]],
+				[R004.e - 20, 'REXLOX'], // relieved: to Rexlox, not back to the panel behind him
 				[un.s, houseLook],
 				[R005.e, 'REXLOX'],
 				[A004.s + 30, houseLook],
@@ -149,9 +149,10 @@ export const S04 = () => {
 			who: 'SINTA',
 			spec: spec('SINTA'),
 			path: [
-				[0, 18.0, 2.3],
-				[slam, 18.0, 2.3],
-				[slam + 12, 17.0, 2.9],
+				// behind-right of the group (she stood between the camera side and Rexlox)
+				[0, 19.6, -1.4],
+				[slam, 19.6, -1.4],
+				[slam + 12, 20.2, -2.2],
 			],
 			yaw: [[0, Math.PI / 2 - 0.3]],
 			look: [
@@ -186,10 +187,10 @@ export const S04 = () => {
 			collide={(f, cast) => {
 				const g = e01(f, R002.s + 34, slam + 4) * (1 - e01(f, undoAt + 6, undoAt + 40));
 				const show = e01(f, A001.s + 24, A001.s + 34) * (1 - e01(f, A003.e, A003.e + 10));
-				return [...arenaColliders({ gateLocked: 1, bridge: g }), ...(show > 0.05 && cast.AYAH ? [panelCollider(...sidePanel(cast.AYAH.pose, 'L').pos, sidePanel(cast.AYAH.pose, 'L').yaw, 1.1)] : [])];
+				return [...arenaColliders({ gateLocked: 1, bridge: g }), ...(show > 0.05 && cast.AYAH ? [panelCollider(...sidePanel(cast.AYAH.pose, 'R').pos, sidePanel(cast.AYAH.pose, 'R').yaw, 1.1)] : [])];
 			}}
 			inserts={{ panel: { type: 'panel', data: panelData } }}
-			anchors={(cast) => ({ panel: panelAnchor(sidePanel(cast.AYAH.pose, 'L').pos, sidePanel(cast.AYAH.pose, 'L').yaw) })}
+			anchors={(cast) => ({ panel: panelAnchor(sidePanel(cast.AYAH.pose, 'R').pos, sidePanel(cast.AYAH.pose, 'R').yaw) })}
 			light="arena"
 			background="#8FD0FF"
 			world={(cast) => {
@@ -201,8 +202,8 @@ export const S04 = () => {
 							<Book3D key={i} pos={[b.x, 0, b.z]} yaw={b.yaw} color={i + 2} />
 						))}
 						<HoloPanel
-							pos={sidePanel(ay, 'L').pos}
-							yaw={sidePanel(ay, 'L').yaw}
+							pos={sidePanel(ay, 'R').pos}
+							yaw={sidePanel(ay, 'R').yaw}
 							width={1.1}
 							show={e01(f, A001.s + 24, A001.s + 34) * (1 - e01(f, A003.e, A003.e + 10))}
 							data={panelData}

@@ -65,18 +65,25 @@ export const S10 = () => {
 				// steps in to Rexlox for the hand on his shoulder (A003), stays there for Rexlox's answer
 				[A003.s - 4, 16.85, -1.2],
 				[A003.s + 14, 15.72, -1.1],
-				[R004.e, 15.72, -1.1], // listens to Rexlox's whole line standing, then walks to the build spot
+				// steps back out after the hand on the shoulder: standing that close put his head in front of Rexlox's face
+				[A003.e + 4, 15.72, -1.1],
+				[A003.e + 22, 16.6, -1.25],
+				[R004.e + 10, 16.6, -1.25], // listens to Rexlox's whole line standing, then walks to the build spot
 				[A004.s - 10, BUILD.x - 2.4, BUILD.z + 2.1],
 			],
 			yaw: [
 				[0, -Math.PI / 2],
 				[jumpA + 40, -0.9], // V staging toward the camera
+				[A003.e + 18, -0.9], // after stepping back: facing Rexlox again (else he keeps the step's facing)
 				[A004.s, 0.6],
 			],
 			look: [
 				[0, 'REXLOX'],
 				[A001.s, [16.2, 2.1, 0.2]], // the ground at his front, toward the camera
 				[R002.s, 'REXLOX'],
+				// hand on the shoulder (they stand 0.9 apart): his eyeline cheats well in front of Rexlox so his face turns out
+				[A003.s, [14.9, 2.2, 0.5]],
+				[A003.e + 4, 'REXLOX'],
 				[A004.s, [BUILD.x - 2.2, 0.8, BUILD.z + 0.6]],
 			],
 			acts: [
@@ -95,7 +102,7 @@ export const S10 = () => {
 				[0, 18.0, -0.8],
 				// 2 units beside Ayah at the same depth (was 1 unit, in front of him: one face always hid the other)
 				[ret.e, 14.8, -1.0],
-				[R004.e, 14.8, -1.0], // says his line standing (walking turned him away), then goes to build
+				[R004.e + 10, 14.8, -1.0], // says his line standing (walking turned him away), then goes to build
 				[A004.s - 20, BUILD.x + 2.2, BUILD.z + 2.0],
 			],
 			yaw: [
@@ -124,7 +131,7 @@ export const S10 = () => {
 				path: [
 					[0, 11.6 + i * 1.3, -3.2 + i * 0.3],
 					[R004.s + 40 + i * 10, 11.6 + i * 1.3, -3.2 + i * 0.3],
-					[bd.s - 10, BUILD.x - 1 + i * 1.2, BUILD.z + 3.2],
+					[bd.s - 10, BUILD.x + 0.5 + i * 1.2, BUILD.z - 1.4], // behind the build site (in front they hid Ayah's face)
 				],
 				visible: showFrom(ret.s + 4 + i * 8, 99999, 6),
 				look: [
@@ -182,8 +189,9 @@ export const S10 = () => {
 			spec: spec('IBU'),
 			path: [
 				[0, 7, -5.6],
-				[I001.s - 30, 7, -5.6],
+				[I001.s - 44, 7, -5.6], // a slower walk to the doorway (a short fast one slid the planted foot)
 				[I001.s + 10, 6.6, -3.7],
+				[I001.s + 16, 6.6, -3.7], // planted stop in the doorway before she walks in
 				[I001.s + 60, 2.6, -0.4],
 			],
 			yaw: [
@@ -193,7 +201,8 @@ export const S10 = () => {
 			],
 			look: [
 				[0, [7, 1.3, -6]],
-				[I001.s - 10, 'AYAH'],
+				[I001.s - 30, null], // looks where she walks (not back at the stove)
+				[I001.s + 64, 'AYAH'], // looks where she walks first, then at Ayah once she has arrived
 				[R005.s, 'REXLOX'],
 			],
 			acts: [

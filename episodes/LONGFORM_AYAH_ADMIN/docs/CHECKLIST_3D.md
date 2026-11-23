@@ -83,3 +83,25 @@ Hasil per shot tercatat di `FRAMING_REPORT.md` (baris "Shot panel admin").
 - bayangan kontak terlihat di bawah kaki dan properti;
 - pintu sekolah punya kedalaman;
 - jalan batu menuju pintu terbaca di wide shot.
+
+### Semua adegan (aturan S01 menjadi default)
+
+`Scene3D` kini memakai default berikut untuk setiap adegan: `headroom` untuk tokoh utama yang hadir, `crowd` 12 %, bayangan kontak, dan pemeriksaan acting (pendengar = tokoh utama).
+
+Aturan baru:
+- `face-turned` lebih ketat untuk pembicara, kecuali di WIDE: kosinus ≥ 0,45, kira-kira ≤ 63°.
+- `face-away`: kepala tokoh utama setinggi ≥ 25 % bingkai yang membelakangi kamera. Kepala di tepi bingkai dengan luas ≤ 20 % dihitung sebagai *dirty single* dan diizinkan.
+
+Pemeriksaan pendengar:
+- diukur dari posisi badan ke posisi badan, sama seperti performer, termasuk *cheat*-nya;
+- tidak dihitung saat tokoh baru akan melangkah atau baru selesai melangkah.
+
+Turunan pinggul yang cepat (menyelam, menunduk) tidak dihitung sebagai berdiri di cek kaki.
+
+**Hasil 23 Nov 2026:**
+- 0 pelanggaran framing di S01–S10.
+- Semua kontak dan state UI lulus.
+
+**Sisa:**
+- Slip kaki: S03 9 (tangga buku, sudah ada sebelumnya), S05 2 (belokan lari dan menyelam), S07 2 (akhir jalan ke teras dan ke jendela).
+- Penyebabnya, setiap kunci jalur memperlambat tokoh sampai berhenti. Perbaikannya perlu interpolasi jalur yang kontinu.

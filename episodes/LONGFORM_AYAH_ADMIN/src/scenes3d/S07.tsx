@@ -100,8 +100,8 @@ export const S07 = () => {
 				[freezeEnd, 11.1, 2.95],
 				[cr.e - 1, 10.0, 2.9],
 				[cr.e, -21.6, 3.2],
-				[R004.s - 10, -21.6, 3.2],
-				[R004.s + 26, -21.3, 2.7], // 1.4 from Ayah (was 1.0)
+				[R004.s - 44, -21.6, 3.2],
+				[R004.s - 10, -21.3, 2.7], // 1.4 from Ayah (was 1.0); repositions BEFORE his line
 			],
 			gait: (fr) => (fr < cr.e ? 'crawl' : 'walk'),
 			yaw: [
@@ -109,7 +109,7 @@ export const S07 = () => {
 				[cr.s + 2, -Math.PI / 2],
 				[cr.e, -2.1],
 				[A002.s + 60, 2.5], // Ayah has gone to the window (+X): turns to him
-				[R004.s + 30, 2.69], // V toward the house-side cameras and toward Ayah (+X)
+				[R004.s - 6, 2.69], // V toward the house-side cameras and toward Ayah (+X)
 				[A005.s + 30, -Math.PI / 2 - 0.3],
 			],
 			look: [

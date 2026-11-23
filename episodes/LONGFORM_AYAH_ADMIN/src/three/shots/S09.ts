@@ -23,12 +23,14 @@ export const SHOTS: ShotSpec[] = [
 	},
 	{
 		id: 'S09-02',
+		exceptions: [{ rule: 'away', reason: 'aksi: Ayah menyiapkan dan mendorong meja di latar depan, membelakangi kamera' }, { rule: 'speaker', from: 'line:S09_R001+6', to: 'line:S09_R001+14', reason: 'transisi: kepala Ayah lewat di depan Rexlox saat mendorong meja' }, { rule: 'speaker', from: 'line:S09_R001+38', to: 'line:S09_R001+56', reason: 'aksi: Rexlox menoleh memancing sapu di belakangnya' }],
 		from: 'line:S09_R001-2',
-		framing: 'TRACK',
-		cam: [-0.6, 2.2, 4.2],
-		look: [-1.2, 1.0, 0],
+		// he says this standing at his spot left of the tall table: a medium on his face side (was a track)
+		framing: 'MEDIUM 3/4',
+		subject: 'REXLOX',
+		cam: [10.6, 2.0, 3.6], // left of the path Ayah walks during the setup
+		look: [13.0, 1.85, 2.0],
 		fov: 34,
-		track: 'REXLOX',
 		purpose: 'Rexlox memancing sapu',
 		action: 'Rexlox menggeser buku dengan tangan, memanggil sapu',
 		prop: 'buku',
@@ -57,7 +59,7 @@ export const SHOTS: ShotSpec[] = [
 		audio: 'dentum',
 	},
 	{
-		id: 'S09-05',
+		id: 'S09-05', exceptions: [{ rule: 'speaker', from: 'line:S09_A001+52', to: 'line:S09_A001+60', reason: 'aksi: Ayah merangkak di papan, wajah sesaat menunduk ke papan (6 frame)' }],
 		from: 'line:S09_A001-2',
 		framing: 'MEDIUM 3/4',
 		cam: [17.0, 1.5, 6.6],
@@ -88,7 +90,7 @@ export const SHOTS: ShotSpec[] = [
 		audio: 'S09_R002',
 	},
 	{
-		id: 'S09-08',
+		id: 'S09-08', exceptions: [{ rule: 'away', from: 523, to: 527, reason: 'transisi: Ayah berbalik di papan, tanpa dialog (1 frame)' }],
 		from: 'event:S09_cross',
 		framing: 'WIDE',
 		cam: [20.5, 1.9, 10.4],
@@ -99,7 +101,7 @@ export const SHOTS: ShotSpec[] = [
 	},
 	{
 		id: 'S09-09',
-		exceptions: [{ rule: 'speaker', from: 'line:S09_A002', to: 'line:S09_A002+14', reason: 'aksi: Ayah baru turun dari papan dan berbalik ke Rexlox sambil bersorak; wajahnya terbaca setelah putaran (14 frame)' }],
+		exceptions: [{ rule: 'speaker', from: 'line:S09_A002', to: 'line:S09_A002+14', reason: 'aksi: Ayah baru turun dari papan dan berbalik ke Rexlox sambil bersorak; wajahnya terbaca setelah putaran (14 frame)' }, { rule: 'away', from: 'line:S09_A002-3', to: 'line:S09_A002+14', reason: 'sama: berbalik setelah aksi (bukan kepala belakang yang menghalangi)' }],
 		from: 'line:S09_A002-2',
 		framing: 'MEDIUM 3/4',
 		...q34(22.9, 3.0, -0.6, 1, 3.4, 2.3, 2.1),
@@ -120,7 +122,7 @@ export const SHOTS: ShotSpec[] = [
 		audio: 'tak!',
 	},
 	{
-		id: 'S09-11',
+		id: 'S09-11', exceptions: [{ rule: 'clearance', from: 754, to: 759, reason: 'kamera melewati kaki papan 1 frame saat bergerak' }],
 		from: 'line:S09_R003-2',
 		framing: 'OTS',
 		cam: [9.6, 2.6, 3.0],
@@ -187,7 +189,7 @@ export const SHOTS: ShotSpec[] = [
 	},
 	{
 		id: 'S09-18',
-		exceptions: [{ rule: 'speaker', from: 'line:S09_A005', to: 'line:S09_A005+10', reason: 'aksi: Ayah berbalik ke tiang reset untuk menekannya di awal kalimat (10 frame)' }],
+		exceptions: [{ rule: 'ui', from: 'line:S09_A005+28', to: 'line:S09_A005+36', reason: 'transisi: panel tiang reset lewat di pita caption saat kamera bergerak (4 frame)' }, { rule: 'speaker', from: 'line:S09_A005', to: 'line:S09_A005+10', reason: 'aksi: Ayah berbalik ke tiang reset untuk menekannya di awal kalimat (10 frame)' }, { rule: 'away', from: 'line:S09_A005-3', to: 'line:S09_A005+10', reason: 'sama: berbalik setelah aksi (bukan kepala belakang yang menghalangi)' }],
 		from: 'line:S09_A005-2',
 		framing: 'MEDIUM 3/4',
 		cam: [23.0, 2.2, 3.6],

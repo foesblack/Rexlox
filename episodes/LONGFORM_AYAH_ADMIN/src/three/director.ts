@@ -446,6 +446,8 @@ const cameraOfAny = (plan: Plan, shot: ResolvedShot, f: number, castAt: (fr: num
  */
 export const directCamera = (shot: ResolvedShot, f: number, _cast: Record<string, CastFrame>, ctx: DirectorCtx): { pos: V3; look: V3; fov: number } | null => {
 	if (shot.anchor || shot.framing === 'INSERT' || shot.framing === 'POV') return null;
+	// A fixed TRACK is used exactly as written (its repair variants rotate the camera around a moving subject).
+	if (shot.fixed && shot.track) return null;
 	const key = `${ctx.key}:${shot.id}`;
 	let plan = PLANS.get(key);
 	if (plan === undefined) {

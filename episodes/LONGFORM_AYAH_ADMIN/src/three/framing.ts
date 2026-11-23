@@ -276,7 +276,7 @@ export const evaluateFrame = (fi: FrameInput): { v: Violation[]; score: number }
 	// height turned away from the lens reads as a blocker, not a person (OTS shoulder excepted).
 	for (const who of fi.headroom ?? []) {
 		const k = fi.kin[who];
-		if (!k || who === fi.otsShoulder) continue;
+		if (!k || who === fi.otsShoulder || ex.has('away')) continue; // 'away': a written exception (walking off, no dialogue)
 		const ys = k.headCorners.map((c) => project(cam, c));
 		if (!ys.every((q) => q.inFront)) continue;
 		const xs = ys.map((q) => q.x);

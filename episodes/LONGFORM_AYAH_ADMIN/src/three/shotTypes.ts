@@ -42,7 +42,7 @@ export type ShotSpec = {
 	subject?: string | string[];
 	/** OTS roles: whose shoulder is in the foreground, whose face is framed. */
 	ots?: { shoulder: string; face: string };
-	/** Explicit, written exceptions to the framing rules (rule = clearance | speaker | margin | ots | ui | ui-label), optional frame range. */
+	/** Explicit, written exceptions to the framing rules (rule = clearance | speaker | margin | ots | ui | ui-label | away = back of a head while walking off | listener = eyeline during an anticipation), optional frame range. */
 	exceptions?: { rule: string; from?: Ref; to?: Ref; reason: string }[];
 	/** Production notes per shot (shot list): gaze targets, prop contact, NPC response, reason for the cut, UI state, cue. */
 	gaze?: string;

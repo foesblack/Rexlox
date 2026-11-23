@@ -45,6 +45,7 @@ export const run = (only: string[] = []) => {
 		const footState = new Map<string, { x: number; z: number; max: number; from: number }>();
 		const prevPos = new Map<string, [number, number]>();
 		const prevY = new Map<string, number>();
+		const prevHip = new Map<string, number>();
 		const feet: { who: string; foot: string; from: number; to: number; slip: number }[] = [];
 		const ground: { who: string; foot: string; frame: number; depth: number }[] = [];
 		const pen = new Map<string, { a: string; b: string; first: number; worst: number; count: number }>();
@@ -195,7 +196,17 @@ export const run = (only: string[] = []) => {
 							since = Math.max(since, k);
 						}
 						if (lk !== 'speaker' && lk !== cur.who) continue; // directed at an object / someone else on purpose
+						if (except.includes('listener')) continue; // written exception for this shot range
 						if (f - since < 16) continue; // a gaze shift in progress: eyes lead, the head (and for big turns the body) follows within ~16 frames
+						// about to step off: the performer turns toward a coming walk 16 frames ahead (anticipation)
+						{
+							const now = out.cast[who].pose;
+							const soon = out.ctx.castAt(Math.min(f + 16, len - 1))[who]?.pose;
+							if (soon && Math.hypot(soon.x - now.x, soon.z - now.z) > 0.02) continue;
+							// …or just stepped (still settling out of the walk's facing)
+							const before = out.ctx.castAt(Math.max(0, f - 16))[who]?.pose;
+							if (before && Math.hypot(before.x - now.x, before.z - now.z) > 0.02) continue;
+						}
 						const k = kin[who];
 						// measured against the same cheated point the performer looks at
 						const dd = Math.hypot(out.cast[cur.who].pose.x - out.cast[who].pose.x, out.cast[cur.who].pose.z - out.cast[who].pose.z);
@@ -270,7 +281,10 @@ export const run = (only: string[] = []) => {
 				const py = prevY.get(who);
 				prevY.set(who, c.pose.y);
 				// Rising or falling (a hop, a jump, a climb): the base height is not a surface.
-				const airborne = py !== undefined && Math.abs(c.pose.y - py) > 0.002;
+				// …or dropping fast (a dive / duck: hips fall > 0.08 in one frame) — a transition, not a stance
+				const ph = prevHip.get(who);
+				prevHip.set(who, c.pose.hipY);
+				const airborne = (py !== undefined && Math.abs(c.pose.y - py) > 0.002) || (ph !== undefined && Math.abs(c.pose.hipY - ph) > 0.08);
 				const pp = prevPos.get(who);
 				prevPos.set(who, [c.pose.x, c.pose.z]);
 				const walking = !!pp && Math.hypot(c.pose.x - pp[0], c.pose.z - pp[1]) > 0.002 && Math.abs(c.pose.lean) < 0.6 && c.pose.hipY > -0.25;

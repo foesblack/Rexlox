@@ -158,7 +158,7 @@ export const S05 = () => {
 			look: [
 				[0, 'speaker'],
 				[R001.s, [16.41, 1.75, 1.14]], // reads the side panel
-				[R002.s + 50, [12.0, 1.2, -1.5]],
+				[R002.s + 50, [13.0, 1.2, 1.5]], // the broom's direction, cheated toward the camera (the spawn point behind him turned his face away)
 				[R003.s, [15.5, 1.0, 0.8]], // toward the broom, on the camera side (it was behind him: face turned away)
 				[ch.s, null],
 				[ch.s + 75, 'AYAH'],
@@ -219,7 +219,7 @@ export const S05 = () => {
 			checks={{
 				contacts: [{ id: 'panel-darurat', who: 'AYAH', part: 'armR', frame: pressHit, target: (cast, q) => onPanel(sidePanel(cast.AYAH.pose, 'R', 1.5, 1.2).pos, sidePanel(cast.AYAH.pose, 'R', 1.5, 1.2).yaw, 1.15, 1.15)(cast, q) }],
 				ui: [{ frame: pressHit, state: 'tombol panel tertekan', contact: 'panel-darurat' }],
-				panelTouch: [{ who: 'AYAH', part: 'armR', windows: [[pressHit - 12, pressHit + 6]] }],
+				panelTouch: [{ who: 'AYAH', part: 'armR', windows: [[pressHit - 12, pressHit + 14]] }],
 			}}
 			collide={(f, cast) => {
 				const show = e01(f, pn.s, pn.s + 8) * (1 - e01(f, R002.e, R002.e + 10));

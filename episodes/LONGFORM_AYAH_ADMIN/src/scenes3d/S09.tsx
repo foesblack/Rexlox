@@ -64,7 +64,7 @@ export const S09 = () => {
 	const bookP = pathAt(bookPath, f);
 	const broomKeys: PathKey[] = [
 		[0, 8.6, -1.5],
-		[R001.s + 50, 11.6, 0.9],
+		[R001.s + 50, 10.8, -0.8], // patrols behind, not between the camera and Rexlox's spot
 		[stuck.s, 9.6, -0.6],
 		[stuck.e + 14, 9.9, -0.4],
 		[A003.s, 14.2, 2.6],
@@ -146,22 +146,21 @@ export const S09 = () => {
 				[0, x0 + 0.4, 5.0],
 				// walks to his spot during the setup (two keys on one frame made him jump 3 units)
 				[setup.s + 4, x0 + 0.4, 5.0],
-				[setup.e, 13.9, 2.3],
-				// arrives right after his line and STANDS while Ayah crosses and talks (a slow walk kept him turned away)
-				[R001.e + 30, 12.9, 1.6],
-				[R002.s, 12.9, 1.6],
-				[R002.e, 12.4, 1.2],
-				[R003.s + 16, 12.4, 1.2],
-				[R003.s + 70, 15.0, -1.3],
+				[setup.e - 14, 13.0, 2.0], // arrives before his line; just left of the tall table (x 13.7–18.1): its legs hid his face from the camera side
+				// STAYS on this spot through his first three lines and Ayah's crossing: every small shuffle between
+				// lines turned him toward the walk, away from the camera
+				[R003.e, 13.0, 2.0], // then runs to help
+				[R003.e + 40, 15.0, -1.3],
+				[R003.e + 46, 15.0, -1.3], // planted stop at the turn
 				[R004.s - 10, 18.0, -0.8],
 			],
 			gait: (fr) => (fr >= R001.s && fr < R002.e ? 'sneak' : 'run'),
 			yaw: [
 				[0, Math.PI],
-				[R001.s, -0.9], // speaks opened to the camera (was −2.2: back to the lens)
+				[setup.e - 10, -0.9], // speaks opened to the camera (was −2.2: back to the lens); turned before his line
 				[A001.s - 10, 0.9], // turns to watch Ayah cross the plank (+X), opened to the camera
-				[R003.s + 20, Math.PI / 2],
-				[R004.s - 6, Math.PI / 2],
+				[R003.s - 6, 1.0], // toward Ayah (+X), opened to the camera — turned before his line starts
+				[R004.s - 6, 1.0],
 			],
 			look: [
 				[0, [x0, 1.2, 3.4]],
@@ -209,7 +208,7 @@ export const S09 = () => {
 			checks={{
 				contacts: [
 					// Table bridge: a hand is planted on the board while Ayah crawls across (palm centre ≈ 0.2 above the board).
-					...[cross.s + 8, Math.round((cross.s + cross.e) / 2), Math.round(cross.s + 0.62 * (cross.e - cross.s))].map((fr, i) => ({ id: `jembatan-tangan-${i + 1}`, who: 'AYAH', part: 'anyHand' as const, frame: fr, target: onRect(20.5 - TABLE.w / 2, 20.5 + TABLE.w / 2, T1.z - TABLE.d / 2, T1.z + TABLE.d / 2, boardTop + 0.2), tol: 0.12 })),
+					...[cross.s + 8, Math.round((cross.s + cross.e) / 2), Math.round(cross.s + 0.55 * (cross.e - cross.s))].map((fr, i) => ({ id: `jembatan-tangan-${i + 1}`, who: 'AYAH', part: 'anyHand' as const, frame: fr, target: onRect(20.5 - TABLE.w / 2, 20.5 + TABLE.w / 2, T1.z - TABLE.d / 2, T1.z + TABLE.d / 2, boardTop + 0.2), tol: 0.12 })),
 					// Reset: Ayah's right hand on the red button of the post at the press frame.
 					{ id: 'reset-tombol', who: 'AYAH', part: 'handR', frame: pressHit, target: onDisc(post[0], post[2], 0.42, post[1] + 0.2), tol: 0.12 },
 				],

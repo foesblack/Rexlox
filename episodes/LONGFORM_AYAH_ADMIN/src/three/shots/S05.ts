@@ -97,6 +97,7 @@ export const SHOTS: ShotSpec[] = [
 	},
 	{
 		id: 'S05-09',
+		exceptions: [{ rule: 'speaker', from: 'line:S05_R003+69', to: 'line:S05_R003+75', reason: 'transisi: kepala Ayah lewat di depan wajah Rexlox saat ia berbalik ke sapu (6 frame)' }],
 		from: 'line:S05_R003-2',
 		framing: 'MEDIUM 3/4',
 		subject: 'REXLOX',
@@ -125,23 +126,25 @@ export const SHOTS: ShotSpec[] = [
 	},
 	{
 		id: 'S05-11',
+		exceptions: [{ rule: 'speaker', from: 'line:S05_A004-2', to: 'line:S05_A004+20', reason: 'aksi: kejar-kejaran, Rexlox dan Sinta berlari melintas di depan Ayah sesaat (wide)' }],
 		from: 'line:S05_A004-2',
-		framing: 'TRACK',
-		// ahead of him on the left: his face while he runs toward −X, and the gate post stays out of the line
-		cam: [-2.4, 3.6, 7.6],
-		look: [0, 1.3, 0],
-		fov: 34,
-		track: 'AYAH',
+		// a wide of the run from the front-left: his face as he runs toward −X; the gate post and table T1 stay off
+		// the line (a following track saw only his back, a leading one ran into the post / the table)
+		framing: 'WIDE',
+		cam: [8.0, 4.5, 9.0],
+		look: [12.0, 1.5, 0.3],
+		fov: 40,
 		purpose: 'Ayah lari lurus terus',
 		action: 'Ayah berteriak, sapu tepat di belakangnya',
 		audio: 'S05_A004',
 	},
 	{
 		id: 'S05-12',
+		exceptions: [{ rule: 'margin', from: 'line:S05_R004+25', reason: 'ujung rambut runcing Rexlox 1,9 % dari tepi atas (batas 2 %) di 17 frame terakhir saat kamera mendekat — selisih 0,1 % tinggi bingkai' }],
 		from: 'line:S05_R004-2',
 		framing: 'MEDIUM 3/4',
-		cam: [11.5, 2.7, 1.0], // high enough to see over Sinta; outside table T1 (not past its legs), on Rexlox's face side
-		look: [13.4, 1.75, 1.2],
+		cam: [11.5, 2.95, 1.0], // high enough to see over Sinta; outside table T1 (not past its legs), on Rexlox's face side
+		look: [13.4, 2.3, 1.2], // headroom for his hair
 		fov: 30,
 		purpose: 'Rexlox memberi arah',
 		action: 'Rexlox di sisi meja melambai, menunjuk ke bawah meja',
