@@ -29,7 +29,7 @@ export const S03 = () => {
 	const inEgg = f >= EGG_AT && f < BACK;
 	const stand = G2.s + 8;
 	const crowd: Figure[] = [
-		{ x: -8, z: 4.5, act: 'enter', from: 536, x2: -3.9, z2: 2.6, yaw: 1.3 },
+		{ x: -8, z: 4.5, act: 'enter', from: 536, x2: -5.4, z2: 2.0, yaw: 1.3 },
 		{ x: 8.5, z: 5, act: 'enter', from: 545, x2: 4.2, z2: 2.4, yaw: -1.3 },
 		{ x: -7.5, z: -1.0, act: 'enter', from: 552, x2: -3.0, z2: 0.0, yaw: 1.4 },
 		{ x: -4.8, z: 0.6, yaw: 1.3, act: 'cheer', from: R3.s + 70, to: BACK },
@@ -46,8 +46,8 @@ export const S03 = () => {
 			'REXLOX',
 			[
 				[0, X('OFFICE', 0), -1.4],
-				[stand - 2, X('OFFICE', 0), -1.4],
-				[stand + 14, X('OFFICE', 0), -0.75],
+				[stand - 14, X('OFFICE', 0), -1.4],
+				[stand + 2, X('OFFICE', 0), -0.75],
 				[stand + 18, X('OFFICE', 0), -0.75],
 				[stand + 48, X('OFFICE', 0.1), -0.1],
 				[EGG_AT, X('EGG', 3.2), -1.2, 0, 'cut'],

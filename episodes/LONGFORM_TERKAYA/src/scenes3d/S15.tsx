@@ -31,7 +31,7 @@ export const S15 = () => {
 		dash(8.3, 2, START + 1),
 		{ x: 6.2, z: -0.6, yaw: 0.9, act: 'trade', s: 1 },
 		{ x: 8.0, z: 0.1, yaw: -1.6, act: 'trade', s: 3 },
-		{ x: 9.4, z: 3.4, act: 'run', x2: 9.4, z2: 9.6, s: 4 },
+		{ x: 11.4, z: 3.4, act: 'run', x2: 11.4, z2: 9.6, s: 4 },
 		{ x: -10.4, z: 10.4, act: 'run', x2: 2.0, z2: 10.4, s: 2 },
 		{ x: -3.4, z: -1.65, yaw: 0.2, act: 'cheer', from: 40, to: 2000, s: 5 },
 		{ x: -1.6, z: -1.65, yaw: -0.2, s: 1 },
@@ -53,11 +53,11 @@ export const S15 = () => {
 	const tr = runner(-0.05, START);
 	const br = runner(4.25, START + 1);
 	const members: Member3D[] = [
-		mem('REXLOX', [[0, O + 5.2, 4.6], [4, O + 5.2, 4.6], [112, O + 0.0, 2.4], [RUN, O + 0.0, 2.4], [ARR, O + LX, 2.1], ...rr.keys], {
+		mem('REXLOX', [[0, O + 5.2, 4.6], [4, O + 5.2, 4.6], [112, O + 0.0, 2.4], [RUN, O + 0.0, 2.4], [632, O + HX + 1.1, 2.3], [646, O + HX - 1.1, 2.2], [ARR, O + LX, 2.1], ...rr.keys], {
 			gait: (fr) => (fr > RUN - 20 ? 'run' : 'walk'),
 			yaw: [[0, -1.1], [120, 0.4], [B1.s, 0.45], [T.s + 10, 0.4], [T.s + 26, -0.5], [R2.s, -0.45], [ARR + 6, 1.1], [START - 20, 1.35]],
 			look: [[0, P('EGG', 0, 1.6, 3)], [40, P('EGG', 3, 1.8, 0)], [84, P('EGG', -4, 1.8, 2)], [B1.s - 6, 'PEMAIN_BARU'], [R1.s + 4, P('EGG', 0.9, 1.4, 4.0)], [R1.s + 24, 'PEMAIN_BARU'], [B2.e + 2, P('EGG', 0.1, 1.3, 3.6)], [416, P('EGG', 0.2, 0.2, 3.2)], [T.s + 4, 'PEMAIN_TERAKHIR'], [ARR, 'PEMAIN_TERAKHIR'], [COUNT + 20, P('EGG', -2, 1.4, 2.4)]],
-			acts: [{ from: R1.s - 4, to: R1.e + 4, clip: M.neckRub }, { from: B2.e + 2, to: 408, clip: M.holdDevice }, { from: 412, to: T.s - 4, clip: M.lookAtFeet }, { from: T.e - 4, to: R2.s - 4, clip: M.waveOff }, { from: R2.s - 2, to: R2.e - 8, clip: M.callOver }, { from: COUNT, to: START, clip: M.readyCrouch, blendIn: 14 }, rr.act],
+			acts: [{ from: R1.s - 4, to: R1.e + 4, clip: M.neckRub }, { from: B2.e + 2, to: 408, clip: M.holdDevice }, { from: 412, to: T.s - 4, clip: M.lookAtFeet }, { from: T.e - 4, to: R2.s - 4, clip: M.waveOff }, { from: R2.s - 2, to: R2.e - 8, clip: M.callOver }, { from: 622, to: 658, clip: M.hopArc(10, 14, 0.7), blendIn: 1, blendOut: 4 }, { from: COUNT, to: START, clip: M.readyCrouch, blendIn: 14 }, rr.act],
 			face: [[0, { eyes: 'open', brows: 'up', mouth: 'smallSmile' }], [R1.s - 4, { eyes: 'listen', brows: 'worried', mouth: 'smallSmile' }], [B2.s + 20, { eyes: 'listen', brows: 'neutral', mouth: 'closed' }], [416, { eyes: 'listen', brows: 'worried', mouth: 'closed', blink: true }], [T.s + 10, { eyes: 'wide', brows: 'up', mouth: 'closed' }], [R2.s - 8, { eyes: 'pleased', brows: 'up', mouth: 'smile' }], [ARR, { eyes: 'pleased', brows: 'pleased', mouth: 'smile' }]],
 		}),
 		mem('PEMAIN_BARU', [[0, O + 9.0, 2.2], [66, O + 9.0, 2.2], [B1.s - 14, O + 2.3, 2.6], [R2.e + 10, O + 2.3, 2.6], [R2.e + 36, O + 4.4, 3.4]], { gait: 'run', yaw: [[0, -1.2], [B1.s - 8, -0.7]], look: [[0, 'REXLOX'], [B2.s - 20, P('EGG', 0.2, 1.2, 3.0)], [B2.s + 4, 'REXLOX'], [T.s, 'PEMAIN_TERAKHIR'], [R2.s, 'REXLOX']], acts: [{ from: B1.s, to: B1.e - 10, clip: M.point('R') }, { from: B2.s + 6, to: B2.e, clip: M.shrug }, { from: R2.e + 40, to: 9999, clip: M.cheer }] }),

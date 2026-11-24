@@ -770,3 +770,5 @@ export const pushDoor: Clip = (t) => {
 	const shove = 0.07 * Math.max(0, Math.sin((t / 16) * Math.PI * 2)) * k;
 	return { lean: 0.01 * k + 0.5 * shove, armLFwd: (1.56 + shove) * k, armRFwd: (1.56 + shove) * k, armLOut: -0.05, armROut: -0.05, legRFwd: -0.3 * k, legLFwd: 0.12 * k };
 };
+/** Holding a phone up in front of the chest with both hands. */
+export const holdPhone: Clip = () => ({ armLFwd: 1.62, armRFwd: 1.62, armLOut: -0.24, armROut: -0.24, headPitch: 0.16 });

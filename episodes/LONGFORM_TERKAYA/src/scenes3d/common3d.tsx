@@ -34,6 +34,8 @@ export type CaptureOut = {
 	anchors: Record<string, Anchor>;
 	inserts: Record<string, InsertContent>;
 	checks: SceneChecks;
+	/** The set / prop elements of this frame (only called by scripts/check-tree.mjs). */
+	tree: () => ReactNode;
 };
 export const CAPTURE: { scene: SceneInfo | null; f: number; out: CaptureOut | null } = { scene: null, f: 0, out: null };
 
@@ -163,7 +165,7 @@ export const Scene3D = ({
 	const wld = ctx.worldAt(f);
 	const anc = anchors ? anchors(cast, f) : {};
 	if (CAPTURE.scene) {
-		CAPTURE.out = { members, cast, shots: resolved, ctx, world: wld, anchors: anc, inserts: inserts ?? {}, checks: checks ?? {} };
+		CAPTURE.out = { members, cast, shots: resolved, ctx, world: wld, anchors: anc, inserts: inserts ?? {}, checks: checks ?? {}, tree: () => world(cast, f) };
 		return null;
 	}
 	return (
@@ -270,7 +272,7 @@ export const mem = (who: string, path: PathKey[], o: Omit<Partial<Member3D>, 'wh
 
 /* ---------- the egg challenge (EGG lane z = −3) ---------- */
 export type Spot = [number, number, number]; // x, y, z (local)
-export const COURSE: Record<'start' | 'p1' | 'p2' | 'p3' | 'door' | 'p4' | 'prize', Spot> = { start: [-7.3, 0, -3], p1: [-5.4, 0.5, -3], p2: [-2.9, 0.8, -3], p3: [-0.4, 0.5, -3], door: [0.95, 0, -3], p4: [4.0, 0.6, -3], prize: [5.35, 0, -3] };
+export const COURSE: Record<'start' | 'p1' | 'p2' | 'p3' | 'door' | 'p4' | 'prize', Spot> = { start: [-7.3, 0, -3], p1: [-5.4, 0.5, -3], p2: [-2.9, 0.8, -3], p3: [-0.4, 0.5, -3], door: [0.85, 0, -3], p4: [4.0, 0.6, -3], prize: [5.35, 0, -3] };
 export const HOP = 14;
 /** One hop: path keys + its act. Take-off at t, landing at t + HOP. */
 export const hop = (ox: number, t: number, a: Spot, b: Spot, h = 0.75): { keys: PathKey[]; act: NonNullable<Member3D['acts']>[number] } => ({

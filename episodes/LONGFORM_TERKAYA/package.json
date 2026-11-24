@@ -17,6 +17,7 @@
     "music": "node scripts/make-music.mjs",
     "shotlist": "node --no-warnings scripts/shotlist.mjs",
     "check:framing": "node scripts/check-framing.mjs",
+    "check:tree": "node scripts/check-tree.mjs",
     "render:single": "npm run validate && node scripts/render.mjs"
   },
   "dependencies": {

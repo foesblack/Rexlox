@@ -43,8 +43,8 @@ export const S10 = () => {
 			yaw: [[0, 0.1], [T1.s + 4, 0.4], [R3.e, 0.35], [OFF0 - 4, 0.1], [REL + 24, 0.1], [REL + 40, 0.4], [PR[0] - 28, 0.4], [PR[0] - 20, 0.15], [PR[2] + 14, 0.15], [PR[2] + 28, 0.4]],
 			look: [[0, P('OFFICE', -2.2, 1.2, 1.6)], [T1.s - 2, 'ADMIN_TELUR'], [R1.s, P('OFFICE', -1.4, 1.3, 2.0)], [R1.s + 26, 'ADMIN_TELUR'], [R2.e - 8, alihLook], [R3.s + 30, alihLook], [OFF0, P('OFFICE', -2.4, 1.6, 2.0)], [REL + 20, P('OFFICE', -2.4, 1.0, 1.6)], [R4.s - 6, 'ADMIN_TELUR'], [R4.s + 60, P('OFFICE', -1.4, 1.4, 2.2)], [R4.s + 100, 'ADMIN_TELUR'], [R5.s + 30, P('OFFICE', -1.4, 1.2, 2.0)], [R5.s + 70, 'ADMIN_TELUR'], [AC.s - 10, 'ADMIN_ACARA'], [AK.s, 'ADMIN_KEBUN'], [PR[0] - 30, P('OFFICE', -1.8, 1.2, 1.6)], [R8.s - 8, 'ADMIN_TELUR']],
 			acts: [
-				{ from: -5, to: T1.s - 14, clip: M.holdDevice },
-				{ from: R1.s + 10, to: R1.e - 10, clip: M.shrug },
+				{ from: -5, to: T1.s - 14, clip: M.holdPhone },
+				{ from: R1.s + 10, to: R1.e - 10, clip: M.neckRub },
 				{ from: R2.s + 10, to: R2.e - 8, clip: M.explain('L'), blendOut: 18 },
 				{ from: R3.s, to: R3.s + 30, clip: M.firmBeat(16, 'L') },
 				{ from: OFF0, to: REL + 24, clip: M.takeCrown(42), blendIn: 4 },
