@@ -25,7 +25,7 @@ for (const rel of ASSETS) {
 	if (!same) fs.copyFileSync(src, dst);
 	console.log(`[sync] ${same ? 'ok    ' : 'copied'} ${rel}`);
 }
-// Caption font for EP011: Lilita One (SIL OFL 1.1) from the npm package @fontsource/lilita-one.
+// Caption font: Lilita One (SIL OFL 1.1) from the npm package @fontsource/lilita-one.
 const FONT_PKG = path.join(EP, 'node_modules', '@fontsource', 'lilita-one');
 const fontFiles = [
 	['files/lilita-one-latin-400-normal.woff2', 'public/fonts/LilitaOne-Regular.woff2'],
@@ -43,6 +43,6 @@ for (const [from, to] of fontFiles) {
 	console.log(`[sync] ok     ${to}`);
 }
 if (missing) {
-	console.error('[sync] This episode folder must stay inside the Rexlox repository (episodes/EP006).');
+	console.error('[sync] This episode folder must stay inside the Rexlox repository (episodes/LONGFORM_TERKAYA).');
 	process.exit(1);
 }

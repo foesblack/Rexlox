@@ -660,7 +660,9 @@ export const hopArc =
 		const q = clamp01((t - at) / dur);
 		const air = t > at && t < at + dur ? 4 * q * (1 - q) : 0;
 		const land = seg(t, at + dur - 1, at + dur + 2) * (1 - seg(t, at + dur + 2, at + dur + 10));
-		return { y: h * air, hipY: -0.1 * prep - 0.1 * land, lean: 0.16 * prep + 0.12 * air + 0.1 * land, armLFwd: -0.5 * prep + 1.5 * air + 0.3 * land, armRFwd: -0.5 * prep + 1.5 * air + 0.3 * land, armLOut: 0.15 + 0.35 * air, armROut: 0.15 + 0.35 * air, legLFwd: 0.45 * air, legRFwd: -0.3 * air };
+		// on the ground the gait owns the legs (a runner does not skate before or after the hop)
+		const legs = air > 0 ? { legLFwd: 0.45 * air, legRFwd: -0.3 * air } : {};
+		return { y: h * air, hipY: -0.1 * prep - 0.1 * land, lean: 0.16 * prep + 0.12 * air + 0.1 * land, armLFwd: -0.5 * prep + 1.5 * air + 0.3 * land, armRFwd: -0.5 * prep + 1.5 * air + 0.3 * land, armLOut: 0.15 + 0.35 * air, armROut: 0.15 + 0.35 * air, ...legs };
 	};
 /** Knocked off balance and falling back (the missed jump). */
 export const knocked: Clip = (t) => {
@@ -712,4 +714,53 @@ export const workLow: Clip = (t, len) => {
 	const k = seg(t, 0, 12) * (1 - seg(t, len - 12, len));
 	const w = Math.sin(t / 5) * 0.12;
 	return { lean: 0.62 * k, hipY: -0.2 * k, armLFwd: (1.0 + w) * k, armRFwd: (1.0 - w) * k, headPitch: -0.1 * k };
+};
+
+/** Both arms around something at chest height. */
+export const hugEgg: Clip = (t) => {
+	const k = seg(t, 0, 10);
+	return { armLFwd: 1.15 * k, armRFwd: 1.15 * k, armLOut: -0.42 * k, armROut: -0.42 * k };
+};
+/** Same, then the left arm goes up high ("me!") and comes back. */
+export const hugAndRaise: Clip = (t, len) => {
+	const up = backOut(t / 8, 1.3) * (1 - seg(t, len - 12, len));
+	return { armRFwd: 1.15, armROut: -0.42, armLFwd: 1.15 + 1.5 * up, armLOut: -0.42 + 0.7 * up, lean: -0.03 * up };
+};
+
+/** The hand goes to a button and stays just above it (decision interrupted). */
+export const pressHover =
+	(side: 'L' | 'R', fwd: number): Clip =>
+	(t) => {
+		const k = seg(t, 0, 12);
+		const tremble = 0.02 * Math.sin(t / 2.4) * k;
+		return side === 'R' ? { armRFwd: (fwd + tremble) * k, armROut: -0.06, lean: 0.14 * k } : { armLFwd: (fwd + tremble) * k, armLOut: -0.06, lean: 0.14 * k };
+	};
+/** Sitting: the left hand reaches to a screen's edge and turns it away. */
+export const sitTurnScreen =
+	(seat: number): Clip =>
+	(t, l, B) => {
+		const reach = seg(t, 0, 8);
+		const push = seg(t, 8, 26);
+		return { ...sitOn(seat)(t, l, B), armLFwd: mix(0.42, 1.25, reach), armLOut: mix(0.02, 0.35 + 0.55 * push, reach), twist: 0.14 * push, lean: 0.05 * reach };
+	};
+/** Triumphant arms, high and held (settles to a stiff hold — nobody answers). */
+export const cheerHold: Clip = (t) => {
+	const k = backOut(t / 9, 1.3);
+	return { armLFwd: 0.5 * k, armRFwd: 0.5 * k, armLOut: 2.2 * k, armROut: 2.2 * k, headPitch: -0.08 * k, lean: -0.06 * k };
+};
+/** Ready to jump: weight down and forward, arms back, held. */
+export const readyCrouch: Clip = (t) => {
+	const k = seg(t, 0, 10);
+	return { hipY: -0.1 * k, lean: 0.2 * k, armLFwd: -0.5 * k, armRFwd: -0.5 * k, headPitch: -0.1 * k };
+};
+/** Both hands lift something high (the won egg), small joyful bounce. */
+export const raiseEgg: Clip = (t) => {
+	const k = backOut(t / 10, 1.3);
+	const b = Math.max(0, Math.sin((t / 11) * Math.PI)) * 0.1 * Math.min(1, t / 12);
+	return { armLFwd: 2.5 * k, armRFwd: 2.5 * k, armLOut: -0.16 * k, armROut: -0.16 * k, headPitch: -0.1 * k, y: b };
+};
+/** Embarrassed: one hand to the back of the neck, head tilts. */
+export const neckRub: Clip = (t, len) => {
+	const k = seg(t, 0, 8) * (1 - seg(t, len - 8, len));
+	return { armLFwd: 0.35 * k, armLOut: (2.2 + 0.08 * Math.sin(t / 3)) * k, headRoll: 0.1 * k, headPitch: 0.06 * k };
 };

@@ -1,10 +1,7 @@
 /**
- * Preview stills (4K PNG): `npm run still -- 40 700 3500`
- * Bundles once (build/), then renders each requested frame of
- * REXLOX-LONGFORM-TERKAYA to out/stills/LONGFORM_f00040.png, …
- * Invalid or out-of-range frames (outside 0 … durationInFrames − 1) are
- * skipped with a message instead of crashing. Without arguments it renders
- * one representative frame per scene (see README "Still per adegan").
+ * Preview stills (4K PNG) for the OWNER: `npm run still -- 60 300 1000 1760 2450 2950`
+ * Without arguments: the review frames of S02, S08, S09, S11, S13 and S15 (docs/CHECKLIST_VISUAL.md).
+ * Frames outside the film are skipped with a message. → out/stills/LONGFORM_f00060.png
  */
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
@@ -18,8 +15,9 @@ const COMPOSITION = 'REXLOX-LONGFORM-TERKAYA';
 const total = tl.durationInFrames;
 const started = Date.now();
 
-/** One frame per scene, a little into its middle (same list as the README). */
-const perScene = tl.scenes.map((s) => Math.round(s.start + (s.end - s.start) * 0.4));
+/** Review frames (docs/CHECKLIST_VISUAL.md). */
+const at = (id, f) => tl.scenes.find((s) => s.id === id).start + f;
+const perScene = [at('S02', 210), at('S02', 600), at('S08', 850), at('S08', 1130), at('S09', 47), at('S09', 520), at('S09', 1100), at('S11', 772), at('S11', 1070), at('S13', 480), at('S13', 720), at('S15', 420), at('S15', 820)];
 
 let frames = process.argv.slice(2).map((a) => a.trim()).filter(Boolean);
 if (frames.length === 0) frames = perScene.map(String);

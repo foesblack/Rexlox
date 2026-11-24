@@ -4,6 +4,7 @@ import { sceneApi, speechAtGlobal, useScene, type SceneInfo } from '../engine';
 import type { CharacterSpec } from '../master';
 import type { DirectorCtx } from '../three/director';
 import { kinematics, type OBB } from '../three/kinematics';
+import { hopArc } from '../three/motion';
 import { MAIN_CAST, SPECS } from '../npc/cast';
 import { evaluateCast, type CastFrame, type Member3D, type PathKey, type Vec3 } from '../three/performer';
 import { bodyOf, type Pose3D } from '../three/Rig3D';
@@ -266,3 +267,16 @@ export const count = (f: number, f0: number, f1: number, a: number, b: number) =
 
 /** Member shorthand: spec + a stable individual seed (blink / breathing phase) from the name. */
 export const mem = (who: string, path: PathKey[], o: Omit<Partial<Member3D>, 'who' | 'spec' | 'path'> = {}): Member3D => ({ who, spec: SPECS[who], path, seed: [...who].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 97, 7), ...o });
+
+/* ---------- the egg challenge (EGG lane z = −3) ---------- */
+export type Spot = [number, number, number]; // x, y, z (local)
+export const COURSE: Record<'start' | 'p1' | 'p2' | 'p3' | 'door' | 'p4' | 'prize', Spot> = { start: [-7.3, 0, -3], p1: [-5.4, 0.5, -3], p2: [-2.9, 0.8, -3], p3: [-0.4, 0.5, -3], door: [0.95, 0, -3], p4: [4.0, 0.6, -3], prize: [5.35, 0, -3] };
+export const HOP = 14;
+/** One hop: path keys + its act. Take-off at t, landing at t + HOP. */
+export const hop = (ox: number, t: number, a: Spot, b: Spot, h = 0.75): { keys: PathKey[]; act: NonNullable<Member3D['acts']>[number] } => ({
+	keys: [
+		[t, ox + a[0], a[2], a[1]],
+		[t + HOP, ox + b[0], b[2], b[1]],
+	],
+	act: { from: t - 10, to: t + HOP + 12, clip: hopArc(10, HOP, h), blendIn: 1, blendOut: 4 },
+});

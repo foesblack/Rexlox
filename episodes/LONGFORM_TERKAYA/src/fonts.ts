@@ -2,7 +2,7 @@ import { loadFont } from '@remotion/fonts';
 import { staticFile } from 'remotion';
 
 /**
- * EP011 caption font (brief §8: bold like Lilita One): Lilita One (SIL Open Font License 1.1, see
+ * Caption font: Lilita One (SIL Open Font License 1.1, see
  * public/fonts/LilitaOne-OFL.txt), copied from the npm package
  * @fontsource/lilita-one by scripts/sync-master.mjs. loadFont() waits with
  * delayRender(), so no frame renders before the font is ready. Offline.

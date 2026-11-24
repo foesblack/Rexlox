@@ -1,17 +1,7 @@
 /**
- * Renders the longform to out/REXLOX_LONGFORM_TERKAYA.mp4
- * (H.264 + AAC, 3840×2160 4K UHD, 30 fps — the composition is authored at 4K,
- * nothing is upscaled). Length comes from src/data/production_timeline.json.
- * Called by `npm run render` after `npm run validate`.
- *
- * `--test [clip]` (npm run render:test -- <clip>): a SHORT excerpt at half scale
- * (1920×1080), fast encoding → out/REXLOX_LONGFORM_TERKAYA_test_<clip>.mp4.
- * Clips (frames computed from the production timeline, so they follow retiming):
- *   opening — S01 (cold open)          chase  — S05 broom chase + sweep
- *   climax  — S09 (table bridge, reset) ending — S10 build montage + home
- * Without a clip name: opening.
- *
- * Remotion's temporary webpack bundles are removed from the temp folder afterwards.
+ * Single-pass render (`npm run render:single`) and short test excerpts:
+ *   npm run render:test -- opening | ending | S01 … S15   (half scale, out/…_test_<clip>.mp4)
+ * The normal full render is `npm run render` (scripts/render-chunks.mjs, resumable).
  */
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
@@ -24,13 +14,7 @@ const tl = JSON.parse(fs.readFileSync(path.join(EP, 'src/data/production_timelin
 const COMPOSITION = 'REXLOX-LONGFORM-TERKAYA';
 const test = process.argv.includes('--test');
 const scene = (id) => tl.scenes.find((x) => x.id === id);
-const line = (id) => tl.dialogues.find((x) => x.id === id);
-const CLIPS = {
-	opening: [scene('S01').start, scene('S01').end - 1],
-	chase: [line('S05_R003').startFrame - 20, tl.events.S05_sweep.end + 10],
-	climax: [scene('S09').start, scene('S09').end - 1],
-	ending: [tl.events.S10_build.start - 40, scene('S10').end - 1],
-};
+const CLIPS = { opening: [scene('S01').start, scene('S01').end - 1], ending: [scene('S15').start, scene('S15').end - 1], ...Object.fromEntries(tl.scenes.map((x) => [x.id, [x.start, x.end - 1]])) };
 const clipName = test ? (process.argv.find((a) => a in CLIPS) ?? 'opening') : null;
 const out = `out/REXLOX_${tl.episode}${test ? `_test_${clipName}` : ''}.mp4`;
 const started = Date.now();

@@ -4,7 +4,7 @@ import { ex, off, shotIn } from './h.ts';
 /** S02 — SATU MILIAR? BUNGKUS. Toko: etalase sepatu kiri (−3, −2), kasir kanan-belakang, pintu di dinding kanan. */
 const s = shotIn('SHOP');
 export const SHOTS: ShotSpec[] = [
-	s('S02-01', 0, 'INSERT', [-2.2, 2.0, 0.6], [-3.0, 1.45, -2.0], 26, 'Kilau emas menjadi sepatu emas di etalase', 'Sepatu berputar pelan di balik kaca', { cam2: [-2.5, 1.9, 0.1], transition: 'kilau dari S01', exceptions: off('insert produk: sapaan Penjual mulai off-screen') }),
+	s('S02-01', 0, 'INSERT', [-5.6, 2.0, -0.9], [-3.0, 1.45, -2.0], 26, 'Kilau emas menjadi sepatu emas di etalase', 'Sepatu berputar pelan di balik kaca', { cam2: [-5.0, 1.85, -1.1], transition: 'kilau dari S01', exceptions: off('insert produk: sapaan Penjual mulai off-screen') }),
 	s('S02-02', 46, 'MEDIUM 3/4', [0.4, 2.3, 2.6], [-0.6, 1.95, -1.6], 32, 'Penjual menawarkan dengan percaya diri', 'Tangan terbuka ke etalase', { subject: 'PENJUAL', gaze: 'Rexlox', listener: 'Rexlox menempel di kaca' }),
 	s('S02-03', 112, 'MEDIUM 3/4', [-3.9, 2.0, -4.0], [-3.0, 1.9, 0.0], 34, 'Rexlox menempelkan wajah ke kaca (dari balik etalase)', 'Badan condong, mata mengikuti sepatu', { subject: 'REXLOX', exceptions: [...off('reaksi pendengar: suara Penjual off-screen'), ...ex('clearance', 'kamera di antara rak dan etalase')] }),
 	s('S02-04', 'line:REXLOX_001-4', 'MEDIUM 3/4', [-0.8, 2.2, 2.6], [-3.0, 1.95, 0.0], 30, 'Harganya?', 'Rexlox menoleh ke Penjual lebih dulu dengan mata', { subject: 'REXLOX', gaze: 'Penjual' }),
@@ -18,7 +18,7 @@ export const SHOTS: ShotSpec[] = [
 	s('S02-12', 584, 'MEDIUM 3/4', [1.6, 2.1, 3.4], [-1.0, 1.7, 1.0], 36, 'Langkah sengaja lambat', 'Dada naik, dagu naik, langkah pendek', { subject: 'REXLOX', listener: 'Pemain A mengikuti dengan mata' }),
 	s('S02-13', 'line:REXLOX_004+50', 'TWO-SHOT', [3.4, 2.4, 5.4], [2.8, 1.7, 1.0], 38, 'Yang punya siapa', 'Rexlox pamer; Pemain A menatap sepatu', { subject: ['REXLOX', 'PEMAIN_A'] }),
 	s('S02-14', 'line:NARATOR_001-5', 'WIDE', [-1.4, 3.2, 6.4], [0.6, 1.6, -1.4], 40, 'Montase 1: mahkota', 'Rexlox di kasir; mahkota naik ke kepala; Penjual menyerahkan', { cam2: [-0.6, 2.8, 5.2], npc: 'Penjual di balik kasir' }),
-	s('S02-15', 870, 'WIDE', [0.6, 2.4, 6.6], [3.4, 1.4, 2.0], 38, 'Montase 2: kendaraan mewah', 'Rexlox mengelilingi mobil, menepuk kapnya', { cam2: [1.4, 2.2, 6.2], prop: 'mobil emas' }),
+	s('S02-15', 870, 'WIDE', [0.6, 2.4, 6.6], [3.4, 1.4, 2.0], 38, 'Montase 2: kendaraan mewah', 'Rexlox mengelilingi mobil, menepuk kapnya', { cam2: [1.4, 2.2, 6.2], prop: 'mobil emas', exceptions: ex('away', 'montase: Rexlox mengelilingi mobil, tanpa dialog') }),
 	s('S02-16', 966, 'WIDE', [-4.6, 2.6, 6.2], [-0.2, 1.1, 1.6], 38, 'Montase 3: troli penuh', 'Penjual mendorong troli yang makin penuh', { cam2: [-3.4, 2.4, 5.8], prop: 'troli' }),
 	s('S02-17', 1098, 'WIDE', [4.8, 2.4, 6.0], [0.2, 1.2, 1.4], 40, 'Montase 4: troli kedua', 'Troli tambahan datang; Rexlox berjalan di depan', { cam2: [4.0, 2.3, 5.2], prop: 'dua troli' }),
 	s('S02-18', 'line:PENJUAL_003-6', 'MEDIUM 3/4', [2.6, 2.2, 4.2], [2.2, 1.9, 0.8], 32, 'Yang ini juga?', 'Penjual mengangkat kotak', { subject: 'PENJUAL', gaze: 'Rexlox' }),

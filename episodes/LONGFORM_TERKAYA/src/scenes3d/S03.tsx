@@ -46,8 +46,8 @@ export const S03 = () => {
 			'REXLOX',
 			[
 				[0, X('OFFICE', 0), -1.45],
-				[stand, X('OFFICE', 0), -1.45],
-				[stand + 34, X('OFFICE', 0.1), -0.1],
+				[stand + 16, X('OFFICE', 0), -1.45],
+				[stand + 48, X('OFFICE', 0.1), -0.1],
 				[EGG_AT, X('EGG', 3.0), -1.6, 0, 'cut'],
 				[EGG_AT + 18, X('EGG', 3.0), -1.6],
 				[EGG_AT + 92, X('EGG', 0.6), 1.0],
@@ -56,7 +56,7 @@ export const S03 = () => {
 			{
 				yaw: [
 					[0, 0.1],
-					[stand + 40, 0.15],
+					[stand + 54, 0.15],
 					[R2.s + 8, 0.2],
 					[EGG_AT, -0.6],
 					[EGG_AT + 98, -0.15],

@@ -144,10 +144,15 @@ export const shopColliders = (plain = 0): OBB[] => [
 	aabb('wallRightB', 8.3, 2.9, 4.6, 0.15, 2.9, 2.4),
 	aabb('shelf', -1.2, 2.2, -4.75, 6.0, 1.6, 0.32),
 	aabb('pedestal', SHOP.pedestal.x, 0.56, SHOP.pedestal.z, 1.0, 0.56, 0.8),
-	...(plain < 0.5 ? [] : []),
+	...(plain < 0.5 ? [-0.92, 0.92].flatMap((dx) => [-0.72, 0.72].map((dz) => aabb('tiangKaca', SHOP.pedestal.x + dx, 1.72, SHOP.pedestal.z + dz, 0.04, 0.6, 0.04))) : []),
 	aabb('counter', SHOP.counter.x, 0.56, SHOP.counter.z, 1.8, 0.56, 0.52),
 	aabb('register', SHOP.counter.x + 1.25, 1.4, SHOP.counter.z, 0.32, 0.4, 0.3),
 	aabb('stand', -6.4, 0.6, 3.4, 0.8, 0.65, 0.55),
+	aabb('pot', 7.2, 1.0, 3.6, 0.5, 1.0, 0.5),
+	aabb('pot', -7.4, 1.0, -3.6, 0.5, 1.0, 0.5),
+	aabb('lampuGantung', -4.5, 4.8, -1, 0.45, 0.5, 0.45),
+	aabb('lampuGantung', 0, 4.8, -1, 0.45, 0.5, 0.45),
+	aabb('lampuGantung', 4.5, 4.8, -1, 0.45, 0.5, 0.45),
 ];
 
 /* ------------------------------------------------ OFFICE */
@@ -246,7 +251,9 @@ export const officeColliders = (throne = 1): OBB[] => [
 
 /** Challenge lane (z = −3): START arch → pads → third door → prize nest. [x, half width, top height] */
 export const EGG = { laneZ: -3.0, startX: -8.0, pads: [[-5.4, 0.8, 0.5], [-2.9, 0.8, 0.8], [-0.4, 0.8, 0.5]] as [number, number, number][], doorX: 1.9, pad4: [4.0, 0.9, 0.6] as [number, number, number], prizeX: 6.9, prizeTop: 0.5, stage: { x: 0, z: 1.2, top: 0.35 } } as const;
-export const EggArena3D = ({ f, door = 1, egg = 1, bars = 1, gift = 0, board }: { f: number; /** third door open 0..1 */ door?: number; /** prize egg visible */ egg?: number; bars?: number; gift?: number; board?: ReactNode }) => (
+/** Phase of the second bar (S13: hits at local frame 598 with barF = f + 21). */
+export const BAR2 = 2.715;
+export const EggArena3D = ({ f, door = 1, egg = 1, bars = 1, gift = 0, board, barF, bar2 = false }: { f: number; /** second swinging bar over pad 4 (new challenge) */ bar2?: boolean; /** clock of the swinging bar (default f) */ barF?: number; /** third door open 0..1 */ door?: number; /** prize egg visible */ egg?: number; bars?: number; gift?: number; board?: ReactNode }) => (
 	<group>
 		<Floor w={120} d={90} c="#D8B98A" />
 		{[
@@ -350,11 +357,23 @@ export const EggArena3D = ({ f, door = 1, egg = 1, bars = 1, gift = 0, board }: 
 					<Box key={dz} p={[0, 1.8, dz]} s={[0.18, 3.6, 0.18]} c="#5A4378" />
 				))}
 				<Box p={[0, 3.6, 0]} s={[0.2, 0.2, 2.5]} c="#5A4378" />
-				<group position={[0, 3.5, 0]} rotation={[0, 0, bars * 0.75 * Math.sin(f / 15)]}>
+				<group position={[0, 3.5, 0]} rotation={[0, 0, bars * 0.75 * Math.sin((barF ?? f) / 15)]}>
 					<Box p={[0, -0.75, 0]} s={[0.08, 1.5, 0.08]} c="#3A2B52" />
 					<Box p={[0, -1.5, 0]} s={[0.4, 0.4, 1.5]} c="#D63AA0" r={0.08} />
 				</group>
 			</group>
+			{bar2 ? (
+				<group position={[EGG.pad4[0], 0, 0]}>
+					{[-1.15, 1.15].map((dz) => (
+						<Box key={dz} p={[0, 1.7, dz]} s={[0.18, 3.4, 0.18]} c="#3F6B8C" />
+					))}
+					<Box p={[0, 3.4, 0]} s={[0.2, 0.2, 2.5]} c="#3F6B8C" />
+					<group position={[0, 3.3, 0]} rotation={[0, 0, 0.75 * Math.sin((barF ?? f) / 15 + BAR2)]}>
+						<Box p={[0, -0.7, 0]} s={[0.08, 1.4, 0.08]} c="#1F3B52" />
+						<Box p={[0, -1.45, 0]} s={[0.4, 0.4, 1.5]} c="#2FB6E8" r={0.08} />
+					</group>
+				</group>
+			) : null}
 			{/* third door */}
 			{[-1.15, 1.15].map((dz) => (
 				<Box key={dz} p={[EGG.doorX, 1.6, dz]} s={[0.4, 3.2, 0.3]} c="#3F6B8C" />
@@ -390,6 +409,12 @@ export const eggColliders = (): OBB[] => [
 	aabb('doorPostB', EGG.doorX, 1.6, EGG.laneZ + 1.15, 0.2, 1.6, 0.15),
 	aabb('prize', EGG.prizeX, 0.27, EGG.laneZ, 1.2, 0.27, 1.2),
 	aabb('hatchery', -9, 2.4, -14, 4.2, 2.6, 4.2),
+	...[-9, -5, 5, 9].map((x) => aabb('lampu', x, 1.45, 7.2, 0.22, 1.45, 0.22)),
+	aabb('sarang', -10.8, 0.6, 5.6, 1.4, 0.6, 1.4),
+	aabb('sarang', 11.5, 0.6, 5.2, 1.3, 0.6, 1.3),
+	aabb('batangAyun', -2.9, 3.6, EGG.laneZ, 0.12, 0.12, 1.25),
+	aabb('pintuAtas', EGG.doorX, 3.3, EGG.laneZ, 0.25, 0.25, 1.4),
+	aabb('gerbangAtas', EGG.startX, 3.3, EGG.laneZ, 0.2, 0.3, 1.3),
 ];
 
 /* ------------------------------------------------ GARDEN */
@@ -536,6 +561,9 @@ export const gardenColliders = (gate = 0): OBB[] => [
 	aabb('gateBeam', GARDEN.gate.x, 2.95, GARDEN.gate.z, 1.6, 0.35, 0.15),
 	...(gate < 0.5 ? [aabb('gateDoors', GARDEN.gate.x, 1.0, GARDEN.gate.z, 1.2, 1.0, 0.06)] : []),
 	aabb('cart', 7.6, 0.7, 2.6, 0.8, 0.5, 0.5),
+	aabb('bedC', -8.2, 0.5, 4.0, 1.6, 0.5, 0.65),
+	aabb('bedD', 8.6, 0.7, 4.6, 1.6, 0.7, 0.65),
+	...[-4.2, -3.0, -1.8, 1.8, 3.0, 4.2].map((dx) => aabb('pagar', GARDEN.gate.x + dx, 0.7, GARDEN.gate.z, 0.1, 0.7, 0.1)),
 ];
 
 /* ------------------------------------------------ EVENT ARENA */
@@ -667,3 +695,51 @@ export const eventColliders = (gold = 0): OBB[] => [
 	...(gold > 0.5 ? [aabb('pillarL', -4.3, 2.2, -4.2, 0.4, 1.6, 0.4), aabb('pillarR', 4.3, 2.2, -4.2, 0.4, 1.6, 0.4)] : []),
 ];
 
+
+/** Rexlox's golden stage for the empty event (S08), built on the egg plaza: grows with `k`, statues, chests' backdrop. */
+export const GoldStage3D = ({ f, k = 1, open = 1 }: { f: number; k?: number; open?: number }) => {
+	const seg = (a: number, b: number) => Math.max(0, Math.min(1, (k - a) / (b - a)));
+	return (
+		<group>
+			<Box p={[0, 0.3 * Math.max(0.02, seg(0, 0.25)), -0.4]} s={[9, 0.6 * Math.max(0.02, seg(0, 0.25)), 3.6]} m={GOLD} r={0.05} />
+			{[-4.0, 4.0].map((x) => (
+				<group key={x} position={[x, 0.6, -1.6]} scale={Math.max(0.01, seg(0.2, 0.45))}>
+					<Box p={[0, 1.7, 0]} s={[0.6, 3.4, 0.6]} m={GOLD} />
+					<Box p={[0, 3.5, 0]} s={[0.9, 0.3, 0.9]} m={GOLD} />
+				</group>
+			))}
+			{seg(0.4, 0.6) > 0.02 ? (
+				<group position={[0, 0.6, -1.9]}>
+					<Box p={[0, 3.6, 0]} s={[8.6, 0.4 + 1.2 * seg(0.4, 0.6), 0.3]} c="#8C2F45" />
+					{/* curtain halves slide open at the start */}
+					{[-1, 1].map((sd) => (
+						<Box key={sd} p={[sd * (1.1 + 2.0 * open), 1.6, 0.0]} s={[2.2 * (1 - 0.6 * open), 3.2, 0.2]} c="#A63C55" />
+					))}
+				</group>
+			) : null}
+			{seg(0.55, 0.75) > 0.5 ? <Sign lines={['EVENT REXLOX']} w={6.4} h={0.9} pos={[0, 4.4, -1.7]} bg="#5A1F33" fg="#FFD25A" border="#FFD25A" /> : null}
+			{[-3.0, -1.5, 0, 1.5, 3.0].map((x, i) => (
+				<Box key={x} p={[x, 0.34, 1.42]} s={[0.6, 0.26, 0.06]} m={glow(['#FF7AA8', '#FFE9A8', '#5EEAD4'][i % 3], seg(0.6, 0.8) * (0.5 + 0.4 * Math.max(0, Math.sin(f / 9 + i))))} />
+			))}
+			{/* benches in front */}
+			{[4.2, 5.8, 7.4, 9.0].map((z) =>
+				[-3.6, 3.6].map((x) => (
+					<group key={`${x}${z}`} position={[x, 0, z]} scale={[1, Math.max(0.02, seg(0.3, 0.5)), 1]}>
+						<Box p={[0, 0.42, 0]} s={[4.4, 0.12, 0.7]} c="#C9A06A" />
+						<Box p={[0, 0.8, 0.32]} s={[4.4, 0.5, 0.1]} c="#B68C56" rot={[0.12, 0, 0]} />
+						{[-1.9, 0, 1.9].map((dx) => (
+							<Box key={dx} p={[dx, 0.2, 0]} s={[0.14, 0.4, 0.6]} c="#7A5230" />
+						))}
+					</group>
+				)),
+			)}
+		</group>
+	);
+};
+export const goldStageBoxes = (): OBB[] => [
+	aabb('panggungEmas', 0, 0.3, -0.4, 4.5, 0.3, 1.8),
+	aabb('pilar', -4.0, 2.4, -1.6, 0.45, 1.9, 0.45),
+	aabb('pilar', 4.0, 2.4, -1.6, 0.45, 1.9, 0.45),
+	aabb('latar', 0, 2.6, -1.9, 4.3, 2.0, 0.2),
+	...[4.2, 5.8, 7.4, 9.0].flatMap((z) => [aabb('bangku', -3.6, 0.55, z + 0.15, 2.2, 0.5, 0.45), aabb('bangku', 3.6, 0.55, z + 0.15, 2.2, 0.5, 0.45)]),
+];

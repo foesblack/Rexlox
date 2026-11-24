@@ -7,12 +7,7 @@
  *
  *   node scripts/make-music.mjs
  *
- * Cues (see src/data/cues.json for where they play):
- *   comedy     — bouncy major, early comedy (S01–S04)
- *   chaos      — faster, staccato, cleaner chaos (S05–S06)
- *   emotional  — slow soft pad + simple melody, Ayah's choice (S07–S08)
- *   tension    — pulsing low minor toward the reset (S09)
- *   warm       — warm major resolution (S10)
+ * Cues: see src/data/cues.json for where each one plays.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -85,11 +80,18 @@ const song = ({ bpm, bars, chords, quality, melody = [], pad = 0.25, pluck = 0.3
 };
 
 const CUES = {
-	comedy: song({ bpm: 118, bars: 8, quality: 'major', chords: [60, 65, 67, 60, 60, 65, 67, 67], melody: [[0, 72, 1], [1, 76, 0.5], [1.5, 79, 0.5], [2, 77, 1], [4, 77, 1], [5, 81, 1], [8, 79, 1.5], [10, 76, 1], [12, 72, 2], [16, 72, 1], [17, 76, 0.5], [17.5, 79, 0.5], [18, 81, 1], [20, 77, 1], [24, 79, 1], [25, 74, 1], [28, 74, 2]], kick: 0.18, hat: 0.12, seed: 3 }),
-	chaos: song({ bpm: 148, bars: 8, quality: 'minor', chords: [57, 57, 53, 55, 57, 57, 53, 52], melody: [[0, 69, 0.5], [0.5, 72, 0.5], [1, 76, 0.5], [2, 75, 0.5], [3, 74, 0.5], [8, 69, 0.5], [8.5, 72, 0.5], [9, 77, 1], [16, 81, 0.5], [17, 79, 0.5], [18, 76, 0.5], [19, 74, 0.5], [24, 72, 0.5], [25, 71, 1]], pluck: 0.4, stacc: true, kick: 0.22, hat: 0.18, seed: 5 }),
-	emotional: song({ bpm: 72, bars: 8, quality: 'major', chords: [65, 69, 62, 60, 65, 69, 62, 60], melody: [[0, 77, 2], [2, 76, 2], [4, 72, 3], [8, 74, 2], [10, 72, 2], [12, 69, 3], [16, 77, 2], [18, 79, 2], [20, 81, 3], [24, 79, 2], [26, 77, 4]], pad: 0.4, pluck: 0.15, bass: 0.25, seed: 7 }),
-	tension: song({ bpm: 100, bars: 4, quality: 'minor', chords: [50, 50, 51, 49], melody: [[0, 62, 0.5], [2, 62, 0.5], [4, 63, 0.5], [6, 63, 0.5], [8, 65, 0.5], [10, 66, 0.5], [12, 67, 1], [14, 68, 1]], pad: 0.3, pluck: 0.25, bass: 0.45, kick: 0.2, stacc: true, seed: 9 }),
-	warm: song({ bpm: 96, bars: 8, quality: 'major', chords: [55, 60, 62, 55, 52, 60, 62, 55], melody: [[0, 71, 1], [1, 74, 1], [2, 79, 2], [4, 76, 2], [6, 74, 2], [8, 72, 1], [9, 76, 1], [10, 79, 2], [12, 78, 2], [16, 79, 1], [17, 81, 1], [18, 83, 2], [20, 81, 2], [24, 79, 4]], pad: 0.3, pluck: 0.25, kick: 0.1, hat: 0.07, seed: 11 }),
+	// confident, bouncy (S01–S05)
+	rich: song({ bpm: 112, bars: 8, quality: 'major', chords: [60, 65, 62, 67, 60, 65, 67, 67], melody: [[0, 76, 1], [1, 79, 0.5], [1.5, 81, 0.5], [2, 79, 1], [4, 77, 1], [5, 81, 1], [8, 77, 1], [10, 74, 1], [12, 79, 2], [16, 76, 1], [17, 79, 0.5], [18, 84, 1], [20, 81, 1], [24, 79, 1], [26, 74, 1], [28, 72, 2]], kick: 0.18, hat: 0.11, seed: 3 }),
+	// too many buttons (S06–S07)
+	chaos: song({ bpm: 144, bars: 8, quality: 'minor', chords: [57, 57, 53, 55, 57, 57, 53, 52], melody: [[0, 69, 0.5], [0.5, 72, 0.5], [1, 76, 0.5], [2, 75, 0.5], [8, 69, 0.5], [8.5, 72, 0.5], [9, 77, 1], [16, 81, 0.5], [17, 79, 0.5], [24, 72, 0.5], [25, 71, 1]], pluck: 0.4, stacc: true, kick: 0.2, hat: 0.16, seed: 5 }),
+	// empty grandeur (S08 first half)
+	party: song({ bpm: 126, bars: 8, quality: 'major', chords: [62, 67, 69, 62, 62, 67, 69, 69], melody: [[0, 74, 0.5], [1, 78, 0.5], [2, 81, 1], [4, 79, 1], [8, 78, 0.5], [9, 81, 0.5], [10, 83, 1], [16, 74, 0.5], [17, 78, 0.5], [18, 86, 1], [24, 81, 1], [28, 78, 2]], kick: 0.25, hat: 0.16, seed: 13 }),
+	// realising (S09 end, S10, S11)
+	reflect: song({ bpm: 68, bars: 8, quality: 'minor', chords: [57, 53, 60, 55, 57, 53, 60, 55], melody: [[0, 72, 2], [2, 71, 2], [4, 69, 3], [8, 67, 2], [10, 64, 2], [12, 67, 3], [16, 72, 2], [18, 74, 2], [20, 76, 3], [24, 71, 4]], pad: 0.42, pluck: 0.1, bass: 0.22, seed: 7 }),
+	// work (S12–S13)
+	work: song({ bpm: 92, bars: 8, quality: 'major', chords: [57, 62, 64, 57, 54, 62, 64, 64], melody: [[0, 73, 1], [2, 76, 1], [4, 74, 1], [6, 71, 1], [8, 73, 1], [10, 78, 2], [16, 76, 1], [18, 73, 1], [20, 74, 2], [24, 71, 2], [28, 73, 2]], pad: 0.28, pluck: 0.24, bass: 0.28, kick: 0.06, hat: 0.05, seed: 9 }),
+	// warm, alive again (S14–S15)
+	warm: song({ bpm: 104, bars: 8, quality: 'major', chords: [55, 60, 62, 55, 52, 60, 62, 55], melody: [[0, 71, 1], [1, 74, 1], [2, 79, 2], [4, 76, 2], [6, 74, 2], [8, 72, 1], [9, 76, 1], [10, 79, 2], [12, 78, 2], [16, 79, 1], [17, 81, 1], [18, 83, 2], [20, 81, 2], [24, 79, 4]], pad: 0.3, pluck: 0.26, kick: 0.13, hat: 0.09, seed: 11 }),
 };
 
 const writeWav = (file, samples) => {

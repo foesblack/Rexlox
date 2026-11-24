@@ -1,0 +1,19 @@
+{
+  "note": "Avatar tetap per tokoh (src/npc/cast.ts). REXLOX = master repo, tidak diubah. Tokoh pendukung belum punya master di repo: avatar ini adaptasi khusus episode di atas tubuh R6, wajah, dan outline master. Suara yang dipakai bersama tetap avatar terpisah.",
+  "cast": {
+    "REXLOX": { "voice": "Rehan", "source": "src/characters/presets/rexlox (master)", "look": "kepala & tangan kuning, rambut hitam runcing, goggles biru, hoodie biru R putih, celana hitam, sepatu putih", "story_props": { "sepatu_emas": "S01, S02 (sesudah pembelian) sampai S11 (dilepas sebelum frame 772 lokal)", "mahkota": "S01, S02 (sesudah dibeli) sampai S10 (dilepas frame 562 lokal, ditaruh 586)" }, "scenes": ["S01", "S02", "S03", "S04", "S05", "S06", "S07", "S08", "S09", "S10", "S11", "S12", "S13", "S14", "S15"] },
+    "PENJUAL": { "voice": "Dany Saputra", "look": "kulit terang, rambut cokelat belah samping, kemeja krem + rompi marun, dasi biru", "scenes": ["S02", "S11"] },
+    "PENGELOLA": { "voice": "Mizani", "look": "rambut abu-abu, kacamata, jas abu-abu, dasi biru", "scenes": ["S03"] },
+    "ADMIN_TELUR": { "voice": "Mizani", "look": "rambut hitam pendek, jaket toska + lencana krem", "scenes": ["S03", "S04", "S07", "S10", "S11", "S12", "S13", "S14"] },
+    "ADMIN_KEBUN": { "voice": "Zorin", "look": "kulit cokelat, topi jerami lebar, jaket hijau + lencana hijau muda, celana cokelat", "scenes": ["S04", "S06", "S07", "S10", "S11", "S14"] },
+    "ADMIN_ACARA": { "voice": "Dany Saputra", "look": "rambut merah bob, jaket ungu + lencana kuning", "scenes": ["S04", "S06", "S07", "S10", "S11", "S14"] },
+    "PEMAIN_A": { "voice": "Dany Saputra", "look": "rambut oranye runcing, kaus merah garis putih", "scenes": ["S02", "S05", "S15 (tanpa dialog)"] },
+    "PEMAIN_B": { "voice": "Mizani", "look": "rambut hitam panjang, kaus biru muda bintang putih", "scenes": ["S02", "S05"] },
+    "PEMAIN_TELUR": { "voice": "Dany Saputra", "look": "topi kuning, kaus krem gambar telur oranye", "scenes": ["S01", "S03", "S05", "S06 (suara panel)", "S07"] },
+    "PEMAIN_KEBUN": { "voice": "Zorin", "look": "rambut cokelat, kaus hijau gambar daun", "scenes": ["S01", "S04", "S06"] },
+    "PEMAIN_BRAINROT": { "voice": "Mizani", "look": "rambut ungu runcing, hoodie magenta gambar petir", "scenes": ["S01", "S04", "S06"] },
+    "PEMAIN_TERAKHIR": { "voice": "Dany Saputra", "look": "topi hijau, kaus mint dengan bahu hijau dan telur hijau, celana biru abu", "same_avatar_in": ["S09", "S13", "S15"] },
+    "PEMAIN_BARU": { "voice": "Zorin", "look": "rambut cokelat bob, kaus lavender bintang kuning, celana oranye", "scenes": ["S15"] }
+  },
+  "crowd": "Crowd3D: enam varian warga (tanpa nama, tanpa dialog), kegiatan dan fase berbeda, bukan billboard."
+}

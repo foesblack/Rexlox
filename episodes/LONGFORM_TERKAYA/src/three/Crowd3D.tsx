@@ -15,9 +15,10 @@ import { ContactShadow } from './Stage3D';
  *  walk   paces between (x,z) and (x2,z2)   run    same, faster            trade  two-handed offering
  *  bend   tends something low               leave  walks off toward (x2,z2) from `from`, then gone
  *  enter  appears at `from`, walks in to (x2,z2)
+ *  dash   ready stance, runs to (x2,z2) from `from`, hops over `hopX`
  */
-export type CrowdAct = 'stand' | 'cheer' | 'walk' | 'run' | 'trade' | 'bend' | 'leave' | 'enter';
-export type Figure = { x: number; z: number; yaw?: number; s?: number; act?: CrowdAct; x2?: number; z2?: number; from?: number; to?: number; y?: number };
+export type CrowdAct = 'stand' | 'cheer' | 'walk' | 'run' | 'trade' | 'bend' | 'leave' | 'enter' | 'dash';
+export type Figure = { x: number; z: number; yaw?: number; s?: number; act?: CrowdAct; x2?: number; z2?: number; from?: number; to?: number; y?: number; hopX?: number };
 
 const FACES = new Map<number, THREE.MeshStandardMaterial>();
 const faceOf = (i: number) => {
@@ -128,6 +129,22 @@ export const figureState = (g: Figure, i: number, f: number): State => {
 			const d = yawF - st.yaw - Math.PI * 2 * Math.round((yawF - st.yaw) / (Math.PI * 2));
 			st.yaw += d * smooth((f - s + 14) / 18);
 			st.vis = Math.max(0, Math.min(1, (1 - q) * 6));
+		}
+	} else if (act === 'dash') {
+		const s = g.from ?? 0;
+		const D = Math.hypot((g.x2 ?? g.x) - g.x, (g.z2 ?? g.z) - g.z);
+		const q = (f - s) / (D / 0.17);
+		const ready = smooth((f - s + 60) / 30) * (1 - smooth((f - s) / 8));
+		st.lean += 0.22 * ready;
+		st.hip -= 0.05 * ready;
+		st.armL -= 0.5 * ready;
+		st.armR -= 0.5 * ready;
+		if (q > 0) {
+			go(g.x2 ?? g.x, g.z2 ?? g.z, Math.min(1, smooth(q * 2) * 0.1 + q * 0.9), 'run');
+			if (g.hopX !== undefined) {
+				const k = 1 - Math.abs(st.x - g.hopX) / 1.1;
+				if (k > 0) st.y += 0.75 * (1 - (1 - k) ** 2);
+			}
 		}
 	} else if (act === 'enter') {
 		const s = g.from ?? 0;
