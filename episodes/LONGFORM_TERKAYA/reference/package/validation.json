@@ -1,0 +1,19 @@
+{
+  "episode": "LONGFORM_TERKAYA",
+  "scene_count": 15,
+  "dialogue_count": 127,
+  "mp3_count": 127,
+  "local_srt_count": 127,
+  "global_srt_cues": 189,
+  "unique_dialogue_ids": 127,
+  "all_sources_unchanged": true,
+  "unresolved_audio_reviews": 0,
+  "duration_frames": 18931,
+  "duration_seconds": 631.0333333333333,
+  "speech_audio_seconds_sum": 381.64987500000024,
+  "authored_gaps_seconds": 249.38345833333307,
+  "generation_requests": 127,
+  "regenerations": 0,
+  "video_rendered": false,
+  "validation_scope": "Local file integrity, exact source speech preservation, audio decoding, independent ASR alignment, subtitle/timeline consistency. No animation preview/render or human listening claim."
+}

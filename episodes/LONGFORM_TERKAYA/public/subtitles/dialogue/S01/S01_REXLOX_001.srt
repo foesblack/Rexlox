@@ -1,0 +1,11 @@
+1
+00:00:00,000 --> 00:00:00,700
+Tenang!
+
+2
+00:00:01,080 --> 00:00:03,120
+Kalian main di game milikku sekarang.
+
+3
+00:00:03,660 --> 00:00:06,020
+Aku pastikan semuanya kebagian!

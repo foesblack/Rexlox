@@ -1,0 +1,7 @@
+1
+00:00:00,000 --> 00:00:01,220
+Masih ada laporan baru.
+
+2
+00:00:01,660 --> 00:00:02,780
+Kita tangani satu-satu.

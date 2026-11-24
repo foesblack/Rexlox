@@ -1,0 +1,7 @@
+1
+00:00:00,000 --> 00:00:03,280
+Kamu mengira pemain pergi karena pemberianmu belum cukup besar.
+
+2
+00:00:03,680 --> 00:00:05,960
+Jadi kamu menghabiskan lebih banyak lagi.

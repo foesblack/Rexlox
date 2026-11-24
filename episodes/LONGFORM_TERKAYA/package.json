@@ -1,0 +1,41 @@
+{
+  "name": "rexlox-longform-terkaya",
+  "version": "1.0.0",
+  "private": true,
+  "description": "REXLOX LONGFORM — Bagaimana Jika Kamu Jadi Pemain TERKAYA di Roblox?! (Remotion + Three.js, Roblox R6 3D, 3840x2160 4K UHD, 30 fps)",
+  "scripts": {
+    "dev": "node scripts/sync-master.mjs && remotion studio src/index.ts",
+    "sync": "node scripts/sync-master.mjs",
+    "browser": "remotion browser ensure",
+    "timeline": "node scripts/build-timeline.mjs",
+    "validate": "node scripts/sync-master.mjs && node scripts/build-timeline.mjs --check && node scripts/validate.mjs && node --no-warnings scripts/shotlist.mjs --check && tsc --noEmit",
+    "typecheck": "tsc --noEmit",
+    "still": "node scripts/sync-master.mjs && node scripts/validate.mjs && node scripts/still.mjs",
+    "render:test": "npm run validate && node scripts/render.mjs --test",
+    "render": "npm run validate && node scripts/render-chunks.mjs",
+    "sfx": "node scripts/make-sfx.mjs",
+    "music": "node scripts/make-music.mjs",
+    "shotlist": "node --no-warnings scripts/shotlist.mjs",
+    "check:framing": "node scripts/check-framing.mjs",
+    "render:single": "npm run validate && node scripts/render.mjs"
+  },
+  "dependencies": {
+    "@fontsource/lilita-one": "5.3.0",
+    "@react-three/fiber": "9.8.1",
+    "@remotion/cli": "4.0.543",
+    "@remotion/fonts": "4.0.543",
+    "@remotion/media-utils": "4.0.543",
+    "@remotion/three": "4.0.543",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.543",
+    "three": "0.186.0"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "@types/three": "0.186.0",
+    "playwright": "1.55.0",
+    "typescript": "5.9.3"
+  }
+}

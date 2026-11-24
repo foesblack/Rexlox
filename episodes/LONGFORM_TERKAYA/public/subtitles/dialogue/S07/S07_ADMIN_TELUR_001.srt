@@ -1,0 +1,7 @@
+1
+00:00:00,000 --> 00:00:02,400
+Hadiah itu bagian dari permainan.
+
+2
+00:00:02,720 --> 00:00:05,760
+Kalau semua langsung selesai, mereka perlu tujuan baru.

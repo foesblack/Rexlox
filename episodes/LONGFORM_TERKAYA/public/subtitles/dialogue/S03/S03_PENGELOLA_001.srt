@@ -1,0 +1,7 @@
+1
+00:00:00,000 --> 00:00:01,740
+Kepemilikannya bisa dialihkan.
+
+2
+00:00:02,120 --> 00:00:06,560
+Tapi jadwal pembaruan, tim, dan layanan pemain tetap harus berjalan.

@@ -1,0 +1,28 @@
+{
+  "authorization": "User authorized Dany Saputra and delegation of other casting choices in ElevenLabs; permanent narrator and Rexlox retained. Supporting cast reuse distinct voices; no family characters appear.",
+  "speakers": {
+    "REXLOX": "Rehan",
+    "NARATOR": "Ganesh",
+    "PENJUAL": "Dany Saputra",
+    "PENGELOLA": "Mizani",
+    "ADMIN TELUR": "Mizani",
+    "ADMIN KEBUN": "Zorin",
+    "ADMIN ACARA": "Dany Saputra",
+    "PEMAIN TELUR": "Dany Saputra",
+    "PEMAIN KEBUN": "Zorin",
+    "PEMAIN BRAINROT": "Mizani",
+    "PEMAIN A": "Dany Saputra",
+    "PEMAIN B": "Mizani",
+    "PEMAIN TERAKHIR": "Dany Saputra",
+    "PEMAIN BARU": "Zorin"
+  },
+  "note": "Supporting roles reuse voices with distinct acting directions; no family characters appear. Voices verified during individual production.",
+  "verification_status": "All five voices selected and used in ElevenLabs UI",
+  "voice_labels": {
+    "Rehan": "Rehan - Warm, Youthful and Soothing",
+    "Ganesh": "Ganesh - Warm, Intimidating and Clear",
+    "Dany Saputra": "Dany Saputra - Neutral and Clear",
+    "Mizani": "Mizani - Diplomatic, Serious and Steady",
+    "Zorin": "Zorin - Friendly, Calm and Soft"
+  }
+}

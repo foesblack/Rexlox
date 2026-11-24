@@ -1,0 +1,7 @@
+1
+00:00:00,000 --> 00:00:00,980
+Sudah masuk daftar.
+
+2
+00:00:01,340 --> 00:00:02,620
+Coba jalur sebelahnya dulu.

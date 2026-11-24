@@ -1,0 +1,84 @@
+REXLOX — LONGFORM PEMAIN TERKAYA DI ROBLOX
+
+TUGAS
+Implementasikan film animasi episode LONGFORM_TERKAYA dari paket ini di repository REXLOX yang sudah ada. Ini longform, bukan Shorts; jangan memakai DAY 1–4. Pertahankan naskah sumber, 15 adegan dan 127 dialog final. Tidak ada keluarga dalam cerita ini. Jadikan konflik utamanya konsekuensi kesombongan Rexlox: membagikan seluruh hadiah menghilangkan tujuan bermain, server menjadi kosong; ia mengembalikan kepemilikan, menyerahkan dana, menjual koleksi, lalu membantu admin memulihkan game sampai pemain kembali.
+
+REPOSITORY DAN GIT
+https://github.com/foesblack/Rexlox
+Lokasi proyek yang pernah diverifikasi: F:\Rexlox\work\Rexlox. Periksa lokasi sebenarnya, git status, AGENTS.md, README, dokumentasi karakter, rig, dependensi, script dan struktur episode sebelum mengubah apa pun. Buat branch kerja feat/longform-pemain-terkaya dari checkout yang tepat tanpa menimpa modifikasi pengguna. Jangan membuat proyek/repo pengganti, menghapus episode lama, force push atau merge main. Commit, push branch, dan siapkan PR jika akses tersedia. Laporkan status sebenarnya jika tidak tersedia.
+
+INPUT DAN SUMBER KEBENARAN
+naskah.txt = naskah lampiran pengguna, tidak diubah.
+dialogue_manifest.json = ID speaker, voice, ekspresi, teks, MP3, durasi aktual serta waktu global tiap dialog.
+audio/dialogue/Sxx/*.mp3 = 127 audio final, satu dialog satu file. Jangan digabung lalu dipotong.
+subtitles/dialogue/Sxx/*.srt = subtitle lokal relatif terhadap MP3, dibuat secara lokal berdasarkan audio.
+dialogue_global.srt / narasi.srt = subtitle seluruh film menurut timing.json.
+timing.json dan dialogue_timestamps.csv = susunan audio dengan jeda aksi editorial.
+storyboard.json = urutan arahan/aksi naskah dengan kaitan ID dialog dan alokasi aksi.
+continuity_notes.json = ketentuan kontinuitas yang harus dipertahankan.
+verification/*.json = pengukuran dan transkripsi lokal untuk pemeriksaan audio; bukan dialog pengganti.
+audio/reference_timeline.mp3 / narasi.mp3, jika disertakan, hanya referensi dengar keseluruhan. JANGAN putar bersamaan dengan audio per dialog.
+
+FORMAT DAN VISUAL
+Target longform 4K 3840x2160, 16:9, 30 fps mengikuti arah produksi longform 3D yang sedang digunakan REXLOX. Durasi mengambil timing.json, bukan perkiraan 10–13 menit pada rancangan awal. Jangan memperpanjang untuk mengejar angka durasi dan jangan mempercepat ujaran.
+Gunakan Remotion sebagai pengatur waktu/audio dan sistem 3D yang telah tersedia. Inspeksi integrasi Three.js/React Three Fiber/@remotion/three sebelum menambah dependensi. Semua gerak deterministik terhadap frame agar render paralel konsisten; jangan mengandalkan wall clock atau physics playback.
+Gunakan master Rexlox: R6 pendek blocky, kepala/tangan kuning, rambut hitam runcing, goggles biru di dahi, hoodie biru dengan R putih, celana hitam. Sepatu emas/mahkota adalah properti cerita yang dapat dipakai/dilepas, bukan perubahan desain dasar. Akhir kembali sepatu biasa sesuai master. Rambut, wajah, dan goggles mengikuti kepala; tangan tetap balok.
+Reuse master rig dan NPC yang sesuai. Tetapkan avatar tokoh pendukung yang konsisten dalam cast_visual.json: Penjual, Pengelola, Admin Telur, Admin Kebun, Admin Acara, Pemain A/B, Pemain Telur/Kebun/Brainrot, Pemain Terakhir dan Pemain Baru. Tokoh yang berbagi voice tetap avatar terpisah. Pemain Terakhir S09, S13, S15 harus avatar yang sama. Jangan mendesain ulang karakter yang sudah memiliki master. Jika rig 3D belum ada, adaptasi terpisah yang mempertahankan bible, tanpa merusak master lama.
+Tidak memakai gambar AI sebagai frame film, tidak memakai billboard frontal sebagai pengganti tubuh 3D, dan tidak membuat slideshow.
+
+KONTINUITAS KHUSUS
+Pembelian game, harga, hadiah, pengelolaan dan event adalah fiksi episode. Admin adalah karakter fiksi; jangan menjadikannya developer asli atau mengarang dialog tokoh sejarah. Gunakan label fiksi singkat pada awal/akhir yang tidak mengganggu cerita. Nama game digunakan sebagai latar; jangan mengaku perubahan sistem dalam film merupakan update resmi.
+Ukuran angka 0/1 di panel adalah pemain publik, mengecualikan Rexlox dan staf/penguji. Tulis misalnya PEMAIN PUBLIK: 0. Jangan menghitung total avatar terlihat lalu menampilkan nol.
+Koleksi hadiah dalam game berbeda dari koleksi avatar milik Rexlox. Sepatu emas pribadi tetap langka dan belum dibagikan; ini membuat penjualannya S11 masuk akal.
+Pemain terakhir adalah pendatang yang tidak ikut pembagian hadiah sebelumnya. Rexlox mengambil keberhasilan darinya di S09; di S13 Rexlox memilih tidak mengintervensi.
+S01 adalah cold open dari rangkaian kekacauan S06. S02 kilas balik singkat; sesudah itu kronologis. Jangan mengulang seluruh dialog S01 saat S06 tiba.
+Pemulihan S12–S14 terjadi bertahap melalui beberapa perbaikan. Tidak ada pemulihan seketika hanya karena pembayaran.
+
+ACTING DAN KAMERA — WAJIB MANUAL
+Jangan menjadikan autoShots per speaker sebagai penyutradaraan utama. Buat shot list per scene: rentang frame, tujuan shot, posisi/target kamera, lensa, karakter yang diperhatikan, aksi, reaksi dan kontak prop.
+Perubahan ekspresi Rexlox: percaya diri menikmati perhatian S02–05; terburu-buru/defensif S06–07; berpura-pura meriah lalu bingung/sunyi S08; salah membaca kebutuhan pemain lalu sadar S09; sulit mengakui kesalahan kemudian mantap S10–11; kecewa tetapi tetap bekerja S12; menahan dorongan menolong secara instan S13; lega dan antusias sebagai pemain biasa S14–15. Jangan memakai senyum mulut terbuka sebagai pose dasar semua adegan.
+Gerak harus punya tujuan: tatapan lebih dulu, kepala mengikuti, badan mengubah tumpuan, tangan beraksi, objek merespons lalu settle. Napas/ayunan sinus bukan pengganti acting. Pendengar memandang pembicara/objek dan bereaksi, tidak semua menghadap kamera. Mulut mengikuti aktivitas ujaran MP3 dan tertutup saat diam; panduan kata bukan phoneme viseme akurat.
+Gerak berjalan menapak sesuai kecepatan; interaksi toko, melepas sepatu/mahkota, menyentuh tombol dan menguji jalur memiliki kontak fisik. Tidak ada tangan menembus panel, kaki meluncur atau kamera masuk geometri.
+Panel aksi: medium tiga perempat yang menunjukkan wajah/tangan/panel, lalu insert hampir tegak lurus. Teks singkat besar, status berubah terlihat, tangan tidak menutupi kata penting. Panel di depan-samping tubuh dengan jarak yang jelas, bukan tertanam di torso.
+Kamera bervariasi karena informasi: wide untuk geografi/keramaian, medium untuk hubungan, insert untuk pilihan, close-up untuk keputusan. Tidak zoom otomatis pada setiap kalimat; tidak shake/orbit tanpa alasan. Beat sunyi boleh ditahan bila informasi/emosi berkembang.
+
+LINGKUNGAN DAN CAHAYA
+Toko: etalase kedalaman nyata, pantulan emas terkendali, kasir dan pintu keluar memiliki posisi konsisten. Bedakan kemegahan awal dan penjualan sederhana akhir lewat framing, bukan ubah lokasi mendadak.
+Arena telur, kebun dan arena acara harus langsung dapat dibedakan melalui objek, struktur, material, palet dan ambience, tanpa menumpuk logo/teks. Setiap lokasi punya foreground, area aksi dan background. Jangan hanya mengganti warna bidang lantai pada set yang sama.
+Cahaya berarah, fill secukupnya, bayangan kontak kaki/objek dan pemisahan karakter dari latar. Hindari rumput hijau kosong tanpa jalur, pohon identik berjajar dan maket sekolah dipakai di semua map. Detail relevan secukupnya; bukan tekstur/bloom ramai untuk menutupi staging.
+Keramaian naik-turun lewat jumlah/ragam aktivitas NPC, ambience dan komposisi. Boleh reuse NPC dengan variasi gerak yang tidak serempak. Kekosongan S08 harus kontras dengan lokasi yang sama saat ramai.
+
+ARAH 15 SCENE
+S01 — SEMUA MEMANGGIL NAMAMU: tiga tuntutan berbeda, Rexlox berpindah perhatian, jari/tangan memilih aksi global; hadiah meriah dan angka mulai turun. Buka langsung konflik, tanpa logo intro.
+S02 — SATU MILIAR? BUNGKUS: reveal harga dan reaksi penjual, Rexlox memamerkan langkah/sepatunya, montase belanja meningkat, komentar Pemain B memicu keinginan memiliki game. Visual hadiah turnamen hanya kilasan bila perlu, jangan menambah subplot/voice.
+S03 — PEMILIK BARU: kontras dokumen tanggung jawab vs perhatian Rexlox ke harga; transfer, sambutan, peringatan admin diabaikan. Pengambilalihan berikutnya jelas berurutan.
+S04 — JANJI DI MANA-MANA: tiga lokasi punya kebutuhan berbeda. Insert tiga jadwal sama. Admin saling khawatir, Rexlox malah memilih patung emas. Hindari banyak panel mikro.
+S05 — PEMBERIAN PERTAMA: pemain sungguh senang dahulu, koleksi lengkap, kemudian jeda 'terus cari apa', dua pemain keluar sementara Rexlox membaca pujian. Jangan langsung semua pemain marah.
+S06 — TERLALU BANYAK TOMBOL: establish pemindahan antar lokasi, keputusan terputus notifikasi, panggung belum siap, hadiah instan, reaksi bingung; grafik turun tidak hilang hanya karena Rexlox mengubah orientasinya.
+S07 — KURANG BANYAK: pemain menjelaskan koleksinya lengkap, Rexlox salah menafsirkan. Para admin memiliki sikap/tatapan terarah. Jeda hening saat Rexlox menyatakan hak mengambil keputusan, lalu global give-away.
+S08 — ACARA TERBESAR: persiapan megah, rehearsal, countdown, reveal bangku kosong dengan arah kamera yang menahan kejutan; pindah tiga lokasi untuk memastikan nol pemain publik. Musik dan efek pesta tidak langsung berhenti semua: beri kontras memalukan sebelum bunyi pemain terakhir.
+S09 — PEMAIN TERAKHIR: tunjukkan tujuan/rute tantangan, gagal lalu hampir berhasil. Rexlox memberi semua sebelum pemain meraih hadiah, kekecewaan, exit, nol. Rexlox mencoba jalur itu sendiri dan memahami pengalaman yang ia potong.
+S10 — KEMBALIKAN GAME: panggilan yang sulit, tawaran uang refleks dihentikan sendiri, mahkota dilepas, peralihan kepemilikan per game dan dana dikonfirmasi. Dialog admin didengarkan, bukan ditimpa VFX.
+S11 — HARGA: daftar perbaikan, dana dipakai, koleksi pribadi dijual. Kembali toko awal. Tangan Rexlox hampir mengambil kembali sepatu emas, lalu melepaskan. Keluar dengan sepatu biasa. Ini pengorbanan yang terlihat.
+S12 — PERCOBAAN GAGAL: pengujian yang menunjukkan usaha nyata, laporan masalah dan perbaikan; pembukaan masih nol. Rexlox melihat inventaris kosong, tetap kembali bekerja; baru terdengar satu pemain masuk.
+S13 — SATU PEMAIN KEMBALI: avatar sama S09. Beberapa percobaan dengan kemajuan, bukan ulang loop identik. Rexlox menahan refleks membuka admin; memberi ruang. Pemain meraih hadiah sendiri, mengajak teman, orang mulai masuk.
+S14 — RAMAI LAGI: beberapa siklus pembaruan, tiap game pulih bertahap, tim tetap menanggapi laporan. Rexlox berdiri di samping admin, tidak kembali ke takhta. Jangan satu transisi langsung penuh.
+S15 — PUNYA APA: Rexlox biasa di tengah pemain. Pertanyaan diikuti inventaris kosong dan panggilan Pemain Terakhir. Ia menutup inventaris, bergabung, bermain. Wide akhir set yang sama kini hidup. Tidak tambah lelucon, CTA/ceramah atau hadiah kekayaan yang membatalkan pengorbanan.
+
+AUDIO, SUBTITLE, SFX DAN PACING
+Voice final sudah dikunci dalam manifest; jangan mengganti audio, menghubungi ElevenLabs atau regenerasi. Pakai satu MP3 per dialog dengan offset global timing.json. Subtitle ditampilkan hanya selama ujaran, per kalimat/ucapan pendek, jelas di 4K dan dalam safe area. Nama speaker, ID, tag ekspresi dan arahan visual tidak masuk subtitle.
+Jeda aksi pada timeline adalah editorial yang sengaja disiapkan untuk animasi. Durasi MP3 diukur; posisi global dapat direvisi untuk aksi bermakna. Jika direvisi, perbarui timing.json, shot list, seluruh SRT global, cue SFX dan total frame bersama. Subtitle lokal relatif MP3 tetap. Jangan gunakan reference mix lama setelah retiming.
+SFX mengikuti kontak/akibat: langkah emas vs sepatu biasa, transaksi, peti, panel, teleportasi, keramaian berkurang, notifikasi satu pemain, suara tantangan, garis mulai. Musik mendukung perubahan emosi dan diturunkan di bawah dialog. Keheningan S08–09 dan S12 disengaja. Jangan membuat ambience/efek dengan kredit ElevenLabs. Gunakan aset berlisensi yang tersedia atau siapkan placeholder yang dilaporkan jelas.
+narasi.mp3/reference_timeline adalah referensi dialog + keheningan; bukan mix final berisi musik/SFX.
+
+NPM, VALIDASI DAN BATAS RENDER
+Pertahankan/siapkan script agar pengguna dapat menjalankan:
+npm install
+npx playwright install chromium
+npm run validate
+npm run still -- 60 300 1000 1760 2450 2950
+npm run render:test
+npm run render
+Periksa isi setiap script sebelum dijalankan. Claude boleh pemeriksaan kode dan validasi NON-RENDER saja. Jangan menjalankan still, render:test, render, export frame/video atau preview visual. Semua pemeriksaan visual/render dilakukan pengguna di laptop. Sediakan juga frame pemeriksaan relevan untuk S02, S08, S09, S11, S13 dan S15 berdasarkan timeline final, tanpa mengeksekusi.
+Validasi aset MP3/SRT, ID unik, tidak ada dialog hilang/duplikat, durasi/offset/cue tidak bertumpuk, transformasi deterministik dan konsistensi cast. Typecheck bukan bukti gerak halus atau tanpa clipping: laporkan kebutuhan pemeriksaan visual secara jujur.
+Hasil: kode semua 15 scene, shot list manual, cast_visual.json, catatan kontinuitas, validasi non-render, perintah render untuk pengguna dan status Git/PR yang benar. Jangan hanya menghasilkan proposal atau mengklaim seluruh video selesai dari satu scene.

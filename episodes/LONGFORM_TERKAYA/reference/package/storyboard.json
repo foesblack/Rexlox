@@ -1,0 +1,1434 @@
+{
+  "episode": "LONGFORM_TERKAYA",
+  "note": "Directions preserve user source; assigned action gaps are editorial, not measured speech. Camera/acting implementation must follow Claude prompt.",
+  "scenes": [
+    {
+      "scene_id": "S01",
+      "title": "SEMUA MEMANGGIL NAMAMU",
+      "dialogue_ids": [
+        "S01_REXLOX_001",
+        "S01_PEMAIN_TELUR_001",
+        "S01_PEMAIN_KEBUN_001",
+        "S01_PEMAIN_BRAINROT_001",
+        "S01_REXLOX_002",
+        "S01_REXLOX_003",
+        "S01_NARATOR_001"
+      ],
+      "events": [
+        {
+          "type": "direction",
+          "text": "[VISUAL: Rexlox berdiri di atas panggung emas. Sepatu emas berkilau di kakinya. Di belakangnya, tiga panel game menampilkan hitung mundur acara yang hampir bersamaan.]"
+        },
+        {
+          "type": "dialogue",
+          "dialogue_id": "S01_REXLOX_001"
+        },
+        {
+          "type": "direction",
+          "text": "[VISUAL: Notifikasi menutupi panel pertama.]"
+        },
+        {
+          "type": "dialogue",
+          "dialogue_id": "S01_PEMAIN_TELUR_001"
+        },
+        {
+          "type": "direction",
+          "text": "[VISUAL: Panel kedua berkedip.]"
+        },
+        {
+          "type": "dialogue",
+          "dialogue_id": "S01_PEMAIN_KEBUN_001"
+        },
+        {
+          "type": "direction",
+          "text": "[VISUAL: Panel ketiga memenuhi layar.]"
+        },
+        {
+          "type": "dialogue",
+          "dialogue_id": "S01_PEMAIN_BRAINROT_001"
+        },
+        {
+          "type": "direction",
+          "text": ""
+        },
+        {
+          "type": "dialogue",
+          "dialogue_id": "S01_REXLOX_002"
+        },
+        {
+          "type": "direction",
+          "text": "[VISUAL: Ia berpindah panel. Tombol, pesan, dan permintaan terus muncul. Rexlox menekan satu tombol besar.]\n\n[INSERT: “BAGIKAN SEMUA HADIAH.”]"
+        },
+        {
+          "type": "dialogue",
+          "dialogue_id": "S01_REXLOX_003"
+        },
+        {
+          "type": "direction",
+          "text": "[VISUAL: Hujan hadiah turun. Kerumunan bersorak. Rexlox tersenyum lega.]\n\n[VISUAL: Di sudut layar, angka pemain sempat naik—lalu mulai turun.]"
+        },
+        {
+          "type": "dialogue",
+          "dialogue_id": "S01_NARATOR_001"
+        },
+        {
+          "type": "direction",
+          "text": "[TRANSISI: Kilau sebuah peti hadiah berubah menjadi kilau sepatu emas dalam etalase toko.]\n\n---"
+        }
+      ],
+      "start_frame": 0,
+      "end_frame": 1079,
+      "start_ms": 0,
+      "end_ms": 35967,
+      "duration_frames": 1079,
+      "editorial_intro_frames": 0,
+      "editorial_outro_frames": 30
+    },
+    {
+      "scene_id": "S02",
+      "title": "SATU MILIAR? BUNGKUS",
+      "dialogue_ids": [
+        "S02_PENJUAL_001",
+        "S02_REXLOX_001",
+        "S02_REXLOX_002",
+        "S02_PENJUAL_002",
+        "S02_REXLOX_003",
+        "S02_PEMAIN_A_001",
+        "S02_REXLOX_004",
+        "S02_NARATOR_001",
+        "S02_PENJUAL_003",
+        "S02_REXLOX_005",
+        "S02_PEMAIN_B_001",
+        "S02_REXLOX_006",
+        "S02_PEMAIN_B_002",
+        "S02_REXLOX_007"
+      ],
+      "events": [
+        {
+          "type": "direction",
+          "text": "[VISUAL: Beberapa saat sebelumnya. Sepasang sepatu emas berputar dalam etalase. Rexlox menempelkan wajah ke kaca.]"
+        },
+        {
+          "type": "dialogue",
+          "dialogue_id": "S02_PENJUAL_001"
+        },
+        {
+          "type": "direction",
+          "text": ""
+        },
+        {
+          "type": "dialogue",
+          "dialogue_id": "S02_REXLOX_001"
+        },
+        {
+          "type": "direction",
+          "text": "[VISUAL: Penjual membalik papan harga: “1.000.000.000 ROBUX”. Ia menunggu reaksi Rexlox.]"
+        },
+        {
+          "type": "dialogue",
+          "dialogue_id": "S02_REXLOX_002"
+        },
+        {
+          "type": "direction",
+          "text": "[VISUAL: Penjual hampir menjatuhkan papan.]"
+        },
+        {
+          "type": "dialogue",
+          "dialogue_id": "S02_PENJUAL_002"
+        },
+        {
+          "type": "direction",
+          "text": "[VISUAL: Rexlox membuka saldo. Angkanya masih sangat panjang.]"
+        },
+        {
+          "type": "dialogue",
+          "dialogue_id": "S02_REXLOX_003"
+        },
+        {
+          "type": "direction",
+          "text": "[SFX: Pembelian berhasil.]\n\n[VISUAL: Rexlox memakai sepatu. Cahaya emas memantul di lantai. Pemain di luar toko berhenti memperhatikan.]"
+        },
+        {
+          "type": "dialogue",
+          "dialogue_id": "S02_PEMAIN_A_001"
+        },
+        {
+          "type": "direction",
+          "text": "[VISUAL: Rexlox sengaja melangkah lebih lambat.]"
+        },
+        {
+          "type": "dialogue",
+          "dialogue_id": "S02_REXLOX_004"
+        },
+        {
+          "type": "direction",
+          "text": ""
+        },
+        {
+          "type": "dialogue",
+          "dialogue_id": "S02_NARATOR_001"
+        },
+        {
+          "type": "direction",
+          "text": "[MONTAJ TANPA DIALOG: Rexlox membeli mahkota, kendaraan mewah, dan aksesori langka. Petugas toko mendorong troli yang semakin penuh. Rexlox membeli troli tambahan untuk membawa belanjaannya.]"
+        },
+        {
+          "type": "dialogue",
+          "dialogue_id": "S02_PENJUAL_003"
+        },
+        {
+          "type": "direction",
+          "text": ""
+        },
+        {
+          "type": "dialogue",
+          "dialogue_id": "S02_REXLOX_005"
+        },
+        {
+          "type": "direction",
+          "text": "[VISUAL: Seorang pemain mengamati belanjaannya.]"
+        },
+        {
+          "type": "dialogue",
+          "dialogue_id": "S02_PEMAIN_B_001"
+        },
+        {
+          "type": "direction",
+          "text": ""
+        },
+        {
+          "type": "dialogue",
+          "dialogue_id": "S02_REXLOX_006"
+        },
+        {
+          "type": "direction",
+          "text": ""
+        },
+        {
+          "type": "dialogue",
+          "dialogue_id": "S02_PEMAIN_B_002"
+        },
+        {
+          "type": "direction",
+          "text": "[VISUAL: Rexlox berhenti. Ia memandang pintu keluar toko, tempat pilihan game melayang.]"
+        },
+        {
+          "type": "dialogue",
+          "dialogue_id": "S02_REXLOX_007"
+        },
+        {
+          "type": "direction",
+          "text": "---"
+        }
+      ],
+      "start_frame": 1079,
+      "end_frame": 2803,
+      "start_ms": 35967,
+      "end_ms": 93433,
+      "duration_frames": 1724,
+      "editorial_intro_frames": 30,
+      "editorial_outro_frames": 45
+    },
+    {
+      "scene_id": "S03",
+      "title": "PEMILIK BARU",
+      "dialogue_ids": [
+        "S03_PENGELOLA_001",
+        "S03_REXLOX_001",
+        "S03_PENGELOLA_002",
+        "S03_REXLOX_002",
+        "S03_PEMAIN_TELUR_001",
+        "S03_REXLOX_003",
+        "S03_ADMIN_TELUR_001",
+        "S03_REXLOX_004",
+        "S03_REXLOX_005",
+        "S03_NARATOR_001"
+      ],
+      "events": [
+        {
+          "type": "direction",
+          "text": "[VISUAL: Rexlox duduk di depan panel penawaran pengambilalihan game. Seorang pengelola menunjukkan dokumen. Bagian tanggung jawab memenuhi halaman.]"
+        },
+        {
+          "type": "dialogue",
+          "dialogue_id": "S03_PENGELOLA_001"
+        },
+        {
+          "type": "direction",
+          "text": ""
+        },
+        {
+          "type": "dialogue",
+          "dialogue_id": "S03_REXLOX_001"
+        },
+        {
+          "type": "direction",
+          "text": ""
+        },
+        {
+          "type": "dialogue",
+          "dialogue_id": "S03_PENGELOLA_002"
+        },
+        {
+          "type": "direction",
+          "text": "[SFX: Pembayaran berhasil.]"
+        },
+        {
+          "type": "dialogue",
+          "dialogue_id": "S03_REXLOX_002"
+        },
+        {
+          "type": "direction",
+          "text": "[VISUAL: Dalam versi fiksi cerita, panel kepemilikan Steal An Egg beralih kepada Rexlox. Banner menyambut pemilik baru.]\n\n[VISUAL: Rexlox masuk ke arena. Pemain berkumpul melihat sepatu dan mahkotanya.]"
+        },
+        {
+          "type": "dialogue",
+          "dialogue_id": "S03_PEMAIN_TELUR_001"
+        },
+        {
+          "type": "direction",
+          "text": "[VISUAL: Rexlox melirik panel admin. Banyak fitur tersedia.]"
+        },
+        {
+          "type": "dialogue",
+          "dialogue_id": "S03_REXLOX_003"
+        },
+        {
+          "type": "direction",
+          "text": "[VISUAL: Chat ramai. Pemain melompat mengelilinginya.]"
+        },
+        {
+          "type": "dialogue",
+          "dialogue_id": "S03_ADMIN_TELUR_001"
+        },
+        {
+          "type": "direction",
+          "text": ""
+        },
+        {
+          "type": "dialogue",
+          "dialogue_id": "S03_REXLOX_004"
+        },
+        {
+          "type": "direction",
+          "text": "[VISUAL: Rexlox membagikan hadiah pertama. Sorakan semakin besar. Ia menikmati sambutan itu.]"
+        },
+        {
+          "type": "dialogue",
+          "dialogue_id": "S03_REXLOX_005"
+        },
+        {
+          "type": "direction",
+          "text": "[MONTAJ: Panel pengambilalihan kedua terbuka. Lalu ketiga. Rexlox mengonfirmasi pembelian Grow a Garden dan Steal a Brainrot dalam premis fiksi episode.]"
+        },
+        {
+          "type": "dialogue",
+          "dialogue_id": "S03_NARATOR_001"
+        },
+        {
+          "type": "direction",
+          "text": "---"
+        }
+      ],
+      "start_frame": 2803,
+      "end_frame": 4296,
+      "start_ms": 93433,
+      "end_ms": 143200,
+      "duration_frames": 1493,
+      "editorial_intro_frames": 30,
+      "editorial_outro_frames": 120
+    },
+    {
+      "scene_id": "S04",
+      "title": "JANJI DI MANA-MANA",
+      "dialogue_ids": [
+        "S04_PEMAIN_KEBUN_001",
+        "S04_REXLOX_001",
+        "S04_ADMIN_KEBUN_001",
+        "S04_REXLOX_002",
+        "S04_PEMAIN_BRAINROT_001",
+        "S04_REXLOX_003",
+        "S04_ADMIN_ACARA_001",
+        "S04_REXLOX_004",
+        "S04_ADMIN_ACARA_002",
+        "S04_REXLOX_005",
+        "S04_REXLOX_006"
+      ],
+      "events": [
+        {
+          "type": "direction",
+          "text": "[VISUAL: Rexlox berdiri di kebun. Pemain menunjukkan tanaman dan area yang belum terbuka.]"
+        },
+        {
+          "type": "dialogue",
+          "dialogue_id": "S04_PEMAIN_KEBUN_001"
+        },
+        {
+          "type": "direction",
+          "text": ""
+        },
+        {
+          "type": "dialogue",
+          "dialogue_id": "S04_REXLOX_001"
+        },
+        {
+          "type": "direction",
+          "text": ""
+        },
+        {
+          "type": "dialogue",
+          "dialogue_id": "S04_ADMIN_KEBUN_001"
+        },
+        {
+          "type": "direction",
+          "text": ""
+        },
+        {
+          "type": "dialogue",
+          "dialogue_id": "S04_REXLOX_002"
+        },
+        {
+          "type": "direction",
+          "text": "[TRANSISI: Rexlox tiba di Steal a Brainrot. Para pemain menunjuk papan acara.]"
+        },
+        {
+          "type": "dialogue",
+          "dialogue_id": "S04_PEMAIN_BRAINROT_001"
+        },
+        {
+          "type": "direction",
+          "text": ""
+        },
+        {
+          "type": "dialogue",
+          "dialogue_id": "S04_REXLOX_003"
+        },
+        {
+          "type": "direction",
+          "text": ""
+        },
+        {
+          "type": "dialogue",
+          "dialogue_id": "S04_ADMIN_ACARA_001"
+        },
+        {
+          "type": "direction",
+          "text": ""
+        },
+        {
+          "type": "dialogue",
+          "dialogue_id": "S04_REXLOX_004"
+        },
+        {
+          "type": "direction",
+          "text": ""
+        },
+        {
+          "type": "dialogue",
+          "dialogue_id": "S04_ADMIN_ACARA_002"
+        },
+        {
+          "type": "direction",
+          "text": ""
+        },
+        {
+          "type": "dialogue",
+          "dialogue_id": "S04_REXLOX_005"
+        },
+        {
+          "type": "direction",
+          "text": "[VISUAL: Tiga papan acara kini memakai jam mulai yang sama.]\n\n[AKSI TANPA DIALOG: Para admin saling melihat. Rexlox sibuk memilih warna patung dirinya untuk panggung.]"
+        },
+        {
+          "type": "dialogue",
+          "dialogue_id": "S04_REXLOX_006"
+        },
+        {
+          "type": "direction",
+          "text": "---"
+        }
+      ],
+      "start_frame": 4296,
+      "end_frame": 5701,
+      "start_ms": 143200,
+      "end_ms": 190033,
+      "duration_frames": 1405,
+      "editorial_intro_frames": 24,
+      "editorial_outro_frames": 90
+    },
+    {
+      "scene_id": "S05",
+      "title": "PEMBERIAN PERTAMA",
+      "dialogue_ids": [
+        "S05_REXLOX_001",
+        "S05_PEMAIN_TELUR_001",
+        "S05_REXLOX_002",
+        "S05_PEMAIN_A_001",
+        "S05_PEMAIN_B_001",
+        "S05_PEMAIN_A_002",
+        "S05_PEMAIN_B_002",
+        "S05_PEMAIN_A_003"
+      ],
+      "events": [
+        {
+          "type": "direction",
+          "text": "[VISUAL: Event Steal An Egg dimulai. Rexlox naik ke panggung kecil. Pemain berdesakan melihat hadiah.]"
+        },
+        {
+          "type": "dialogue",
+          "dialogue_id": "S05_REXLOX_001"
+        },
+        {
+          "type": "direction",
+          "text": "[VISUAL: Pemain mengangkat tangan. Salah seorang memeluk telur biasa.]"
+        },
+        {
+          "type": "dialogue",
+          "dialogue_id": "S05_PEMAIN_TELUR_001"
+        },
+        {
+          "type": "direction",
+          "text": ""
+        },
+        {
+          "type": "dialogue",
+          "dialogue_id": "S05_REXLOX_002"
+        },
+        {
+          "type": "direction",
+          "text": "[VISUAL: Ia membagikan telur langka kepada semua pemain. Cahaya penetasan memenuhi arena. Koleksi pemain berubah lengkap.]\n\n[AKSI TANPA DIALOG: Pemain melompat kegirangan, berfoto, dan memperlihatkan peliharaan baru.]"
+        },
+        {
+          "type": "dialogue",
+          "dialogue_id": "S05_PEMAIN_A_001"
+        },
+        {
+          "type": "direction",
+          "text": ""
+        },
+        {
+          "type": "dialogue",
+          "dialogue_id": "S05_PEMAIN_B_001"
+        },
+        {
+          "type": "direction",
+          "text": "[VISUAL: Rexlox melihat chat pujian. Ia memperbesar jendela chat dan tersenyum.]\n\n[VISUAL: Tidak jauh darinya, dua pemain selesai membuka seluruh hadiah.]"
+        },
+        {
+          "type": "dialogue",
+          "dialogue_id": "S05_PEMAIN_A_002"
+        },
+        {
+          "type": "direction",
+          "text": ""
+        },
+        {
+          "type": "dialogue",
+          "dialogue_id": "S05_PEMAIN_B_002"
+        },
+        {
+          "type": "direction",
+          "text": ""
+        },
+        {
+          "type": "dialogue",
+          "dialogue_id": "S05_PEMAIN_A_003"
+        },
+        {
+          "type": "direction",
+          "text": "[VISUAL: Mereka keluar. Rexlox tidak melihat; ia sedang membaca pesan “ADMIN TERBAIK”.]\n\n[INSERT: Jumlah pemain turun sedikit.]\n\n---"
+        }
+      ],
+      "start_frame": 5701,
+      "end_frame": 6610,
+      "start_ms": 190033,
+      "end_ms": 220333,
+      "duration_frames": 909,
+      "editorial_intro_frames": 30,
+      "editorial_outro_frames": 90
+    },
+    {
+      "scene_id": "S06",
+      "title": "TERLALU BANYAK TOMBOL",
+      "dialogue_ids": [
+        "S06_PEMAIN_KEBUN_001",
+        "S06_REXLOX_001",
+        "S06_ADMIN_KEBUN_001",
+        "S06_PEMAIN_BRAINROT_001",
+        "S06_REXLOX_002",
+        "S06_ADMIN_ACARA_001",
+        "S06_REXLOX_003",
+        "S06_PEMAIN_BRAINROT_002",
+        "S06_REXLOX_004",
+        "S06_PEMAIN_TELUR_001"
+      ],
+      "events": [
+        {
+          "type": "direction",
+          "text": "[VISUAL: Cerita mencapai rangkaian pembuka. Rexlox berpindah antara tiga game.]"
+        },
+        {
+          "type": "dialogue",
+          "dialogue_id": "S06_PEMAIN_KEBUN_001"
+        },
+        {
+          "type": "direction",
+          "text": ""
+        },
+        {
+          "type": "dialogue",
+          "dialogue_id": "S06_REXLOX_001"
+        },
+        {
+          "type": "direction",
+          "text": ""
+        },
+        {
+          "type": "dialogue",
+          "dialogue_id": "S06_ADMIN_KEBUN_001"
+        },
+        {
+          "type": "direction",
+          "text": "[VISUAL: Rexlox berhenti di depan tombol publikasi. Dari panel lain terdengar panggilan.]"
+        },
+        {
+          "type": "dialogue",
+          "dialogue_id": "S06_PEMAIN_BRAINROT_001"
+        },
+        {
+          "type": "direction",
+          "text": "[VISUAL: Rexlox meninggalkan panel kebun dalam keadaan belum selesai.]\n\n[TRANSISI: Ia muncul di panggung acara lain. Efek pesta menyala, tetapi tempat hadiah kosong.]"
+        },
+        {
+          "type": "dialogue",
+          "dialogue_id": "S06_REXLOX_002"
+        },
+        {
+          "type": "direction",
+          "text": ""
+        },
+        {
+          "type": "dialogue",
+          "dialogue_id": "S06_ADMIN_ACARA_001"
+        },
+        {
+          "type": "direction",
+          "text": ""
+        },
+        {
+          "type": "dialogue",
+          "dialogue_id": "S06_REXLOX_003"
+        },
+        {
+          "type": "direction",
+          "text": "[VISUAL: Ia menjalankan pembagian hadiah. Koleksi langka muncul begitu saja di inventaris pemain.]\n\n[VISUAL: Sebagian bersorak. Sebagian membuka daftar koleksi yang langsung penuh.]"
+        },
+        {
+          "type": "dialogue",
+          "dialogue_id": "S06_PEMAIN_BRAINROT_002"
+        },
+        {
+          "type": "direction",
+          "text": ""
+        },
+        {
+          "type": "dialogue",
+          "dialogue_id": "S06_REXLOX_004"
+        },
+        {
+          "type": "direction",
+          "text": "[VISUAL: Notifikasi baru dari Steal An Egg.]"
+        },
+        {
+          "type": "dialogue",
+          "dialogue_id": "S06_PEMAIN_TELUR_001"
+        },
+        {
+          "type": "direction",
+          "text": "[VISUAL: Rexlox menekan tombol pembagian sekali lagi. Lalu beralih ke kebun dan memberikan seluruh bibit yang sudah tersedia.]\n\n[AKSI TANPA DIALOG: Tiga baris angka pemain bergerak turun. Rexlox membalik grafik agar bagian penurunan tidak terlihat dari kursinya.]\n\n---"
+        }
+      ],
+      "start_frame": 6610,
+      "end_frame": 7776,
+      "start_ms": 220333,
+      "end_ms": 259200,
+      "duration_frames": 1166,
+      "editorial_intro_frames": 18,
+      "editorial_outro_frames": 120
+    },
+    {
+      "scene_id": "S07",
+      "title": "KURANG BANYAK?",
+      "dialogue_ids": [
+        "S07_REXLOX_001",
+        "S07_PEMAIN_TELUR_001",
+        "S07_REXLOX_002",
+        "S07_PEMAIN_TELUR_002",
+        "S07_REXLOX_003",
+        "S07_ADMIN_TELUR_001",
+        "S07_REXLOX_004",
+        "S07_ADMIN_KEBUN_001",
+        "S07_REXLOX_005",
+        "S07_ADMIN_ACARA_001",
+        "S07_REXLOX_006"
+      ],
+      "events": [
+        {
+          "type": "direction",
+          "text": "[VISUAL: Rexlox masuk ke arena yang lebih sepi. Sisa dekorasi acara masih menyala.]"
+        },
+        {
+          "type": "dialogue",
+          "dialogue_id": "S07_REXLOX_001"
+        },
+        {
+          "type": "direction",
+          "text": ""
+        },
+        {
+          "type": "dialogue",
+          "dialogue_id": "S07_PEMAIN_TELUR_001"
+        },
+        {
+          "type": "direction",
+          "text": ""
+        },
+        {
+          "type": "dialogue",
+          "dialogue_id": "S07_REXLOX_002"
+        },
+        {
+          "type": "direction",
+          "text": ""
+        },
+        {
+          "type": "dialogue",
+          "dialogue_id": "S07_PEMAIN_TELUR_002"
+        },
+        {
+          "type": "direction",
+          "text": "[VISUAL: Pemain itu berpamitan kepada temannya, lalu keluar.]\n\n[VISUAL: Rexlox kembali ke ruang pengelolaan.]"
+        },
+        {
+          "type": "dialogue",
+          "dialogue_id": "S07_REXLOX_003"
+        },
+        {
+          "type": "direction",
+          "text": ""
+        },
+        {
+          "type": "dialogue",
+          "dialogue_id": "S07_ADMIN_TELUR_001"
+        },
+        {
+          "type": "direction",
+          "text": ""
+        },
+        {
+          "type": "dialogue",
+          "dialogue_id": "S07_REXLOX_004"
+        },
+        {
+          "type": "direction",
+          "text": ""
+        },
+        {
+          "type": "dialogue",
+          "dialogue_id": "S07_ADMIN_KEBUN_001"
+        },
+        {
+          "type": "direction",
+          "text": ""
+        },
+        {
+          "type": "dialogue",
+          "dialogue_id": "S07_REXLOX_005"
+        },
+        {
+          "type": "direction",
+          "text": "[HENING: Para admin berhenti berbicara.]"
+        },
+        {
+          "type": "dialogue",
+          "dialogue_id": "S07_ADMIN_ACARA_001"
+        },
+        {
+          "type": "direction",
+          "text": "[VISUAL: Rexlox membuka pengaturan acara global.]"
+        },
+        {
+          "type": "dialogue",
+          "dialogue_id": "S07_REXLOX_006"
+        },
+        {
+          "type": "direction",
+          "text": "---"
+        }
+      ],
+      "start_frame": 7776,
+      "end_frame": 9247,
+      "start_ms": 259200,
+      "end_ms": 308233,
+      "duration_frames": 1471,
+      "editorial_intro_frames": 30,
+      "editorial_outro_frames": 45
+    },
+    {
+      "scene_id": "S08",
+      "title": "ACARA TERBESAR UNTUK TAK SEORANG PUN",
+      "dialogue_ids": [
+        "S08_NARATOR_001",
+        "S08_REXLOX_001",
+        "S08_REXLOX_002",
+        "S08_REXLOX_003",
+        "S08_REXLOX_004",
+        "S08_REXLOX_005",
+        "S08_REXLOX_006"
+      ],
+      "events": [
+        {
+          "type": "direction",
+          "text": "[MONTAJ: Rexlox mendanai panggung emas, peti raksasa, efek langit, dan pengumuman besar. Gambar dirinya menghiasi pintu masuk.]"
+        },
+        {
+          "type": "dialogue",
+          "dialogue_id": "S08_NARATOR_001"
+        },
+        {
+          "type": "direction",
+          "text": "[VISUAL: Hitung mundur acara bergerak. Rexlox berlatih menyapa di depan arena kosong.]"
+        },
+        {
+          "type": "dialogue",
+          "dialogue_id": "S08_REXLOX_001"
+        },
+        {
+          "type": "direction",
+          "text": "[VISUAL: Ia mengganti pose.]"
+        },
+        {
+          "type": "dialogue",
+          "dialogue_id": "S08_REXLOX_002"
+        },
+        {
+          "type": "direction",
+          "text": "[SFX: Hitungan mencapai nol.]\n\n[VISUAL: Panggung terbuka. Kembang api menyala.]"
+        },
+        {
+          "type": "dialogue",
+          "dialogue_id": "S08_REXLOX_003"
+        },
+        {
+          "type": "direction",
+          "text": "[HENING: Tidak ada jawaban.]\n\n[VISUAL: Kamera berbalik. Bangku kosong.]"
+        },
+        {
+          "type": "dialogue",
+          "dialogue_id": "S08_REXLOX_004"
+        },
+        {
+          "type": "direction",
+          "text": "[VISUAL: Ia memeriksa panel. Nol pemain.]\n\n[TRANSISI: Game kedua. Tidak ada orang di kebun.]\n\n[TRANSISI: Game ketiga. Jalan dan markas kosong.]\n\n[VISUAL: Rexlox kembali ke ruang pengelolaan. Tiga panel menunjukkan nol.]"
+        },
+        {
+          "type": "dialogue",
+          "dialogue_id": "S08_REXLOX_005"
+        },
+        {
+          "type": "direction",
+          "text": "[VISUAL: Peti hadiah terus turun ke arena kosong.]"
+        },
+        {
+          "type": "dialogue",
+          "dialogue_id": "S08_REXLOX_006"
+        },
+        {
+          "type": "direction",
+          "text": "[SFX: Satu notifikasi kecil berbunyi.]\n\n[INSERT: “1 PEMAIN AKTIF.”]\n\n[VISUAL: Rexlox langsung bangkit.]\n\n---"
+        }
+      ],
+      "start_frame": 9247,
+      "end_frame": 10701,
+      "start_ms": 308233,
+      "end_ms": 356700,
+      "duration_frames": 1454,
+      "editorial_intro_frames": 240,
+      "editorial_outro_frames": 90
+    },
+    {
+      "scene_id": "S09",
+      "title": "PEMAIN TERAKHIR",
+      "dialogue_ids": [
+        "S09_REXLOX_001",
+        "S09_PEMAIN_TERAKHIR_001",
+        "S09_REXLOX_002",
+        "S09_PEMAIN_TERAKHIR_002",
+        "S09_REXLOX_003",
+        "S09_PEMAIN_TERAKHIR_003",
+        "S09_REXLOX_004"
+      ],
+      "events": [
+        {
+          "type": "direction",
+          "text": "[VISUAL: Rexlox muncul di server terakhir yang masih terisi. Seorang pemain sedang berusaha mendapatkan telur langka melalui tantangan.]\n\n[AKSI TANPA DIALOG: Pemain gagal melewati rintangan, kembali ke awal, lalu mencoba lagi. Pada percobaan berikutnya, ia hampir mencapai hadiah.]"
+        },
+        {
+          "type": "dialogue",
+          "dialogue_id": "S09_REXLOX_001"
+        },
+        {
+          "type": "direction",
+          "text": ""
+        },
+        {
+          "type": "dialogue",
+          "dialogue_id": "S09_PEMAIN_TERAKHIR_001"
+        },
+        {
+          "type": "direction",
+          "text": "[VISUAL: Pemain bersiap melakukan gerakan terakhir. Rexlox membuka panel admin.]"
+        },
+        {
+          "type": "dialogue",
+          "dialogue_id": "S09_REXLOX_002"
+        },
+        {
+          "type": "direction",
+          "text": "[SFX: Hadiah masuk.]\n\n[VISUAL: Seluruh koleksi telur langka muncul dalam inventaris pemain. Ia berhenti tepat sebelum mencapai tujuan.]"
+        },
+        {
+          "type": "dialogue",
+          "dialogue_id": "S09_PEMAIN_TERAKHIR_002"
+        },
+        {
+          "type": "direction",
+          "text": ""
+        },
+        {
+          "type": "dialogue",
+          "dialogue_id": "S09_REXLOX_003"
+        },
+        {
+          "type": "direction",
+          "text": "[VISUAL: Pemain melihat koleksi lengkapnya.]"
+        },
+        {
+          "type": "dialogue",
+          "dialogue_id": "S09_PEMAIN_TERAKHIR_003"
+        },
+        {
+          "type": "direction",
+          "text": "[VISUAL: Pemain keluar.]\n\n[INSERT: Angka pemain berubah dari satu menjadi nol.]\n\n[HENING PANJANG: Rexlox berdiri di depan hadiah yang tidak jadi diambil.]\n\n[VISUAL: Ia menutup panel admin. Melangkah ke awal tantangan. Mencoba melewati rintangan yang tadi dimainkan pemain itu.]\n\n[AKSI TANPA DIALOG: Rexlox gagal sekali. Ia mencoba lagi. Berhasil melewati bagian pertama, lalu melihat hadiah di ujung.]\n\n[VISUAL: Ia berhenti. Untuk pertama kalinya, ia memahami apa yang dipotongnya dari pengalaman pemain.]"
+        },
+        {
+          "type": "dialogue",
+          "dialogue_id": "S09_REXLOX_004"
+        },
+        {
+          "type": "direction",
+          "text": "---"
+        }
+      ],
+      "start_frame": 10701,
+      "end_frame": 11938,
+      "start_ms": 356700,
+      "end_ms": 397933,
+      "duration_frames": 1237,
+      "editorial_intro_frames": 18,
+      "editorial_outro_frames": 60
+    },
+    {
+      "scene_id": "S10",
+      "title": "KEMBALIKAN GAMENYA",
+      "dialogue_ids": [
+        "S10_ADMIN_TELUR_001",
+        "S10_REXLOX_001",
+        "S10_ADMIN_TELUR_002",
+        "S10_REXLOX_002",
+        "S10_REXLOX_003",
+        "S10_REXLOX_004",
+        "S10_ADMIN_TELUR_003",
+        "S10_REXLOX_005",
+        "S10_ADMIN_ACARA_001",
+        "S10_REXLOX_006",
+        "S10_ADMIN_KEBUN_001",
+        "S10_REXLOX_007",
+        "S10_REXLOX_008",
+        "S10_ADMIN_TELUR_004",
+        "S10_REXLOX_009"
+      ],
+      "events": [
+        {
+          "type": "direction",
+          "text": "[VISUAL: Ruang pengelolaan. Rexlox membuka daftar admin lama. Ia mengetik pesan, menghapusnya, lalu menelepon.]"
+        },
+        {
+          "type": "dialogue",
+          "dialogue_id": "S10_ADMIN_TELUR_001"
+        },
+        {
+          "type": "direction",
+          "text": ""
+        },
+        {
+          "type": "dialogue",
+          "dialogue_id": "S10_REXLOX_001"
+        },
+        {
+          "type": "direction",
+          "text": ""
+        },
+        {
+          "type": "dialogue",
+          "dialogue_id": "S10_ADMIN_TELUR_002"
+        },
+        {
+          "type": "direction",
+          "text": ""
+        },
+        {
+          "type": "dialogue",
+          "dialogue_id": "S10_REXLOX_002"
+        },
+        {
+          "type": "direction",
+          "text": "[VISUAL: Rexlox berhenti sendiri. Ia melihat tombol pengalihan kepemilikan.]"
+        },
+        {
+          "type": "dialogue",
+          "dialogue_id": "S10_REXLOX_003"
+        },
+        {
+          "type": "direction",
+          "text": "[HENING: Ia melepaskan mahkotanya dan menaruhnya di meja.]"
+        },
+        {
+          "type": "dialogue",
+          "dialogue_id": "S10_REXLOX_004"
+        },
+        {
+          "type": "direction",
+          "text": ""
+        },
+        {
+          "type": "dialogue",
+          "dialogue_id": "S10_ADMIN_TELUR_003"
+        },
+        {
+          "type": "direction",
+          "text": ""
+        },
+        {
+          "type": "dialogue",
+          "dialogue_id": "S10_REXLOX_005"
+        },
+        {
+          "type": "direction",
+          "text": "[VISUAL: Admin lain bergabung dalam panggilan.]"
+        },
+        {
+          "type": "dialogue",
+          "dialogue_id": "S10_ADMIN_ACARA_001"
+        },
+        {
+          "type": "direction",
+          "text": ""
+        },
+        {
+          "type": "dialogue",
+          "dialogue_id": "S10_REXLOX_006"
+        },
+        {
+          "type": "direction",
+          "text": "[VISUAL: Panel pengalihan kepemilikan muncul di layar para admin.]"
+        },
+        {
+          "type": "dialogue",
+          "dialogue_id": "S10_ADMIN_KEBUN_001"
+        },
+        {
+          "type": "direction",
+          "text": ""
+        },
+        {
+          "type": "dialogue",
+          "dialogue_id": "S10_REXLOX_007"
+        },
+        {
+          "type": "direction",
+          "text": "[VISUAL: Ia mengonfirmasi pengalihan satu per satu. Label pemilik di atas namanya menghilang.]"
+        },
+        {
+          "type": "dialogue",
+          "dialogue_id": "S10_REXLOX_008"
+        },
+        {
+          "type": "direction",
+          "text": ""
+        },
+        {
+          "type": "dialogue",
+          "dialogue_id": "S10_ADMIN_TELUR_004"
+        },
+        {
+          "type": "direction",
+          "text": ""
+        },
+        {
+          "type": "dialogue",
+          "dialogue_id": "S10_REXLOX_009"
+        },
+        {
+          "type": "direction",
+          "text": "---"
+        }
+      ],
+      "start_frame": 11938,
+      "end_frame": 13860,
+      "start_ms": 397933,
+      "end_ms": 462000,
+      "duration_frames": 1922,
+      "editorial_intro_frames": 60,
+      "editorial_outro_frames": 60
+    },
+    {
+      "scene_id": "S11",
+      "title": "HARGA YANG BENAR-BENAR DIBAYAR",
+      "dialogue_ids": [
+        "S11_ADMIN_KEBUN_001",
+        "S11_ADMIN_ACARA_001",
+        "S11_PENJUAL_001",
+        "S11_REXLOX_001",
+        "S11_PENJUAL_002",
+        "S11_REXLOX_002"
+      ],
+      "events": [
+        {
+          "type": "direction",
+          "text": "[VISUAL: Para admin meninjau kerusakan. Daftar pekerjaan panjang terbuka: perkembangan pemain, hadiah, konten baru, pengujian, dan penyimpanan.]"
+        },
+        {
+          "type": "dialogue",
+          "dialogue_id": "S11_ADMIN_KEBUN_001"
+        },
+        {
+          "type": "direction",
+          "text": ""
+        },
+        {
+          "type": "dialogue",
+          "dialogue_id": "S11_ADMIN_ACARA_001"
+        },
+        {
+          "type": "direction",
+          "text": "[VISUAL: Rexlox mengangguk. Kali ini ia mendengarkan sampai selesai.]\n\n[MONTAJ: Sisa dananya dipakai membiayai pekerjaan. Rexlox membuka penjualan koleksi pribadinya: kendaraan, mahkota, aksesori.]\n\n[VISUAL: Saldo hasil penjualan mengalir ke anggaran pemulihan. Angkanya belum cukup untuk seluruh pekerjaan.]\n\n[TRANSISI: Rexlox kembali ke toko sepatu pada awal cerita.]"
+        },
+        {
+          "type": "dialogue",
+          "dialogue_id": "S11_PENJUAL_001"
+        },
+        {
+          "type": "direction",
+          "text": "[VISUAL: Rexlox meletakkan sepatu emas di meja.]"
+        },
+        {
+          "type": "dialogue",
+          "dialogue_id": "S11_REXLOX_001"
+        },
+        {
+          "type": "direction",
+          "text": "[VISUAL: Penjual memeriksa sepatu, lalu menawarkan harga. Lebih rendah daripada harga pembelian.]"
+        },
+        {
+          "type": "dialogue",
+          "dialogue_id": "S11_PENJUAL_002"
+        },
+        {
+          "type": "direction",
+          "text": "[VISUAL: Rexlox memandang pantulan dirinya pada sepatu emas. Tangannya sempat mendekat, kemudian berhenti.]"
+        },
+        {
+          "type": "dialogue",
+          "dialogue_id": "S11_REXLOX_002"
+        },
+        {
+          "type": "direction",
+          "text": "[VISUAL: Rexlox keluar memakai sepatu biasa. Di layar, ia mengirim hasil penjualan untuk menyelesaikan tahap perbaikan berikutnya.]\n\n---"
+        }
+      ],
+      "start_frame": 13860,
+      "end_frame": 15112,
+      "start_ms": 462000,
+      "end_ms": 503733,
+      "duration_frames": 1252,
+      "editorial_intro_frames": 60,
+      "editorial_outro_frames": 90
+    },
+    {
+      "scene_id": "S12",
+      "title": "PERCOBAAN YANG GAGAL",
+      "dialogue_ids": [
+        "S12_REXLOX_001",
+        "S12_ADMIN_TELUR_001",
+        "S12_REXLOX_002",
+        "S12_ADMIN_TELUR_002",
+        "S12_REXLOX_003"
+      ],
+      "events": [
+        {
+          "type": "direction",
+          "text": "[MONTAJ AKSI: Rexlox membantu menguji konten. Ia membawa telur melewati jalur baru, menemukan pintu yang macet, lalu menulis laporan. Di kebun, ia menguji hasil panen dan penyimpanan. Di arena acara, ia memeriksa pembagian hadiah.]"
+        },
+        {
+          "type": "dialogue",
+          "dialogue_id": "S12_REXLOX_001"
+        },
+        {
+          "type": "direction",
+          "text": ""
+        },
+        {
+          "type": "dialogue",
+          "dialogue_id": "S12_ADMIN_TELUR_001"
+        },
+        {
+          "type": "direction",
+          "text": "[VISUAL: Rexlox berbalik dan mengulangi pengujian. Tidak ada panel admin di tangannya.]\n\n[TRANSISI: Pembaruan pertama akhirnya dibuka. Papan pengumuman sederhana menggantikan panggung emas.]\n\n[VISUAL: Rexlox dan admin menunggu.]\n\n[INSERT: “0 PEMAIN.”]\n\n[VISUAL: Cahaya lingkungan berubah menandakan waktu berlalu. Angka masih nol.]"
+        },
+        {
+          "type": "dialogue",
+          "dialogue_id": "S12_REXLOX_002"
+        },
+        {
+          "type": "direction",
+          "text": ""
+        },
+        {
+          "type": "dialogue",
+          "dialogue_id": "S12_ADMIN_TELUR_002"
+        },
+        {
+          "type": "direction",
+          "text": "[VISUAL: Rexlox memandang inventarisnya yang hampir kosong. Lalu ia menutupnya.]"
+        },
+        {
+          "type": "dialogue",
+          "dialogue_id": "S12_REXLOX_003"
+        },
+        {
+          "type": "direction",
+          "text": "[VISUAL: Ia kembali berlari menuju jalur pengujian.]\n\n[SFX: Bunyi pemain masuk.]\n\n[VISUAL: Rexlox berhenti.]\n\n---"
+        }
+      ],
+      "start_frame": 15112,
+      "end_frame": 16170,
+      "start_ms": 503733,
+      "end_ms": 539000,
+      "duration_frames": 1058,
+      "editorial_intro_frames": 30,
+      "editorial_outro_frames": 90
+    },
+    {
+      "scene_id": "S13",
+      "title": "SATU PEMAIN KEMBALI",
+      "dialogue_ids": [
+        "S13_PEMAIN_TERAKHIR_001",
+        "S13_REXLOX_001",
+        "S13_PEMAIN_TERAKHIR_002",
+        "S13_REXLOX_002",
+        "S13_PEMAIN_TERAKHIR_003",
+        "S13_PEMAIN_TERAKHIR_004"
+      ],
+      "events": [
+        {
+          "type": "direction",
+          "text": "[VISUAL: Seorang pemain masuk ke arena. Pemain terakhir yang pernah ditemui Rexlox.]\n\n[VISUAL: Rexlox hendak menyapa, tetapi pemain itu lebih dahulu memeriksa papan pembaruan.]"
+        },
+        {
+          "type": "dialogue",
+          "dialogue_id": "S13_PEMAIN_TERAKHIR_001"
+        },
+        {
+          "type": "direction",
+          "text": ""
+        },
+        {
+          "type": "dialogue",
+          "dialogue_id": "S13_REXLOX_001"
+        },
+        {
+          "type": "direction",
+          "text": "[VISUAL: Pemain melihat jalurnya.]"
+        },
+        {
+          "type": "dialogue",
+          "dialogue_id": "S13_PEMAIN_TERAKHIR_002"
+        },
+        {
+          "type": "direction",
+          "text": ""
+        },
+        {
+          "type": "dialogue",
+          "dialogue_id": "S13_REXLOX_002"
+        },
+        {
+          "type": "direction",
+          "text": "[AKSI TANPA DIALOG: Pemain mencoba tantangan. Ia gagal. Rexlox refleks mengangkat tangan seolah hendak membuka panel, tetapi melihat tangannya sendiri—ia bukan admin lagi.]\n\n[VISUAL: Rexlox mundur dari jalur. Pemain mencoba lagi.]\n\n[AKSI TANPA DIALOG: Percobaan kedua hampir berhasil. Pemain berhenti sebentar, mengamati pola, lalu mencoba ketiga kalinya.]\n\n[VISUAL: Ia berhasil mencapai hadiah.]"
+        },
+        {
+          "type": "dialogue",
+          "dialogue_id": "S13_PEMAIN_TERAKHIR_003"
+        },
+        {
+          "type": "direction",
+          "text": "[VISUAL: Pemain berputar memperlihatkan hadiah barunya. Rexlox ikut tersenyum.]"
+        },
+        {
+          "type": "dialogue",
+          "dialogue_id": "S13_PEMAIN_TERAKHIR_004"
+        },
+        {
+          "type": "direction",
+          "text": "[SFX: Pemain kedua masuk. Lalu ketiga.]\n\n[VISUAL: Rexlox menoleh kepada admin. Admin hanya mengangguk kecil.]\n\n---"
+        }
+      ],
+      "start_frame": 16170,
+      "end_frame": 17219,
+      "start_ms": 539000,
+      "end_ms": 573967,
+      "duration_frames": 1049,
+      "editorial_intro_frames": 30,
+      "editorial_outro_frames": 120
+    },
+    {
+      "scene_id": "S14",
+      "title": "RAMAI LAGI",
+      "dialogue_ids": [
+        "S14_ADMIN_ACARA_001",
+        "S14_ADMIN_KEBUN_001",
+        "S14_ADMIN_TELUR_001",
+        "S14_REXLOX_001",
+        "S14_ADMIN_TELUR_002"
+      ],
+      "events": [
+        {
+          "type": "direction",
+          "text": "[MONTAJ: Pemulihan berlangsung melalui beberapa pembaruan, bukan satu tombol ajaib.]\n\n[VISUAL: Di Steal An Egg, kelompok kecil mulai memenuhi arena. Pemain memperlihatkan koleksi lama dan memburu tujuan baru.]\n\n[VISUAL: Di Grow a Garden, area baru dibuka setelah diuji. Pemain bereksperimen dengan kebunnya, lalu kembali memeriksa hasilnya.]\n\n[VISUAL: Di Steal a Brainrot, acara dijalankan oleh tim yang siap. Hadiah diberikan sesuai aturan yang diumumkan. Pemain bertahan setelah acara karena masih ada aktivitas yang ingin diselesaikan.]\n\n[VISUAL: Pada dashboard, jumlah pemain bertambah secara bertahap. Rexlox sekarang melihatnya dari samping admin, bukan dari kursi emas.]"
+        },
+        {
+          "type": "dialogue",
+          "dialogue_id": "S14_ADMIN_ACARA_001"
+        },
+        {
+          "type": "direction",
+          "text": ""
+        },
+        {
+          "type": "dialogue",
+          "dialogue_id": "S14_ADMIN_KEBUN_001"
+        },
+        {
+          "type": "direction",
+          "text": "[VISUAL: Rexlox melihat kerumunan di layar. Ia hampir mengatakan sesuatu, lalu hanya tersenyum.]"
+        },
+        {
+          "type": "dialogue",
+          "dialogue_id": "S14_ADMIN_TELUR_001"
+        },
+        {
+          "type": "direction",
+          "text": ""
+        },
+        {
+          "type": "dialogue",
+          "dialogue_id": "S14_REXLOX_001"
+        },
+        {
+          "type": "direction",
+          "text": ""
+        },
+        {
+          "type": "dialogue",
+          "dialogue_id": "S14_ADMIN_TELUR_002"
+        },
+        {
+          "type": "direction",
+          "text": "---"
+        }
+      ],
+      "start_frame": 17219,
+      "end_frame": 18058,
+      "start_ms": 573967,
+      "end_ms": 601933,
+      "duration_frames": 839,
+      "editorial_intro_frames": 30,
+      "editorial_outro_frames": 45
+    },
+    {
+      "scene_id": "S15",
+      "title": "SEKARANG KAMU PUNYA APA?",
+      "dialogue_ids": [
+        "S15_PEMAIN_BARU_001",
+        "S15_REXLOX_001",
+        "S15_PEMAIN_BARU_002",
+        "S15_PEMAIN_TERAKHIR_001",
+        "S15_REXLOX_002"
+      ],
+      "events": [
+        {
+          "type": "direction",
+          "text": "[VISUAL: Rexlox masuk ke arena dengan hoodie dan sepatu biasa. Tidak ada mahkota, efek emas, atau label pemilik.]\n\n[AKSI TANPA DIALOG: Pemain berlari melewatinya menuju kegiatan masing-masing. Ada yang berdagang, mencoba tantangan, dan memanggil teman.]\n\n[VISUAL: Seorang pemain berhenti di samping Rexlox.]"
+        },
+        {
+          "type": "dialogue",
+          "dialogue_id": "S15_PEMAIN_BARU_001"
+        },
+        {
+          "type": "direction",
+          "text": ""
+        },
+        {
+          "type": "dialogue",
+          "dialogue_id": "S15_REXLOX_001"
+        },
+        {
+          "type": "direction",
+          "text": "[VISUAL: Pemain melihat pakaiannya.]"
+        },
+        {
+          "type": "dialogue",
+          "dialogue_id": "S15_PEMAIN_BARU_002"
+        },
+        {
+          "type": "direction",
+          "text": "[VISUAL: Rexlox membuka inventaris. Hampir kosong. Ia memandang tempat sepatu emasnya dulu berada.]\n\n[HENING SINGKAT.]"
+        },
+        {
+          "type": "dialogue",
+          "dialogue_id": "S15_PEMAIN_TERAKHIR_001"
+        },
+        {
+          "type": "direction",
+          "text": "[VISUAL: Rexlox menoleh. Pemain yang dahulu meninggalkannya kini melambai dari garis awal bersama kelompoknya.]\n\n[VISUAL: Rexlox menutup inventaris.]"
+        },
+        {
+          "type": "dialogue",
+          "dialogue_id": "S15_REXLOX_002"
+        },
+        {
+          "type": "direction",
+          "text": "[AKSI TANPA DIALOG: Ia berlari menyusul. Kelompok itu bergeser memberi tempat untuknya.]\n\n[SFX: Hitungan permainan dimulai.]\n\n[VISUAL: Kamera naik perlahan. Arena yang dahulu kosong kini ramai. Rexlox berada di tengah para pemain, menunggu mulai bersama mereka.]\n\n[SFX: Bunyi mulai.]\n\n[VISUAL: Semua berlari. Rexlox ikut melompat melewati rintangan pertama.]\n\n**CUT.**"
+        }
+      ],
+      "start_frame": 18058,
+      "end_frame": 18931,
+      "start_ms": 601933,
+      "end_ms": 631033,
+      "duration_frames": 873,
+      "editorial_intro_frames": 30,
+      "editorial_outro_frames": 270
+    }
+  ]
+}

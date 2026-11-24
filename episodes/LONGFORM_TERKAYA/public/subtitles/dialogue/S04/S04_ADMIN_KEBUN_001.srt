@@ -1,0 +1,7 @@
+1
+00:00:00,000 --> 00:00:01,880
+Area itu masih diuji.
+
+2
+00:00:02,340 --> 00:00:05,380
+Kalau mau dibuka dengan baik, kita perlu—
