@@ -75,7 +75,7 @@ const ScreenInsert = ({ content, k }: { content: InsertContent; k: number }) => 
 	const s = 0.95 + 0.05 * k;
 	return (
 		<AbsoluteFill style={{ pointerEvents: 'none', opacity: k }}>
-			<AbsoluteFill style={{ background: 'radial-gradient(ellipse at center, rgba(8,14,26,0.5) 0%, rgba(8,14,26,0.8) 75%)' }} />
+			<AbsoluteFill style={{ background: 'radial-gradient(ellipse at center, rgba(8,14,26,0.86) 0%, rgba(8,14,26,0.97) 75%)' }} />
 			<div style={{ position: 'absolute', left, top, width: dispW, height: dispH, transform: `scale(${s})`, filter: 'drop-shadow(0 30px 70px rgba(0,0,0,0.55))' }}>
 				<canvas ref={ref} width={cw * 2} height={ch * 2} style={{ width: dispW, height: dispH }} />
 			</div>

@@ -20,7 +20,7 @@ export const SHOTS: ShotSpec[] = [
 	v('S04-13', 'line:ADMIN_ACARA_002-4', 'TWO-SHOT', [1.2, 2.5, 5.8], [1.2, 1.8, 1.5], 34, 'Menahan bingung', 'Admin Acara menatap, alis naik; Rexlox yakin', { subject: ['ADMIN_ACARA', 'REXLOX'] }),
 	v('S04-14', 'line:REXLOX_005-4', 'MEDIUM 3/4', [-1.2, 2.2, 4.6], [0.2, 1.95, 1.6], 30, 'Tinggal pindah', 'Menunjuk panel perpindahan', { subject: 'REXLOX', gaze: 'panel perpindahan' }),
 	v('S04-15', 'lineEnd:REXLOX_005-2', 'INSERT', [0, 2.4, 3], [0, 2.4, 0], 30, 'Tiga papan, satu jam mulai', 'STEAL AN EGG 19.00 / GROW A GARDEN 19.00 / STEAL A BRAINROT 19.00', { anchor: 'jam' }),
-	v('S04-16', 1208, 'WIDE', [4.2, 2.4, 6.6], [3.4, 1.8, 0.8], 34, 'Para admin saling melihat', 'Kepala berpaling bergantian, tanpa kata', { gaze: 'Admin ↔ Admin' }),
+	v('S04-16', 1208, 'WIDE', [4.8, 2.4, 7.4], [4.6, 1.8, 0.9], 36, 'Para admin saling melihat', 'Kepala berpaling bergantian, tanpa kata', { gaze: 'Admin ↔ Admin' }),
 	v('S04-17', 'line:REXLOX_006-6', 'MEDIUM 3/4', [0.2, 2.2, 4.6], [-1.6, 1.9, 1.0], 32, 'Memilih warna patung', 'Rexlox membandingkan tiga patung kecil', { subject: 'REXLOX', prop: 'tiga patung' }),
 	v('S04-18', 'lineEnd:REXLOX_006-8', 'WIDE', [0.6, 2.6, 7.2], [0.2, 1.5, 0.2], 40, 'Patung emas vs kekhawatiran admin', 'Patung emas berputar di depan; admin di kanan menunduk ke jadwal', { cam2: [0.4, 2.3, 6.2], hold: true, exceptions: off('ekor kata: wide penutup') }),
 ];

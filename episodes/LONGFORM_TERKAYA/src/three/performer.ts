@@ -402,7 +402,9 @@ export const evaluateCast = (members: Member3D[], lines: Line[], f: number, scen
 		else if (distAt(m.path, f) > 0) {
 			const natural = 2 * B.legVis * Math.sin(g === 'run' ? 0.6 : g === 'sneak' ? 0.3 : 0.42);
 			const st = stepping(m.path, f, natural);
-			blendInto(pose, M.gait(st.d, g, B, st.step), 1);
+			const gp = M.gait(st.d, g, B, st.step);
+			const mw = clamp(sp / 0.02, 0, 1);
+			blendInto(pose, { ...gp, lean: (gp.lean ?? 0) * mw, headPitch: (gp.headPitch ?? 0) * mw + pose.headPitch * (1 - mw), armLFwd: (gp.armLFwd ?? 0) * mw, armRFwd: (gp.armRFwd ?? 0) * mw }, 1);
 		}
 
 		// Speaking gesture (one per line) + word accents — only if no action covers the line start.

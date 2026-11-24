@@ -159,7 +159,7 @@ group('kode', () => {
 group('package.json', () => {
 	const pkg = json('package.json');
 	for (const s of ['validate', 'still', 'render:test', 'render']) if (!pkg.scripts[s]) fail(`script ${s} hilang`);
-	if (/render-chunks|render\.mjs|still|remotion (render|still)/.test(pkg.scripts.validate)) fail('validate memicu render');
+	if (/render-chunks|render\.mjs|still\.mjs|remotion (render|still)/.test(pkg.scripts.validate)) fail('validate memicu render');
 	if (!pkg.scripts.render.includes('render-chunks.mjs')) fail('render tidak menunjuk render-chunks.mjs');
 	const rc = rd('scripts/render-chunks.mjs');
 	if (!rc.includes(COMP) || !rc.includes('audio.aac') || !rc.includes('REXLOX_${tl.episode}.mp4')) fail('render-chunks.mjs: komposisi / audio / output');

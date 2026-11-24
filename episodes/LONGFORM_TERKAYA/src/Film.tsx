@@ -1,7 +1,7 @@
-import type { FC } from 'react';
-import { AbsoluteFill, Html5Audio, interpolate, Sequence, staticFile, useCurrentFrame } from 'remotion';
+import { useEffect, useState, type FC } from 'react';
+import { AbsoluteFill, continueRender, delayRender, Html5Audio, interpolate, Sequence, staticFile, useCurrentFrame } from 'remotion';
 import { CUES as CUES_TEXT, DURATION, H, SceneProvider, TL, W } from './engine';
-import { CAPTION_FONT } from './fonts';
+import { CAPTION_FONT, lilitaReady } from './fonts';
 import cuesJson from './data/cues.json';
 import { S01 } from './scenes3d/S01';
 import { S02 } from './scenes3d/S02';
@@ -27,7 +27,7 @@ import { S15 } from './scenes3d/S15';
 
 const SCENES: Record<string, FC> = { S01, S02, S03, S04, S05, S06, S07, S08, S09, S10, S11, S12, S13, S14, S15 };
 
-type Cue = { file: string; at: string; offset?: number; volume: number; to?: string; loop?: boolean; fade?: number };
+type Cue = { file: string; at: string; offset?: number; volume: number; to?: string; dur?: number; loop?: boolean; fade?: number };
 const CUES = cuesJson as { music: Cue[]; sfx: Cue[] };
 
 /** Resolve "line:ID", "lineEnd:ID", "event:NAME", "eventEnd:NAME", "scene:ID", "sceneEnd:ID" or a frame number. */
@@ -90,7 +90,7 @@ const Captions = () => {
 const CueAudio = ({ c, folder }: { c: Cue; folder: string }) => {
 	const from = resolveAt(c.at) + (c.offset ?? 0);
 	const to = c.to ? resolveAt(c.to) : undefined;
-	const dur = to !== undefined ? Math.max(1, to - from) : undefined;
+	const dur = to !== undefined ? Math.max(1, to - from) : c.dur;
 	const fade = c.fade ?? 0;
 	return (
 		<Sequence from={from} durationInFrames={dur} layout="none" name={`${folder} ${c.file}`}>
@@ -108,7 +108,26 @@ const CueAudio = ({ c, folder }: { c: Cue; folder: string }) => {
 	);
 };
 
-export const Film = () => (
+/** Canvas textures (signs, panels) are painted once: nothing mounts before the caption font is loaded. */
+const useFontReady = () => {
+	const [ready, setReady] = useState(false);
+	const [handle] = useState(() => delayRender('font Lilita One'));
+	useEffect(() => {
+		lilitaReady.then(
+			() => setReady(true),
+			() => setReady(true),
+		);
+	}, []);
+	useEffect(() => {
+		if (ready) continueRender(handle);
+	}, [ready, handle]);
+	return ready;
+};
+
+export const Film = () => {
+	const ready = useFontReady();
+	if (!ready) return <AbsoluteFill style={{ backgroundColor: '#0B1626' }} />;
+	return (
 	<AbsoluteFill style={{ backgroundColor: '#0B1626' }}>
 		{TL.scenes.map((s) => {
 			const Scene = SCENES[s.id];
@@ -135,3 +154,4 @@ export const Film = () => (
 		))}
 	</AbsoluteFill>
 );
+};

@@ -30,11 +30,11 @@ export const S05 = () => {
 		{ x: -4.2, z: 0.4, yaw: 1.5, act: 'cheer', from: GIVE + 30, to: 560 },
 		{ x: -6.4, z: 0.8, yaw: 1.6, act: 'cheer', from: GIVE + 18, to: 590 },
 		{ x: 6.4, z: 2.8, yaw: -1.9, act: 'cheer', from: GIVE + 26, to: 570 },
-		{ x: 6.6, z: 0.4, yaw: -1.5, act: 'cheer', from: GIVE + 34, to: 585 },
+		{ x: 8.6, z: 1.2, yaw: -1.5, act: 'cheer', from: GIVE + 34, to: 585 },
 		{ x: -3.4, z: 3.9, yaw: 2.4, act: 'cheer', from: GIVE + 20, to: 575 },
 		{ x: 1.2, z: -1.2, yaw: 0.2, act: 'cheer', from: GIVE + 40, to: 595 },
 		{ x: -2.0, z: -1.0, yaw: 0.6, act: 'cheer', from: GIVE + 28, to: 560 },
-		{ x: 8.6, z: -2, act: 'walk', x2: 8.6, z2: 5 },
+		{ x: 10.4, z: -2, act: 'walk', x2: 10.4, z2: 5 },
 		{ x: -9.6, z: 6, act: 'run', x2: -9.6, z2: -1 },
 	];
 	const chatLook = P('EGG', -1.7, 2.6, 0.2);
@@ -54,14 +54,14 @@ export const S05 = () => {
 			listenTurn: false,
 		}),
 		mem('PEMAIN_TELUR', [[0, X('EGG', -2.4), 1.6]], { yaw: [[0, 0.9]], look: [[0, 'REXLOX']], acts: [{ from: -5, to: GIVE + 10, clip: M.hugEgg }, { from: T1.s + 2, to: T1.s + 44, clip: M.hugAndRaise }, { from: GIVE + 22, to: 560, clip: M.cheer }] }),
-		mem('PEMAIN_A', [[0, X('EGG', 2.8), 1.6], [LEAVE, X('EGG', 2.8), 1.6], [LEAVE + 70, X('EGG', 6.2), -1.0]], {
+		mem('PEMAIN_A', [[0, X('EGG', 2.7), 1.6], [LEAVE, X('EGG', 2.7), 1.6], [LEAVE + 70, X('EGG', 3.6), -1.4]], {
 			yaw: [[0, -0.6], [A1.s, 0.3], [A2.s - 6, 0.4]],
 			look: [[0, 'REXLOX'], [A1.s, 'PEMAIN_B'], [A2.s - 40, P('EGG', 1.0, 1.0, 3.2)], [A2.s - 4, 'PEMAIN_B']],
 			acts: [{ from: GIVE + 26, to: A1.e, clip: M.cheer }, { from: A2.s + 6, to: A2.e, clip: M.shrug }, { from: A3.s, to: A3.e, clip: M.pointSide('L', 0.2) }],
 			visible: (fr) => 1 - ramp(fr, LEAVE + 64, LEAVE + 74),
 			face: [[A2.s - 40, { eyes: 'listen', brows: 'neutral', mouth: 'closed', blink: true }]],
 		}),
-		mem('PEMAIN_B', [[0, X('EGG', 4.5), 1.8], [LEAVE + 8, X('EGG', 4.5), 1.8], [LEAVE + 74, X('EGG', 7.4), -0.4]], {
+		mem('PEMAIN_B', [[0, X('EGG', 4.95), 1.8], [LEAVE + 8, X('EGG', 4.95), 1.8], [LEAVE + 74, X('EGG', 6.4), -1.0]], {
 			yaw: [[0, -0.8]],
 			look: [[0, 'REXLOX'], [A1.s, 'PEMAIN_A'], [B2.s - 8, P('EGG', 4.2, 1.2, 3.2)], [B2.s + 36, 'PEMAIN_A']],
 			acts: [{ from: GIVE + 32, to: B1.e, clip: M.cheer }, { from: B2.s - 6, to: B2.e, clip: M.takeNotes }, { from: A3.s + 10, to: LEAVE, clip: M.nod }],
@@ -112,8 +112,8 @@ export const S05 = () => {
 						</At>
 						{f < GIVE + 22 ? <Egg3D pos={[t.mid[0] + 0.12, t.mid[1] + 0.12, t.mid[2] + 0.1]} s={0.3} c="#F6E9D2" spot="#D8B98A" /> : null}
 						<Panel3D at={chatAt} data={chat} show={ramp(f, T1.s, T1.s + 10)} />
-						<Teleport f={f} at={LEAVE + 60} pos={P('EGG', 6.2, 0, -1.0)} />
-						<Teleport f={f} at={LEAVE + 66} pos={P('EGG', 7.4, 0, -0.4)} />
+						<Teleport f={f} at={LEAVE + 60} pos={P('EGG', 3.6, 0, -1.4)} />
+						<Teleport f={f} at={LEAVE + 66} pos={P('EGG', 6.4, 0, -1.0)} />
 					</>
 				);
 			}}

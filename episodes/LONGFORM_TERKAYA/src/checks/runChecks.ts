@@ -232,6 +232,7 @@ export const run = (only: string[] = []) => {
 				const airborne = (py !== undefined && Math.abs(c.pose.y - py) > 0.002) || (ph !== undefined && Math.abs(c.pose.hipY - ph) > 0.08);
 				const pp = prevPos.get(who);
 				prevPos.set(who, [c.pose.x, c.pose.z]);
+				if (pp && Math.hypot(c.pose.x - pp[0], c.pose.z - pp[1]) > 1) for (const n of ['L', 'R']) footState.delete(`${who}.${n}`); // hard cut (teleport / change of place)
 				const walking = !!pp && Math.hypot(c.pose.x - pp[0], c.pose.z - pp[1]) > 0.002 && Math.abs(c.pose.lean) < 0.6 && c.pose.hipY > -0.25;
 				for (const [fname, fp] of [
 					['L', k.footL],

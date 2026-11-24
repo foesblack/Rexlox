@@ -10,7 +10,7 @@ export const SHOTS: ShotSpec[] = [
 	s('S13-04', 'line:REXLOX_001-4', 'MEDIUM 3/4', [-1.0, 2.2, 4.8], [0.6, 1.95, 1.8], 30, 'Nggak. Ada tantangan baru.', 'Jujur, tangan terbuka ke jalur', { subject: 'REXLOX' }),
 	s('S13-05', 'line:PEMAIN_TERAKHIR_002-5', 'CLOSE', [-0.8, 2.2, 4.8], [-2.4, 2.0, 2.4], 28, 'Bisa dicoba?', 'Penasaran', { subject: 'PEMAIN_TERAKHIR' }),
 	s('S13-06', 'line:REXLOX_002-4', 'TWO-SHOT', [-0.8, 2.5, 6.4], [-0.9, 1.8, 2.0], 34, 'Bisa.', 'Satu langkah mundur memberi ruang', { subject: ['REXLOX', 'PEMAIN_TERAKHIR'] }),
-	s('S13-07', 384, 'WIDE', [-3.6, 2.6, 4.6], [-4.4, 1.4, -2.6], 44, 'Percobaan 1: dihantam palang', 'Lari ke MULAI, lompat terlalu cepat, jatuh', { cam2: [-3.4, 2.5, 4.2], contact: 'palang mengenai badan @450', exceptions: ex('away', 'Pemain berlari ke garis mulai, tanpa dialog') }),
+	s('S13-07', 396, 'WIDE', [-3.6, 2.6, 4.6], [-4.4, 1.4, -2.6], 44, 'Percobaan 1: dihantam palang', 'Lari ke MULAI, lompat terlalu cepat, jatuh', { cam2: [-3.4, 2.5, 4.2], contact: 'palang mengenai badan @450', exceptions: ex('away', 'Pemain berlari ke garis mulai, tanpa dialog') }),
 	s('S13-08', 464, 'MEDIUM 3/4', [1.8, 2.2, 4.4], [0.4, 1.9, 1.4], 32, 'Refleks Rexlox', 'Tangan terangkat seolah membuka panel, lalu ia melihat tangannya sendiri', { subject: 'REXLOX', hold: true, gaze: 'pemain → tangannya' }),
 	s('S13-09', 506, 'TRACK', [2.4, 1.9, 6.4], [0.8, 1.3, 0], 36, 'Percobaan 2: lebih jauh', 'Melewati palang pertama dan pintu', { track: 'PEMAIN_TERAKHIR', fixed: true }),
 	s('S13-10', 576, 'WIDE', [6.4, 2.6, 2.6], [3.6, 1.5, -2.8], 42, 'Hampir berhasil', 'Palang kedua menyenggol, jatuh di samping balok 4', { cam2: [6.0, 2.5, 2.2], exceptions: ex('away', 'aksi jatuh, Admin menonton dari belakang, tanpa dialog') }),

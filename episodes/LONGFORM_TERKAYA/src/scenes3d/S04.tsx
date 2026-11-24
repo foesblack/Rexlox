@@ -25,8 +25,8 @@ const CV: Figure[] = [
 	{ x: -6.4, z: 0.9, yaw: 1.3, act: 'trade' },
 	{ x: -11.2, z: 0.4, act: 'walk', x2: -11.2, z2: -5 },
 	{ x: 11, z: 3.4, act: 'walk', x2: 11, z2: -4 },
-	{ x: 7.2, z: 2.2, yaw: -1.8, act: 'trade' },
-	{ x: 8.2, z: 0.6, yaw: -0.4 },
+	{ x: 9.6, z: 3.6, yaw: -1.8, act: 'trade' },
+	{ x: 9.0, z: 5.0, yaw: -2.4 },
 	{ x: -8.2, z: 5.6, act: 'run', x2: -8.2, z2: 11 },
 ];
 export const S04 = () => {
@@ -96,13 +96,13 @@ export const S04 = () => {
 			wear: () => ({ gold: true, crown: true }),
 		}),
 		mem('PEMAIN_KEBUN', [[0, X('GARDEN', -1.4), 1.4]], { yaw: [[0, 0.8]], visible: (fr) => (fr < GO ? 1 : 0), look: [[0, gateLook], [K1.s + 46, 'REXLOX'], [AK.s + 8, 'ADMIN_KEBUN'], [R2.s, 'REXLOX']], acts: [{ from: K1.s - 8, to: K1.s + 50, clip: M.pointSide('L', -0.5) }, { from: R1.e - 30, to: R1.e + 10, clip: M.cheer, blendIn: 10 }] }),
-		mem('ADMIN_KEBUN', [[0, X('GARDEN', 2.9), 1.0]], { yaw: [[0, -0.6]], visible: (fr) => (fr < GO || fr >= ADM ? 1 : 0), look: [[0, 'PEMAIN_KEBUN'], [R1.s, 'REXLOX'], [AK.s + 26, gateLook], [AK.s + 60, 'REXLOX']], acts: [{ from: -5, to: AK.s - 8, clip: M.takeNotes }, { from: AK.s + 10, to: AK.s + 70, clip: M.pointSide('L', -0.3) }, { from: AK.s + 78, to: AK.e, clip: M.protest }, { from: R2.s + 10, to: GO, clip: M.slump }], face: [[R2.s + 10, { eyes: 'listen', brows: 'worried', mouth: 'firm' }]] }),
+		mem('ADMIN_KEBUN', [[0, X('GARDEN', 3.2), 1.0]], { yaw: [[0, -0.6]], visible: (fr) => (fr < GO || fr >= ADM ? 1 : 0), look: [[0, 'PEMAIN_KEBUN'], [R1.s, 'REXLOX'], [AK.s + 26, gateLook], [AK.s + 60, 'REXLOX']], acts: [{ from: -5, to: AK.s - 8, clip: M.takeNotes }, { from: AK.s + 10, to: AK.s + 70, clip: M.pointSide('L', -0.3) }, { from: AK.s + 78, to: AK.e, clip: M.protest }, { from: R2.s + 10, to: GO, clip: M.slump }], face: [[R2.s + 10, { eyes: 'listen', brows: 'worried', mouth: 'firm' }]] }),
 		mem('PEMAIN_BRAINROT', [[0, X('EVENT', -1.9), 1.8]], { yaw: [[0, 0.8]], visible: (fr) => (fr >= GO && fr < ADM ? 1 : 0), look: [[0, 'REXLOX']], acts: [{ from: B1.s + 6, to: B1.e, clip: M.callOver }, { from: R3.e - 40, to: R3.e, clip: M.cheer }] }),
-		mem('ADMIN_ACARA', [[0, X('EVENT', 2.3), 1.4]], { yaw: [[0, -0.6], [ADM + 16, 0.2]], visible: (fr) => (fr >= GO ? 1 : 0), look: [[0, 'REXLOX'], [ADM, 'ADMIN_TELUR'], [ADM + 40, 'ADMIN_KEBUN'], [R6.s + 20, 'REXLOX']], acts: [{ from: A1.s + 8, to: A1.e - 6, clip: M.explain('R') }, { from: A2.s + 14, to: A2.e - 8, clip: M.shrug }, { from: R6.e, to: 9999, clip: M.slump }], face: [[R4.s + 30, { eyes: 'listen', brows: 'skeptic', mouth: 'firm' }], [R5.e, { eyes: 'listen', brows: 'worried', mouth: 'firm' }]] }),
-		mem('ADMIN_TELUR', [[0, X('EVENT', 4.1), 1.0]], { yaw: [[0, -0.5]], visible: (fr) => (fr >= ADM ? 1 : 0), look: [[0, 'ADMIN_ACARA'], [ADM + 46, 'ADMIN_KEBUN'], [R6.s + 20, 'REXLOX']], face: [[ADM, { eyes: 'listen', brows: 'worried', mouth: 'firm' }]] }),
+		mem('ADMIN_ACARA', [[0, X('EVENT', 2.8), 1.4]], { yaw: [[0, -0.6], [ADM + 16, 0.2]], visible: (fr) => (fr >= GO ? 1 : 0), look: [[0, 'REXLOX'], [ADM, 'ADMIN_TELUR'], [ADM + 40, 'ADMIN_KEBUN'], [R6.s + 20, 'REXLOX']], acts: [{ from: A1.s + 8, to: A1.e - 6, clip: M.explain('R') }, { from: A2.s + 14, to: A2.e - 8, clip: M.shrug }, { from: R6.e, to: 9999, clip: M.slump }], face: [[R4.s + 30, { eyes: 'listen', brows: 'skeptic', mouth: 'firm' }], [R5.e, { eyes: 'listen', brows: 'worried', mouth: 'firm' }]] }),
+		mem('ADMIN_TELUR', [[0, X('EVENT', 5.0), 1.0]], { yaw: [[0, -0.5]], visible: (fr) => (fr >= ADM ? 1 : 0), look: [[0, 'ADMIN_ACARA'], [ADM + 46, 'ADMIN_KEBUN'], [R6.s + 20, 'REXLOX']], face: [[ADM, { eyes: 'listen', brows: 'worried', mouth: 'firm' }]] }),
 	];
 	// Admin Kebun comes over for the silent look between the admins.
-	members[2].path = [[0, X('GARDEN', 2.9), 1.0], [ADM, X('EVENT', 5.7), 1.4, 0, 'cut']];
+	members[2].path = [[0, X('GARDEN', 3.2), 1.0], [ADM, X('EVENT', 7.0), 1.4, 0, 'cut']];
 	members[2].yaw = [[0, -0.6], [ADM, -0.9]];
 	members[2].look!.push([ADM, 'ADMIN_ACARA'], [ADM + 34, 'ADMIN_TELUR'], [R6.s + 20, 'REXLOX']);
 	return (

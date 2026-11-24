@@ -157,7 +157,7 @@ export const shopColliders = (plain = 0): OBB[] => [
 
 /* ------------------------------------------------ OFFICE */
 
-export const OFFICE = { chair: { x: 0, z: -1.6 }, desk: { z: -3.0 }, wall: -5.0, table: { x: -4.6, z: 0.4, top: 1.0 } } as const;
+export const OFFICE = { chair: { x: 0, z: -1.6 }, desk: { z: -3.4 }, wall: -5.0, table: { x: -6.0, z: 0.4, top: 1.0 } } as const;
 export const Office3D = ({ f, throne = 1, night = 0 }: { f: number; throne?: number; night?: number }) => (
 	<group>
 		<Floor w={22} d={16} c="#2C3550" />
@@ -196,15 +196,15 @@ export const Office3D = ({ f, throne = 1, night = 0 }: { f: number; throne?: num
 		{/* golden chair (only while Rexlox rules from it) */}
 		{throne > 0.02 ? (
 			<group position={[OFFICE.chair.x, 0, OFFICE.chair.z]} scale={throne}>
-				<Box p={[0, 0.28, 0]} s={[1.5, 0.56, 1.2]} m={GOLD} />
-				<Box p={[0, 0.62, 0.02]} s={[1.3, 0.12, 1.1]} c="#8C2F45" r={0.05} />
-				<Box p={[0, 1.6, -0.55]} s={[1.5, 2.2, 0.22]} m={GOLD} />
-				<Box p={[0, 1.6, -0.42]} s={[1.2, 1.8, 0.1]} c="#8C2F45" r={0.05} />
-				{[-0.85, 0.85].map((x) => (
-					<Box key={x} p={[x, 0.85, 0]} s={[0.22, 0.7, 1.1]} m={GOLD} />
+				<Box p={[0, 0.28, -0.15]} s={[2.3, 0.56, 1.1]} m={GOLD} />
+				<Box p={[0, 0.6, -0.15]} s={[2.0, 0.1, 1.0]} c="#8C2F45" r={0.05} />
+				<Box p={[0, 1.7, -0.95]} s={[2.4, 2.6, 0.22]} m={GOLD} />
+				<Box p={[0, 1.7, -0.82]} s={[2.0, 2.1, 0.08]} c="#8C2F45" r={0.05} />
+				{[-1.2, 1.2].map((x) => (
+					<Box key={x} p={[x, 0.85, -0.2]} s={[0.22, 0.7, 1.2]} m={GOLD} />
 				))}
-				{[-0.6, 0, 0.6].map((x) => (
-					<Box key={x} p={[x, 2.82, -0.55]} s={[0.24, 0.4, 0.22]} m={GOLD} />
+				{[-0.8, 0, 0.8].map((x) => (
+					<Box key={x} p={[x, 3.15, -0.95]} s={[0.28, 0.45, 0.22]} m={GOLD} />
 				))}
 			</group>
 		) : null}
@@ -244,7 +244,7 @@ export const officeColliders = (throne = 1): OBB[] => [
 	aabb('wallR', 10.6, 3.2, 0, 0.2, 3.2, 5.5),
 	aabb('desk', 0, 0.52, OFFICE.desk.z, 5.6, 0.52, 0.55),
 	aabb('table', OFFICE.table.x, 0.94, OFFICE.table.z, 1.1, 0.06, 0.65),
-	...(throne > 0.5 ? [aabb('chairBack', OFFICE.chair.x, 1.5, OFFICE.chair.z - 0.55, 0.75, 1.5, 0.12), aabb('chairArmL', -0.85, 0.85, OFFICE.chair.z, 0.11, 0.35, 0.55), aabb('chairArmR', 0.85, 0.85, OFFICE.chair.z, 0.11, 0.35, 0.55), aabb('chairSeat', 0, 0.34, OFFICE.chair.z, 0.75, 0.34, 0.6)] : []),
+	...(throne > 0.5 ? [aabb('chairBack', OFFICE.chair.x, 1.6, OFFICE.chair.z - 0.95, 1.2, 1.6, 0.15), aabb('chairArmL', -1.2, 0.85, OFFICE.chair.z - 0.2, 0.11, 0.35, 0.6), aabb('chairArmR', 1.2, 0.85, OFFICE.chair.z - 0.2, 0.11, 0.35, 0.6), aabb('chairSeat', 0, 0.32, OFFICE.chair.z - 0.15, 1.15, 0.33, 0.55)] : []),
 ];
 
 /* ------------------------------------------------ EGG ARENA */
@@ -354,23 +354,23 @@ export const EggArena3D = ({ f, door = 1, egg = 1, bars = 1, gift = 0, board, ba
 			{/* swinging bar over pad 2 (the pattern to learn) */}
 			<group position={[-2.9, 0, 0]}>
 				{[-1.15, 1.15].map((dz) => (
-					<Box key={dz} p={[0, 1.8, dz]} s={[0.18, 3.6, 0.18]} c="#5A4378" />
+					<Box key={dz} p={[0, 2.35, dz]} s={[0.18, 4.7, 0.18]} c="#5A4378" />
 				))}
-				<Box p={[0, 3.6, 0]} s={[0.2, 0.2, 2.5]} c="#5A4378" />
-				<group position={[0, 3.5, 0]} rotation={[0, 0, bars * 0.75 * Math.sin((barF ?? f) / 15)]}>
-					<Box p={[0, -0.75, 0]} s={[0.08, 1.5, 0.08]} c="#3A2B52" />
-					<Box p={[0, -1.5, 0]} s={[0.4, 0.4, 1.5]} c="#D63AA0" r={0.08} />
+				<Box p={[0, 4.7, 0]} s={[0.2, 0.2, 2.5]} c="#5A4378" />
+				<group position={[0, 4.6, 0]} rotation={[0, 0, bars * 0.75 * Math.sin((barF ?? f) / 15)]}>
+					<Box p={[0, -1.25, 0]} s={[0.08, 2.5, 0.08]} c="#3A2B52" />
+					<Box p={[0, -2.5, 0]} s={[0.4, 0.4, 1.5]} c="#D63AA0" r={0.08} />
 				</group>
 			</group>
 			{bar2 ? (
 				<group position={[EGG.pad4[0], 0, 0]}>
 					{[-1.15, 1.15].map((dz) => (
-						<Box key={dz} p={[0, 1.7, dz]} s={[0.18, 3.4, 0.18]} c="#3F6B8C" />
+						<Box key={dz} p={[0, 2.25, dz]} s={[0.18, 4.5, 0.18]} c="#3F6B8C" />
 					))}
-					<Box p={[0, 3.4, 0]} s={[0.2, 0.2, 2.5]} c="#3F6B8C" />
-					<group position={[0, 3.3, 0]} rotation={[0, 0, 0.75 * Math.sin((barF ?? f) / 15 + BAR2)]}>
-						<Box p={[0, -0.7, 0]} s={[0.08, 1.4, 0.08]} c="#1F3B52" />
-						<Box p={[0, -1.45, 0]} s={[0.4, 0.4, 1.5]} c="#2FB6E8" r={0.08} />
+					<Box p={[0, 4.5, 0]} s={[0.2, 0.2, 2.5]} c="#3F6B8C" />
+					<group position={[0, 4.4, 0]} rotation={[0, 0, 0.75 * Math.sin((barF ?? f) / 15 + BAR2)]}>
+						<Box p={[0, -1.22, 0]} s={[0.08, 2.44, 0.08]} c="#1F3B52" />
+						<Box p={[0, -2.45, 0]} s={[0.4, 0.4, 1.5]} c="#2FB6E8" r={0.08} />
 					</group>
 				</group>
 			) : null}
@@ -403,8 +403,8 @@ export const eggColliders = (): OBB[] => [
 	aabb('pad4', EGG.pad4[0], EGG.pad4[2] / 2, EGG.laneZ, EGG.pad4[1], EGG.pad4[2] / 2, 0.85),
 	aabb('archA', EGG.startX, 1.6, EGG.laneZ - 1.1, 0.15, 1.6, 0.15),
 	aabb('archB', EGG.startX, 1.6, EGG.laneZ + 1.1, 0.15, 1.6, 0.15),
-	aabb('barPostA', -2.9, 1.8, EGG.laneZ - 1.15, 0.1, 1.8, 0.1),
-	aabb('barPostB', -2.9, 1.8, EGG.laneZ + 1.15, 0.1, 1.8, 0.1),
+	aabb('barPostA', -2.9, 2.35, EGG.laneZ - 1.15, 0.1, 2.35, 0.1),
+	aabb('barPostB', -2.9, 2.35, EGG.laneZ + 1.15, 0.1, 2.35, 0.1),
 	aabb('doorPostA', EGG.doorX, 1.6, EGG.laneZ - 1.15, 0.2, 1.6, 0.15),
 	aabb('doorPostB', EGG.doorX, 1.6, EGG.laneZ + 1.15, 0.2, 1.6, 0.15),
 	aabb('prize', EGG.prizeX, 0.27, EGG.laneZ, 1.2, 0.27, 1.2),
@@ -412,7 +412,7 @@ export const eggColliders = (): OBB[] => [
 	...[-9, -5, 5, 9].map((x) => aabb('lampu', x, 1.45, 7.2, 0.22, 1.45, 0.22)),
 	aabb('sarang', -10.8, 0.6, 5.6, 1.4, 0.6, 1.4),
 	aabb('sarang', 11.5, 0.6, 5.2, 1.3, 0.6, 1.3),
-	aabb('batangAyun', -2.9, 3.6, EGG.laneZ, 0.12, 0.12, 1.25),
+	aabb('batangAyun', -2.9, 4.7, EGG.laneZ, 0.12, 0.12, 1.25),
 	aabb('pintuAtas', EGG.doorX, 3.3, EGG.laneZ, 0.25, 0.25, 1.4),
 	aabb('gerbangAtas', EGG.startX, 3.3, EGG.laneZ, 0.2, 0.3, 1.3),
 ];

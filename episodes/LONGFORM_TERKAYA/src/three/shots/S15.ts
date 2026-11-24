@@ -1,5 +1,5 @@
 import type { ShotSpec } from '../shotTypes.ts';
-import { ex, off, shotIn } from './h.ts';
+import { off, shotIn } from './h.ts';
 
 /** S15 — SEKARANG KAMU PUNYA APA? Arena telur yang sama, kini hidup. Garis awal di x = −6.4, rintangan pertama x = −2.6. */
 const s = shotIn('EGG');

@@ -11,7 +11,7 @@ import { mem, pressContact, pressK, pressSpot, ramp, Scene3D, useScene3D } from 
 
 /** S03 — PEMILIK BARU: tanggung jawab diabaikan, kepemilikan beralih (kontak @430), sambutan, peringatan ditepis. */
 const PAY = 430;
-const SEAT = 0.68;
+const SEAT = 0.9;
 export const S03 = () => {
 	const { sc, f, lines, L } = useScene3D();
 	const G1 = L('PENGELOLA_001');
@@ -35,8 +35,8 @@ export const S03 = () => {
 		{ x: -4.8, z: 0.6, yaw: 1.3, act: 'cheer', from: R3.s + 70, to: BACK },
 		{ x: 5.4, z: 0.4, yaw: -1.3, act: 'cheer', from: R3.s + 78, to: BACK },
 		{ x: -2.2, z: -0.6, yaw: 0.8, act: 'cheer', from: R3.s + 82, to: BACK },
-		{ x: 4.2, z: -0.5, yaw: -1.0, act: 'cheer', from: R3.s + 74, to: BACK },
-		{ x: -5.6, z: 3.4, yaw: 1.6, act: 'cheer', from: R3.s + 90, to: BACK },
+		{ x: 4.6, z: -1.6, yaw: -1.0, act: 'cheer', from: R3.s + 74, to: BACK },
+		{ x: -7.0, z: 2.4, yaw: 1.6, act: 'cheer', from: R3.s + 90, to: BACK },
 		{ x: 6.2, z: 3.6, yaw: -1.7, act: 'cheer', from: R3.s + 86, to: BACK },
 		{ x: 10, z: -4, act: 'walk', x2: 10, z2: 4 },
 		{ x: -12, z: 2, act: 'run', x2: -12, z2: -5 },
@@ -45,13 +45,15 @@ export const S03 = () => {
 		mem(
 			'REXLOX',
 			[
-				[0, X('OFFICE', 0), -1.45],
-				[stand + 16, X('OFFICE', 0), -1.45],
+				[0, X('OFFICE', 0), -1.4],
+				[stand - 2, X('OFFICE', 0), -1.4],
+				[stand + 14, X('OFFICE', 0), -0.75],
+				[stand + 18, X('OFFICE', 0), -0.75],
 				[stand + 48, X('OFFICE', 0.1), -0.1],
-				[EGG_AT, X('EGG', 3.0), -1.6, 0, 'cut'],
-				[EGG_AT + 18, X('EGG', 3.0), -1.6],
+				[EGG_AT, X('EGG', 3.2), -1.2, 0, 'cut'],
+				[EGG_AT + 18, X('EGG', 3.2), -1.2],
 				[EGG_AT + 92, X('EGG', 0.6), 1.0],
-				[BACK, X('OFFICE', 0), -1.45, 0, 'cut'],
+				[BACK, X('OFFICE', 0), -1.4, 0, 'cut'],
 			],
 			{
 				yaw: [
@@ -82,7 +84,7 @@ export const S03 = () => {
 				acts: [
 					{ from: -10, to: stand - 4, clip: M.sitOn(SEAT), blendIn: 1, blendOut: 14 },
 					{ from: R1.s - 10, to: R1.e + 4, clip: M.sitTap(SEAT), blendIn: 6 },
-					{ from: PAY - 24, to: PAY + 14, clip: M.pressAt(24, 'R', 1.2) },
+					{ from: PAY - 24, to: PAY + 14, clip: M.pressAt(24, 'R', 1.55) },
 					{ from: R2.s + 6, to: R2.e, clip: M.proudStance },
 					{ from: R3.s + 30, to: R3.s + 96, clip: M.command },
 					{ from: R3.s + 100, to: A1.s - 4, clip: M.proudStance },
@@ -102,7 +104,7 @@ export const S03 = () => {
 				wear: () => ({ gold: true, crown: true }),
 			},
 		),
-		mem('PENGELOLA', [[0, X('OFFICE', -2.2), 0.2]], {
+		mem('PENGELOLA', [[0, X('OFFICE', -2.7), 0.3]], {
 			yaw: [[0, 0.7]],
 			visible: (fr) => (fr < EGG_AT ? 1 : 0),
 			look: [
@@ -118,13 +120,13 @@ export const S03 = () => {
 			],
 			face: [[PAY + 2, { eyes: 'wide', brows: 'worried', mouth: 'closed' }], [R2.s + 20, { eyes: 'listen', brows: 'worried', mouth: 'firm' }]],
 		}),
-		mem('PEMAIN_TELUR', [[0, X('EGG', -5.0), 2.8], [548, X('EGG', -5.0), 2.8], [T1.s - 14, X('EGG', -1.9), 1.5]], {
+		mem('PEMAIN_TELUR', [[0, X('EGG', -5.0), 4.6], [548, X('EGG', -5.0), 4.6], [T1.s - 14, X('EGG', -1.9), 1.5]], {
 			yaw: [[0, 1.0], [T1.s - 6, 1.0]],
 			visible: (fr) => (fr >= EGG_AT && fr < BACK ? 1 : 0),
 			look: [[0, 'REXLOX']],
 			acts: [{ from: T1.s, to: T1.e, clip: M.point('R', 0.3) }, { from: R3.s + 90, to: A1.s - 6, clip: M.cheer }, { from: R4.e + 12, to: BACK, clip: M.cheer }],
 		}),
-		mem('ADMIN_TELUR', [[0, X('EGG', 2.6), 0.9]], {
+		mem('ADMIN_TELUR', [[0, X('EGG', 3.1), 0.9]], {
 			yaw: [[0, -0.9]],
 			visible: (fr) => (fr >= EGG_AT && fr < BACK ? 1 : 0),
 			look: [[0, 'REXLOX']],

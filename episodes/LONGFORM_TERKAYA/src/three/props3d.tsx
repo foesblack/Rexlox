@@ -155,14 +155,14 @@ export const panelAnchor = (at: PanelAt) => ({ pos: at.pos, normal: [Math.sin(at
 /** Console with a big push button under a hand (`top` = world point of the button top). */
 export const Console3D = ({ top, press = 0, c = '#F5B82E', yaw = 0 }: { top: Vec3; press?: number; c?: string; yaw?: number }) => (
 	<group position={[top[0], 0, top[2]]} rotation={[0, yaw, 0]}>
-		<Box p={[0, 0.06, 0]} s={[0.95, 0.12, 0.75]} c="#1C2436" />
-		<Box p={[0, (top[1] - 0.1) / 2, 0]} s={[0.6, top[1] - 0.1, 0.5]} c="#33405C" r={0.05} />
-		<Box p={[0, top[1] - 0.13, 0]} s={[0.8, 0.12, 0.66]} c="#202A40" r={0.04} />
-		<Cyl p={[0, top[1] - 0.06, 0]} rt={0.29} h={0.06} c="#10182A" />
-		<Cyl p={[0, top[1] - 0.04 - 0.04 * press, 0]} rt={0.24} h={0.08} m={glow(c, press > 0.4 ? 1.2 : 0.5)} />
+		<Box p={[0, 0.06, 0]} s={[0.62, 0.12, 0.56]} c="#1C2436" />
+		<Box p={[0, (top[1] - 0.1) / 2, 0]} s={[0.3, top[1] - 0.1, 0.28]} c="#33405C" r={0.05} />
+		<Box p={[0, top[1] - 0.13, 0]} s={[0.58, 0.12, 0.54]} c="#202A40" r={0.04} />
+		<Cyl p={[0, top[1] - 0.06, 0]} rt={0.25} h={0.06} c="#10182A" />
+		<Cyl p={[0, top[1] - 0.04 - 0.04 * press, 0]} rt={0.21} h={0.08} m={glow(c, press > 0.4 ? 1.2 : 0.5)} />
 	</group>
 );
-export const consoleBox = (top: Vec3): OBB => aabb('console', top[0], (top[1] - 0.1) / 2, top[2], 0.3, (top[1] - 0.1) / 2, 0.25);
+export const consoleBox = (top: Vec3): OBB => aabb('console', top[0], (top[1] - 0.1) / 2, top[2], 0.2, (top[1] - 0.1) / 2, 0.2);
 
 /** Treasure chest; `open` 0..1 lifts the lid. */
 export const Chest3D = ({ pos, yaw = 0, open = 0, s = 1 }: { pos: Vec3; yaw?: number; open?: number; s?: number }) => (

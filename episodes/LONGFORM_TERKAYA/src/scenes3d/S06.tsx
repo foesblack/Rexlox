@@ -7,7 +7,7 @@ import { SHOTS } from '../three/shots/S06.ts';
 import type { UIData } from '../three/uiPanel';
 import type { Member3D } from '../three/performer';
 import { BlockWipe } from '../ui';
-import { mem, pressContact, pressK, pressSpot, ramp, Scene3D, useScene3D } from './common3d';
+import { handAt, mem, pressContact, pressK, pressSpot, ramp, Scene3D, useScene3D } from './common3d';
 
 /** S06 — TERLALU BANYAK TOMBOL. Tergesa → defensif; tombol ditekan (760, 1050); grafik dibalik, penurunan tetap. */
 const GO = 436;
@@ -16,7 +16,7 @@ const PRESS2 = 1050;
 const G2 = 1066;
 const OFC = 1096;
 const ST = 0.64;
-const SEAT = 0.68;
+const SEAT = 0.9;
 const CV: Figure[] = [
 	{ x: -4.4, z: 2.2, yaw: 2.7, act: 'cheer', from: PRESS1 + 24, to: 880 },
 	{ x: -3.0, z: 3.4, yaw: 2.9, act: 'trade' },
@@ -59,8 +59,8 @@ export const S06 = () => {
 	const grafAt: PanelAt = { pos: P('OFFICE', 1.75, 1.85, -0.2), yaw: yawG - 1.1, w: 1.8 };
 	const graf: UIData = { title: 'PEMAIN PUBLIK', tone: 'red', blocks: [{ k: 'graph', pts: [0.9, 0.86, 0.8, 0.66, 0.5, 0.34, 0.2], t: ramp(f, 1096, 1160) * 0.5 + 0.5 }] };
 	const members: Member3D[] = [
-		mem('REXLOX', [[0, X('GARDEN', 1.0), 1.2], [B1.e, X('GARDEN', 1.0), 1.2], [GO - 4, X('GARDEN', -0.8), 4.2], [GO, X('EVENT', 0), -2.0, ST, 'cut'], [G2, X('GARDEN', 0.6), 1.6, 0, 'cut'], [OFC, X('OFFICE', 0), -1.45, 0, 'cut']], {
-			yaw: [[0, -0.2], [R1.s + 4, 0.1], [B1.s + 18, -0.35], [GO, 0.1], [AC.s + 14, 0.5], [R3.s, 0.15], [PRESS1 - 22, 0.1], [B2.s + 10, -0.3], [R4.s, -0.2], [T1.s + 14, -0.5], [PRESS2 - 24, 0.1], [G2, 0.1], [OFC, 0.3]],
+		mem('REXLOX', [[0, X('GARDEN', 1.0), 1.2], [B1.e, X('GARDEN', 1.0), 1.2], [GO - 4, X('GARDEN', 2.8), 4.4], [GO, X('EVENT', 0), -2.0, ST, 'cut'], [G2, X('GARDEN', 0.6), 1.6, 0, 'cut'], [OFC, X('OFFICE', 0), -1.4, 0, 'cut']], {
+			yaw: [[0, -0.2], [R1.s + 4, 0.1], [B1.s + 18, -0.35], [GO, 0.1], [AC.s + 14, 0.2], [R3.s, 0.15], [PRESS1 - 22, 0.1], [B2.s + 10, -0.3], [R4.s, -0.2], [T1.s + 14, -0.5], [PRESS2 - 24, 0.1], [G2, 0.1], [OFC, 0.3]],
 			look: [[0, 'PEMAIN_KEBUN'], [R1.s + 6, hover], [AK.s + 10, 'ADMIN_KEBUN'], [AK.s + 60, hover], [B1.s + 4, P('GARDEN', -0.7, 2.4, 0.6)], [GO, P('EVENT', 0.6, 1.9, 4)], [AC.s + 4, 'ADMIN_ACARA'], [AC.s + 84, P('EVENT', -1.5, 2.2, 3)], [PRESS1 - 26, P('EVENT', -0.6, 1.5, -1.0)], [B2.s, 'PEMAIN_BRAINROT'], [T1.s, P('EVENT', -2.6, 2.6, -1.2)], [PRESS2 - 26, P('EVENT', -0.6, 1.5, -1.0)], [G2, P('GARDEN', -2, 1.0, -1)], [OFC, P('OFFICE', 1.7, 1.8, 0.2)]],
 			acts: [
 				{ from: R1.s + 10, to: AK.s + 10, clip: M.pressHover('R', 1.1) },
@@ -68,9 +68,9 @@ export const S06 = () => {
 				{ from: R2.s, to: R2.e, clip: M.cheer, blendIn: 10 },
 				{ from: AC.s + 60, to: AC.e, clip: M.reactBeat },
 				{ from: R3.s, to: R3.e - 6, clip: M.waveOff },
-				{ from: PRESS1 - 24, to: PRESS1 + 14, clip: M.pressAt(24, 'R', 1.2) },
+				{ from: PRESS1 - 24, to: PRESS1 + 14, clip: M.pressAt(24, 'R', 1.55) },
 				{ from: R4.s, to: R4.e, clip: M.protest },
-				{ from: PRESS2 - 24, to: PRESS2 + 14, clip: M.pressAt(24, 'R', 1.2) },
+				{ from: PRESS2 - 24, to: PRESS2 + 14, clip: M.pressAt(24, 'R', 1.55) },
 				{ from: G2, to: OFC, clip: M.command },
 				{ from: OFC, to: 9999, clip: M.sitOn(SEAT), blendIn: 1 },
 				{ from: 1104, to: 1138, clip: M.sitTurnScreen(SEAT), blendIn: 6 },
@@ -79,13 +79,14 @@ export const S06 = () => {
 			wear: () => ({ gold: true, crown: true }),
 			listenTurn: false,
 		}),
-		mem('PEMAIN_KEBUN', [[0, X('GARDEN', -1.2), 1.4]], { yaw: [[0, 0.8]], visible: (fr) => (fr < GO ? 1 : 0), look: [[0, 'REXLOX'], [K1.s + 20, gateLook], [K1.s + 54, 'REXLOX'], [B1.s, 'REXLOX']], acts: [{ from: K1.s + 4, to: K1.e - 6, clip: M.protest }, { from: B1.e - 8, to: GO, clip: M.slump }] }),
+		mem('PEMAIN_KEBUN', [[0, X('GARDEN', -1.8), 1.4]], { yaw: [[0, 0.8]], visible: (fr) => (fr < GO ? 1 : 0), look: [[0, 'REXLOX'], [K1.s + 20, gateLook], [K1.s + 54, 'REXLOX'], [B1.s, 'REXLOX']], acts: [{ from: K1.s + 4, to: K1.e - 6, clip: M.protest }, { from: B1.e - 8, to: GO, clip: M.slump }] }),
 		mem('ADMIN_KEBUN', [[0, X('GARDEN', 3.3), 1.0]], { yaw: [[0, -0.6]], visible: (fr) => (fr < GO ? 1 : 0), look: [[0, 'PEMAIN_KEBUN'], [R1.s, 'REXLOX'], [B1.s + 30, 'REXLOX'], [B1.e + 14, P('GARDEN', 2.1, 1.8, 0.4)]], acts: [{ from: AK.s - 4, to: AK.s + 50, clip: M.command }, { from: AK.s + 54, to: AK.e, clip: M.protest }, { from: B1.e, to: GO, clip: M.slump }] }),
 		mem('ADMIN_ACARA', [[0, X('EVENT', 2.4), -1.7, ST]], { yaw: [[0, -0.6]], visible: (fr) => (fr >= GO && fr < G2 ? 1 : 0), look: [[0, 'REXLOX'], [AC.s + 20, P('EVENT', 3.6, 1.4, -0.4)], [AC.s + 54, 'REXLOX'], [B2.s, 'PEMAIN_BRAINROT'], [R4.s, 'REXLOX']], acts: [{ from: AC.s + 6, to: AC.s + 56, clip: M.pointSide('L', -0.4) }, { from: AC.s + 70, to: AC.e, clip: M.explain('R') }, { from: PRESS1 + 8, to: B2.s, clip: M.slump }], face: [[PRESS1 + 8, { eyes: 'listen', brows: 'worried', mouth: 'firm' }]] }),
 		mem('PEMAIN_BRAINROT', [[0, X('EVENT', -1.4), 1.7]], { yaw: [[0, 2.85]], cheat: -1.2, visible: (fr) => (fr >= GO && fr < G2 ? 1 : 0), look: [[0, 'REXLOX'], [PRESS1 + 20, P('EVENT', -1.4, 1.2, 0.6)], [B2.s - 4, 'REXLOX']], acts: [{ from: PRESS1 + 18, to: B2.s - 6, clip: M.takeNotes }, { from: B2.s, to: B2.e, clip: M.shrug }, { from: R4.s + 10, to: G2, clip: M.slump }] }),
 	];
 	const top = pressSpot('S06', members, lines, sc.start, 'REXLOX', PRESS1);
-	const garCon = P('GARDEN', 0.35, 0.95, 2.05);
+	const hov = handAt(members, lines, sc.start, 'REXLOX', AK.s + 44, 'R');
+	const garCon: [number, number, number] = [hov[0], hov[1] - 0.46, hov[2]];
 	const full: UIData = { title: 'INVENTARIS', tone: 'event', blocks: [{ k: 'grid', total: 24, filled: f < 770 ? 5 : 5 + 19 * ramp(f, 768, 776), kind: 'item' }, { k: 'stat', label: 'KOLEKSI', value: 'PENUH', tone: 'gold' }] };
 	return (
 		<Scene3D
@@ -106,7 +107,7 @@ export const S06 = () => {
 			checks={{
 				contacts: [pressContact('S06-bagi-1', 'REXLOX', PRESS1, top), pressContact('S06-bagi-2', 'REXLOX', PRESS2, top)],
 				ui: [{ frame: PRESS1, state: 'hadiah dibagikan', contact: 'S06-bagi-1' }, { frame: PRESS2, state: 'dibagikan lagi', contact: 'S06-bagi-2' }],
-				intended: ['legL', 'legR', 'torso', 'armL', 'armR'].map((part) => ({ who: 'REXLOX', part, with: 'chair', from: OFC, to: 9999, reason: 'duduk di kursi emas' })),
+				intended: [...['legL', 'legR'].map((part) => ({ who: 'REXLOX', part, with: 'stage', from: GO, to: G2, reason: 'berdiri di panggung' })), ...['legL', 'legR'].map((part) => ({ who: 'ADMIN_ACARA', part, with: 'stage', from: GO, to: G2, reason: 'berdiri di panggung' })), ...['legL', 'legR', 'torso', 'armL', 'armR'].map((part) => ({ who: 'REXLOX', part, with: 'chair', from: OFC, to: 9999, reason: 'duduk di kursi emas' }))],
 			}}
 			world={() =>
 				here === 'GARDEN' ? (

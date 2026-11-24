@@ -9,7 +9,7 @@ import { COURSE as C, hop, mem, pressContact, pressK, pressSpot, ramp, Scene3D, 
 
 /** S09 — PEMAIN TERAKHIR. Palang: sin(f/15); dihantam saat melintas tengah (f ≈ 47; Rexlox ≈ 989), aman di ujung ayunan. */
 const O = X('EGG', 0);
-const FALL: Spot = [-2.5, 0, -1.5];
+const FALL: Spot = [-1.65, 0, -1.5];
 const PRESS = 414;
 export const S09 = () => {
 	const { sc, f, lines, L } = useScene3D();
@@ -47,7 +47,7 @@ export const S09 = () => {
 		mem('REXLOX', [[0, O + 3.2, 4.8], [140, O + 3.2, 4.8], [R1.s - 18, O + 0.9, -0.4], [R2.s - 70, O + 0.9, -0.4], [R2.s - 34, O + 1.8, -0.6], [OUT + 6, O + 1.8, -0.6], [OUT + 38, O + 3.2, -1.4], [880, O + 3.2, -1.4], [904, O + 4.6, -1.3], [TRY, O + C.start[0], -3, 0, 'cut'], ...r1.keys, ...r2.keys, [991, O + C.p2[0], -3, C.p2[1]], [999, O + FALL[0], FALL[2], 0], [1004, O + C.start[0], -3, 0, 'cut'], ...r3.keys, ...r4.keys, ...r5.keys], {
 			yaw: [[0, -1.0], [R1.s - 8, 0.2], [R2.s - 30, 0.5], [PRESS - 26, 0.15], [R3.s, 0.5], [OUT + 44, 1.2], [910, 1.0], [TRY, 1.4], [1004, 1.4], [R4.s - 14, 0.5]],
 			look: [[0, 'PEMAIN_TERAKHIR'], [PRESS - 28, P('EGG', 1.2, 1.4, 0.4)], [PRESS + 10, 'PEMAIN_TERAKHIR'], [838, P('EGG', 4.6, 1.4, -2.8)], [880, P('EGG', 6.9, 1.2, -3)], [TRY, P('EGG', -2.9, 2.2, -3)], [1064, P('EGG', 6.9, 1.2, -3)], [R4.s + 8, P('EGG', 0.4, 1.6, 0.2)]],
-			acts: [{ from: R1.s + 4, to: R1.e, clip: M.explain('L') }, { from: R2.s, to: PRESS - 28, clip: M.proudStance }, { from: PRESS - 24, to: PRESS + 14, clip: M.pressAt(24, 'R', 1.2) }, { from: R3.s + 4, to: R3.e, clip: M.shrug }, { from: T3.e + 12, to: OUT + 30, clip: M.callOver }, { from: 908, to: 932, clip: M.slump }, r1.act, r2.act, { from: 988, to: 1003, clip: M.knocked, blendIn: 2, blendOut: 4 }, r3.act, r4.act, r5.act, { from: R4.s - 4, to: 9999, clip: M.slump }],
+			acts: [{ from: R1.s + 4, to: R1.e, clip: M.explain('L') }, { from: R2.s, to: PRESS - 28, clip: M.proudStance }, { from: PRESS - 24, to: PRESS + 14, clip: M.pressAt(24, 'R', 1.55) }, { from: R3.s + 4, to: R3.e, clip: M.shrug }, { from: T3.e + 12, to: OUT + 30, clip: M.callOver }, { from: 908, to: 932, clip: M.slump }, r1.act, r2.act, { from: 988, to: 1003, clip: M.knocked, blendIn: 2, blendOut: 4 }, r3.act, r4.act, r5.act, { from: R4.s - 4, to: 9999, clip: M.slump }],
 			face: [[0, { eyes: 'wide', brows: 'up', mouth: 'smallSmile' }], [R2.s, { eyes: 'pleased', brows: 'up', mouth: 'smile' }], [T2.s + 10, { eyes: 'open', brows: 'skeptic', mouth: 'closed' }], [OUT, { eyes: 'wide', brows: 'worried', mouth: 'closed' }], [874, { eyes: 'listen', brows: 'worried', mouth: 'firm' }], [TRY, { eyes: 'focus', brows: 'focus', mouth: 'firm' }], [990, { eyes: 'wide', brows: 'up', mouth: 'open' }], [1006, { eyes: 'focus', brows: 'focus', mouth: 'firm' }], [1066, { eyes: 'listen', brows: 'worried', mouth: 'closed', blink: true }]],
 			wear: () => ({ gold: true, crown: true }),
 		}),

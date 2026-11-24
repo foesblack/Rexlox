@@ -133,7 +133,7 @@ export const figureState = (g: Figure, i: number, f: number): State => {
 	} else if (act === 'dash') {
 		const s = g.from ?? 0;
 		const D = Math.hypot((g.x2 ?? g.x) - g.x, (g.z2 ?? g.z) - g.z);
-		const q = (f - s) / (D / 0.17);
+		const q = (f - s) / (D / 0.09);
 		const ready = smooth((f - s + 60) / 30) * (1 - smooth((f - s) / 8));
 		st.lean += 0.22 * ready;
 		st.hip -= 0.05 * ready;

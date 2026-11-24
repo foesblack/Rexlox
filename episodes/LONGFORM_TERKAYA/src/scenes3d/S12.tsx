@@ -15,14 +15,14 @@ const V = 204;
 const B = 260;
 const OPEN = 548;
 export const Board3D = ({ lines }: { lines: string[] }) => (
-	<group position={[-4.4, 0, 0.8]} rotation={[0, 0.45, 0]}>
+	<group position={[-5.2, 0, 0.8]} rotation={[0, 0.45, 0]}>
 		{[-0.9, 0.9].map((x) => (
 			<Box key={x} p={[x, 1.0, 0]} s={[0.14, 2.0, 0.14]} c="#7A5230" />
 		))}
 		<Sign lines={lines} w={2.4} h={1.1} pos={[0, 1.75, 0.08]} bg="#F4EAD2" fg="#3A2B1E" border="#A97142" />
 	</group>
 );
-export const boardBox = () => aabb('papan', O - 4.4, 1.2, 0.8, 1.2, 1.1, 0.1, 0.45);
+export const boardBox = () => aabb('papan', O - 5.2, 1.2, 0.8, 1.2, 1.1, 0.1, 0.45);
 export const S12 = () => {
 	const { f, L } = useScene3D();
 	const R1 = L('REXLOX_001');
@@ -37,11 +37,11 @@ export const S12 = () => {
 	const h2 = hop(O, 36, C.p3, C.door, 0.5);
 	const doorPt = P('EGG', 1.9, 1.8, -3);
 	const members: Member3D[] = [
-		mem('REXLOX', [[0, O + C.p2[0], -3, C.p2[1]], ...h1.keys, ...h2.keys, [54, O + 0.95, -3], [66, O + 1.12, -3], [G, X('GARDEN', -5.2), -0.6, 0, 'cut'], [G + 4, X('GARDEN', -5.2), -0.6], [G + 44, X('GARDEN', -7.9), -2.3], [V, X('EVENT', -0.6), 0.4, 0, 'cut'], [V + 18, X('EVENT', -0.6), 0.4], [V + 34, X('EVENT', 0.8), 0.4], [B, O - 0.2, 1.2, 0, 'cut'], [A1.e + 8, O - 0.2, 1.2], [A1.e + 52, O - 5.2, -0.6], [OPEN, O - 0.2, 1.4, 0, 'cut'], [R3.e + 6, O - 0.2, 1.4], [STOP, O - 2.8, 0.2]], {
-			yaw: [[0, 1.4], [66, 1.45], [100, 1.0], [G, -1.2], [V, 0.3], [B, 0.5], [OPEN, 0.3], [STOP + 4, -1.0], [STOP + 20, 0.5]],
+		mem('REXLOX', [[0, O + C.p2[0], -3, C.p2[1]], ...h1.keys, ...h2.keys, [G, X('GARDEN', -6.4), 0.2, 0, 'cut'], [G + 4, X('GARDEN', -6.4), 0.2], [G + 48, X('GARDEN', -8.7), -2.2], [V, X('EVENT', -0.6), 0.4, 0, 'cut'], [V + 18, X('EVENT', -0.6), 0.4], [V + 34, X('EVENT', 0.8), 0.4], [B, O - 0.2, 1.2, 0, 'cut'], [A1.e + 8, O - 0.2, 1.2], [A1.e + 52, O - 5.2, -0.6], [OPEN, O - 0.2, 1.4, 0, 'cut'], [R3.e + 6, O - 0.2, 1.4], [STOP, O - 2.8, 0.2]], {
+			yaw: [[0, 1.4], [66, 1.5], [100, 0.3], [G, -1.2], [V, 0.3], [B, 0.5], [OPEN, 0.3], [STOP + 4, -1.0], [STOP + 20, 0.5]],
 			gait: 'run',
 			look: [[0, doorPt], [108, P('EGG', 1.3, 1.2, -2.0)], [126, doorPt], [G, P('GARDEN', -8.4, 1.0, -3.4)], [V, P('EVENT', 0.2, 0.6, 1.4)], [B, 'ADMIN_TELUR'], [R1.s + 20, doorPt], [R1.s + 60, 'ADMIN_TELUR'], [OPEN, P('EGG', -4.0, 1.6, 4.0)], [R2.s + 30, 'ADMIN_TELUR'], [A2.e + 4, P('EGG', 0.1, 1.2, 2.6)], [R3.s - 6, 'ADMIN_TELUR'], [R3.s + 40, P('EGG', -2.9, 1.4, -3)], [STOP, P('EGG', 2.0, 2.0, 5)]],
-			acts: [{ from: -5, to: 58, clip: M.hugEgg, blendIn: 1 }, h1.act, h2.act, { from: 68, to: 98, clip: M.pushBraced }, { from: 104, to: G - 4, clip: M.takeNotes }, { from: G, to: V - 4, clip: M.carryBook, blendIn: 1 }, { from: V + 2, to: V + 18, clip: M.workLow }, { from: V + 36, to: B - 2, clip: M.takeNotes }, { from: R1.s + 14, to: R1.s + 66, clip: M.pointSide('R', -0.3) }, { from: A1.s + 60, to: A1.e, clip: M.nod }, { from: OPEN + 10, to: R2.s - 8, clip: M.weightShift(1) }, { from: R2.s, to: R2.e + 20, clip: M.slump }, { from: A2.e + 6, to: A2.e + 40, clip: M.lookAtFeet }, { from: R3.s + 6, to: R3.e - 6, clip: M.firmBeat(40, 'L') }, { from: STOP + 4, to: STOP + 30, clip: M.reactBeat }],
+			acts: [{ from: -5, to: 58, clip: M.hugEgg, blendIn: 1 }, h1.act, h2.act, { from: 66, to: 96, clip: M.pushDoor }, { from: 104, to: G - 4, clip: M.takeNotes }, { from: G, to: V - 4, clip: M.carryBook, blendIn: 1 }, { from: V + 2, to: V + 18, clip: M.workLow }, { from: V + 36, to: B - 2, clip: M.takeNotes }, { from: R1.s + 14, to: R1.s + 66, clip: M.pointSide('R', -0.3) }, { from: A1.s + 60, to: A1.e, clip: M.nod }, { from: OPEN + 10, to: R2.s - 8, clip: M.weightShift(1) }, { from: R2.s, to: R2.e + 20, clip: M.slump }, { from: A2.e + 6, to: A2.e + 40, clip: M.lookAtFeet }, { from: R3.s + 6, to: R3.e - 6, clip: M.firmBeat(40, 'L') }, { from: STOP + 4, to: STOP + 30, clip: M.reactBeat }],
 			face: [[0, { eyes: 'focus', brows: 'focus', mouth: 'firm' }], [66, { eyes: 'focus', brows: 'worried', mouth: 'firm' }], [OPEN, { eyes: 'listen', brows: 'up', mouth: 'closed' }], [R2.s - 20, { eyes: 'listen', brows: 'worried', mouth: 'firm', blink: true }], [R3.s - 8, { eyes: 'firm', brows: 'neutral', mouth: 'smallSmile' }], [STOP, { eyes: 'wide', brows: 'up', mouth: 'closed' }]],
 		}),
 		mem('ADMIN_TELUR', [[0, O + 2.0, 1.2]], { yaw: [[0, -0.7], [OPEN, -0.5]], visible: (fr) => (fr >= B ? 1 : 0), look: [[0, 'REXLOX'], [A1.s + 40, P('EGG', -2.9, 1.4, -2)], [A1.s + 70, 'REXLOX'], [OPEN, P('EGG', -3.4, 1.6, 4.4)], [R2.s, 'REXLOX']], acts: [{ from: R1.s + 70, to: A1.s + 30, clip: M.takeNotes }, { from: A1.s + 38, to: A1.e, clip: M.pointSide('R', -0.3) }, { from: OPEN, to: R2.s - 4, clip: M.weightShift(-1) }, { from: A2.s + 6, to: A2.e, clip: M.explain('L') }, { from: R3.e - 6, to: STOP, clip: M.nod }] }),

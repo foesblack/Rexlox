@@ -15,9 +15,9 @@ const LIFT = OFF0 + 18;
 const REL = OFF0 + 42;
 const PR = [1452, 1474, 1496];
 const PADS: [string, number, number, number][] = [
-	['ADMIN_TELUR', 0.4, 0.0, 60],
-	['ADMIN_ACARA', 2.2, 0.5, 936],
-	['ADMIN_KEBUN', 3.9, 0.0, 946],
+	['ADMIN_TELUR', 0.3, 0.0, 60],
+	['ADMIN_ACARA', 2.7, 0.5, 936],
+	['ADMIN_KEBUN', 5.1, 0.0, 946],
 ];
 const TYPED = 'Maaf, aku salah';
 export const S10 = () => {
@@ -40,8 +40,8 @@ export const S10 = () => {
 	const admin = (who: string, x: number, z: number, at: number, o: Partial<Member3D>): Member3D => mem(who, [[0, X('OFFICE', x), z]], { yaw: [[0, -0.75]], visible: (fr) => ramp(fr, at, at + 12), ...o });
 	const members: Member3D[] = [
 		mem('REXLOX', [[0, X('OFFICE', -2.4), 0.4]], {
-			yaw: [[0, 0.2], [T1.s + 4, 0.75], [R3.e, 0.6], [OFF0 - 4, 0.1], [REL + 24, 0.1], [REL + 40, 0.7], [PR[0] - 28, 0.7], [PR[0] - 20, 0.15], [PR[2] + 14, 0.15], [PR[2] + 28, 0.7]],
-			look: [[0, P('OFFICE', -2.2, 1.2, 1.6)], [T1.s - 2, 'ADMIN_TELUR'], [R1.s, P('OFFICE', -1.4, 1.3, 2.0)], [R1.s + 26, 'ADMIN_TELUR'], [R2.e - 8, alihLook], [R3.s + 30, alihLook], [OFF0, P('OFFICE', -2.4, 1.6, 2.0)], [REL + 20, P('OFFICE', -2.4, 1.0, 1.6)], [R4.s - 6, 'ADMIN_TELUR'], [R4.s + 60, P('OFFICE', -1.4, 1.4, 2.2)], [R4.s + 100, 'ADMIN_TELUR'], [R5.s + 30, P('OFFICE', -1.4, 1.2, 2.0)], [R5.s + 70, 'ADMIN_TELUR'], [AC.s - 10, 'ADMIN_ACARA'], [AK.s, 'ADMIN_KEBUN'], [PR[0] - 30, P('OFFICE', -2.9, 1.2, 1.6)], [R8.s - 8, 'ADMIN_TELUR']],
+			yaw: [[0, 0.1], [T1.s + 4, 0.4], [R3.e, 0.35], [OFF0 - 4, 0.1], [REL + 24, 0.1], [REL + 40, 0.4], [PR[0] - 28, 0.4], [PR[0] - 20, 0.15], [PR[2] + 14, 0.15], [PR[2] + 28, 0.4]],
+			look: [[0, P('OFFICE', -2.2, 1.2, 1.6)], [T1.s - 2, 'ADMIN_TELUR'], [R1.s, P('OFFICE', -1.4, 1.3, 2.0)], [R1.s + 26, 'ADMIN_TELUR'], [R2.e - 8, alihLook], [R3.s + 30, alihLook], [OFF0, P('OFFICE', -2.4, 1.6, 2.0)], [REL + 20, P('OFFICE', -2.4, 1.0, 1.6)], [R4.s - 6, 'ADMIN_TELUR'], [R4.s + 60, P('OFFICE', -1.4, 1.4, 2.2)], [R4.s + 100, 'ADMIN_TELUR'], [R5.s + 30, P('OFFICE', -1.4, 1.2, 2.0)], [R5.s + 70, 'ADMIN_TELUR'], [AC.s - 10, 'ADMIN_ACARA'], [AK.s, 'ADMIN_KEBUN'], [PR[0] - 30, P('OFFICE', -1.8, 1.2, 1.6)], [R8.s - 8, 'ADMIN_TELUR']],
 			acts: [
 				{ from: -5, to: T1.s - 14, clip: M.holdDevice },
 				{ from: R1.s + 10, to: R1.e - 10, clip: M.shrug },
@@ -53,27 +53,28 @@ export const S10 = () => {
 				{ from: AC.s + 150, to: AC.s + 190, clip: M.nod },
 				{ from: R6.s + 4, to: R6.e, clip: M.nod },
 				{ from: R7.s + 10, to: R7.e - 4, clip: M.explain('L') },
-				...PR.map((p) => ({ from: p - 18, to: p + 3, clip: M.pressAt(18, 'R' as const, 1.2), blendIn: 4, blendOut: 5 })),
+				...PR.map((p) => ({ from: p - 18, to: p + 3, clip: M.pressAt(18, 'L' as const, 1.55), blendIn: 4, blendOut: 5 })),
 				{ from: R8.s + 6, to: R8.e - 6, clip: M.explain('R') },
 				{ from: T4.s + 70, to: T4.s + 100, clip: M.nod },
 				{ from: R9.s, to: R9.e, clip: M.nod },
 			],
 			face: [[0, { eyes: 'listen', brows: 'worried', mouth: 'closed' }], [T1.s, { eyes: 'listen', brows: 'worried', mouth: 'closed' }], [R2.e - 6, { eyes: 'listen', brows: 'worried', mouth: 'firm', blink: true }], [OFF0, { eyes: 'listen', brows: 'neutral', mouth: 'firm' }], [REL + 14, { eyes: 'listen', brows: 'worried', mouth: 'closed' }], [R6.s - 4, { eyes: 'firm', brows: 'neutral', mouth: 'firm' }], [R7.s - 4, { eyes: 'listen', brows: 'pleased', mouth: 'smallSmile' }], [PR[0] - 20, { eyes: 'focus', brows: 'neutral', mouth: 'firm' }], [PR[2] + 12, { eyes: 'listen', brows: 'pleased', mouth: 'smallSmile' }], [R9.s - 4, { eyes: 'firm', brows: 'neutral', mouth: 'smallSmile' }]],
+			listenTurn: false,
 			wear: (fr) => ({ gold: true, crown: fr < LIFT }),
 		}),
 		admin(...PADS[0], { acts: [{ from: T3.s + 4, to: T3.e, clip: M.explain('R') }, { from: T4.s + 10, to: T4.s + 70, clip: M.explain('L') }], look: [[0, 'REXLOX'], [AC.s, 'ADMIN_ACARA'], [AC.s + 120, 'REXLOX']], face: [[0, { eyes: 'listen', brows: 'firm', mouth: 'firm' }], [OFF0 + 30, { eyes: 'listen', brows: 'up', mouth: 'closed' }], [PR[2], { eyes: 'listen', brows: 'up', mouth: 'smallSmile' }]] }),
 		admin(...PADS[1], { acts: [{ from: AC.s + 20, to: AC.s + 90, clip: M.firmBeat(36, 'R') }, { from: AC.s + 110, to: AC.e - 10, clip: M.protest }], look: [[0, 'REXLOX']], face: [[900, { eyes: 'firm', brows: 'firm', mouth: 'firm' }], [R6.e, { eyes: 'listen', brows: 'up', mouth: 'closed' }]] }),
-		admin(...PADS[2], { acts: [{ from: AK.s - 2, to: AK.s + 30, clip: M.startle }], look: [[0, 'REXLOX'], [AC.s, 'ADMIN_ACARA'], [AC.e - 40, 'REXLOX'], [R6.e + 6, P('OFFICE', 5.2, 1.8, 0.8)], [AK.s + 4, 'REXLOX']] }),
+		admin(...PADS[2], { acts: [{ from: AK.s - 2, to: AK.s + 30, clip: M.startle }], look: [[0, 'REXLOX'], [AC.s, 'ADMIN_ACARA'], [AC.e - 40, 'REXLOX'], [R6.e + 6, P('OFFICE', 5.0, 3.3, 1.6)], [AK.s + 4, 'REXLOX']] }),
 	];
-	const tops = pressSpot('S10', members, lines, sc.start, 'REXLOX', PR[0]);
+	const tops = pressSpot('S10', members, lines, sc.start, 'REXLOX', PR[0], 'L');
 	const hl = handAt(members, lines, sc.start, 'REXLOX', REL, 'L');
 	const hr = handAt(members, lines, sc.start, 'REXLOX', REL, 'R');
-	const spot: [number, number, number] = [(hl[0] + hr[0]) / 2, (hl[1] + hr[1]) / 2, (hl[2] + hr[2]) / 2 + 0.1];
+	const spot: [number, number, number] = [(hl[0] + hr[0]) / 2, (hl[1] + hr[1]) / 2, (hl[2] + hr[2]) / 2 + 0.32];
 	const tableTop = spot[1] - 0.14;
 	const done = PR.filter((p) => f >= p).length;
 	const GAME = ['STEAL AN EGG', 'GROW A GARDEN', 'STEAL A BRAINROT'];
 	const wall: { at: PanelAt; d: UIData }[] = GAME.map((t, i) => ({ at: { pos: P('OFFICE', -3.5 + i * 3.5, 3.6, -5.05), yaw: 0, w: 2.9 }, d: { title: t, tone: done > i ? 'teal' : 'gold', blocks: [{ k: 'stat', label: 'PEMILIK', value: done > i ? 'TIM' : 'REXLOX', tone: done > i ? 'teal' : 'gold' }] } }));
-	const small: { at: PanelAt; d: UIData }[] = PADS.map(([, x, z], i) => ({ at: { pos: P('OFFICE', x + 1.5, 1.75, z + 0.5), yaw: -0.6, w: 0.95 }, d: { title: GAME[i], tone: 'teal', blocks: [{ k: 'note', text: done > i ? 'DITERIMA' : 'PENGALIHAN' }] } }));
+	const small: { at: PanelAt; d: UIData }[] = PADS.map(([, x, z], i) => ({ at: { pos: P('OFFICE', x, 3.45, z - 0.1), yaw: -0.25, w: 1.25 }, d: { title: GAME[i], tone: 'teal', blocks: [{ k: 'note', text: done > i ? 'DITERIMA' : 'PENGALIHAN' }] } }));
 	const n = f < 20 ? Math.floor((f / 20) * TYPED.length) : f < 26 ? TYPED.length : Math.max(0, TYPED.length - Math.floor((f - 26) * 2.2));
 	const label = 1 - ramp(f, PR[2] + 4, PR[2] + 20);
 	const inHand = f >= LIFT && f < REL;
@@ -83,7 +84,7 @@ export const S10 = () => {
 			shots={SHOTS}
 			light="officeLow"
 			background="#151C30"
-			collide={(fr) => [...shiftBoxes('OFFICE', officeColliders(1)), aabb('mejaKecil', spot[0], tableTop / 2, spot[2], 0.5, tableTop / 2, 0.45), consoleBox(tops), ...(fr >= R6.e && fr < PR[2] + 30 ? small.map((s) => panelBox(s.at, s.d)) : [])]}
+			collide={(fr) => [...shiftBoxes('OFFICE', officeColliders(1)), aabb('mejaKecil', spot[0], tableTop / 2, spot[2], 0.4, tableTop / 2, 0.3), consoleBox(tops), ...(fr >= R6.e && fr < PR[2] + 30 ? small.map((s) => panelBox(s.at, s.d)) : [])]}
 			anchors={() => Object.fromEntries(['pesan', 'alih', 'tiga'].map((k) => [k, { pos: P('OFFICE', 0, 2, 0), normal: [0, 0, 1] as [number, number, number] }]))}
 			inserts={{
 				pesan: { type: 'panel', data: { title: 'KE: ADMIN TELUR', tone: 'teal', blocks: [{ k: 'big', text: `${TYPED.slice(0, n)}|`, tone: 'plain', px: 120 }, { k: 'btn', text: 'TELEPON', on: f >= 40 }] } },
@@ -91,7 +92,7 @@ export const S10 = () => {
 				tiga: { type: 'panel', data: { title: 'KEPEMILIKAN', tone: 'teal', blocks: [{ k: 'rows', rows: GAME.map((g, i): [string, string, 'teal' | 'gold'] => [g, done > i ? 'TIM ADMIN' : 'REXLOX', done > i ? 'teal' : 'gold']) }] } },
 			}}
 			checks={{
-				contacts: [...PR.map((p, i) => ({ ...pressContact(`S10-alih-${i + 1}`, 'REXLOX', p, tops), tol: 0.1 })), { id: 'S10-mahkota', who: 'REXLOX', part: 'anyHand' as const, frame: REL, target: (_c: unknown, q: [number, number, number]): [number, number, number] => [q[0], spot[1], q[2]], tol: 0.1 }],
+				contacts: [...PR.map((p, i) => ({ ...pressContact(`S10-alih-${i + 1}`, 'REXLOX', p, tops, 'L'), tol: 0.1 })), { id: 'S10-mahkota', who: 'REXLOX', part: 'anyHand' as const, frame: REL, target: (_c: unknown, q: [number, number, number]): [number, number, number] => [q[0], spot[1], q[2]], tol: 0.1 }],
 				ui: PR.map((p, i) => ({ frame: p, state: `${GAME[i]} → TIM ADMIN`, contact: `S10-alih-${i + 1}` })),
 			}}
 			world={(cast) => {
@@ -108,9 +109,9 @@ export const S10 = () => {
 							))}
 						</At>
 						{/* small table: the crown stays here */}
-						<Box p={[spot[0], tableTop - 0.05, spot[2]]} s={[1.0, 0.1, 0.9]} c="#C9D3E8" />
+						<Box p={[spot[0], tableTop - 0.05, spot[2]]} s={[0.86, 0.1, 0.62]} c="#C9D3E8" />
 						<Box p={[spot[0], (tableTop - 0.1) / 2, spot[2]]} s={[0.22, tableTop - 0.1, 0.22]} c="#39456A" />
-						<Box p={[spot[0], 0.04, spot[2]]} s={[0.8, 0.08, 0.7]} c="#39456A" />
+						<Box p={[spot[0], 0.04, spot[2]]} s={[0.8, 0.08, 0.5]} c="#39456A" />
 						{inHand ? <Crown3D pos={[h.mid[0], h.mid[1] + 0.05, h.mid[2] + 0.05]} yaw={cast.REXLOX.pose.yaw} /> : null}
 						{f >= REL ? <Crown3D pos={[spot[0], tableTop + 0.09, spot[2]]} yaw={0.1} /> : null}
 						{f < T1.s - 14 ? <Box p={[h.mid[0], h.mid[1] + 0.16, h.mid[2] + 0.12]} s={[0.36, 0.6, 0.06]} c="#1B1E2A" rot={[-0.5, cast.REXLOX.pose.yaw, 0]} /> : null}

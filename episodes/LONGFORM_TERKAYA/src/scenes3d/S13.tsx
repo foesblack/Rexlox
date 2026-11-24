@@ -15,10 +15,10 @@ import { Board3D, boardBox } from './S12';
  * Percobaan 1 jatuh di balok 2, percobaan 2 jatuh di balok 4, percobaan 3 sampai hadiah (@700).
  */
 const O = X('EGG', 0);
-const FALL: Spot = [-2.5, 0, -1.5];
-const FALL2: Spot = [4.2, 0, -1.5];
+const FALL: Spot = [-1.65, 0, -1.5];
+const FALL2: Spot = [3.0, 0, -1.65];
 const NEAR: Spot = [2.7, 0, -3];
-const GOAL: Spot = [5.2, 0, -2.4];
+const GOAL: Spot = [5.0, 0, -2.5];
 export const S13 = () => {
 	const { f, L } = useScene3D();
 	const T1 = L('PEMAIN_TERAKHIR_001');
@@ -42,10 +42,9 @@ export const S13 = () => {
 		{ x: -9.5, z: 3.4, act: 'enter', from: T4.e + 34, x2: -4.0, z2: 2.6, yaw: 1.8, s: 4 },
 	];
 	const members: Member3D[] = [
-		mem('PEMAIN_TERAKHIR', [[0, O - 4.6, 4.4], [16, O - 4.6, 4.4], [62, O - 2.4, 2.4], [R2.e + 2, O - 2.4, 2.4], [416, O + C.start[0], -3], ...a1.keys.slice(0, 1).map((k): typeof k => [418, k[1], k[2], k[3]]), a1.keys[1], ...a2.keys, [452, O + C.p2[0], -3, C.p2[1]], [464, O + FALL[0], FALL[2], 0], [476, O + C.start[0], -3, 0, 'cut'], ...b1.keys, ...b2.keys, ...b3.keys, ...b4.keys, [562, O + C.door[0], -3], [579, O + NEAR[0], -3], ...b5.keys, [600, O + C.p4[0], -3, C.p4[1]], [610, O + FALL2[0], FALL2[2], 0], [618, O + FALL2[0], FALL2[2], 0], [640, O + NEAR[0], -3], ...c1.keys, ...c2.keys], {
-			gait: (fr) => (fr > 370 && fr < 418 ? 'run' : 'walk'),
-			yaw: [[0, 0.9], [66, 0.35], [T1.s - 4, 0.75], [416, 1.4], [476, 1.4], [612, 1.0], [644, 1.2], [696, 0.6], [T3.e + 2, 0.5], [T3.e + 16, 2.1], [T3.e + 30, 3.7], [T3.e + 44, 5.3], [T3.e + 58, 6.78], [T4.s, 6.78]],
-			look: [[0, P('EGG', -4.2, 1.7, 1.0)], [T1.s - 6, 'REXLOX'], [R1.s + 40, P('EGG', -3, 1.4, -2.6)], [R1.s + 76, 'REXLOX'], [R2.e, P('EGG', -7.3, 1.6, -3)], [418, P('EGG', -2.9, 2.2, -3)], [520, P('EGG', 1.9, 1.6, -3)], [576, P('EGG', 4.0, 2.4, -3)], [612, P('EGG', 4.0, 2.4, -2.4)], [676, P('EGG', 6.6, 1.2, -2.8)], [T3.s, P('EGG', 5.6, 1.7, -0.4)], [T4.s, P('EGG', 5.5, 1.3, -1.2)], [T4.s + 60, P('EGG', 2.6, 2.0, 2.0)]],
+		mem('PEMAIN_TERAKHIR', [[0, O - 4.6, 4.4], [16, O - 4.6, 4.4], [62, O - 2.4, 2.4], [R2.e + 2, O - 2.4, 2.4], [R2.e + 18, O - 3.0, 1.9], [396, O + C.start[0], -3, 0, 'cut'], ...a1.keys, ...a2.keys, [452, O + C.p2[0], -3, C.p2[1]], [464, O + FALL[0], FALL[2], 0], [476, O + C.start[0], -3, 0, 'cut'], ...b1.keys, ...b2.keys, ...b3.keys, ...b4.keys, [562, O + C.door[0], -3], [579, O + NEAR[0], -3], ...b5.keys, [600, O + C.p4[0], -3, C.p4[1]], [610, O + FALL2[0], FALL2[2], 0], [618, O + FALL2[0], FALL2[2], 0], [640, O + NEAR[0], -3], ...c1.keys, ...c2.keys], {
+						yaw: [[0, 0.9], [66, 0.35], [T1.s - 4, 0.75], [396, 1.4], [476, 1.4], [612, 1.0], [644, 1.2], [696, 0.6], [T3.e + 2, 0.5], [T3.e + 16, 2.1], [T3.e + 30, 3.7], [T3.e + 44, 5.3], [T3.e + 58, 6.78], [T4.s, 6.78]],
+			look: [[0, P('EGG', -5.0, 1.7, 1.0)], [T1.s - 6, 'REXLOX'], [R1.s + 40, P('EGG', -3, 1.4, -2.6)], [R1.s + 76, 'REXLOX'], [R2.e, P('EGG', -5, 1.6, -3)], [418, P('EGG', -2.9, 2.2, -3)], [520, P('EGG', 1.9, 1.6, -3)], [576, P('EGG', 4.0, 2.4, -3)], [612, P('EGG', 4.0, 2.4, -2.4)], [676, P('EGG', 6.6, 1.2, -2.8)], [T3.s, P('EGG', 5.6, 1.7, -0.4)], [T4.s, P('EGG', 5.5, 1.3, -1.2)], [T4.s + 60, P('EGG', 2.6, 2.0, 2.0)]],
 			acts: [a1.act, a2.act, { from: 449, to: 465, clip: M.knocked, blendIn: 2, blendOut: 6 }, b1.act, b2.act, b3.act, b4.act, b5.act, { from: 597, to: 611, clip: M.knocked, blendIn: 2, blendOut: 6 }, { from: 638, to: 648, clip: M.readyCrouch }, c1.act, c2.act, { from: GRAB - 8, to: T3.e + 4, clip: M.raiseEgg }, { from: T3.e + 4, to: T4.s - 6, clip: M.raiseEgg, blendIn: 2 }, { from: T4.s, to: T4.e, clip: M.takeNotes }, { from: T4.e + 10, to: 9999, clip: M.callOver }],
 			face: [[0, { eyes: 'listen', brows: 'neutral', mouth: 'closed' }], [T1.s - 4, { eyes: 'listen', brows: 'skeptic', mouth: 'firm' }], [T2.s - 4, { eyes: 'open', brows: 'up', mouth: 'smallSmile' }], [410, { eyes: 'focus', brows: 'focus', mouth: 'firm' }], [451, { eyes: 'wide', brows: 'up', mouth: 'open' }], [480, { eyes: 'focus', brows: 'focus', mouth: 'firm' }], [599, { eyes: 'wide', brows: 'up', mouth: 'open' }], [618, { eyes: 'focus', brows: 'skeptic', mouth: 'firm' }], [694, { eyes: 'wide', brows: 'up', mouth: 'smile' }], [T4.e, { eyes: 'pleased', brows: 'pleased', mouth: 'smile' }]],
 			visible: (fr) => ramp(fr, 8, 18),
@@ -64,7 +63,7 @@ export const S13 = () => {
 			shots={SHOTS}
 			light="egg"
 			background="#FFE9CC"
-			collide={(fr) => [...shiftBoxes('EGG', eggColliders()), boardBox(), aabb('palang2A', O + 4.0, 1.7, -4.15, 0.1, 1.7, 0.1), aabb('palang2B', O + 4.0, 1.7, -1.85, 0.1, 1.7, 0.1), ...crowdBoxes(crowd, fr, O)]}
+			collide={(fr) => [...shiftBoxes('EGG', eggColliders()), boardBox(), aabb('palang2A', O + 4.0, 2.25, -4.15, 0.1, 2.25, 0.1), aabb('palang2B', O + 4.0, 2.25, -1.85, 0.1, 2.25, 0.1), ...crowdBoxes(crowd, fr, O)]}
 			world={(cast) => {
 				const h = handsOf(cast.PEMAIN_TERAKHIR.pose, 'PEMAIN_TERAKHIR');
 				return (

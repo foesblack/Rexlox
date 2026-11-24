@@ -111,7 +111,7 @@ export const crawlStill: Clip = (_t, _l, B) => crawl(0, B);
 /** Sitting on a seat of height `seat` (sofa), hands resting on the lap. */
 export const sitOn =
 	(seat: number): Clip =>
-	(_t, _l, B) => ({ hipY: seat - B.hipH, legLFwd: 1.42, legRFwd: 1.42, legLOut: 0.05, legROut: 0.05, lean: -0.06, armLFwd: 0.42, armRFwd: 0.42, armLOut: 0.02, armROut: 0.02 });
+	(_t, _l, B) => ({ hipY: seat - B.hipH, legLFwd: 1.42, legRFwd: 1.42, legLOut: 0.05, legROut: 0.05, lean: -0.06, armLFwd: 0.85, armRFwd: 0.85, armLOut: -0.04, armROut: -0.04 });
 
 /** Ducked under a table: sitting on the floor, knees up, torso bent, head low. */
 export const duck: Clip = (t, _l, B) => {
@@ -692,7 +692,7 @@ export const takeCrown =
 		const up = seg(t, 0, 16);
 		const low = seg(t, 22, at);
 		const back = seg(t, at + 6, at + 22);
-		return { armLOut: (2.35 * up * (1 - low) - 0.16 * low) * (1 - back), armROut: (2.35 * up * (1 - low) - 0.16 * low) * (1 - back), armLFwd: (0.5 * up + 0.75 * low) * (1 - back), armRFwd: (0.5 * up + 0.75 * low) * (1 - back), lean: 0.16 * low * (1 - back), headPitch: 0.06 * low };
+		return { armLOut: (2.35 * up * (1 - low) - 0.16 * low) * (1 - back), armROut: (2.35 * up * (1 - low) - 0.16 * low) * (1 - back), armLFwd: (0.5 * up + 1.05 * low) * (1 - back), armRFwd: (0.5 * up + 1.05 * low) * (1 - back), lean: 0.16 * low * (1 - back), headPitch: 0.06 * low };
 	};
 /** Writing on a tablet held by the left hand. */
 export const takeNotes: Clip = (t, len) => {
@@ -763,4 +763,10 @@ export const raiseEgg: Clip = (t) => {
 export const neckRub: Clip = (t, len) => {
 	const k = seg(t, 0, 8) * (1 - seg(t, len - 8, len));
 	return { armLFwd: 0.35 * k, armLOut: (2.2 + 0.08 * Math.sin(t / 3)) * k, headRoll: 0.1 * k, headPitch: 0.06 * k };
+};
+/** Pushing an upright door with both palms, upright body, two shoves that do not move it. */
+export const pushDoor: Clip = (t) => {
+	const k = seg(t, 0, 8);
+	const shove = 0.07 * Math.max(0, Math.sin((t / 16) * Math.PI * 2)) * k;
+	return { lean: 0.01 * k + 0.5 * shove, armLFwd: (1.56 + shove) * k, armRFwd: (1.56 + shove) * k, armLOut: -0.05, armROut: -0.05, legRFwd: -0.3 * k, legLFwd: 0.12 * k };
 };

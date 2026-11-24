@@ -38,17 +38,17 @@ export const S02 = () => {
 		mem(
 			'REXLOX',
 			[
-				[0, -3.0, 0.0],
-				[584, -3.0, 0.0],
+				[0, -3.0, 0.15],
+				[584, -3.0, 0.15],
 				[R4.s + 20, 0.0, 1.3],
-				[N.s - 5, 0.6, 0.3, 0, 'cut'],
+				[N.s - 5, 0.0, 0.9, 0, 'cut'],
 				[M2, 2.4, 3.4, 0, 'cut'],
 				[M2 + 20, 2.4, 3.4],
 				[M2 + 74, 4.2, 4.2],
 				[M3, -5.6, 0.2, 0, 'cut'],
-				[M4, 2.6, 2.4, 0, 'cut'],
-				[M4 + 8, 2.6, 2.4],
-				[T - 34, -0.8, 1.5],
+				[M4, -0.6, 4.0, 0, 'cut'],
+				[M4 + 8, -0.6, 4.0],
+				[T - 34, 3.2, 3.6],
 				[T, -0.8, 1.2, 0, 'cut'],
 			],
 			{
@@ -63,7 +63,7 @@ export const S02 = () => {
 					[M2, 1.4],
 					[M2 + 80, 2.6],
 					[M3, 0.6],
-					[M4, -1.3],
+					[M4, 1.3],
 					[T, -0.35],
 					[B1.s + 10, -0.45],
 					[B2.e - 26, -0.4],
@@ -113,8 +113,8 @@ export const S02 = () => {
 		mem(
 			'PENJUAL',
 			[
-				[0, -0.6, -1.6],
-				[N.s - 5, 2.4, -3.0, 0, 'cut'],
+				[0, -0.6, -1.45],
+				[N.s - 5, 2.4, -3.3, 0, 'cut'],
 				[M3, -3.4, 1.6, 0, 'cut'],
 				[M3 + 12, -3.4, 1.6],
 				[M4 - 6, 1.2, 1.6],
@@ -136,7 +136,7 @@ export const S02 = () => {
 				],
 				look: [
 					[0, 'REXLOX'],
-					[R1.e - 14, P('SHOP', 0.7, 1.7, -1.1)],
+					[R1.e - 14, P('SHOP', 1.4, 1.7, -0.7)],
 					[R2.s - 4, 'REXLOX'],
 					[N.s - 5, 'REXLOX'],
 				],
@@ -172,7 +172,7 @@ export const S02 = () => {
 			shots={SHOTS}
 			light="shop"
 			background="#2A1D38"
-			collide={(fr) => [...shopColliders(0), aabb('priceBoard', 0.75, 1.6, -1.1, 0.75, 0.35, 0.06), ...(fr >= M2 && fr < M3 + 1 ? [aabb('car', 5.0, 0.6, 2.4, 1.6, 0.6, 0.9)] : []), ...(fr >= T ? [aabb('trolley', 3.9, 0.7, 1.6, 0.5, 0.7, 0.7)] : []), ...gp.map((g) => panelBox(g.at, g.d))]}
+			collide={(fr) => [...shopColliders(0), aabb('priceBoard', 1.45, 1.6, -0.7, 0.75, 0.35, 0.06), ...(fr >= M2 && fr < M3 + 1 ? [aabb('car', 5.0, 0.6, 2.4, 1.6, 0.6, 0.9)] : []), ...(fr >= T ? [aabb('trolley', 3.9, 0.7, 1.6, 0.5, 0.7, 0.7)] : []), ...gp.map((g) => panelBox(g.at, g.d))]}
 			anchors={() => ({ saldo: { pos: P('SHOP', -3, 2, 0), normal: [0.3, 0, 1] } })}
 			inserts={{ saldo: { type: 'panel', data: saldo } }}
 			world={() => (
@@ -180,7 +180,7 @@ export const S02 = () => {
 					<At place="SHOP">
 						<Shop3D f={f} spin={f / 40} shoes={f < A1.e ? 1 : 1 - ramp(f, A1.e, A1.e + 8)} />
 						{/* price board on its stand: turns to show the price */}
-						<group position={[0.75, 0, -1.1]}>
+						<group position={[1.45, 0, -0.7]}>
 							<Box p={[0, 0.6, 0]} s={[0.1, 1.2, 0.1]} m={GOLD} />
 							<Box p={[0, 0.04, 0]} s={[0.6, 0.08, 0.5]} m={GOLD} />
 							<group position={[0, 1.65, 0]} rotation={[0, Math.PI * (1 - flip), wob]}>
