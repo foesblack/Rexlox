@@ -691,3 +691,42 @@ export const readPaper: PoseFn = (f) => ({
 	headRotate: -3 + sin(f, 70) * 2,
 	headY: 2,
 });
+
+/* ---------- EP014 gestures (Ibu Guru di Roblox; smooth, SCENE_STYLE.md §0.13) ---------- */
+
+/** Falling: arms thrown up and circling, legs kicking, body tilting back. */
+export const fall: PoseFn = (f) => ({
+	armRight: 142 + sin(f, 14) * 20,
+	armLeft: -142 - sin(f, 14, 1.2) * 20,
+	legRightLift: 14 + sin(f, 12) * 12,
+	legLeftLift: 14 - sin(f, 12) * 12,
+	headRotate: -6 + sin(f, 18) * 4,
+});
+
+/** Splashing in the lava, furious: both arms slap the surface in turn. */
+export const lavaRage: PoseFn = (f) => ({
+	armRight: 100 + sin(f, 14) * 28,
+	armLeft: -100 + sin(f, 14) * 28,
+	headRotate: sin(f, 18) * 5,
+	torsoY: sin(f, 14) * 2,
+});
+
+/** Chasing (anim="run"): one arm reaches forward for the runaway, the other pumps. */
+export const chase: PoseFn = (f, base) => ({
+	armLeft: -98 + sin(f, 15) * 10,
+	armRight: 46 + sin(f, 15) * 38,
+	torsoY: -3 - Math.abs(sin(f, 15)) * 4,
+	bodyY: -hop(f, 7.5) * 10,
+	headRotate: 6 + sin(f, 15) * 2,
+	legRightLift: base.legRightLift * 1.6,
+	legLeftLift: base.legLeftLift * 1.6,
+});
+
+/** Writing homework at a desk: the right hand scribbles, head down, quick worried look-ups. */
+export const write: PoseFn = (f) => ({
+	armRight: 34 + sin(f, 12) * 7,
+	armLeft: -26 + sin(f, 50) * 2,
+	headY: 4 - Math.max(0, sin(f, 70)) * 5,
+	headRotate: -4 + sin(f, 46) * 4,
+	torsoY: 2,
+});

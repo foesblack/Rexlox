@@ -1,0 +1,476 @@
+{
+  "episode": "EP014",
+  "title": "Bagaimana Jika IBU GURU Kamu Ikut Main ROBLOX?!",
+  "video": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "audio": {
+    "narration": "narasi.mp3",
+    "srt": "narasi.srt",
+    "script": "naskah.txt",
+    "narrationVolume": 1
+  },
+  "speakers": {
+    "NARATOR": "NARATOR — GANESH",
+    "REXLOX": "REXLOX — REHAN",
+    "IBU_GURU": "IBU GURU — ZORIN"
+  },
+  "cueSpeaker": {
+    "1": "NARATOR",
+    "2": "NARATOR",
+    "3": "NARATOR",
+    "4": "IBU_GURU",
+    "5": "REXLOX",
+    "6": "NARATOR",
+    "7": "NARATOR",
+    "8": "NARATOR",
+    "9": "IBU_GURU",
+    "10": "REXLOX",
+    "11": "NARATOR",
+    "12": "NARATOR",
+    "13": "NARATOR",
+    "14": "NARATOR",
+    "15": "IBU_GURU",
+    "16": "NARATOR",
+    "17": "NARATOR",
+    "18": "NARATOR",
+    "19": "REXLOX",
+    "20": "NARATOR",
+    "21": "IBU_GURU",
+    "22": "REXLOX",
+    "23": "NARATOR"
+  },
+  "shots": [
+    {
+      "id": "S01",
+      "first": 1,
+      "last": 1,
+      "title": "Hook: Ibu Guru main Roblox + komentar penonton"
+    },
+    {
+      "id": "S02",
+      "first": 2,
+      "last": 3,
+      "title": "Hari 1: jatuh ke lava"
+    },
+    {
+      "id": "S03",
+      "first": 4,
+      "last": 4,
+      "title": "Siapa yang bikin lantai begini"
+    },
+    {
+      "id": "S04",
+      "first": 5,
+      "last": 5,
+      "title": "Itu namanya OBBY"
+    },
+    {
+      "id": "S05",
+      "first": 6,
+      "last": 7,
+      "title": "Hari 2: sudah jago"
+    },
+    {
+      "id": "S06",
+      "first": 8,
+      "last": 8,
+      "title": "Membangun sekolah"
+    },
+    {
+      "id": "S07",
+      "first": 9,
+      "last": 9,
+      "title": "Semua pemain masuk kelas"
+    },
+    {
+      "id": "S08",
+      "first": 10,
+      "last": 10,
+      "title": "Rexlox: bukan sekolah"
+    },
+    {
+      "id": "S09",
+      "first": 11,
+      "last": 12,
+      "title": "Hari 3: satu server kerjakan PR"
+    },
+    {
+      "id": "S10",
+      "first": 13,
+      "last": 13,
+      "title": "Mengendap kabur"
+    },
+    {
+      "id": "S11",
+      "first": 14,
+      "last": 14,
+      "title": "Dikejar Ibu Guru"
+    },
+    {
+      "id": "S12",
+      "first": 15,
+      "last": 15,
+      "title": "PR kamu belum selesai"
+    },
+    {
+      "id": "S13",
+      "first": 16,
+      "last": 16,
+      "title": "CTA: nilai 100"
+    },
+    {
+      "id": "S14",
+      "first": 17,
+      "last": 18,
+      "title": "Hari 4: berhasil kabur"
+    },
+    {
+      "id": "S15",
+      "first": 19,
+      "last": 19,
+      "title": "Akhirnya bebas"
+    },
+    {
+      "id": "S16",
+      "first": 20,
+      "last": 21,
+      "title": "Notifikasi ulangan dadakan"
+    },
+    {
+      "id": "S17",
+      "first": 22,
+      "last": 22,
+      "title": "HAAAAH"
+    },
+    {
+      "id": "S18",
+      "first": 23,
+      "last": 23,
+      "title": "CTA komentar GURU"
+    }
+  ],
+  "sfx": [
+    {
+      "file": "pop.wav",
+      "cue": 1,
+      "offsetMs": 130,
+      "volume": 0.12
+    },
+    {
+      "file": "boing.wav",
+      "cue": 1,
+      "offsetMs": 900,
+      "volume": 0.1
+    },
+    {
+      "file": "whoosh.wav",
+      "cue": 2,
+      "offsetMs": 0,
+      "volume": 0.14
+    },
+    {
+      "file": "steps.wav",
+      "cue": 3,
+      "offsetMs": 0,
+      "volume": 0.12
+    },
+    {
+      "file": "whoosh.wav",
+      "cue": 3,
+      "offsetMs": 1900,
+      "volume": 0.12
+    },
+    {
+      "file": "lava.wav",
+      "cue": 3,
+      "offsetMs": 2650,
+      "volume": 0.14
+    },
+    {
+      "file": "thud.wav",
+      "cue": 3,
+      "offsetMs": 2650,
+      "volume": 0.14
+    },
+    {
+      "file": "slam.wav",
+      "cue": 4,
+      "offsetMs": 0,
+      "volume": 0.12
+    },
+    {
+      "file": "lava.wav",
+      "cue": 4,
+      "offsetMs": 300,
+      "volume": 0.08
+    },
+    {
+      "file": "laugh.wav",
+      "cue": 5,
+      "offsetMs": 0,
+      "volume": 0.06
+    },
+    {
+      "file": "pop.wav",
+      "cue": 5,
+      "offsetMs": 1500,
+      "volume": 0.12
+    },
+    {
+      "file": "whoosh.wav",
+      "cue": 6,
+      "offsetMs": 0,
+      "volume": 0.14
+    },
+    {
+      "file": "jump.wav",
+      "cue": 7,
+      "offsetMs": 100,
+      "volume": 0.12
+    },
+    {
+      "file": "thud.wav",
+      "cue": 7,
+      "offsetMs": 850,
+      "volume": 0.1
+    },
+    {
+      "file": "jump.wav",
+      "cue": 7,
+      "offsetMs": 1150,
+      "volume": 0.12
+    },
+    {
+      "file": "hammer.wav",
+      "cue": 8,
+      "offsetMs": 200,
+      "volume": 0.12
+    },
+    {
+      "file": "hammer.wav",
+      "cue": 8,
+      "offsetMs": 900,
+      "volume": 0.12
+    },
+    {
+      "file": "thud.wav",
+      "cue": 8,
+      "offsetMs": 1500,
+      "volume": 0.12
+    },
+    {
+      "file": "ding.wav",
+      "cue": 8,
+      "offsetMs": 1700,
+      "volume": 0.1
+    },
+    {
+      "file": "bell.wav",
+      "cue": 9,
+      "offsetMs": 0,
+      "volume": 0.14
+    },
+    {
+      "file": "run.wav",
+      "cue": 9,
+      "offsetMs": 500,
+      "volume": 0.1
+    },
+    {
+      "file": "boing.wav",
+      "cue": 10,
+      "offsetMs": 0,
+      "volume": 0.12
+    },
+    {
+      "file": "whoosh.wav",
+      "cue": 11,
+      "offsetMs": 0,
+      "volume": 0.14
+    },
+    {
+      "file": "bell.wav",
+      "cue": 11,
+      "offsetMs": 300,
+      "volume": 0.1
+    },
+    {
+      "file": "pop.wav",
+      "cue": 12,
+      "offsetMs": 900,
+      "volume": 0.12
+    },
+    {
+      "file": "creak.wav",
+      "cue": 13,
+      "offsetMs": 200,
+      "volume": 0.08
+    },
+    {
+      "file": "alert.wav",
+      "cue": 13,
+      "offsetMs": 950,
+      "volume": 0.1
+    },
+    {
+      "file": "run.wav",
+      "cue": 14,
+      "offsetMs": 0,
+      "volume": 0.12
+    },
+    {
+      "file": "run.wav",
+      "cue": 14,
+      "offsetMs": 1100,
+      "volume": 0.1
+    },
+    {
+      "file": "slam.wav",
+      "cue": 15,
+      "offsetMs": 0,
+      "volume": 0.12
+    },
+    {
+      "file": "pop.wav",
+      "cue": 16,
+      "offsetMs": 200,
+      "volume": 0.12
+    },
+    {
+      "file": "ding.wav",
+      "cue": 16,
+      "offsetMs": 1000,
+      "volume": 0.14
+    },
+    {
+      "file": "whoosh.wav",
+      "cue": 17,
+      "offsetMs": 0,
+      "volume": 0.14
+    },
+    {
+      "file": "run.wav",
+      "cue": 18,
+      "offsetMs": 0,
+      "volume": 0.12
+    },
+    {
+      "file": "sparkle.wav",
+      "cue": 18,
+      "offsetMs": 1700,
+      "volume": 0.1
+    },
+    {
+      "file": "cheer.wav",
+      "cue": 19,
+      "offsetMs": 0,
+      "volume": 0.1
+    },
+    {
+      "file": "rise.wav",
+      "cue": 20,
+      "offsetMs": 0,
+      "volume": 0.1
+    },
+    {
+      "file": "notify.wav",
+      "cue": 20,
+      "offsetMs": 1350,
+      "volume": 0.2
+    },
+    {
+      "file": "alert.wav",
+      "cue": 20,
+      "offsetMs": 1500,
+      "volume": 0.1
+    },
+    {
+      "file": "reveal.wav",
+      "cue": 21,
+      "offsetMs": 300,
+      "volume": 0.12
+    },
+    {
+      "file": "slam.wav",
+      "cue": 22,
+      "offsetMs": 0,
+      "volume": 0.14
+    },
+    {
+      "file": "boing.wav",
+      "cue": 22,
+      "offsetMs": 900,
+      "volume": 0.1
+    },
+    {
+      "file": "run.wav",
+      "cue": 23,
+      "offsetMs": 200,
+      "volume": 0.08
+    },
+    {
+      "file": "notify.wav",
+      "cue": 23,
+      "offsetMs": 1200,
+      "volume": 0.12
+    }
+  ],
+  "viewerCommentUntilCue": 2,
+  "beats": [
+    [
+      1,
+      "@sparman123"
+    ],
+    [
+      1,
+      "Bang coba guru ikut main roblox"
+    ],
+    [
+      2,
+      "IbuGuru"
+    ],
+    [
+      3,
+      "PLUNG!"
+    ],
+    [
+      5,
+      "OBBY"
+    ],
+    [
+      8,
+      "SEKOLAH"
+    ],
+    [
+      12,
+      "QUEST: KERJAKAN PR"
+    ],
+    [
+      13,
+      "KELUAR"
+    ],
+    [
+      16,
+      "NILAI: 100"
+    ],
+    [
+      20,
+      "[SYSTEM]"
+    ],
+    [
+      20,
+      "ULANGAN DADAKAN"
+    ],
+    [
+      21,
+      "ULANGAN DADAKAN"
+    ],
+    [
+      23,
+      "GURU"
+    ]
+  ]
+}

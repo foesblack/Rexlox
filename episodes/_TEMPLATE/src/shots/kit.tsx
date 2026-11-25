@@ -4,9 +4,24 @@ import { Cut } from '../engine';
 import { ShotFrame } from './ShotFrame';
 
 /**
- * Shot kit for EP007 (style v2): one <CutShot> = one cut with its own camera.
+ * Shot kit (style v2): one <CutShot> = one cut with its own camera and blocking metadata.
  * Frames inside are cut-relative (see <Cut> in engine.tsx).
  */
+/**
+ * Blocking sheet of a cut (EP014 brief §8). scripts/check-tree.mjs reads it from the
+ * rendered markup: every cut must have one; `faces` must stay fully in frame, clear of
+ * captions and UI, for the whole cut ("ID" or "ID@from-to" in cut frames); a main face
+ * that may leave the frame is listed in `offscreen`.
+ */
+export type CutMeta = {
+	type: 'ESTABLISHING' | 'WIDE' | 'TWO-SHOT' | 'MEDIUM' | 'CLOSE' | 'REACTION' | 'TRACK';
+	target: string;
+	speaker: string;
+	reacts?: string;
+	faces: string[];
+	offscreen?: string[];
+};
+
 export const CutShot = ({
 	from,
 	to,
@@ -14,7 +29,9 @@ export const CutShot = ({
 	shakes,
 	world,
 	screen,
+	meta,
 }: {
+	meta: CutMeta;
 	from: number;
 	to: number;
 	keys: CameraKey[] | ((len: number) => CameraKey[]);
@@ -23,6 +40,7 @@ export const CutShot = ({
 	screen?: ReactNode;
 }) => (
 	<Cut from={from} to={to}>
+		<i hidden data-cut={JSON.stringify(meta)} />
 		<ShotFrame keys={typeof keys === 'function' ? keys(Math.max(1, to - from)) : keys} shakes={shakes} world={world} screen={screen} />
 	</Cut>
 );

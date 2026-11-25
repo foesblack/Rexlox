@@ -97,6 +97,10 @@ export type ActorProps = {
 	/** 0..1 pop-in of the hat (0 = not worn). */
 	hatIn?: number;
 	style?: CSSProperties;
+	/** Id used by scripts/check-tree.mjs for framing checks (REXLOX, IBU_GURU; default 'NPC'). */
+	id?: string;
+	/** Ground shadow under the feet (switch off in the air, in lava, …). */
+	shadow?: boolean;
 };
 
 /**
@@ -177,6 +181,8 @@ export const Actor = ({
 	hat,
 	hatIn = 1,
 	style,
+	id = 'NPC',
+	shadow = true,
 }: ActorProps) => {
 	const frame = useCurrentFrame();
 	const { fps } = useVideoConfig();
@@ -266,7 +272,24 @@ export const Actor = ({
 				unitScale={unit}
 				partTransforms={rig.poseToPartTransforms(p)}
 				face={face}
+				groundShadow={shadow}
 				style={{ position: 'absolute', left, top, overflow: 'visible', ...style }}
+			/>
+			{/* Invisible framing marker: face box and hair top in world px (read by scripts/check-tree.mjs). */}
+			<svg
+				width={0}
+				height={0}
+				style={{ position: 'absolute' }}
+				data-face={id}
+				data-box={[
+					left + (205 - v.x + p.bodyX) * unit,
+					top + (105 - v.y + p.bodyY + p.torsoY + p.headY) * unit,
+					250 * unit,
+					245 * unit,
+					top + (head.y - v.y + p.bodyY + p.torsoY + p.headY) * unit,
+				]
+					.map((n) => n.toFixed(1))
+					.join(' ')}
 			/>
 			{nametag ? (
 				<Nametag

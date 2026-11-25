@@ -7,7 +7,7 @@
     "dev": "node scripts/sync-master.mjs && remotion studio src/index.ts",
     "sync": "node scripts/sync-master.mjs",
     "browser": "remotion browser ensure",
-    "validate": "node scripts/sync-master.mjs && node scripts/validate.mjs && tsc --noEmit",
+    "validate": "node scripts/sync-master.mjs && node scripts/validate.mjs && tsc --noEmit && node scripts/check-tree.mjs",
     "typecheck": "tsc --noEmit",
     "test": "npm run validate && npm run typecheck",
     "still": "node scripts/sync-master.mjs && node scripts/validate.mjs && node scripts/still.mjs",
@@ -16,7 +16,8 @@
     "preview": "node scripts/sync-master.mjs && remotion render src/index.ts StyleV2Preview out/StyleV2Preview.mp4 --codec=h264",
     "sfx": "node scripts/make-sfx.mjs",
     "semua": "npm install && npm run render",
-    "all": "npm install && npm run render"
+    "all": "npm install && npm run render",
+    "check:tree": "node scripts/check-tree.mjs"
   },
   "dependencies": {
     "@remotion/cli": "4.0.543",

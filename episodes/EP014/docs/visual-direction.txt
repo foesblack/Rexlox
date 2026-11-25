@@ -1,0 +1,19 @@
+REXLOX EP014 — IBU GURU MAIN ROBLOX!
+
+HOOK
+Mulai aksi visual dan suara Ganesh pada frame pertama: “Bagaimana kalau IBU GURU kamu ikut main ROBLOX?!” Tampilkan Rexlox bereaksi saat Ibu Guru muncul di dunia Roblox. Kartu komentar tampil sejak frame pertama di atas kiri atau atas tengah, kecil tetapi cukup terbaca, tanpa menutupi wajah, aksi utama, atau caption. Tampilkan @sparman123 dan teks “Bang coba guru ikut main roblox”. Label “1 menit yang lalu” opsional.
+Komentar hanya elemen visual pada hook, tanpa dubbing, tanpa jeda, dan tanpa intro tambahan. Hilangkan kartu pada frame terakhir sebelum Ganesh mulai mengucapkan “Hari pertama!” dan jangan tampilkan kembali, termasuk pada CTA penutup. Pada narasi.mp3 yang disertakan, ucapan “Hari pertama!” mulai sekitar 00:02,970. Hilangkan kartu mulai frame terakhir sebelum ucapan itu.
+
+DAY 1
+Tunjukkan Ibu Guru baru masuk server, lalu jatuh ke lava obby. Beri ruang untuk reaksi Ibu Guru dan tawa Rexlox.
+
+DAY 2
+Perlihatkan Ibu Guru melewati rintangan dengan lancar sebelum membangun sekolah. Tunjukkan pemain bergegas masuk kelas saat Ibu Guru memberi perintah dan Rexlox panik.
+
+DAY 3
+Tunjukkan para pemain mengerjakan PR, Rexlox menyelinap keluar, dan Ibu Guru langsung mengejar. Tampilkan teks “NILAI SERATUS” saat Ganesh mengucapkan CTA subscribe.
+
+DAY 4
+Tunjukkan Rexlox berhasil keluar dan bersorak, lalu tampilkan notifikasi saat disebut Ganesh. Tekankan “ULANGAN DADAKAN” pada notifikasi saat Ibu Guru mengumumkannya. Akhiri dengan reaksi Rexlox dan CTA Ganesh. Tampilkan kata “GURU” sebagai teks CTA.
+
+Selaraskan perpindahan visual dan caption dengan narasi.mp3 dan narasi.srt yang disertakan. Gunakan master rig REXLOX R6 2D SVG di Remotion.
