@@ -287,26 +287,3 @@ export const SystemPopup = ({ at, y = 310, emphasis = 0 }: { at: number; y?: num
 		</UiBox>
 	);
 };
-
-/** Closing CTA: a comment input where GURU is typed. Not an end screen: the chase keeps running behind it. */
-export const CtaGuru = ({ at, y = 330 }: { at: number; y?: number }) => {
-	const f = useCurrentFrame();
-	const pop = usePopAt(at);
-	if (pop < 0) return null;
-	const typed = 'GURU'.slice(0, Math.max(0, Math.floor((f - at - 6) / 5)));
-	return (
-		<UiBox name="cta" x={120} y={y - 130} w={840} h={260}>
-			<g transform={`translate(540 ${y}) scale(${0.5 + 0.5 * pop})`}>
-				<rect x={-420} y={-130} width={840} height={260} rx={36} fill="#FFFFFF" stroke={INK} strokeWidth={10} />
-				<text x={0} y={-62} textAnchor="middle" fontFamily={UI.fontFamily} fontWeight={FONT.bold} fontSize={50} fill="#555E6B">
-					Tulis di komentar:
-				</text>
-				<rect x={-370} y={-34} width={740} height={136} rx={30} fill="#F1F3F6" stroke={INK} strokeWidth={6} />
-				<text x={0} y={72} textAnchor="middle" fontFamily={LILITA} fontSize={116} fill="#FFD43B" stroke={INK} strokeWidth={16} paintOrder="stroke">
-					{typed}
-					{Math.floor(f / 8) % 2 === 0 && typed.length < 4 ? '|' : ''}
-				</text>
-			</g>
-		</UiBox>
-	);
-};

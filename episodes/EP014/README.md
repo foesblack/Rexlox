@@ -51,7 +51,7 @@ Kartu komentar YouTube mode gelap (`ViewerComment`) tampil dari **frame 0**, mem
 | S15 | 19 | "AKHIRNYA BEBAS!" zoom-out ringan |
 | S16 | 20–21 | **[SYSTEM] ULANGAN DADAKAN BESOK!** (quick zoom), Ibu Guru mengumumkan |
 | S17 | 22 | "HAAAAH?!" lalu two-shot |
-| S18 | 23 | CTA **GURU** di atas kejar-kejaran |
+| S18 | 23 | Panel komentar resmi (§0.9) dengan komentar **GURU** di atas kejar-kejaran |
 
 Watermark hanya di S01, S13, S18.
 
@@ -66,7 +66,7 @@ Batasnya: yang dikotaki wajah (bukan lengan), teks efek komik tidak dikotaki, da
 
 ## Komponen baru
 
-- `src/props/Ep14Props.tsx`: ViewerComment, Platform, SignPost, LavaDrips, SchoolBuild, ExitDoor, QuestPanel, GradeCard, SystemPopup, CtaGuru, UiBox.
+- `src/props/Ep14Props.tsx`: ViewerComment, Platform, SignPost, LavaDrips, SchoolBuild, ExitDoor, QuestPanel, GradeCard, SystemPopup, UiBox.
 - `src/sets/Ep14Sets.tsx`: ObbyWorld (lava digambar di depan tokoh), SchoolYard, ScrollStreet, ClassScene, RunToClass.
 - `src/rig/poses.ts`: `fall`, `lavaRage`, `chase`, `write`. `Actor`: `id`, `shadow`.
 - `scripts/check-tree.mjs`.
