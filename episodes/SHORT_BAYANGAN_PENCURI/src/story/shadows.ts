@@ -1,9 +1,10 @@
 import { bez3, clamp, lerp, ramp, recordTrack, smooth, stepTrack, track, win, type V3 } from './ease';
 import { B, GRIP } from './ik';
 import { lampLevel } from './lamps';
-import { rexBody, rexGrip } from './rexlox';
+import { rexBody, rexCoin } from './rexlox';
 import { trapLip } from './bucket';
-import { C05_FLOOR, C_P1, C_STACK, SIL_FOLLOW, SIL_OFFSET, SIL_SCALE, SIL_Z } from './stage';
+import { C05_FLOOR, C_P1, C_STACK, DUO_X, SIL_FOLLOW, SIL_OFFSET, SIL_SCALE, SIL_Z } from './stage';
+import { S1, S6 } from './geometry';
 
 /**
  * The two shadow thieves: magical characters drawn as the master R6 outline
@@ -57,7 +58,7 @@ type Keys = {
 	lookY: number;
 	mimic: number;
 };
-const BASE: Keys = { x: 0, lean: 0, headTilt: 0, crouch: 0, aL: 0.1, lenL: 1, aR: 0.1, lenR: 1, legL: 0, legR: 0, lookX: 0, lookY: 0, mimic: 0 };
+const BASE: Keys = { x: 0, lean: 0, headTilt: 0, crouch: 0, aL: 0.05, lenL: 1, aR: 0.1, lenR: 1, legL: 0, legR: 0, lookX: 0, lookY: 0, mimic: 0 };
 
 /** Where Rexlox's outline from lamp `id` lands on the wall (x of the silhouette). */
 export const projectedX = (id: 'A' | 'B', f: number) => SIL_FOLLOW * rexBody(f).x + SIL_OFFSET[id];
@@ -69,11 +70,14 @@ const mimicKeys = (id: 'A' | 'B', f: number): Partial<Keys> => {
 	const L = { a: p.armLOut + 0.55 * Math.max(0, p.armLFwd), leg: p.legLOut + 0.32 * p.legLFwd };
 	const R = { a: p.armROut + 0.55 * Math.max(0, p.armRFwd), leg: p.legROut + 0.32 * p.legRFwd };
 	const [l, r] = facingAway ? [R, L] : [L, R];
-	return { x: projectedX(id, f), lean: -p.tilt * 0.8 + Math.sin(p.yaw) * p.lean * 0.3, headTilt: p.headRoll, crouch: p.hipY, aL: l.a, aR: r.a, lenL: 1, lenR: 1, legL: l.leg, legR: r.leg };
+	// once both lamps are on, each outline keeps its place at its corner of the wall (only the pose copies him)
+	const x = f >= 763 ? DUO_X[id] : projectedX(id, f);
+	return { x, lean: -p.tilt * 0.8 + Math.sin(p.yaw) * p.lean * 0.3, headTilt: p.headRoll, crouch: p.hipY, aL: l.a, aR: r.a, lenL: 1, lenR: 1, legL: l.leg, legR: r.leg };
 };
 
 /* ---------------------------------------------------------------- A ---- */
-const AX0 = SIL_FOLLOW * 0.237 + SIL_OFFSET.A; // ≈ projected at S1
+const AX0 = SIL_FOLLOW * S1[0] + SIL_OFFSET.A; // projected at S1 (right of Rexlox, behind pedestal 1)
+const AX6 = SIL_FOLLOW * S6[0] + SIL_OFFSET.A; // projected at the work spot
 export const A_KEYS: [number, Partial<Keys>][] = [
 	// SH01 copies Rexlox's reach for 6 frames, then its RIGHT arm goes for C01 first (reach 6–18), back to the bag by 36
 	[0, { mimic: 1, x: AX0 }],
@@ -94,12 +98,14 @@ export const A_KEYS: [number, Partial<Keys>][] = [
 	[127, { aR: 0.08, headTilt: 0.15, crouch: -0.04 }], // back into the bag, laughing into its shoulders
 	// SH03: watches him eye the stack, then the rubber arm across the wall (160–196), sweeps the stack home (196–207)
 	[136, { headTilt: -0.05, crouch: 0, lookX: -0.9, lookY: 0.2 }],
-	[160, { aR: 1.4, lenR: 1.2, lean: -0.1 }],
-	[186, { aR: 1.62, lenR: 3.4, lean: -0.18 }],
-	[194, { aR: 1.62, lenR: 3.5 }],
-	[201, { aR: 1.55, lenR: 2.6 }],
-	[205, { aR: 1.0, lenR: 1.3, lean: 0 }],
-	[208, { aR: 0.08, lenR: 1 }],
+	[160, { aR: 1.75, lenR: 1.3, lean: -0.1 }],
+	[180, { aR: 2.0, lenR: 4.5, lean: -0.16 }],
+	[188, { aR: 2.0, lenR: 4.55 }],
+	[198, { aR: 1.98, lenR: 3.8 }],
+	[201, { aR: 1.9, lenR: 2.95 }],
+	[203, { aR: 1.65, lenR: 2.2 }],
+	[205, { aR: 1.1, lenR: 1.5, lean: 0 }],
+	[207, { aR: 0.1, lenR: 1 }],
 	[214, { aR: 0.15, lookX: -0.6, lookY: 0.5 }],
 	// taps its temple, smug
 	[222, { aL: 2.6, lenL: 0.85, headTilt: 0.12, lookX: -0.7, lookY: 0.4 }],
@@ -113,22 +119,23 @@ export const A_KEYS: [number, Partial<Keys>][] = [
 	[272, { legL: -0.2, legR: 0.35 }],
 	[280, { legL: 0.35, legR: -0.2 }],
 	[288, { legL: -0.2, legR: 0.35 }],
-	[296, { x: -0.5, legL: 0, legR: 0, lookX: -0.8, lookY: 0.6 }],
+	[296, { x: -0.4, legL: 0, legR: 0, lookX: -0.8, lookY: 0.6 }],
 	[304, { crouch: -0.12, aL: 0.2, aR: 0.2, lean: -0.06 }],
-	[312, { aL: -0.35, aR: 0.55 }],
-	[340, { aL: -0.35, aR: 0.55 }],
-	[350, { aL: 0.15, aR: 0.08, crouch: 0, lean: 0 }], // pats the bag
+	[312, { aR: 0.75, lenR: 1.0 }],
+	[322, { aL: -0.55, lenL: 1.5 }],
+	[340, { aR: 0.75, aL: -0.55, lenL: 1.5 }],
+	[350, { aL: 0.15, lenL: 1, aR: 0.08, crouch: 0, lean: 0 }], // pats the bag
 	[355, { aR: 0.32 }],
 	[360, { aR: 0.08 }],
 	[365, { aR: 0.3, lookX: 0.7, lookY: -0.4, headTilt: -0.15 }], // looks away, innocent
 	[380, { aR: 0.15, headTilt: -0.1 }],
 	// SH05: slides back to where his outline belongs and copies him (innocent) before the light goes
-	[420, { mimic: 0, x: -0.5 }],
+	[420, { mimic: 0, x: -0.4 }],
 	[452, { mimic: 1 }],
 	[560, { mimic: 1 }],
 	// SH07: appears as a "normal" shadow, then takes C06 from his left hand (reach 582–597)
 	[576, { mimic: 1 }],
-	[582, { mimic: 0, x: SIL_FOLLOW * 0.182 + SIL_OFFSET.A, aR: 1.4, aL: 0.1, lean: -0.06, lookX: -0.8, lookY: 0.4 }],
+	[582, { mimic: 0, x: AX6, aR: 1.4, aL: 0.1, lean: -0.06, lookX: -0.8, lookY: 0.4 }],
 	[597, { aR: 1.75, lean: -0.1 }],
 	[606, { aR: 0.08, lean: 0 }],
 	[612, { aR: 0.15, headTilt: 0.12, lookX: -0.5, lookY: 0.5 }],
@@ -140,19 +147,20 @@ export const A_KEYS: [number, Partial<Keys>][] = [
 	[766, { mimic: 0 }],
 	[776, { mimic: 1 }],
 	[800, { mimic: 1 }],
-	[806, { mimic: 0, x: SIL_FOLLOW * 0.2 + SIL_OFFSET.A, aR: 0.2, aL: 0.12, lean: 0, crouch: 0, legL: 0, legR: 0 }],
+	[806, { mimic: 0, x: DUO_X.A, aR: 0.2, aL: 0.12, lean: 0, crouch: 0, legL: 0, legR: 0 }],
 	[812, { aR: 0.05, lookX: 0, lookY: 0.3 }], // unhooks the bag
-	[822, { aR: 2.3, lookX: -0.6, lookY: -0.2, headTilt: 0.1 }], // holds it up, proud
-	[836, { aR: 2.4, lookX: -0.9, lookY: 0, headTilt: -0.08 }], // suspicious look at B
-	[846, { aR: 2.5 }],
+	[822, { aR: 2.6, lookX: -0.6, lookY: -0.2, headTilt: 0.1 }], // holds it up, proud
+	[836, { aR: 2.7, lookX: -0.9, lookY: 0, headTilt: -0.08 }], // suspicious look at B
+	[846, { aR: 2.75 }],
 	// SH10: three pulls (anticipation in, pull out, rebound) — 870, 913, 960 — growing
 	...pulls('A'),
 	// SH11: the bag tears, it lets go, staggers, blames B (points)
-	[1004, { aR: 2.5, lean: -0.1 }],
-	[1010, { aR: 1.2, lean: 0.24, crouch: -0.05, lookX: 0.3, lookY: 0.6 }],
-	[1030, { aR: 0.3, lean: 0.06, crouch: 0, lookX: -0.4, lookY: 0.6 }],
-	[1044, { aR: 1.55, lenR: 1.1, lean: -0.06, lookX: -0.9, lookY: 0 }],
-	[1060, { aR: 1.45 }],
+	[1004, { aR: 2.8, lean: -0.1 }],
+	[1010, { aR: 2.8, lean: -0.04, lookX: -0.3, lookY: 0.8 }], // stares at the coins pouring out
+	[1046, { aR: 2.8, lean: -0.04 }],
+	[1054, { aR: 1.2, lean: 0.24, crouch: -0.05, lookX: 0.3, lookY: 0.6 }], // loses the grip
+	[1068, { aR: 0.3, lean: 0.06, crouch: 0, lookX: -0.4, lookY: 0.6 }],
+	[1080, { aR: 1.55, lenR: 1.1, lean: -0.06, lookX: -0.9, lookY: 0 }], // blames B
 	[1076, { aR: 1.6, headTilt: 0.12 }],
 	[1094, { aR: 1.5, lean: -0.1 }],
 	[1112, { aR: 1.62, headTilt: -0.1 }],
@@ -162,12 +170,12 @@ export const A_KEYS: [number, Partial<Keys>][] = [
 	[1158, { aR: 0.2, lenR: 1, lean: 0, headTilt: 0, lookX: -0.4, lookY: 0.7 }],
 	[1180, { lookX: -0.3, lookY: 0.8 }],
 	[1188, { lookX: -0.9, lookY: 0.1 }],
-	[1196, { aR: 1.2 }],
-	[1203, { aR: 1.57, lenR: 1.0 }],
-	[1208, { aR: 1.42 }],
-	[1213, { aR: 1.62 }],
-	[1218, { aR: 1.45 }],
-	[1224, { aR: 1.55 }],
+	[1196, { aR: 1.8 }],
+	[1203, { aR: 2.3, lenR: 1.0 }],
+	[1208, { aR: 2.2 }],
+	[1213, { aR: 2.36 }],
+	[1218, { aR: 2.22 }],
+	[1224, { aR: 2.3 }],
 	[1232, { aR: 0.2, headTilt: 0.12, lookX: -0.3, lookY: 0.8 }],
 	[1258, { aL: 0.6, crouch: -0.06 }],
 	[1272, { aL: 1.0 }],
@@ -179,19 +187,20 @@ export const B_KEYS: [number, Partial<Keys>][] = [
 	[0, { mimic: 1 }],
 	// SH09: appears as Rexlox's ordinary second shadow and copies the walk, then sees the bag
 	[800, { mimic: 1 }],
-	[806, { mimic: 0, x: SIL_FOLLOW * 0.2 + SIL_OFFSET.B, aL: 0.12, aR: 0.12, lean: 0, crouch: 0, legL: 0, legR: 0, lookX: 0.4, lookY: 0.1 }],
+	[806, { mimic: 0, x: DUO_X.B, aL: 0.12, aR: 0.12, lean: 0, crouch: 0, legL: 0, legR: 0, lookX: 0.4, lookY: 0.1 }],
 	[816, { lookX: 0.9, lookY: -0.1, headTilt: 0.1 }],
 	[820, { aL: -0.7, aR: -0.7, lenL: 0.9, lenR: 0.9 }], // points at itself (both hands on the chest)
 	[828, { aL: -0.85, aR: -0.85 }],
 	[834, { aL: 0.4, aR: 0.12, headTilt: -0.08 }],
-	[840, { aL: 2.4, lean: 0.06, lookX: 0.9, lookY: 0 }], // grabs the other end
-	[846, { aL: 2.5 }],
+	[840, { aL: 2.7, lean: 0.06, lookX: 0.9, lookY: 0 }], // grabs the other end
+	[846, { aL: 2.75 }],
 	...pulls('B'),
-	[1004, { aL: 2.5, lean: 0.1 }],
-	[1010, { aL: 1.2, lean: -0.24, crouch: -0.05, lookX: -0.3, lookY: 0.6 }],
-	[1030, { aL: 0.3, lean: -0.06, crouch: 0, lookX: 0.4, lookY: 0.6 }],
-	[1046, { aL: 1.55, lenL: 1.1, lean: 0.06, lookX: 0.9, lookY: 0 }],
-	[1062, { aL: 1.45 }],
+	[1004, { aL: 2.8, lean: 0.1 }],
+	[1010, { aL: 2.8, lean: 0.04, lookX: 0.3, lookY: 0.8 }],
+	[1046, { aL: 2.8, lean: 0.04 }],
+	[1054, { aL: 1.2, lean: -0.24, crouch: -0.05, lookX: -0.3, lookY: 0.6 }],
+	[1068, { aL: 0.3, lean: -0.06, crouch: 0, lookX: 0.4, lookY: 0.6 }],
+	[1082, { aL: 1.55, lenL: 1.1, lean: 0.06, lookX: 0.9, lookY: 0 }],
 	[1078, { aL: 1.62, headTilt: -0.12 }],
 	[1096, { aL: 1.48, lean: 0.1 }],
 	[1114, { aL: 1.62, headTilt: 0.1 }],
@@ -200,12 +209,12 @@ export const B_KEYS: [number, Partial<Keys>][] = [
 	[1158, { aL: 0.2, lenL: 1, lean: 0, headTilt: 0, lookX: 0.4, lookY: 0.7 }],
 	[1180, { lookX: 0.5, lookY: 0.8 }],
 	[1188, { lookX: 0.9, lookY: 0.1 }],
-	[1196, { aL: 1.2 }],
-	[1203, { aL: 1.57, lenL: 1.0 }],
-	[1208, { aL: 1.42 }],
-	[1213, { aL: 1.62 }],
-	[1218, { aL: 1.45 }],
-	[1224, { aL: 1.55 }],
+	[1196, { aL: 1.8 }],
+	[1203, { aL: 2.3, lenL: 1.0 }],
+	[1208, { aL: 2.2 }],
+	[1213, { aL: 2.36 }],
+	[1218, { aL: 2.22 }],
+	[1224, { aL: 2.3 }],
 	[1232, { aL: 0.2, headTilt: -0.12, lookX: 0.5, lookY: 0.8 }],
 	[1258, { aR: 0.6, crouch: -0.06 }],
 	[1272, { aR: 1.0 }],
@@ -221,9 +230,9 @@ function pulls(id: 'A' | 'B'): [number, Partial<Keys>][] {
 	P.forEach((p, i) => {
 		const k = 1 + i * 0.6;
 		const arm = id === 'A' ? 'aR' : 'aL';
-		out.push([p - 8, { lean: -0.01 * s * k, [arm]: 2.45, crouch: -0.02 }]);
-		out.push([p, { lean: 0.14 * s * k, [arm]: 2.58 + 0.04 * i, crouch: -0.05 * k }]);
-		out.push([p + 10, { lean: 0.05 * s * k, [arm]: 2.5 }]);
+		out.push([p - 8, { lean: -0.01 * s * k, [arm]: 2.7, crouch: -0.02 }]);
+		out.push([p, { lean: 0.14 * s * k, [arm]: 2.86 + 0.03 * i, crouch: -0.05 * k }]);
+		out.push([p + 10, { lean: 0.05 * s * k, [arm]: 2.78 }]);
 	});
 	out.push([975, { lean: 0.3 * s, crouch: -0.12 }]);
 	out.push([1000, { lean: 0.34 * s, crouch: -0.12 }]);
@@ -247,7 +256,7 @@ const A_FACE: [number, [EyeKind, MouthKind]][] = [
 	[836, ['narrow', 'frown']], // curiga
 	[862, ['angry', 'tight']], // serakah
 	[1006, ['wide', 'o']], // malu
-	[1030, ['angry', 'frown']], // kesal
+	[1056, ['angry', 'frown']], // kesal
 	[1158, ['open', 'flat']],
 	[1188, ['narrow', 'smirk']],
 	[1200, ['happy', 'grin']], // bersekongkol
@@ -260,7 +269,7 @@ const B_FACE: [number, [EyeKind, MouthKind]][] = [
 	[836, ['narrow', 'frown']],
 	[862, ['angry', 'tight']],
 	[1006, ['wide', 'o']],
-	[1030, ['angry', 'frown']],
+	[1056, ['angry', 'frown']],
 	[1158, ['open', 'flat']],
 	[1188, ['narrow', 'smirk']],
 	[1200, ['happy', 'grin']],
@@ -277,20 +286,20 @@ const faceOf = (keys: [number, [EyeKind, MouthKind]][], f: number, lookX: number
 const VIA_UP = (root: V3, target: V3, h: number, swing = 0, ahead = 0): V3 => [(root[0] + target[0]) / 2 + swing, Math.max(root[1], target[1]) + h, (root[2] + target[2]) / 2 + ahead];
 
 /** C06 held in Rexlox's left hand in SH07 (the moment of the grab). */
-const C06_HAND_AT_GRAB = () => rexGrip(597, 'L');
+const C06_HAND_AT_GRAB = () => rexCoin(597, 'L');
 /** C06 in Rexlox's right hand in SH12 (moving target; the hands stop short). */
-const C06_END = (f: number) => rexGrip(f, 'R');
+const C06_END = (f: number) => rexCoin(f, 'R');
 
-type ReachDef = { id: string; who: 'A' | 'B'; side: 'L' | 'R'; from: number; to: number; hit: number; back: number; target: (f: number) => V3; lift?: number; stopShort?: number; /** sideways bow of the curve (enter from the side of the frame) */ swing?: number; /** bow toward the camera (come round in front) */ ahead?: number };
-/** k rises from `from` to 1 at `hit` (contact), then returns to 0 at `back` (the hand retraces the same curve). */
+type ReachDef = { id: string; who: 'A' | 'B'; side: 'L' | 'R'; from: number; to: number; hit: number; back: number; target: (f: number) => V3; /** keep hold of the (moving) target until this frame, then retract */ hold?: number; lift?: number; stopShort?: number; /** sideways bow of the curve (enter from the side of the frame) */ swing?: number; /** bow toward the camera (come round in front) */ ahead?: number };
+/** k rises from `from` to 1 at `hit` (contact), stays on the target until `hold` (it may move: the bucket lip), then returns to 0 at `back`. */
 export const SHADOW_REACHES: ReachDef[] = [
 	{ id: 'A-C01', who: 'A', side: 'R', from: 6, to: 30, hit: 18, back: 27, target: () => C_P1, lift: 0.5 },
-	{ id: 'A-stack', who: 'A', side: 'R', from: 184, to: 206, hit: 194, back: 201, target: () => C_STACK[1], lift: 0.4 },
-	{ id: 'A-lip', who: 'A', side: 'L', from: 304, to: 352, hit: 312, back: 350, target: (f) => trapLip(f), lift: 0.3 },
-	{ id: 'A-C05', who: 'A', side: 'R', from: 322, to: 341, hit: 331, back: 339, target: () => C05_FLOOR, lift: 0.15 },
+	{ id: 'A-stack', who: 'A', side: 'R', from: 176, to: 206, hit: 188, back: 198, target: () => C_STACK[1], lift: 0.4 },
+	{ id: 'A-lip', who: 'A', side: 'R', from: 304, to: 358, hit: 312, hold: 350, back: 357, target: (f) => trapLip(f), lift: 0.3 },
+	{ id: 'A-C05', who: 'A', side: 'L', from: 322, to: 341, hit: 331, back: 339, target: () => C05_FLOOR, lift: 0.15, ahead: 0.3 },
 	{ id: 'A-C06', who: 'A', side: 'R', from: 582, to: 607, hit: 597, back: 605, target: C06_HAND_AT_GRAB, lift: 0.5, swing: 1.1 },
-	{ id: 'A-end', who: 'A', side: 'L', from: 1260, to: 1330, hit: 1319, back: 1400, target: C06_END, lift: 0.45, stopShort: 0.13, swing: 1.1, ahead: 2.6 },
-	{ id: 'B-end', who: 'B', side: 'R', from: 1264, to: 1330, hit: 1319, back: 1400, target: C06_END, lift: 0.45, stopShort: 0.13, swing: -1.1, ahead: 2.6 },
+	{ id: 'A-end', who: 'A', side: 'L', from: 1244, to: 1330, hit: 1319, back: 1400, target: C06_END, lift: 0.35, stopShort: 0.13, swing: 0.45, ahead: 2.4 },
+	{ id: 'B-end', who: 'B', side: 'R', from: 1248, to: 1330, hit: 1319, back: 1400, target: C06_END, lift: 0.35, stopShort: 0.13, swing: -0.45, ahead: 2.4 },
 ];
 
 /* ---------------- evaluation ---------------- */
@@ -313,7 +322,7 @@ export const silHand = (st: SilState, side: 'L' | 'R', reach = GRIP): V3 => {
 	return [st.x + hx * st.s, st.y + hy * st.s, SIL_Z + 0.02];
 };
 /** Hook of A's bag: its RIGHT hip (the side toward Rexlox), where the right hand drops each coin. */
-export const silHip = (st: SilState): V3 => [st.x - 0.66 * st.s, st.y + (B.hipH + st.crouch - 0.02) * st.s, SIL_Z + 0.03];
+export const silHip = (st: SilState): V3 => [st.x - 0.45 * st.s, st.y + (B.hipH + st.crouch + 0.3) * st.s, SIL_Z + 0.03];
 
 const cache = new Map<string, SilState>();
 export const shadowAt = (id: 'A' | 'B', f: number): SilState => {
@@ -348,10 +357,11 @@ export const shadowAt = (id: 'A' | 'B', f: number): SilState => {
 	};
 	for (const r of SHADOW_REACHES) {
 		if (r.who !== id || f < r.from || f >= r.back) continue;
-		const kk = f <= r.hit ? smooth((f - r.from) / (r.hit - r.from)) : 1 - smooth((f - r.hit) / (r.back - r.hit));
+		const hold = r.hold ?? r.hit;
+		const kk = f <= r.hit ? smooth((f - r.from) / (r.hit - r.from)) : f <= hold ? 1 : 1 - smooth((f - hold) / (r.back - hold));
 		if (kk <= 0) continue;
 		const root = silHand(st, r.side);
-		const tf = f <= r.hit ? f : r.hit; // after the contact the hand retraces the curve to the fixed grab point
+		const tf = f <= hold ? f : hold; // after letting go the hand retraces the curve from the last grab point
 		let target = r.target(tf);
 		if (r.stopShort) {
 			const d = Math.hypot(target[0] - root[0], target[1] - root[1], target[2] - root[2]);

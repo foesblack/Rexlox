@@ -1,0 +1,46 @@
+{
+  "source_video": "F:\\Rexlox\\work\\Rexlox-bayangan\\episodes\\SHORT_BAYANGAN_PENCURI\\out\\REXLOX_SHORT_BAYANGAN_PENCURI.mp4",
+  "duration_seconds": 44.01,
+  "width": 2160,
+  "height": 3840,
+  "fps": 30,
+  "audit_method": "Decoded selected source-video frames and read production camera/actor/audio code. No new animation render, no human listening claim.",
+  "evidence_frames": [
+    18,
+    60,
+    90,
+    300,
+    330,
+    402,
+    440,
+    780,
+    960,
+    1030,
+    1205,
+    1290
+  ],
+  "camera_setups_in_code": 21,
+  "confirmed_short_cut": {
+    "from_frame": 1132,
+    "to_frame_exclusive": 1140,
+    "duration_seconds": 0.26666666666666666
+  },
+  "fast_camera_sequence": {
+    "palm_to_lamp_frames": [
+      422,
+      436
+    ],
+    "lamp_to_switch_frames": [
+      438,
+      448
+    ],
+    "switch_to_end_frames": [
+      448,
+      461
+    ]
+  },
+  "audio_code_gain": 0.9,
+  "original_brief_music_gain": 0.65,
+  "music_level_difference_db": 2.83,
+  "audio_assessment_limit": "Pola musik/cue dan gain diverifikasi dari aset/kode; penilaian dengar akhir tetap perlu saat preview."
+}

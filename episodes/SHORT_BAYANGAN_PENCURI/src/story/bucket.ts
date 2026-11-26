@@ -36,18 +36,18 @@ const G_PICK = gOf(BUCKET_PICK_GRIP, C05_FLOOR);
 const REST_HOME = fromGrip(BUCKET_HOME.grip, BUCKET_HOME.yaw, 0);
 const REST_TRAP = fromGrip(BUCKET_TRAP.grip, BUCKET_TRAP.yaw, Math.PI);
 
-/** Shadow lift of the trap (SH04): the wall-side lip rises (pivot on the camera-side rim). */
+/** Shadow lift of the trap (SH04): the RIGHT lip (+x, toward the thief, seen from the camera) rises; pivot on the left rim. */
 export const SHADOW_LIFT = { grab: 312, up0: 316, up1: 324, down0: 340, down1: 349 };
 const shadowTilt = (f: number) => 0.42 * Math.min(smooth((f - SHADOW_LIFT.up0) / (SHADOW_LIFT.up1 - SHADOW_LIFT.up0)), 1 - smooth((f - SHADOW_LIFT.down0) / (SHADOW_LIFT.down1 - SHADOW_LIFT.down0)));
-const PIVOT = new THREE.Vector3(C05_FLOOR[0], 0, C05_FLOOR[2] + BUCKET.rTop);
+const PIVOT = new THREE.Vector3(C05_FLOOR[0] - BUCKET.rTop, 0, C05_FLOOR[2]);
 void BUCKET_GRIP_R;
-const tilted = (rest: THREE.Matrix4, a: number) => m4().makeTranslation(PIVOT.x, PIVOT.y, PIVOT.z).multiply(m4().makeRotationX(a)).multiply(m4().makeTranslation(-PIVOT.x, -PIVOT.y, -PIVOT.z)).multiply(rest);
+const tilted = (rest: THREE.Matrix4, a: number) => m4().makeTranslation(PIVOT.x, PIVOT.y, PIVOT.z).multiply(m4().makeRotationZ(a)).multiply(m4().makeTranslation(-PIVOT.x, -PIVOT.y, -PIVOT.z)).multiply(rest);
 
 export type BucketMode = 'rest' | 'carry' | 'hold2';
 const cache = new Map<number, { m: THREE.Matrix4; mode: BucketMode; holder?: 'L' | 'R' }>();
 
 /** Phases (contact frames are in rexlox.ts REACH). */
-export const BUCKET_PHASES = { pick1: 272, place1: 278, lift: LIFT.from, liftDown: LIFT.down, pick2: 906, both: 952, down2: 1124 };
+export const BUCKET_PHASES = { pick1: 274, place1: 278, lift: LIFT.from, liftDown: LIFT.down, pick2: 906, both: 952, down2: 1124 };
 
 export const bucketAt = (f: number) => {
 	const hit = cache.get(f);
@@ -65,7 +65,7 @@ export const bucketAt = (f: number) => {
 	else if (f < BUCKET_PHASES.liftDown) {
 		// lifted to look under it (mouth tipped toward him), then put back on the same spot
 		const peek = win(f, LIFT.from, LIFT.down, 6, 7) * 0.4;
-		out = { m: fromGrip(rexGrip(f, 'R'), G_LIFT, Math.PI + peek), mode: 'carry', holder: 'R' };
+		out = { m: fromGrip(rexGrip(f, 'L'), G_LIFT, Math.PI + peek), mode: 'carry', holder: 'L' };
 	} else if (f < BUCKET_PHASES.pick2) out = { m: REST_TRAP, mode: 'rest' };
 	else if (f < BUCKET_PHASES.both) {
 		// picked up by its side, turned upright in the hand, held out in front (left hand)
@@ -77,7 +77,8 @@ export const bucketAt = (f: number) => {
 		out = { m: fromGrip(rexGrip(f, 'L'), G_PICK + dg * k, Math.PI * (1 - k)), mode: 'carry', holder: 'L' };
 	} else if (f < BUCKET_PHASES.down2) {
 		// both hands; proof (raised) and the pour toward his pocket (tilt toward him)
-		const tilt = -track([[1092, 0], [1102, 1.55], [1110, 1.6], [1118, 0]], f);
+		// proof (1066–1090): mouth tipped toward the camera; pour (1092–1118): toward his pocket
+		const tilt = track([[1062, 0], [1072, 0.55], [1088, 0.55], [1094, 0], [1102, -1.55], [1110, -1.6], [1118, 0]], f);
 		out = { m: fromHold2(hold2Mid(f), rexBody(f).yaw, tilt), mode: 'hold2' };
 	} else out = { m: fromHold2(hold2Mid(BUCKET_PHASES.down2), rexBody(BUCKET_PHASES.down2).yaw, 0), mode: 'rest' };
 	if (cache.size > 3000) cache.clear();
@@ -93,14 +94,16 @@ export const bucketPoint = (f: number, local: V3): V3 => {
 };
 /** Inside the bucket (where caught coins rest): slot i of 6, local. */
 export const bucketSlot = (i: number): V3 => {
+	// a heap on the far side of the bucket (away from his face), each coin a little higher
 	const a = i * 2.1;
-	const r = i === 0 ? 0 : 0.1;
-	return [Math.cos(a) * r, 0.05 + i * 0.03, Math.sin(a) * r];
+	const r = i === 0 ? 0.08 : 0.12;
+	return [Math.cos(a) * r * 0.6, 0.05 + i * 0.035, 0.1 + Math.sin(a) * r * 0.5];
 };
 /** The wall-side lip of the trap (world), where the shadow's fingers go under. */
 export const trapLip = (f: number): V3 => {
-	const rest = new THREE.Vector3(C05_FLOOR[0], 0.02, C05_FLOOR[2] - BUCKET.rTop - 0.02);
-	rest.applyMatrix4(m4().makeTranslation(PIVOT.x, PIVOT.y, PIVOT.z).multiply(m4().makeRotationX(shadowTilt(f))).multiply(m4().makeTranslation(-PIVOT.x, -PIVOT.y, -PIVOT.z)));
+	// fingers hook under the lip from OUTSIDE the bucket wall
+	const rest = new THREE.Vector3(C05_FLOOR[0] + BUCKET.rTop + 0.1, 0.03, C05_FLOOR[2]);
+	rest.applyMatrix4(m4().makeTranslation(PIVOT.x, PIVOT.y, PIVOT.z).multiply(m4().makeRotationZ(shadowTilt(f))).multiply(m4().makeTranslation(-PIVOT.x, -PIVOT.y, -PIVOT.z)));
 	return [rest.x, rest.y, rest.z];
 };
 export const bucketMouthUp = (f: number) => {

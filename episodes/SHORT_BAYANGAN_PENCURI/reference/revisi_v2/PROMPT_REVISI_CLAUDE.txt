@@ -1,0 +1,71 @@
+REVISI PENUH HASIL VIDEO BAYANGAN PENCURI — V2
+
+Baca AUDIT.txt, audit_evidence.json dan BUKTI_FRAME.jpg dalam paket ini. Bukti berasal dari MP4 yang sudah dirender pengguna. Kerjakan perbaikan source episode yang ada; jangan hanya mengulang deskripsi storyboard lama atau menyatakan typecheck sebagai bukti gambar benar.
+
+REPOSITORY DAN BATAS
+Repo https://github.com/foesblack/Rexlox
+Checkout episode yang diperiksa: F:/Rexlox/work/Rexlox-bayangan/episodes/SHORT_BAYANGAN_PENCURI
+Video sumber: out/REXLOX_SHORT_BAYANGAN_PENCURI.mp4
+Baca AGENTS.md, git status, README, package.json, master character, rig dan seluruh controller story yang berlaku. Pertahankan perubahan lokal, master Rexlox dan episode lain. Gunakan branch kerja yang sesuai untuk revisi; jangan menimpa branch/perubahan yang belum aman. Jangan membuat proyek pengganti, force push atau merge main. Commit/push/PR jika akses tersedia setelah implementasi dan validasi non-render.
+Target tetap 2160x3840, 9:16, 30 fps, 3D Roblox R6 master. Pertahankan identitas/rambut/goggles/hoodie biru R putih. Cerita tetap tanpa dialog/narasi/SRT/CTA. Jangan menggunakan ElevenLabs atau membuat gambar AI untuk frame.
+JANGAN menjalankan npm run still, npm run render:test, npm run render, renderMedia, export frame/video atau browser preview. Pengguna tetap merender melalui npm run render. Berikan perintah pemeriksaan lokal untuk pengguna, tanpa mengeksekusinya.
+
+HASIL YANG HARUS DICAPAI
+Penonton yang belum membaca naskah dapat memahami siapa mengambil koin, koin pergi ke mana, mengapa lampu menghilangkan/menggandakan bayangan, mengapa kantong sobek, dan mengapa dua pencuri akhirnya bekerja sama. Semua harus terbaca dari gambar mute. Jangan menambahkan penjelasan tertulis atau voice untuk menutupi staging yang buruk.
+
+URUTAN KERJA
+A. Revisi layout dan blocking lebih dahulu.
+B. Tentukan framing portrait berdasarkan objek penting dalam tiap beat.
+C. Besarkan acting yang perlu dibaca, pertahankan kontak properti.
+D. Retiming objek dan cue suara bersama bila diperlukan.
+E. Sederhanakan mix, lalu lakukan pemeriksaan non-render.
+Jangan mulai dari menambah zoom, shake, bloom, detail latar atau efek suara.
+
+FILE UTAMA YANG HARUS DIPERIKSA
+src/story/stage.ts: ukuran/layout panggung, ukuran koin, offset/skala bayangan.
+src/story/geometry.ts: stance yang diturunkan dari kontak prop; hitung ulang setelah restaging.
+src/story/camera.ts: SETUPS, SH05 camera function, close-up SH11c, framing SH09/SH10/SH11/SH12.
+src/story/rexlox.ts dan src/three/faceAct.ts: orientasi tubuh/kepala, keyframe reaksi dan reach.
+src/story/shadows.ts, src/scene/ShadowActor.tsx: pose serta tangan pencuri; jangan tertutup Rexlox.
+src/story/coins.ts dan src/story/bucket.ts: lintasan koin, kantong dan ember; jangan teleport saat cut.
+src/scene/Props.tsx: Coin3D dan Bag2D; bentuk serta ukuran proyeksi layar.
+src/Film.tsx dan src/data/sfx_cues.json: kamera, lampu, musik dan cue audio.
+scripts/check-story.mjs dan scripts/check-tree.mjs: periksa apakah sudah menguji keterlihatan dari kamera; kontak numerik saja belum cukup.
+
+KAMERA DAN LAYOUT V2
+1. Buat layout lebih rapat untuk PORTRAIT. Jangan hanya menjauhkan kamera untuk memuat set yang terlalu melebar: karakter akan menjadi kecil. Tempatkan Rexlox foreground kiri/kanan dan bayangan yang aktif pada sisi berlawanan. Jangan taruh kepala Rexlox di depan pencuri atau lintasan koin.
+2. Saat dua bayangan hadir, susun wajah keduanya dan Rexlox sebagai segitiga vertikal. Kedua ujung kantong harus muat di dalam frame ketika tarik-menarik. Hitung kembali kontak/posisi prop setelah perubahan offset dan skala; jangan hanya mengubah gambar kamera.
+3. Gunakan tiga setup utama yang konsisten: medium 3/4 untuk pencurian + reaksi; insert properti bebas halangan; wide terkunci untuk hubungan lampu/bayangan. Variasi tambahan hanya bila informasi baru menuntutnya. Hindari framing punggung kepala jika tujuan shot adalah ekspresi atau benda di belakangnya.
+4. Hapus penerbangan SH05 pPalm -> pLamp -> pSw -> pEnd. Ganti dengan satu medium yang menunjukkan telapak dan switch/lampu secara spasial, plus paling banyak satu insert switch yang tertahan jika diperlukan. Tidak ada perjalanan kamera menembus kepala/dada/dinding.
+5. Hapus close-up delapan frame SH11c f1132–1140. Tahan satu framing payoff yang terbaca; cut berikutnya terjadi setelah penonton melihat hasilnya.
+6. Interpolasi kamera hanya antara dua posisi yang bebas geometri. Periksa lintasan, bukan endpoint saja. Jika path menembus set, gunakan cut yang disengaja dan tahan shot baru, bukan dolly melewati badan.
+7. Jadikan ukuran objek proyeksi layar sebagai kendala. Pada frame kritis, koin minimal sekitar 5% lebar layar, telapak yang berinteraksi minimal 10%, wajah reaksi minimal 22%; ini titik awal desain yang boleh disesuaikan setelah preview, bukan jaminan kualitas. Gunakan orientasi koin tiga-perempat sehingga bidang emas/lambangnya terlihat, jangan edge-on seperti titik kecil.
+8. Wajah, kontak, kantong dan koin berada di area aman; jangan letakkan gag penting di tepi kanan atau 18% bawah. Jangan memotong telapak pengambil pada saat perpindahan koin.
+
+AKSI DAN REAKSI WAJIB
+Pembuka: Rexlox mulai meraih, tangan bayangan menyimpang dan mengambil, koin mengikuti tangan ke kantong, Rexlox melihat telapak kosong lalu ke pencuri. Kelima informasi ini harus jelas sebelum maju. Jangan buru-buru close-up sebelum pencuri terlihat.
+Setiap gag memerlukan antisipasi, aksi, konsekuensi dan reaksi yang berbeda. Gunakan pose tubuh tegas, tumpuan kaki, bahu turun/terangkat, kepala menoleh dengan tujuan. Jangan mengganti acting dengan idle sinus atau gerak kamera.
+Pada reaksi, kamera harus melihat sisi muka yang memuat mata/alis/mulut; jangan memutar seluruh wajah menjauh lalu berharap ekspresi terlihat. Tatapan bergerak ke objek, kemudian kepala/bahu, lalu tangan beraksi. Mouth shape hanya ekspresi diam, tidak lip-sync.
+Jebakan ember: tunjukkan C05 diletakkan, ember menutup, tangan bayangan mengangkat bibir dan mengambil, lalu Rexlox membuka ember kosong. Framing pada f330 sekarang harus diganti karena dipenuhi lengan/ember.
+Koin terakhir: pegang di depan sisi tubuh yang terlihat, terpisah dari dada. Matikan lampu dalam komposisi yang tetap menampilkan dinding, siluet, kantong dan koin. Tahan sebelum/sesudah perubahan cahaya.
+Bayangan kedua: kedua wajah terlihat sepenuhnya; ada tatapan ke kantong yang sama sebelum tarik-menarik. Perbesar bentuk kantong agar terbaca sebagai kantong fleksibel dengan leher/jahitan, bukan piring/oval pipih.
+Payoff: ambil sudut samping tiga-perempat/lebih tinggi yang membuat kepala Rexlox tidak menutup jalur turun koin atau mulut ember. Kantong sobek, lintasan enam koin, kontak ember dan reaksi menang terlihat. Jangan render koin hanya sebagai kilau di atas kepala.
+Ending: jabat tangan harus terlihat pada ruang kosong di antara bayangan, tidak di belakang kepala Rexlox. Lalu gunakan medium yang masih memperlihatkan dua pencuri dan koin Rexlox ketika tangan merayap. Jangan mengakhiri hanya close-up Rexlox tersenyum.
+
+KONTINUITAS YANG TETAP
+Satu Rexlox, dua bayangan hanya ketika kedua lampu menyala, SATU kantong curian, enam koin C01..C06, satu ember. Saat semua lampu utama mati, kantong tersembunyi bersama bayangan tetapi isinya tetap ada. Bukan menggandakan uang. Revisi timing boleh dilakukan untuk keterbacaan, dengan seluruh controller koin/lampu/kantong, shot list dan cue audio diperbarui bersama. Tidak perlu memaksakan 44 detik jika aksi belum terbaca, tetapi jangan tambah filler.
+
+AUDIO V2
+Nonaktifkan cartoon_pluck_bed_44s.wav sebagai musik kontinu DEFAULT revisi. Jangan menaikkan gain musik untuk membuat adegan terasa hidup. Musik pada v1 adalah sketsa; jangan perlakukan sebagai score final.
+Versi revisi awal memakai room tone ringan jika aset berlisensinya tersedia, kontak koin/ember/switch, langkah hanya saat langkah terlihat, tiga tarikan, robekan dan kontak koin ke ember. Sisakan jeda pada tatapan/penemuan dan sebelum payoff. Maksimal aksen musik pendek untuk ide, menang, dan persekongkolan jika memang mendukung kejadian; bukan jingle sepanjang film.
+Cue harus mengikuti frame kontak BARU setelah restaging, bukan mempertahankan angka lama karena lolos JSON check. Tidak ada whoosh ketika hanya kamera bergerak. Coin ping tidak boleh mendahului perpindahan yang belum terlihat. Tidak ada bunyi manusia/dialog/narator/SRT.
+Gunakan aset yang ada dan sesuai; catat placeholder jika efek yang dibutuhkan belum tersedia. Jangan membuat atau menambah loop synthesizer generik baru untuk menutupi gerak yang belum selesai. Jangan mengunduh musik berhak cipta atau menghabiskan kredit layanan.
+
+VALIDASI NON-RENDER YANG BERMANFAAT
+Tambahkan pemeriksaan proyeksi kamera berbasis THREE.PerspectiveCamera pada frame kontak dan reaksi kritis. Project bounding box/anchor objek ke NDC: cek dalam viewport dan safe area, ukuran projected bounds, jarak kamera dari mesh, serta raycast jalur kamera ke target terhadap kepala/torso/dinding yang bukan target. Periksa sampel sebelum/sesudah cut dan sepanjang kamera bergerak. Jika pemeriksaan hanya anchor, laporkan bahwa itu belum menjamin seluruh objek terlihat.
+Pemeriksaan ini harus mengekspos kegagalan v1: f18 pencuri tertutup, f330 kontak tertutup lengan, f402 telapak tidak terbaca, f440 kamera di belakang set, f780 bayangan kanan terpotong, f960 kantong/ujung tangan terpotong, f1030 lintasan koin tertutup kepala, f1205 jabat tangan tertutup, f1290 tangan pencuri hilang dari framing.
+Lakukan juga typecheck, aset, timeline, kepemilikan koin dan cue audio; periksa isi script sebelum menjalankan. Jangan mengubah ambang agar shot salah otomatis lolos, jangan menghapus pemeriksaan lama, dan jangan mengklaim lulus matematis berarti animasi sudah enak ditonton.
+
+HASIL YANG DISERAHKAN
+Implementasikan revisi seluruh episode, laporkan perubahan layout/kamera/acting/audio pada file sebenarnya, sertakan projected-visibility report dan shot list terbaru. Siapkan perintah untuk PENGGUNA mengecek still f18,60,90,300,330,402,440,780,960,1030,1205,1290 dan preview pembuka sebelum render 4K penuh. Claude tidak mengeksekusinya.
+Pertahankan npm install, npx playwright install chromium, npm run validate, npm run still, npm run render:test dan npm run render sesuai arsitektur repo. Seluruh preview/render dikerjakan pengguna. Jangan menyatakan MP4 sudah diperbaiki jika yang selesai baru kode tanpa render.

@@ -45,14 +45,13 @@ for (const m of audio) {
 log(`${audio.length} WAV (musik + SFX) ada di public/ dan identik dengan paket (SHA-256)`);
 ok(!fs.existsSync(path.join(EP, 'public/audio/reference_sfx_music_only.wav')), 'reference_sfx_music_only.wav ada di public/ (tidak boleh diputar bersama stem)');
 
-/* 3. cues inside the film, each asset exists */
-const cues = json(path.join(EP, 'src/data/sfx_cues.json')).cues;
-for (const c of cues) {
-	ok(c.frame >= 0 && c.frame + c.duration_frames <= timing.duration_frames, `${c.cue_id} f${c.frame}+${c.duration_frames} di luar durasi`);
-	ok(fs.existsSync(path.join(EP, 'public', c.asset)), `${c.cue_id}: ${c.asset} tidak ada`);
-	ok(c.gain > 0 && c.gain <= 1, `${c.cue_id}: gain ${c.gain}`);
-}
-log(`${cues.length} cue SFX di dalam durasi, semua aset ada`);
+/* 3. audio V2: cues come from src/story/audio.ts (visible-contact frames); every referenced asset exists; no music bed */
+const audioSrc = fs.readFileSync(path.join(EP, 'src/story/audio.ts'), 'utf8');
+const names = [...audioSrc.matchAll(/'([a-z_]+)', 0\.\d+/g)].map((m) => m[1]);
+for (const n of new Set(names)) ok(fs.existsSync(path.join(EP, 'public/audio/sfx', `${n}.wav`)), `aset SFX ${n}.wav tidak ada`);
+const film = fs.readFileSync(path.join(EP, 'src/Film.tsx'), 'utf8');
+ok(!/cartoon_pluck_bed|audio\/music/.test(film), 'musik kontinu masih diputar di Film.tsx');
+log(`audio v2: ${new Set(names).size} jenis SFX dari paket dipakai, musik kontinu tidak diputar (frame & sebab dicek oleh check-story)`);
 
 /* 4. no narration / SRT / MP3 / TTS; the reference mix is never referenced */
 const pub = walk(path.join(EP, 'public'));

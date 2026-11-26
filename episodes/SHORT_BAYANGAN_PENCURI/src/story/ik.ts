@@ -119,3 +119,21 @@ export const gripOnBucket = (axis: V3, shoulder: V3, y: number, r: number, reach
 	}
 	return best;
 };
+
+/** A held coin sits beyond the fist along the arm (pinched at the fingertips), not inside the hand. */
+export const COIN_OUT = 0.24;
+export const heldCoinAt = (p: Pose3D, side: 'L' | 'R'): V3 => {
+	const sh = shoulderAt(p, side);
+	const g = gripAt(p, side);
+	const d = [g[0] - sh[0], g[1] - sh[1], g[2] - sh[2]];
+	const n = Math.hypot(d[0], d[1], d[2]) || 1;
+	return [g[0] + (d[0] / n) * COIN_OUT, g[1] + (d[1] / n) * COIN_OUT, g[2] + (d[2] / n) * COIN_OUT];
+};
+/** Where the grip must go so that the held coin lands exactly on `coin` (reach toward it, stop a coin-length short). */
+export const gripForCoin = (p: Pose3D, side: 'L' | 'R', coin: V3, short = 0): V3 => {
+	const sh = shoulderAt(p, side);
+	const d = [coin[0] - sh[0], coin[1] - sh[1], coin[2] - sh[2]];
+	const n = Math.hypot(d[0], d[1], d[2]) || 1;
+	const k = COIN_OUT + short;
+	return [coin[0] - (d[0] / n) * k, coin[1] - (d[1] / n) * k, coin[2] - (d[2] / n) * k];
+};

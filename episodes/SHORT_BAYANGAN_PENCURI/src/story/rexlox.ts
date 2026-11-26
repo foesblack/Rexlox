@@ -2,8 +2,8 @@ import { gait } from '../three/motion';
 import { NEUTRAL, type Pose3D } from '../three/Rig3D';
 import type { FaceAct } from '../three/faceAct';
 import { clamp, lerp, recordTrack, smooth, stepTrack, track, win, type V3 } from './ease';
-import { B, GRIP, aimArm, gripAt, gripOnBucket, pocketAt, shoulderAt, standToReach } from './ik';
-import { BUCKET_HOME, BUCKET_TRAP, KNEEL, POSE_S1, POSE_S3, POSE_S6, S1, S3, S4, S6, SIT, SWITCH_A_POS, S_CENTER, S_END, S_SIT, S_UNDER } from './geometry';
+import { B, GRIP, aimArm, gripAt, gripForCoin, gripOnBucket, heldCoinAt, pocketAt, shoulderAt, standToReach } from './ik';
+import { BUCKET_HOME, BUCKET_TRAP, DROP, KNEEL, POSE_S1, POSE_S3, POSE_S6, S1, S2, S3, S4, S6, SIT, SWITCH_A_POS, S_CENTER, S_END, S_SIT, UNDER_YAW } from './geometry';
 import { B_ROLL, lampB, switchBPos } from './lamps';
 import { C05_FLOOR, C_P1, C_STACK } from './stage';
 
@@ -26,8 +26,12 @@ type Move = { from: number; to: number; a: [number, number]; b: [number, number]
 
 /* ---------------- key positions ---------------- */
 const KNEEL_XZ = S4;
-/** SH10 pick-up spot (solved below from the trap). */
-const PICK_XZ: [number, number] = standToReach([C05_FLOOR[0] + 0.32 * 0.707, 0.27, C05_FLOOR[2] + 0.375 * 0.707], 'L', { yaw: -2.36, lean: 0.95, hipY: KNEEL.hipY, legLFwd: 1.1, legRFwd: -1.1 }, -2.36 + 0.45);
+/** SH10 pick-up: he comes from the right, faces the trap (−x, slightly to the wall), left hand on its camera-side wall. */
+const PICK_YAW = -Math.PI / 2 - 0.35;
+const PICK_GRIP: V3 = [C05_FLOOR[0] + 0.32 * Math.sin(0.6), 0.27, C05_FLOOR[2] + 0.32 * Math.cos(0.6)];
+const PICK_XZ: [number, number] = standToReach(PICK_GRIP, 'L', { yaw: PICK_YAW, lean: 0.95, hipY: KNEEL.hipY, legLFwd: 1.1, legRFwd: -1.1 }, PICK_YAW + 0.5);
+/** SH10–SH11: LEFT of the drop point, facing +x, the bucket (held in front of the chest) right under the bag. */
+const S_UNDER: [number, number] = [DROP[0] - 0.56, DROP[1]];
 /** Pushing lamp B: stand behind the pole along the roll direction. */
 const B0 = lampB(B_ROLL.from).base;
 const B1 = lampB(B_ROLL.to).base;
@@ -46,25 +50,28 @@ const SW_YAW = Math.PI / 2 + 0.5;
 const AT_SWITCH_B: [number, number] = standToReach(switchBPos(762), 'R', { yaw: SW_YAW }, SW_YAW - 0.35);
 
 export const MOVES: Move[] = [
-	// SH03 the race: anticipation 133–146, run 146–205 with a braking finish (footsteps 151/164/177/190, brake 205)
-	{ from: 146, to: 205, a: S1, b: S3, kind: 'run', acc: 0.12, dec: 0.2 },
+	// SH02: two steps toward the thief to test it
+	{ from: 88, to: 108, a: S1, b: S2, kind: 'walk' },
+	// SH03 the race: anticipation 133–146, run 146–205 with a braking finish
+	{ from: 146, to: 205, a: S2, b: S3, kind: 'run', acc: 0.12, dec: 0.2 },
 	// SH04 two steps to the kneeling spot by the wall, pulling C05 from the pocket on the way
-	{ from: 252, to: 263, a: S3, b: KNEEL_XZ, kind: 'walk' },
+	{ from: 248, to: 264, a: S3, b: KNEEL_XZ, kind: 'walk', acc: 0.25, dec: 0.4 },
 	// stand up and step beside the trap, then sit
 	{ from: 284, to: 296, a: KNEEL_XZ, b: S_SIT, kind: 'walk' },
 	// SH05 up from the floor and over to the work spot (eyes on the switch)
-	{ from: 436, to: 461, a: S_SIT, b: S6, kind: 'walk' },
+	{ from: 445, to: 463, a: S_SIT, b: S6, kind: 'walk' },
 	// SH08 to the parked lamp B, then rolling it to the far corner
-	{ from: 684, to: 712, a: S6, b: PUSH_A, kind: 'walk' },
+	{ from: 674, to: 712, a: S6, b: PUSH_A, kind: 'walk' },
 	{ from: B_ROLL.from, to: B_ROLL.to, a: PUSH_A, b: PUSH_B, kind: 'walk' },
 	{ from: 743, to: 752, a: PUSH_B, b: AT_SWITCH_B, kind: 'walk' },
 	// SH09 back to the centre front: the two silhouettes copy the walk for a moment
-	{ from: 772, to: 802, a: AT_SWITCH_B, b: S_CENTER, kind: 'walk' },
+	{ from: 772, to: 786, a: AT_SWITCH_B, b: [AT_SWITCH_B[0] + 0.1, S_CENTER[1] + 0.3], kind: 'walk' },
+	{ from: 786, to: 806, a: [AT_SWITCH_B[0] + 0.1, S_CENTER[1] + 0.3], b: S_CENTER, kind: 'walk' },
 	// SH10 to the bucket (inverted trap) and with it under the bag
-	{ from: 880, to: 905, a: S_CENTER, b: PICK_XZ, kind: 'walk' },
+	{ from: 872, to: 904, a: S_CENTER, b: PICK_XZ, kind: 'walk' },
 	{ from: 922, to: 950, a: PICK_XZ, b: S_UNDER, kind: 'walk' },
-	// SH11 two steps away from the wall with the coins (footsteps 1133 / 1145)
-	{ from: 1128, to: 1150, a: S_UNDER, b: S_END, kind: 'walk' },
+	// SH11 away from the wall with the coins, to the front (footsteps on the planted steps)
+	{ from: 1128, to: 1162, a: S_UNDER, b: S_END, kind: 'walk' },
 ];
 
 /** Normalised distance along a move with acceleration / deceleration phases (trapezoid speed). */
@@ -79,7 +86,7 @@ const travel = (u: number, acc = 0.25, dec = 0.25) => {
 	return vmax * (acc / 2 + (t - acc));
 };
 
-const posAt = (f: number): { x: number; z: number; move?: Move; dist: number; len: number } => {
+export const posAt = (f: number): { x: number; z: number; move?: Move; dist: number; len: number } => {
 	let last: [number, number] = S1;
 	for (const m of MOVES) {
 		if (f < m.from) break;
@@ -97,59 +104,66 @@ const posAt = (f: number): { x: number; z: number; move?: Move; dist: number; le
 const toward = (from: [number, number], to: [number, number]) => Math.atan2(to[0] - from[0], to[1] - from[1]);
 export const YAW: [number, number][] = [
 	[0, POSE_S1.yaw!],
-	[58, POSE_S1.yaw!],
-	// SH02: he turns round to the silhouette on the wall behind him (back to the OTS camera)
-	[92, 2.55],
-	[118, 2.55],
-	// SH03: turn toward the stack, run, brake
-	[130, -1.4],
-	[146, -1.5],
-	[200, POSE_S3.yaw!],
-	[214, POSE_S3.yaw!],
-	// looks back up at the bag on the wall
-	[226, 2.9],
-	[250, 2.9],
-	// SH04: toward the wall to kneel
+	// SH02: turns only part-way toward the thief (face stays three-quarter to the camera)
+	[70, POSE_S1.yaw!],
+	[86, 1.0],
+	[96, 0.7],
+	[110, 0.95],
+	[124, 1.0],
+	// SH03: turn toward the stack (left), run, brake facing the camera
+	[132, -0.9],
+	[146, -1.45],
+	[196, -1.4],
+	[206, POSE_S3.yaw!],
+	// looks back up at the bag (thief at the right): face to the camera, head up-right
+	[218, 0.35],
+	[250, 0.35],
+	// SH04: sideways (profile) to kneel, then sits three-quarter to the camera
 	[262, KNEEL.yaw!],
 	[282, KNEEL.yaw!],
-	[290, toward(KNEEL_XZ, S_SIT) - 0.3],
+	[290, toward(KNEEL_XZ, S_SIT)],
 	[298, SIT.yaw!],
 	[384, SIT.yaw!],
-	// SH05: up, looks at the wall, follows the beam to lamp A, the switch; walks to the work spot
-	[398, -0.3],
-	[420, 1.9],
-	[432, -0.7],
-	[440, toward(S_SIT, S6)],
-	[456, toward(S_SIT, S6)],
+	// SH05: up; looks at the thief (right), along the beam to lamp A (left-front), at the switch, walks to the work spot
+	[398, 0.3],
+	[418, 0.65],
+	[430, -0.55],
+	[440, -0.2],
+	[453, toward(S_SIT, S6)],
+	[458, toward(S_SIT, S6)],
 	[464, POSE_S6.yaw!],
-	// SH06–SH07 facing the camera at the work spot
+	// SH06–SH07 three-quarter to the camera at the work spot
 	[680, POSE_S6.yaw!],
 	// SH08: to lamp B, roll, lock
-	[690, toward(S6, PUSH_A)],
+	[680, toward(S6, PUSH_A)],
 	[710, toward(S6, PUSH_A)],
 	[716, ROLL_YAW],
 	[740, ROLL_YAW],
 	[748, SW_YAW],
 	[770, SW_YAW],
-	// SH09: walk back to the centre, then face the camera (innocent)
-	[778, toward(AT_SWITCH_B, S_CENTER)],
-	[798, toward(AT_SWITCH_B, S_CENTER)],
-	[808, 0.0],
-	[872, 0.0],
-	// SH10: to the bucket, then under the bag facing the wall
-	[884, toward(S_CENTER, PICK_XZ)],
-	[900, toward(S_CENTER, PICK_XZ)],
-	[906, -2.36],
-	[912, -2.36],
+	// SH09: walk to his spot in the wide, then face the camera (innocent)
+	[776, 0.05],
+	[784, 0.05],
+	[792, -1.45],
+	[802, -1.45],
+	[808, -0.15],
+	[872, -0.15],
+	// SH10: to the bucket, then to the drop point (profile to the camera)
+	[878, toward(S_CENTER, PICK_XZ)],
+	[898, toward(S_CENTER, PICK_XZ)],
+	[904, PICK_YAW],
+	[914, PICK_YAW],
 	[926, toward(PICK_XZ, S_UNDER)],
 	[944, toward(PICK_XZ, S_UNDER)],
-	[954, Math.PI],
-	[1056, Math.PI],
-	// SH11: turns round with the full bucket (proof), pours, walks off toward the camera
-	[1072, 0.15],
-	[1150, 0.15],
-	[1160, -0.1],
-	[1320, -0.1],
+	[954, UNDER_YAW],
+	[1058, UNDER_YAW],
+	// SH11: turns to the camera with the full bucket (proof), pours, walks to the front
+	[1072, -0.1],
+	[1126, -0.1],
+	[1132, toward(S_UNDER, S_END)],
+	[1156, toward(S_UNDER, S_END)],
+	[1166, 0.1],
+	[1320, 0.1],
 ];
 
 /* ---------------- posture / gesture / gaze keys ---------------- */
@@ -171,9 +185,9 @@ export const POSE: [number, P][] = [
 	// SH02: looks at the empty hand (held up in front of the face)
 	[56, { headYaw: 0.05, headPitch: 0.28, lean: 0.02, rootPitch: 0 }],
 	[70, { headYaw: 0.0, headPitch: 0.3 }],
-	// turns the head toward the wall (the body follows via YAW)
-	[80, { headYaw: -0.35, headPitch: -0.12 }],
-	[92, { headYaw: 0.0, headPitch: -0.22, armRFwd: 0.05, armROut: 0.12 }],
+	// turns the head toward the thief on the wall (right-back); the face stays toward the camera
+	[80, { headYaw: 0.15, headPitch: -0.12 }],
+	[92, { headYaw: 0.35, headPitch: -0.25, armRFwd: 0.05, armROut: 0.12 }],
 	// test: raises the right hand and wiggles it
 	[98, { armRFwd: 0.3, armROut: 1.9 }],
 	[104, { armROut: 2.2 }],
@@ -190,12 +204,12 @@ export const POSE: [number, P][] = [
 	[204, { lean: -0.22, rootPitch: -0.05, headPitch: 0.05 }],
 	[212, { lean: 0.08, rootPitch: 0, armLFwd: 0.2, armLOut: 0.15 }],
 	// annoyed: looks up at the bag, fists down
-	[226, { ...UPRIGHT, lean: -0.05, headPitch: -0.42, headYaw: 0, armLFwd: 0.1, armLOut: 0.05, armRFwd: 0.1, armROut: 0.05, tilt: 0 }],
-	[244, { headPitch: -0.38, tilt: 0.05 }],
+	[226, { ...UPRIGHT, lean: -0.05, headPitch: -0.42, headYaw: 0.45, armLFwd: 0.1, armLOut: 0.05, armRFwd: 0.1, armROut: 0.05, tilt: 0 }],
+	[244, { headPitch: -0.38, tilt: 0.05, headYaw: 0.4 }],
 	// SH04: pulls C05 from the pocket, kneels to the floor
 	[252, { headPitch: 0.0, lean: 0.02, tilt: 0 }],
 	[258, { headPitch: 0.35 }],
-	[263, { ...KNEEL, yaw: undefined }],
+	[266, { ...KNEEL, yaw: undefined }],
 	[278, { ...KNEEL, yaw: undefined, headPitch: 0.5 }],
 	[284, { ...UPRIGHT, lean: 0.05, headPitch: 0.2 }],
 	// sits beside the trap, arms crossed, smug
@@ -204,9 +218,9 @@ export const POSE: [number, P][] = [
 	[318, { headPitch: -0.15, headYaw: 0.05, lean: -0.12 }],
 	[350, { headPitch: -0.12, headYaw: 0.05 }],
 	// notices: glances at the bucket (on his right), reaches for it (REACH), lifts it
-	[358, { headYaw: -0.6, headPitch: 0.2, lean: -0.02, armLFwd: 0.3, armLOut: 0.12, armRFwd: 0.4, armROut: 0.1 }],
-	[372, { headYaw: -0.75, headPitch: 0.32, lean: 0.12, rootRoll: 0.05 }],
-	[384, { headYaw: -0.6, headPitch: 0.28, lean: 0.05, rootRoll: 0 }],
+	[358, { headYaw: 0.55, headPitch: 0.2, lean: -0.02, armLFwd: 0.3, armLOut: 0.12, armRFwd: 0.4, armROut: 0.1 }],
+	[372, { headYaw: 0.6, headPitch: 0.3, lean: 0.1, rootRoll: -0.05 }],
+	[384, { headYaw: 0.3, headPitch: 0.2, lean: 0.05, rootRoll: 0 }],
 	// SH05: gets up from the floor
 	[386, { ...SIT, yaw: undefined }],
 	[391, { lean: 0.35, hipY: KNEEL.hipY, legLFwd: 1.1, legRFwd: 1.1, legLOut: 0, legROut: 0 }],
@@ -214,9 +228,9 @@ export const POSE: [number, P][] = [
 	// coin in the palm (left), pocket pulled inside-out (right)
 	[414, { headPitch: 0.36, headYaw: 0.1 }],
 	// follows the silhouette back to lamp A, then the switch
-	[424, { headPitch: -0.25, headYaw: -0.2 }],
-	[432, { headPitch: -0.05, headYaw: 0.5 }],
-	[440, { headPitch: 0.15, headYaw: 0.1 }],
+	[424, { headPitch: -0.3, headYaw: 0.35 }],
+	[432, { headPitch: -0.1, headYaw: -0.3 }],
+	[440, { headPitch: 0.15, headYaw: 0.25 }],
 	[452, { headPitch: 0.05, headYaw: 0.25 }],
 	// SH06
 	[462, { headPitch: 0.1, headYaw: 0.35, lean: 0.03 }],
@@ -264,11 +278,14 @@ export const POSE: [number, P][] = [
 	[920, { lean: 0.04, ...UPRIGHT, headPitch: 0.05 }],
 	// under the bag, bucket up, waiting, eyes up
 	[954, { ...UPRIGHT, lean: -0.06, headPitch: -0.45 }],
-	[1000, { headPitch: -0.5 }],
-	[1014, { headPitch: -0.42 }],
-	[1056, { headPitch: -0.35, lean: -0.05 }],
+	[960, { headYaw: 0.45 }],
+	[996, { headPitch: -0.5, headYaw: 0.45, lean: -0.06 }],
+	[1008, { headPitch: -0.3, lean: -0.12 }], // leans back a little as the coins start to fall in front of him
+	[1046, { headPitch: 0.1, lean: -0.12, headYaw: 0.35 }],
+	[1058, { headPitch: 0.15, headYaw: 0.4, lean: -0.05 }],
+	[1066, { headYaw: 0 }],
 	// SH11: proud (bucket up), pours into the pocket, puts the bucket down
-	[1072, { headPitch: -0.2, lean: -0.08 }],
+	[1072, { headPitch: 0.15, lean: -0.08 }],
 	[1090, { headPitch: 0.25, lean: 0.06 }],
 	[1112, { ...UPRIGHT, headPitch: 0.3, lean: 0.1 }],
 	[1118, { lean: 0.75, ...KNEEL_LEGS, headPitch: 0.35 }],
@@ -299,14 +316,11 @@ const holdUp = (side: 'L' | 'R', fwd: number, up: number, across: number) => (f:
 };
 
 /** Bucket grip points that Rexlox needs (resolved in bucket.ts, constants here). */
-export const BUCKET_LIFT_GRIP: V3 = gripOnBucket(C05_FLOOR, shoulderAt({ ...NEUTRAL, ...SIT, x: S_SIT[0], z: S_SIT[1] }, 'R'), 0.27, 0.32);
+export const BUCKET_LIFT_GRIP: V3 = gripOnBucket(C05_FLOOR, shoulderAt({ ...NEUTRAL, ...SIT, x: S_SIT[0], z: S_SIT[1] }, 'L'), 0.27, 0.32);
 /** Lift of the trap 368–388: up 0.42 and back down onto the same spot. */
 export const LIFT = { from: 368, up: 375, hold: 381, down: 388 };
 export const liftGrip = (f: number): V3 => [BUCKET_LIFT_GRIP[0], BUCKET_LIFT_GRIP[1] + 0.42 * Math.min(smooth((f - LIFT.from) / (LIFT.up - LIFT.from)), 1 - smooth((f - LIFT.hold) / (LIFT.down - LIFT.hold))), BUCKET_LIFT_GRIP[2]];
-/** SH10: he faces the trap from the stage side; the left hand takes its side facing him. */
-const PICK_POSE: P = { yaw: -2.36, lean: 0.95, hipY: KNEEL.hipY, legLFwd: 1.1, legRFwd: -1.1 };
-export const BUCKET_PICK_GRIP: V3 = [C05_FLOOR[0] + 0.32 * 0.707, 0.27, C05_FLOOR[2] + 0.375 * 0.707];
-void PICK_POSE;
+export const BUCKET_PICK_GRIP: V3 = PICK_GRIP;
 
 /** Two-handed hold in front of the chest (body-local): mid point between the hands. */
 export const HOLD2 = { fwd: 0.55, side: 0.32 };
@@ -317,11 +331,11 @@ export const hold2Mid = (f: number): V3 => {
 	const mx = (L[0] + R[0]) / 2;
 	const mz = (L[2] + R[2]) / 2;
 	const shY = (L[1] + R[1]) / 2;
-	const raise = track([[1056, 0], [1066, 0], [1078, 0.6], [1090, 0.6], [1100, 0], [1112, -0.05]], f);
+	const raise = track([[1056, 0], [1066, 0], [1078, 0.18], [1090, 0.18], [1100, 0], [1112, -0.05]], f);
 	const dx = 0.732 - HOLD2.side; // shoulder pivot → grip, sideways
 	const lim = Math.sqrt(GRIP * GRIP - dx * dx - 0.004);
 	// 1112–1124: down to the floor (bucket base at y 0 → grip line at 0.31)
-	const want = lerp(-0.2 + raise, 0.27 - shY, smooth((f - 1112) / 12));
+	const want = lerp(-0.1 + raise, 0.27 - shY, smooth((f - 1112) / 12));
 	const dy = Math.max(-lim, Math.min(lim, want));
 	const dz = Math.sqrt(Math.max(0.004, GRIP * GRIP - dx * dx - dy * dy));
 	const mid: V3 = [mx + Math.sin(p.yaw) * dz, shY + dy, mz + Math.cos(p.yaw) * dz];
@@ -336,27 +350,28 @@ const hold2Hand = (side: 'L' | 'R') => (f: number): V3 => {
 
 export const REACH: Reach[] = [
 	// SH01: left hand already on its way to C01 at frame 0; arrives where the coin WAS (f22) and closes on air
-	{ id: 'C01-miss', from: -16, to: 56, side: 'L', target: () => C_P1, in: 38, out: 14 },
+	// (his hand is still 0.3 short when the thief takes the coin at 18; it closes on the empty easel at ~26)
+	{ id: 'C01-miss', from: -12, to: 56, side: 'L', target: (f) => gripForCoin(rexBody(f), 'L', C_P1, f < 22 ? 0.55 : 0.05), in: 38, out: 14 },
 	// SH02: the empty hand brought up in front of the eyes
-	{ id: 'look-hand', from: 44, to: 86, side: 'L', target: holdUp('L', 0.5, 0.18, 0.45), in: 12, out: 8 },
+	{ id: 'look-hand', from: 44, to: 86, side: 'L', target: holdUp('L', 0.55, -0.2, -0.05), in: 12, out: 8 },
 	// SH03: right hand reaches the stack top at the brake — the stack has just gone (grabs air)
-	{ id: 'stack-miss', from: 194, to: 222, side: 'R', target: () => C_STACK[2], in: 8, out: 10 },
+	{ id: 'stack-miss', from: 194, to: 222, side: 'R', target: (f) => gripForCoin(rexBody(f), 'R', C_STACK[2]), in: 8, out: 10 },
 	// SH04: C05 out of the pocket (right), down on the floor (contact 268)
-	{ id: 'pocket-C05', from: 248, to: 261, side: 'R', target: pocketR, in: 5, out: 6, contact: 254 },
-	{ id: 'place-C05', from: 254, to: 271, side: 'R', target: () => C05_FLOOR, in: 14, out: 3, contact: 268 },
+	{ id: 'pocket-C05', from: 255, to: 267, side: 'R', target: pocketR, in: 5, out: 6, contact: 260 },
+	{ id: 'place-C05', from: 261, to: 273, side: 'R', target: (f) => gripForCoin(rexBody(f), 'R', C05_FLOOR), in: 9, out: 3, contact: 270 },
 	// left hand takes the bucket at home (270) and slams it over C05 (278)
-	{ id: 'bucket-home', from: 268, to: 278, side: 'R', target: () => BUCKET_HOME.grip, in: 4, out: 6, contact: 272 },
-	{ id: 'bucket-trap', from: 272, to: 286, side: 'R', target: () => BUCKET_TRAP.grip, in: 6, out: 6, contact: 278 },
+	{ id: 'bucket-home', from: 270, to: 279, side: 'R', target: () => BUCKET_HOME.grip, in: 4, out: 5, contact: 274 },
+	{ id: 'bucket-trap', from: 274, to: 286, side: 'R', target: () => BUCKET_TRAP.grip, in: 4, out: 6, contact: 278 },
 	// lifts the trap while sitting (366–372), looks in, puts it back (388)
-	{ id: 'bucket-lift', from: 362, to: 394, side: 'R', target: (f) => liftGrip(f), in: 6, out: 6, contact: 368 },
+	{ id: 'bucket-lift', from: 362, to: 394, side: 'L', target: (f) => liftGrip(f), in: 6, out: 6, contact: 368 },
 	// SH05: C06 out of the pocket with the LEFT hand, shown in the palm; right hand pulls the pocket lining out
 	{ id: 'pocket-C06', from: 396, to: 412, side: 'L', target: pocketL, in: 5, out: 6, contact: 402 },
-	{ id: 'palm-C06', from: 406, to: 470, side: 'L', target: holdUp('L', 0.5, -0.05, 0.4), in: 8, out: 6 },
+	{ id: 'palm-C06', from: 406, to: 470, side: 'L', target: holdUp('L', 0.55, -0.1, -0.2), in: 8, out: 6 },
 	{ id: 'lining', from: 408, to: 434, side: 'R', target: pocketR, in: 5, out: 8, contact: 414 },
 	// SH06: C06 on pedestal 1 (left, 471), switch A OFF (right, 474), C06 back (left, 519)
-	{ id: 'put-C06', from: 464, to: 482, side: 'L', target: () => C_P1, in: 7, out: 8, contact: 471 },
+	{ id: 'put-C06', from: 464, to: 482, side: 'L', target: (f) => gripForCoin(rexBody(f), 'L', C_P1), in: 7, out: 8, contact: 471 },
 	{ id: 'switch-off', from: 466, to: 486, side: 'R', target: () => SWITCH_A_POS, in: 7, out: 9, contact: 474 },
-	{ id: 'take-C06', from: 510, to: 528, side: 'L', target: () => C_P1, in: 8, out: 8, contact: 519 },
+	{ id: 'take-C06', from: 510, to: 528, side: 'L', target: (f) => gripForCoin(rexBody(f), 'L', C_P1), in: 8, out: 8, contact: 519 },
 	{ id: 'admire-C06', from: 524, to: 616, side: 'L', target: holdUp('L', 0.5, -0.1, -0.3), in: 10, out: 14 },
 	// SH07: switch A ON (right, 567)
 	{ id: 'switch-on', from: 558, to: 578, side: 'R', target: () => SWITCH_A_POS, in: 8, out: 10, contact: 567 },
@@ -370,7 +385,7 @@ export const REACH: Reach[] = [
 	{ id: 'bucket-hold-R', from: 942, to: 1127, side: 'R', target: hold2Hand('R'), in: 10, out: 3 },
 	// SH12: C06 out of the pocket (right) and held up to admire
 	{ id: 'pocket-C06b', from: 1226, to: 1244, side: 'R', target: pocketR, in: 6, out: 6, contact: 1236 },
-	{ id: 'admire-end', from: 1240, to: 1400, side: 'R', target: holdUp('R', 0.66, 0.02, 0.3), in: 12, out: 1 },
+	{ id: 'admire-end', from: 1240, to: 1400, side: 'R', target: holdUp('R', 0.62, -0.32, 0.45), in: 12, out: 1 },
 ];
 
 /** Push handle of lamp B's wheeled cart (a bar behind the pole, as wide as his shoulders). */
@@ -514,7 +529,8 @@ export const rexBody = (f: number): Pose3D => {
 		const w = Math.min(1, (f - m.from) / 6, (m.to - f) / 6);
 		const k = smooth(w);
 		for (const [key, val] of Object.entries(g) as [keyof Pose3D, number][]) {
-			if (key === 'hipY' || key.startsWith('leg')) (p[key] as number) = val; // legs always follow the stride (locked feet)
+			// legs follow the stride (locked feet); in the last 6 frames they ease into the keyed pose (a kneel / crouch at the arrival) so nothing pops
+			if (key === 'hipY' || key.startsWith('leg')) (p[key] as number) = lerp(p[key] as number, val, smooth(Math.min(1, (m.to - f) / 6)));
 			else (p[key] as number) = lerp(p[key] as number, val, k);
 		}
 	}
@@ -558,6 +574,8 @@ export const rexPose = (f: number): Pose3D => {
 };
 
 export const rexGrip = (f: number, side: 'L' | 'R') => gripAt(rexPose(f), side);
+/** A coin held in that hand (beyond the fist). */
+export const rexCoin = (f: number, side: 'L' | 'R') => heldCoinAt(rexPose(f), side);
 
 export type RexFace = { act: FaceAct; prevAct: FaceAct; t: number; lookX: number; lookY: number; blink: number };
 export const rexFaceKeys = FACE;
@@ -570,3 +588,28 @@ export const rexBlink = (f: number) => {
 	return 0;
 };
 export const rexFaceAt = (f: number) => stepTrack(FACE, f);
+
+/**
+ * Frames where a foot is planted during a walk / run (a new stance step of the
+ * gait starts): footsteps are heard only here, i.e. only when a step is seen.
+ */
+export const footPlants = (): number[] => {
+	const out: number[] = [];
+	for (const m of MOVES) {
+		const len = Math.hypot(m.b[0] - m.a[0], m.b[1] - m.a[1]);
+		const kind = m.kind === 'run' ? 'run' : 'walk';
+		const natural = kind === 'run' ? 2 * B.legVis * Math.sin(0.6) : 2 * B.legVis * Math.sin(0.42);
+		const steps = Math.max(1, Math.round(len / natural));
+		const half = len / steps;
+		let prev = 0;
+		for (let f = m.from + 1; f <= m.to; f++) {
+			const d = posAt(Math.min(f, m.to - 0.001)).dist;
+			const i = Math.floor((d + half / 2) / half);
+			if (i > prev) {
+				out.push(f);
+				prev = i;
+			}
+		}
+	}
+	return out;
+};

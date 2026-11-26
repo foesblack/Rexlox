@@ -3,7 +3,7 @@ import { useThree } from '@react-three/fiber';
 import { useLayoutEffect, useMemo } from 'react';
 import { AbsoluteFill, Html5Audio, Sequence, staticFile, useCurrentFrame } from 'remotion';
 import * as THREE from 'three';
-import cues from './data/sfx_cues.json';
+import { CUES } from './story/audio';
 import { REXLOX, staticFace, withBlink } from './master';
 import { Bag2D, Bucket3D, CartLamp, Coin3D, PocketLining, Pedestals, StudioSet, SwitchPost, TripodLamp } from './scene/Props';
 import { ShadowActor } from './scene/ShadowActor';
@@ -20,14 +20,14 @@ import { lampA, lampB, lampLevel, lampTarget, switchState, SWITCH_B_LOCAL } from
 import { CART_YAW, HANDLE, rexBlink, rexFaceKeys, rexLook, rexPose } from './story/rexlox';
 import { shadowAt } from './story/shadows';
 import { LAMP_H } from './story/stage';
-import { DURATION, H, W } from './timeline';
+import { H, W } from './timeline';
 
 /**
  * REXLOX SHORT — "Bayanganku Mencuri Semua Robuxku!" (silent visual comedy).
  * 2160×3840 (vertical 4K), 30 fps, 1320 frames. One Three.js scene evaluated
  * per frame from src/story (pure functions of the frame). No dialogue, no
- * narration, no captions, no text on screen. Audio = the package's music bed
- * + individual SFX cues (the package's reference mix is NOT played).
+ * narration, no captions, no text on screen. Audio = individual SFX at the
+ * frames the action happens (V2: no music bed; the reference mix is NOT played).
  */
 
 const CameraRig = ({ pos, look, fov }: { pos: V3; look: V3; fov: number }) => {
@@ -126,8 +126,6 @@ const Scene = () => {
 	);
 };
 
-type Cue = { cue_id: string; frame: number; asset: string; gain: number; duration_frames: number };
-
 export const Film = () => (
 	<AbsoluteFill style={{ backgroundColor: '#1B2030' }}>
 		<ThreeCanvas width={W} height={H} shadows="soft" gl={{ antialias: true, preserveDrawingBuffer: true }} camera={{ fov: 50, position: [0, 2, 8] }}>
@@ -135,13 +133,9 @@ export const Film = () => (
 		</ThreeCanvas>
 		{/* soft vignette only; no text, no logo, no captions */}
 		<AbsoluteFill style={{ pointerEvents: 'none', background: 'radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 60%, rgba(10,12,22,0.32) 100%)' }} />
-		{/* music bed (instrumental, the package's own) */}
-		<Sequence from={0} durationInFrames={DURATION} layout="none" name="music">
-			<Html5Audio src={staticFile('audio/music/cartoon_pluck_bed_44s.wav')} volume={(fr) => Math.min(1, (fr + 1) / 8, (DURATION - fr) / 12) * 0.9} />
-		</Sequence>
-		{/* SFX at their contact frames (sfx_cues.json) */}
-		{(cues.cues as Cue[]).map((c) => (
-			<Sequence key={c.cue_id} from={c.frame} durationInFrames={Math.max(c.duration_frames + 12, 20)} layout="none" name={`${c.cue_id} ${c.asset}`}>
+		{/* AUDIO V2: no continuous music — only SFX caused by what the camera shows, at their contact frames (src/story/audio.ts) */}
+		{CUES.map((c) => (
+			<Sequence key={c.id} from={c.frame} durationInFrames={30} layout="none" name={`${c.id} ${c.why}`}>
 				<Html5Audio src={staticFile(c.asset)} volume={c.gain} />
 			</Sequence>
 		))}

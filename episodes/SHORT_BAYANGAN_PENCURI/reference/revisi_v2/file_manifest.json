@@ -1,0 +1,82 @@
+[
+  {
+    "file": "AUDIT.txt",
+    "bytes": 5667,
+    "sha256": "eeab85a3e233ae4e708feed722fec4fabb0e39ae97a10ac8febfea7e69d82c51"
+  },
+  {
+    "file": "audit_evidence.json",
+    "bytes": 1144,
+    "sha256": "ffc3f1d97fb42085e86da4b7e6f87cdc97b4a778c65686734df7527aba10727a"
+  },
+  {
+    "file": "BUKTI_FRAME.jpg",
+    "bytes": 379072,
+    "sha256": "a3ae2c48266c3f887c80a32fde6b5b4c32697f047f27d45e1ac70190a78d9ada"
+  },
+  {
+    "file": "frame_0018.jpg",
+    "bytes": 20974,
+    "sha256": "dc0b85d97297d7645442587aec02758a8b4d8d41de59a7b199816c4f0ba84aa5"
+  },
+  {
+    "file": "frame_0060.jpg",
+    "bytes": 20020,
+    "sha256": "985ed835e4c5c197653591e22fd2527c4b6a6bd3055d7b3d90732eed617c1eb7"
+  },
+  {
+    "file": "frame_0090.jpg",
+    "bytes": 11876,
+    "sha256": "f60061e3e2975fcd8771c731d5472d0e3502196a7d24bf7dc3a38289f29b1a57"
+  },
+  {
+    "file": "frame_0300.jpg",
+    "bytes": 18745,
+    "sha256": "0971e15106f2d79c39edfa0793b20bc31dc965cae74a35615a2b97d5d51bf043"
+  },
+  {
+    "file": "frame_0330.jpg",
+    "bytes": 9173,
+    "sha256": "8dcc4582ca32994eaac1c2c7dd90eef8eff743b59d4b19d6c2d8c487b7f018c9"
+  },
+  {
+    "file": "frame_0402.jpg",
+    "bytes": 18173,
+    "sha256": "0e11e3ef6432ead53b918dd9fca312a0d09ce35ff048f433ad1b0a3e7c7b28e6"
+  },
+  {
+    "file": "frame_0440.jpg",
+    "bytes": 6941,
+    "sha256": "f6e01031ea9c88491a18d89a0b589c507e90d8ddee07c7c9966644283c0d0b0e"
+  },
+  {
+    "file": "frame_0780.jpg",
+    "bytes": 18109,
+    "sha256": "fa0d088dc546735b01305a7f15b37443d85bc863e0c022830117cfdf8bb93d6f"
+  },
+  {
+    "file": "frame_0960.jpg",
+    "bytes": 19742,
+    "sha256": "b391303ec896bca485f424ee032374bec4e7db409b8c85d506fd367440d54a9c"
+  },
+  {
+    "file": "frame_1030.jpg",
+    "bytes": 13461,
+    "sha256": "9aea1baf3f62ad02a7b784edbdc29c192016fdf94693ac2b46bc026808383afa"
+  },
+  {
+    "file": "frame_1205.jpg",
+    "bytes": 20810,
+    "sha256": "0c9d9d8999774cbeb7c30d62a888b4a07559192f016364b55a4f7415a783dd02"
+  },
+  {
+    "file": "frame_1290.jpg",
+    "bytes": 26868,
+    "sha256": "1451dc3de6c0a0ff499ac5ceaf6265c964a4b7cf556848ea4f54081391260b3b"
+  },
+  {
+    "file": "PROMPT_REVISI_CLAUDE.txt",
+    "bytes": 10399,
+    "sha256": "a6a7b89bad5dc19cb47bb7f21526f82db8274562ff224c0b74b8f3e344a93311"
+  }
+]

@@ -1,7 +1,7 @@
 /**
  * Review stills (4K PNG) for the OWNER — never run by Claude:
- *   npm run still -- 18 90 335 519 785 1002 1055 1210 1310
- * Without arguments: those nine review frames (PROMPT_CLAUDE.txt). → out/stills/BAYANGAN_f00018.png
+ *   npm run still -- 18 60 90 300 330 402 440 780 960 1030 1205 1290
+ * Without arguments: the twelve audit frames of the V2 revision. → out/stills/BAYANGAN_f00018.png
  */
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
@@ -13,7 +13,7 @@ const timing = JSON.parse(fs.readFileSync(path.join(EP, 'src/data/timing.json'),
 const COMPOSITION = 'REXLOX-SHORT-BAYANGAN-PENCURI';
 const total = timing.duration_frames;
 let frames = process.argv.slice(2).filter(Boolean);
-if (frames.length === 0) frames = ['18', '90', '335', '519', '785', '1002', '1055', '1210', '1310'];
+if (frames.length === 0) frames = ['18', '60', '90', '300', '330', '402', '440', '780', '960', '1030', '1205', '1290'];
 const valid = frames.map(Number).filter((n) => Number.isInteger(n) && n >= 0 && n < total);
 for (const a of frames) if (!valid.includes(Number(a))) console.warn(`[still] "${a}" bukan frame 0–${total - 1} — dilewati.`);
 if (!valid.length) process.exit(1);

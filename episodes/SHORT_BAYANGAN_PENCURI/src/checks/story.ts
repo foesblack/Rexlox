@@ -11,6 +11,8 @@ import { REACH, rexPose } from '../story/rexlox';
 import { SHADOW_REACHES, shadowAt, shadowHand } from '../story/shadows';
 import { BUCKET, WALL_Z } from '../story/stage';
 import { DURATION, FPS, H, W } from '../timeline';
+import { CUES } from '../story/audio';
+import { footPlants } from '../story/rexlox';
 import timing from '../data/timing.json';
 import continuity from '../data/continuity_events.json';
 
@@ -145,7 +147,8 @@ export const runStoryChecks = (): Report => {
 					const v = new THREE.Vector3(p[0], p[1], p[2]);
 					for (const part of parts) {
 						// the thief's fingers may meet Rexlox's own hand at the target (taking a coin from it)
-						const nearTarget = dist3(p, r.target) < 0.45 && part.name.startsWith('arm');
+						// (taking a coin from his hand: the thief's fingers may touch his fist / forearm right at the coin)
+						const nearTarget = dist3(p, r.target) < 0.6 && part.name.startsWith('arm');
 						if (pointOBB(v, part) < 0.06 && !nearTarget) {
 							armHits++;
 							if (armHits <= 8) errors.push(`lengan bayangan ${id} menembus ${part.name} Rexlox di f${f} (titik ${i}/12)`);
@@ -230,7 +233,7 @@ export const runStoryChecks = (): Report => {
 		{ f: 196, what: 'tangan karet di tumpukan', p: (f) => shadowHand('A', 'R', f) },
 		{ f: 200, what: 'wajah Rexlox (rem)', p: headOf },
 		{ f: 268, what: 'C05 di lantai', p: () => coinAt('C05', 268).pos },
-		{ f: 316, what: 'jari di bibir ember', p: (f) => shadowHand('A', 'L', f) },
+		{ f: 316, what: 'jari di bibir ember', p: (f) => shadowHand('A', 'R', f) },
 		{ f: 331, what: 'C05 diambil', p: (f) => coinAt('C05', f).pos },
 		{ f: 376, what: 'wajah Rexlox (ember kosong)', p: headOf },
 		{ f: 412, what: 'C06 di telapak', p: (f) => coinAt('C06', f).pos },
@@ -266,7 +269,20 @@ export const runStoryChecks = (): Report => {
 	}
 	lines.push(`framing: ${probes.length - outside}/${probes.length} subjek kunci di area aman Shorts`);
 
-	/* 10. determinism */
+	/* 10. audio V2: every cue inside the film, at a visible cause */
+	const plants = new Set(footPlants());
+	for (const c of CUES) {
+		ok(c.frame >= 0 && c.frame + 15 <= DURATION, `cue ${c.id} f${c.frame} di luar durasi`);
+		if (c.asset.endsWith('footstep.wav')) ok(plants.has(c.frame), `langkah ${c.id} f${c.frame} tanpa telapak menapak`);
+		if (c.asset.endsWith('coin_ping.wav')) {
+			const moved = COIN_IDS.some((id) => COIN_SEGS[id].some((s) => s.from === c.frame && ['bag', 'bucket', 'pocket'].includes(s.kind)));
+			ok(moved, `coin ping ${c.id} f${c.frame} tidak pada frame koin masuk kantong/ember/saku`);
+		}
+	}
+	ok(!CUES.some((c) => /music|reference/.test(c.asset)), 'musik/referensi masih diputar');
+	lines.push(`audio v2: ${CUES.length} cue SFX (tanpa musik), langkah = ${[...plants].length} telapak menapak, coin ping hanya saat koin masuk kantong/ember/saku`);
+
+	/* 11. determinism */
 	const snap = (f: number) => JSON.stringify([rexPose(f), shadowAt('A', f), shadowAt('B', f), COIN_IDS.map((id) => coinAt(id, f).pos), bagAt(f).cx, cameraAt(f).pos]);
 	const a = [0, 333, 777, 1111, 1319].map(snap).join();
 	const b = [0, 333, 777, 1111, 1319].map(snap).join();

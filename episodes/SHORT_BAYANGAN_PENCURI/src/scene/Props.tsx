@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { mat, rbox } from '../three/Rig3D';
 import type { V3 } from '../story/ease';
 import type { BagFrame, CoinFrame } from '../story/coins';
-import { BUCKET, COIN_R, COIN_T, LAMP_H, P1, P2, SIL_Z, WALL_H, WALL_W, WALL_Z } from '../story/stage';
+import { BUCKET, COIN_R, COIN_T, COIN_TILT, LAMP_H, P1, P2, SIL_Z, WALL_H, WALL_W, WALL_Z } from '../story/stage';
 
 /**
  * Real 3D props (volume, contact shadows) and the set. Everything is driven
@@ -85,10 +85,25 @@ const Pedestal = ({ x, z, top }: { x: number; z: number; top: number }) => (
 		</mesh>
 	</group>
 );
+/** A small easel (P1) / slotted tray (P2) the coins lean on, so their faces turn to the camera. */
+const Easel = ({ x, z, top, w }: { x: number; z: number; top: number; w: number }) => (
+	<group position={[x, top, z]}>
+		<mesh castShadow receiveShadow position={[0, 0.03, 0.02]}>
+			<boxGeometry args={[w, 0.06, 0.16]} />
+			<meshStandardMaterial color="#4A3F6B" roughness={0.6} />
+		</mesh>
+		<mesh castShadow position={[0, 0.2, -0.12]} rotation={[-(Math.PI / 2 - COIN_TILT), 0, 0]}>
+			<boxGeometry args={[w, 0.36, 0.04]} />
+			<meshStandardMaterial color="#4A3F6B" roughness={0.6} />
+		</mesh>
+	</group>
+);
 export const Pedestals = () => (
 	<>
 		<Pedestal x={P1.x} z={P1.z} top={P1.top} />
 		<Pedestal x={P2.x} z={P2.z} top={P2.top} />
+		<Easel x={P1.x} z={P1.z} top={P1.top} w={0.42} />
+		<Easel x={P2.x} z={P2.z - 0.02} top={P2.top} w={0.66} />
 	</>
 );
 
@@ -268,76 +283,85 @@ export const SwitchPost = ({ top, on, cableTo }: { top: V3; on: number; cableTo:
 };
 
 /* ---------------- THE bag (flat on the wall, outlined so it reads against the thieves) ---------------- */
+/** Pouch outline: a gathered neck at the top, round soft belly; torn = split along the bottom seam. */
 const pouch = (w: number, h: number, half: -1 | 0 | 1, gap: number) => {
 	const s = new THREE.Shape();
-	const neck = w * 0.22;
-	const xL = half === 1 ? gap / 2 : -w / 2;
-	const xR = half === -1 ? -gap / 2 : w / 2;
+	const neck = w * 0.16;
 	const top = h / 2;
 	const bot = -h / 2;
+	const shoulderY = top - h * 0.22;
 	if (half === 0) {
 		s.moveTo(-neck, top);
-		s.quadraticCurveTo(-w * 0.62, top * 0.2, -w / 2, bot * 0.35);
-		s.quadraticCurveTo(-w * 0.45, bot, 0, bot);
-		s.quadraticCurveTo(w * 0.45, bot, w / 2, bot * 0.35);
-		s.quadraticCurveTo(w * 0.62, top * 0.2, neck, top);
+		s.lineTo(-neck * 0.8, shoulderY);
+		s.bezierCurveTo(-w * 0.62, shoulderY - h * 0.05, -w * 0.58, bot + h * 0.05, 0, bot);
+		s.bezierCurveTo(w * 0.58, bot + h * 0.05, w * 0.62, shoulderY - h * 0.05, neck * 0.8, shoulderY);
+		s.lineTo(neck, top);
 		s.lineTo(-neck, top);
 		return s;
 	}
-	// torn halves: open at the bottom seam
-	if (half === -1) {
-		s.moveTo(-neck, top);
-		s.quadraticCurveTo(-w * 0.62, top * 0.2, xL, bot * 0.35);
-		s.quadraticCurveTo(-w * 0.42, bot * 0.95, xR, bot * 0.7);
-		s.lineTo(-gap / 2 + 0.02, top * 0.6);
-		s.lineTo(-neck * 0.2, top);
-	} else {
-		s.moveTo(neck * 0.2, top);
-		s.lineTo(gap / 2 - 0.02, top * 0.6);
-		s.lineTo(xL, bot * 0.7);
-		s.quadraticCurveTo(w * 0.42, bot * 0.95, xR, bot * 0.35);
-		s.quadraticCurveTo(w * 0.62, top * 0.2, neck, top);
-	}
+	const sg = half;
+	s.moveTo(sg * neck * 0.15, top);
+	s.lineTo(sg * neck, top);
+	s.lineTo(sg * neck * 0.8, shoulderY);
+	s.bezierCurveTo(sg * w * 0.62, shoulderY - h * 0.05, sg * w * 0.58, bot + h * 0.12, sg * (gap / 2 + w * 0.12), bot + h * 0.08);
+	s.lineTo(sg * (gap / 2), bot + h * 0.3);
+	s.lineTo(sg * (gap / 2 * 0.6), shoulderY - h * 0.1);
 	s.closePath();
 	return s;
 };
+const BAG_INK = '#232A46';
+const BAG_EDGE = '#B8CBFA';
 export const Bag2D = ({ b }: { b: BagFrame }) => {
 	if (b.vis <= 0.02) return null;
 	const w = b.w;
 	const h = b.h;
 	const torn = b.torn > 0.02;
-	const gap = 0.05 + 0.35 * b.torn;
+	const gap = 0.06 + 0.4 * b.torn;
 	const shapes = torn ? [pouch(w, h, -1, gap), pouch(w, h, 1, gap)] : [pouch(w, h, 0, 0)];
-	const geo = new THREE.ShapeGeometry(shapes, 10);
-	const outline = new THREE.ShapeGeometry(shapes, 10);
+	const geo = new THREE.ShapeGeometry(shapes, 12);
 	const glints = Math.min(6, b.count);
+	const m = (color: string, o = 1) => <meshBasicMaterial color={color} transparent opacity={b.vis * o} depthWrite={false} toneMapped={false} />;
 	return (
 		<group position={[b.cx, b.cy, SIL_Z + 0.04]} rotation={[0, 0, b.tilt]}>
-			<mesh geometry={outline} scale={[1.08, 1.07, 1]} position={[0, 0, -0.002]} renderOrder={6}>
-				<meshBasicMaterial color="#AFC2F2" transparent opacity={b.vis} depthWrite={false} toneMapped={false} />
+			{/* light outline so the bag reads on the dark thieves */}
+			<mesh geometry={geo} scale={[1.1, 1.08, 1]} position={[0, -0.01, -0.002]} renderOrder={6}>
+				{m(BAG_EDGE)}
 			</mesh>
 			<mesh geometry={geo} renderOrder={7}>
-				<meshBasicMaterial color="#232A46" transparent opacity={b.vis} depthWrite={false} toneMapped={false} />
+				{m(BAG_INK)}
 			</mesh>
-			{/* drawstring */}
-			<mesh position={[0, h / 2 - 0.05, 0.003]} renderOrder={8}>
-				<planeGeometry args={[w * 0.5, 0.05]} />
-				<meshBasicMaterial color="#AFC2F2" transparent opacity={b.vis} depthWrite={false} toneMapped={false} />
+			{/* gathered neck: the drawstring knot and two loops */}
+			<mesh position={[0, h / 2 - h * 0.2, 0.003]} renderOrder={8}>
+				<planeGeometry args={[w * 0.42, 0.06]} />
+				{m(BAG_EDGE)}
 			</mesh>
-			{/* the seam: stitches pull apart before it opens */}
+			{[-1, 1].map((sd) => (
+				<mesh key={sd} position={[sd * w * 0.12, h / 2 - h * 0.08, 0.003]} rotation={[0, 0, sd * 0.5]} renderOrder={8}>
+					<torusGeometry args={[0.07, 0.016, 6, 16]} />
+					{m(BAG_EDGE)}
+				</mesh>
+			))}
+			{/* fabric folds */}
+			{[-0.28, 0.28].map((x) => (
+				<mesh key={`f${x}`} position={[x * w, -h * 0.05, 0.003]} rotation={[0, 0, x * 0.6]} renderOrder={8}>
+					<planeGeometry args={[0.025, h * 0.45]} />
+					{m(BAG_EDGE, 0.35)}
+				</mesh>
+			))}
+			{/* the seam up the middle: stitches pull apart as the bag stretches, then it opens */}
 			{!torn
-				? Array.from({ length: 5 }, (_, i) => (
-						<mesh key={i} position={[0, -h / 2 + 0.08 + i * (0.09 + 0.05 * b.stretch), 0.003]} renderOrder={8}>
-							<planeGeometry args={[0.07 + 0.08 * b.stretch, 0.025]} />
-							<meshBasicMaterial color="#AFC2F2" transparent opacity={b.vis * (1 - 0.4 * b.stretch)} depthWrite={false} toneMapped={false} />
+				? Array.from({ length: 6 }, (_, i) => (
+						<mesh key={i} position={[0, -h / 2 + 0.1 + i * (h * 0.09 + 0.06 * b.stretch), 0.003]} renderOrder={8}>
+							<planeGeometry args={[0.11 + 0.12 * b.stretch, 0.03]} />
+							{m(BAG_EDGE, 1 - 0.3 * b.stretch)}
 						</mesh>
 					))
 				: null}
-			{/* coins peeking out of the mouth: one glint per coin inside */}
+			{/* coins peeking out of the neck: one glint per coin inside */}
 			{Array.from({ length: glints }, (_, i) => (
-				<mesh key={`g${i}`} position={[(i - (glints - 1) / 2) * 0.12, h / 2 - 0.02 + (i % 2) * 0.03, 0.004]} renderOrder={9}>
-					<circleGeometry args={[0.065, 18]} />
-					<meshBasicMaterial color="#F6C443" transparent opacity={b.vis} depthWrite={false} toneMapped={false} />
+				<mesh key={`g${i}`} position={[(i - (glints - 1) / 2) * 0.1, h / 2 - h * 0.14 + (i % 2) * 0.04, 0.004]} renderOrder={9}>
+					<circleGeometry args={[0.07, 18]} />
+					{m('#F6C443')}
 				</mesh>
 			))}
 		</group>

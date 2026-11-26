@@ -6,14 +6,15 @@
   "scripts": {
     "dev": "remotion studio src/index.ts",
     "browser": "remotion browser ensure",
-    "validate": "node scripts/validate.mjs && node scripts/shotlist.mjs --check && node scripts/check-story.mjs && node scripts/check-tree.mjs && tsc --noEmit",
+    "validate": "node scripts/validate.mjs && node scripts/shotlist.mjs --check && node scripts/check-story.mjs && node scripts/check-visibility.mjs && node scripts/check-tree.mjs && tsc --noEmit",
     "typecheck": "tsc --noEmit",
     "check:story": "node scripts/check-story.mjs",
     "check:tree": "node scripts/check-tree.mjs",
     "shotlist": "node scripts/shotlist.mjs",
     "still": "npm run validate && node scripts/still.mjs",
     "render:test": "npm run validate && node scripts/render.mjs --test",
-    "render": "npm run validate && node scripts/render.mjs"
+    "render": "npm run validate && node scripts/render.mjs",
+    "check:visibility": "node scripts/check-visibility.mjs"
   },
   "dependencies": {
     "@fontsource/lilita-one": "5.3.0",

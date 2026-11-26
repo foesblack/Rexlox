@@ -1,0 +1,46 @@
+REXLOX BAYANGAN PENCURI — AUDIT HASIL MP4 v1
+
+SUMBER
+F:/Rexlox/work/Rexlox-bayangan/episodes/SHORT_BAYANGAN_PENCURI/out/REXLOX_SHORT_BAYANGAN_PENCURI.mp4
+44,01 detik; 2160x3840; 30 fps. Diperiksa melalui frame dari MP4 jadi, sampling rapat pembuka, dan pembacaan source kamera/karakter/objek/audio. Ini audit hasil yang sudah dirender, bukan render animasi baru. Penilaian audio di sini berdasarkan pola aset, cue dan implementasi mix; tidak mengklaim pemeriksaan dengar manusia.
+
+KESIMPULAN
+Versi ini belum menyampaikan komedi tanpa dialog dengan jelas. Fokus perbaikan adalah staging yang membuat sebab-akibat terlihat. Instruksi awal memberi banyak rincian teknis tanpa mengikat keterlihatan objek dari kamera. Hasilnya benar secara daftar kejadian tetapi gagal secara penyampaian visual. Periksa bukti pada BUKTI_FRAME.jpg dan frame JPEG individual.
+
+TEMUAN TERKONFIRMASI
+00,60 s / f18: kepala dan tubuh Rexlox menghalangi sebagian besar bayangan pencuri. Koin kecil/flat pada pedestal, sulit dibaca pada ukuran ponsel. Pembuka belum memperlihatkan aksi mengambil dan memindah secara jelas.
+02,00 s / f60: close-up terlalu ketat, tangan menutup bagian wajah; tanpa ruang melihat tangan kosong dan reaksi bayangan dalam hubungan yang jelas.
+03,00 s / f90: punggung kepala memenuhi foreground dan menutup bayangan. Informasi 'bayangan bergerak sendiri' justru tertutup.
+10,00 s / f300: sudut rendah memotong kepala dan sebagian aksi properti. Pose duduk lebih terbaca daripada jebakan koin yang sedang dijalankan.
+11,00 s / f330: gambar didominasi lengan kuning dan bidang ember putih. Kontak lengan bayangan dengan koin/ember tidak dapat diikuti dari framing ini.
+13,40 s / f402: tangan, dada dan sakelar memenuhi frame; koin terakhir tidak menjadi fokus yang jelas.
+14,67 s / f440: lampu dan sisi belakang set/dinding memenuhi frame. Rangkaian kamera mengalihkan perhatian sebelum solusi cahaya dipahami.
+26,00 s / f780: bayangan kedua terpotong pada sisi kanan. Dua lawan yang akan berebut tidak mendapatkan komposisi yang utuh.
+32,00 s / f960: kedua bayangan terpotong tepi, Rexlox membelakangi kamera, dan bentuk kantong terbaca seperti bidang oval/plat. Tidak jelas satu kantong sedang ditarik oleh dua pemilik.
+34,33 s / f1030: kepala belakang Rexlox menutup lintasan koin dan sebagian ember. Payoff utama hilang pada saat harus paling jelas.
+40,17 s / f1205: lengan dua bayangan tampak menyambung di belakang kepala Rexlox. Titik jabat tangan tidak terpisah jelas dari tubuh foreground.
+43,00 s / f1290: wajah dan koin Rexlox terlihat, tetapi kedua pencuri/tangan ancaman tidak terlihat bersama. Setup lelucon ending tidak terbaca dari gambar ini.
+
+AKAR TEKNIS
+src/story/camera.ts mendefinisikan 21 setup kamera untuk 12 shot. Jumlahnya sendiri bukan kesalahan; masalahnya ukuran framing, arah dan perpindahan fokus yang tidak sesuai aksi.
+SH05 memindahkan kamera ke target lampu pada f422–436, sakelar pada f438–448, lalu posisi akhir pada f448–461. Tiga perpindahan dalam sekitar 1,3 detik, tanpa memastikan semua kamera bebas dari badan/geometri.
+SH11c mulai f1132 dan SH12a f1140: close-up hanya 8 frame / 0,267 detik, lalu kembali wide.
+Kamera menggunakan FOV dan titik dunia tetap, tanpa pemeriksaan projected bounds target dalam aspect ratio 9:16 dan tanpa pemeriksaan halangan kamera ke objek penting.
+Layout memisahkan bayangan +/-2,1 world unit dengan skala 1,45. Dalam portrait, menaikkan jarak kamera saja membuat aktor kecil; framing harus diselesaikan bersama layout.
+Rig/keyframe ekspresi dan kontak sudah ada, tetapi banyak perubahan kecil dan kontak tertutup kepala/badan. Menambah idle/zoom tidak akan menyelesaikan masalah ini.
+
+AUDIO
+Musik dari paket awal adalah sketsa pluck instrumental sederhana, bukan score final sesuai adegan. Di src/Film.tsx musik dimainkan sepanjang DURATION dengan volume pengali 0,9, sedangkan brief cue memakai gain 0,65: selisih sekitar +2,83 dB sebelum komponen lain.
+Beberapa efek mengikuti frame kontak matematis, tetapi penonton tidak melihat kontaknya. Bunyi yang terdengar tanpa sebab visual memperparah kesan acak.
+Perbaikan awal: musik kontinu dimatikan. Gunakan hanya kontak koin/ember/switch, langkah saat terlihat, tarikan kantong dan robekan, serta jeda yang memberi ruang reaksi. Baru pertimbangkan musik setelah cerita terbaca pada video mute. Jangan menambah narasi untuk menutupi masalah gambar.
+
+ARAH REVISI
+1. Tata ulang ruang aksi secara padat dalam portrait: Rexlox di sisi foreground, bayangan di dinding sisi lain; hindari kepala Rexlox di depan tangan/objek bayangan. Dua bayangan disusun segitiga dengan Rexlox saat keduanya muncul.
+2. Sederhanakan ke 3 setup utama: medium tiga-perempat untuk curi-reaksi; insert properti yang benar-benar bebas halangan; wide terkunci untuk satu/dua bayangan. Tambahan setup hanya jika informasi baru benar-benar perlu.
+3. Setiap pencurian wajib terbaca: koin ada -> tangan pencuri menyentuh -> koin ikut tangan -> koin masuk kantong -> Rexlox mendapati kosong. Tahan momen penting secukupnya.
+4. Gerak/reaksi dibesarkan melalui pose tubuh, timing dan perpindahan berat; wajah tetap berada pada sisi yang dilihat kamera saat reaksi dibutuhkan.
+5. Payoff harus menunjukkan kantong sobek, koin turun, ember menangkap dan Rexlox sadar menang dalam rangkaian yang tidak terhalang.
+6. Ending: titik jabat tangan terlihat terpisah dari kepala, lalu dua tangan pencuri terlihat mendekati koin. Jangan memotong sebelum penonton memahami kerja sama mereka.
+
+STATUS
+Source F: dan MP4 asli tidak diedit oleh audit ini. Paket ini berisi bukti dan prompt revisi, bukan video yang sudah diperbaiki. Pemeriksaan visual setelah render pengguna tetap wajib.

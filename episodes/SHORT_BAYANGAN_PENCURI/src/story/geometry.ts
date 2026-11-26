@@ -1,6 +1,6 @@
 import { NEUTRAL, type Pose3D } from '../three/Rig3D';
 import type { V3 } from './ease';
-import { GRIP, gripAt, gripOnBucket, shoulderAt, standToReach } from './ik';
+import { COIN_OUT, GRIP, gripAt, gripOnBucket, shoulderAt, standToReach } from './ik';
 import { C05_FLOOR, C_P1, C_STACK, WALL_Z } from './stage';
 
 /**
@@ -8,30 +8,36 @@ import { C05_FLOOR, C_P1, C_STACK, WALL_Z } from './stage';
  * (ik.ts), and the props he only reaches toward (switch A, the bucket's
  * home) are placed where his hand lands. So every contact is exact by
  * construction, and the numeric checker re-measures it frame by frame.
+ *
+ * V2: every stance keeps Rexlox's face toward the camera side and his body
+ * on the side AWAY from the thief / the coin path (see stage.ts).
  */
 const full = (p: Partial<Pose3D>, xz: [number, number]): Pose3D => ({ ...NEUTRAL, ...p, x: xz[0], z: xz[1] });
 
-/* SH01–SH02: reaching C01 on pedestal 1 with the LEFT hand, body turned toward it. */
-export const POSE_S1: Partial<Pose3D> = { yaw: 0.5, lean: 0.1 };
-export const S1 = standToReach(C_P1, 'L', POSE_S1, 1.75);
+/* SH01–SH02: left of pedestal 1, turned three-quarter to camera-right; the LEFT hand reaches C01 (right-back of him). */
+export const POSE_S1: Partial<Pose3D> = { yaw: 0.72, lean: 0.1 };
+export const S1 = standToReach(C_P1, 'L', POSE_S1, 0.72 + Math.PI / 2 - 0.35, GRIP + COIN_OUT);
 
-/* SH03: the race ends where the RIGHT hand closes on the top of the (already empty) stack. */
-export const POSE_S3: Partial<Pose3D> = { yaw: -1.25, lean: 0.12 };
-export const S3 = standToReach(C_STACK[2], 'R', POSE_S3, -1.8);
+/* SH02: he steps toward the thief to test it (in front of pedestal 1, never in front of the thief). */
+export const S2: [number, number] = [-0.45, 0.75];
 
-/* SH04: kneeling toward the wall, RIGHT hand puts C05 on the floor. */
-export const KNEEL: Partial<Pose3D> = { yaw: Math.PI + 0.2, hipY: 0.672 * (Math.cos(1.1) - 1), lean: 0.95, legLFwd: 1.1, legRFwd: -1.1 };
-export const S4 = standToReach(C05_FLOOR, 'R', KNEEL, Math.PI + 0.2 + 0.2);
+/* SH03: the race ends right of the stack; the RIGHT hand closes on the (already empty) tray, face still to camera. */
+export const POSE_S3: Partial<Pose3D> = { yaw: -0.85, lean: 0.12 };
+export const S3 = standToReach(C_STACK[2], 'R', POSE_S3, -0.85 - Math.PI / 2 + 0.25, GRIP + COIN_OUT);
+
+/* SH04: kneeling SIDEWAYS (facing +x, profile to the camera); the RIGHT hand puts C05 on the floor in front of him. */
+export const KNEEL: Partial<Pose3D> = { yaw: Math.PI / 2, hipY: 0.672 * (Math.cos(1.1) - 1), lean: 0.95, legLFwd: 1.1, legRFwd: -1.1 };
+export const S4 = standToReach(C05_FLOOR, 'R', KNEEL, Math.PI / 2 - 0.25, GRIP + COIN_OUT);
 const kneelPose = full(KNEEL, S4);
 
 /** Bucket side grip height (mid-height of the bucket wall) and grip → axis distance. */
 export const BUCKET_GRIP_Y = 0.27;
 export const BUCKET_GRIP_R = 0.32;
 
-/** The bucket's home: standing upright at Rexlox's RIGHT-front while he kneels at S4 (he grabs it right after placing C05, no step). */
+/** The bucket's home: upright at Rexlox's RIGHT-front (camera side) while he kneels — he takes it without a step. */
 const homeGrip = (() => {
 	const sh = shoulderAt(kneelPose, 'R');
-	const heading = KNEEL.yaw! - 0.95;
+	const heading = KNEEL.yaw! - 1.8;
 	const dy = Math.max(-0.98, (BUCKET_GRIP_Y - sh[1]) / GRIP);
 	const h = Math.sqrt(1 - dy * dy) * GRIP;
 	return [sh[0] + Math.sin(heading) * h, BUCKET_GRIP_Y, sh[2] + Math.cos(heading) * h] as V3;
@@ -51,21 +57,23 @@ export const BUCKET_TRAP = (() => {
 	return { axis: [C05_FLOOR[0], 0, C05_FLOOR[2]] as V3, yaw, grip };
 })();
 
-/* SH04 end: sitting on the floor beside the trap, facing front-left (face to the camera), bucket at his right. */
-export const SIT: Partial<Pose3D> = { yaw: -0.85, hipY: 0.24 - 0.672, legLFwd: 1.45, legRFwd: 1.45, legLOut: 0.06, legROut: 0.06, lean: -0.05 };
-export const S_SIT: [number, number] = [-1.55, -1.0];
+/* SH04 end: sitting on the floor LEFT of the trap, three-quarter to the camera; the bucket is at his left-back (left hand). */
+export const SIT: Partial<Pose3D> = { yaw: 0.45, hipY: 0.24 - 0.672, legLFwd: 1.45, legRFwd: 1.45, legLOut: 0.06, legROut: 0.06, lean: -0.05 };
+export const S_SIT: [number, number] = [-2.95, -0.2];
 
-/* SH06–SH07: work spot facing the camera; LEFT hand on pedestal 1, RIGHT hand on switch A (post placed under the hand). */
-export const POSE_S6: Partial<Pose3D> = { yaw: 0.12 };
-export const S6 = standToReach(C_P1, 'L', POSE_S6, Math.PI / 2 + 0.12);
-export const SWITCH_A_POS: V3 = gripAt({ ...full(POSE_S6, S6), armROut: 1.18, armRFwd: 0.34 }, 'R', GRIP + 0.04);
+/* SH06–SH07: work spot left of pedestal 1, three-quarter to camera-right; LEFT hand on the pedestal, RIGHT hand on switch A. */
+export const POSE_S6: Partial<Pose3D> = { yaw: 0.35 };
+export const S6 = standToReach(C_P1, 'L', POSE_S6, 0.35 + Math.PI / 2 - 0.15, GRIP + COIN_OUT);
+export const SWITCH_A_POS: V3 = gripAt({ ...full(POSE_S6, S6), armROut: 0.22, armRFwd: 1.15 }, 'R', GRIP + 0.04);
 
-/* SH10–SH11: under the bag, facing the wall, bucket held up in both hands in front of the chest. */
-export const S_UNDER: [number, number] = [0.15, -1.62];
-export const BAG_X = 0.15; // where the two shadows pull the bag (above S_UNDER)
+/* SH10–SH11: the drop point under the bag. Rexlox stands to its LEFT facing +x (three-quarter to the payoff camera on the
+   right) and holds the bucket in front of him, so his head is never between the camera and the falling coins or a thief's face. */
+export const BAG_X = 0.0; // where the two thieves pull the bag
+export const DROP: [number, number] = [BAG_X, WALL_Z + 0.55];
+export const UNDER_YAW = Math.PI / 2;
 
-/* SH09/SH12: Rexlox's centre spot in front of the stage. */
-export const S_CENTER: [number, number] = [0.2, 0.9];
-export const S_END: [number, number] = [1.7, 0.55];
+/* SH09 / SH12: front centre, the bottom of the triangle — with the high wide camera he projects BELOW the bag and the faces. */
+export const S_CENTER: [number, number] = [0.0, 2.3];
+export const S_END: [number, number] = [0.15, 1.9];
 
 export const WALL = WALL_Z;

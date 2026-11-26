@@ -2,10 +2,10 @@ import { bez3, clamp, easeIn, lerp, lerp3, smooth, type V3 } from './ease';
 import { bucketPoint, bucketSlot } from './bucket';
 import { pocketAt } from './ik';
 import { lampLevel } from './lamps';
-import { rexGrip, rexPose } from './rexlox';
+import { rexCoin, rexPose } from './rexlox';
 import { shadowAt, shadowHand, silHand, silHip } from './shadows';
 import { BAG_X } from './geometry';
-import { C05_FLOOR, C_P1, C_STACK, COIN_T, SIL_Z } from './stage';
+import { C05_FLOOR, C_P1, C_STACK, COIN_TILT, SIL_Z } from './stage';
 
 /**
  * Coin controller — SIX coins C01…C06, each with exactly one owner on every
@@ -48,14 +48,14 @@ export const COIN_SEGS: Record<CoinId, Seg[]> = {
 		{ from: 127, kind: 'bag' },
 		...tail(0),
 	],
-	C02: [{ from: 0, kind: 'rest', at: C_STACK[0], owner: 'pedestal' }, { from: 194, kind: 'shadow', who: 'A', side: 'R', off: [0, -COIN_T, 0] }, { from: 207, kind: 'bag' }, ...tail(1)],
-	C03: [{ from: 0, kind: 'rest', at: C_STACK[1], owner: 'pedestal' }, { from: 194, kind: 'shadow', who: 'A', side: 'R' }, { from: 207, kind: 'bag' }, ...tail(2)],
-	C04: [{ from: 0, kind: 'rest', at: C_STACK[2], owner: 'pedestal' }, { from: 194, kind: 'shadow', who: 'A', side: 'R', off: [0, COIN_T, 0] }, { from: 207, kind: 'bag' }, ...tail(3)],
+	C02: [{ from: 0, kind: 'rest', at: C_STACK[0], owner: 'pedestal' }, { from: 188, kind: 'shadow', who: 'A', side: 'R', off: [-0.2, 0, 0] }, { from: 207, kind: 'bag' }, ...tail(1)],
+	C03: [{ from: 0, kind: 'rest', at: C_STACK[1], owner: 'pedestal' }, { from: 188, kind: 'shadow', who: 'A', side: 'R' }, { from: 207, kind: 'bag' }, ...tail(2)],
+	C04: [{ from: 0, kind: 'rest', at: C_STACK[2], owner: 'pedestal' }, { from: 188, kind: 'shadow', who: 'A', side: 'R', off: [0.2, 0, 0] }, { from: 207, kind: 'bag' }, ...tail(3)],
 	C05: [
 		{ from: 0, kind: 'pocket' },
-		{ from: 255, kind: 'rex', side: 'R' }, // out of the pocket
-		{ from: 268, kind: 'rest', at: C05_FLOOR, owner: 'bucket_trap' }, // on the floor, bucket over it at 278
-		{ from: 331, kind: 'shadow', who: 'A', side: 'R' }, // from under the lifted lip
+		{ from: 260, kind: 'rex', side: 'R' }, // out of the pocket
+		{ from: 270, kind: 'rest', at: C05_FLOOR, owner: 'bucket_trap' }, // on the floor, bucket over it at 278
+		{ from: 331, kind: 'shadow', who: 'A', side: 'L' }, // from under the lifted lip
 		{ from: 340, kind: 'bag' },
 		...tail(4),
 	],
@@ -92,10 +92,11 @@ export const coinAt = (id: CoinId, f: number): CoinFrame => {
 	const faceCam: V3 = [Math.PI / 2, 0, 0];
 	switch (seg.kind) {
 		case 'rest':
-			return { id, owner: seg.owner, visible: true, pos: seg.at, rot: flat };
+			// on the easel / tray the coins stand three-quarter to the camera; C05 lies on the floor
+			return { id, owner: seg.owner, visible: true, pos: seg.at, rot: seg.owner === 'pedestal' ? [COIN_TILT, 0, 0] : flat };
 		case 'rex': {
-			const g = rexGrip(f, seg.side);
-			return { id, owner: 'rexlox_hand', visible: true, pos: g, rot: [Math.PI / 2 - 0.35, 0, 0] };
+			const g = rexCoin(f, seg.side);
+			return { id, owner: 'rexlox_hand', visible: true, pos: g, rot: [COIN_TILT, 0, 0] };
 		}
 		case 'pocket': {
 			return { id, owner: 'rexlox_pocket', visible: false, pos: pocketAt(rexPose(f)), rot: flat };
@@ -114,7 +115,7 @@ export const coinAt = (id: CoinId, f: number): CoinFrame => {
 			const t = clamp((f - seg.from) / (seg.land - seg.from));
 			const p0 = bagMouth(RIP);
 			const p1 = bucketPoint(seg.land, bucketSlot(seg.slot));
-			const p = lerp3([p0[0], p0[1] - 0.25, p0[2] + 0.05], p1, smooth(t));
+			const p = lerp3([p0[0] + 0.12, p0[1] - 0.25, p0[2] + 0.05], p1, smooth(t));
 			p[1] = lerp(p0[1] - 0.25, p1[1], easeIn(t));
 			return { id, owner: 'falling', visible: true, pos: p, rot: [t * 5.5, 0, t * 2.2] };
 		}
@@ -141,8 +142,8 @@ export const bagCount = (f: number) => COIN_IDS.filter((id) => segAt(id, f).seg.
 /* ---------------- THE bag (one, on the wall) ---------------- */
 export type BagFrame = { vis: number; cx: number; cy: number; w: number; h: number; open: number; torn: number; stretch: number; tilt: number; holders: ('A' | 'B')[]; count: number; grips: V3[] };
 
-/** Bag phases: on A's hip → in A's right hand (812) → B grabs the other end (840) → rip (1002) → let go (1006) → on the floor line (1030). */
-export const BAG_PHASES = { toHand: 812, bGrab: 840, rip: RIP, release: 1006, landed: 1030 };
+/** Bag phases: on A's hip → in A's right hand (812) → B grabs the other end (840) → rip (1002), the six coins drop → let go (1050) → on the floor line (1074). */
+export const BAG_PHASES = { toHand: 812, bGrab: 840, rip: RIP, release: 1047, landed: 1072 };
 
 const bagCache = new Map<number, BagFrame>();
 export const bagAt = (f: number): BagFrame => {
@@ -151,12 +152,13 @@ export const bagAt = (f: number): BagFrame => {
 	const A = shadowAt('A', f);
 	const Bs = shadowAt('B', f);
 	const count = f >= RIP ? 0 : bagCount(f);
-	const size = 0.62 + 0.07 * Math.min(count, 6);
+	// a soft pouch that visibly fills: 0.95 empty → 1.31 with six coins
+	const size = 0.95 + 0.06 * Math.min(count, 6);
 	const vis = f < 763 ? A.vis : Math.max(A.vis, Bs.vis);
 	let out: BagFrame;
 	if (f < BAG_PHASES.toHand) {
 		const h = silHip(A);
-		out = { vis, cx: h[0], cy: h[1] - size * 0.55, w: size, h: size * 1.05, open: 0, torn: 0, stretch: 0, tilt: 0, holders: ['A'], count, grips: [h] };
+		out = { vis, cx: h[0], cy: h[1] - size * 0.55, w: size, h: size * 1.12, open: 0, torn: 0, stretch: 0, tilt: 0, holders: ['A'], count, grips: [h] };
 	} else if (f < BAG_PHASES.bGrab) {
 		const g = silHand(A, 'R');
 		const k = smooth((f - BAG_PHASES.toHand) / 4);
