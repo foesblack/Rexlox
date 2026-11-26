@@ -9,11 +9,11 @@ import type { PathKey, Vec3 } from '../three/performer';
  */
 export const PULL = { A: 110, B: 270, C: 718 } as const;
 export const DOOR = [768, 800] as const;
-/** Holder spots (local ROUTES): right hand on the grip of the pulled lever (shoulder offset 0.74 adult / 0.69 child). */
+/** Holder spots (local ROUTES): right hand on the grip of the pulled lever (shoulder offset 0.74 adult / 0.69 child; distances from the numeric pose probe). */
 export const HOLD = {
-	A: [ROUTES.A.lever[0] - 0.74, ROUTES.A.lever[2] + 1.29] as [number, number],
-	B: [ROUTES.B.lever[0] - 0.74, ROUTES.B.lever[2] + 1.29] as [number, number],
-	C: [ROUTES.C.lever[0] - 0.69, ROUTES.C.lever[2] + 1.1] as [number, number],
+	A: [ROUTES.A.lever[0] - 0.74, ROUTES.A.lever[2] + 0.97] as [number, number],
+	B: [ROUTES.B.lever[0] - 0.74, ROUTES.B.lever[2] + 0.89] as [number, number],
+	C: [ROUTES.C.lever[0] - 0.69, ROUTES.C.lever[2] + 0.76] as [number, number],
 };
 /** World grip of a lever when held (on = 1). */
 export const gripW = (k: 'A' | 'B' | 'C'): Vec3 => {

@@ -21,10 +21,10 @@ Mesin: sama dengan LONGFORM_TERKAYA (Remotion + Three.js, `src/three/*`, shot li
 | ROOM | 0 | kamar apartemen lantai 3: kasur, lampu gantung, jendela + tirai → skyline kota | S02 |
 | STREET | 120 | jalan kampung-kota: rumah petak, pagar rendah, tiang lampu, warung koran | S02 |
 | MARKET | 240 | pasar + halte bus: lapak, tumpukan karung, petugas, balok | S03, S14 |
-| PLAZA | 360 | pusat kota: gedung pengaturan (pintu pusat), panel PULIHKAN / MODE, **menara angka** | S04, S07, S13 |
+| PLAZA | 360 | pusat kota: gedung pengaturan, meja dua tombol + panel PULIHKAN / MODE, **menara angka** | S04, S07, S08 (sisipan) |
 | PLAY | 480 | jalan yang pecah jadi platform, titik spawn, jembatan petugas vs jalur bercelah Rexlox, bus parkir | S05, S06 |
-| OVERPASS | 600 | jalan layang (dek y 5) + segmen bergeser + bus + gedung apartemen dengan balkon + tempat aman di bawah | S01, S08, S09 |
-| ROUTES | 720 | tiga jalur: A merah (jembatan petugas), B biru (jalan servis pengemudi), C hijau (tangga pola), jalur pusat dengan celah + pintu | S10, S11, S12 |
+| OVERPASS | 600 | jalan layang (dek y 5) + segmen bergeser + bus + gedung apartemen dengan balkon + dek aman + jalan tertutup di bawah | S01, S08, S09, S13 (sisipan) |
+| ROUTES | 720 | tiga jalur: A merah (jembatan petugas), B biru (jalan servis pengemudi), C hijau (tangga pola), jalur pusat dengan celah + dudukan bergerak + pintu; konsol pemulihan di balik pintu | S10, S11, S12, S13 |
 | GAME | 840 | obby di game Roblox sungguhan + panel aturan | S15 |
 
 Warna penanda sakelar tetap: **A merah #E5484D**, **B biru #3B6FE0**, **C hijau #3FBF4F**.

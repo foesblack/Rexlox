@@ -4,7 +4,7 @@ import { ex, off, shotIn } from './h.ts';
 /**
  * S08 — JANGAN LOMPAT. Geografi tetap: dek aman (kiri, x < 0) → celah → segmen bergeser + bus →
  * celah → balkon (kanan, tepi x 11,2) → jalan tertutup di bawah. Sisipan pusat kota 124–330.
- * Rexlox menggantung di (10,7; kaki y 3,83). Evakuasi lewat jembatan berpagar dari pintu belakang bus.
+ * Rexlox menggantung di (10,7; kaki y 4,25). Evakuasi lewat jembatan berpagar dari pintu belakang bus.
  */
 const o = shotIn('OVERPASS');
 const p = shotIn('PLAZA');
@@ -23,14 +23,14 @@ export const SHOTS: ShotSpec[] = [
 	o('S08-12', 'line:REXLOX_002-3', 'LOW', [9.0, 5.6, 4.2], [8.2, 6.6, 0.8], 34, 'Tinggal respawn! (percaya diri yang salah)', 'Tangan di pinggang, senyum yakin', { subject: 'REXLOX' }),
 	o('S08-13', 812, 'WIDE', [9.6, 6.2, 12.4], [9.8, 5.0, 0], 40, 'Lompatan dari ujung segmen ke balkon', 'Mundur, lari, lompat — tangan mencapai tepi', { cam2: [9.8, 6.4, 11.6], exceptions: off('aksi tanpa dialog'), audio: 'whoosh' }),
 	o('S08-14', 850, 'INSERT', [18.4, 9.8, -9.2], [24, 9.2, -16], 26, 'Cross-cut: di platform jauh seorang warga tergelincir', 'Satu sosok jatuh; cahaya respawn di pad-nya', { cut: 'bersamaan dengan lompatan', exceptions: off('insert jauh') }),
-	o('S08-15', 868, 'MEDIUM 3/4', [8.8, 5.2, 4.0], [10.7, 5.6, 0], 32, 'Rexlox tertahan di tepi balkon (tidak jatuh)', 'Dua tangan di tepi, kaki menggantung, napas terengah', { subject: 'REXLOX', contact: 'dua tangan di tepi pelat balkon', exceptions: off('sistem bicara off-screen') }),
+	o('S08-15', 868, 'MEDIUM 3/4', [8.8, 6.0, 4.2], [10.7, 6.3, 0], 32, 'Rexlox tertahan di tepi balkon (tidak jatuh)', 'Dua tangan di tepi, kaki menggantung, napas terengah', { subject: 'REXLOX', contact: 'dua tangan di tepi pelat balkon', exceptions: off('sistem bicara off-screen') }),
 	o('S08-16', 'line:SISTEM_001+4', 'INSERT', [-9, 8.2, 3.2], [-9, 8.4, -2.0], 30, 'Papan: 2 → 1', 'Angka merah 1', { ui: 'RESPAWN KOTA 1', exceptions: off('insert papan'), audio: 'alert' }),
-	o('S08-17', 'line:REXLOX_003-4', 'CLOSE', [8.9, 5.6, 3.4], [10.7, 6.0, 0.1], 28, 'Satu… buat siapa?', 'Mata dari angka ke warga di bawah', { subject: 'REXLOX', gaze: 'papan → warga di bawah' }),
+	o('S08-17', 'line:REXLOX_003-4', 'CLOSE', [8.9, 6.6, 3.4], [10.7, 6.6, 0.1], 28, 'Satu… buat siapa?', 'Mata dari angka ke warga di bawah', { subject: 'REXLOX', gaze: 'papan → warga di bawah' }),
 	o('S08-18', 'lineEnd:REXLOX_003', 'HIGH', [10.2, 7.0, -0.8], [8.6, 0.8, 4.6], 40, 'Dari atas: petugas dan pemain kecil berlari datang', 'Warga di bawah menunjuk; dua penolong tiba', { exceptions: ex('away', 'pandangan ke bawah dari balkon'), npc: 'warga menunjuk ke atas' }),
 	o('S08-19', 'line:PETUGAS_JALAN_001-4', 'LOW', [7.8, 1.3, 8.2], [9.6, 2.2, 4.0], 34, 'Jangan bergerak! Pegang terus!', 'Petugas menunjuk ke atas', { subject: 'PETUGAS_JALAN', gaze: 'Rexlox' }),
 	o('S08-20', 1182, 'WIDE', [5.6, 3.6, 9.4], [10.4, 2.6, 0.4], 38, 'Penyangga tumbuh dari bawah', 'Empat balok muncul satu per satu sampai menyentuh kaki Rexlox', { cam2: [6.2, 4.0, 8.8], contact: 'kaki Rexlox di balok teratas (f1320)', exceptions: off('aksi membangun tanpa dialog') }),
 	o('S08-21', 'line:PEMAIN_KECIL_001-4', 'MEDIUM 3/4', [7.2, 1.5, 6.8], [8.4, 1.7, 3.4], 30, 'Jangan naik dulu, tunggu baloknya', 'Pemain kecil mengangkat dua tangan menahan', { subject: 'PEMAIN_KECIL', gaze: 'Rexlox' }),
-	o('S08-22', 'lineEnd:PEMAIN_KECIL_001', 'CLOSE', [9.1, 5.5, 3.2], [10.7, 6.0, 0.1], 28, 'Rexlox menunggu', 'Berhenti mencoba naik; kaki diam di penyangga', { subject: 'REXLOX', exceptions: off('reaksi tanpa dialog') }),
+	o('S08-22', 'lineEnd:PEMAIN_KECIL_001', 'CLOSE', [9.1, 6.5, 3.2], [10.7, 6.6, 0.1], 28, 'Rexlox menunggu', 'Berhenti mencoba naik; kaki diam di penyangga', { subject: 'REXLOX', exceptions: off('reaksi tanpa dialog') }),
 	o('S08-23', 1462, 'WIDE', [4.4, 4.6, 13.0], [10.2, 3.0, 3.2], 40, 'Tangga balok dibangun di samping', 'Petugas dan pemain kecil memasang anak tangga', { cam2: [5.0, 4.8, 12.2], exceptions: off('aksi membangun tanpa dialog') }),
 	o('S08-24', 1600, 'WIDE', [6.8, 5.2, 7.2], [10.7, 4.0, 3.6], 36, 'Petugas menaiki tangga', 'Lari menaiki anak tangga ke samping Rexlox', { cam2: [7.4, 7.2, 4.6], look2: [10.7, 6.4, 1.4], exceptions: off('aksi tanpa dialog') }),
 	o('S08-25', 1650, 'MEDIUM 3/4', [8.2, 7.2, 3.8], [10.9, 6.3, 0.6], 32, 'Dibantu naik', 'Petugas berlutut meraih; Rexlox naik ke balkon', { subject: ['REXLOX', 'PETUGAS_JALAN'], contact: 'tangan petugas ↔ lengan Rexlox', exceptions: off('aksi tanpa dialog') }),

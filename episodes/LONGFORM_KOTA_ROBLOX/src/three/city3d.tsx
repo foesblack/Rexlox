@@ -56,7 +56,7 @@ export const Building = ({ p, w, h, d, c, roof = '#3A3F52', seed = 0, wins = tru
 						Array.from({ length: cols }, (_, k) => {
 							const lit = hash(seed * 31 + r * 7 + k, 2) > 0.55;
 							return (
-								<mesh key={`${r}-${k}`} position={[-w / 2 + (w / cols) * (k + 0.5), 1.3 + r * 1.7, d / 2 + 0.02]} geometry={rbox(0.8, 0.95, 0.06, 0.02)} material={lit ? glow(WIN_C[(r + k + seed) % 4], 0.35) : mat(WIN_C[(r + k + seed) % 4], 0.3)} />
+								<mesh key={`${r}-${k}`} position={[-w / 2 + (w / cols) * (k + 0.5), 1.3 + r * 1.7, d / 2 + 0.02]} geometry={rbox(0.8, 0.95, 0.06, 0.02)} material={lit ? glow(WIN_C[(((r + k + seed) % 4) + 4) % 4], 0.35) : mat(WIN_C[(((r + k + seed) % 4) + 4) % 4], 0.3)} />
 							);
 						}),
 					)

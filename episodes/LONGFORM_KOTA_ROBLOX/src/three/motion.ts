@@ -777,18 +777,18 @@ export const holdPhone: Clip = () => ({ armLFwd: 1.62, armRFwd: 1.62, armLOut: -
 
 /** Hanging from a ledge in front (both hands on the edge, arms up-forward), legs dangle, small swing. */
 export const hangLedge =
-	(fwd = 2.55): Clip =>
+	(fwd = 2.2): Clip =>
 	(t) => {
 		const sw = Math.sin(t / 19);
 		return { armLFwd: fwd + 0.03 * sw, armRFwd: fwd - 0.03 * sw, armLOut: 0.08, armROut: 0.08, lean: -0.06 + 0.03 * sw, legLFwd: 0.12 + 0.1 * sw, legRFwd: -0.06 - 0.1 * sw, headPitch: -0.3, rootRoll: 0.02 * sw };
 	};
 /** Hanging with the feet found on support: legs straight, arms still on the edge, chest breathes out. */
 export const hangRest =
-	(fwd = 2.55): Clip =>
+	(fwd = 2.2): Clip =>
 	(t) => ({ armLFwd: fwd, armRFwd: fwd, armLOut: 0.08, armROut: 0.08, lean: -0.04 + 0.02 * Math.sin(t / 30), headPitch: -0.1 + 0.18 * seg(t, 10, 40) });
 /** The catch at the end of a short jump: arms snap up, legs swing forward then back. */
 export const catchLedge =
-	(fwd = 2.55): Clip =>
+	(fwd = 2.2): Clip =>
 	(t) => {
 		const k = seg(t, 0, 5);
 		const sw = Math.sin(clamp01(t / 26) * Math.PI * 2) * (1 - clamp01(t / 30));

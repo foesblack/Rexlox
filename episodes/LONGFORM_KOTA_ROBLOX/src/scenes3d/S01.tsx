@@ -69,8 +69,8 @@ export const S01 = () => {
 					[0, 'PENGEMUDI_BUS'],
 					[R1.s + 60, P('OVERPASS', 11.6, 6.4, 0)],
 					[CATCH, P('OVERPASS', 11.6, 6.1, 0)],
-					[S1.s + 6, P('OVERPASS', -9, 7.6, -2.2)],
-					[R2.s + 26, P('OVERPASS', 2, 0.5, 9)],
+					[S1.s + 6, P('OVERPASS', 12.4, 7.8, 0.8)],
+					[R2.s + 26, P('OVERPASS', 13, 0.2, 0.8)],
 					[N1.s + 60, P('OVERPASS', 11.6, 6.4, 0)],
 				],
 				acts: [

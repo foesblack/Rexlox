@@ -127,7 +127,7 @@ export const S12 = () => {
 		mem('PEMAIN_KECIL', [[0, rt(HOLD.C[0]), HOLD.C[1], 2.0]], {
 			yaw: [[0, Math.PI]],
 			look: [[0, P('ROUTES', 2, 1.6, -4.4)], [K3.s, P('ROUTES', -3, 2.4, -6.2)], [K4.s - 10, P('ROUTES', 2, 0, -6.5)], [CROSS[2], 'REXLOX']],
-			acts: [{ from: -10, to: 1200, clip: M.holdLever('R', 1.81) }],
+			acts: [{ from: -10, to: 1200, clip: M.holdLever('R', 1.95) }],
 			face: [[0, { eyes: 'focus', brows: 'worried', mouth: 'firm' }], [K2.s, { eyes: 'wide', brows: 'up', mouth: 'smile' }], [K3.s, { eyes: 'focus', brows: 'focus', mouth: 'firm' }], [CROSS[2] + 10, { eyes: 'pleased', brows: 'pleased', mouth: 'smile' }]],
 		}),
 		mem('PETUGAS_JALAN', [[0, rt(HOLD.A[0]), HOLD.A[1]]], {

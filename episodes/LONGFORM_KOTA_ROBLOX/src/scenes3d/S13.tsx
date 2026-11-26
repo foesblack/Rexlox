@@ -68,7 +68,7 @@ export const S13 = () => {
 				{ from: R1.s + 10, to: R1.e, clip: M.neckRub },
 				{ from: R2.s + 20, to: R2.e - 10, clip: M.shame },
 				{ from: R3.s, to: R3.e, clip: M.pleasedNod },
-				{ from: PRESS - 26, to: PRESS + 18, clip: M.pressAt(26, 'R', 1.2) },
+				{ from: PRESS - 26, to: PRESS + 18, clip: M.pressAt(26, 'R', 1.25) },
 				{ from: WAVE[0] + 40, to: 900, clip: M.cheerHold },
 			],
 			face: [
@@ -89,7 +89,7 @@ export const S13 = () => {
 		mem('PEMAIN_KECIL', [[0, rt(HOLD.C[0]), HOLD.C[1], 2.0], [holdUntil + 20, rt(HOLD.C[0]), HOLD.C[1], 2.0], [holdUntil + 50, rt(HOLD.C[0]), HOLD.C[1] + 0.8, 2.0]], {
 			yaw: [[0, Math.PI], [holdUntil + 50, 0.4]],
 			look: [[0, P('ROUTES', 2, 2.0, -11)], [WAVE[0], P('ROUTES', 0, 6, -20)]],
-			acts: [{ from: -10, to: holdUntil, clip: M.holdLever('R', 1.81) }, { from: holdUntil + 10, to: 900, clip: M.cheer }],
+			acts: [{ from: -10, to: holdUntil, clip: M.holdLever('R', 1.95) }, { from: holdUntil + 10, to: 900, clip: M.cheer }],
 			face: [[0, { eyes: 'focus', brows: 'focus', mouth: 'firm' }], [WAVE[0], { eyes: 'pleased', brows: 'pleased', mouth: 'smile' }]],
 		}),
 		mem('PETUGAS_JALAN', [[0, rt(HOLD.A[0]), HOLD.A[1]]], {

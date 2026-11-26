@@ -267,7 +267,7 @@ export const marketColliders = (): OBB[] => [...STALLS.map(([x, z, r], i) => sta
 
 /* ================================================= PLAZA */
 
-export const PLAZA = { desk: { x: -1.0, z: -2.3, top: 1.0 }, tower: [7.6, 0, -6.2] as Vec3, hall: { z: -9.5 } } as const;
+export const PLAZA = { desk: { x: -1.23, z: -2.16, top: 0.72 }, tower: [7.6, 0, -6.2] as Vec3, hall: { z: -9.5 } } as const;
 /**
  * Two-button desk; the user stands on its +Z side facing −Z (the panel above faces the user and the camera
  * side). MODE (red) at local x +0.5 = under the user's right hand, PULIHKAN (green) at x −0.5.
@@ -401,15 +401,15 @@ export const padTop = () => 0;
 /**
  * Flyover: main deck (top y 5) x −26…0; gap; moving segment (length 7.6) from x 1.2 + shift, carrying the
  * bus (segment-local x 0.5…6.1); apartment building with the balcony slab (top y 6) whose front edge is at
- * x 11.2. Rexlox hangs at x 10.7 (feet y 3.83, head clear of the slab edge); the support column and block stairs rise beneath.
+ * x 11.2. Rexlox hangs at x 10.95 (feet y 4.4, hands on top of the edge, head clear of the slab); the support column and block stairs rise beneath.
  */
-export const OVER = { deckY: 5, deckEnd: 0, segX0: 1.2, segLen: 7.6, busC: 3.3, edgeX: 11.2, slabTop: 6.0, hangX: 10.7, hangY: 3.83, safe: [-16, -6] as const } as const;
+export const OVER = { deckY: 5, deckEnd: 0, segX0: 1.2, segLen: 7.6, busC: 3.3, edgeX: 11.2, slabTop: 6.0, hangX: 10.95, hangY: 4.4, safe: [-16, -6] as const } as const;
 /** World y of the segment top at a world x for a shift / tilt (front end sinks). */
 export const segY = (x: number, shift: number, tilt: number) => OVER.deckY - Math.sin(tilt) * Math.max(0, x - (OVER.segX0 + shift));
 /** Support column under the hang (4 blocks, bottom up) + block stairs (12 steps) beside it. */
 export const SUPPORT_H = OVER.hangY / 4;
 export const SUPPORT: Vec3[] = [0, 1, 2, 3].map((i) => [OVER.hangX, SUPPORT_H / 2 + i * SUPPORT_H, 0] as Vec3);
-export const STAIRS: Vec3[] = Array.from({ length: 12 }, (_, i) => [OVER.hangX, 0.25 + i * 0.5, 7.0 - i * 0.48] as Vec3);
+export const STAIRS: Vec3[] = Array.from({ length: 12 }, (_, i) => [OVER.hangX, 0.25 + i * 0.5, 7.3 - i * 0.48] as Vec3);
 export const Overpass3D = ({
 	f,
 	shift,
@@ -615,11 +615,8 @@ export const Routes3D = ({
 				<Block3D key={z} p={[R.mid.x, -0.25, z]} s={[1.6, 0.5, 1.0]} c={SPARE_C} k={Math.max(0, Math.min(1, gapFill - i))} />
 			))}
 			<CentreDoor p={[R.mid.x, 0, R.mid.door]} open={door} lamps={lamps} f={f} />
-			{/* recovery console beyond the door */}
-			<group position={[R.mid.console[0], 0, R.mid.console[2]]}>
-				<Box p={[0, 0.55, 0]} s={[0.8, 1.1, 1.4]} c="#33405C" />
-				<Box p={[-0.05, 1.14, 0]} s={[0.9, 0.08, 1.5]} c="#202A40" />
-			</group>
+			{/* recovery console beyond the door: a low base; the button pedestal itself is drawn by S13 under the hand */}
+			<Box p={[R.mid.console[0] + 0.3, 0.1, R.mid.console[2]]} s={[1.2, 0.2, 1.6]} c="#202A40" />
 			{/* lane B: block building + service path */}
 			<Building p={[6.5, 0, -5]} w={3.2} h={6} d={6} c="#C8D6F2" seed={92} />
 			<Slab p={[9.4, -0.4, -4.6]} s={[2.0, 0.8, 13]} c="#7A8090" />
@@ -663,7 +660,6 @@ export const routesColliders = (): OBB[] => [
 	leverBox(ROUTES.C.lever),
 	aabb('dinding-pintu-kiri', ROUTES.mid.x - 4.4, 2.4, ROUTES.mid.door, 3.2, 2.4, 0.3),
 	aabb('dinding-pintu-kanan', ROUTES.mid.x + 4.4, 2.4, ROUTES.mid.door, 3.2, 2.4, 0.3),
-	aabb('konsol', ROUTES.mid.console[0], 0.6, ROUTES.mid.console[2], 0.4, 0.6, 0.7),
 ];
 
 /* ================================================= GAME (S15) */
