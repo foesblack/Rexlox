@@ -1,0 +1,8 @@
+{
+  "status": "production_brief_and_nonvocal_audio_ready",
+  "animation_implemented": false,
+  "animation_rendered": false,
+  "voice_generated": false,
+  "elevenlabs_credits_used": 0,
+  "visual_review_required_after_user_render": true
+}

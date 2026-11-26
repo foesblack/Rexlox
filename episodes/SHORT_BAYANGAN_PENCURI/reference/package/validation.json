@@ -1,0 +1,38 @@
+{
+  "status": "passed_package_integrity_checks",
+  "episode": "SHORT_BAYANGAN_PENCURI",
+  "shots": 12,
+  "duration_frames": 1320,
+  "duration_seconds": 44,
+  "resolution": [
+    2160,
+    3840
+  ],
+  "fps": 30,
+  "mp3_count": 0,
+  "srt_count": 0,
+  "nonvocal_wav_assets": 14,
+  "sfx_cues": 37,
+  "original_reference_copied": true,
+  "coin_checkpoints": 10,
+  "coin_count_each_checkpoint": 6,
+  "coin_duplicates": 0,
+  "shot_gaps": 0,
+  "shot_overlaps": 0,
+  "all_audio_decodable": true,
+  "all_audio_peaks_below_full_scale": true,
+  "elevenlabs_credits_used": 0,
+  "animation_implemented": false,
+  "animation_rendered": false,
+  "scope": "File integrity, JSON/timeline and cue checks, WAV headers and sample duration/peak checks, coin ownership checkpoints. Not visual animation QA or a claim of human listening.",
+  "visual_review_required": [
+    "first-second theft clear",
+    "independent shadow acting",
+    "two lights and two silhouettes readable",
+    "single shared bag",
+    "hand/prop contacts",
+    "coin fall count",
+    "last handshake visible",
+    "mobile safe area"
+  ]
+}

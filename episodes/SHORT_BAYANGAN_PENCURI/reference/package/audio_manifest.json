@@ -1,0 +1,137 @@
+{
+  "voice": false,
+  "narration": false,
+  "srt_required": false,
+  "elevenlabs_credits_used": 0,
+  "assets": [
+    {
+      "file": "audio/sfx/coin_ping.wav",
+      "duration_seconds": 0.32,
+      "sample_rate": 48000,
+      "channels": 1,
+      "peak": 0.3728288965087227,
+      "contains_voice": false,
+      "origin": "original_local_procedural_synthesis"
+    },
+    {
+      "file": "audio/sfx/hand_swipe.wav",
+      "duration_seconds": 0.24,
+      "sample_rate": 48000,
+      "channels": 1,
+      "peak": 0.22912714583746566,
+      "contains_voice": false,
+      "origin": "original_local_procedural_synthesis"
+    },
+    {
+      "file": "audio/sfx/switch_click.wav",
+      "duration_seconds": 0.09,
+      "sample_rate": 48000,
+      "channels": 1,
+      "peak": 0.33051161683140623,
+      "contains_voice": false,
+      "origin": "original_local_procedural_synthesis"
+    },
+    {
+      "file": "audio/sfx/bucket_clonk.wav",
+      "duration_seconds": 0.42,
+      "sample_rate": 48000,
+      "channels": 1,
+      "peak": 0.39601481480211315,
+      "contains_voice": false,
+      "origin": "original_local_procedural_synthesis"
+    },
+    {
+      "file": "audio/sfx/shadow_appear.wav",
+      "duration_seconds": 0.5,
+      "sample_rate": 48000,
+      "channels": 1,
+      "peak": 0.2990219359827281,
+      "contains_voice": false,
+      "origin": "original_local_procedural_synthesis"
+    },
+    {
+      "file": "audio/sfx/shadow_vanish.wav",
+      "duration_seconds": 0.4,
+      "sample_rate": 48000,
+      "channels": 1,
+      "peak": 0.29816857545750053,
+      "contains_voice": false,
+      "origin": "original_local_procedural_synthesis"
+    },
+    {
+      "file": "audio/sfx/rubber_tug.wav",
+      "duration_seconds": 0.38,
+      "sample_rate": 48000,
+      "channels": 1,
+      "peak": 0.3199725499489617,
+      "contains_voice": false,
+      "origin": "original_local_procedural_synthesis"
+    },
+    {
+      "file": "audio/sfx/pouch_rip.wav",
+      "duration_seconds": 0.3,
+      "sample_rate": 48000,
+      "channels": 1,
+      "peak": 0.29653959958177484,
+      "contains_voice": false,
+      "origin": "original_local_procedural_synthesis"
+    },
+    {
+      "file": "audio/sfx/footstep.wav",
+      "duration_seconds": 0.15,
+      "sample_rate": 48000,
+      "channels": 1,
+      "peak": 0.27901965232103015,
+      "contains_voice": false,
+      "origin": "original_local_procedural_synthesis"
+    },
+    {
+      "file": "audio/sfx/brake_squeak.wav",
+      "duration_seconds": 0.35,
+      "sample_rate": 48000,
+      "channels": 1,
+      "peak": 0.24208327302927318,
+      "contains_voice": false,
+      "origin": "original_local_procedural_synthesis"
+    },
+    {
+      "file": "audio/sfx/idea_chime.wav",
+      "duration_seconds": 0.45,
+      "sample_rate": 48000,
+      "channels": 1,
+      "peak": 0.3198630929106798,
+      "contains_voice": false,
+      "origin": "original_local_procedural_synthesis"
+    },
+    {
+      "file": "audio/sfx/conspiracy_sting.wav",
+      "duration_seconds": 0.7,
+      "sample_rate": 48000,
+      "channels": 1,
+      "peak": 0.24899631243784842,
+      "contains_voice": false,
+      "origin": "original_local_procedural_synthesis"
+    },
+    {
+      "file": "audio/music/cartoon_pluck_bed_44s.wav",
+      "duration_seconds": 44.0,
+      "sample_rate": 48000,
+      "channels": 1,
+      "peak": 0.08659548910953269,
+      "contains_voice": false,
+      "origin": "original_local_procedural_synthesis"
+    },
+    {
+      "file": "audio/reference_sfx_music_only.wav",
+      "duration_seconds": 44.0,
+      "sample_rate": 48000,
+      "channels": 1,
+      "peak": 0.41081277615770395,
+      "contains_voice": false,
+      "origin": "original_local_procedural_synthesis"
+    }
+  ],
+  "reference_only": "audio/reference_sfx_music_only.wav",
+  "reference_gain": 1,
+  "do_not_double_play": "Reference WAV adalah campuran SFX+musik saja. Pakai stem dan cues untuk film, ATAU reference untuk audit dengar; jangan putar keduanya bersama."
+}

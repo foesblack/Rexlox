@@ -1,0 +1,85 @@
+{
+  "fps": 30,
+  "width": 2160,
+  "height": 3840,
+  "duration_frames": 1320,
+  "duration_seconds": 44,
+  "frame_ranges": "start inclusive, end exclusive",
+  "timing_basis": "authored visual action, no speech or SRT",
+  "runtime_is_hard_limit": false,
+  "retiming_rule": "Jika aksi membutuhkan tambahan waktu, geser shot, cue SFX, musik, event objek dan total komposisi bersama. Jangan mempercepat lelucon untuk mengejar 44 detik.",
+  "shots": [
+    {
+      "shot_id": "SH01",
+      "start_frame": 0,
+      "end_frame_exclusive": 54,
+      "duration_frames": 54
+    },
+    {
+      "shot_id": "SH02",
+      "start_frame": 54,
+      "end_frame_exclusive": 126,
+      "duration_frames": 72
+    },
+    {
+      "shot_id": "SH03",
+      "start_frame": 126,
+      "end_frame_exclusive": 252,
+      "duration_frames": 126
+    },
+    {
+      "shot_id": "SH04",
+      "start_frame": 252,
+      "end_frame_exclusive": 384,
+      "duration_frames": 132
+    },
+    {
+      "shot_id": "SH05",
+      "start_frame": 384,
+      "end_frame_exclusive": 462,
+      "duration_frames": 78
+    },
+    {
+      "shot_id": "SH06",
+      "start_frame": 462,
+      "end_frame_exclusive": 558,
+      "duration_frames": 96
+    },
+    {
+      "shot_id": "SH07",
+      "start_frame": 558,
+      "end_frame_exclusive": 654,
+      "duration_frames": 96
+    },
+    {
+      "shot_id": "SH08",
+      "start_frame": 654,
+      "end_frame_exclusive": 750,
+      "duration_frames": 96
+    },
+    {
+      "shot_id": "SH09",
+      "start_frame": 750,
+      "end_frame_exclusive": 858,
+      "duration_frames": 108
+    },
+    {
+      "shot_id": "SH10",
+      "start_frame": 858,
+      "end_frame_exclusive": 1014,
+      "duration_frames": 156
+    },
+    {
+      "shot_id": "SH11",
+      "start_frame": 1014,
+      "end_frame_exclusive": 1140,
+      "duration_frames": 126
+    },
+    {
+      "shot_id": "SH12",
+      "start_frame": 1140,
+      "end_frame_exclusive": 1320,
+      "duration_frames": 180
+    }
+  ]
+}

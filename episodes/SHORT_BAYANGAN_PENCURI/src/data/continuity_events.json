@@ -1,0 +1,154 @@
+{
+  "end_frame_exclusive": 1320,
+  "coin_owners": [
+    {
+      "frame": 0,
+      "shadow_bag": [],
+      "pedestal": [
+        "C01",
+        "C02",
+        "C03",
+        "C04"
+      ],
+      "rexlox_pocket": [
+        "C05",
+        "C06"
+      ]
+    },
+    {
+      "frame": 36,
+      "shadow_bag": [
+        "C01"
+      ],
+      "pedestal": [
+        "C02",
+        "C03",
+        "C04"
+      ],
+      "rexlox_pocket": [
+        "C05",
+        "C06"
+      ]
+    },
+    {
+      "frame": 207,
+      "shadow_bag": [
+        "C01",
+        "C02",
+        "C03",
+        "C04"
+      ],
+      "rexlox_pocket": [
+        "C05",
+        "C06"
+      ]
+    },
+    {
+      "frame": 365,
+      "shadow_bag": [
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05"
+      ],
+      "rexlox_pocket": [
+        "C06"
+      ]
+    },
+    {
+      "frame": 485,
+      "hidden_shadow_bag": [
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05"
+      ],
+      "pedestal": [
+        "C06"
+      ]
+    },
+    {
+      "frame": 519,
+      "hidden_shadow_bag": [
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05"
+      ],
+      "rexlox_hand": [
+        "C06"
+      ]
+    },
+    {
+      "frame": 610,
+      "shadow_bag": [
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05",
+        "C06"
+      ]
+    },
+    {
+      "frame": 1056,
+      "rexlox_bucket": [
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05",
+        "C06"
+      ]
+    },
+    {
+      "frame": 1125,
+      "rexlox_pocket": [
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05",
+        "C06"
+      ]
+    },
+    {
+      "frame": 1280,
+      "rexlox_pocket": [
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05"
+      ],
+      "rexlox_hand": [
+        "C06"
+      ]
+    }
+  ],
+  "lamp_events": [
+    {
+      "frame": 0,
+      "A": true,
+      "B": false
+    },
+    {
+      "frame": 474,
+      "A": false,
+      "B": false
+    },
+    {
+      "frame": 567,
+      "A": true,
+      "B": false
+    },
+    {
+      "frame": 762,
+      "A": true,
+      "B": true
+    }
+  ]
+}

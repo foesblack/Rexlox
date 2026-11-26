@@ -1,0 +1,78 @@
+REXLOX — BAYANGANKU MENCURI SEMUA ROBUXKU!
+SHORT KOMEDI VISUAL TANPA DIALOG — VERTIKAL 4K
+
+TUGAS
+Implementasikan seluruh film pendek dari paket ini pada repository REXLOX yang sudah ada. Ini cerita komedi fisik tentang Rexlox dan bayangan pencuri, bukan tutorial, video narasi, trailer, atau rangkaian gambar diam. Acuan 44 detik, 1320 frame, 30 FPS, 2160x3840, 9:16. Durasi dapat bertambah sedikit jika aksi membutuhkan ruang; jangan memaksakan gerak terlalu cepat. Tidak ada dialog, narator, SRT, caption penjelas, teriakan manusia, TTS, logo intro atau CTA. Musik dan SFX tetap ada. Seluruh humor harus terbaca dari kejadian dan ekspresi.
+
+REPO DAN WORKFLOW
+https://github.com/foesblack/Rexlox
+Lokasi proyek yang pernah dipakai: F:\Rexlox\work\Rexlox dan F:\Rexlox Repo\Rexlox. Cari checkout sebenarnya dan gunakan yang sudah tersedia; jangan membuat repo atau proyek baru dari nol. Sebelum mengubah kode: baca AGENTS.md yang berlaku, README, package.json, git status, struktur episode, master rig, Character Bible dan komponen animasi/audio yang sudah tersedia. Buat branch feat/short-bayangan-pencuri tanpa menimpa perubahan pengguna. Jangan menghapus episode lama, mengganti sistem proyek secara menyeluruh atau merusak rig master. Setelah implementasi lengkap dan validasi non-render, commit, push branch dan siapkan PR jika akses tersedia. Jangan force push atau merge main. Laporkan status sebenarnya bila akses tidak tersedia.
+
+SUMBER KEBENARAN DALAM PAKET
+- naskah_visual.txt dan storyboard.json: seluruh cerita, aksi, ekspresi dan arah kamera.
+- timing.json dan shot_list.csv: rentang frame shot. start inklusif dan end eksklusif; frame terakhir 1319.
+- shadow_rules.json: aturan bayangan, kantong dan cahaya.
+- continuity_events.json: checkpoint kepemilikan enam koin dan on/off lampu.
+- stage_and_camera.json: layout panggung usulan, framing dan safe area.
+- sfx_cues.json / sfx_cues.csv: cue suara sesuai kontak/gerakan, bukan timestamp ujaran.
+- audio_manifest.json: WAV non-vokal dan informasi teknis.
+- audio/sfx/*.wav: efek asli sederhana untuk aksi.
+- audio/music/cartoon_pluck_bed_44s.wav: musik instrumental sederhana, boleh diganti musik berlisensi yang tersedia dalam repo jika lebih cocok.
+- audio/reference_sfx_music_only.wav: referensi dengar SFX+musik. JANGAN mainkan bersama semua stem: akan menggandakan audio. Film memakai stem/cue individual agar mudah disinkronkan.
+- references/character-sheet-v1.1.png: salinan referensi dari proyek pengguna. Tetap baca versi master di repo jika ada pembaruan; jangan memilih karakter keluarga dari lembar tersebut untuk cerita ini.
+- validation.json: hasil pemeriksaan paket, bukan bukti kualitas gerak atau video yang sudah dirender.
+
+KARAKTER DAN VISUAL
+Gunakan master Rexlox R6: kepala dan tangan kotak kuning, rambut hitam runcing, goggles biru di dahi, hoodie biru bersimbol R putih, celana hitam dan sepatu putih. Pertahankan proporsi pendek/blocky, wajah, pakaian, aksesori serta pivot anatomis. Rambut, mata dan goggles mengikuti kepala. Reuse rig dan ekspresi yang tersedia. Tidak melibatkan Ayah, Ibu atau NPC tambahan.
+Gunakan arah 3D yang sudah diminta untuk produksi REXLOX. Remotion mengatur waktu, audio dan komposisi; integrasikan dengan sistem Three.js/React Three Fiber/@remotion/three yang sudah ada. Jangan menambahkan dependensi sebelum memeriksa yang tersedia. Semua gerak, pose, cahaya dan kamera harus deterministik terhadap frame; jangan memakai wall clock atau physics playback bebas.
+Rexlox dan benda nyata harus memiliki volume 3D, bayangan kontak dan pencahayaan yang jelas. SILUET PENCURI sengaja tampak datar di dinding, karena itulah konsep ceritanya. Ini bukan alasan membuat seluruh film sebagai billboard 2D atau slideshow.
+
+ATURAN BAYANGAN YANG HARUS TERLIHAT
+Bayangan pencuri adalah karakter magis terpisah, bukan sekadar shadow-map cahaya. Buat reusable ShadowActor yang memakai outline/pose rig master Rexlox, diratakan dekat permukaan dinding dan dapat berakting sendiri. Mata/mulut terang cukup sederhana untuk terbaca. Normal lighting shadow tetap terpisah dan lembut agar penonton tidak melihat tiga atau empat siluet yang membingungkan. Atur normal shadow Rexlox agar menyatu/tidak bersaing dengan dua siluet cerita.
+Lampu A di sisi kiri depan, B di sisi kanan depan, diarahkan ke Rexlox dan dinding belakang. Satu lampu menghasilkan satu siluet. A/B off menghilangkan kedua siluet dan kantong curiannya. Fill ambient tetap memperlihatkan Rexlox, tidak menghasilkan antagonis baru. Dua lampu on menghasilkan dua siluet kiri/kanan yang terpisah, keduanya terhubung masuk akal dengan posisi Rexlox. Jangan menyilangkan arah proyeksi tanpa alasan.
+Untuk kontak prop, lengan bayangan boleh menonjol keluar dari dinding ke ruang 3D. Tunjukkan transisi akar lengan dan titik sentuhnya; jangan memindahkan koin dengan teleport atau tangan yang menembus torso. Kantong magis menyimpan koin saat lampu mati dan muncul kembali saat A menyala. Ketika B menyala, muncul bayangan kedua TANPA menyalin isi kantong. Ada SATU kantong yang direbut keduanya. Isi tetap enam koin, tidak mengganda.
+Enam koin ber-ID C01..C06. C01 di pedestal awal; C02..C04 tumpukan berikutnya; C05 dari saku untuk jebakan ember; C06 koin terakhir. Setelah pencurian terakhir, seluruh enam koin di kantong bayangan. Jahitan sobek karena tarik-menarik lalu enam koin jatuh ke ember Rexlox. Di akhir lima koin ada di saku dan C06 di tangan. Tidak ada koin yang hilang/berlipat saat cut.
+
+PENYUTRADARAAN 12 SHOT
+Ikuti rincian storyboard per frame, jangan mengganti dengan autoShots atau satu kamera wide sepanjang film.
+SH01 f0–54: tangan Rexlox sudah meraih koin pada frame pertama. Lengan bayangan menyimpang sejak f6, menyambar dalam detik pertama. Rexlox, koin dan pencuri harus terlihat bersama. Tidak boleh menghabiskan dua detik pertama untuk berjalan masuk/menatap kamera.
+SH02 f54–126: Rexlox memeriksa tangan kosong, mencoba menggerakkan bayangan, lalu melihatnya memamerkan koin. Tatapan menyampaikan penemuan, bukan caption.
+SH03 f126–252: balapan ke tumpukan; langkah menapak, antisipasi dan pengereman jelas. Bayangan menang lewat uluran lengan; Rexlox menggenggam udara. Tiga koin berpindah ke kantong.
+SH04 f252–384: jebakan ember; C05 diletakkan dan ditutup, lengan pencuri mengangkat bibir ember, mengambil koin lalu menutup. Kontak harus terlihat. Rexlox membuka dan menemukan kosong.
+SH05 f384–462: C06 koin terakhir terlihat, saku kosong, pandangan Rexlox bergerak mengikuti arah cahaya ke lampu A. Lampu B sudah terlihat di latar sejak pembuka.
+SH06 f462–558: Rexlox menaruh C06, mematikan A, membuktikan siluet hilang, lalu mengambil C06. Kamera wide terkunci membuat sebab-akibat terbaca. Tahan reaksi lega secukupnya.
+SH07 f558–654: A dinyalakan lagi, siluet dan kantong muncul; C06 disambar. Rexlox melihat telapak kosong dan bahunya jatuh. Tidak mengulang seluruh gag lebih lama.
+SH08 f654–750: tatapan ke A lalu B, Rexlox mengarahkan/menempatkan B dari sisi berlawanan dan mengunci dudukan. Ide terbaca lewat gerakan, tanpa ikon lampu di atas kepala.
+SH09 f750–858: B menyala, siluet kedua muncul. Mereka mengikuti gerak Rexlox singkat lalu saling menatap dan mengincar kantong yang sama.
+SH10 f858–1014: tiga tarikan meningkat, jahitan meregang. Rexlox mengambil ember yang sama dan menaruhnya di bawah. Koin tidak keluar sebelum kantong sobek.
+SH11 f1014–1140: enam koin jatuh ke ember. Rexlox membawa pulang hasil, dua bayangan masih saling menyalahkan. Beri bukti menang, bukan hanya perubahan ekspresi.
+SH12 f1140–1320: bayangan berhenti, menatap Rexlox, berjabat tangan. Rexlox tidak melihat. Dua tangan mulai mendekati koin terakhir di tangan Rexlox. Potong sebelum menyentuh. Akhir menggemakan pembuka; jangan memaksa seamless loop yang mengharuskan teleport/reset enam koin.
+
+ACTING DAN CAMERA
+Ekspresi Rexlox: percaya diri → heran → kompetitif → jengkel → mendapat ide → lega → gagal lagi → cerdik → puas. Kedua bayangan: nakal → sombong → curiga → serakah → malu → bersekongkol. Jangan gunakan satu senyum mulut terbuka untuk semua shot.
+Tatapan mendahului kepala, badan memindah tumpuan, tangan beraksi, objek merespons, lalu settle. Pakai anticipation, action accent dan recovery. Tidak ada dialog: mulut tidak boleh melakukan lip-sync acak; bentuk mulut tetap boleh berubah sebagai ekspresi diam. Blink dan secondary motion secukupnya, bukan gerak sinus terus-menerus sebagai pengganti acting.
+Kamera berubah untuk informasi: medium 3/4 untuk pencurian; insert untuk switch, ember dan jahitan; wide untuk perubahan cahaya dan dua siluet. Hindari zoom/orbit/shake tiap detik. Jaga arah layar dan geografi lampu, pedestal, ember dan dinding.
+Tangan tidak menembus ember/koin, kaki tidak meluncur saat lari, lampu tidak berputar tanpa tangan, dan kantong tidak dipindah mendadak saat cut. Koin harus terlihat pada ukuran layar ponsel, tanpa membesarkan semua objek sampai menutupi wajah.
+
+LINGKUNGAN, CAHAYA, BRANDING
+Panggung kecil/ruang studio Roblox dengan dinding matte biru/abu, lantai berperspektif, pedestal, dua lampu dan ember. Cukup properti yang diperlukan untuk cerita. Buat volume, contact shadow, foreground dan kedalaman; bukan latar hijau kosong. Warna Rexlox biru-kuning dan koin emas dipisahkan dari dinding yang tenang. Hindari bloom berlebihan dan detail latar yang mencuri fokus dari bayangan.
+Frame vertikal 2160x3840. Jaga wajah, koin, sakelar dan jabat tangan di area aman, terutama dari sisi kanan dan 18% bawah yang dapat tertutup antarmuka Shorts. Jika branding watermark sudah baku, kecil dan tidak menghalangi aksi; jangan tambahkan intro atau CTA.
+
+AUDIO DAN RETIMING
+Tidak menghubungi ElevenLabs, tidak membuat narasi/SRT, tidak meminta MP3 suara manusia. Semua WAV di paket nonvokal. Pakai cue sesuai frame kontak, jangan hanya mengikuti urutan file. Coin ping mengikuti koin ditangkap/berpindah; whoosh mengikuti tangan; click mengikuti switch; tiga rubber tug sesuai tarikan; rip mendahului coin shower; sting saat jabat tangan.
+Musik sketsa sederhana buatan lokal tersedia, bukan klaim musik final premium. Boleh memakai aset berlisensi repo yang lebih cocok dengan asal aset jelas. Tidak perlu membeli atau mengambil lagu komersial. Jangan memakai suara manusia sebagai punchline. Jangan memutar audio/reference_sfx_music_only.wav bersamaan dengan stem.
+Jika memperpanjang aksi: perbarui seluruh shot, pose keyframes, event kepemilikan koin, sakelar, cue SFX, musik/reference serta total komposisi. Tidak ada kewajiban tepat 44 detik, tetapi jangan menambah filler setelah payoff.
+
+NPM DAN LARANGAN RENDER
+Pertahankan/siapkan script agar pengguna dapat menjalankan:
+npm install
+npx playwright install chromium
+npm run validate
+npm run still -- 18 90 335 519 785 1002 1055 1210 1310
+npm run render:test
+npm run render
+Claude WAJIB membaca isi setiap script sebelum menjalankan pemeriksaan. Hanya typecheck/lint dan validasi aset/timeline non-render yang boleh dijalankan. JANGAN menjalankan still, render:test, render, renderMedia, export frame/video atau preview visual. Pengguna melakukan seluruh pengecekan visual dan render sendiri melalui npm run render. Berikan parameter komposisi yang diperlukan bila repo punya lebih dari satu episode; jangan merusak default pengguna tanpa menjelaskan.
+
+VALIDASI DAN HASIL AKHIR
+Lakukan pemeriksaan non-render yang bermakna: 12 shot berurutan tanpa gap/overlap; fps/resolusi benar; tiap referensi file ada; cue tidak melewati durasi; frame state lampu sesuai; jumlah dan kepemilikan enam koin konsisten; kantong tepat satu; tidak ada narasi/SRT dependency; audio mix tidak digandakan; deterministic animation; master rig tetap; episode lama aman. Jangan membuat test yang hanya membenarkan konstanta tanpa memeriksa integrasi.
+Serahkan seluruh kode shot, reusable ShadowActor, controller lampu/kantong/koin, cast/pose map, shot list dan SFX terintegrasi, hasil validasi non-render, perintah render pengguna serta status Git/PR sebenarnya. Laporkan keterbatasan yang masih perlu diperiksa saat pengguna render: geografi dua bayangan, kontak tangan, timing komedi, safe area dan keterbacaan pada ponsel. Jangan mengklaim sudah menonton hasil film atau menyatakan gerak mulus hanya karena typecheck lolos.

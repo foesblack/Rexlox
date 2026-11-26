@@ -1,0 +1,49 @@
+{
+  "units": "meters, proposed layout; adapt to master rig scale consistently",
+  "world_axes": {
+    "x": "left/right",
+    "y": "up",
+    "z": "depth"
+  },
+  "floor_y": 0,
+  "back_wall_z": -1.25,
+  "rexlox_neutral": [
+    0,
+    0,
+    0
+  ],
+  "pedestal_center": [
+    0.55,
+    0.65,
+    -0.65
+  ],
+  "lamp_A": [
+    -1.5,
+    1.6,
+    2
+  ],
+  "lamp_B": [
+    1.5,
+    1.6,
+    2
+  ],
+  "wall_size": [
+    6,
+    3.2
+  ],
+  "silhouette_wall_offset": 0.025,
+  "depth_rules": [
+    "Dinding matte netral biru/abu, lantai punya garis perspektif dan contact shadow.",
+    "Kabel dan dudukan lampu terlihat singkat; lampu B ada sejak shot pertama.",
+    "Ember awal di lantai kiri, digunakan kembali pada payoff. Tidak ada ember kedua muncul tiba-tiba.",
+    "Pedestal tidak menutupi telapak dan kantong dalam angle depan-samping.",
+    "Lengan bayangan muncul dari dinding dengan ketebalan/kontak terbaca, tidak melewati torso Rexlox."
+  ],
+  "camera_plan": [
+    "Vertical safe area x=160..2000, y=260..3300; sesuaikan overlay YouTube saat framing.",
+    "Jangan letakkan koin, wajah, switch dan jabat tangan pada 18% bawah atau tepi kanan.",
+    "Gunakan minimal tiga ukuran shot: medium 3/4, insert tangan/prop, wide dua siluet.",
+    "Kurangi gerak kamera saat perubahan on/off agar perbandingan terlihat.",
+    "Pembuka harus memperlihatkan Rexlox, koin, dan tangan pencuri sekaligus."
+  ]
+}

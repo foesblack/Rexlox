@@ -1,0 +1,347 @@
+{
+  "fps": 30,
+  "cues": [
+    {
+      "cue_id": "FX001",
+      "frame": 18,
+      "seconds": 0.6,
+      "asset": "audio/sfx/hand_swipe.wav",
+      "gain": 0.85,
+      "duration_frames": 8,
+      "sync": "contact/action; retime together with corresponding visual event"
+    },
+    {
+      "cue_id": "FX005",
+      "frame": 27,
+      "seconds": 0.9,
+      "asset": "audio/sfx/coin_ping.wav",
+      "gain": 0.65,
+      "duration_frames": 10,
+      "sync": "contact/action; retime together with corresponding visual event"
+    },
+    {
+      "cue_id": "FX015",
+      "frame": 151,
+      "seconds": 5.033333333333333,
+      "asset": "audio/sfx/footstep.wav",
+      "gain": 0.5,
+      "duration_frames": 5,
+      "sync": "contact/action; retime together with corresponding visual event"
+    },
+    {
+      "cue_id": "FX016",
+      "frame": 164,
+      "seconds": 5.466666666666667,
+      "asset": "audio/sfx/footstep.wav",
+      "gain": 0.5,
+      "duration_frames": 5,
+      "sync": "contact/action; retime together with corresponding visual event"
+    },
+    {
+      "cue_id": "FX017",
+      "frame": 177,
+      "seconds": 5.9,
+      "asset": "audio/sfx/footstep.wav",
+      "gain": 0.5,
+      "duration_frames": 5,
+      "sync": "contact/action; retime together with corresponding visual event"
+    },
+    {
+      "cue_id": "FX018",
+      "frame": 190,
+      "seconds": 6.333333333333333,
+      "asset": "audio/sfx/footstep.wav",
+      "gain": 0.5,
+      "duration_frames": 5,
+      "sync": "contact/action; retime together with corresponding visual event"
+    },
+    {
+      "cue_id": "FX002",
+      "frame": 198,
+      "seconds": 6.6,
+      "asset": "audio/sfx/hand_swipe.wav",
+      "gain": 0.85,
+      "duration_frames": 8,
+      "sync": "contact/action; retime together with corresponding visual event"
+    },
+    {
+      "cue_id": "FX006",
+      "frame": 205,
+      "seconds": 6.833333333333333,
+      "asset": "audio/sfx/coin_ping.wav",
+      "gain": 0.65,
+      "duration_frames": 10,
+      "sync": "contact/action; retime together with corresponding visual event"
+    },
+    {
+      "cue_id": "FX021",
+      "frame": 205,
+      "seconds": 6.833333333333333,
+      "asset": "audio/sfx/brake_squeak.wav",
+      "gain": 0.85,
+      "duration_frames": 11,
+      "sync": "contact/action; retime together with corresponding visual event"
+    },
+    {
+      "cue_id": "FX022",
+      "frame": 278,
+      "seconds": 9.266666666666667,
+      "asset": "audio/sfx/bucket_clonk.wav",
+      "gain": 0.85,
+      "duration_frames": 13,
+      "sync": "contact/action; retime together with corresponding visual event"
+    },
+    {
+      "cue_id": "FX023",
+      "frame": 321,
+      "seconds": 10.7,
+      "asset": "audio/sfx/bucket_clonk.wav",
+      "gain": 0.45,
+      "duration_frames": 13,
+      "sync": "contact/action; retime together with corresponding visual event"
+    },
+    {
+      "cue_id": "FX003",
+      "frame": 331,
+      "seconds": 11.033333333333333,
+      "asset": "audio/sfx/hand_swipe.wav",
+      "gain": 0.85,
+      "duration_frames": 8,
+      "sync": "contact/action; retime together with corresponding visual event"
+    },
+    {
+      "cue_id": "FX007",
+      "frame": 340,
+      "seconds": 11.333333333333334,
+      "asset": "audio/sfx/coin_ping.wav",
+      "gain": 0.65,
+      "duration_frames": 10,
+      "sync": "contact/action; retime together with corresponding visual event"
+    },
+    {
+      "cue_id": "FX024",
+      "frame": 372,
+      "seconds": 12.4,
+      "asset": "audio/sfx/bucket_clonk.wav",
+      "gain": 0.5,
+      "duration_frames": 13,
+      "sync": "contact/action; retime together with corresponding visual event"
+    },
+    {
+      "cue_id": "FX025",
+      "frame": 474,
+      "seconds": 15.8,
+      "asset": "audio/sfx/switch_click.wav",
+      "gain": 0.8,
+      "duration_frames": 3,
+      "sync": "contact/action; retime together with corresponding visual event"
+    },
+    {
+      "cue_id": "FX028",
+      "frame": 475,
+      "seconds": 15.833333333333334,
+      "asset": "audio/sfx/shadow_vanish.wav",
+      "gain": 0.85,
+      "duration_frames": 12,
+      "sync": "contact/action; retime together with corresponding visual event"
+    },
+    {
+      "cue_id": "FX026",
+      "frame": 567,
+      "seconds": 18.9,
+      "asset": "audio/sfx/switch_click.wav",
+      "gain": 0.8,
+      "duration_frames": 3,
+      "sync": "contact/action; retime together with corresponding visual event"
+    },
+    {
+      "cue_id": "FX029",
+      "frame": 568,
+      "seconds": 18.933333333333334,
+      "asset": "audio/sfx/shadow_appear.wav",
+      "gain": 0.85,
+      "duration_frames": 15,
+      "sync": "contact/action; retime together with corresponding visual event"
+    },
+    {
+      "cue_id": "FX004",
+      "frame": 590,
+      "seconds": 19.666666666666668,
+      "asset": "audio/sfx/hand_swipe.wav",
+      "gain": 0.85,
+      "duration_frames": 8,
+      "sync": "contact/action; retime together with corresponding visual event"
+    },
+    {
+      "cue_id": "FX008",
+      "frame": 600,
+      "seconds": 20.0,
+      "asset": "audio/sfx/coin_ping.wav",
+      "gain": 0.65,
+      "duration_frames": 10,
+      "sync": "contact/action; retime together with corresponding visual event"
+    },
+    {
+      "cue_id": "FX031",
+      "frame": 706,
+      "seconds": 23.533333333333335,
+      "asset": "audio/sfx/idea_chime.wav",
+      "gain": 0.7,
+      "duration_frames": 14,
+      "sync": "contact/action; retime together with corresponding visual event"
+    },
+    {
+      "cue_id": "FX027",
+      "frame": 762,
+      "seconds": 25.4,
+      "asset": "audio/sfx/switch_click.wav",
+      "gain": 0.8,
+      "duration_frames": 3,
+      "sync": "contact/action; retime together with corresponding visual event"
+    },
+    {
+      "cue_id": "FX030",
+      "frame": 763,
+      "seconds": 25.433333333333334,
+      "asset": "audio/sfx/shadow_appear.wav",
+      "gain": 0.85,
+      "duration_frames": 15,
+      "sync": "contact/action; retime together with corresponding visual event"
+    },
+    {
+      "cue_id": "FX032",
+      "frame": 870,
+      "seconds": 29.0,
+      "asset": "audio/sfx/rubber_tug.wav",
+      "gain": 0.85,
+      "duration_frames": 12,
+      "sync": "contact/action; retime together with corresponding visual event"
+    },
+    {
+      "cue_id": "FX033",
+      "frame": 913,
+      "seconds": 30.433333333333334,
+      "asset": "audio/sfx/rubber_tug.wav",
+      "gain": 0.85,
+      "duration_frames": 12,
+      "sync": "contact/action; retime together with corresponding visual event"
+    },
+    {
+      "cue_id": "FX034",
+      "frame": 960,
+      "seconds": 32.0,
+      "asset": "audio/sfx/rubber_tug.wav",
+      "gain": 0.85,
+      "duration_frames": 12,
+      "sync": "contact/action; retime together with corresponding visual event"
+    },
+    {
+      "cue_id": "FX035",
+      "frame": 1002,
+      "seconds": 33.4,
+      "asset": "audio/sfx/pouch_rip.wav",
+      "gain": 0.85,
+      "duration_frames": 9,
+      "sync": "contact/action; retime together with corresponding visual event"
+    },
+    {
+      "cue_id": "FX009",
+      "frame": 1020,
+      "seconds": 34.0,
+      "asset": "audio/sfx/coin_ping.wav",
+      "gain": 0.65,
+      "duration_frames": 10,
+      "sync": "contact/action; retime together with corresponding visual event"
+    },
+    {
+      "cue_id": "FX010",
+      "frame": 1027,
+      "seconds": 34.233333333333334,
+      "asset": "audio/sfx/coin_ping.wav",
+      "gain": 0.65,
+      "duration_frames": 10,
+      "sync": "contact/action; retime together with corresponding visual event"
+    },
+    {
+      "cue_id": "FX011",
+      "frame": 1034,
+      "seconds": 34.46666666666667,
+      "asset": "audio/sfx/coin_ping.wav",
+      "gain": 0.65,
+      "duration_frames": 10,
+      "sync": "contact/action; retime together with corresponding visual event"
+    },
+    {
+      "cue_id": "FX012",
+      "frame": 1041,
+      "seconds": 34.7,
+      "asset": "audio/sfx/coin_ping.wav",
+      "gain": 0.65,
+      "duration_frames": 10,
+      "sync": "contact/action; retime together with corresponding visual event"
+    },
+    {
+      "cue_id": "FX013",
+      "frame": 1048,
+      "seconds": 34.93333333333333,
+      "asset": "audio/sfx/coin_ping.wav",
+      "gain": 0.65,
+      "duration_frames": 10,
+      "sync": "contact/action; retime together with corresponding visual event"
+    },
+    {
+      "cue_id": "FX014",
+      "frame": 1055,
+      "seconds": 35.166666666666664,
+      "asset": "audio/sfx/coin_ping.wav",
+      "gain": 0.65,
+      "duration_frames": 10,
+      "sync": "contact/action; retime together with corresponding visual event"
+    },
+    {
+      "cue_id": "FX019",
+      "frame": 1133,
+      "seconds": 37.766666666666666,
+      "asset": "audio/sfx/footstep.wav",
+      "gain": 0.5,
+      "duration_frames": 5,
+      "sync": "contact/action; retime together with corresponding visual event"
+    },
+    {
+      "cue_id": "FX020",
+      "frame": 1145,
+      "seconds": 38.166666666666664,
+      "asset": "audio/sfx/footstep.wav",
+      "gain": 0.5,
+      "duration_frames": 5,
+      "sync": "contact/action; retime together with corresponding visual event"
+    },
+    {
+      "cue_id": "FX036",
+      "frame": 1210,
+      "seconds": 40.333333333333336,
+      "asset": "audio/sfx/conspiracy_sting.wav",
+      "gain": 0.8,
+      "duration_frames": 21,
+      "sync": "contact/action; retime together with corresponding visual event"
+    },
+    {
+      "cue_id": "FX037",
+      "frame": 1290,
+      "seconds": 43.0,
+      "asset": "audio/sfx/hand_swipe.wav",
+      "gain": 0.5,
+      "duration_frames": 8,
+      "sync": "contact/action; retime together with corresponding visual event"
+    }
+  ],
+  "music": {
+    "file": "audio/music/cartoon_pluck_bed_44s.wav",
+    "start_frame": 0,
+    "end_frame_exclusive": 1320,
+    "gain": 0.65,
+    "type": "simple_original_instrumental_sketch",
+    "replaceable": true,
+    "note": "Musik pendukung sederhana, boleh diganti aset repo berlisensi. Jangan menambah suara manusia atau lagu berhak cipta tanpa izin."
+  }
+}

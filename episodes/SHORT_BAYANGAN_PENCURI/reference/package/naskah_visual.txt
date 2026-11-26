@@ -1,0 +1,75 @@
+BAYANGANKU MENCURI SEMUA ROBUXKU!
+Short komedi tanpa dialog — acuan 44 detik, 30 fps, vertikal 4K.
+Tidak ada suara manusia, narasi, subtitle dialog, teks penjelas, logo intro atau CTA. Koin emas dengan simbol Robux generik adalah properti fiksi; bukan saldo nyata.
+
+SH01 | 0.0–1.8 detik | Koin dicuri lebih dulu
+AKSI: Frame 0 tangan Rexlox SUDAH bergerak menuju C01. Tangan bayangan menyimpang pada f6, mendahului Rexlox, menyambar C01 pada f18–27 dan menyimpannya di kantong pada f36. Koin lenyap dari tempat asal melalui gerak yang terlihat, bukan jump cut.
+EKSPRESI: Rexlox percaya diri lalu terhenti; bayangan tersenyum nakal.
+KAMERA: Medium three-quarter, Rexlox foreground kiri, bayangan dan koin kanan terlihat dalam satu frame.
+KONTINUITAS: A on / B off; C01 di kantong bayangan sesudah f36.
+
+SH02 | 1.8–4.2 detik | Siapa yang bergerak sendiri?
+AKSI: Rexlox melihat tangan kosong, lalu menoleh ke bayangan. Ia mengangkat tangan uji; bayangan sempat mengikuti, kemudian melambaikan C01 dan memasukkannya lagi.
+EKSPRESI: Alis Rexlox naik lalu menurun curiga. Bayangan menahan tawa dengan bahu.
+KAMERA: Close-up reaksi Rexlox lalu over-shoulder ke bayangan, tanpa memutus posisi dinding.
+KONTINUITAS: A on / B off; jangan menambah koin.
+
+SH03 | 4.2–8.4 detik | Balapan ke tumpukan koin
+AKSI: Rexlox melihat C02–C04 di pedestal sebelah. Antisipasi membungkuk f133, berlari f146–194. Bayangan mengulur lengan melintasi dinding, menggeser tumpukan ke kantong pada f190–207. Rexlox mengerem, tangan menggenggam udara lalu menatap kantong yang membesar.
+EKSPRESI: Rexlox kompetitif lalu kesal. Bayangan menunjuk pelipis dengan sombong.
+KAMERA: Tracking pendek sepanjang panggung; keduanya tetap terbaca dalam vertikal.
+KONTINUITAS: C01–C04 sekarang di satu kantong; C05 dan C06 masih milik Rexlox.
+
+SH04 | 8.4–12.8 detik | Jebakan ember gagal
+AKSI: Rexlox mengeluarkan C05, meletakkannya dekat dinding lalu menutup dengan ember. Ia duduk di samping sambil menyilangkan tangan. Lengan bayangan menonjol dari dinding, menyelipkan jari di bibir ember, mengangkat sedikit, mengambil C05 dan menutup lagi. Rexlox mengangkat ember: kosong.
+EKSPRESI: Rexlox puas lalu mata melebar. Bayangan pura-pura tidak tahu sambil menepuk kantong.
+KAMERA: Medium rendah; insert bibir ember harus memperlihatkan kontak tangan.
+KONTINUITAS: C01–C05 di kantong bayangan; C06 koin terakhir di saku Rexlox.
+
+SH05 | 12.8–15.4 detik | Menemukan sakelar
+AKSI: Rexlox merogoh saku dan mengeluarkan C06. Kantong sakunya terbalik: tidak ada lagi. Ia mengikuti arah bayangan sampai ke lampu A, melirik sakelar dan tersenyum mendapat ide.
+EKSPRESI: Kesal berubah penasaran lalu percaya diri.
+KAMERA: Insert koin terakhir di telapak, rack focus ke sakelar lampu A.
+KONTINUITAS: C06 masih di tangan Rexlox. B tampak sejak establishing dalam keadaan mati, bukan muncul mendadak.
+
+SH06 | 15.4–18.6 detik | Lampu padam, bayangan hilang
+AKSI: Rexlox meletakkan C06 pada pedestal, menekan OFF lampu A pada f474. Siluet dan kantong menghilang f475–484. Ambient tetap menyinari Rexlox. Ia mengambil C06 kembali pada f519, menguji area kosong dengan tangan lalu tersenyum lega.
+EKSPRESI: Rexlox senang karena merasa menemukan solusi.
+KAMERA: Wide terkunci sebelum dan sesudah switch agar hilangnya jelas.
+KONTINUITAS: A off / B off. C01–C05 tersimpan dalam kantong magis tersembunyi, tidak berada di lantai. C06 di tangan Rexlox.
+
+SH07 | 18.6–21.8 detik | Menyala, dicuri lagi
+AKSI: Rexlox menyalakan A kembali pada f567 sambil memegang C06 dan mengira sudah aman. Bayangan muncul, lengan segera bergerak f582–597 dan mengambil C06; kantong muncul lagi dengan enam koin. Rexlox menatap tangan kosong, kedua bahu jatuh.
+EKSPRESI: Lega berubah jengkel; bayangan nyengir.
+KAMERA: Komposisi sama SH06, kamera sedikit mendekat setelah reaksi.
+KONTINUITAS: A on / B off; semua C01–C06 kini di kantong yang sama.
+
+SH08 | 21.8–25.0 detik | Dua lampu
+AKSI: Rexlox melihat A, lalu lampu B yang mati. Ia menggeser B ke sudut berlawanan pada dudukan beroda dan mengunci rodanya. Melihat dua arah cahaya yang mungkin, ia menyeringai kecil lalu meraih switch B.
+EKSPRESI: Frustrasi berubah ide; jangan pakai ikon bohlam/teks penjelas.
+KAMERA: Insert tatapan Rexlox ke lampu A lalu B; two-shot Rexlox dan B dalam komposisi vertikal.
+KONTINUITAS: B belum menyala. A tetap menyala. Kantong enam koin tetap dengan bayangan pertama.
+
+SH09 | 25.0–28.6 detik | Bayangan kedua muncul
+AKSI: B menyala f762. Bayangan kedua muncul f763–784 pada arah berlawanan. Keduanya awalnya mengikuti gerak Rexlox sesaat. Bayangan kedua melihat SATU kantong berisi koin yang dipegang pertama, menunjuk dirinya, lalu meraih ujung lain kantong.
+EKSPRESI: Rexlox pura-pura polos. Dua bayangan saling menatap curiga.
+KAMERA: Wide vertikal: Rexlox bawah-tengah, dua siluet di dinding atas kiri/kanan.
+KONTINUITAS: A on / B on. Satu Rexlox, dua bayangan, satu kantong, enam koin.
+
+SH10 | 28.6–33.8 detik | Berebut kantong yang sama
+AKSI: Bayangan pertama menarik kantong kiri, kedua menarik kanan. Tiga tarikan dengan kekuatan meningkat f870, f913, f960; masing-masing anticipation, tarik, rebound. Rexlox melihat ke atas lalu mengambil ember kosong dan menempatkannya di bawah. Jahitan kantong meregang, terbuka f1002.
+EKSPRESI: Bayangan makin serakah, Rexlox diam-diam menunggu dengan ember.
+KAMERA: Medium dua bayangan dengan bagian atas Rexlox di bawah frame; insert jahitan menegang.
+KONTINUITAS: Semua koin tetap di kantong hingga jahitan terbuka. Kantong bukan terduplikasi.
+
+SH11 | 33.8–38.0 detik | Koin kembali ke Rexlox
+AKSI: C01–C06 jatuh berurutan f1015–1055 ke ember yang dipegang Rexlox; enam kontak terbaca, tidak ada hujan koin tak terbatas. Rexlox mengangkat ember sebagai bukti menang, menuangkannya ke kantongnya lalu pergi dua langkah. Bayangan kehilangan pegangan, saling menyalahkan.
+EKSPRESI: Rexlox lega dan bangga; bayangan malu lalu kesal.
+KAMERA: Tilt mengikuti enam koin jatuh ke ember, lalu close-up senyum Rexlox.
+KONTINUITAS: Kantong bayangan kosong dan sobek. Rexlox kembali memiliki enam koin. Kedua lampu masih on.
+
+SH12 | 38.0–44.0 detik | Dua pencuri bekerja sama
+AKSI: Dua bayangan berhenti bertengkar f1158. Keduanya melihat Rexlox, lalu saling menatap dan berjabat tangan f1195–1222. Rexlox tidak melihat; ia mengeluarkan C06 untuk mengaguminya. Dua tangan bayangan merayap dari sisi frame f1260–1319, berhenti sesaat sebelum menyentuh koin. Potong.
+EKSPRESI: Rexlox puas; bayangan bersekongkol dengan senyum tipis.
+KAMERA: Over-shoulder Rexlox berjalan menjauh; dua bayangan tetap terbaca di belakang. Akhir medium tangan dan koin.
+KONTINUITAS: Satu koin C06 terlihat di tangan, lima lainnya tetap dalam kantong Rexlox. Tidak ada pencurian tambahan sebelum akhir.

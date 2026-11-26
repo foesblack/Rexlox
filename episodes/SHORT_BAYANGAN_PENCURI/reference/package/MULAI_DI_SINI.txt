@@ -1,0 +1,7 @@
+REXLOX — BAYANGANKU MENCURI SEMUA ROBUXKU!
+Paket produksi Short komedi tanpa dialog. Acuan 44 detik / 1320 frame / 30 fps, 2160x3840 vertikal 4K.
+Unggah ZIP ke Claude dan mulai dari PROMPT_CLAUDE.txt.
+Tidak ada narasi MP3, dialog, SRT, atau biaya ElevenLabs. WAV yang disertakan hanya SFX dan musik instrumental sederhana buatan lokal.
+storyboard.json / naskah_visual.txt = cerita dan acting. timing.json / shot_list.csv = timing aksi. shadow_rules.json / continuity_events.json = aturan bayangan dan enam koin. sfx_cues.json = penempatan efek.
+Claude mengimplementasikan kode di repo yang ada dan melakukan validasi non-render saja. Pengguna memeriksa visual dan menjalankan npm run render sendiri.
+Paket ini belum merupakan video animasi jadi. Tidak ada jaminan hasil views.

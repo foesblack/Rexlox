@@ -1,0 +1,25 @@
+{
+  "type": "cartoon_magic_explicitly_fictional",
+  "real_cast_shadows": "Geometri dunia memakai shadow lighting biasa. Siluet antagonis adalah rig karakter magis terpisah, bukan hasil shadow-map yang dipaksa berakting.",
+  "visibility": {
+    "A_on_B_off": "Siluet A dan kantong curian terlihat",
+    "A_off_B_off": "Kedua siluet dan kantong tersembunyi; isi kantong tetap tersimpan",
+    "A_on_B_on": "Dua siluet terlihat dan memperebutkan satu kantong yang sama"
+  },
+  "bag_count": 1,
+  "coin_ids": [
+    "C01",
+    "C02",
+    "C03",
+    "C04",
+    "C05",
+    "C06"
+  ],
+  "coin_count": 6,
+  "coin_conservation": true,
+  "coin_transport": "Lengan magis boleh keluar dari bidang dinding untuk menyentuh prop dunia 3D. Seluruh jalur tangan, koin dan kantong harus terlihat; tidak teleport saat kamera memotong.",
+  "no_body_redesign": "Siluet mengikuti outline master Rexlox, termasuk rambut dan goggles, dengan mata dan mulut terang untuk acting. Rexlox fisik tetap 3D master.",
+  "two_lights": "A dan B adalah spot utama dari sisi berlawanan ke Rexlox dan dinding belakang. Siluet kiri/kanan diposisikan sesuai arah sumber, tidak bertumpuk. Keduanya harus terbaca dalam 9:16.",
+  "ambient": "Ambient/fill boleh menjaga tubuh Rexlox terlihat ketika A dan B mati, tetapi tidak menciptakan siluet antagonis tambahan.",
+  "ending": "Kedua lampu tetap menyala; dua siluet masih memiliki sumber. Rexlox berbalik dan tidak menyaksikan jabat tangan."
+}

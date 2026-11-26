@@ -1,0 +1,152 @@
+[
+  {
+    "file": "audio/ASAL_ASET.txt",
+    "bytes": 406,
+    "sha256": "5ad19beb81133c61c7eb43ea63f531683c6363e2e2f9001683aaf8b27cbad3a3"
+  },
+  {
+    "file": "audio/music/cartoon_pluck_bed_44s.wav",
+    "bytes": 4224044,
+    "sha256": "1267ba16b0bd6cedd8fcf553e2b951367b3ead2f15d9738256acce785176306c"
+  },
+  {
+    "file": "audio/reference_sfx_music_only.wav",
+    "bytes": 4224044,
+    "sha256": "5287fe7533a9f8c21a5801cb6bcf8913da97ed6367f6df487f82a03d2fcae7b7"
+  },
+  {
+    "file": "audio/sfx/brake_squeak.wav",
+    "bytes": 33644,
+    "sha256": "c44e473db6d96ab9b01d3d47ee7288acdbd33d7d5287d95fd3fa7d189bce12b5"
+  },
+  {
+    "file": "audio/sfx/bucket_clonk.wav",
+    "bytes": 40364,
+    "sha256": "605b51f6c8ee9b34e6c7e5a97ea755fce66a2173e2d129c27cee05fb24f68c97"
+  },
+  {
+    "file": "audio/sfx/coin_ping.wav",
+    "bytes": 30764,
+    "sha256": "192b19ca11223d949ea066124e8bdc13d9d847d3a3603cb61f8847518e233289"
+  },
+  {
+    "file": "audio/sfx/conspiracy_sting.wav",
+    "bytes": 67244,
+    "sha256": "263252997aa63b8cab71fd4b0e584d6d5c333f38d1b3d6c6f61a6077655134c9"
+  },
+  {
+    "file": "audio/sfx/footstep.wav",
+    "bytes": 14444,
+    "sha256": "f51c159f0b39786d18d047c6674b61dcf1b407db8309870ed58a61fed6987c52"
+  },
+  {
+    "file": "audio/sfx/hand_swipe.wav",
+    "bytes": 23084,
+    "sha256": "8fe2395b384d5e25e0b1da94b039ded3e72a47567455d931a0578514687e36c0"
+  },
+  {
+    "file": "audio/sfx/idea_chime.wav",
+    "bytes": 43244,
+    "sha256": "8df3afd05cacce91de25f96f061c29db9180302ebacc963c31f76719544faf21"
+  },
+  {
+    "file": "audio/sfx/pouch_rip.wav",
+    "bytes": 28844,
+    "sha256": "990be5811bbc2c2b3b141ee1881d90dcecc9f7277d79a061f73d2cc4b6da851b"
+  },
+  {
+    "file": "audio/sfx/rubber_tug.wav",
+    "bytes": 36524,
+    "sha256": "0c9d7f3fc182eae79c61530016485e1c569758b73e976d2f418a3a6eee6c04b6"
+  },
+  {
+    "file": "audio/sfx/shadow_appear.wav",
+    "bytes": 48044,
+    "sha256": "16e020056dba65a1467b9ef028cf6c97cc1fd9246109bb173fd36d20203ef4de"
+  },
+  {
+    "file": "audio/sfx/shadow_vanish.wav",
+    "bytes": 38444,
+    "sha256": "f9cda4d249ea995ecbcbb1e5313beee288fae7f00d2f5113facaef15f996c180"
+  },
+  {
+    "file": "audio/sfx/switch_click.wav",
+    "bytes": 8684,
+    "sha256": "4071cd1487ec755c07467361fd342c3502e33546da026025a8c8ed936d0a40ec"
+  },
+  {
+    "file": "audio_manifest.json",
+    "bytes": 4120,
+    "sha256": "a4460f315c7fe72407303d7da3d3753bee9f35ab80098590c253805da7cc797b"
+  },
+  {
+    "file": "continuity_events.json",
+    "bytes": 2315,
+    "sha256": "ec5c5df9e0bae39007f873d2841fad8a257c43a293db839f0a24030fbeac62ed"
+  },
+  {
+    "file": "MULAI_DI_SINI.txt",
+    "bytes": 786,
+    "sha256": "670c4d037b56a47c3411d38ba5e86f37b136032ceecd6665a82196c83ce9ca43"
+  },
+  {
+    "file": "naskah_visual.txt",
+    "bytes": 6851,
+    "sha256": "14c42321e33a80bdfb0fd605e05ff9f1912cf3594bc3b387b37156cc90e0f25b"
+  },
+  {
+    "file": "production_status.json",
+    "bytes": 245,
+    "sha256": "e98e1e044eb034763be3a577515a3b8b0b5819760763ada1cdcc1a91fcbd1501"
+  },
+  {
+    "file": "PROMPT_CLAUDE.txt",
+    "bytes": 12248,
+    "sha256": "b8a2a4e636f73aa71f0a32f33bea0df0b408b3268aa4c86da79b20ba500fc17a"
+  },
+  {
+    "file": "references/character-sheet-v1.1.png",
+    "bytes": 2868624,
+    "sha256": "80a3d1b20065f4fbe55eb64537ac8916dddad12723664933d02ce2ae2c8a9715"
+  },
+  {
+    "file": "sfx_cues.csv",
+    "bytes": 4507,
+    "sha256": "4631c2e7dfaafb3da3fd64b091922078af73e5023c0df2a3a3d796b1c6a282fa"
+  },
+  {
+    "file": "sfx_cues.json",
+    "bytes": 10371,
+    "sha256": "5032d4781b435df393935fb3c841bf209c8a5ae9c52d1b2a83fcc52f45267f86"
+  },
+  {
+    "file": "shadow_rules.json",
+    "bytes": 1474,
+    "sha256": "8bfd65b3070f9a449dfaa4f43ac50e49c8d044ff475ed36283336b9935742f1a"
+  },
+  {
+    "file": "shot_list.csv",
+    "bytes": 6919,
+    "sha256": "f1a571bcbdc615f7ca31bacdb74e97efd28c622b1584084fd509c10e02724e5f"
+  },
+  {
+    "file": "stage_and_camera.json",
+    "bytes": 1447,
+    "sha256": "15b9b40ba9d526c00b74de17c0bccd6190873a3db52241dfc74f8eb33d2c0837"
+  },
+  {
+    "file": "storyboard.json",
+    "bytes": 10344,
+    "sha256": "c2f3870de7fb9d0da59727ec69d80370a78b1bec9c08fb1c9a741afe7bc2f0d8"
+  },
+  {
+    "file": "timing.json",
+    "bytes": 2054,
+    "sha256": "f620f8787480d4abfc98911b1f57c58c30f1596ce9e43cb4b8af1b366f6a266f"
+  },
+  {
+    "file": "validation.json",
+    "bytes": 1127,
+    "sha256": "2b1b4bcdbc11f6b1ac7fe470e1291f1bb63cb18eb901d060c4dbddd48847e054"
+  }
+]
