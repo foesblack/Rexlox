@@ -267,26 +267,41 @@ export const marketColliders = (): OBB[] => [...STALLS.map(([x, z, r], i) => sta
 
 /* ================================================= PLAZA */
 
-export const PLAZA = { desk: { x: -1.6, z: -2.2, top: 1.15 }, tower: [7.6, 0, -6.2] as Vec3, hall: { z: -9.5 } } as const;
-/** Two-button desk: MODE (red, left of the user) and PULIHKAN (green, right). Button tops at `top` + offsets. */
+export const PLAZA = { desk: { x: -1.0, z: -2.3, top: 1.0 }, tower: [7.6, 0, -6.2] as Vec3, hall: { z: -9.5 } } as const;
+/**
+ * Two-button desk; the user stands on its +Z side facing −Z (the panel above faces the user and the camera
+ * side). MODE (red) at local x +0.5 = under the user's right hand, PULIHKAN (green) at x −0.5.
+ * `p` = (centre x, top height, centre z).
+ */
 export const Desk3D = ({ p, yaw = 0, pressMode = 0, pressRestore = 0, modeOn = false }: { p: Vec3; yaw?: number; pressMode?: number; pressRestore?: number; modeOn?: boolean }) => (
 	<group position={[p[0], 0, p[2]]} rotation={[0, yaw, 0]}>
 		<Box p={[0, (p[1] - 0.12) / 2, 0]} s={[1.9, p[1] - 0.12, 0.8]} c="#33405C" />
 		<Box p={[0, p[1] - 0.06, 0]} s={[2.0, 0.12, 0.9]} c="#202A40" />
 		{[
-			[-0.5, '#E5484D', pressMode, modeOn],
-			[0.5, '#3FBF4F', pressRestore, false],
+			[0.5, '#E5484D', pressMode, modeOn],
+			[-0.5, '#3FBF4F', pressRestore, false],
 		].map(([x, c, pr, on], i) => (
 			<group key={i}>
 				<Cyl p={[x as number, p[1] + 0.02, 0]} rt={0.26} h={0.06} c="#10182A" />
 				<Cyl p={[x as number, p[1] + 0.06 - 0.04 * (pr as number), 0]} rt={0.21} h={0.08} m={glow(c as string, (on as boolean) || (pr as number) > 0.4 ? 1.3 : 0.45)} />
 			</group>
 		))}
-		<Sign lines={['MODE']} w={0.7} h={0.22} pos={[-0.5, p[1] - 0.3, 0.46]} bg="#5A1418" fg="#FFFFFF" />
-		<Sign lines={['PULIHKAN']} w={0.7} h={0.22} pos={[0.5, p[1] - 0.3, 0.46]} bg="#14502A" fg="#FFFFFF" />
+		<Sign lines={['MODE']} w={0.7} h={0.22} pos={[0.5, p[1] - 0.3, 0.46]} bg="#5A1418" fg="#FFFFFF" />
+		<Sign lines={['PULIHKAN']} w={0.7} h={0.22} pos={[-0.5, p[1] - 0.3, 0.46]} bg="#14502A" fg="#FFFFFF" />
 	</group>
 );
-export const Plaza3D = ({ f, tower, towerFlash = -999, hall = 1 }: { f: number; tower: number | null; towerFlash?: number; hall?: number }) => (
+/** Plaza tiles that lift into obby platforms when MODE PERMAINAN starts (`k` 0..1, staggered). */
+const LIFT: [number, number, number][] = [
+	[-8.8, 3.2, 0.9],
+	[-6.6, 5.2, 1.6],
+	[-4.4, 6.4, 0.6],
+	[5.4, 5.6, 1.2],
+	[7.6, 3.8, 2.0],
+	[9.8, 1.6, 0.8],
+	[-10.6, -1.0, 1.4],
+	[11.2, -2.4, 2.4],
+];
+export const Plaza3D = ({ f, tower, towerFlash = -999, hall = 1, lift = 0 }: { f: number; tower: number | null; towerFlash?: number; hall?: number; lift?: number }) => (
 	<group>
 		<Ground w={70} d={50} c="#B8B4A8" z={-4} />
 		{Array.from({ length: 10 }, (_, i) => Array.from({ length: 6 }, (_, j) => ((i + j) % 2 ? <Plane key={`${i}-${j}`} x={-10 + i * 2.2} z={-6 + j * 2.2} w={2.16} d={2.16} c="#A8A498" y={0.014} /> : null)))}
@@ -300,6 +315,12 @@ export const Plaza3D = ({ f, tower, towerFlash = -999, hall = 1 }: { f: number; 
 			</group>
 		) : null}
 		<CounterTower p={PLAZA.tower} value={tower} f={f} flashAt={towerFlash} rot={-0.35} />
+		{lift > 0
+			? LIFT.map(([x, z, h], i) => {
+					const k = Math.max(0, Math.min(1, lift * 1.6 - i * 0.08));
+					return k > 0 ? <Pad key={i} p={[x, h * k * k * (3 - 2 * k), z]} w={2.1} d={2.1} c={['#5EC3F0', '#FFD43B', '#3FBF4F', '#E5484D'][i % 4]} bob={0.05 * Math.sin(f / 26 + i) * k} /> : null;
+				})
+			: null}
 		{[-9, 9].map((x) => (
 			<Tree key={x} p={[x, 0, -3.6]} f={f} />
 		))}

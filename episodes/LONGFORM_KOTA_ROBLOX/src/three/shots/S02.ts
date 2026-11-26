@@ -1,31 +1,29 @@
 import type { ShotSpec } from '../shotTypes.ts';
 import { ex, off, shotIn } from './h.ts';
 
-/** S02 — SATU MILIAR? BUNGKUS. Toko: etalase sepatu kiri (−3, −2), kasir kanan-belakang, pintu di dinding kanan. */
-const s = shotIn('SHOP');
+/**
+ * S02 — PAGI PALING MENYENANGKAN. Kamar (kasur kiri, lampu gantung (−0,7; −0,6), jendela di dinding
+ * belakang x 1,7) → jalan kampung-kota (kios koran kiri, pagar rendah melintang di x 3,6, jalan raya di
+ * depan, toko di seberang). Tiga lapis kedalaman warga di jalan.
+ */
+const r = shotIn('ROOM');
+const s = shotIn('STREET');
 export const SHOTS: ShotSpec[] = [
-	s('S02-01', 0, 'INSERT', [-5.6, 2.0, -0.9], [-3.0, 1.45, -2.0], 26, 'Kilau emas menjadi sepatu emas di etalase', 'Sepatu berputar pelan di balik kaca', { cam2: [-5.0, 1.85, -1.1], transition: 'kilau dari S01', exceptions: off('insert produk: sapaan Penjual mulai off-screen') }),
-	s('S02-02', 46, 'MEDIUM 3/4', [0.4, 2.3, 2.6], [-0.6, 1.95, -1.6], 32, 'Penjual menawarkan dengan percaya diri', 'Tangan terbuka ke etalase', { subject: 'PENJUAL', gaze: 'Rexlox', listener: 'Rexlox menempel di kaca' }),
-	s('S02-03', 112, 'MEDIUM 3/4', [-3.9, 2.0, -4.0], [-3.0, 1.9, 0.0], 34, 'Rexlox menempelkan wajah ke kaca (dari balik etalase)', 'Badan condong, mata mengikuti sepatu', { subject: 'REXLOX', exceptions: [...off('reaksi pendengar: suara Penjual off-screen'), ...ex('clearance', 'kamera di antara rak dan etalase')] }),
-	s('S02-04', 'line:REXLOX_001-4', 'MEDIUM 3/4', [-0.8, 2.2, 2.6], [-3.0, 1.95, 0.0], 30, 'Harganya?', 'Rexlox menoleh ke Penjual lebih dulu dengan mata', { subject: 'REXLOX', gaze: 'Penjual' }),
-	s('S02-05', 204, 'INSERT', [1.6, 2.0, 2.3], [1.45, 1.75, -0.7], 30, 'Papan harga dibalik', 'Papan berputar: 1.000.000.000 ROBUX', { prop: 'papan harga', ui: undefined, exceptions: off('insert papan: ekor kata "Harganya?" off-screen') }),
-	s('S02-06', 'line:REXLOX_002-2', 'CLOSE', [-1.2, 2.2, 2.2], [-3.0, 1.95, 0.0], 28, 'Bungkus.', 'Wajah datar, alis satu naik', { subject: 'REXLOX' }),
-	s('S02-07', 'lineEnd:REXLOX_002', 'MEDIUM 3/4', [-0.2, 2.2, 2.7], [-0.6, 1.9, -1.6], 32, 'Penjual memastikan', 'Papan hampir jatuh, tangan menahan, mata membesar', { subject: 'PENJUAL', gaze: 'Rexlox' }),
-	s('S02-08', 'lineEnd:PENJUAL_002-4', 'INSERT', [-2.2, 2.2, 2.0], [-3.0, 2.0, 0.0], 30, 'Saldo', 'SALDO ROBUX: angka masih sangat panjang', { anchor: 'saldo', exceptions: off('insert saldo: ekor kalimat Penjual off-screen') }),
-	s('S02-09', 'line:REXLOX_003-3', 'TWO-SHOT', [-1.6, 2.4, 4.2], [-1.8, 1.8, -0.8], 34, 'Ejekan santai', 'Rexlox mengangkat bahu, Penjual diam', { subject: ['REXLOX', 'PENJUAL'] }),
-	s('S02-10', 'line:PEMAIN_A_001-5', 'MEDIUM 3/4', [4.4, 2.2, 2.4], [6.3, 1.9, 0.9], 32, 'Pemain di pintu berhenti', 'Pemain A menunjuk etalase yang kosong', { subject: 'PEMAIN_A', gaze: 'sepatu' }),
-	s('S02-11', 'lineEnd:PEMAIN_A_001', 'INSERT', [-1.5, 0.7, 1.9], [-2.9, 0.35, 0.2], 34, 'Sepatu emas di kaki', 'Rexlox melangkah: cahaya emas di lantai', { cam2: [-0.4, 0.6, 2.4], look2: [-2.0, 0.3, 0.6], contact: 'telapak menapak', audio: 'langkah emas' }),
-	s('S02-12', 584, 'MEDIUM 3/4', [1.6, 2.1, 3.4], [-1.0, 1.7, 1.0], 36, 'Langkah sengaja lambat', 'Dada naik, dagu naik, langkah pendek', { subject: 'REXLOX', listener: 'Pemain A mengikuti dengan mata' }),
-	s('S02-13', 'line:REXLOX_004+50', 'TWO-SHOT', [3.4, 2.4, 5.4], [2.8, 1.7, 1.0], 38, 'Yang punya siapa', 'Rexlox pamer; Pemain A menatap sepatu', { subject: ['REXLOX', 'PEMAIN_A'] }),
-	s('S02-14', 'line:NARATOR_001-5', 'WIDE', [-1.4, 3.2, 6.4], [0.6, 1.6, -1.4], 40, 'Montase 1: mahkota', 'Rexlox di kasir; mahkota naik ke kepala; Penjual menyerahkan', { cam2: [-0.6, 2.8, 5.2], npc: 'Penjual di balik kasir' }),
-	s('S02-15', 870, 'WIDE', [0.6, 2.4, 6.6], [3.4, 1.4, 2.0], 38, 'Montase 2: kendaraan mewah', 'Rexlox mengelilingi mobil, menepuk kapnya', { cam2: [1.4, 2.2, 6.2], prop: 'mobil emas', exceptions: ex('away', 'montase: Rexlox mengelilingi mobil, tanpa dialog') }),
-	s('S02-16', 966, 'WIDE', [-4.6, 2.6, 6.2], [-0.2, 1.1, 1.6], 38, 'Montase 3: troli penuh', 'Penjual mendorong troli yang makin penuh', { cam2: [-3.4, 2.4, 5.8], prop: 'troli' }),
-	s('S02-17', 1098, 'WIDE', [4.8, 2.4, 6.0], [0.2, 1.2, 1.4], 40, 'Montase 4: troli kedua', 'Troli tambahan datang; Rexlox berjalan di depan', { cam2: [4.0, 2.3, 5.2], prop: 'dua troli' }),
-	s('S02-18', 'line:PENJUAL_003-6', 'MEDIUM 3/4', [2.6, 2.2, 4.2], [2.2, 1.9, 0.8], 32, 'Yang ini juga?', 'Penjual mengangkat kotak', { subject: 'PENJUAL', gaze: 'Rexlox' }),
-	s('S02-19', 'line:REXLOX_005-4', 'CLOSE', [-0.2, 2.2, 4.2], [-0.8, 2.0, 1.2], 28, 'Semuanya.', 'Tanpa melihat; tangan melambai sekali', { subject: 'REXLOX' }),
-	s('S02-20', 'line:PEMAIN_B_001-4', 'MEDIUM 3/4', [-2.0, 2.2, 4.8], [-3.2, 1.9, 1.6], 30, 'Komentar iseng', 'Pemain B mengamati belanjaan', { subject: 'PEMAIN_B', gaze: 'troli lalu Rexlox' }),
-	s('S02-21', 'line:REXLOX_006-4', 'CLOSE', [0.6, 2.2, 3.8], [-0.8, 2.0, 1.2], 28, 'Menunggu pujian', 'Dagu naik, tersenyum miring', { subject: 'REXLOX', gaze: 'Pemain B' }),
-	s('S02-22', 'line:PEMAIN_B_002-4', 'TWO-SHOT', [-1.4, 2.4, 5.6], [-2.0, 1.8, 1.4], 34, 'Game punya orang lain', 'Pemain B santai; senyum Rexlox hilang', { subject: ['PEMAIN_B', 'REXLOX'] }),
-	s('S02-23', 'lineEnd:PEMAIN_B_002-14', 'WIDE', [1.6, 2.6, 4.8], [6.2, 2.0, -1.2], 40, 'Pintu keluar dan pilihan game yang melayang', 'Rexlox berhenti, menoleh ke pintu', { exceptions: off('arah pandang: ekor kalimat Pemain B off-screen'), cam2: [2.4, 2.5, 4.2] }),
-	s('S02-24', 'line:REXLOX_007+6', 'MEDIUM 3/4', [1.4, 2.3, 3.6], [-0.8, 1.95, 1.2], 30, 'Gamenya sekalian', 'Mata menyempit, senyum ide', { subject: 'REXLOX', gaze: 'pilihan game', cam2: [0.9, 2.2, 3.0] }),
+	r('S02-01', 0, 'WIDE', [2.6, 2.2, 3.8], [-1.8, 1.3, -1.4], 42, 'Pagi di kamar: Rexlox bangun dalam tubuh R6', 'Duduk di tepi kasur menatap tangan kotaknya; lampu gantung, tirai, cahaya pagi', { exceptions: off('kalimat pendek pertama di wide', 'line:REXLOX_001', 'lineEnd:REXLOX_001') }),
+	r('S02-02', 'lineEnd:REXLOX_001', 'MEDIUM 3/4', [-1.2, 1.9, 1.9], [-2.4, 1.75, -1.05], 32, 'Tangan kotak, kaki kotak', 'Membalik tangan, menunduk ke kaki', { subject: 'REXLOX', gaze: 'tangan → kaki' }),
+	r('S02-03', 'line:REXLOX_002-4', 'CLOSE', [-1.6, 1.85, 0.9], [-2.4, 1.85, -1.05], 30, 'Tunggu…', 'Mata melebar, alis naik', { subject: 'REXLOX' }),
+	r('S02-04', 'lineEnd:REXLOX_002+6', 'MEDIUM 3/4', [1.4, 2.3, 3.4], [-0.75, 2.2, -0.55], 38, 'Mencoba melompat di bawah lampu', 'Berdiri, berjalan ke tengah, jongkok, lompat', { cam2: [1.0, 2.4, 3.0], exceptions: off('aksi tanpa dialog') }),
+	r('S02-05', 190, 'CLOSE', [0.6, 2.9, 1.8], [-0.75, 2.8, -0.55], 34, 'Kepala membentur lampu', 'Lampu berayun, Rexlox mengusap kepala', { shake: 0.4, contact: 'kepala ↔ kap lampu (f196)', audio: 'bonk', exceptions: off('aksi tanpa dialog', 190, 'line:REXLOX_003') }),
+	r('S02-06', 'line:REXLOX_003-2', 'MEDIUM 3/4', [0.7, 2.3, 2.6], [-0.75, 2.05, -0.55], 32, 'Ini baru bangun tidur!', 'Sakit berubah jadi girang, dua tangan terangkat', { subject: 'REXLOX' }),
+	r('S02-07', 318, 'TRACK', [1.8, 1.0, 3.0], [0, 0.9, -1.2], 38, 'Berlari ke jendela', 'Kamera mengikuti dari samping-belakang', { track: 'REXLOX', exceptions: ex('away', 'mengikuti dari belakang ke jendela') }),
+	r('S02-08', 370, 'OTS', [2.6, 2.6, -0.4], [1.7, 2.3, -4.2], 40, 'Tirai dibuka: kota sudah jadi Roblox', 'Tirai bergeser; gedung warna-warni, platform melayang', { cam2: [2.1, 2.5, -1.6], look2: [1.7, 3.2, -14], exceptions: ex('away', 'reveal dari balik bahu: kota adalah subjek'), transition: 'block wipe ke jalan' }),
+	s('S02-09', 432, 'WIDE', [-13, 3.4, 10.4], [-4.4, 1.5, -1.0], 42, 'Jalan pagi: tiga lapis warga', 'Rexlox keluar pintu; warga lewat di depan, tengah, dan seberang jalan', { cam2: [-11.4, 3.2, 9.6], npc: 'berjalan, berdagang, membungkuk — tidak serempak', exceptions: off('wide pembuka jalan', 'line:WARGA_KORAN_001', 'line:WARGA_KORAN_001+20') }),
+	s('S02-10', 'line:WARGA_KORAN_001+20', 'MEDIUM 3/4', [-3.0, 2.2, 4.0], [-4.4, 1.85, 0.5], 30, 'Koran kaku tidak bisa dilipat', 'Ibu pekerja menekan koran, koran memantul lurus', { subject: 'WARGA_KORAN', prop: 'koran kaku', gaze: 'koran → Rexlox' }),
+	s('S02-11', 'line:REXLOX_004-4', 'TWO-SHOT', [-5.2, 2.5, 6.0], [-5.2, 1.8, 0.8], 34, 'Nggak usah dibuka!', 'Rexlox menepuk pinggang, telapak terbuka', { subject: ['REXLOX', 'WARGA_KORAN'] }),
+	s('S02-12', 552, 'INSERT', [-4.0, 2.5, 3.0], [-4.4, 2.2, 0.8], 30, 'Koran masuk inventaris', 'Koran mengecil ke slot hotbar yang berkedip', { prop: 'koran → slot 1', ui: 'hotbar slot 1 terisi (f566)', exceptions: off('insert benda') }),
+	s('S02-13', 600, 'TRACK', [-2.4, 1.5, 4.6], [1.0, 1.2, 0], 36, 'Rexlox berjalan riang melewati warga', 'Warga lewat di depan kamera; mobil melintas di belakang', { track: 'REXLOX', exceptions: ex('away', 'tracking samping-belakang tanpa dialog') }),
+	s('S02-14', 'line:WARGA_PAGAR_001-4', 'MEDIUM 3/4', [1.6, 2.1, 4.2], [2.8, 1.8, 0.4], 30, 'Bisa begitu?', 'Warga lansia di depan pagar, heran', { subject: 'WARGA_PAGAR', gaze: 'Rexlox' }),
+	s('S02-15', 'line:REXLOX_005-4', 'LOW', [0.2, 1.2, 3.8], [1.3, 2.0, 0.4], 34, 'Sekarang semuanya Roblox!', 'Dua tangan terangkat, badan memantul', { subject: 'REXLOX' }),
+	s('S02-16', 'line:REXLOX_006-4', 'WIDE', [3.0, 2.4, 7.6], [3.4, 1.1, -0.2], 38, 'Contoh: dekati pagar dulu, baru lompat', 'Rexlox mendekat, berhenti di depan pagar, melompat, menoleh', { cam2: [3.4, 2.4, 7.0] }),
+	s('S02-17', 'lineEnd:REXLOX_006+6', 'MEDIUM 3/4', [1.6, 2.1, 5.6], [3.4, 1.4, 0.8], 34, 'Warga lansia mencoba dan berhasil', 'Mendekat, lompat kecil, tertawa', { subject: 'WARGA_PAGAR', exceptions: off('aksi tanpa dialog') }),
 ];
