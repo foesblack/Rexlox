@@ -146,7 +146,7 @@ group('cast', () => {
 		if (!new RegExp(`\\n\\t${sp}[:,]`).test(cast)) fail(`avatar ${sp} tidak ada`);
 		if (!cv.cast[sp]) fail(`cast_visual.json: ${sp} tidak ada`);
 		for (const s of new Set(tl.dialogues.filter((d) => d.speaker === sp).map((d) => d.scene))) {
-			const offscreen = { S01: ['SISTEM'], S03: ['SISTEM'], S08: ['SISTEM'] };
+			const offscreen = { S01: ['SISTEM'], S03: ['SISTEM'], S07: ['PENGEMUDI_BUS'], S08: ['SISTEM'] }; // S07: pengemudi lewat panggilan di panel (terlihat sebagai kartu panggilan)
 			if (!(offscreen[s] ?? []).includes(sp) && !rd(`src/scenes3d/${s}.tsx`).includes(sp)) fail(`${s}: ${sp} berbicara tetapi tidak ada di adegan`);
 		}
 	}

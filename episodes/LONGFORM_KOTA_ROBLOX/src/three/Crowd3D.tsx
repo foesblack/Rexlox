@@ -16,9 +16,11 @@ import { ContactShadow } from './Stage3D';
  *  bend   tends something low               leave  walks off toward (x2,z2) from `from`, then gone
  *  enter  appears at `from`, walks in to (x2,z2)
  *  dash   ready stance, runs to (x2,z2) from `from`, hops over `hopX`
+ *  fall   ready stance, runs toward (x2,z2) hopping over `gaps`, misses the gap at (x2,z2) at `from`,
+ *         drops out of sight, reappears on the spawn spot (sx,sz) at `to` and waits there
  */
-export type CrowdAct = 'stand' | 'cheer' | 'walk' | 'run' | 'trade' | 'bend' | 'leave' | 'enter' | 'dash';
-export type Figure = { x: number; z: number; yaw?: number; s?: number; act?: CrowdAct; x2?: number; z2?: number; from?: number; to?: number; y?: number; hopX?: number };
+export type CrowdAct = 'stand' | 'cheer' | 'walk' | 'run' | 'trade' | 'bend' | 'leave' | 'enter' | 'dash' | 'fall';
+export type Figure = { x: number; z: number; yaw?: number; s?: number; act?: CrowdAct; x2?: number; z2?: number; from?: number; to?: number; y?: number; hopX?: number; gaps?: number[]; sx?: number; sz?: number };
 
 const FACES = new Map<number, THREE.MeshStandardMaterial>();
 const faceOf = (i: number) => {
@@ -145,6 +147,45 @@ export const figureState = (g: Figure, i: number, f: number): State => {
 				const k = 1 - Math.abs(st.x - g.hopX) / 1.1;
 				if (k > 0) st.y += 0.75 * (1 - (1 - k) ** 2);
 			}
+		}
+	} else if (act === 'fall') {
+		const slip = g.from ?? 0;
+		const back = g.to ?? slip + 40;
+		const D = Math.hypot((g.x2 ?? g.x) - g.x, (g.z2 ?? g.z) - g.z);
+		const runT = Math.max(12, D / 0.1);
+		const t0 = slip - runT;
+		const yawF = Math.atan2((g.x2 ?? g.x) - g.x, (g.z2 ?? g.z) - g.z);
+		if (f < t0) {
+			const ready = smooth((f - t0 + 50) / 30);
+			st.lean += 0.2 * ready;
+			st.hip -= 0.04 * ready;
+			st.yaw = g.yaw ?? yawF;
+		} else if (f < slip) {
+			go(g.x2 ?? g.x, g.z2 ?? g.z, (f - t0) / runT, 'run');
+			st.yaw = yawF;
+			for (const gx of g.gaps ?? []) {
+				const k = 1 - Math.abs(st.x - gx) / 0.9;
+				if (k > 0) st.y += 0.7 * (1 - (1 - k) ** 2);
+			}
+			// the last stride: a short, flat hop that comes up short
+			const k2 = 1 - Math.abs(st.x - (g.x2 ?? g.x)) / 0.9;
+			if (k2 > 0) st.y += 0.35 * (1 - (1 - k2) ** 2);
+		} else if (f < back) {
+			const q = f - slip;
+			st.x = g.x2 ?? g.x;
+			st.z = g.z2 ?? g.z;
+			st.yaw = yawF;
+			st.y += -0.02 * q * q;
+			st.armL = 2.6 + 0.4 * Math.sin(q / 2);
+			st.armR = 2.4 + 0.4 * Math.sin(q / 2 + 1.5);
+			st.out = 0.5;
+			st.vis = Math.max(0, 1 - q / 14);
+		} else {
+			st.x = g.sx ?? g.x;
+			st.z = g.sz ?? g.z;
+			st.y = g.y ?? 0;
+			st.yaw = 0.5 + (i % 3) * 0.3;
+			st.vis = Math.min(1, (f - back) / 8);
 		}
 	} else if (act === 'enter') {
 		const s = g.from ?? 0;

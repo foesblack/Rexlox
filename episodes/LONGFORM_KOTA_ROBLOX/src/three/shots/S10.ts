@@ -1,34 +1,31 @@
 import type { ShotSpec } from '../shotTypes.ts';
-import { shotIn } from './h.ts';
+import { ex, off, shotIn } from './h.ts';
 
-/** S10 — KEMBALIKAN GAMENYA. Ruang pengelolaan malam: Rexlox kiri (−2.4, 0.4), admin sebagai proyeksi panggilan di kanan. */
-const o = shotIn('OFFICE');
-const rex = [0.4, 2.2, 3.8] as [number, number, number];
+/**
+ * S10 — RENCANA BISA DIIKUTI. Persimpangan jalur: kelompok di depan (z 3–5) menghadap kamera, jalur di
+ * belakang mereka: A merah kiri (x −8, celah + bangunan bawah), C hijau tangga pola (x −3), pusat (x 2) ke
+ * pintu (z −11), B biru di balik gedung kanan (x 9,4). Tumpukan kuning di samping petugas (−4,8; 3,0);
+ * cadangan diletakkan di (4,4; 2,2).
+ */
+const r = shotIn('ROUTES');
 export const SHOTS: ShotSpec[] = [
-	o('S10-01', 0, 'INSERT', [0, 2, 3], [0, 2, 0], 30, 'Pesan diketik lalu dihapus', 'Kata "Maaf" muncul, hilang, lalu tombol TELEPON', { anchor: 'pesan' }),
-	o('S10-02', 44, 'MEDIUM 3/4', [-0.4, 2.2, 3.8], [-2.4, 1.95, 0.4], 30, 'Panggilan yang sulit', 'Menarik napas, menekan telepon', { subject: 'REXLOX', prop: 'ponsel' }),
-	o('S10-03', 'line:ADMIN_TELUR_001-5', 'MEDIUM 3/4', [-1.0, 2.2, 3.2], [0.4, 1.9, 0.0], 30, 'Ada apa?', 'Proyeksi Admin Telur muncul, berjarak', { subject: 'ADMIN_TELUR', gaze: 'Rexlox' }),
-	o('S10-04', 'line:REXLOX_001-4', 'MEDIUM 3/4', rex, [-2.4, 1.95, 0.4], 30, 'Aku butuh bantuan', 'Canggung, mata turun lalu naik', { subject: 'REXLOX' }),
-	o('S10-05', 'line:ADMIN_TELUR_002-4', 'MEDIUM 3/4', [-1.0, 2.2, 3.2], [0.4, 1.9, 0.0], 30, 'Kami sudah melihat', 'Serius, tanpa bergerak', { subject: 'ADMIN_TELUR' }),
-	o('S10-06', 'line:REXLOX_002-4', 'TWO-SHOT', [-0.8, 2.5, 5.0], [-1.0, 1.8, 0.2], 34, 'Kebiasaan lama', 'Tangan sudah membuka tawaran uang', { subject: ['REXLOX', 'ADMIN_TELUR'] }),
-	o('S10-07', 'lineEnd:REXLOX_002-10', 'CLOSE', [-1.0, 2.2, 3.4], [-2.4, 2.0, 0.4], 28, 'Berhenti sendiri', 'Kalimat putus, tangan turun, mata ke tombol pengalihan', { subject: 'REXLOX', hold: true }),
-	o('S10-08', 'line:REXLOX_003+20', 'INSERT', [0, 2, 3], [0, 2, 0], 30, 'Tombol pengalihan kepemilikan', 'ALIHKAN KEPEMILIKAN, belum ditekan', { anchor: 'alih', exceptions: [{ rule: 'speaker', from: 'line:REXLOX_003+20', to: 'line:REXLOX_003+58', reason: 'insert tombol: kata "Tunggu" off-screen' }] }),
-	o('S10-09', 'lineEnd:REXLOX_003+4', 'MEDIUM 3/4', [-0.8, 2.3, 4.4], [-2.4, 1.8, 0.6], 34, 'Mahkota dilepas', 'Dua tangan mengangkat mahkota, menaruhnya di meja', { subject: 'REXLOX', contact: 'mahkota menyentuh meja', hold: true }),
-	o('S10-10', 'line:REXLOX_004-4', 'CLOSE', [-1.0, 2.2, 3.4], [-2.4, 2.0, 0.4], 28, 'Jujur', 'Menatap Admin Telur, suara pelan', { subject: 'REXLOX', hold: true }),
-	o('S10-11', 'line:ADMIN_TELUR_003-4', 'CLOSE', [-0.6, 2.2, 2.8], [0.4, 2.0, 0.0], 28, 'Mereka juga ingin bermain', 'Wajah melunak sedikit', { subject: 'ADMIN_TELUR' }),
-	o('S10-12', 'line:REXLOX_005-4', 'MEDIUM 3/4', rex, [-2.4, 1.95, 0.4], 30, 'Aku baru melihatnya', 'Menyesal, menunduk lalu menatap', { subject: 'REXLOX' }),
-	o('S10-13', 'line:ADMIN_ACARA_001-8', 'WIDE', [0.2, 2.7, 6.6], [0.6, 1.7, 0.2], 40, 'Admin lain bergabung', 'Dua proyeksi menyala', { cam2: [0.4, 2.6, 6.2] }),
-	o('S10-14', 'line:ADMIN_ACARA_001+36', 'MEDIUM 3/4', [1.2, 2.2, 3.8], [2.7, 1.9, 0.5], 30, 'Syarat yang tegas', 'Tangan menggariskan rencana', { subject: 'ADMIN_ACARA', gaze: 'Rexlox' }),
-	o('S10-15', 'line:ADMIN_ACARA_001+146', 'MEDIUM 3/4', rex, [-2.4, 1.95, 0.4], 32, 'Rexlox mendengarkan sampai selesai', 'Tidak memotong, mengangguk kecil', { subject: 'REXLOX', exceptions: [{ rule: 'speaker', reason: 'reaksi pendengar: suara Admin Acara off-screen' }, { rule: 'margin', reason: 'reaksi pendengar' }] }),
-	o('S10-16', 'line:REXLOX_006-4', 'CLOSE', [-1.0, 2.2, 3.4], [-2.4, 2.0, 0.4], 28, 'Kalian yang pegang', 'Mantap, satu anggukan', { subject: 'REXLOX' }),
-	o('S10-17', 'lineEnd:REXLOX_006', 'WIDE', [-0.4, 2.8, 6.0], [0.8, 2.2, -0.6], 42, 'Panel pengalihan muncul di layar para admin', 'Tiga panel menyala di depan mereka', { cam2: [-0.1, 2.7, 5.6] }),
-	o('S10-18', 'line:ADMIN_KEBUN_001-4', 'MEDIUM 3/4', [3.6, 2.2, 3.4], [5.1, 1.9, 0.0], 30, 'Terkejut', 'Menatap panel, lalu Rexlox', { subject: 'ADMIN_KEBUN' }),
-	o('S10-19', 'line:REXLOX_007-4', 'MEDIUM 3/4', rex, [-2.4, 1.95, 0.4], 30, 'Aku kembalikan. Gratis.', 'Tenang, bahu rileks', { subject: 'REXLOX' }),
-	o('S10-20', 'lineEnd:REXLOX_007', 'MEDIUM 3/4', [-0.6, 2.4, 4.0], [-2.6, 1.7, 0.6], 34, 'Mengonfirmasi satu per satu', 'Tiga tekanan; label pemilik di atas namanya menghilang', { subject: 'REXLOX', contact: 'tiga tekanan konsol', hold: true }),
-	o('S10-21', 1498, 'INSERT', [0, 2, 3], [0, 2, 0], 30, 'Kepemilikan beralih', 'Tiga baris: TIM ADMIN', { anchor: 'tiga' }),
-	o('S10-22', 'line:REXLOX_008-3', 'MEDIUM 3/4', rex, [-2.4, 1.95, 0.4], 30, 'Sisa Robuxku juga', 'Membuka tangan, tanpa pamer', { subject: 'REXLOX' }),
-	o('S10-23', 'line:REXLOX_008+74', 'TWO-SHOT', [-0.8, 2.5, 5.0], [-1.0, 1.8, 0.2], 34, 'Dana diserahkan', 'Admin Telur mendengar', { subject: ['REXLOX', 'ADMIN_TELUR'] }),
-	o('S10-24', 'line:ADMIN_TELUR_004-4', 'MEDIUM 3/4', [-1.0, 2.2, 3.2], [0.4, 1.9, 0.0], 30, 'Pemain belum tentu percaya', 'Hati-hati, jujur', { subject: 'ADMIN_TELUR' }),
-	o('S10-25', 'line:REXLOX_009-4', 'CLOSE', [-1.0, 2.2, 3.4], [-2.4, 2.0, 0.4], 28, 'Aku bantu sampai selesai', 'Menerima', { subject: 'REXLOX' }),
-	o('S10-26', 'lineEnd:REXLOX_009-6', 'WIDE', [0.0, 2.6, 6.8], [-0.4, 1.5, 0.2], 40, 'Mahkota tertinggal di meja', 'Rexlox tanpa mahkota menghadap tiga admin', { cam2: [-0.6, 2.2, 5.6], hold: true }),
+	r('S10-01', 0, 'WIDE', [0, 4.8, 13.4], [0, 1.4, -4.0], 44, 'Persimpangan: tiga jalur dan pintu pusat di belakang kelompok', 'Kelompok berkumpul; jalur terlihat nyata', { npc: 'warga menonton dari tepi', exceptions: off('wide pembuka', 0, 'line:REXLOX_001+24') }),
+	r('S10-02', 'line:REXLOX_001+24', 'MEDIUM 3/4', [1.8, 2.3, 6.2], [0.4, 2.0, 3.0], 30, 'Tiga sakelar membuka pintu pusat', 'Rexlox menunjuk kiri, kanan, lalu pintu', { subject: 'REXLOX', gaze: 'jalur A → B → pintu' }),
+	r('S10-03', 'line:REXLOX_001+128', 'OTS', [1.0, 2.7, 4.8], [2.0, 2.4, -11], 34, 'Pintu pusat di ujung jalur tengah', 'Dari bahu Rexlox: celah, dudukan, pintu', { exceptions: off('bingkai dari bahu Rexlox ke pintu') }),
+	r('S10-04', 'line:PETUGAS_JALAN_001-4', 'MEDIUM 3/4', [-2.0, 2.3, 6.4], [-3.4, 2.0, 3.6], 30, 'Jembatan disambung dari bangunan bawah', 'Petugas menunjuk ke kiri', { subject: 'PETUGAS_JALAN', gaze: 'bangunan bawah' }),
+	r('S10-05', 'line:PETUGAS_JALAN_001+52', 'WIDE', [-5.4, 3.4, 4.2], [-9.0, 1.0, -4.4], 38, 'Jalur A: celah dan bangunan bawah', 'Garis pandang petugas ke tempat nyata', { exceptions: off('wide lokasi: petugas off-screen') }),
+	r('S10-06', 'line:PENGEMUDI_BUS_001-4', 'MEDIUM 3/4', [5.8, 2.3, 6.6], [4.4, 2.0, 3.8], 30, 'Ada jalan servis di belakang gedung', 'Pengemudi menunjuk ke kanan', { subject: 'PENGEMUDI_BUS', gaze: 'gedung kanan' }),
+	r('S10-07', 'line:PENGEMUDI_BUS_001+84', 'WIDE', [11.8, 3.6, 4.2], [8.6, 1.0, -6.0], 38, 'Jalur B: jalan servis, tanpa platform bergerak', 'Jalan di balik gedung, puing berserakan', { exceptions: off('wide lokasi: pengemudi off-screen') }),
+	r('S10-08', 'line:PEMAIN_KECIL_001-4', 'MEDIUM 3/4', [-0.2, 1.8, 6.6], [-1.4, 1.6, 4.4], 30, 'Ini bukan tangga biasa', 'Pemain kecil menunjuk tangga hijau', { subject: 'PEMAIN_KECIL', gaze: 'tangga hijau' }),
+	r('S10-09', 'line:PEMAIN_KECIL_001+64', 'INSERT', [0.6, 2.6, -0.4], [-3.0, 1.2, -4.4], 34, 'Tangga pola: balok naik bergantian', 'Lima anak tangga naik-turun', { exceptions: off('insert lokasi') }),
+	r('S10-10', 'line:REXLOX_002-4', 'TWO-SHOT', [-0.8, 2.4, 7.6], [-0.5, 1.8, 3.6], 34, 'Kamu sudah lihat polanya?', 'Rexlox bertanya — kali ini mendengarkan', { subject: ['REXLOX', 'PEMAIN_KECIL'] }),
+	r('S10-11', 'line:PEMAIN_KECIL_002-4', 'MEDIUM 3/4', [-0.2, 1.8, 6.4], [-1.4, 1.6, 4.4], 30, 'Dua naik. Satu turun. Terus ulang.', 'Jari menghitung mengikuti tangga', { subject: 'PEMAIN_KECIL' }),
+	r('S10-12', 'lineEnd:PEMAIN_KECIL_002+6', 'INSERT', [0.6, 2.6, -0.4], [-3.0, 1.2, -4.4], 34, 'Pola terbukti', 'Dua anak tangga naik, satu turun', { exceptions: off('insert lokasi') }),
+	r('S10-13', 'line:PETUGAS_JALAN_002-4', 'TWO-SHOT', [-2.4, 2.4, 7.8], [-4.0, 1.4, 3.2], 34, 'Ini cukup?', 'Petugas menepuk tumpukan balok kuning', { subject: ['PETUGAS_JALAN'], prop: 'tumpukan kuning (8)' }),
+	r('S10-14', 'line:REXLOX_003-4', 'MEDIUM 3/4', [-1.4, 2.3, 6.4], [0.4, 2.0, 3.0], 30, 'Kita sisakan sebagian', 'Rexlox menunjuk tempat cadangan', { subject: 'REXLOX', gaze: 'tempat cadangan' }),
+	r('S10-15', 1338, 'WIDE', [0.6, 3.2, 10.0], [0, 1.0, 2.8], 40, 'Empat balok kuning disisihkan (ditanam untuk S12)', 'Rexlox menyimpan 4 balok ke inventaris, meletakkannya di sisi jalur tengah', { prop: 'cadangan 4', ui: 'CADANGAN 4', exceptions: off('aksi tanpa dialog') }),
+	r('S10-16', 1420, 'WIDE', [-4.4, 4.4, 5.0], [-8.6, 0.4, -4.0], 38, 'Montase: jembatan A bertambah balok demi balok', 'Petugas membangun, dua warga menahan', { hold: true, cam2: [-5.0, 4.0, 4.4], exceptions: off('narator di atas montase') }),
+	r('S10-17', 1560, 'MEDIUM 3/4', [11.8, 2.6, 0.8], [9.4, 1.2, -3.6], 34, 'Montase: pengemudi membersihkan jalan servis', 'Puing diangkat dan hilang satu per satu', { exceptions: off('narator di atas montase') }),
+	r('S10-18', 1700, 'WIDE', [-0.6, 2.4, 3.8], [-3.0, 1.2, -3.6], 38, 'Montase: pemain kecil menghafal pola', 'Mengangguk mengikuti irama tangga', { exceptions: off('narator di atas montase') }),
+	r('S10-19', 1840, 'HIGH', [0, 8.4, 12.4], [0, 0.6, -5.0], 44, 'Semua di jalurnya; jembatan A tersambung', 'Petugas di A, pengemudi di B, pemain kecil di C, Rexlox di jalur tengah', { hold: true, exceptions: ex('away', 'wide tinggi penutup: posisi jalur adalah subjek') }),
 ];

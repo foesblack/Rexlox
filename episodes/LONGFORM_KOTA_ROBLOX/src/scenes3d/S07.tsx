@@ -1,102 +1,172 @@
 import * as M from '../three/motion';
 import { P, X } from '../three/places';
 import { Crowd3D, crowdBoxes, type Figure } from '../three/Crowd3D';
-import { Console3D, consoleBox, Panel3D, panelBox, Sign, Teleport, type PanelAt } from '../three/props3d';
-import { At, EggArena3D, eggColliders, Office3D, officeColliders, shiftBoxes } from '../three/sets3d';
+import { Panel3D, panelAnchor, panelBox, type PanelAt } from '../three/props3d';
+import { At, Desk3D, PLAZA, Plaza3D, plazaColliders, shiftBoxes } from '../three/sets3d';
+import { FarCrowd } from '../three/city3d';
 import { SHOTS } from '../three/shots/S07.ts';
-import type { UIData, UITone } from '../three/uiPanel';
+import type { UIData } from '../three/uiPanel';
 import type { Member3D } from '../three/performer';
-import { BlockWipe } from '../ui';
-import { mem, pressContact, pressK, pressSpot, ramp, Scene3D, useScene3D } from './common3d';
+import { mem, Scene3D, useScene3D } from './common3d';
+import { FarFalls, fallsIn, lastChange, respawnAt, RespawnHud } from './kota';
 
-/** S07 — KURANG BANYAK? Salah tafsir, hening, lalu pembagian global (kontak @1420). */
-const GO = 448;
-const PRESS = 1420;
-const CE: Figure[] = [
-	{ x: -3.6, z: 2.4, yaw: 1.6, s: 2 },
-	{ x: 6.8, z: -1.0, act: 'walk', x2: 9.6, z2: 4 },
+/**
+ * S07 — KESEMPATAN SEMUA ORANG. Town centre, at the same desk + panel as S04. Penjaga explains on the world
+ * panel: one shared supply; when it runs out the fallen wait in the waiting room until the city is restored;
+ * restoring needs the three switches spread over the centre lanes (diagram on the panel, he points at each
+ * lane, Rexlox's eyes follow). Behind them the tower keeps dropping — far platforms of the city where people
+ * keep failing. Rexlox wants to go without a plan; the driver's call comes in on the panel (bus stuck on the
+ * moving flyover); Rexlox runs — he is the closest.
+ */
+const CALL = 896;
+const RUN = 1074;
+const D = PLAZA.desk;
+const CROWD: Figure[] = [
+	{ x: -6.8, z: 2.2, yaw: 1.0, s: 9 },
+	{ x: -7.8, z: 0.4, yaw: 1.2, s: 4 },
+	{ x: 6.2, z: 3.0, yaw: -0.9, s: 6 },
+	{ x: 7.2, z: 1.2, yaw: -1.1, s: 2 },
+	{ x: -3.6, z: 5.0, yaw: 2.9, s: 0 },
+	{ x: 1.6, z: 5.4, yaw: 3.0, s: 1 },
+	{ x: 4.8, z: 4.8, yaw: -0.4, s: 10 },
+];
+const FAR_SPOTS: [number, number, number][] = [
+	[-18, 9, -24],
+	[16, 10, -26],
+	[26, 8, -20],
+	[-28, 11, -30],
+	[6, 12, -34],
+	[-8, 8, -28],
 ];
 export const S07 = () => {
-	const { sc, f, lines, L } = useScene3D();
+	const { f, L } = useScene3D();
 	const R1 = L('REXLOX_001');
-	const T1 = L('PEMAIN_TELUR_001');
+	const J1 = L('PENJAGA_001');
 	const R2 = L('REXLOX_002');
-	const T2 = L('PEMAIN_TELUR_002');
+	const J2 = L('PENJAGA_002');
 	const R3 = L('REXLOX_003');
-	const AT = L('ADMIN_TELUR_001');
+	const J3 = L('PENJAGA_003');
 	const R4 = L('REXLOX_004');
-	const AK = L('ADMIN_KEBUN_001');
+	const J4 = L('PENJAGA_004');
 	const R5 = L('REXLOX_005');
-	const AC = L('ADMIN_ACARA_001');
-	const R6 = L('REXLOX_006');
-	const egg = f < GO;
-	const invAt: PanelAt = { pos: P('EGG', -3.2, 2.5, -0.7), yaw: 0.5, w: 1.3 };
-	const inv: UIData = { title: 'INVENTARIS', tone: 'egg', blocks: [{ k: 'grid', total: 8, filled: 8, kind: 'egg' }, { k: 'note', text: 'TELUR EMAS: ADA', tone: 'gold' }] };
-	const wall: { at: PanelAt; d: UIData }[] = ([['STEAL AN EGG', 'egg', -3.5, [0.9, 0.8, 0.7, 0.5, 0.35]], ['GROW A GARDEN', 'garden', 0, [0.85, 0.8, 0.6, 0.5, 0.3]], ['STEAL A BRAINROT', 'event', 3.5, [0.95, 0.9, 0.6, 0.4, 0.28]]] as [string, UITone, number, number[]][]).map(([t, , x, pts]) => ({ at: { pos: P('OFFICE', x, 3.7, -5.05), yaw: 0, w: 2.9 }, d: { title: t, tone: 'red', blocks: [{ k: 'graph', pts, t: ramp(f, GO, GO + 240) * 0.4 + 0.6 }] } }));
-	const silent = R5.e;
+	const pz = (x: number) => X('PLAZA', x);
+	const panelAt: PanelAt = { pos: P('PLAZA', D.x, D.top + 1.35, D.z - 0.6), yaw: 0, w: 2.6 };
+	const stage = f < J2.s ? 0 : f < J3.s ? 1 : 2;
+	const data: UIData =
+		f >= CALL
+			? { title: 'PANGGILAN MASUK', tone: 'red', blocks: [{ k: 'stat', label: 'DARI', value: 'BUS KOTA 12', tone: 'gold' }, { k: 'note', text: 'JALAN LAYANG BERGERAK', tone: 'red' }], alert: 'DARURAT' }
+			: {
+					title: 'RESPAWN BERSAMA',
+					tone: 'gold',
+					blocks: [
+						{ k: 'stat', label: 'PERSEDIAAN KOTA', value: String(respawnAt('S07', f) ?? ''), tone: 'gold' },
+						...(stage >= 1 ? [{ k: 'note' as const, text: 'HABIS → TUNGGU DI RUANG TUNGGU', tone: 'red' as const }] : []),
+						...(stage >= 2
+							? [{ k: 'rows' as const, rows: [['JALUR A', 'SAKELAR', 'red'], ['JALUR B', 'SAKELAR', 'blue'], ['JALUR C', 'SAKELAR', 'green']] as [string, string, 'red' | 'blue' | 'green'][] }, { k: 'note' as const, text: 'PULIHKAN: TAHAN TIGA SAKELAR', tone: 'teal' as const }]
+							: []),
+					],
+				};
 	const members: Member3D[] = [
-		mem('REXLOX', [[0, X('EGG', 2.0), 2.6], [2, X('EGG', 2.0), 2.6], [R1.s - 10, X('EGG', 0.6), 1.4], [GO, X('OFFICE', 2.2), 0.6, 0, 'cut']], {
-			yaw: [[0, -1.0], [R1.s - 2, -0.4], [T2.e + 10, -0.5], [GO, -0.5], [R3.s + 40, -0.4], [AK.s + 12, -0.6], [R5.s, -0.35], [AC.s + 12, 0.1], [R6.s + 4, 0.1]],
-			look: [[0, 'PEMAIN_TELUR'], [GO, 'ADMIN_TELUR'], [R3.s + 66, P('OFFICE', 1.6, 2.4, 4)], [AT.s, 'ADMIN_TELUR'], [AT.s + 100, P('OFFICE', 1.0, 1.6, 3.5)], [R4.s, 'ADMIN_TELUR'], [AK.s, 'ADMIN_KEBUN'], [R5.s + 4, 'ADMIN_KEBUN'], [R5.s + 50, P('OFFICE', 1.6, 2.1, 5)], [AC.s + 2, 'ADMIN_ACARA'], [R6.s + 18, P('OFFICE', 1.6, 2.2, 5)], [PRESS - 26, P('OFFICE', 1.6, 1.4, 1.6)]],
-			acts: [
-				{ from: R1.s + 14, to: R1.e - 4, clip: M.explain('L') },
-				{ from: R2.s, to: R2.e, clip: M.explain('R') },
-				{ from: T2.s + 20, to: GO - 4, clip: M.reactBeat },
-				{ from: R3.s + 2, to: R3.e - 4, clip: M.protest },
-				{ from: AT.s + 90, to: AT.e, clip: M.reactBeat },
-				{ from: R4.s, to: R4.e, clip: M.waveOff },
-				{ from: R5.s, to: R5.e - 4, clip: M.command },
-				{ from: R6.s + 6, to: R6.s + 78, clip: M.command },
-				{ from: PRESS - 24, to: PRESS + 16, clip: M.pressAt(24, 'R', 1.55) },
+		mem('REXLOX', [[0, pz(1.6), -0.6], [RUN, pz(1.6), -0.6], [RUN + 60, pz(10), 3.4]], {
+			gait: (fr) => (fr >= RUN ? 'run' : 'walk'),
+			yaw: [
+				[0, -1.3],
+				[J3.s + 20, -1.0],
+				[R4.s, 0.6],
+				[CALL + 6, -1.2],
+				[R5.s, 0.9],
 			],
-			face: [[0, { eyes: 'pleased', brows: 'up', mouth: 'smallSmile' }], [T1.s + 20, { eyes: 'listen', brows: 'skeptic', mouth: 'closed' }], [T2.s + 24, { eyes: 'listen', brows: 'worried', mouth: 'closed', blink: true }], [GO, { eyes: 'firm', brows: 'firm', mouth: 'firm' }], [silent, { eyes: 'listen', brows: 'firm', mouth: 'firm' }], [R6.s, { eyes: 'wide', brows: 'firm', mouth: 'firm' }]],
-			wear: () => ({ gold: true, crown: true }),
+			look: [
+				[0, P('PLAZA', 7.6, 7.1, -6.2)],
+				[R1.e, 'PENJAGA'],
+				[R2.s, P('PLAZA', 7.6, 7.1, -6.2)],
+				[R2.e, 'PENJAGA'],
+				[J3.s + 30, P('PLAZA', D.x, D.top + 1.6, D.z - 0.6)],
+				[J3.s + 50, P('PLAZA', -8, 1.8, -12)],
+				[J3.s + 80, P('PLAZA', 0, 1.8, -14)],
+				[J3.s + 110, P('PLAZA', 8, 1.8, -12)],
+				[R4.s, P('PLAZA', 10, 1.8, 4)],
+				[J4.s, 'PENJAGA'],
+				[CALL + 4, P('PLAZA', D.x, D.top + 1.4, D.z - 0.6)],
+				[R5.s, P('PLAZA', 10, 1.8, 4)],
+			],
+			acts: [
+				{ from: R1.s - 4, to: R1.e + 10, clip: M.reactBeat },
+				{ from: R2.s, to: R2.e, clip: M.pointSide('R', -0.6) },
+				{ from: R3.s, to: R3.e, clip: M.protest },
+				{ from: R4.s, to: R4.e, clip: M.pointSide('L', -0.2) },
+				{ from: R5.s, to: R5.e, clip: M.firmBeat(20, 'R') },
+			],
+			face: [
+				[0, { eyes: 'wide', brows: 'up', mouth: 'closed' }],
+				[R2.s, { eyes: 'open', brows: 'worried', mouth: 'firm' }],
+				[J2.s + 60, { eyes: 'wide', brows: 'worried', mouth: 'closed' }],
+				[R3.s, { eyes: 'firm', brows: 'worried', mouth: 'open' }],
+				[J3.e, { eyes: 'focus', brows: 'focus', mouth: 'firm' }],
+				[CALL + 8, { eyes: 'wide', brows: 'worried', mouth: 'open' }],
+				[R5.s, { eyes: 'focus', brows: 'focus', mouth: 'firm' }],
+			],
 		}),
-		mem('PEMAIN_TELUR', [[0, X('EGG', -1.6), 1.5], [T2.e + 6, X('EGG', -1.6), 1.5], [GO - 1, X('EGG', -5.6), 0.4]], {
-			yaw: [[0, 0.7]],
-			visible: (fr) => (fr < GO ? 1 - ramp(fr, GO - 10, GO - 4) : 0),
-			look: [[0, P('EGG', -2.6, 1.4, 2.2)], [R1.s + 20, 'REXLOX'], [T2.s + 10, P('EGG', -3.1, 2.3, -0.4)], [T2.s + 44, 'REXLOX'], [T2.e + 2, P('EGG', -3.6, 1.9, 2.4)]],
-			acts: [{ from: T1.s + 4, to: T1.e, clip: M.shrug }, { from: T2.s, to: T2.e - 4, clip: M.pointSide('R', -0.5) }, { from: T2.e - 2, to: T2.e + 22, clip: M.callOver }],
-			face: [[T2.e, { eyes: 'listen', brows: 'neutral', mouth: 'smallSmile' }]],
+		mem('PENJAGA', [[0, pz(D.x + 1.1), D.z + 1.0]], {
+			yaw: [[0, 1.1], [J3.s + 20, 0.3], [J3.e, 1.1], [CALL + 4, -0.4]],
+			look: [
+				[0, 'REXLOX'],
+				[J1.s + 30, P('PLAZA', D.x, D.top + 1.6, D.z - 0.6)],
+				[J1.s + 60, 'REXLOX'],
+				[J2.s + 40, P('PLAZA', D.x, D.top + 1.2, D.z - 0.6)],
+				[J2.s + 90, 'REXLOX'],
+				[J3.s + 30, P('PLAZA', -8, 1.8, -12)],
+				[J3.s + 60, P('PLAZA', 0, 1.8, -14)],
+				[J3.s + 90, P('PLAZA', 8, 1.8, -12)],
+				[J3.e, 'REXLOX'],
+				[CALL, P('PLAZA', D.x, D.top + 1.4, D.z - 0.6)],
+			],
+			acts: [
+				{ from: J1.s + 20, to: J1.s + 80, clip: M.pointSide('R', 0.4) },
+				{ from: J2.s + 30, to: J2.e - 10, clip: M.explain('L') },
+				{ from: J3.s + 24, to: J3.s + 54, clip: M.pointSide('R', 0.9) },
+				{ from: J3.s + 54, to: J3.s + 84, clip: M.point('R', 0.1) },
+				{ from: J3.s + 84, to: J3.e, clip: M.pointSide('L', 0.9) },
+				{ from: J4.s, to: J4.e + 10, clip: M.reflexStop },
+			],
+			face: [[0, { eyes: 'firm', brows: 'firm', mouth: 'firm' }], [CALL, { eyes: 'wide', brows: 'worried', mouth: 'firm' }]],
 		}),
-		mem('ADMIN_TELUR', [[0, X('OFFICE', 0.0), 0.0]], { yaw: [[0, 0.6], [silent + 8, 0.2]], visible: (fr) => (fr >= GO ? 1 : 0), look: [[0, 'REXLOX'], [AK.s, 'ADMIN_KEBUN'], [R5.s, 'REXLOX'], [silent + 4, 'ADMIN_KEBUN'], [silent + 30, P('OFFICE', 0.4, 0.6, 2.4)], [AC.s + 4, 'ADMIN_ACARA'], [R6.s, 'REXLOX']], acts: [{ from: AT.s + 10, to: AT.s + 80, clip: M.explain('R') }, { from: AT.s + 100, to: AT.e - 6, clip: M.explain('L') }, { from: silent + 20, to: AC.s, clip: M.slump }], face: [[silent + 4, { eyes: 'listen', brows: 'worried', mouth: 'firm' }]] }),
-		mem('ADMIN_KEBUN', [[0, X('OFFICE', -2.7), 0.7], [AK.s - 20, X('OFFICE', -2.7), 0.7], [AK.s + 2, X('OFFICE', -2.25), 1.0]], { yaw: [[0, 0.8], [AK.s + 6, 0.8]], visible: (fr) => (fr >= GO ? 1 : 0), look: [[0, 'REXLOX'], [AT.s, 'ADMIN_TELUR'], [R4.s, 'REXLOX'], [silent + 4, 'ADMIN_TELUR'], [silent + 34, P('OFFICE', -1.2, 0.6, 2.6)], [AC.s + 4, 'ADMIN_ACARA'], [R6.s, 'REXLOX']], acts: [{ from: AT.s + 60, to: AT.s + 96, clip: M.nod }, { from: AK.s + 6, to: AK.s + 70, clip: M.firmBeat(34, 'R') }, { from: AK.s + 80, to: AK.e, clip: M.protest }, { from: silent + 22, to: AC.s, clip: M.slump }], face: [[silent + 4, { eyes: 'listen', brows: 'worried', mouth: 'firm' }]] }),
-		mem('ADMIN_ACARA', [[0, X('OFFICE', 4.7), 0.1]], { yaw: [[0, -0.8]], visible: (fr) => (fr >= GO ? 1 : 0), look: [[0, 'REXLOX'], [AT.s, 'ADMIN_TELUR'], [R4.s, 'REXLOX'], [AK.s, 'ADMIN_KEBUN'], [R5.s, 'REXLOX'], [silent + 10, 'ADMIN_TELUR'], [silent + 34, 'REXLOX']], acts: [{ from: AC.s + 8, to: AC.e - 8, clip: M.explain('R') }, { from: R6.s + 40, to: 9999, clip: M.slump }], face: [[silent + 4, { eyes: 'listen', brows: 'worried', mouth: 'firm' }]] }),
+		mem('PEMAIN_KECIL', [[0, pz(2.8), 0.9]], {
+			yaw: [[0, -0.9]],
+			look: [[0, P('PLAZA', D.x, D.top + 1.4, D.z - 0.6)], [R2.s, 'REXLOX'], [J2.s, 'PENJAGA'], [J3.s + 40, P('PLAZA', D.x, D.top + 1.2, D.z - 0.6)], [CALL, P('PLAZA', D.x, D.top + 1.4, D.z - 0.6)], [RUN, 'REXLOX']],
+			acts: [{ from: J3.s + 30, to: J3.e + 40, clip: M.readLean }],
+			face: [[0, { eyes: 'focus', brows: 'worried', mouth: 'closed' }]],
+		}),
+		mem('PETUGAS_JALAN', [[0, pz(3.6), -0.8]], {
+			yaw: [[0, -1.3]],
+			look: [[0, 'PENJAGA'], [R3.s, 'REXLOX'], [CALL, P('PLAZA', D.x, D.top + 1.4, D.z - 0.6)], [RUN, 'REXLOX']],
+			acts: [{ from: RUN, to: RUN + 40, clip: M.callOver }],
+			face: [[0, { eyes: 'listen', brows: 'worried', mouth: 'firm' }]],
+		}),
 	];
-	const top = pressSpot('S07', members, lines, sc.start, 'REXLOX', PRESS);
 	return (
 		<Scene3D
 			members={members}
 			shots={SHOTS}
-			light={egg ? 'egg' : 'office'}
-			background={egg ? '#FFE9CC' : '#151C30'}
-			collide={(fr) => (fr < GO ? [...shiftBoxes('EGG', eggColliders()), ...crowdBoxes(CE, fr, X('EGG', 0)), ...(fr >= T2.s - 6 && fr < T2.e + 16 ? [panelBox(invAt, inv)] : [])] : [...shiftBoxes('OFFICE', officeColliders(1)), consoleBox(top)])}
-			anchors={() => ({ global: { pos: P('OFFICE', 0, 2, 0), normal: [0, 0, 1] } })}
-			inserts={{ global: { type: 'panel', data: { title: 'ACARA GLOBAL', tone: 'gold', blocks: [{ k: 'rows', rows: [['SEMUA HADIAH', f >= R6.e ? 'AKTIF' : '—', 'gold'], ['SEMUA PEMAIN', f >= R6.e + 8 ? 'AKTIF' : '—', 'gold'], ['SEMUA GAME', f >= R6.e + 16 ? 'AKTIF' : '—', 'gold']] }, { k: 'btn', text: 'MULAI', on: f >= R6.e + 22, tone: 'gold' }] } } }}
-			checks={{ contacts: [pressContact('S07-global', 'REXLOX', PRESS, top)], ui: [{ frame: PRESS, state: 'acara global', contact: 'S07-global' }] }}
-			world={() =>
-				egg ? (
-					<>
-						<At place="EGG">
-							<EggArena3D f={f} board={<Sign lines={['EVENT TELUR', 'SELESAI']} w={4.6} h={1.4} pos={[0, 4.4, -6.2]} bg="#A34E2B" fg="#FFF3D6" border="#FFD25A" />} />
-							<Crowd3D figures={CE} f={f} />
-						</At>
-						<Panel3D at={invAt} data={inv} show={ramp(f, T2.s - 6, T2.s + 4) * (1 - ramp(f, T2.e + 6, T2.e + 16))} />
-						<Teleport f={f} at={GO - 24} pos={P('EGG', -5.0, 0, 0.5)} />
-					</>
-				) : (
-					<>
-						<At place="OFFICE">
-							<Office3D f={f} throne={1} />
-						</At>
-						{wall.map((w, i) => (
-							<Panel3D key={i} at={w.at} data={w.d} />
-						))}
-						<Console3D top={top} press={pressK(f, PRESS)} />
-					</>
-				)
-			}
-			overlay={<BlockWipe at={GO} color="#151C30" />}
+			light="tense"
+			background="#D8C8BC"
+			collide={(fr) => [...shiftBoxes('PLAZA', plazaColliders()), ...crowdBoxes(CROWD, fr, pz(0)), panelBox(panelAt, data)]}
+			anchors={() => ({ panel: panelAnchor(panelAt) })}
+			inserts={{ panel: { type: 'panel', data } }}
+			checks={{ acting: { listeners: ['REXLOX', 'PEMAIN_KECIL'] } }}
+			world={() => (
+				<>
+					<At place="PLAZA">
+						<Plaza3D f={f} tower={respawnAt('S07', f)} towerFlash={lastChange('S07', f)} lift={1} />
+						<Crowd3D figures={CROWD} f={f} />
+						<FarCrowd n={30} x0={-34} x1={34} z0={9} z1={16} f={f} seed={17} />
+						<FarFalls f={f} events={fallsIn('S07')} spots={FAR_SPOTS} />
+					</At>
+					<Desk3D p={P('PLAZA', D.x, D.top, D.z)} modeOn />
+					<Panel3D at={panelAt} data={data} />
+				</>
+			)}
+			overlay={<RespawnHud scene="S07" />}
 		/>
 	);
 };
