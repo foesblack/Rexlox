@@ -1,97 +1,122 @@
 import * as M from '../three/motion';
 import { P, X } from '../three/places';
-import { Box, Car3D, Panel3D, panelBox, Shoes3D, Sign, Teleport, type PanelAt } from '../three/props3d';
-import { Crown3D } from '../three/Rig3D';
-import { aabb } from '../three/kinematics';
-import { At, Office3D, officeColliders, SHOP, Shop3D, shopColliders, shiftBoxes } from '../three/sets3d';
+import { Crowd3D, crowdBoxes, type Figure } from '../three/Crowd3D';
+import { At, patternAt, Routes3D, routesColliders, shiftBoxes } from '../three/sets3d';
+import { FarCrowd, SWITCH_C } from '../three/city3d';
 import { SHOTS } from '../three/shots/S11.ts';
-import type { UIData } from '../three/uiPanel';
-import type { Member3D } from '../three/performer';
-import { BlockWipe } from '../ui';
-import { handAt, mem, ramp, Scene3D, useScene3D } from './common3d';
+import type { Member3D, PathKey } from '../three/performer';
+import { CornerCard } from '../ui';
+import { mem, ramp, Scene3D, useScene3D } from './common3d';
+import { climbKeys, DOOR, gripW, HOLD, leverOn, PULL } from './routes';
+import { RespawnHud } from './kota';
 
-/** S11 — HARGA YANG BENAR-BENAR DIBAYAR: daftar, dana, koleksi dijual, sepatu emas dilepas (kontak meja @770). */
-const SHOPAT = 652;
-const PUT = 772;
-const SOLD = [530, 552, 574];
+/**
+ * S11 — TIGA SAKELAR. Cross-cut of three places with fixed colours: A red (road worker over his bridge),
+ * B blue (driver by the service path), C green (the child up the pattern stairs, Rexlox with him for the
+ * first risers, both waiting for the rhythm before each step). Every pull: hand → grip, lever down, lamp,
+ * the cable lights toward the door. Nobody lets go after the touch — the hands stay on the levers. The door
+ * opens, but the last stretch of the centre lane still has its gap.
+ */
+const KID_T = [604, 626, 648, 670, 692, 706];
+const REX_T = [626, 648];
+const REX_DOWN = 676;
+const hopActs = (ts: number[], h: number) => ts.map((t) => ({ from: t - 10, to: t + 24, clip: M.hopArc(10, 14, h), blendIn: 1, blendOut: 3 }));
+const CROWD: Figure[] = [
+	{ x: -2.6, z: 6.4, yaw: Math.PI, s: 9, act: 'cheer', from: 772, to: 880 },
+	{ x: 2.4, z: 6.8, yaw: Math.PI, s: 4 },
+	{ x: -6.2, z: 5.4, yaw: 2.6, s: 12, act: 'cheer', from: 780, to: 870 },
+	{ x: 6.4, z: 5.8, yaw: -2.6, s: 13 },
+	{ x: -10.2, z: -1.6, yaw: 1.6, s: 14 },
+	{ x: -9.6, z: 0.8, yaw: Math.PI, s: 6 },
+	{ x: 8.4, z: 1.2, yaw: Math.PI, s: 2 },
+];
 export const S11 = () => {
-	const { sc, f, lines, L } = useScene3D();
-	const AK = L('ADMIN_KEBUN_001');
-	const AC = L('ADMIN_ACARA_001');
-	const P1 = L('PENJUAL_001');
-	const R1 = L('REXLOX_001');
-	const P2 = L('PENJUAL_002');
-	const R2 = L('REXLOX_002');
-	const office = f < SHOPAT;
-	const EXIT = R2.e + 6;
-	const listAt: PanelAt = { pos: P('OFFICE', -3.5, 2.1, -0.6), yaw: 0.4, w: 1.9 };
-	const rows: [string, string, 'gold' | 'teal'][] = [['Perkembangan pemain', 'RENCANA', 'gold'], ['Hadiah', 'RENCANA', 'gold'], ['Konten baru', 'RENCANA', 'gold'], ['Pengujian', 'RENCANA', 'gold'], ['Penyimpanan', 'RENCANA', 'gold']];
-	const list: UIData = { title: 'DAFTAR PEMULIHAN', tone: 'teal', blocks: [{ k: 'rows', rows }] };
+	const { f, L } = useScene3D();
+	const K1 = L('PEMAIN_KECIL_001');
+	const K2 = L('PEMAIN_KECIL_002');
+	const K3 = L('PEMAIN_KECIL_003');
+	const J1 = L('PENJAGA_001');
+	const rt = (x: number) => X('ROUTES', x);
+	const kidPath: PathKey[] = [[0, rt(-3.0), 0.6], [110, rt(-3.0), -1.4], ...climbKeys(-3.0, KID_T, [0, 1, 2, 3, 4], { x: HOLD.C[0], z: HOLD.C[1], y: 2.0 })];
+	const rexPath: PathKey[] = [[0, rt(2.0), 1.0], [130, rt(-1.9), -0.7], [REX_T[0] - 30, rt(-1.9), -0.7], [REX_T[0] - 6, rt(-3.0), -1.4], ...climbKeys(-3.0, [REX_T[0], REX_T[1], REX_DOWN], [0, 1], null), [REX_DOWN + 14, rt(-2.6), -1.3, 0], [752, rt(2.0), -4.2], [1020, rt(2.0), -4.2]];
 	const members: Member3D[] = [
-		mem('REXLOX', [[0, X('OFFICE', 2.7), 0.9], [AC.e + 30, X('OFFICE', -1.4), 0.9, 0, 'cut'], [SHOPAT, 5.6, 0.8, 0, 'cut'], [SHOPAT + 4, 5.6, 0.8], [P1.s - 8, 1.6, -0.45], [EXIT, 1.6, -0.45], [EXIT + 76, 6.8, 0.8]], {
-			yaw: [[0, -0.6], [AC.e + 30, -0.6], [SHOPAT, -1.6], [P1.s - 4, 2.75]],
-			look: [[0, 'ADMIN_KEBUN'], [AC.s, 'ADMIN_ACARA'], [AC.e + 30, P('OFFICE', -3.6, 1.0, 1.6)], [SHOPAT, 'PENJUAL'], [PUT - 30, P('SHOP', 1.7, 1.2, -1.6)], [R1.s, 'PENJUAL'], [R1.e + 10, P('SHOP', 1.9, 1.3, -1.8)], [P2.s, 'PENJUAL'], [P2.e + 4, P('SHOP', 1.7, 1.2, -1.6)], [R2.s - 18, 'PENJUAL'], [EXIT, null]],
-			acts: [{ from: AK.s + 130, to: AK.s + 170, clip: M.nod }, { from: AC.s + 70, to: AC.e, clip: M.nod }, { from: AC.e + 40, to: SHOPAT - 4, clip: M.slump }, { from: PUT - 40, to: PUT + 20, clip: M.putDown(40), blendIn: 6 }, { from: P2.e + 16, to: R2.s - 4, clip: M.reachAndStop }],
-			face: [[0, { eyes: 'listen', brows: 'neutral', mouth: 'closed' }], [AC.e + 30, { eyes: 'listen', brows: 'worried', mouth: 'firm' }], [SHOPAT, { eyes: 'listen', brows: 'worried', mouth: 'firm' }], [P2.e + 10, { eyes: 'listen', brows: 'worried', mouth: 'closed', blink: true }], [1060, { eyes: 'listen', brows: 'neutral', mouth: 'firm', blink: true }], [R2.s - 4, { eyes: 'listen', brows: 'neutral', mouth: 'smallSmile' }]],
-			cheat: f >= SHOPAT ? -1.2 : 1.4,
-			wear: (fr) => ({ gold: fr < PUT - 16 }),
+		mem('PETUGAS_JALAN', [[0, rt(-8.0), 1.0], [96, rt(HOLD.A[0]), HOLD.A[1]]], {
+			yaw: [[96, Math.PI]],
+			look: [[0, P('ROUTES', -8, 0.4, -6)], [96, P('ROUTES', -8, 1.2, -8)], [PULL.A + 20, P('ROUTES', 2, 5.2, -10.7)]],
+			acts: [
+				{ from: PULL.A - 18, to: PULL.A + 12, clip: M.pullLever(18, 'R', 1.75, 1.39), blendOut: 1 },
+				{ from: PULL.A + 12, to: 1100, clip: M.holdLever('R', 1.39), blendIn: 1 },
+			],
+			face: [[0, { eyes: 'focus', brows: 'focus', mouth: 'firm' }], [PULL.A + 10, { eyes: 'pleased', brows: 'neutral', mouth: 'firm' }]],
 		}),
-		mem('ADMIN_KEBUN', [[0, X('OFFICE', -1.6), 0.4]], { yaw: [[0, 0.5]], visible: (fr) => (fr < AC.e + 30 ? 1 : 0), look: [[0, P('OFFICE', -3.4, 2.0, 0.2)], [AK.s + 30, 'REXLOX'], [AC.s, 'ADMIN_ACARA']], acts: [{ from: AK.s + 4, to: AK.s + 70, clip: M.pointSide('R', -0.3) }, { from: AK.s + 90, to: AK.s + 160, clip: M.explain('L') }, { from: AK.s + 176, to: AK.e, clip: M.firmBeat(30, 'R') }] }),
-		mem('ADMIN_ACARA', [[0, X('OFFICE', 0.9), -0.2]], { yaw: [[0, 0.5]], visible: (fr) => (fr < AC.e + 30 ? 1 : 0), look: [[0, 'ADMIN_KEBUN'], [AC.s + 20, 'REXLOX']], acts: [{ from: AC.s + 4, to: AC.e - 10, clip: M.explain('R') }] }),
-		mem('ADMIN_TELUR', [[0, X('OFFICE', 4.6), 0.1]], { yaw: [[0, -0.7]], visible: (fr) => (fr < AC.e + 30 ? 1 : 0), acts: [{ from: -5, to: AC.e, clip: M.takeNotes }] }),
-		mem('PENJUAL', [[0, 2.4, -3.2]], { yaw: [[0, -0.2]], visible: (fr) => (fr >= SHOPAT ? 1 : 0), look: [[0, 'REXLOX'], [R1.e, P('SHOP', 1.9, 1.3, -1.6)], [P2.s - 6, 'REXLOX'], [P2.e + 20, P('SHOP', 1.7, 1.2, -1.6)], [R2.s, 'REXLOX']], acts: [{ from: P1.s, to: P1.e, clip: M.nod }, { from: R1.e + 6, to: P2.s - 8, clip: M.bendToLook }, { from: P2.s + 4, to: P2.e, clip: M.shrug }, { from: R2.s + 10, to: R2.e + 20, clip: M.nod }], face: [[PUT, { eyes: 'wide', brows: 'up', mouth: 'closed' }], [P2.e, { eyes: 'listen', brows: 'worried', mouth: 'closed' }]] }),
+		mem('PENGEMUDI_BUS', [[0, rt(9.4), -6.4], [200, rt(9.4), -6.4], [250, rt(HOLD.B[0]), HOLD.B[1]]], {
+			yaw: [[250, Math.PI]],
+			look: [[0, P('ROUTES', 9.4, 1.0, -9)], [PULL.B + 20, P('ROUTES', 2, 5.2, -10.7)]],
+			acts: [
+				{ from: PULL.B - 18, to: PULL.B + 12, clip: M.pullLever(18, 'R', 1.75, 1.39), blendOut: 1 },
+				{ from: PULL.B + 12, to: 1100, clip: M.holdLever('R', 1.39), blendIn: 1 },
+			],
+			face: [[0, { eyes: 'focus', brows: 'focus', mouth: 'firm' }], [PULL.B + 10, { eyes: 'pleased', brows: 'up', mouth: 'firm' }]],
+		}),
+		mem('PEMAIN_KECIL', kidPath, {
+			yaw: [[0, Math.PI], [KID_T[5] + 14, Math.PI]],
+			look: [[0, P('ROUTES', -3, 1.0, -4.4)], [K1.s, P('ROUTES', -3, 1.2, -3.5)], [K2.s, 'REXLOX'], [KID_T[0] - 4, P('ROUTES', -3, 1.6, -4.4)], [KID_T[5], P('ROUTES', -3, 2.8, -8.4)], [K3.e, P('ROUTES', 2, 5.2, -10.7)]],
+			acts: [
+				{ from: K1.s, to: K1.e, clip: M.nod },
+				{ from: K2.s - 2, to: K2.e + 2, clip: M.point('R', 0.2) },
+				...hopActs(KID_T, 0.5),
+				{ from: PULL.C - 18, to: PULL.C + 12, clip: M.pullLever(18, 'R', 2.1, 1.81), blendOut: 1 },
+				{ from: PULL.C + 12, to: 1100, clip: M.holdLever('R', 1.81), blendIn: 1 },
+			],
+			face: [[0, { eyes: 'focus', brows: 'focus', mouth: 'firm' }], [K3.s, { eyes: 'pleased', brows: 'up', mouth: 'smile' }], [K3.e + 20, { eyes: 'focus', brows: 'focus', mouth: 'firm' }]],
+		}),
+		mem('REXLOX', rexPath, {
+			gait: (fr) => (fr >= REX_DOWN + 14 && fr < 752 ? 'run' : 'walk'),
+			yaw: [[130, Math.PI - 0.3], [K2.s, -2.2], [REX_DOWN + 14, 1.0], [752, Math.PI]],
+			look: [[0, P('ROUTES', -3, 1.0, -4.4)], [K1.s, 'PEMAIN_KECIL'], [K1.s + 30, P('ROUTES', -3, 1.2, -3.5)], [K2.s, 'PEMAIN_KECIL'], [REX_T[0] - 4, P('ROUTES', -3, 1.4, -3.5)], [REX_DOWN + 16, P('ROUTES', 2, 0.6, -4.4)], [J1.s, P('ROUTES', 2, 3.0, -11)], [J1.s + 60, 'PENJAGA'], [J1.e - 20, P('ROUTES', 2, 0, -6.5)]],
+			acts: [{ from: K1.s + 10, to: K1.e, clip: M.nod }, ...hopActs([REX_T[0], REX_T[1], REX_DOWN], 0.5), { from: J1.e - 30, to: 1020, clip: M.readyCrouch }],
+			face: [[0, { eyes: 'focus', brows: 'focus', mouth: 'closed' }], [K3.s, { eyes: 'pleased', brows: 'up', mouth: 'smallSmile' }], [J1.e - 30, { eyes: 'focus', brows: 'focus', mouth: 'firm' }]],
+		}),
+		mem('PENJAGA', [[0, rt(0.4), 4.6]], {
+			yaw: [[0, Math.PI - 0.2], [J1.s, 0.2]],
+			look: [[0, P('ROUTES', 2, 5.2, -10.7)], [J1.s + 40, null], [J1.s + 90, 'REXLOX']],
+			acts: [{ from: J1.s + 4, to: J1.e - 4, clip: M.holdPhone }],
+			face: [[0, { eyes: 'focus', brows: 'focus', mouth: 'firm' }]],
+		}),
 	];
-	const hL = handAt(members, lines, sc.start, 'REXLOX', PUT, 'L');
-	const hR = handAt(members, lines, sc.start, 'REXLOX', PUT, 'R');
-	const spot: [number, number, number] = [(hL[0] + hR[0]) / 2, SHOP.counter.top, Math.min(SHOP.counter.z + 0.3, (hL[2] + hR[2]) / 2)];
-	const gone = (i: number) => 1 - ramp(f, SOLD[i], SOLD[i] + 10);
+	const levers = [leverOn('A', f), leverOn('B', f), leverOn('C', f)];
+	const lamps = [ramp(f, PULL.A, PULL.A + 30), ramp(f, PULL.B, PULL.B + 30), ramp(f, PULL.C, PULL.C + 30)];
 	return (
 		<Scene3D
 			members={members}
 			shots={SHOTS}
-			light={office ? 'office' : 'shopPlain'}
-			background={office ? '#151C30' : '#2A1D38'}
-			collide={(fr) => (fr < SHOPAT ? [...shiftBoxes('OFFICE', officeColliders(0)), ...(fr < AC.e + 30 ? [panelBox(listAt, list)] : [aabb('mobil', X('OFFICE', -5.6), 0.6, 2.2, 1.6, 0.6, 0.9), aabb('alas', X('OFFICE', -3.4), 0.5, 1.4, 0.45, 0.5, 0.45)])] : shopColliders(1))}
-			anchors={() => Object.fromEntries(['daftar', 'dana', 'kurang', 'kirim'].map((k) => [k, { pos: P(office ? 'OFFICE' : 'SHOP', 0, 2, 0), normal: [0, 0, 1] as [number, number, number] }]))}
-			inserts={{
-				daftar: { type: 'panel', data: list },
-				dana: { type: 'panel', data: { title: 'ANGGARAN PEMULIHAN', tone: 'teal', blocks: [{ k: 'bar', label: 'Sisa Robux Rexlox', v: 0.44 * ramp(f, AC.e + 6, AC.e + 40) }, { k: 'stat', label: 'TERPENUHI', value: `${Math.round(44 * ramp(f, AC.e + 6, AC.e + 40))}%`, tone: 'gold' }] } },
-				kurang: { type: 'panel', data: { title: 'ANGGARAN PEMULIHAN', tone: 'gold', blocks: [{ k: 'rows', rows: [['Kendaraan', 'TERJUAL', 'teal'], ['Mahkota', 'TERJUAL', 'teal'], ['Aksesori', 'TERJUAL', 'teal']] }, { k: 'bar', label: 'Dana pemulihan', v: 0.44 + 0.27 * ramp(f, 600, 628) }, { k: 'note', text: f < 628 ? 'MENGHITUNG' : 'BELUM CUKUP', tone: 'red' }] } },
-				kirim: { type: 'panel', data: { title: 'ANGGARAN PEMULIHAN', tone: 'teal', blocks: [{ k: 'bar', label: 'Tahap berikutnya', v: 0.71 + 0.14 * ramp(f, 1218, 1234) }, { k: 'btn', text: 'TERKIRIM', on: true }] } },
+			light="dusk"
+			background="#E2C8B0"
+			collide={(fr) => [...shiftBoxes('ROUTES', routesColliders()), ...crowdBoxes(CROWD, fr, rt(0))]}
+			checks={{
+				contacts: [
+					{ id: 'tangan-sakelar-A', who: 'PETUGAS_JALAN', part: 'handR', frame: PULL.A + 14, target: () => gripW('A'), tol: 0.25 },
+					{ id: 'tangan-sakelar-B', who: 'PENGEMUDI_BUS', part: 'handR', frame: PULL.B + 14, target: () => gripW('B'), tol: 0.25 },
+					{ id: 'tangan-sakelar-C', who: 'PEMAIN_KECIL', part: 'handR', frame: PULL.C + 14, target: () => gripW('C'), tol: 0.25 },
+					{ id: 'A-masih-ditahan', who: 'PETUGAS_JALAN', part: 'handR', frame: 1000, target: () => gripW('A'), tol: 0.25 },
+					{ id: 'C-masih-ditahan', who: 'PEMAIN_KECIL', part: 'handR', frame: 1000, target: () => gripW('C'), tol: 0.25 },
+				],
 			}}
-			checks={{ contacts: [{ id: 'S11-sepatu', who: 'REXLOX', part: 'anyHand', frame: PUT, target: (_c, q) => [q[0], Math.max(q[1] - 0.3, Math.min(q[1], SHOP.counter.top + 0.42)), q[2]], tol: 0.12 }] }}
-			world={() =>
-				office ? (
-					<>
-						<At place="OFFICE">
-							<Office3D f={f} throne={0} />
-							{f >= AC.e + 30 ? (
-								<>
-									{gone(0) > 0.02 ? (
-										<group position={[-5.6, 0, 2.2]} scale={gone(0)}>
-											<Car3D pos={[0, 0, 0]} yaw={0.5} />
-										</group>
-									) : null}
-									<Box p={[-3.4, 0.5, 1.4]} s={[0.9, 1.0, 0.9]} c="#39456A" />
-									{gone(1) > 0.02 ? <Crown3D pos={[-3.4, 1.1, 1.4]} yaw={f / 50} s={gone(1)} /> : null}
-									{[0, 1, 2, 3].map((i) => (gone(2) > 0.02 ? <Box key={i} p={[-3.9 + i * 0.5, 0.25, 3.0 + (i % 2) * 0.3]} s={[0.44 * gone(2), 0.5 * gone(2), 0.44 * gone(2)]} c={['#E5484D', '#2FB6E8', '#9A8DF0', '#3FBF4F'][i]} /> : null))}
-								</>
-							) : null}
-						</At>
-						{f < AC.e + 30 ? <Panel3D at={listAt} data={list} stand /> : null}
-						<Teleport f={f} at={SOLD[0] - 4} pos={P('OFFICE', -5.6, 0, 2.2)} c="#FFD25A" />
-						<Teleport f={f} at={SOLD[1] - 4} pos={P('OFFICE', -3.4, 0.6, 1.4)} c="#FFD25A" />
-						<Teleport f={f} at={SOLD[2] - 4} pos={P('OFFICE', -3.1, 0, 3.0)} c="#FFD25A" />
-					</>
-				) : (
-					<At place="SHOP">
-						<Shop3D f={f} plain={1} shoes={0} />
-						{f >= PUT - 16 ? <Shoes3D pos={[spot[0], SHOP.counter.top + 0.5 * (1 - ramp(f, PUT - 14, PUT)), spot[2]]} yaw={-0.4} s={0.9} /> : null}
-						{f >= P2.s - 12 ? <Sign lines={['210.000.000']} w={1.1} h={0.36} pos={[2.75, 1.36, -1.62]} rot={[-0.15, 0.1, 0]} bg="#F4EAD2" fg="#2B2F3F" border="#8A7A60" /> : null}
-					</At>
-				)
+			world={() => (
+				<At place="ROUTES">
+					<Routes3D f={f} bridgeA={1} levers={levers} lamps={lamps} door={ramp(f, DOOR[0], DOOR[1])} spare={4} seatY={patternAt(f, 2)} />
+					<Crowd3D figures={CROWD} f={f} />
+					<FarCrowd n={26} x0={-34} x1={34} z0={-26} z1={-18} f={f} seed={31} />
+				</At>
+			)}
+			overlay={
+				<>
+					<RespawnHud scene="S11" />
+					<CornerCard text="SAKELAR A" from={PULL.A + 4} to={PULL.A + 70} color={SWITCH_C.A} side="L" />
+					<CornerCard text="SAKELAR B" from={PULL.B + 4} to={PULL.B + 70} color={SWITCH_C.B} side="L" />
+					<CornerCard text="SAKELAR C" from={PULL.C + 4} to={PULL.C + 60} color={SWITCH_C.C} side="L" />
+				</>
 			}
-			overlay={<BlockWipe at={SHOPAT} color="#2A1D38" />}
 		/>
 	);
 };

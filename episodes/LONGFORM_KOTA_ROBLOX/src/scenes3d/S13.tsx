@@ -1,86 +1,157 @@
 import * as M from '../three/motion';
 import { P, X } from '../three/places';
 import { Crowd3D, crowdBoxes, type Figure } from '../three/Crowd3D';
-import { Egg3D, Teleport } from '../three/props3d';
-import { At, EggArena3D, eggColliders, shiftBoxes } from '../three/sets3d';
-import { aabb } from '../three/kinematics';
+import { Console3D, consoleBox, Panel3D, panelAnchor, panelBox, type PanelAt } from '../three/props3d';
+import { At, Overpass3D, overpassColliders, ROUTES, Routes3D, routesColliders, shiftBoxes } from '../three/sets3d';
+import { Bus3D, FarCrowd } from '../three/city3d';
 import { SHOTS } from '../three/shots/S13.ts';
+import type { UIData } from '../three/uiPanel';
 import type { Member3D } from '../three/performer';
-import { CornerCard } from '../ui';
-import { COURSE as C, handsOf, hop, mem, ramp, Scene3D, useScene3D, type Spot } from './common3d';
-import { Board3D, boardBox } from './S12';
+import { Flash } from '../ui';
+import { mem, pressContact, pressK, pressSpot, ramp, Scene3D, useScene3D } from './common3d';
+import { gripW, HOLD } from './routes';
+import { RespawnHud } from './kota';
 
 /**
- * S13 — SATU PEMAIN KEMBALI. Jam palang = f + 21: palang 1 menghantam @450, aman @521; palang 2 menghantam @598, aman @669.
- * Percobaan 1 jatuh di balok 2, percobaan 2 jatuh di balok 4, percobaan 3 sampai hadiah (@700).
+ * S13 — PILIHAN TERAKHIR. Behind the centre door: the recovery console and its confirmation panel (city back
+ * to normal). Rexlox hesitates — he still loves the game world; on the radio Penjaga asks; through the door
+ * he sees the three still holding the switches and the broken roads. He admits it, thanks them, presses
+ * PULIHKAN (contact f630) — the counter (still 1) and the game UI disappear, the recovery wave runs, the
+ * holders can let go, the bus stands on the road again, nobody is missing.
  */
-const O = X('EGG', 0);
-const FALL: Spot = [-1.65, 0, -1.5];
-const FALL2: Spot = [3.0, 0, -1.65];
-const NEAR: Spot = [2.7, 0, -3];
-const GOAL: Spot = [5.0, 0, -2.5];
+export const PRESS = 630;
+const WAVE = [640, 760] as const;
+const AWAY = [744, 822] as const;
+const C = ROUTES.mid.console;
+const CROWD: Figure[] = [
+	{ x: -2.4, z: 6.4, yaw: Math.PI, s: 9, act: 'cheer', from: 700, to: 900 },
+	{ x: 2.6, z: 6.8, yaw: Math.PI, s: 4, act: 'cheer', from: 710, to: 880 },
+	{ x: -6.0, z: 5.4, yaw: 2.6, s: 12 },
+	{ x: 6.2, z: 5.6, yaw: -2.6, s: 13, act: 'cheer', from: 720, to: 900 },
+];
+const BACK: Figure[] = [
+	{ x: -8.4, z: 1.6, y: 5, yaw: 1.4, s: 8, act: 'cheer', from: AWAY[0], to: AWAY[1] },
+	{ x: -9.4, z: -1.2, y: 5, yaw: 1.2, s: 10, act: 'cheer', from: AWAY[0] + 6, to: AWAY[1] },
+	{ x: -11.2, z: 0.6, y: 5, yaw: 1.5, s: 5 },
+	{ x: -1, z: 8.6, yaw: 2.8, s: 0, act: 'cheer', from: AWAY[0], to: AWAY[1] },
+	{ x: 2.6, z: 8.2, yaw: 3.0, s: 7 },
+	{ x: 5.4, z: 9.4, yaw: -2.9, s: 11, act: 'cheer', from: AWAY[0] + 10, to: AWAY[1] },
+	{ x: 8.8, z: 6.4, act: 'enter', from: AWAY[0], x2: 6.4, z2: 4.6, s: 3 },
+];
 export const S13 = () => {
-	const { f, L } = useScene3D();
-	const T1 = L('PEMAIN_TERAKHIR_001');
+	const { sc, f, lines, L } = useScene3D();
+	const J1 = L('PENJAGA_001');
 	const R1 = L('REXLOX_001');
-	const T2 = L('PEMAIN_TERAKHIR_002');
 	const R2 = L('REXLOX_002');
-	const T3 = L('PEMAIN_TERAKHIR_003');
-	const T4 = L('PEMAIN_TERAKHIR_004');
-	const a1 = hop(O, 418, C.start, C.p1);
-	const a2 = hop(O, 434, C.p1, C.p2);
-	const b1 = hop(O, 490, C.start, C.p1);
-	const b2 = hop(O, 507, C.p1, C.p2);
-	const b3 = hop(O, 526, C.p2, C.p3);
-	const b4 = hop(O, 546, C.p3, C.door, 0.5);
-	const b5 = hop(O, 582, NEAR, C.p4);
-	const c1 = hop(O, 655, NEAR, C.p4);
-	const c2 = hop(O, 674, C.p4, GOAL);
-	const GRAB = 702;
-	const crowd: Figure[] = [
-		{ x: -9, z: 5.6, act: 'enter', from: T4.e + 6, x2: -2.6, z2: 3.4, yaw: 2.0, s: 0 },
-		{ x: -9.5, z: 3.4, act: 'enter', from: T4.e + 34, x2: -4.0, z2: 2.6, yaw: 1.8, s: 4 },
-	];
+	const R3 = L('REXLOX_003');
+	const rt = (x: number) => X('ROUTES', x);
+	const away = f >= AWAY[0] && f < AWAY[1];
+	const released = f >= WAVE[0] + 30;
+	const holdUntil = WAVE[0] + 30;
 	const members: Member3D[] = [
-		mem('PEMAIN_TERAKHIR', [[0, O - 4.6, 4.4], [16, O - 4.6, 4.4], [62, O - 2.4, 2.4], [R2.e + 2, O - 2.4, 2.4], [R2.e + 18, O - 3.0, 1.9], [396, O + C.start[0], -3, 0, 'cut'], ...a1.keys, ...a2.keys, [452, O + C.p2[0], -3, C.p2[1]], [464, O + FALL[0], FALL[2], 0], [476, O + C.start[0], -3, 0, 'cut'], ...b1.keys, ...b2.keys, ...b3.keys, ...b4.keys, [562, O + C.door[0], -3], [579, O + NEAR[0], -3], ...b5.keys, [600, O + C.p4[0], -3, C.p4[1]], [610, O + FALL2[0], FALL2[2], 0], [618, O + FALL2[0], FALL2[2], 0], [640, O + NEAR[0], -3], ...c1.keys, ...c2.keys], {
-						yaw: [[0, 0.9], [66, 0.35], [T1.s - 4, 0.75], [396, 1.4], [476, 1.4], [612, 1.0], [644, 1.2], [696, 0.6], [T3.e + 2, 0.5], [T3.e + 16, 2.1], [T3.e + 30, 3.7], [T3.e + 44, 5.3], [T3.e + 58, 6.78], [T4.s, 6.78]],
-			look: [[0, P('EGG', -5.0, 1.7, 1.0)], [T1.s - 6, 'REXLOX'], [R1.s + 40, P('EGG', -3, 1.4, -2.6)], [R1.s + 76, 'REXLOX'], [R2.e, P('EGG', -5, 1.6, -3)], [418, P('EGG', -2.9, 2.2, -3)], [520, P('EGG', 1.9, 1.6, -3)], [576, P('EGG', 4.0, 2.4, -3)], [612, P('EGG', 4.0, 2.4, -2.4)], [676, P('EGG', 6.6, 1.2, -2.8)], [T3.s, P('EGG', 5.6, 1.7, -0.4)], [T4.s, P('EGG', 5.5, 1.3, -1.2)], [T4.s + 60, P('EGG', 2.6, 2.0, 2.0)]],
-			acts: [a1.act, a2.act, { from: 449, to: 465, clip: M.knocked, blendIn: 2, blendOut: 6 }, b1.act, b2.act, b3.act, b4.act, b5.act, { from: 597, to: 611, clip: M.knocked, blendIn: 2, blendOut: 6 }, { from: 638, to: 648, clip: M.readyCrouch }, c1.act, c2.act, { from: GRAB - 8, to: T3.e + 4, clip: M.raiseEgg }, { from: T3.e + 4, to: T4.s - 6, clip: M.raiseEgg, blendIn: 2 }, { from: T4.s, to: T4.e, clip: M.takeNotes }, { from: T4.e + 10, to: 9999, clip: M.callOver }],
-			face: [[0, { eyes: 'listen', brows: 'neutral', mouth: 'closed' }], [T1.s - 4, { eyes: 'listen', brows: 'skeptic', mouth: 'firm' }], [T2.s - 4, { eyes: 'open', brows: 'up', mouth: 'smallSmile' }], [410, { eyes: 'focus', brows: 'focus', mouth: 'firm' }], [451, { eyes: 'wide', brows: 'up', mouth: 'open' }], [480, { eyes: 'focus', brows: 'focus', mouth: 'firm' }], [599, { eyes: 'wide', brows: 'up', mouth: 'open' }], [618, { eyes: 'focus', brows: 'skeptic', mouth: 'firm' }], [694, { eyes: 'wide', brows: 'up', mouth: 'smile' }], [T4.e, { eyes: 'pleased', brows: 'pleased', mouth: 'smile' }]],
-			visible: (fr) => ramp(fr, 8, 18),
+		mem('REXLOX', [[0, rt(2.0), -12.6], [40, rt(2.3), -13.55], [800, rt(2.3), -13.55], [860, rt(2.0), -10.4]], {
+			yaw: [[40, Math.PI / 2], [R1.s - 20, 0.9], [R2.s + 60, 0.2], [R3.s - 10, Math.PI / 2], [PRESS + 60, 0.5]],
+			look: [
+				[0, P('ROUTES', C[0], 2.2, C[2])],
+				[100, P('ROUTES', C[0] + 0.3, 2.3, C[2])],
+				[J1.s + 10, null],
+				[R1.s - 20, P('ROUTES', -3.6, 3.2, -7.3)],
+				[R1.s + 40, P('ROUTES', -8.7, 1.6, -6.7)],
+				[R2.s + 20, P('ROUTES', 8.7, 1.6, -8.7)],
+				[R2.s + 80, P('ROUTES', 2, 0.6, -6.5)],
+				[R3.s - 10, P('ROUTES', C[0] + 0.3, 2.3, C[2])],
+				[PRESS - 24, P('ROUTES', C[0], 1.2, C[2] + 0.6)],
+				[PRESS + 30, P('ROUTES', 2, 4, 2)],
+			],
+			acts: [
+				{ from: 60, to: 140, clip: M.reachAndStop },
+				{ from: R1.s + 10, to: R1.e, clip: M.neckRub },
+				{ from: R2.s + 20, to: R2.e - 10, clip: M.shame },
+				{ from: R3.s, to: R3.e, clip: M.pleasedNod },
+				{ from: PRESS - 26, to: PRESS + 18, clip: M.pressAt(26, 'R', 1.2) },
+				{ from: WAVE[0] + 40, to: 900, clip: M.cheerHold },
+			],
+			face: [
+				[0, { eyes: 'focus', brows: 'worried', mouth: 'closed' }],
+				[100, { eyes: 'listen', brows: 'worried', mouth: 'smallSmile' }],
+				[R1.s, { eyes: 'open', brows: 'worried', mouth: 'smallSmile' }],
+				[R2.s, { eyes: 'listen', brows: 'worried', mouth: 'closed' }],
+				[R3.s, { eyes: 'open', brows: 'neutral', mouth: 'smallSmile' }],
+				[PRESS + 10, { eyes: 'pleased', brows: 'pleased', mouth: 'smile' }],
+			],
 		}),
-		mem('REXLOX', [[0, O + 0.0, 2.2], [R2.e + 2, O + 0.0, 2.2], [R2.e + 28, O + 0.6, 1.8], [500, O + 0.6, 1.8], [530, O + 0.4, 2.6]], {
-			yaw: [[0, -0.6], [R2.e + 36, -0.2], [536, 0.0], [T4.e + 20, 0.0], [980, 0.6]],
-			look: [[0, 'PEMAIN_TERAKHIR'], [470, 'PEMAIN_TERAKHIR'], [482, P('EGG', 0.3, 1.3, 2.8)], [504, 'PEMAIN_TERAKHIR'], [760, P('EGG', 3.4, 2.0, 2.2)], [T4.s, 'PEMAIN_TERAKHIR'], [T4.e + 8, P('EGG', -4, 1.8, 4)], [980, 'ADMIN_TELUR']],
-			acts: [{ from: 14, to: 46, clip: M.tapSide(18, 'L', 1.0, 0.4) }, { from: R1.s + 20, to: R1.e - 4, clip: M.pointSide('R', -0.3) }, { from: 464, to: 512, clip: M.reflexStop }, { from: 540, to: 690, clip: M.weightShift(1) }, { from: GRAB, to: GRAB + 24, clip: M.startle }, { from: T3.e, to: 776, clip: M.pleasedNod }],
-			face: [[0, { eyes: 'wide', brows: 'up', mouth: 'closed' }], [T1.s, { eyes: 'listen', brows: 'worried', mouth: 'closed' }], [R2.e, { eyes: 'listen', brows: 'up', mouth: 'closed' }], [452, { eyes: 'wide', brows: 'worried', mouth: 'closed' }], [484, { eyes: 'listen', brows: 'worried', mouth: 'firm', blink: true }], [530, { eyes: 'listen', brows: 'up', mouth: 'closed' }], [GRAB + 4, { eyes: 'pleased', brows: 'up', mouth: 'smile' }], [990, { eyes: 'pleased', brows: 'pleased', mouth: 'smallSmile' }]],
+		mem('PENJAGA', [[0, rt(0.4), 4.6]], {
+			yaw: [[0, Math.PI - 0.2]],
+			look: [[0, P('ROUTES', 2, 2, -11)], [WAVE[0], P('ROUTES', 0, 6, -20)]],
+			acts: [{ from: J1.s - 10, to: J1.e + 20, clip: M.holdPhone }, { from: WAVE[0] + 20, to: 900, clip: M.cheer }],
+			face: [[0, { eyes: 'listen', brows: 'worried', mouth: 'firm' }], [WAVE[0] + 10, { eyes: 'pleased', brows: 'pleased', mouth: 'smile' }]],
 		}),
-		mem('ADMIN_TELUR', [[0, O + 2.6, 1.4]], { yaw: [[0, -0.5]], look: [[0, 'PEMAIN_TERAKHIR'], [980, 'REXLOX']], acts: [{ from: 400, to: 690, clip: M.weightShift(-1) }, { from: 1002, to: 1030, clip: M.nod }], face: [[GRAB, { eyes: 'pleased', brows: 'pleased', mouth: 'smallSmile' }]] }),
+		mem('PEMAIN_KECIL', [[0, rt(HOLD.C[0]), HOLD.C[1], 2.0], [holdUntil + 20, rt(HOLD.C[0]), HOLD.C[1], 2.0], [holdUntil + 50, rt(HOLD.C[0]), HOLD.C[1] + 0.8, 2.0]], {
+			yaw: [[0, Math.PI], [holdUntil + 50, 0.4]],
+			look: [[0, P('ROUTES', 2, 2.0, -11)], [WAVE[0], P('ROUTES', 0, 6, -20)]],
+			acts: [{ from: -10, to: holdUntil, clip: M.holdLever('R', 1.81) }, { from: holdUntil + 10, to: 900, clip: M.cheer }],
+			face: [[0, { eyes: 'focus', brows: 'focus', mouth: 'firm' }], [WAVE[0], { eyes: 'pleased', brows: 'pleased', mouth: 'smile' }]],
+		}),
+		mem('PETUGAS_JALAN', [[0, rt(HOLD.A[0]), HOLD.A[1]]], {
+			yaw: [[0, Math.PI], [holdUntil + 20, 0.6]],
+			look: [[0, P('ROUTES', 2, 2.0, -11)], [WAVE[0], P('ROUTES', 0, 6, -20)]],
+			acts: [{ from: -10, to: holdUntil, clip: M.holdLever('R', 1.39) }, { from: holdUntil + 10, to: 900, clip: M.cheer }],
+			face: [[0, { eyes: 'focus', brows: 'focus', mouth: 'firm' }], [WAVE[0], { eyes: 'pleased', brows: 'pleased', mouth: 'smile' }]],
+		}),
+		mem('PENGEMUDI_BUS', [[0, rt(HOLD.B[0]), HOLD.B[1]]], {
+			yaw: [[0, Math.PI], [holdUntil + 20, -0.6]],
+			look: [[0, P('ROUTES', 2, 2.0, -11)], [WAVE[0], P('ROUTES', 0, 6, -20)]],
+			acts: [{ from: -10, to: holdUntil, clip: M.holdLever('R', 1.39) }, { from: holdUntil + 10, to: 900, clip: M.cheer }],
+			face: [[0, { eyes: 'focus', brows: 'worried', mouth: 'firm' }], [WAVE[0], { eyes: 'pleased', brows: 'pleased', mouth: 'smile' }]],
+		}),
 	];
+	const spot = pressSpot('S13-pulihkan', members, lines, sc.start, 'REXLOX', PRESS, 'R');
+	const on = f >= PRESS;
+	const panelAt: PanelAt = { pos: P('ROUTES', C[0] + 0.35, 2.35, C[2]), yaw: -Math.PI / 2, w: 1.9 };
+	const data: UIData = on
+		? { title: 'PEMULIHAN', tone: 'green', blocks: [{ k: 'bar', label: 'KOTA KEMBALI', v: ramp(f, WAVE[0], WAVE[1]), tone: 'green' }, { k: 'note', text: 'SEMUA WARGA KEMBALI', tone: 'teal' }] }
+		: { title: 'PULIHKAN KOTA?', tone: 'gold', blocks: [{ k: 'note', text: 'KOTA KEMBALI NORMAL · MODE PERMAINAN BERAKHIR', tone: 'gold' }, { k: 'btn', text: 'PULIHKAN', press: pressK(f, PRESS), tone: 'green' }] };
+	const levers = released ? [1 - ramp(f, holdUntil, holdUntil + 20), 1 - ramp(f, holdUntil, holdUntil + 20), 1 - ramp(f, holdUntil, holdUntil + 20)] : [1, 1, 1];
+	const restore = ramp(f, WAVE[0], WAVE[1]);
 	return (
 		<Scene3D
 			members={members}
 			shots={SHOTS}
-			light="egg"
-			background="#FFE9CC"
-			collide={(fr) => [...shiftBoxes('EGG', eggColliders()), boardBox(), aabb('palang2A', O + 4.0, 2.25, -4.15, 0.1, 2.25, 0.1), aabb('palang2B', O + 4.0, 2.25, -1.85, 0.1, 2.25, 0.1), ...crowdBoxes(crowd, fr, O)]}
-			world={(cast) => {
-				const h = handsOf(cast.PEMAIN_TERAKHIR.pose, 'PEMAIN_TERAKHIR');
-				return (
-					<>
-						<At place="EGG">
-							<EggArena3D f={f} barF={f + 21} bar2 egg={f < GRAB ? 1 : 0} board={<Board3D lines={['PEMBARUAN 1', 'TANTANGAN BARU']} />} />
-							<Crowd3D figures={crowd} f={f} />
-						</At>
-						{f >= GRAB ? <Egg3D pos={f < T4.s - 4 ? [h.mid[0], h.mid[1] + 0.3, h.mid[2]] : [O + 5.9, 0.42, -1.9]} s={0.4} c="#E3A8FF" spot="#FFF2A8" /> : null}
-						<Teleport f={f} at={2} pos={P('EGG', -4.6, 0, 4.4)} />
-						<Teleport f={f} at={468} pos={P('EGG', C.start[0], 0, -3)} />
-						<Teleport f={f} at={T4.e + 4} pos={P('EGG', -9, 0, 5.6)} />
-						<Teleport f={f} at={T4.e + 32} pos={P('EGG', -9.5, 0, 3.4)} />
-					</>
-				);
+			light={on ? 'restore' : 'dusk'}
+			background={on ? '#FFF0DC' : '#E2C8B0'}
+			collide={(fr) => (fr >= AWAY[0] && fr < AWAY[1] ? [...shiftBoxes('OVERPASS', overpassColliders(0)), ...crowdBoxes(BACK, fr, X('OVERPASS', 0))] : [...shiftBoxes('ROUTES', routesColliders()), ...crowdBoxes(CROWD, fr, rt(0)), panelBox(panelAt, data), consoleBox(spot)])}
+			anchors={() => ({ panel: panelAnchor(panelAt) })}
+			inserts={{ panel: { type: 'panel', data } }}
+			checks={{
+				contacts: [pressContact('tekan-PULIHKAN', 'REXLOX', PRESS, spot, 'R'), { id: 'C-ditahan-sampai-pemulihan', who: 'PEMAIN_KECIL', part: 'handR', frame: PRESS, target: () => gripW('C'), tol: 0.25 }],
+				ui: [{ frame: PRESS, state: 'PEMULIHAN', contact: 'tekan-PULIHKAN' }],
 			}}
-			overlay={<CornerCard text="PEMAIN PUBLIK" value={f < T4.e + 8 ? '1' : f < T4.e + 36 ? '2' : '3'} from={T4.e - 10} to={1010} color="#A6E57A" />}
+			world={() =>
+				away ? (
+					<At place="OVERPASS">
+						<Overpass3D f={f} shift={0} tilt={0} gantry={null} />
+						<Bus3D p={[-2, 0, 3.0]} yaw={0} f={f} door={0.9} heads={4} />
+						<Crowd3D figures={BACK} f={f} />
+						<FarCrowd n={30} x0={-40} x1={40} z0={14} z1={22} f={f} seed={8} />
+					</At>
+				) : (
+					<>
+						<At place="ROUTES">
+							<Routes3D f={f} bridgeA={1} levers={levers} lamps={on ? [1 - restore, 1 - restore, 1 - restore] : [1, 1, 1]} door={1} spare={2} gapFill={2} seatY={1 - restore} restore={restore} />
+							<Crowd3D figures={CROWD} f={f} />
+							<FarCrowd n={26} x0={-34} x1={34} z0={-26} z1={-18} f={f} seed={31} />
+						</At>
+						<Console3D top={spot} press={pressK(f, PRESS)} c="#3FBF4F" yaw={Math.PI / 2} />
+						<Panel3D at={panelAt} data={data} />
+					</>
+				)
+			}
+			overlay={
+				<>
+					<RespawnHud scene="S13" />
+					<Flash at={WAVE[0] + 6} color="#FFF4DC" len={22} max={0.55} />
+				</>
+			}
 		/>
 	);
 };

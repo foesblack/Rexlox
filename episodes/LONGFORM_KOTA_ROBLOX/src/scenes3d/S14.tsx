@@ -1,123 +1,122 @@
 import * as M from '../three/motion';
 import { P, X } from '../three/places';
 import { Crowd3D, crowdBoxes, type Figure } from '../three/Crowd3D';
-import { Chest3D, Cyl, glow, Panel3D, Teleport, type PanelAt } from '../three/props3d';
-import { At, EggArena3D, eggColliders, EventArena3D, eventColliders, Garden3D, gardenColliders, Office3D, officeColliders, shiftBoxes } from '../three/sets3d';
+import { At, MARKET, Market3D, marketColliders, shiftBoxes } from '../three/sets3d';
+import { Bus3D, busBoxes, FarCrowd, Goods } from '../three/city3d';
 import { SHOTS } from '../three/shots/S14.ts';
-import type { UIData, UITone } from '../three/uiPanel';
 import type { Member3D } from '../three/performer';
-import { BlockWipe, CornerCard } from '../ui';
-import { count, mem, ramp, Scene3D, useScene3D } from './common3d';
-import { Board3D, boardBox } from './S12';
+import { mem, ramp, Scene3D, useScene3D } from './common3d';
 
-/** S14 — RAMAI LAGI: beberapa siklus pembaruan, pertumbuhan bertahap, tim tetap menanggapi laporan. */
-const G = 136;
-const V = 240;
-const OFC = 374;
-const CE: Figure[] = [
-	{ x: -2.8, z: 2.2, yaw: 0.9, act: 'trade' },
-	{ x: -1.5, z: 2.6, yaw: -0.9, act: 'trade' },
-	{ x: 2.4, z: 1.8, yaw: -0.4, act: 'cheer', from: 30, to: 110 },
-	{ x: 3.8, z: 2.4, yaw: -0.9 },
-	{ x: -4.2, z: -0.6, yaw: 2.6, act: 'cheer', from: 60, to: 130 },
-	{ x: -2.4, z: -0.4, yaw: 2.9, act: 'cheer', from: 66, to: 128 },
-	{ x: -5.4, z: -3, y: 0.5, yaw: 1.57 },
-	{ x: 6.6, z: 2.8, act: 'run', x2: 1.6, z2: 4.4 },
-];
-const CG: Figure[] = [
-	{ x: 5.0, z: 0.8, act: 'enter', from: G - 30, x2: 4.6, z2: -5.0, yaw: 3.0 },
-	{ x: 5.8, z: 1.8, act: 'enter', from: G - 10, x2: 6.6, z2: -5.6, yaw: -2.6 },
-	{ x: 3.2, z: -5.6, yaw: 2.4, act: 'bend' },
-	{ x: 7.4, z: -7.2, yaw: -0.8, act: 'bend' },
-	{ x: -3.6, z: -1.0, yaw: Math.PI, act: 'bend' },
-	{ x: -0.2, z: 1.2, act: 'walk', x2: -5.2, z2: 1.2 },
-	{ x: 8.8, z: 0.2, yaw: -1.8 },
-];
-const CV: Figure[] = [
-	{ x: -3.4, z: 1.2, yaw: 2.7, act: 'cheer', from: V + 14, to: 320 },
-	{ x: -1.6, z: 2.0, yaw: 2.9 },
-	{ x: 1.8, z: 1.4, yaw: -2.9, act: 'cheer', from: V + 22, to: 310 },
-	{ x: 3.6, z: 2.2, yaw: -2.7, act: 'cheer', from: V + 18, to: 330 },
-	{ x: 0.2, z: 3.0, yaw: 3.1 },
-	{ x: -10.8, z: 1.0, yaw: -0.8, act: 'trade' },
-	{ x: -12.2, z: 1.2, yaw: 0.9, act: 'trade' },
-	{ x: -11.4, z: -2.0, act: 'run', x2: -11.4, z2: -7 },
-	{ x: -8.6, z: 2.4, act: 'walk', x2: -12.4, z2: -1.6 },
-	{ x: 10.8, z: 1, act: 'walk', x2: 10.8, z2: -5 },
+/**
+ * S14 — LEWAT PINTU SAJA. The market works again (no Roblox road works, no floating bits). The trader jokes
+ * that the bag feature was actually useful; the child: one was still left — "we didn't use it"; Rexlox nods,
+ * relieved. The bus pulls in; the driver: "Coming? This time through the door." The door opens, Rexlox
+ * climbs the steps, turns once to the child, sits; the bus drives off through the busy city.
+ */
+const ARR = [380, 520] as const;
+const DOOR = [528, 548] as const;
+const BOARD = [700, 744] as const;
+const LEAVE = 770;
+const BUS_Z = MARKET.busZ + 0.2;
+const STOP_X = 7.2;
+const busX = (f: number) => (f < ARR[1] ? STOP_X + 24 * (1 - ramp(f, ARR[0], ARR[1])) ** 2 : f < LEAVE ? STOP_X : STOP_X - 50 * ((f - LEAVE) / 160) ** 2);
+/** Bus front door (+Z side, near the front) — the bus faces −X here, so its door side looks at the pavement. */
+const DOOR_X = STOP_X - 1.7;
+const DOOR_Z = BUS_Z - 1.12;
+const CROWD: Figure[] = [
+	{ x: -9.2, z: -3.2, yaw: 0.2, act: 'trade', s: 7 },
+	{ x: -6.0, z: -3.4, yaw: 0, act: 'trade', s: 6 },
+	{ x: -1.4, z: -3.3, yaw: -0.3, s: 11 },
+	{ x: 1.4, z: -3.6, yaw: 0.4, act: 'bend', s: 8 },
+	{ x: -11, z: 1.4, act: 'walk', x2: -1, z2: 1.8, s: 9 },
+	{ x: 9.6, z: -1.2, yaw: -0.8, s: 2 },
+	{ x: 10.6, z: -0.6, yaw: -1.4, s: 10 },
+	{ x: -7.6, z: 2.6, act: 'walk', x2: 4, z2: 2.6, s: 4 },
+	{ x: 6.8, z: 0.4, act: 'walk', x2: 6.8, z2: -3.4, s: 3 },
+	{ x: -12, z: 10.8, act: 'walk', x2: 10, z2: 10.8, s: 12 },
+	{ x: 4, z: 11.2, yaw: Math.PI, s: 13 },
+	{ x: -3, z: 11.0, yaw: Math.PI, act: 'trade', s: 0 },
+	{ x: 8.8, z: 2.2, yaw: Math.PI, s: 14 },
+	{ x: 10.2, z: 2.6, yaw: -2.6, s: 15 },
 ];
 export const S14 = () => {
 	const { f, L } = useScene3D();
-	const A = L('ADMIN_ACARA_001');
-	const K = L('ADMIN_KEBUN_001');
-	const T1 = L('ADMIN_TELUR_001');
-	const R = L('REXLOX_001');
-	const T2 = L('ADMIN_TELUR_002');
-	const place = (fr: number) => (fr < G ? 'EGG' : fr < V ? 'GARDEN' : fr < OFC ? 'EVENT' : 'OFFICE');
-	const here = place(f);
-	const GO = T2.e + 2;
+	const D1 = L('PEDAGANG_001');
+	const K1 = L('PEMAIN_KECIL_001');
+	const R1 = L('REXLOX_001');
+	const K2 = L('PEMAIN_KECIL_002');
+	const B1 = L('PENGEMUDI_BUS_001');
+	const B2 = L('PENGEMUDI_BUS_002');
+	const mk = (x: number) => X('MARKET', x);
 	const members: Member3D[] = [
-		mem('ADMIN_ACARA', [[0, X('EVENT', 0.4), -1.8, 0.64], [OFC, X('OFFICE', 2.3), 0.0, 0, 'cut']], { yaw: [[0, 0.1], [OFC, -0.2]], visible: (fr) => (fr >= V ? 1 : 0), look: [[0, P('EVENT', 0, 1.9, 4)], [OFC, 'ADMIN_KEBUN'], [A.s, P('OFFICE', 0.6, 2.2, 5)], [A.s + 40, 'REXLOX']], acts: [{ from: V + 4, to: V + 50, clip: M.callOver }, { from: V + 56, to: 340, clip: M.explain('R') }, { from: A.s + 4, to: A.e, clip: M.cheer, blendIn: 10 }], face: [[0, { eyes: 'pleased', brows: 'pleased', mouth: 'smallSmile' }]] }),
-		mem('REXLOX', [[0, X('OFFICE', -2.5), 0.6], [GO, X('OFFICE', -2.5), 0.6], [GO + 34, X('OFFICE', -4.4), 2.2]], { gait: 'run', yaw: [[0, 0.4]], visible: (fr) => (fr >= OFC ? 1 - ramp(fr, GO + 34, GO + 42) : 0), look: [[0, P('OFFICE', 0.4, 2.6, 4)], [T1.s - 4, 'ADMIN_TELUR']], acts: [{ from: K.e + 4, to: K.e + 46, clip: M.reactBeat }, { from: R.s - 2, to: R.e + 6, clip: M.startle }, { from: T2.s + 30, to: T2.e, clip: M.laugh }], face: [[0, { eyes: 'listen', brows: 'pleased', mouth: 'closed' }], [K.e + 10, { eyes: 'open', brows: 'up', mouth: 'closed' }], [K.e + 34, { eyes: 'pleased', brows: 'pleased', mouth: 'smallSmile' }], [R.s - 4, { eyes: 'wide', brows: 'up', mouth: 'smile' }], [R.e + 8, { eyes: 'pleased', brows: 'up', mouth: 'smile' }]] }),
-		mem('ADMIN_TELUR', [[0, X('OFFICE', -0.1), 0.0]], { yaw: [[0, 0.1], [T1.s, -0.6]], visible: (fr) => (fr >= OFC ? 1 : 0), look: [[0, P('OFFICE', 0.2, 2.0, 4)], [A.s, 'ADMIN_ACARA'], [K.s, 'ADMIN_KEBUN'], [T1.s - 12, 'REXLOX']], acts: [{ from: OFC, to: A.s, clip: M.takeNotes }, { from: T2.s + 4, to: T2.e, clip: M.explain('R') }] }),
-		mem('ADMIN_KEBUN', [[0, X('OFFICE', 4.7), 0.5]], { yaw: [[0, -0.3]], visible: (fr) => (fr >= OFC ? 1 : 0), look: [[0, P('OFFICE', 4.5, 1.3, 2.0)], [A.s + 10, 'ADMIN_ACARA'], [K.s + 14, 'ADMIN_ACARA'], [K.s + 60, P('OFFICE', 4.5, 1.3, 2.0)], [T1.s, 'REXLOX']], acts: [{ from: OFC, to: 9999, clip: M.takeNotes }] }),
+		mem(
+			'REXLOX',
+			[
+				[0, mk(-6.0), 1.6],
+				[140, mk(-1.6), 1.2],
+				[D1.e + 20, mk(-1.6), 1.2],
+				[340, mk(4.4), 2.2],
+				[BOARD[0], mk(4.4), 2.2],
+				[BOARD[0] + 18, mk(DOOR_X), DOOR_Z - 0.5],
+				[BOARD[0] + 30, mk(DOOR_X), DOOR_Z + 0.3, 0.5],
+				[BOARD[1], mk(DOOR_X - 0.2), DOOR_Z + 1.0, 0.5],
+			],
+			{
+				visible: (fr) => (fr < BOARD[1] - 4 ? 1 : Math.max(0, (BOARD[1] + 4 - fr) / 8)),
+				yaw: [[150, -1.6], [D1.e + 10, 1.2], [350, 0.9], [K1.s, -0.6], [B1.s - 6, 1.0], [BOARD[0] + 32, -0.9]],
+				look: [[0, null], [D1.s, 'PEDAGANG'], [D1.e + 20, null], [K1.s, 'PEMAIN_KECIL'], [ARR[0] + 60, P('MARKET', 12, 1.6, BUS_Z)], [K2.s, 'PEMAIN_KECIL'], [B1.s, 'PENGEMUDI_BUS'], [BOARD[0] + 30, 'PEMAIN_KECIL']],
+				acts: [
+					{ from: D1.s + 40, to: D1.e + 10, clip: M.laugh },
+					{ from: R1.s - 4, to: R1.e + 16, clip: M.pleasedNod },
+					{ from: B2.s + 30, to: B2.e + 6, clip: M.laugh },
+					{ from: BOARD[0] + 14, to: BOARD[0] + 34, clip: M.hopUp(0.2, 12), blendIn: 2, blendOut: 4 },
+					{ from: BOARD[0] + 32, to: BOARD[1], clip: M.callOver },
+				],
+				face: [
+					[0, { eyes: 'pleased', brows: 'neutral', mouth: 'smallSmile' }],
+					[K1.s + 20, { eyes: 'listen', brows: 'neutral', mouth: 'closed' }],
+					[R1.s, { eyes: 'pleased', brows: 'pleased', mouth: 'smallSmile' }],
+					[B2.s + 30, { eyes: 'pleased', brows: 'pleased', mouth: 'smile' }],
+				],
+			},
+		),
+		mem('PEMAIN_KECIL', [[0, mk(-7.0), 2.4], [140, mk(-2.6), 2.0], [D1.e + 30, mk(-2.6), 2.0], [350, mk(3.2), 2.6]], {
+			yaw: [[150, -1.4], [350, 0.8], [K1.s, 1.0], [BOARD[0] + 20, 1.2]],
+			look: [[0, null], [D1.s, 'PEDAGANG'], [K1.s, 'REXLOX'], [B1.s, 'PENGEMUDI_BUS'], [BOARD[0], 'REXLOX']],
+			acts: [{ from: K1.s, to: K1.e, clip: M.point('R', 0.5) }, { from: BOARD[0] + 30, to: 897, clip: M.callOver }],
+			face: [[0, { eyes: 'pleased', brows: 'neutral', mouth: 'smallSmile' }], [K2.s, { eyes: 'pleased', brows: 'pleased', mouth: 'smile' }]],
+		}),
+		mem('PEDAGANG', [[0, mk(-2.4), -0.6]], {
+			yaw: [[0, 0.3], [D1.s - 10, 0.9]],
+			look: [[0, P('MARKET', -3.4, 1.2, -2.4)], [D1.s - 10, 'REXLOX'], [D1.e + 40, P('MARKET', -3.4, 1.2, -2.4)]],
+			acts: [{ from: 20, to: D1.s - 10, clip: M.workLow }, { from: D1.s + 10, to: D1.e, clip: M.tapSide(D1.s + 40, 'R', 0.2, 0.35) }, { from: D1.e + 40, to: 897, clip: M.workLow }],
+			face: [[0, { eyes: 'pleased', brows: 'up', mouth: 'smile' }]],
+		}),
+		mem('PENGEMUDI_BUS', [[0, mk(DOOR_X + 0.6), DOOR_Z - 0.35], [BOARD[0] + 36, mk(DOOR_X + 0.6), DOOR_Z - 0.35], [BOARD[1] + 10, mk(DOOR_X + 0.4), DOOR_Z + 0.9, 0.5]], {
+			visible: (fr) => (fr < DOOR[0] ? 0 : fr < BOARD[1] + 6 ? Math.min(1, (fr - DOOR[0]) / 8) : Math.max(0, (BOARD[1] + 14 - fr) / 8)),
+			yaw: [[0, -1.6]],
+			look: [[DOOR[0], 'REXLOX']],
+			acts: [{ from: B1.s, to: B1.e + 6, clip: M.callOver }, { from: B2.s + 6, to: B2.e, clip: M.pointSide('L', 0.2) }],
+			face: [[0, { eyes: 'pleased', brows: 'up', mouth: 'smallSmile' }]],
+		}),
 	];
-	const steps = [0.06, 0.1, 0.1, 0.2, 0.22, 0.36, 0.38, 0.55, 0.58, 0.78];
-	const wall: { at: PanelAt; d: UIData }[] = ([['STEAL AN EGG', 'egg', -3.5, '8.420'], ['GROW A GARDEN', 'garden', 0, '6.110'], ['STEAL A BRAINROT', 'event', 3.5, '7.350']] as [string, UITone, number, string][]).map(([t, tone, x, v]) => ({ at: { pos: P('OFFICE', x, 3.6, -5.05), yaw: 0, w: 2.9 }, d: { title: t, tone, blocks: [{ k: 'stat', label: 'PEMAIN PUBLIK', value: v, tone }] } }));
+	const bx = busX(f);
 	return (
 		<Scene3D
 			members={members}
 			shots={SHOTS}
-			light={here === 'EGG' ? 'egg' : here === 'GARDEN' ? 'garden' : here === 'EVENT' ? 'event' : 'office'}
-			background="#A9C8E8"
-			collide={(fr) => {
-				const p = place(fr);
-				return p === 'EGG' ? [...shiftBoxes('EGG', eggColliders()), boardBox(), ...crowdBoxes(CE, fr, X('EGG', 0))] : p === 'GARDEN' ? [...shiftBoxes('GARDEN', gardenColliders(1)), ...crowdBoxes(CG, fr, X('GARDEN', 0))] : p === 'EVENT' ? [...shiftBoxes('EVENT', eventColliders(0)), ...crowdBoxes(CV, fr, X('EVENT', 0))] : shiftBoxes('OFFICE', officeColliders(0));
-			}}
-			anchors={() => ({ d1: { pos: P('OFFICE', 0, 2, 0), normal: [0, 0, 1] }, d2: { pos: P('OFFICE', 0, 2, 0), normal: [0, 0, 1] } })}
-			inserts={{
-				d1: { type: 'panel', data: { title: 'STEAL AN EGG', tone: 'egg', blocks: [{ k: 'stat', label: 'PEMAIN PUBLIK', value: count(f, 110, 130, 3, 240), tone: 'egg' }, { k: 'note', text: 'PEMBARUAN 2' }] } },
-				d2: { type: 'panel', data: { title: 'SEMUA GAME', tone: 'teal', blocks: [{ k: 'graph', pts: steps, t: ramp(f, 344, 370) }, { k: 'stat', label: 'PEMAIN PUBLIK', value: count(f, 346, 370, 2400, 21880) }] } },
-			}}
-			world={() =>
-				here === 'EGG' ? (
-					<At place="EGG">
-						<EggArena3D f={f} bar2 board={<Board3D lines={['PEMBARUAN 2', 'TUJUAN BARU']} />} />
-						<Crowd3D figures={CE} f={f} />
-					</At>
-				) : here === 'GARDEN' ? (
-					<At place="GARDEN">
-						<Garden3D f={f} gate={ramp(f, G - 10, G + 24)} fresh={ramp(f, G + 10, V)} />
-						<Crowd3D figures={CG} f={f} />
-					</At>
-				) : here === 'EVENT' ? (
-					<At place="EVENT">
-						<EventArena3D f={f} lights={0.8} simple={1} />
-						<Chest3D pos={[-2.0, 0.64, -1.9]} yaw={0.3} open={ramp(f, V + 20, V + 40)} />
-						<Crowd3D figures={CV} f={f} />
-					</At>
-				) : (
-					<>
-						<At place="OFFICE">
-							<Office3D f={f} throne={0} />
-							<Cyl p={[-4.4, 0.04, 2.2]} rt={0.95} h={0.08} c="#202A40" n={28} />
-							<Cyl p={[-4.4, 0.09, 2.2]} rt={0.8} h={0.02} m={glow('#5EEAD4', 0.7)} n={28} />
-						</At>
-						{wall.map((w, i) => (
-							<Panel3D key={i} at={w.at} data={w.d} />
-						))}
-						<Teleport f={f} at={GO + 26} pos={P('OFFICE', -4.4, 0.1, 2.2)} />
-					</>
-				)
-			}
-			overlay={
-				<>
-					<CornerCard text="PEMBARUAN 2" from={6} to={100} color="#FFC58A" side="L" />
-					<CornerCard text="PEMBARUAN 3" from={G + 10} to={V - 6} color="#A6E57A" side="L" />
-					<CornerCard text="PEMBARUAN 4" from={V + 10} to={338} color="#E3A8FF" side="L" />
-					<BlockWipe at={G} color="#3E6B33" len={9} />
-					<BlockWipe at={V} color="#3A2B5E" len={9} />
-				</>
-			}
+			light="restore"
+			background="#FFF0DC"
+			collide={(fr) => [...shiftBoxes('MARKET', marketColliders()), ...crowdBoxes(CROWD, fr, mk(0)), ...busBoxes(P('MARKET', busX(fr), 0, BUS_Z), Math.PI)]}
+			world={() => (
+				<At place="MARKET">
+					<Market3D f={f} normal />
+					<Crowd3D figures={CROWD} f={f} />
+					<FarCrowd n={30} x0={-30} x1={30} z0={14} z1={19} f={f} seed={5} />
+					<Goods p={[-3.6, 0, -0.9]} />
+					<Bus3D p={[bx, 0, BUS_Z]} yaw={Math.PI} f={f} door={ramp(f, DOOR[0], DOOR[1]) * (1 - ramp(f, BOARD[1] + 12, BOARD[1] + 26))} heads={f >= BOARD[1] ? 4 : 3} brake={f >= ARR[1] - 30 && f < LEAVE ? 1 : 0} />
+				</At>
+			)}
 		/>
 	);
 };

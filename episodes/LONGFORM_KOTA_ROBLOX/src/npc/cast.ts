@@ -116,7 +116,7 @@ export const CROWD_SPECS: CharacterSpec[] = [
 	make('Pedagang dewasa 2', SKIN.light, bun(K.brown), tone('#FFD43B', '#E0A800'), apron('#3B6FE0'), dark),
 	make('Ibu pekerja', SKIN.tan, long(K.brown), tone('#2E9E6B', '#1F7850'), strap('#7A4B2E'), tone('#3B3B46', '#26262F'), { sleeve: 'long' }),
 	make('Bapak komuter', SKIN.yellow, short(K.grey), tone('#5D6B82', '#45526A'), [...tie, ...strap('#2B2F3F')], dark, { sleeve: 'long' }),
-	make('Lansia', SKIN.light, short(tone('#E8E8E8', '#C8C8C8')), tone('#C9A46A', '#A8864E'), zip, tone('#5A5248', '#3F3931'), { sleeve: 'long', face: GLASSES }),
+	make('Lansia', SKIN.light, brim(tone('#6B4F35', '#4E3826')), tone('#C9A46A', '#A8864E'), zip, tone('#5A5248', '#3F3931'), { sleeve: 'long', face: GLASSES }),
 	make('Lansia 2', SKIN.brown, bun(tone('#D8D8D8', '#B8B8B8')), tone('#8E5BC8', '#6E43A0'), [], tone('#4A3A2E', '#33281F'), { sleeve: 'long', face: GLASSES }),
 	make('Petugas', SKIN.tan, hardHat(tone('#FFD43B', '#E0A800')), tone('#3D5A99', '#2C4377'), vest('#FF7A1A'), jeans, { sleeve: 'long' }),
 	make('Penjaga', SKIN.light, cap(tone('#2B2F3F', '#1B1E2A')), tone('#4B5568', '#364052'), uniform('#FFD25A'), dark, { sleeve: 'long' }),

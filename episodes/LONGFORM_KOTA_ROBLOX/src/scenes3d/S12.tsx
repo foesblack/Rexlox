@@ -1,106 +1,176 @@
 import * as M from '../three/motion';
 import { P, X } from '../three/places';
-import { Box, Chest3D, Egg3D, Sign } from '../three/props3d';
-import { aabb } from '../three/kinematics';
-import { At, EggArena3D, eggColliders, EventArena3D, eventColliders, Garden3D, gardenColliders, shiftBoxes } from '../three/sets3d';
+import { Crowd3D, crowdBoxes, type Figure } from '../three/Crowd3D';
+import { At, patternAt, ROUTES, Routes3D, routesColliders, shiftBoxes } from '../three/sets3d';
+import { Block3D, FarCrowd, SPARE_C } from '../three/city3d';
 import { SHOTS } from '../three/shots/S12.ts';
 import type { Member3D } from '../three/performer';
-import { BlockWipe, CornerCard } from '../ui';
-import { COURSE as C, handsOf, hop, mem, ramp, Scene3D, useScene3D } from './common3d';
+import { handsOf, mem, onRect, ramp, Scene3D, useScene3D } from './common3d';
+import { HOLD } from './routes';
+import { RespawnHud } from './kota';
 
-/** S12 — PERCOBAAN YANG GAGAL: kerja nyata, pembukaan tetap nol, lalu satu bunyi. */
-const O = X('EGG', 0);
-const G = 136;
-const V = 204;
-const B = 260;
-const OPEN = 548;
-export const Board3D = ({ lines }: { lines: string[] }) => (
-	<group position={[-5.2, 0, 0.8]} rotation={[0, 0.45, 0]}>
-		{[-0.9, 0.9].map((x) => (
-			<Box key={x} p={[x, 1.0, 0]} s={[0.14, 2.0, 0.14]} c="#7A5230" />
-		))}
-		<Sign lines={lines} w={2.4} h={1.1} pos={[0, 1.75, 0.08]} bg="#F4EAD2" fg="#3A2B1E" border="#A97142" />
-	</group>
-);
-export const boardBox = () => aabb('papan', O - 5.2, 1.2, 0.8, 1.2, 1.1, 0.1, 0.45);
+/**
+ * S12 — KALI INI TUNGGU. Rexlox at the edge of the last gap in the jump-ready crouch of the cold open; the
+ * counter says 1, three people are holding the switches. He lowers his foot. "Don't jump — we bridge it."
+ * He brings the yellow spare blocks planted in S10, lays the first one, sees the seat in the middle move,
+ * the child recognises the stairs' pattern and counts; on "now" the second block is anchored on the seat at
+ * its top; he tests the footing, waits for the safe moment, crosses on the blocks — no jump, no respawn.
+ */
+const M_ = ROUTES.mid;
+const TAKE1 = 290;
+const LAY1 = 362;
+const TAKE2 = 612;
+const LAY2 = 812;
+const CROSS = [900, 914, 930] as const;
+const CROWD: Figure[] = [
+	{ x: -2.4, z: 6.4, yaw: Math.PI, s: 9 },
+	{ x: 2.6, z: 6.8, yaw: Math.PI, s: 4, act: 'cheer', from: 940, to: 1040 },
+	{ x: -6.0, z: 5.4, yaw: 2.6, s: 12 },
+	{ x: 6.2, z: 5.6, yaw: -2.6, s: 13, act: 'cheer', from: 950, to: 1030 },
+	{ x: -0.6, z: 7.4, yaw: Math.PI, s: 0 },
+];
 export const S12 = () => {
 	const { f, L } = useScene3D();
+	const K1 = L('PEMAIN_KECIL_001');
 	const R1 = L('REXLOX_001');
-	const A1 = L('ADMIN_TELUR_001');
 	const R2 = L('REXLOX_002');
-	const A2 = L('ADMIN_TELUR_002');
+	const K2 = L('PEMAIN_KECIL_002');
+	const K3 = L('PEMAIN_KECIL_003');
+	const K4 = L('PEMAIN_KECIL_004');
+	const B1 = L('PENGEMUDI_BUS_001');
 	const R3 = L('REXLOX_003');
-	const STOP = 1018;
-	const place = (fr: number) => (fr < G ? 'EGG' : fr < V ? 'GARDEN' : fr < B ? 'EVENT' : 'EGG');
-	const here = place(f);
-	const h1 = hop(O, 12, C.p2, C.p3);
-	const h2 = hop(O, 36, C.p3, C.door, 0.5);
-	const doorPt = P('EGG', 1.9, 1.8, -3);
+	const rt = (x: number) => X('ROUTES', x);
+	const seat = patternAt(f, 2);
+	const seatTop = (fr: number) => -0.6 + 0.6 * patternAt(fr, 2);
 	const members: Member3D[] = [
-		mem('REXLOX', [[0, O + C.p2[0], -3, C.p2[1]], ...h1.keys, ...h2.keys, [G, X('GARDEN', -6.4), 0.2, 0, 'cut'], [G + 4, X('GARDEN', -6.4), 0.2], [G + 48, X('GARDEN', -8.7), -2.2], [V, X('EVENT', -0.6), 0.4, 0, 'cut'], [V + 18, X('EVENT', -0.6), 0.4], [V + 34, X('EVENT', 0.8), 0.4], [B, O - 0.2, 1.2, 0, 'cut'], [A1.e + 8, O - 0.2, 1.2], [A1.e + 52, O - 5.2, -0.6], [OPEN, O - 0.2, 1.4, 0, 'cut'], [R3.e + 6, O - 0.2, 1.4], [STOP, O - 2.8, 0.2]], {
-			yaw: [[0, 1.4], [66, 1.5], [100, 0.3], [G, -1.2], [V, 0.3], [B, 0.5], [OPEN, 0.3], [STOP + 4, -1.0], [STOP + 20, 0.5]],
-			gait: 'run',
-			look: [[0, doorPt], [108, P('EGG', 1.3, 1.2, -2.0)], [126, doorPt], [G, P('GARDEN', -8.4, 1.0, -3.4)], [V, P('EVENT', 0.2, 0.6, 1.4)], [B, 'ADMIN_TELUR'], [R1.s + 20, doorPt], [R1.s + 60, 'ADMIN_TELUR'], [OPEN, P('EGG', -4.0, 1.6, 4.0)], [R2.s + 30, 'ADMIN_TELUR'], [A2.e + 4, P('EGG', 0.1, 1.2, 2.6)], [R3.s - 6, 'ADMIN_TELUR'], [R3.s + 40, P('EGG', -2.9, 1.4, -3)], [STOP, P('EGG', 2.0, 2.0, 5)]],
-			acts: [{ from: -5, to: 58, clip: M.hugEgg, blendIn: 1 }, h1.act, h2.act, { from: 66, to: 96, clip: M.pushDoor }, { from: 104, to: G - 4, clip: M.takeNotes }, { from: G, to: V - 4, clip: M.carryBook, blendIn: 1 }, { from: V + 2, to: V + 18, clip: M.workLow }, { from: V + 36, to: B - 2, clip: M.takeNotes }, { from: R1.s + 14, to: R1.s + 66, clip: M.pointSide('R', -0.3) }, { from: A1.s + 60, to: A1.e, clip: M.nod }, { from: OPEN + 10, to: R2.s - 8, clip: M.weightShift(1) }, { from: R2.s, to: R2.e + 20, clip: M.slump }, { from: A2.e + 6, to: A2.e + 40, clip: M.lookAtFeet }, { from: R3.s + 6, to: R3.e - 6, clip: M.firmBeat(40, 'L') }, { from: STOP + 4, to: STOP + 30, clip: M.reactBeat }],
-			face: [[0, { eyes: 'focus', brows: 'focus', mouth: 'firm' }], [66, { eyes: 'focus', brows: 'worried', mouth: 'firm' }], [OPEN, { eyes: 'listen', brows: 'up', mouth: 'closed' }], [R2.s - 20, { eyes: 'listen', brows: 'worried', mouth: 'firm', blink: true }], [R3.s - 8, { eyes: 'firm', brows: 'neutral', mouth: 'smallSmile' }], [STOP, { eyes: 'wide', brows: 'up', mouth: 'closed' }]],
+		mem(
+			'REXLOX',
+			[
+				[0, rt(2.0), -4.2],
+				[250, rt(2.0), -4.2],
+				[280, rt(2.8), -2.0],
+				[TAKE1 + 14, rt(2.8), -2.0],
+				[340, rt(2.0), -4.6],
+				[LAY1 + 20, rt(2.0), -4.6],
+				[404, rt(2.0), -5.4],
+				[560, rt(2.0), -5.4],
+				[598, rt(2.8), -2.0],
+				[TAKE2 + 14, rt(2.8), -2.0],
+				[676, rt(2.0), -5.7],
+				[CROSS[0] - 14, rt(2.0), -5.7],
+				[CROSS[0], rt(2.0), -6.5, seatTop(CROSS[0])],
+				[CROSS[1], rt(2.0), -7.5],
+				[CROSS[2], rt(2.0), -8.6],
+				[990, rt(2.0), -10.2],
+				[1086, rt(2.0), -10.2],
+				[1150, rt(2.0), -12.6],
+			],
+			{
+				yaw: [
+					[0, Math.PI],
+					[K1.s + 6, Math.PI - 0.4],
+					[R1.s, -2.6],
+					[TAKE1 - 8, Math.PI / 2],
+					[LAY1 - 20, Math.PI],
+					[K2.s, -2.4],
+					[TAKE2 - 8, Math.PI / 2],
+					[690, Math.PI],
+					[1000, 0.2],
+					[R3.e + 10, Math.PI],
+				],
+				look: [
+					[0, P('ROUTES', 2, 0, -6.5)],
+					[60, P('ROUTES', -8.7, 1.6, -6.7)],
+					[80, P('ROUTES', 8.7, 1.6, -8.7)],
+					[100, P('ROUTES', -3.7, 3.4, -7.3)],
+					[K1.s, 'PEMAIN_KECIL'],
+					[R1.e, P('ROUTES', 3.9, 0.6, -1.9)],
+					[LAY1 - 20, P('ROUTES', 2, 0, -5.5)],
+					[R2.s - 10, P('ROUTES', 2, -0.3, -6.5)],
+					[K2.s, 'PEMAIN_KECIL'],
+					[TAKE2 - 20, P('ROUTES', 3.9, 0.6, -1.9)],
+					[K3.s, P('ROUTES', 2, -0.3, -6.5)],
+					[K4.s, 'PEMAIN_KECIL'],
+					[LAY2 - 10, P('ROUTES', 2, 0, -7.5)],
+					[CROSS[0] - 20, P('ROUTES', 2, 0, -6.5)],
+					[990, P('ROUTES', 2, 1.8, -11)],
+					[B1.s, P('ROUTES', 8.7, 1.8, -8.7)],
+					[R3.s, P('ROUTES', 0, 1.8, 4)],
+				],
+				acts: [
+					{ from: -10, to: K1.s + 30, clip: M.readyCrouch },
+					{ from: K1.s + 20, to: K1.s + 60, clip: M.backOff },
+					{ from: R1.s, to: R1.e, clip: M.firmBeat(36, 'R') },
+					{ from: TAKE1 - 12, to: TAKE1 + 6, clip: M.tapSide(TAKE1 - 2, 'R', 0.2, 0.35) },
+					{ from: TAKE1 + 6, to: LAY1 + 24, clip: M.layBlock(LAY1 - TAKE1 - 6) },
+					{ from: 404, to: 440, clip: M.testStep },
+					{ from: R2.s, to: R2.e, clip: M.point('R', -0.4) },
+					{ from: TAKE2 - 12, to: TAKE2 + 6, clip: M.tapSide(TAKE2 - 2, 'R', 0.2, 0.35) },
+					{ from: TAKE2 + 6, to: LAY2 - 8, clip: M.carryBlock, blendOut: 6 },
+					// the anchor block is set across onto the seat with the build tool (the placement shown in S03)
+					{ from: LAY2 - 14, to: LAY2 + 22, clip: M.buildAim('R', 36, 1.1) },
+					{ from: LAY2 + 30, to: LAY2 + 64, clip: M.testStep },
+					...CROSS.map((t) => ({ from: t - 10, to: t + 16, clip: M.hopUp(0.18, 10), blendIn: 2, blendOut: 3 })),
+					{ from: R3.s, to: R3.e + 10, clip: M.pleasedNod },
+				],
+				face: [
+					[0, { eyes: 'focus', brows: 'focus', mouth: 'firm' }],
+					[K1.s + 10, { eyes: 'open', brows: 'worried', mouth: 'closed' }],
+					[R1.s, { eyes: 'firm', brows: 'focus', mouth: 'firm' }],
+					[R2.s, { eyes: 'focus', brows: 'skeptic', mouth: 'firm' }],
+					[K2.s + 20, { eyes: 'pleased', brows: 'up', mouth: 'smallSmile' }],
+					[K3.s, { eyes: 'focus', brows: 'focus', mouth: 'closed' }],
+					[CROSS[2] + 10, { eyes: 'pleased', brows: 'neutral', mouth: 'smallSmile' }],
+				],
+			},
+		),
+		mem('PEMAIN_KECIL', [[0, rt(HOLD.C[0]), HOLD.C[1], 2.0]], {
+			yaw: [[0, Math.PI]],
+			look: [[0, P('ROUTES', 2, 1.6, -4.4)], [K3.s, P('ROUTES', -3, 2.4, -6.2)], [K4.s - 10, P('ROUTES', 2, 0, -6.5)], [CROSS[2], 'REXLOX']],
+			acts: [{ from: -10, to: 1200, clip: M.holdLever('R', 1.81) }],
+			face: [[0, { eyes: 'focus', brows: 'worried', mouth: 'firm' }], [K2.s, { eyes: 'wide', brows: 'up', mouth: 'smile' }], [K3.s, { eyes: 'focus', brows: 'focus', mouth: 'firm' }], [CROSS[2] + 10, { eyes: 'pleased', brows: 'pleased', mouth: 'smile' }]],
 		}),
-		mem('ADMIN_TELUR', [[0, O + 2.0, 1.2]], { yaw: [[0, -0.7], [OPEN, -0.5]], visible: (fr) => (fr >= B ? 1 : 0), look: [[0, 'REXLOX'], [A1.s + 40, P('EGG', -2.9, 1.4, -2)], [A1.s + 70, 'REXLOX'], [OPEN, P('EGG', -3.4, 1.6, 4.4)], [R2.s, 'REXLOX']], acts: [{ from: R1.s + 70, to: A1.s + 30, clip: M.takeNotes }, { from: A1.s + 38, to: A1.e, clip: M.pointSide('R', -0.3) }, { from: OPEN, to: R2.s - 4, clip: M.weightShift(-1) }, { from: A2.s + 6, to: A2.e, clip: M.explain('L') }, { from: R3.e - 6, to: STOP, clip: M.nod }] }),
+		mem('PETUGAS_JALAN', [[0, rt(HOLD.A[0]), HOLD.A[1]]], {
+			yaw: [[0, Math.PI]],
+			look: [[0, P('ROUTES', 2, 1.6, -5)], [CROSS[0], P('ROUTES', 2, 1.0, -7)]],
+			acts: [{ from: -10, to: 1200, clip: M.holdLever('R', 1.39) }],
+			face: [[0, { eyes: 'focus', brows: 'focus', mouth: 'firm' }]],
+		}),
+		mem('PENGEMUDI_BUS', [[0, rt(HOLD.B[0]), HOLD.B[1]]], {
+			yaw: [[0, Math.PI]],
+			look: [[0, P('ROUTES', 2, 1.6, -9)], [B1.s, P('ROUTES', 2, 1.8, -10.2)]],
+			acts: [{ from: -10, to: 1200, clip: M.holdLever('R', 1.39) }],
+			face: [[0, { eyes: 'focus', brows: 'worried', mouth: 'firm' }], [R3.e, { eyes: 'pleased', brows: 'up', mouth: 'smallSmile' }]],
+		}),
+		mem('PENJAGA', [[0, rt(0.4), 4.6]], { yaw: [[0, Math.PI - 0.2]], look: [[0, 'REXLOX']], acts: [{ from: 0, to: 1200, clip: M.holdPhone }] }),
 	];
+	const spare = f < TAKE1 ? 4 : f < TAKE2 ? 3 : 2;
+	const gapFill = (f < LAY1 ? 0 : ramp(f, LAY1, LAY1 + 6)) + (f < LAY2 ? 0 : ramp(f, LAY2, LAY2 + 6));
+	const carrying = (f >= TAKE1 && f < LAY1) || (f >= TAKE2 && f < LAY2 - 2);
 	return (
 		<Scene3D
 			members={members}
 			shots={SHOTS}
-			light={here === 'GARDEN' ? 'garden' : here === 'EVENT' ? 'event' : f >= 636 && f < R3.s - 8 ? 'eggLow' : 'egg'}
-			background="#E8D8B8"
-			collide={(fr) => {
-				const p = place(fr);
-				return p === 'EGG' ? [...shiftBoxes('EGG', eggColliders()), ...(fr < OPEN ? [aabb('pintu3', O + 1.9, 1.5, -3, 0.11, 1.5, 1.0)] : [boardBox()])] : p === 'GARDEN' ? shiftBoxes('GARDEN', gardenColliders(0)) : shiftBoxes('EVENT', eventColliders(0));
+			light="tense"
+			background="#D8C8BC"
+			collide={(fr) => [...shiftBoxes('ROUTES', routesColliders()), ...crowdBoxes(CROWD, fr, rt(0))]}
+			checks={{
+				contacts: [{ id: 'kaki-di-dudukan', who: 'REXLOX', part: 'anyFoot', frame: CROSS[0] + 2, target: onRect(rt(M_.x - 0.8), rt(M_.x + 0.8), M_.seatZ - 0.45, M_.seatZ + 0.45, seatTop(CROSS[0] + 2)), tol: 0.12 }],
 			}}
-			anchors={() => ({ nol: { pos: P('EGG', 0, 2, 0), normal: [0, 0, 1] }, inv: { pos: P('EGG', 0, 2, 0), normal: [0, 0, 1] } })}
-			inserts={{
-				nol: { type: 'panel', data: { title: 'STEAL AN EGG', tone: 'teal', blocks: [{ k: 'stat', label: 'PEMAIN PUBLIK', value: '0', tone: 'red' }, { k: 'note', text: 'PEMBARUAN 1 DIBUKA' }] } },
-				inv: { type: 'panel', data: { title: 'INVENTARIS REXLOX', tone: 'plain', blocks: [{ k: 'grid', total: 8, filled: f < A2.e + 40 ? 1 : 1, kind: 'item' }, { k: 'rows', rows: [['Sepatu emas', 'TERJUAL', 'gold']] }, { k: 'note', text: f > A2.e + 38 ? 'DITUTUP' : 'ROBUX: 0' }] } },
-			}}
-			checks={{ contacts: [{ id: 'S12-pintu', who: 'REXLOX', part: 'anyHand', frame: 84, target: (_c, q) => [Math.min(q[0] + 0.22, O + 1.79) - 0.22, q[1], q[2]], tol: 0.25 }] }}
 			world={(cast) => {
-				const h = handsOf(cast.REXLOX.pose, 'REXLOX');
-				const fx = Math.sin(cast.REXLOX.pose.yaw) * 0.16;
-				const fz = Math.cos(cast.REXLOX.pose.yaw) * 0.16;
-				return here === 'EGG' ? (
+				const h = handsOf(cast.REXLOX.pose, 'REXLOX').mid;
+				return (
 					<>
-						<At place="EGG">
-							<EggArena3D f={f} door={f < OPEN ? 0.02 : 1} egg={1} bars={f < OPEN ? 0.3 : 1} board={f >= OPEN ? <Board3D lines={['PEMBARUAN 1', 'TANTANGAN BARU']} /> : null} />
+						<At place="ROUTES">
+							<Routes3D f={f} bridgeA={1} levers={[1, 1, 1]} lamps={[1, 1, 1]} door={1} spare={spare} gapFill={gapFill} seatY={seat} />
+							<Crowd3D figures={CROWD} f={f} />
+							<FarCrowd n={26} x0={-34} x1={34} z0={-26} z1={-18} f={f} seed={31} />
 						</At>
-						{f < 60 ? <Egg3D pos={[h.mid[0] + fx, h.mid[1] + 0.16, h.mid[2] + fz]} s={0.32} c="#8FE3F0" /> : f < G ? <Egg3D pos={[O + 0.3, 0.32, -2.2]} s={0.32} c="#8FE3F0" /> : null}
+						{carrying ? <Block3D p={[h[0], h[1] + 0.05, h[2]]} s={[1.0, 0.5, 1.0]} c={SPARE_C} /> : null}
 					</>
-				) : here === 'GARDEN' ? (
-					<>
-						<At place="GARDEN">
-							<Garden3D f={f} grow={0.9} />
-						</At>
-						<Box p={[h.mid[0] + fx, h.mid[1] + 0.2, h.mid[2] + fz]} s={[0.55, 0.42, 0.55]} c="#F08A24" r={0.18} />
-					</>
-				) : (
-					<At place="EVENT">
-						<EventArena3D f={f} lights={0.4} simple={1} />
-						{[-0.6, 0.8, 2.2].map((x, i) => (
-							<Chest3D key={x} pos={[x, 0, 1.6]} yaw={Math.PI} open={ramp(f, V + 6 + i * 18, V + 16 + i * 18)} />
-						))}
-					</At>
 				);
 			}}
-			overlay={
-				<>
-					<CornerCard text="LAPORAN" value="1" from={110} to={G - 2} color="#5EEAD4" />
-					<CornerCard text="LAPORAN" value="2" from={G + 40} to={V - 2} color="#5EEAD4" />
-					<CornerCard text="LAPORAN" value="3" from={V + 34} to={B - 2} color="#5EEAD4" />
-					<CornerCard text="PEMAIN PUBLIK" value="0" from={640} to={R2.s - 8} color="#FF9C9C" />
-					<BlockWipe at={G} color="#3E6B33" len={8} />
-					<BlockWipe at={V} color="#3A2B5E" len={8} />
-					<BlockWipe at={B} color="#A34E2B" len={8} />
-					<BlockWipe at={OPEN} color="#A97142" />
-				</>
-			}
+			overlay={<RespawnHud scene="S12" />}
 		/>
 	);
 };

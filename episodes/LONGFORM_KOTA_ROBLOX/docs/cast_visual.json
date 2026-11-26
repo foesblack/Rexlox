@@ -1,19 +1,240 @@
 {
-  "note": "Avatar tetap per tokoh (src/npc/cast.ts). REXLOX = master repo, tidak diubah. Tokoh pendukung belum punya master di repo: avatar ini adaptasi khusus episode di atas tubuh R6, wajah, dan outline master. Suara yang dipakai bersama tetap avatar terpisah.",
-  "cast": {
-    "REXLOX": { "voice": "Rehan", "source": "src/characters/presets/rexlox (master)", "look": "kepala & tangan kuning, rambut hitam runcing, goggles biru, hoodie biru R putih, celana hitam, sepatu putih", "story_props": { "sepatu_emas": "S01, S02 (sesudah pembelian) sampai S11 (dilepas sebelum frame 772 lokal)", "mahkota": "S01, S02 (sesudah dibeli) sampai S10 (dilepas frame 562 lokal, ditaruh 586)" }, "scenes": ["S01", "S02", "S03", "S04", "S05", "S06", "S07", "S08", "S09", "S10", "S11", "S12", "S13", "S14", "S15"] },
-    "PENJUAL": { "voice": "Dany Saputra", "look": "kulit terang, rambut cokelat belah samping, kemeja krem + rompi marun, dasi biru", "scenes": ["S02", "S11"] },
-    "PENGELOLA": { "voice": "Mizani", "look": "rambut abu-abu, kacamata, jas abu-abu, dasi biru", "scenes": ["S03"] },
-    "ADMIN_TELUR": { "voice": "Mizani", "look": "rambut hitam pendek, jaket toska + lencana krem", "scenes": ["S03", "S04", "S07", "S10", "S11", "S12", "S13", "S14"] },
-    "ADMIN_KEBUN": { "voice": "Zorin", "look": "kulit cokelat, topi jerami lebar, jaket hijau + lencana hijau muda, celana cokelat", "scenes": ["S04", "S06", "S07", "S10", "S11", "S14"] },
-    "ADMIN_ACARA": { "voice": "Dany Saputra", "look": "rambut merah bob, jaket ungu + lencana kuning", "scenes": ["S04", "S06", "S07", "S10", "S11", "S14"] },
-    "PEMAIN_A": { "voice": "Dany Saputra", "look": "rambut oranye runcing, kaus merah garis putih", "scenes": ["S02", "S05", "S15 (tanpa dialog)"] },
-    "PEMAIN_B": { "voice": "Mizani", "look": "rambut hitam panjang, kaus biru muda bintang putih", "scenes": ["S02", "S05"] },
-    "PEMAIN_TELUR": { "voice": "Dany Saputra", "look": "topi kuning, kaus krem gambar telur oranye", "scenes": ["S01", "S03", "S05", "S06 (suara panel)", "S07"] },
-    "PEMAIN_KEBUN": { "voice": "Zorin", "look": "rambut cokelat, kaus hijau gambar daun", "scenes": ["S01", "S04", "S06"] },
-    "PEMAIN_BRAINROT": { "voice": "Mizani", "look": "rambut ungu runcing, hoodie magenta gambar petir", "scenes": ["S01", "S04", "S06"] },
-    "PEMAIN_TERAKHIR": { "voice": "Dany Saputra", "look": "topi hijau, kaus mint dengan bahu hijau dan telur hijau, celana biru abu", "same_avatar_in": ["S09", "S13", "S15"] },
-    "PEMAIN_BARU": { "voice": "Zorin", "look": "rambut cokelat bob, kaus lavender bintang kuning, celana oranye", "scenes": ["S15"] }
+ "note": "Avatar tetap per tokoh (src/npc/cast.ts). REXLOX = master repo, tidak diubah. Tokoh pendukung belum punya master di repo: avatar ini adaptasi khusus episode di atas tubuh R6, wajah, dan outline master. Suara yang dipakai bersama (mis. Dany Saputra) tetap avatar terpisah. NARATOR dan SISTEM hanya suara.",
+ "voice_only": {
+  "NARATOR": "Ganesh",
+  "SISTEM": "Ganesh"
+ },
+ "crowd": "16 varian (CROWD_SPECS di src/npc/cast.ts): anak sekolah ×2, remaja ×2, pegawai muda ×2, pedagang dewasa ×2, ibu pekerja, bapak komuter, lansia ×2, petugas, penjaga, pengemudi, pemain; figur jauh berbiaya rendah (FarCrowd / FarFalls, tanpa wajah).",
+ "cast": {
+  "REXLOX": {
+   "voice": "Rehan - Warm, Youthful and Soothing",
+   "look": "kepala & tangan kuning, rambut hitam runcing, goggles biru, hoodie biru logo R putih, celana hitam, sepatu putih (master repo, tidak diubah)",
+   "speaks_in": [
+    "S01",
+    "S02",
+    "S03",
+    "S04",
+    "S05",
+    "S06",
+    "S07",
+    "S08",
+    "S09",
+    "S10",
+    "S12",
+    "S13",
+    "S14",
+    "S15"
+   ],
+   "scenes": [
+    "S01",
+    "S02",
+    "S03",
+    "S04",
+    "S05",
+    "S06",
+    "S07",
+    "S08",
+    "S09",
+    "S10",
+    "S11",
+    "S12",
+    "S13",
+    "S14",
+    "S15"
+   ],
+   "source": "src/characters/presets/rexlox (master)"
   },
-  "crowd": "Crowd3D: enam varian warga (tanpa nama, tanpa dialog), kegiatan dan fase berbeda, bukan billboard."
+  "PENGEMUDI_BUS": {
+   "voice": "Dany Saputra",
+   "look": "paruh baya, kulit sawo matang, topi sopir biru tua, seragam biru muda + lencana kuning, jambang tipis, celana gelap",
+   "speaks_in": [
+    "S01",
+    "S05",
+    "S07",
+    "S08",
+    "S10",
+    "S11",
+    "S12",
+    "S14"
+   ],
+   "scenes": [
+    "S01",
+    "S05",
+    "S08",
+    "S09",
+    "S10",
+    "S11",
+    "S12",
+    "S13",
+    "S14"
+   ],
+   "note": "S07: hanya suara lewat panggilan darurat di panel (kartu PANGGILAN MASUK — BUS KOTA 12)"
+  },
+  "WARGA_KORAN": {
+   "voice": "Zorin",
+   "look": "ibu pekerja, kulit terang, rambut cokelat disanggul, blus ungu lengan panjang, dasi + tali tas kulit, rok abu tua",
+   "speaks_in": [
+    "S02"
+   ],
+   "scenes": [
+    "S02"
+   ]
+  },
+  "WARGA_PAGAR": {
+   "voice": "Dany Saputra",
+   "look": "lansia, kulit cokelat, rambut abu pendek, kacamata, jaket krem resleting, celana cokelat abu",
+   "speaks_in": [
+    "S02"
+   ],
+   "scenes": [
+    "S02"
+   ]
+  },
+  "PEDAGANG": {
+   "voice": "Dany Saputra",
+   "look": "pedagang dewasa, kulit sawo matang, rambut hitam belah samping, kemeja krem + celemek hijau, celana cokelat",
+   "speaks_in": [
+    "S03",
+    "S14"
+   ],
+   "scenes": [
+    "S03",
+    "S04",
+    "S05",
+    "S14"
+   ]
+  },
+  "PETUGAS_JALAN": {
+   "voice": "Mizani",
+   "look": "petugas jalan, kulit cokelat, helm proyek kuning, kaus biru lengan panjang + rompi oranye bergaris reflektif, jeans",
+   "speaks_in": [
+    "S03",
+    "S04",
+    "S05",
+    "S06",
+    "S08",
+    "S09",
+    "S10",
+    "S11"
+   ],
+   "scenes": [
+    "S03",
+    "S04",
+    "S05",
+    "S06",
+    "S07",
+    "S08",
+    "S09",
+    "S10",
+    "S11",
+    "S12",
+    "S13"
+   ]
+  },
+  "PEMAIN_KECIL": {
+   "voice": "Zorin",
+   "look": "anak sekolah (tubuh ~80 %, kepala R6 sama), kulit kuning, rambut bob hitam, kaus putih garis merah + bintang, tali tas biru, celana merah",
+   "speaks_in": [
+    "S03",
+    "S04",
+    "S05",
+    "S06",
+    "S08",
+    "S09",
+    "S10",
+    "S11",
+    "S12",
+    "S14"
+   ],
+   "scenes": [
+    "S03",
+    "S04",
+    "S05",
+    "S06",
+    "S07",
+    "S08",
+    "S09",
+    "S10",
+    "S11",
+    "S12",
+    "S13",
+    "S14"
+   ]
+  },
+  "WARGA_PEMANGGIL": {
+   "voice": "Zorin",
+   "look": "remaja, kulit terang, rambut cokelat runcing, kaus toska garis putih, jeans",
+   "speaks_in": [
+    "S03"
+   ],
+   "scenes": [
+    "S03"
+   ]
+  },
+  "PENJAGA": {
+   "voice": "Akbar",
+   "look": "penjaga pusat kota, kulit sawo matang, topi seragam hitam, seragam abu-biru lengan panjang + lencana emas, celana gelap",
+   "speaks_in": [
+    "S04",
+    "S06",
+    "S07",
+    "S08",
+    "S09",
+    "S11",
+    "S13"
+   ],
+   "scenes": [
+    "S04",
+    "S06",
+    "S07",
+    "S08",
+    "S09",
+    "S10",
+    "S11",
+    "S12",
+    "S13"
+   ]
+  },
+  "PEGAWAI": {
+   "voice": "Dany Saputra",
+   "look": "pegawai muda, kulit kuning, rambut hitam belah samping, kemeja putih lengan panjang + dasi, celana gelap",
+   "speaks_in": [
+    "S05"
+   ],
+   "scenes": [
+    "S05"
+   ]
+  },
+  "WARGA_PELONCAT": {
+   "voice": "Dany Saputra",
+   "look": "remaja, kulit cokelat, topi merah, kaus kuning petir merah, jeans",
+   "speaks_in": [
+    "S05"
+   ],
+   "scenes": [
+    "S05"
+   ]
+  },
+  "WARGA_PENUMPANG": {
+   "voice": "Zorin",
+   "look": "penumpang lansia, kulit terang, rambut abu disanggul, kacamata, baju merah bata lengan panjang, rok cokelat",
+   "speaks_in": [
+    "S09"
+   ],
+   "scenes": [
+    "S08",
+    "S09"
+   ]
+  },
+  "TEMAN": {
+   "voice": "Dany Saputra",
+   "look": "teman (di game Roblox sungguhan), kulit kuning, rambut oranye runcing, kaus hijau bintang kuning, celana biru",
+   "speaks_in": [
+    "S15"
+   ],
+   "scenes": [
+    "S15"
+   ]
+  }
+ }
 }

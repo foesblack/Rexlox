@@ -54,8 +54,8 @@ export const S10 = () => {
 				[SPARE_GO[0] - 20, rt(0.4), 3.0],
 				[SPARE_GO[0], rt(-4.0), 3.0],
 				[SPARE_GO[0] + 10, rt(-4.0), 3.0],
-				[SPARE_GO[1] - 12, rt(3.6), 2.6],
-				[SPARE_GO[1] + 30, rt(3.6), 2.6],
+				[SPARE_GO[1] - 12, rt(2.7), -1.9],
+				[SPARE_GO[1] + 30, rt(2.7), -1.9],
 				[1740, rt(2.0), 1.0],
 			],
 			{
@@ -69,7 +69,7 @@ export const S10 = () => {
 					[R2.s, -0.6],
 					[T2.s, -1.4],
 					[R3.s + 40, 0.1],
-					[SPARE_GO[1] - 10, 1.4],
+					[SPARE_GO[1] - 10, 1.5],
 					[1760, Math.PI],
 				],
 				look: [
@@ -85,7 +85,7 @@ export const S10 = () => {
 					[K1.s + 40, P('ROUTES', -3, 1.2, -4.4)],
 					[R2.s, 'PEMAIN_KECIL'],
 					[T2.s, 'PETUGAS_JALAN'],
-					[R3.s + 70, P('ROUTES', 4.4, 0.6, 2.2)],
+					[R3.s + 70, P('ROUTES', 3.9, 0.6, -1.9)],
 					[R3.e, 'PETUGAS_JALAN'],
 					[1760, P('ROUTES', 2, 1.0, -6.5)],
 				],

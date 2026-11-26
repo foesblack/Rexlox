@@ -544,7 +544,8 @@ export const ROUTES = {
 	B: { lever: [9.4, 0, -10] as Vec3 },
 	C: { lever: [-3, 2, -8.4] as Vec3, steps: [-2.6, -3.5, -4.4, -5.3, -6.2] as const },
 	mid: { x: 2, gap: [-5, -8] as const, seatZ: -6.5, door: -11, console: [3.3, 0, -13.4] as Vec3 },
-	spare: [4.4, 0, 2.2] as Vec3,
+	/** spare pile beside the centre lane, at the near edge of its gap */
+	spare: [3.9, 0, -2.4] as Vec3,
 } as const;
 /** Pattern of the green stairs / the moving seat: two up, one down, repeat (period 90 frames). Height 0..1 of riser i. */
 export const patternAt = (f: number, i: number) => {
@@ -624,9 +625,9 @@ export const Routes3D = ({
 			<Slab p={[9.4, -0.4, -4.6]} s={[2.0, 0.8, 13]} c="#7A8090" />
 			<Slab p={[6.4, -0.4, -5]} s={[3.6, 0.8, 6.4]} c="#7A8090" />
 			{/* levers */}
-			<Lever3D p={R.A.lever} c={SWITCH_C.A} on={levers[0]} rot={Math.PI} f={f} />
-			<Lever3D p={R.B.lever} c={SWITCH_C.B} on={levers[1]} rot={Math.PI} f={f} />
-			<Lever3D p={R.C.lever} c={SWITCH_C.C} on={levers[2]} rot={Math.PI} f={f} />
+			<Lever3D p={R.A.lever} c={SWITCH_C.A} on={levers[0]} f={f} />
+			<Lever3D p={R.B.lever} c={SWITCH_C.B} on={levers[1]} f={f} />
+			<Lever3D p={R.C.lever} c={SWITCH_C.C} on={levers[2]} f={f} />
 			{[
 				['A', R.A.lever],
 				['B', R.B.lever],
@@ -640,7 +641,7 @@ export const Routes3D = ({
 			<Cable pts={[[-3, -9.6], [-3, -10.6], [0.8, -10.6]]} c={SWITCH_C.C} k={lamps[2]} y={0.03} />
 			{/* the spare pile (planted in S10) */}
 			{Array.from({ length: 4 }, (_, i) => (
-				<Block3D key={i} p={[R.spare[0] + (i % 2) * 1.05, 0.25 + Math.floor(i / 2) * 0.5, R.spare[2]]} s={[1.0, 0.5, 1.0]} c={SPARE_C} k={i < spare ? 1 : 0} />
+				<Block3D key={i} p={[R.spare[0], 0.25 + Math.floor(i / 2) * 0.5, R.spare[2] + (i % 2) * 1.05]} s={[1.0, 0.5, 1.0]} c={SPARE_C} k={i < spare ? 1 : 0} />
 			))}
 			<Building p={[-18, 0, -14]} w={7} h={12} d={4} c="#FFE6A8" seed={93} />
 			<Building p={[17, 0, -15]} w={8} h={15} d={4} c="#F5B8A8" seed={94} />

@@ -241,26 +241,31 @@ export const busBoxes = (p: Vec3, yaw = 0): OBB[] => [aabb('bus', p[0], p[1] + 1
 
 /* ---------------- switches, cables, door ---------------- */
 
-/** Lever switch: pedestal + handle (`on` 0..1 pulls it down) + coloured lamp. Handle grip at `leverGrip`. */
+/**
+ * Lever switch: pedestal (0.7) + handle (pivot 0.78, length 0.6; `on` 0..1 swings it toward the puller on
+ * the local +Z side) + coloured lamp. The handle grip is `leverGrip`.
+ */
+export const LEVER = { pivot: 0.78, len: 0.6 } as const;
+const leverAngle = (on: number) => 0.9 - 1.6 * on;
 export const Lever3D = ({ p, c, on = 0, rot = 0, f = 0 }: { p: Vec3; c: string; on?: number; rot?: number; f?: number }) => (
 	<group position={p} rotation={[0, rot, 0]}>
-		<Box p={[0, 0.5, 0]} s={[0.7, 1.0, 0.6]} c="#2B3346" />
-		<Box p={[0, 1.04, 0]} s={[0.8, 0.08, 0.7]} c={c} />
-		<group position={[0, 1.08, 0]} rotation={[0.9 - 1.6 * on, 0, 0]}>
-			<Box p={[0, 0.35, 0]} s={[0.1, 0.7, 0.1]} c="#C8CED8" />
-			<Box p={[0, 0.72, 0]} s={[0.3, 0.16, 0.16]} c={c} r={0.05} />
+		<Box p={[0, 0.35, 0]} s={[0.7, 0.7, 0.6]} c="#2B3346" />
+		<Box p={[0, 0.74, 0]} s={[0.8, 0.08, 0.7]} c={c} />
+		<group position={[0, LEVER.pivot, 0]} rotation={[-leverAngle(on), 0, 0]}>
+			<Box p={[0, LEVER.len / 2, 0]} s={[0.1, LEVER.len, 0.1]} c="#C8CED8" />
+			<Box p={[0, LEVER.len, 0]} s={[0.3, 0.16, 0.16]} c={c} r={0.05} />
 		</group>
-		<Box p={[0, 1.6, -0.25]} s={[0.26, 0.26, 0.26]} m={glow(c, on > 0.5 ? 1.4 + 0.3 * Math.sin(f / 5) : 0.15)} />
+		<Box p={[0, 1.3, -0.25]} s={[0.26, 0.26, 0.26]} m={glow(c, on > 0.5 ? 1.4 + 0.3 * Math.sin(f / 5) : 0.15)} />
 	</group>
 );
-/** World point of the lever grip (for hand contact), lever at p facing rot (handle swings in its local YZ plane). */
+/** World point of the lever grip for a lever at p turned by rot (handle swings in its local YZ plane). */
 export const leverGrip = (p: Vec3, on: number, rot = 0): Vec3 => {
-	const a = 0.9 - 1.6 * on;
-	const ly = 1.08 + Math.cos(a) * 0.72;
-	const lz = Math.sin(a) * 0.72;
+	const a = leverAngle(on);
+	const ly = LEVER.pivot + Math.cos(a) * LEVER.len;
+	const lz = -Math.sin(a) * LEVER.len;
 	return [p[0] + Math.sin(rot) * lz, p[1] + ly, p[2] + Math.cos(rot) * lz];
 };
-export const leverBox = (p: Vec3): OBB => aabb('sakelar', p[0], p[1] + 0.55, p[2], 0.4, 0.55, 0.35);
+export const leverBox = (p: Vec3): OBB => aabb('sakelar', p[0], p[1] + 0.4, p[2], 0.4, 0.4, 0.35);
 
 /** Cable on the ground between points; lights up from the start up to `k` (0..1). */
 export const Cable = ({ pts, c, k = 0, y = 0.03 }: { pts: [number, number][]; c: string; k?: number; y?: number }) => {

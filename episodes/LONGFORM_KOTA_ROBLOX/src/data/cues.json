@@ -1,1456 +1,1447 @@
 {
  "music": [
   {
-   "file": "rich.wav",
+   "file": "chaos.wav",
    "at": "scene:S01",
-   "to": "sceneEnd:S05",
-   "volume": 0.085,
+   "to": "line:S01_NARATOR_001",
+   "volume": 0.07,
+   "loop": true,
+   "fade": 12
+  },
+  {
+   "file": "reflect.wav",
+   "at": "line:S01_NARATOR_001",
+   "to": "sceneEnd:S01",
+   "volume": 0.07,
    "loop": true,
    "fade": 30
   },
   {
+   "file": "warm.wav",
+   "at": "scene:S02",
+   "to": "sceneEnd:S03",
+   "volume": 0.08,
+   "loop": true,
+   "fade": 30
+  },
+  {
+   "file": "work.wav",
+   "at": "scene:S04",
+   "to": "4439",
+   "volume": 0.06,
+   "loop": true,
+   "fade": 20
+  },
+  {
+   "file": "party.wav",
+   "at": "scene:S04",
+   "offset": 966,
+   "to": "sceneEnd:S05",
+   "volume": 0.08,
+   "loop": true,
+   "fade": 16
+  },
+  {
    "file": "chaos.wav",
    "at": "scene:S06",
-   "to": "line:S07_ADMIN_TELUR_001",
-   "volume": 0.08,
+   "to": "sceneEnd:S07",
+   "volume": 0.075,
    "loop": true,
    "fade": 24
   },
   {
-   "file": "party.wav",
+   "file": "chaos.wav",
    "at": "scene:S08",
    "to": "line:S08_REXLOX_004",
-   "volume": 0.085,
+   "volume": 0.08,
    "loop": true,
    "fade": 16
   },
   {
    "file": "work.wav",
-   "at": "scene:S09",
-   "to": "line:S09_PEMAIN_TERAKHIR_002",
-   "volume": 0.06,
+   "at": "scene:S08",
+   "offset": 1865,
+   "to": "sceneEnd:S08",
+   "volume": 0.065,
    "loop": true,
    "fade": 30
   },
   {
    "file": "reflect.wav",
-   "at": "line:S09_REXLOX_004",
-   "to": "sceneEnd:S11",
-   "volume": 0.085,
-   "loop": true,
-   "fade": 45
-  },
-  {
-   "file": "work.wav",
-   "at": "scene:S12",
-   "to": "line:S12_REXLOX_002",
-   "offset": 0,
+   "at": "scene:S09",
+   "to": "sceneEnd:S09",
    "volume": 0.07,
    "loop": true,
    "fade": 40
   },
   {
    "file": "work.wav",
-   "at": "scene:S13",
-   "to": "sceneEnd:S13",
+   "at": "scene:S10",
+   "to": "sceneEnd:S11",
    "volume": 0.07,
    "loop": true,
-   "fade": 45
+   "fade": 40
+  },
+  {
+   "file": "chaos.wav",
+   "at": "scene:S12",
+   "to": "line:S12_PENGEMUDI_BUS_001",
+   "volume": 0.055,
+   "loop": true,
+   "fade": 40
+  },
+  {
+   "file": "reflect.wav",
+   "at": "scene:S13",
+   "to": "16622",
+   "volume": 0.07,
+   "loop": true,
+   "fade": 40
   },
   {
    "file": "warm.wav",
-   "at": "scene:S14",
-   "to": "end",
+   "at": "scene:S13",
+   "offset": 636,
+   "to": "sceneEnd:S14",
    "volume": 0.09,
    "loop": true,
    "fade": 40
+  },
+  {
+   "file": "party.wav",
+   "at": "scene:S15",
+   "to": "end",
+   "volume": 0.065,
+   "loop": true,
+   "fade": 30
   }
  ],
  "sfx": [
   {
-   "file": "murmur.wav",
+   "file": "wind.wav",
    "at": "scene:S01",
    "offset": 0,
-   "volume": 0.06,
+   "volume": 0.05,
    "to": "sceneEnd:S01",
    "loop": true,
    "fade": 30
   },
   {
+   "file": "creak.wav",
+   "at": "scene:S01",
+   "offset": 2,
+   "volume": 0.14
+  },
+  {
+   "file": "run.wav",
+   "at": "scene:S01",
+   "offset": 186,
+   "volume": 0.12
+  },
+  {
+   "file": "whoosh.wav",
+   "at": "scene:S01",
+   "offset": 198,
+   "volume": 0.18
+  },
+  {
+   "file": "stuck.wav",
+   "at": "scene:S01",
+   "offset": 222,
+   "volume": 0.18
+  },
+  {
+   "file": "alert.wav",
+   "at": "scene:S01",
+   "offset": 205,
+   "volume": 0.16
+  },
+  {
+   "file": "bonk.wav",
+   "at": "scene:S02",
+   "offset": 196,
+   "volume": 0.2
+  },
+  {
+   "file": "whoosh.wav",
+   "at": "scene:S02",
+   "offset": 380,
+   "volume": 0.12
+  },
+  {
+   "file": "reveal.wav",
+   "at": "scene:S02",
+   "offset": 405,
+   "volume": 0.14
+  },
+  {
+   "file": "murmur.wav",
+   "at": "scene:S02",
+   "offset": 432,
+   "volume": 0.05,
+   "to": "sceneEnd:S02",
+   "loop": true,
+   "fade": 30
+  },
+  {
+   "file": "pop.wav",
+   "at": "scene:S02",
+   "offset": 566,
+   "volume": 0.16
+  },
+  {
+   "file": "hop.wav",
+   "at": "scene:S02",
+   "offset": 940,
+   "volume": 0.14
+  },
+  {
+   "file": "hop.wav",
+   "at": "scene:S02",
+   "offset": 1040,
+   "volume": 0.14
+  },
+  {
    "file": "murmur.wav",
    "at": "scene:S03",
-   "offset": 530,
-   "volume": 0.06,
+   "offset": 0,
+   "volume": 0.05,
    "to": "line:S03_NARATOR_001",
    "loop": true,
-   "fade": 20
+   "fade": 30
+  },
+  {
+   "file": "pop.wav",
+   "at": "scene:S03",
+   "offset": 204,
+   "volume": 0.15
+  },
+  {
+   "file": "pop.wav",
+   "at": "scene:S03",
+   "offset": 398,
+   "volume": 0.15
+  },
+  {
+   "file": "pop.wav",
+   "at": "scene:S03",
+   "offset": 724,
+   "volume": 0.15
+  },
+  {
+   "file": "pop.wav",
+   "at": "scene:S03",
+   "offset": 786,
+   "volume": 0.15
+  },
+  {
+   "file": "whoosh.wav",
+   "at": "scene:S03",
+   "offset": 752,
+   "volume": 0.1
+  },
+  {
+   "file": "click.wav",
+   "at": "scene:S03",
+   "offset": 850,
+   "volume": 0.12
+  },
+  {
+   "file": "click.wav",
+   "at": "scene:S03",
+   "offset": 870,
+   "volume": 0.12
+  },
+  {
+   "file": "click.wav",
+   "at": "scene:S03",
+   "offset": 890,
+   "volume": 0.12
+  },
+  {
+   "file": "notify.wav",
+   "at": "scene:S03",
+   "offset": 1100,
+   "volume": 0.16
   },
   {
    "file": "murmur.wav",
+   "at": "scene:S04",
+   "offset": 0,
+   "volume": 0.05,
+   "to": "4629",
+   "loop": true,
+   "fade": 30
+  },
+  {
+   "file": "click.wav",
+   "at": "scene:S04",
+   "offset": 966,
+   "volume": 0.2
+  },
+  {
+   "file": "reveal.wav",
+   "at": "scene:S04",
+   "offset": 972,
+   "volume": 0.16
+  },
+  {
+   "file": "rise.wav",
+   "at": "scene:S04",
+   "offset": 990,
+   "volume": 0.14
+  },
+  {
+   "file": "cheer.wav",
+   "at": "scene:S04",
+   "offset": 1012,
+   "volume": 0.12
+  },
+  {
+   "file": "whoosh.wav",
    "at": "scene:S05",
-   "offset": 0,
-   "volume": 0.07,
-   "to": "sceneEnd:S05",
-   "loop": true,
-   "fade": 30
+   "offset": 12,
+   "volume": 0.14
   },
   {
-   "file": "murmur.wav",
+   "file": "pop.wav",
+   "at": "scene:S05",
+   "offset": 40,
+   "volume": 0.12
+  },
+  {
+   "file": "pop.wav",
+   "at": "scene:S05",
+   "offset": 236,
+   "volume": 0.12
+  },
+  {
+   "file": "ting.wav",
+   "at": "scene:S05",
+   "offset": 478,
+   "volume": 0.14
+  },
+  {
+   "file": "hop.wav",
+   "at": "scene:S05",
+   "offset": 948,
+   "volume": 0.12
+  },
+  {
+   "file": "hop.wav",
+   "at": "scene:S05",
+   "offset": 970,
+   "volume": 0.12
+  },
+  {
+   "file": "hop.wav",
+   "at": "scene:S05",
+   "offset": 992,
+   "volume": 0.12
+  },
+  {
+   "file": "hop.wav",
+   "at": "scene:S05",
+   "offset": 1014,
+   "volume": 0.12
+  },
+  {
+   "file": "hop.wav",
+   "at": "scene:S05",
+   "offset": 976,
+   "volume": 0.12
+  },
+  {
+   "file": "whoosh.wav",
+   "at": "scene:S05",
+   "offset": 1004,
+   "volume": 0.14
+  },
+  {
+   "file": "teleport.wav",
+   "at": "scene:S05",
+   "offset": 1040,
+   "volume": 0.16
+  },
+  {
+   "file": "tick.wav",
+   "at": "scene:S05",
+   "offset": 1040,
+   "volume": 0.12
+  },
+  {
+   "file": "cheer.wav",
+   "at": "scene:S05",
+   "offset": 1036,
+   "volume": 0.1
+  },
+  {
+   "file": "teleport.wav",
    "at": "scene:S06",
-   "offset": 436,
-   "volume": 0.05,
-   "to": "line:S06_PEMAIN_TELUR_001",
-   "loop": true,
-   "fade": 20
+   "offset": 236,
+   "volume": 0.06
+  },
+  {
+   "file": "tick.wav",
+   "at": "scene:S06",
+   "offset": 236,
+   "volume": 0.08
+  },
+  {
+   "file": "teleport.wav",
+   "at": "scene:S06",
+   "offset": 262,
+   "volume": 0.06
+  },
+  {
+   "file": "tick.wav",
+   "at": "scene:S06",
+   "offset": 262,
+   "volume": 0.08
+  },
+  {
+   "file": "teleport.wav",
+   "at": "scene:S06",
+   "offset": 298,
+   "volume": 0.06
+  },
+  {
+   "file": "tick.wav",
+   "at": "scene:S06",
+   "offset": 298,
+   "volume": 0.08
+  },
+  {
+   "file": "teleport.wav",
+   "at": "scene:S06",
+   "offset": 318,
+   "volume": 0.06
+  },
+  {
+   "file": "tick.wav",
+   "at": "scene:S06",
+   "offset": 318,
+   "volume": 0.08
+  },
+  {
+   "file": "teleport.wav",
+   "at": "scene:S06",
+   "offset": 351,
+   "volume": 0.06
+  },
+  {
+   "file": "tick.wav",
+   "at": "scene:S06",
+   "offset": 351,
+   "volume": 0.08
+  },
+  {
+   "file": "teleport.wav",
+   "at": "scene:S06",
+   "offset": 372,
+   "volume": 0.06
+  },
+  {
+   "file": "tick.wav",
+   "at": "scene:S06",
+   "offset": 372,
+   "volume": 0.08
+  },
+  {
+   "file": "teleport.wav",
+   "at": "scene:S06",
+   "offset": 440,
+   "volume": 0.06
+  },
+  {
+   "file": "tick.wav",
+   "at": "scene:S06",
+   "offset": 440,
+   "volume": 0.08
+  },
+  {
+   "file": "teleport.wav",
+   "at": "scene:S06",
+   "offset": 470,
+   "volume": 0.06
+  },
+  {
+   "file": "tick.wav",
+   "at": "scene:S06",
+   "offset": 470,
+   "volume": 0.08
+  },
+  {
+   "file": "teleport.wav",
+   "at": "scene:S06",
+   "offset": 505,
+   "volume": 0.06
+  },
+  {
+   "file": "tick.wav",
+   "at": "scene:S06",
+   "offset": 505,
+   "volume": 0.08
+  },
+  {
+   "file": "teleport.wav",
+   "at": "scene:S06",
+   "offset": 540,
+   "volume": 0.06
+  },
+  {
+   "file": "tick.wav",
+   "at": "scene:S06",
+   "offset": 540,
+   "volume": 0.08
+  },
+  {
+   "file": "teleport.wav",
+   "at": "scene:S06",
+   "offset": 568,
+   "volume": 0.06
+  },
+  {
+   "file": "tick.wav",
+   "at": "scene:S06",
+   "offset": 568,
+   "volume": 0.08
+  },
+  {
+   "file": "teleport.wav",
+   "at": "scene:S06",
+   "offset": 600,
+   "volume": 0.06
+  },
+  {
+   "file": "tick.wav",
+   "at": "scene:S06",
+   "offset": 600,
+   "volume": 0.08
+  },
+  {
+   "file": "teleport.wav",
+   "at": "scene:S06",
+   "offset": 640,
+   "volume": 0.06
+  },
+  {
+   "file": "tick.wav",
+   "at": "scene:S06",
+   "offset": 640,
+   "volume": 0.08
+  },
+  {
+   "file": "teleport.wav",
+   "at": "scene:S06",
+   "offset": 690,
+   "volume": 0.06
+  },
+  {
+   "file": "tick.wav",
+   "at": "scene:S06",
+   "offset": 690,
+   "volume": 0.08
+  },
+  {
+   "file": "teleport.wav",
+   "at": "scene:S06",
+   "offset": 720,
+   "volume": 0.06
+  },
+  {
+   "file": "tick.wav",
+   "at": "scene:S06",
+   "offset": 720,
+   "volume": 0.08
+  },
+  {
+   "file": "teleport.wav",
+   "at": "scene:S06",
+   "offset": 760,
+   "volume": 0.06
+  },
+  {
+   "file": "tick.wav",
+   "at": "scene:S06",
+   "offset": 760,
+   "volume": 0.08
+  },
+  {
+   "file": "teleport.wav",
+   "at": "scene:S06",
+   "offset": 790,
+   "volume": 0.06
+  },
+  {
+   "file": "tick.wav",
+   "at": "scene:S06",
+   "offset": 790,
+   "volume": 0.08
+  },
+  {
+   "file": "teleport.wav",
+   "at": "scene:S06",
+   "offset": 830,
+   "volume": 0.06
+  },
+  {
+   "file": "tick.wav",
+   "at": "scene:S06",
+   "offset": 830,
+   "volume": 0.08
+  },
+  {
+   "file": "teleport.wav",
+   "at": "scene:S06",
+   "offset": 860,
+   "volume": 0.06
+  },
+  {
+   "file": "tick.wav",
+   "at": "scene:S06",
+   "offset": 860,
+   "volume": 0.08
+  },
+  {
+   "file": "teleport.wav",
+   "at": "scene:S06",
+   "offset": 900,
+   "volume": 0.06
+  },
+  {
+   "file": "tick.wav",
+   "at": "scene:S06",
+   "offset": 900,
+   "volume": 0.08
+  },
+  {
+   "file": "teleport.wav",
+   "at": "scene:S06",
+   "offset": 940,
+   "volume": 0.06
+  },
+  {
+   "file": "tick.wav",
+   "at": "scene:S06",
+   "offset": 940,
+   "volume": 0.08
+  },
+  {
+   "file": "teleport.wav",
+   "at": "scene:S06",
+   "offset": 980,
+   "volume": 0.06
+  },
+  {
+   "file": "tick.wav",
+   "at": "scene:S06",
+   "offset": 980,
+   "volume": 0.08
+  },
+  {
+   "file": "teleport.wav",
+   "at": "scene:S06",
+   "offset": 1020,
+   "volume": 0.06
+  },
+  {
+   "file": "tick.wav",
+   "at": "scene:S06",
+   "offset": 1020,
+   "volume": 0.08
+  },
+  {
+   "file": "alert.wav",
+   "at": "scene:S06",
+   "offset": 700,
+   "volume": 0.12
+  },
+  {
+   "file": "tick.wav",
+   "at": "scene:S07",
+   "offset": 24,
+   "volume": 0.06
+  },
+  {
+   "file": "tick.wav",
+   "at": "scene:S07",
+   "offset": 67,
+   "volume": 0.06
+  },
+  {
+   "file": "tick.wav",
+   "at": "scene:S07",
+   "offset": 113,
+   "volume": 0.06
+  },
+  {
+   "file": "tick.wav",
+   "at": "scene:S07",
+   "offset": 162,
+   "volume": 0.06
+  },
+  {
+   "file": "tick.wav",
+   "at": "scene:S07",
+   "offset": 209,
+   "volume": 0.06
+  },
+  {
+   "file": "tick.wav",
+   "at": "scene:S07",
+   "offset": 253,
+   "volume": 0.06
+  },
+  {
+   "file": "tick.wav",
+   "at": "scene:S07",
+   "offset": 295,
+   "volume": 0.06
+  },
+  {
+   "file": "tick.wav",
+   "at": "scene:S07",
+   "offset": 340,
+   "volume": 0.06
+  },
+  {
+   "file": "tick.wav",
+   "at": "scene:S07",
+   "offset": 389,
+   "volume": 0.06
+  },
+  {
+   "file": "tick.wav",
+   "at": "scene:S07",
+   "offset": 437,
+   "volume": 0.06
+  },
+  {
+   "file": "tick.wav",
+   "at": "scene:S07",
+   "offset": 482,
+   "volume": 0.06
+  },
+  {
+   "file": "tick.wav",
+   "at": "scene:S07",
+   "offset": 524,
+   "volume": 0.06
+  },
+  {
+   "file": "tick.wav",
+   "at": "scene:S07",
+   "offset": 568,
+   "volume": 0.06
+  },
+  {
+   "file": "tick.wav",
+   "at": "scene:S07",
+   "offset": 616,
+   "volume": 0.06
+  },
+  {
+   "file": "tick.wav",
+   "at": "scene:S07",
+   "offset": 665,
+   "volume": 0.06
+  },
+  {
+   "file": "tick.wav",
+   "at": "scene:S07",
+   "offset": 711,
+   "volume": 0.06
+  },
+  {
+   "file": "tick.wav",
+   "at": "scene:S07",
+   "offset": 753,
+   "volume": 0.06
+  },
+  {
+   "file": "tick.wav",
+   "at": "scene:S07",
+   "offset": 796,
+   "volume": 0.06
+  },
+  {
+   "file": "tick.wav",
+   "at": "scene:S07",
+   "offset": 843,
+   "volume": 0.06
+  },
+  {
+   "file": "tick.wav",
+   "at": "scene:S07",
+   "offset": 892,
+   "volume": 0.06
+  },
+  {
+   "file": "tick.wav",
+   "at": "scene:S07",
+   "offset": 939,
+   "volume": 0.06
+  },
+  {
+   "file": "tick.wav",
+   "at": "scene:S07",
+   "offset": 982,
+   "volume": 0.06
+  },
+  {
+   "file": "tick.wav",
+   "at": "scene:S07",
+   "offset": 1025,
+   "volume": 0.06
+  },
+  {
+   "file": "notify.wav",
+   "at": "scene:S07",
+   "offset": 305,
+   "volume": 0.12
+  },
+  {
+   "file": "notify.wav",
+   "at": "scene:S07",
+   "offset": 559,
+   "volume": 0.12
+  },
+  {
+   "file": "alert.wav",
+   "at": "scene:S07",
+   "offset": 896,
+   "volume": 0.18
+  },
+  {
+   "file": "run.wav",
+   "at": "scene:S07",
+   "offset": 1074,
+   "volume": 0.12
   },
   {
    "file": "wind.wav",
-   "at": "scene:S07",
+   "at": "scene:S08",
    "offset": 0,
    "volume": 0.05,
-   "to": "line:S07_REXLOX_003",
-   "loop": true,
-   "fade": 20
-  },
-  {
-   "file": "wind.wav",
-   "at": "line:S08_REXLOX_004",
-   "offset": -40,
-   "volume": 0.09,
-   "to": "sceneEnd:S08",
+   "to": "9984",
    "loop": true,
    "fade": 30
   },
   {
-   "file": "wind.wav",
-   "at": "lineEnd:S09_PEMAIN_TERAKHIR_003",
+   "file": "run.wav",
+   "at": "scene:S08",
    "offset": 0,
-   "volume": 0.09,
+   "volume": 0.12
+  },
+  {
+   "file": "hop.wav",
+   "at": "scene:S08",
+   "offset": 44,
+   "volume": 0.12
+  },
+  {
+   "file": "tick.wav",
+   "at": "scene:S08",
+   "offset": 8,
+   "volume": 0.08
+  },
+  {
+   "file": "tick.wav",
+   "at": "scene:S08",
+   "offset": 28,
+   "volume": 0.08
+  },
+  {
+   "file": "tick.wav",
+   "at": "scene:S08",
+   "offset": 48,
+   "volume": 0.08
+  },
+  {
+   "file": "tick.wav",
+   "at": "scene:S08",
+   "offset": 70,
+   "volume": 0.08
+  },
+  {
+   "file": "tick.wav",
+   "at": "scene:S08",
+   "offset": 92,
+   "volume": 0.08
+  },
+  {
+   "file": "tick.wav",
+   "at": "scene:S08",
+   "offset": 116,
+   "volume": 0.08
+  },
+  {
+   "file": "creak.wav",
+   "at": "scene:S08",
+   "offset": 330,
+   "volume": 0.14
+  },
+  {
+   "file": "creak.wav",
+   "at": "scene:S08",
+   "offset": 400,
+   "volume": 0.12
+  },
+  {
+   "file": "run.wav",
+   "at": "scene:S08",
+   "offset": 834,
+   "volume": 0.12
+  },
+  {
+   "file": "whoosh.wav",
+   "at": "scene:S08",
+   "offset": 842,
+   "volume": 0.18
+  },
+  {
+   "file": "stuck.wav",
+   "at": "scene:S08",
+   "offset": 866,
+   "volume": 0.18
+  },
+  {
+   "file": "alert.wav",
+   "at": "scene:S08",
+   "offset": 868,
+   "volume": 0.16
+  },
+  {
+   "file": "pop.wav",
+   "at": "scene:S08",
+   "offset": 1190,
+   "volume": 0.14
+  },
+  {
+   "file": "pop.wav",
+   "at": "scene:S08",
+   "offset": 1230,
+   "volume": 0.14
+  },
+  {
+   "file": "pop.wav",
+   "at": "scene:S08",
+   "offset": 1270,
+   "volume": 0.14
+  },
+  {
+   "file": "pop.wav",
+   "at": "scene:S08",
+   "offset": 1310,
+   "volume": 0.14
+  },
+  {
+   "file": "pop.wav",
+   "at": "scene:S08",
+   "offset": 1462,
+   "volume": 0.08
+  },
+  {
+   "file": "pop.wav",
+   "at": "scene:S08",
+   "offset": 1474,
+   "volume": 0.08
+  },
+  {
+   "file": "pop.wav",
+   "at": "scene:S08",
+   "offset": 1486,
+   "volume": 0.08
+  },
+  {
+   "file": "pop.wav",
+   "at": "scene:S08",
+   "offset": 1498,
+   "volume": 0.08
+  },
+  {
+   "file": "pop.wav",
+   "at": "scene:S08",
+   "offset": 1510,
+   "volume": 0.08
+  },
+  {
+   "file": "pop.wav",
+   "at": "scene:S08",
+   "offset": 1522,
+   "volume": 0.08
+  },
+  {
+   "file": "pop.wav",
+   "at": "scene:S08",
+   "offset": 1534,
+   "volume": 0.08
+  },
+  {
+   "file": "pop.wav",
+   "at": "scene:S08",
+   "offset": 1546,
+   "volume": 0.08
+  },
+  {
+   "file": "pop.wav",
+   "at": "scene:S08",
+   "offset": 1558,
+   "volume": 0.08
+  },
+  {
+   "file": "pop.wav",
+   "at": "scene:S08",
+   "offset": 1570,
+   "volume": 0.08
+  },
+  {
+   "file": "pop.wav",
+   "at": "scene:S08",
+   "offset": 1582,
+   "volume": 0.08
+  },
+  {
+   "file": "pop.wav",
+   "at": "scene:S08",
+   "offset": 1594,
+   "volume": 0.08
+  },
+  {
+   "file": "step.wav",
+   "at": "scene:S08",
+   "offset": 1610,
+   "volume": 0.1
+  },
+  {
+   "file": "cheer.wav",
+   "at": "scene:S08",
+   "offset": 1690,
+   "volume": 0.1
+  },
+  {
+   "file": "pop.wav",
+   "at": "scene:S08",
+   "offset": 1890,
+   "volume": 0.12
+  },
+  {
+   "file": "pop.wav",
+   "at": "scene:S08",
+   "offset": 1910,
+   "volume": 0.12
+  },
+  {
+   "file": "pop.wav",
+   "at": "scene:S08",
+   "offset": 1930,
+   "volume": 0.12
+  },
+  {
+   "file": "pop.wav",
+   "at": "scene:S08",
+   "offset": 1950,
+   "volume": 0.12
+  },
+  {
+   "file": "join.wav",
+   "at": "scene:S08",
+   "offset": 1964,
+   "volume": 0.14
+  },
+  {
+   "file": "step.wav",
+   "at": "scene:S08",
+   "offset": 2010,
+   "volume": 0.08
+  },
+  {
+   "file": "step.wav",
+   "at": "scene:S08",
+   "offset": 2055,
+   "volume": 0.08
+  },
+  {
+   "file": "step.wav",
+   "at": "scene:S08",
+   "offset": 2100,
+   "volume": 0.08
+  },
+  {
+   "file": "step.wav",
+   "at": "scene:S08",
+   "offset": 2145,
+   "volume": 0.08
+  },
+  {
+   "file": "step.wav",
+   "at": "scene:S08",
+   "offset": 2190,
+   "volume": 0.08
+  },
+  {
+   "file": "step.wav",
+   "at": "scene:S08",
+   "offset": 2244,
+   "volume": 0.08
+  },
+  {
+   "file": "step.wav",
+   "at": "scene:S08",
+   "offset": 2302,
+   "volume": 0.08
+  },
+  {
+   "file": "creak.wav",
+   "at": "scene:S08",
+   "offset": 2372,
+   "volume": 0.18
+  },
+  {
+   "file": "whoosh.wav",
+   "at": "scene:S08",
+   "offset": 2404,
+   "volume": 0.16
+  },
+  {
+   "file": "thud.wav",
+   "at": "scene:S08",
+   "offset": 2452,
+   "volume": 0.24
+  },
+  {
+   "file": "cheer.wav",
+   "at": "scene:S08",
+   "offset": 2472,
+   "volume": 0.1
+  },
+  {
+   "file": "wind.wav",
+   "at": "scene:S09",
+   "offset": 0,
+   "volume": 0.04,
    "to": "sceneEnd:S09",
    "loop": true,
    "fade": 30
   },
   {
-   "file": "wind.wav",
-   "at": "line:S12_REXLOX_002",
-   "offset": -60,
-   "volume": 0.06,
-   "to": "sceneEnd:S12",
-   "loop": true,
-   "fade": 30
-  },
-  {
-   "file": "murmur.wav",
-   "at": "scene:S14",
-   "offset": 0,
-   "volume": 0.06,
-   "to": "line:S14_ADMIN_ACARA_001",
-   "loop": true,
-   "fade": 24
-  },
-  {
-   "file": "murmur.wav",
-   "at": "scene:S15",
-   "offset": 0,
-   "volume": 0.08,
-   "to": "end",
-   "loop": true,
-   "fade": 30
-  },
-  {
    "file": "notify.wav",
-   "at": "line:S01_PEMAIN_TELUR_001",
-   "offset": -10,
-   "volume": 0.28,
-   "dur": 23
-  },
-  {
-   "file": "alert.wav",
-   "at": "line:S01_PEMAIN_KEBUN_001",
-   "offset": -4,
-   "volume": 0.18,
-   "dur": 32
-  },
-  {
-   "file": "alert.wav",
-   "at": "line:S01_PEMAIN_BRAINROT_001",
-   "offset": -12,
-   "volume": 0.22,
-   "dur": 32
-  },
-  {
-   "file": "click.wav",
-   "at": "scene:S01",
-   "offset": 592,
-   "volume": 0.4,
-   "dur": 8
-  },
-  {
-   "file": "cheer.wav",
-   "at": "scene:S01",
-   "offset": 612,
-   "volume": 0.26,
-   "dur": 44
-  },
-  {
-   "file": "pop.wav",
-   "at": "scene:S01",
-   "offset": 622,
-   "volume": 0.2,
-   "dur": 7
-  },
-  {
-   "file": "cheer.wav",
-   "at": "scene:S01",
-   "offset": 690,
-   "volume": 0.2,
-   "dur": 44
-  },
-  {
-   "file": "reveal.wav",
-   "at": "lineEnd:S01_NARATOR_001",
-   "offset": -26,
-   "volume": 0.24,
-   "dur": 44
-  },
-  {
-   "file": "ting.wav",
-   "at": "scene:S02",
-   "offset": 6,
-   "volume": 0.22,
-   "dur": 35
-  },
-  {
-   "file": "whoosh.wav",
-   "at": "lineEnd:S02_REXLOX_001",
-   "offset": -12,
-   "volume": 0.22,
-   "dur": 16
-  },
-  {
-   "file": "creak.wav",
-   "at": "line:S02_PENJUAL_002",
-   "offset": -4,
-   "volume": 0.16,
-   "dur": 29
-  },
-  {
-   "file": "register.wav",
-   "at": "lineEnd:S02_REXLOX_003",
-   "offset": -2,
-   "volume": 0.32,
-   "dur": 32
-  },
-  {
-   "file": "goldstep.wav",
-   "at": "scene:S02",
-   "offset": 594,
-   "volume": 0.24,
-   "dur": 15
-  },
-  {
-   "file": "goldstep.wav",
-   "at": "scene:S02",
-   "offset": 612,
-   "volume": 0.24,
-   "dur": 15
-  },
-  {
-   "file": "goldstep.wav",
-   "at": "scene:S02",
-   "offset": 630,
-   "volume": 0.24,
-   "dur": 15
-  },
-  {
-   "file": "goldstep.wav",
-   "at": "scene:S02",
-   "offset": 648,
-   "volume": 0.24,
-   "dur": 15
-  },
-  {
-   "file": "register.wav",
-   "at": "scene:S02",
-   "offset": 812,
-   "volume": 0.2,
-   "dur": 32
-  },
-  {
-   "file": "coin.wav",
-   "at": "scene:S02",
-   "offset": 950,
-   "volume": 0.2,
-   "dur": 16
-  },
-  {
-   "file": "coin.wav",
-   "at": "scene:S02",
-   "offset": 1000,
-   "volume": 0.2,
-   "dur": 16
-  },
-  {
-   "file": "coin.wav",
-   "at": "scene:S02",
-   "offset": 1050,
-   "volume": 0.2,
-   "dur": 16
-  },
-  {
-   "file": "coin.wav",
-   "at": "scene:S02",
-   "offset": 1120,
-   "volume": 0.2,
-   "dur": 16
-  },
-  {
-   "file": "coin.wav",
-   "at": "scene:S02",
-   "offset": 1180,
-   "volume": 0.2,
-   "dur": 16
-  },
-  {
-   "file": "whoosh.wav",
-   "at": "scene:S02",
-   "offset": 870,
-   "volume": 0.14,
-   "dur": 16
-  },
-  {
-   "file": "whoosh.wav",
-   "at": "scene:S02",
-   "offset": 966,
-   "volume": 0.14,
-   "dur": 16
-  },
-  {
-   "file": "whoosh.wav",
-   "at": "scene:S02",
-   "offset": 1098,
-   "volume": 0.14,
-   "dur": 16
-  },
-  {
-   "file": "click.wav",
-   "at": "scene:S03",
-   "offset": 430,
-   "volume": 0.38,
-   "dur": 8
-  },
-  {
-   "file": "register.wav",
-   "at": "scene:S03",
-   "offset": 440,
-   "volume": 0.3,
-   "dur": 32
-  },
-  {
-   "file": "whoosh.wav",
-   "at": "scene:S03",
-   "offset": 526,
-   "volume": 0.2,
-   "dur": 16
-  },
-  {
-   "file": "teleport.wav",
-   "at": "scene:S03",
-   "offset": 536,
-   "volume": 0.2,
-   "dur": 25
-  },
-  {
-   "file": "cheer.wav",
-   "at": "line:S03_REXLOX_003",
-   "offset": 78,
-   "volume": 0.24,
-   "dur": 44
-  },
-  {
-   "file": "hatch.wav",
-   "at": "lineEnd:S03_REXLOX_004",
-   "offset": 30,
-   "volume": 0.26,
-   "dur": 29
-  },
-  {
-   "file": "cheer.wav",
-   "at": "lineEnd:S03_REXLOX_004",
-   "offset": 36,
-   "volume": 0.24,
-   "dur": 44
-  },
-  {
-   "file": "register.wav",
-   "at": "line:S03_NARATOR_001",
-   "offset": 46,
-   "volume": 0.22,
-   "dur": 32
-  },
-  {
-   "file": "register.wav",
-   "at": "line:S03_NARATOR_001",
-   "offset": 120,
-   "volume": 0.22,
-   "dur": 32
-  },
-  {
-   "file": "whoosh.wav",
-   "at": "scene:S04",
-   "offset": 552,
-   "volume": 0.2,
-   "dur": 16
-  },
-  {
-   "file": "teleport.wav",
-   "at": "scene:S04",
-   "offset": 560,
-   "volume": 0.16,
-   "dur": 25
-  },
-  {
-   "file": "denied.wav",
-   "at": "lineEnd:S04_REXLOX_005",
-   "offset": 4,
-   "volume": 0.2,
-   "dur": 14
-  },
-  {
-   "file": "ting.wav",
-   "at": "line:S04_REXLOX_006",
-   "offset": 10,
-   "volume": 0.2,
-   "dur": 35
-  },
-  {
-   "file": "whoosh.wav",
-   "at": "lineEnd:S05_REXLOX_002",
-   "offset": -4,
-   "volume": 0.2,
-   "dur": 16
-  },
-  {
-   "file": "hatch.wav",
-   "at": "lineEnd:S05_REXLOX_002",
-   "offset": 30,
-   "volume": 0.3,
-   "dur": 29
-  },
-  {
-   "file": "hatch.wav",
-   "at": "lineEnd:S05_REXLOX_002",
-   "offset": 38,
-   "volume": 0.22,
-   "dur": 29
-  },
-  {
-   "file": "cheer.wav",
-   "at": "lineEnd:S05_REXLOX_002",
-   "offset": 44,
-   "volume": 0.26,
-   "dur": 44
-  },
-  {
-   "file": "ting.wav",
-   "at": "scene:S05",
-   "offset": 394,
-   "volume": 0.28,
-   "dur": 35
-  },
-  {
-   "file": "pop.wav",
-   "at": "lineEnd:S05_PEMAIN_B_001",
-   "offset": 40,
-   "volume": 0.2,
-   "dur": 7
-  },
-  {
-   "file": "teleport.wav",
-   "at": "lineEnd:S05_PEMAIN_A_003",
-   "offset": 64,
-   "volume": 0.18,
-   "dur": 25
-  },
-  {
-   "file": "leave.wav",
-   "at": "scene:S05",
-   "offset": 880,
-   "volume": 0.26,
-   "dur": 20
-  },
-  {
-   "file": "notify.wav",
-   "at": "line:S06_PEMAIN_BRAINROT_001",
-   "offset": -8,
-   "volume": 0.26,
-   "dur": 23
-  },
-  {
-   "file": "denied.wav",
-   "at": "lineEnd:S06_PEMAIN_BRAINROT_001",
-   "offset": 14,
-   "volume": 0.18,
-   "dur": 14
-  },
-  {
-   "file": "whoosh.wav",
-   "at": "scene:S06",
+   "at": "scene:S09",
    "offset": 432,
-   "volume": 0.2,
-   "dur": 16
+   "volume": 0.12
   },
   {
-   "file": "click.wav",
-   "at": "scene:S06",
-   "offset": 752,
-   "volume": 0.36,
-   "dur": 8
-  },
-  {
-   "file": "pop.wav",
-   "at": "scene:S06",
-   "offset": 766,
-   "volume": 0.22,
-   "dur": 7
-  },
-  {
-   "file": "cheer.wav",
-   "at": "scene:S06",
-   "offset": 776,
-   "volume": 0.16,
-   "dur": 44
-  },
-  {
-   "file": "notify.wav",
-   "at": "line:S06_PEMAIN_TELUR_001",
-   "offset": -6,
-   "volume": 0.26,
-   "dur": 23
-  },
-  {
-   "file": "click.wav",
-   "at": "scene:S06",
-   "offset": 1050,
-   "volume": 0.36,
-   "dur": 8
-  },
-  {
-   "file": "whoosh.wav",
-   "at": "scene:S06",
-   "offset": 1064,
-   "volume": 0.16,
-   "dur": 16
-  },
-  {
-   "file": "creak.wav",
-   "at": "scene:S06",
-   "offset": 1114,
-   "volume": 0.18,
-   "dur": 29
-  },
-  {
-   "file": "leave.wav",
-   "at": "scene:S06",
-   "offset": 1144,
-   "volume": 0.2,
-   "dur": 20
+   "file": "murmur.wav",
+   "at": "scene:S10",
+   "offset": 0,
+   "volume": 0.04,
+   "to": "line:S10_NARATOR_001",
+   "loop": true,
+   "fade": 30
   },
   {
    "file": "pop.wav",
-   "at": "line:S07_PEMAIN_TELUR_002",
-   "offset": -6,
-   "volume": 0.18,
-   "dur": 7
+   "at": "scene:S10",
+   "offset": 1350,
+   "volume": 0.12
   },
   {
-   "file": "teleport.wav",
-   "at": "scene:S07",
-   "offset": 424,
-   "volume": 0.18,
-   "dur": 25
+   "file": "pop.wav",
+   "at": "scene:S10",
+   "offset": 1404,
+   "volume": 0.14
   },
   {
-   "file": "leave.wav",
-   "at": "scene:S07",
-   "offset": 436,
-   "volume": 0.22,
-   "dur": 20
+   "file": "pop.wav",
+   "at": "scene:S10",
+   "offset": 1460,
+   "volume": 0.08
   },
   {
-   "file": "whoosh.wav",
-   "at": "scene:S07",
-   "offset": 444,
-   "volume": 0.18,
-   "dur": 16
+   "file": "pop.wav",
+   "at": "scene:S10",
+   "offset": 1515,
+   "volume": 0.08
+  },
+  {
+   "file": "pop.wav",
+   "at": "scene:S10",
+   "offset": 1570,
+   "volume": 0.08
+  },
+  {
+   "file": "pop.wav",
+   "at": "scene:S10",
+   "offset": 1625,
+   "volume": 0.08
+  },
+  {
+   "file": "pop.wav",
+   "at": "scene:S10",
+   "offset": 1680,
+   "volume": 0.08
+  },
+  {
+   "file": "pop.wav",
+   "at": "scene:S10",
+   "offset": 1735,
+   "volume": 0.08
+  },
+  {
+   "file": "pop.wav",
+   "at": "scene:S10",
+   "offset": 1790,
+   "volume": 0.08
+  },
+  {
+   "file": "pop.wav",
+   "at": "scene:S10",
+   "offset": 1845,
+   "volume": 0.08
+  },
+  {
+   "file": "thud.wav",
+   "at": "scene:S10",
+   "offset": 1560,
+   "volume": 0.08
+  },
+  {
+   "file": "thud.wav",
+   "at": "scene:S10",
+   "offset": 1610,
+   "volume": 0.08
+  },
+  {
+   "file": "thud.wav",
+   "at": "scene:S10",
+   "offset": 1660,
+   "volume": 0.08
   },
   {
    "file": "click.wav",
-   "at": "scene:S07",
-   "offset": 1420,
-   "volume": 0.4,
-   "dur": 8
+   "at": "scene:S11",
+   "offset": 110,
+   "volume": 0.2
+  },
+  {
+   "file": "click.wav",
+   "at": "scene:S11",
+   "offset": 270,
+   "volume": 0.2
+  },
+  {
+   "file": "click.wav",
+   "at": "scene:S11",
+   "offset": 718,
+   "volume": 0.2
+  },
+  {
+   "file": "ding.wav",
+   "at": "scene:S11",
+   "offset": 140,
+   "volume": 0.14
+  },
+  {
+   "file": "ding.wav",
+   "at": "scene:S11",
+   "offset": 300,
+   "volume": 0.14
+  },
+  {
+   "file": "ding.wav",
+   "at": "scene:S11",
+   "offset": 748,
+   "volume": 0.14
+  },
+  {
+   "file": "hop.wav",
+   "at": "scene:S11",
+   "offset": 604,
+   "volume": 0.08
+  },
+  {
+   "file": "hop.wav",
+   "at": "scene:S11",
+   "offset": 626,
+   "volume": 0.08
+  },
+  {
+   "file": "hop.wav",
+   "at": "scene:S11",
+   "offset": 648,
+   "volume": 0.08
+  },
+  {
+   "file": "hop.wav",
+   "at": "scene:S11",
+   "offset": 670,
+   "volume": 0.08
+  },
+  {
+   "file": "hop.wav",
+   "at": "scene:S11",
+   "offset": 692,
+   "volume": 0.08
+  },
+  {
+   "file": "hop.wav",
+   "at": "scene:S11",
+   "offset": 706,
+   "volume": 0.08
   },
   {
    "file": "reveal.wav",
-   "at": "scene:S07",
-   "offset": 1430,
-   "volume": 0.22,
-   "dur": 44
+   "at": "scene:S11",
+   "offset": 770,
+   "volume": 0.16
+  },
+  {
+   "file": "cheer.wav",
+   "at": "scene:S11",
+   "offset": 776,
+   "volume": 0.08
+  },
+  {
+   "file": "pop.wav",
+   "at": "scene:S12",
+   "offset": 290,
+   "volume": 0.1
+  },
+  {
+   "file": "pop.wav",
+   "at": "scene:S12",
+   "offset": 362,
+   "volume": 0.16
+  },
+  {
+   "file": "pop.wav",
+   "at": "scene:S12",
+   "offset": 612,
+   "volume": 0.1
+  },
+  {
+   "file": "pop.wav",
+   "at": "scene:S12",
+   "offset": 812,
+   "volume": 0.18
+  },
+  {
+   "file": "step.wav",
+   "at": "scene:S12",
+   "offset": 850,
+   "volume": 0.12
+  },
+  {
+   "file": "step.wav",
+   "at": "scene:S12",
+   "offset": 862,
+   "volume": 0.12
+  },
+  {
+   "file": "hop.wav",
+   "at": "scene:S12",
+   "offset": 900,
+   "volume": 0.1
+  },
+  {
+   "file": "hop.wav",
+   "at": "scene:S12",
+   "offset": 914,
+   "volume": 0.1
+  },
+  {
+   "file": "hop.wav",
+   "at": "scene:S12",
+   "offset": 930,
+   "volume": 0.1
+  },
+  {
+   "file": "ding.wav",
+   "at": "scene:S12",
+   "offset": 990,
+   "volume": 0.12
+  },
+  {
+   "file": "click.wav",
+   "at": "scene:S13",
+   "offset": 630,
+   "volume": 0.2
   },
   {
    "file": "rise.wav",
-   "at": "scene:S08",
-   "offset": 4,
-   "volume": 0.2,
-   "dur": 50
-  },
-  {
-   "file": "chest.wav",
-   "at": "scene:S08",
-   "offset": 112,
-   "volume": 0.26,
-   "dur": 23
-  },
-  {
-   "file": "chest.wav",
-   "at": "scene:S08",
-   "offset": 128,
-   "volume": 0.26,
-   "dur": 23
-  },
-  {
-   "file": "firework.wav",
-   "at": "scene:S08",
-   "offset": 150,
-   "volume": 0.22,
-   "dur": 44
-  },
-  {
-   "file": "chest.wav",
-   "at": "scene:S08",
-   "offset": 144,
-   "volume": 0.22,
-   "dur": 23
-  },
-  {
-   "file": "beep.wav",
-   "at": "scene:S08",
-   "offset": 618,
-   "volume": 0.26,
-   "dur": 9
-  },
-  {
-   "file": "beep.wav",
-   "at": "scene:S08",
-   "offset": 642,
-   "volume": 0.26,
-   "dur": 9
-  },
-  {
-   "file": "beep.wav",
-   "at": "scene:S08",
-   "offset": 666,
-   "volume": 0.26,
-   "dur": 9
-  },
-  {
-   "file": "start.wav",
-   "at": "scene:S08",
-   "offset": 690,
-   "volume": 0.24,
-   "dur": 26
-  },
-  {
-   "file": "firework.wav",
-   "at": "scene:S08",
-   "offset": 694,
-   "volume": 0.2,
-   "dur": 44
-  },
-  {
-   "file": "firework.wav",
-   "at": "scene:S08",
-   "offset": 707,
-   "volume": 0.2,
-   "dur": 44
-  },
-  {
-   "file": "firework.wav",
-   "at": "scene:S08",
-   "offset": 720,
-   "volume": 0.2,
-   "dur": 44
-  },
-  {
-   "file": "firework.wav",
-   "at": "scene:S08",
-   "offset": 746,
-   "volume": 0.2,
-   "dur": 44
-  },
-  {
-   "file": "firework.wav",
-   "at": "scene:S08",
-   "offset": 772,
-   "volume": 0.2,
-   "dur": 44
-  },
-  {
-   "file": "firework.wav",
-   "at": "scene:S08",
-   "offset": 800,
-   "volume": 0.2,
-   "dur": 44
-  },
-  {
-   "file": "leave.wav",
-   "at": "lineEnd:S08_REXLOX_004",
-   "offset": 12,
-   "volume": 0.24,
-   "dur": 20
-  },
-  {
-   "file": "whoosh.wav",
-   "at": "scene:S08",
-   "offset": 986,
-   "volume": 0.14,
-   "dur": 16
-  },
-  {
-   "file": "whoosh.wav",
-   "at": "scene:S08",
-   "offset": 1040,
-   "volume": 0.14,
-   "dur": 16
-  },
-  {
-   "file": "chest.wav",
-   "at": "lineEnd:S08_REXLOX_005",
-   "offset": 20,
-   "volume": 0.16,
-   "dur": 23
-  },
-  {
-   "file": "chest.wav",
-   "at": "lineEnd:S08_REXLOX_005",
-   "offset": 46,
-   "volume": 0.12,
-   "dur": 23
-  },
-  {
-   "file": "join.wav",
-   "at": "scene:S08",
-   "offset": 1374,
-   "volume": 0.36,
-   "dur": 23
-  },
-  {
-   "file": "hop.wav",
-   "at": "scene:S09",
-   "offset": 14,
-   "volume": 0.2,
-   "dur": 8
-  },
-  {
-   "file": "hop.wav",
-   "at": "scene:S09",
-   "offset": 34,
-   "volume": 0.2,
-   "dur": 8
-  },
-  {
-   "file": "hop.wav",
-   "at": "scene:S09",
-   "offset": 88,
-   "volume": 0.2,
-   "dur": 8
-  },
-  {
-   "file": "hop.wav",
-   "at": "scene:S09",
-   "offset": 106,
-   "volume": 0.2,
-   "dur": 8
-  },
-  {
-   "file": "hop.wav",
-   "at": "scene:S09",
-   "offset": 126,
-   "volume": 0.2,
-   "dur": 8
-  },
-  {
-   "file": "hop.wav",
-   "at": "scene:S09",
-   "offset": 222,
-   "volume": 0.2,
-   "dur": 8
-  },
-  {
-   "file": "bonk.wav",
-   "at": "scene:S09",
-   "offset": 47,
-   "volume": 0.3,
-   "dur": 13
-  },
-  {
-   "file": "teleport.wav",
-   "at": "scene:S09",
-   "offset": 66,
-   "volume": 0.16,
-   "dur": 25
-  },
-  {
-   "file": "hop.wav",
-   "at": "lineEnd:S09_PEMAIN_TERAKHIR_001",
-   "offset": 8,
-   "volume": 0.2,
-   "dur": 8
-  },
-  {
-   "file": "click.wav",
-   "at": "scene:S09",
-   "offset": 414,
-   "volume": 0.36,
-   "dur": 8
-  },
-  {
-   "file": "pop.wav",
-   "at": "scene:S09",
-   "offset": 426,
-   "volume": 0.24,
-   "dur": 7
-  },
-  {
-   "file": "ting.wav",
-   "at": "scene:S09",
-   "offset": 466,
-   "volume": 0.22,
-   "dur": 35
-  },
-  {
-   "file": "teleport.wav",
-   "at": "lineEnd:S09_PEMAIN_TERAKHIR_003",
-   "offset": 28,
-   "volume": 0.2,
-   "dur": 25
-  },
-  {
-   "file": "leave.wav",
-   "at": "scene:S09",
-   "offset": 850,
-   "volume": 0.3,
-   "dur": 20
-  },
-  {
-   "file": "hop.wav",
-   "at": "scene:S09",
-   "offset": 954,
-   "volume": 0.18,
-   "dur": 8
-  },
-  {
-   "file": "hop.wav",
-   "at": "scene:S09",
-   "offset": 975,
-   "volume": 0.18,
-   "dur": 8
-  },
-  {
-   "file": "hop.wav",
-   "at": "scene:S09",
-   "offset": 1012,
-   "volume": 0.18,
-   "dur": 8
-  },
-  {
-   "file": "hop.wav",
-   "at": "scene:S09",
-   "offset": 1034,
-   "volume": 0.18,
-   "dur": 8
-  },
-  {
-   "file": "hop.wav",
-   "at": "scene:S09",
-   "offset": 1050,
-   "volume": 0.18,
-   "dur": 8
-  },
-  {
-   "file": "bonk.wav",
-   "at": "scene:S09",
-   "offset": 989,
-   "volume": 0.28,
-   "dur": 13
-  },
-  {
-   "file": "tick.wav",
-   "at": "scene:S10",
-   "offset": 8,
-   "volume": 0.16,
-   "dur": 29
-  },
-  {
-   "file": "tick.wav",
-   "at": "scene:S10",
-   "offset": 30,
-   "volume": 0.16,
-   "dur": 29
-  },
-  {
-   "file": "notify.wav",
-   "at": "scene:S10",
-   "offset": 44,
-   "volume": 0.2,
-   "dur": 23
-  },
-  {
-   "file": "teleport.wav",
-   "at": "scene:S10",
-   "offset": 56,
-   "volume": 0.16,
-   "dur": 25
-  },
-  {
-   "file": "teleport.wav",
-   "at": "scene:S10",
-   "offset": 932,
-   "volume": 0.16,
-   "dur": 25
-  },
-  {
-   "file": "teleport.wav",
-   "at": "scene:S10",
-   "offset": 942,
-   "volume": 0.14,
-   "dur": 25
-  },
-  {
-   "file": "thud.wav",
-   "at": "scene:S10",
-   "offset": 586,
-   "volume": 0.2,
-   "dur": 11
-  },
-  {
-   "file": "click.wav",
-   "at": "scene:S10",
-   "offset": 1452,
-   "volume": 0.34,
-   "dur": 8
-  },
-  {
-   "file": "ting.wav",
-   "at": "scene:S10",
-   "offset": 1456,
-   "volume": 0.16,
-   "dur": 35
-  },
-  {
-   "file": "click.wav",
-   "at": "scene:S10",
-   "offset": 1474,
-   "volume": 0.34,
-   "dur": 8
-  },
-  {
-   "file": "ting.wav",
-   "at": "scene:S10",
-   "offset": 1478,
-   "volume": 0.16,
-   "dur": 35
-  },
-  {
-   "file": "click.wav",
-   "at": "scene:S10",
-   "offset": 1496,
-   "volume": 0.34,
-   "dur": 8
-  },
-  {
-   "file": "ting.wav",
-   "at": "scene:S10",
-   "offset": 1500,
-   "volume": 0.16,
-   "dur": 35
-  },
-  {
-   "file": "register.wav",
-   "at": "scene:S11",
-   "offset": 530,
-   "volume": 0.2,
-   "dur": 32
-  },
-  {
-   "file": "register.wav",
-   "at": "scene:S11",
-   "offset": 552,
-   "volume": 0.2,
-   "dur": 32
-  },
-  {
-   "file": "register.wav",
-   "at": "scene:S11",
-   "offset": 574,
-   "volume": 0.2,
-   "dur": 32
-  },
-  {
-   "file": "whoosh.wav",
-   "at": "scene:S11",
-   "offset": 648,
-   "volume": 0.16,
-   "dur": 16
-  },
-  {
-   "file": "goldstep.wav",
-   "at": "scene:S11",
-   "offset": 664,
-   "volume": 0.2,
-   "dur": 15
-  },
-  {
-   "file": "goldstep.wav",
-   "at": "scene:S11",
-   "offset": 682,
-   "volume": 0.2,
-   "dur": 15
-  },
-  {
-   "file": "goldstep.wav",
-   "at": "scene:S11",
-   "offset": 700,
-   "volume": 0.2,
-   "dur": 15
-  },
-  {
-   "file": "thud.wav",
-   "at": "scene:S11",
-   "offset": 772,
-   "volume": 0.22,
-   "dur": 11
-  },
-  {
-   "file": "ting.wav",
-   "at": "scene:S11",
-   "offset": 775,
-   "volume": 0.16,
-   "dur": 35
-  },
-  {
-   "file": "step.wav",
-   "at": "scene:S11",
-   "offset": 1178,
-   "volume": 0.26,
-   "dur": 7
-  },
-  {
-   "file": "step.wav",
-   "at": "scene:S11",
-   "offset": 1196,
-   "volume": 0.26,
-   "dur": 7
-  },
-  {
-   "file": "step.wav",
-   "at": "scene:S11",
-   "offset": 1214,
-   "volume": 0.26,
-   "dur": 7
-  },
-  {
-   "file": "step.wav",
-   "at": "scene:S11",
-   "offset": 1232,
-   "volume": 0.26,
-   "dur": 7
-  },
-  {
-   "file": "register.wav",
-   "at": "scene:S11",
-   "offset": 1222,
-   "volume": 0.2,
-   "dur": 32
-  },
-  {
-   "file": "hop.wav",
-   "at": "scene:S12",
-   "offset": 12,
-   "volume": 0.18,
-   "dur": 8
-  },
-  {
-   "file": "hop.wav",
-   "at": "scene:S12",
-   "offset": 36,
-   "volume": 0.18,
-   "dur": 8
-  },
-  {
-   "file": "stuck.wav",
-   "at": "scene:S12",
-   "offset": 74,
-   "volume": 0.3,
-   "dur": 19
-  },
-  {
-   "file": "paper.wav",
-   "at": "scene:S12",
-   "offset": 108,
-   "volume": 0.22,
-   "dur": 20
-  },
-  {
-   "file": "thud.wav",
-   "at": "scene:S12",
-   "offset": 186,
-   "volume": 0.14,
-   "dur": 11
-  },
-  {
-   "file": "creak.wav",
-   "at": "scene:S12",
-   "offset": 212,
-   "volume": 0.18,
-   "dur": 29
-  },
-  {
-   "file": "creak.wav",
-   "at": "scene:S12",
-   "offset": 230,
-   "volume": 0.16,
-   "dur": 29
-  },
-  {
-   "file": "paper.wav",
-   "at": "scene:S12",
-   "offset": 244,
-   "volume": 0.2,
-   "dur": 20
-  },
-  {
-   "file": "whoosh.wav",
-   "at": "scene:S12",
-   "offset": 544,
-   "volume": 0.14,
-   "dur": 16
-  },
-  {
-   "file": "step.wav",
-   "at": "scene:S12",
-   "offset": 976,
-   "volume": 0.2,
-   "dur": 7
-  },
-  {
-   "file": "step.wav",
-   "at": "scene:S12",
-   "offset": 984,
-   "volume": 0.2,
-   "dur": 7
-  },
-  {
-   "file": "step.wav",
-   "at": "scene:S12",
-   "offset": 992,
-   "volume": 0.2,
-   "dur": 7
-  },
-  {
-   "file": "step.wav",
-   "at": "scene:S12",
-   "offset": 1000,
-   "volume": 0.2,
-   "dur": 7
-  },
-  {
-   "file": "step.wav",
-   "at": "scene:S12",
-   "offset": 1008,
-   "volume": 0.2,
-   "dur": 7
-  },
-  {
-   "file": "join.wav",
-   "at": "scene:S12",
-   "offset": 1014,
-   "volume": 0.4,
-   "dur": 23
-  },
-  {
-   "file": "join.wav",
    "at": "scene:S13",
-   "offset": 4,
-   "volume": 0.3,
-   "dur": 23
-  },
-  {
-   "file": "teleport.wav",
-   "at": "scene:S13",
-   "offset": 2,
-   "volume": 0.16,
-   "dur": 25
-  },
-  {
-   "file": "hop.wav",
-   "at": "scene:S13",
-   "offset": 418,
-   "volume": 0.2,
-   "dur": 8
-  },
-  {
-   "file": "hop.wav",
-   "at": "scene:S13",
-   "offset": 434,
-   "volume": 0.2,
-   "dur": 8
-  },
-  {
-   "file": "hop.wav",
-   "at": "scene:S13",
-   "offset": 490,
-   "volume": 0.2,
-   "dur": 8
-  },
-  {
-   "file": "hop.wav",
-   "at": "scene:S13",
-   "offset": 507,
-   "volume": 0.2,
-   "dur": 8
-  },
-  {
-   "file": "hop.wav",
-   "at": "scene:S13",
-   "offset": 526,
-   "volume": 0.2,
-   "dur": 8
-  },
-  {
-   "file": "hop.wav",
-   "at": "scene:S13",
-   "offset": 546,
-   "volume": 0.2,
-   "dur": 8
-  },
-  {
-   "file": "hop.wav",
-   "at": "scene:S13",
-   "offset": 582,
-   "volume": 0.2,
-   "dur": 8
-  },
-  {
-   "file": "hop.wav",
-   "at": "scene:S13",
-   "offset": 655,
-   "volume": 0.2,
-   "dur": 8
-  },
-  {
-   "file": "hop.wav",
-   "at": "scene:S13",
-   "offset": 674,
-   "volume": 0.2,
-   "dur": 8
-  },
-  {
-   "file": "bonk.wav",
-   "at": "scene:S13",
-   "offset": 450,
-   "volume": 0.3,
-   "dur": 13
-  },
-  {
-   "file": "teleport.wav",
-   "at": "scene:S13",
-   "offset": 468,
-   "volume": 0.14,
-   "dur": 25
-  },
-  {
-   "file": "bonk.wav",
-   "at": "scene:S13",
-   "offset": 598,
-   "volume": 0.3,
-   "dur": 13
+   "offset": 640,
+   "volume": 0.18
   },
   {
    "file": "reveal.wav",
    "at": "scene:S13",
-   "offset": 702,
-   "volume": 0.28,
-   "dur": 44
-  },
-  {
-   "file": "tick.wav",
-   "at": "line:S13_PEMAIN_TERAKHIR_004",
-   "offset": 20,
-   "volume": 0.12,
-   "dur": 29
-  },
-  {
-   "file": "join.wav",
-   "at": "lineEnd:S13_PEMAIN_TERAKHIR_004",
-   "offset": 6,
-   "volume": 0.3,
-   "dur": 23
-  },
-  {
-   "file": "join.wav",
-   "at": "lineEnd:S13_PEMAIN_TERAKHIR_004",
-   "offset": 34,
-   "volume": 0.3,
-   "dur": 23
-  },
-  {
-   "file": "join.wav",
-   "at": "scene:S14",
-   "offset": 10,
-   "volume": 0.2,
-   "dur": 23
-  },
-  {
-   "file": "join.wav",
-   "at": "scene:S14",
-   "offset": 40,
-   "volume": 0.2,
-   "dur": 23
-  },
-  {
-   "file": "ding.wav",
-   "at": "scene:S14",
-   "offset": 112,
-   "volume": 0.2,
-   "dur": 32
-  },
-  {
-   "file": "creak.wav",
-   "at": "scene:S14",
-   "offset": 140,
-   "volume": 0.18,
-   "dur": 29
+   "offset": 660,
+   "volume": 0.14
   },
   {
    "file": "cheer.wav",
-   "at": "scene:S14",
-   "offset": 256,
-   "volume": 0.18,
-   "dur": 44
+   "at": "scene:S13",
+   "offset": 704,
+   "volume": 0.12
   },
   {
-   "file": "ding.wav",
-   "at": "scene:S14",
-   "offset": 348,
-   "volume": 0.2,
-   "dur": 32
-  },
-  {
-   "file": "teleport.wav",
-   "at": "lineEnd:S14_ADMIN_TELUR_002",
-   "offset": 28,
-   "volume": 0.2,
-   "dur": 25
-  },
-  {
-   "file": "step.wav",
-   "at": "scene:S15",
-   "offset": 30,
-   "volume": 0.2,
-   "dur": 7
-  },
-  {
-   "file": "step.wav",
-   "at": "scene:S15",
-   "offset": 48,
-   "volume": 0.2,
-   "dur": 7
-  },
-  {
-   "file": "step.wav",
-   "at": "scene:S15",
-   "offset": 66,
-   "volume": 0.2,
-   "dur": 7
-  },
-  {
-   "file": "step.wav",
-   "at": "scene:S15",
-   "offset": 84,
-   "volume": 0.2,
-   "dur": 7
-  },
-  {
-   "file": "step.wav",
-   "at": "scene:S15",
-   "offset": 102,
-   "volume": 0.2,
-   "dur": 7
-  },
-  {
-   "file": "pop.wav",
-   "at": "lineEnd:S15_PEMAIN_BARU_002",
-   "offset": 6,
-   "volume": 0.16,
-   "dur": 7
-  },
-  {
-   "file": "pop.wav",
-   "at": "lineEnd:S15_PEMAIN_TERAKHIR_001",
-   "offset": 4,
-   "volume": 0.16,
-   "dur": 7
-  },
-  {
-   "file": "beep.wav",
-   "at": "scene:S15",
-   "offset": 702,
-   "volume": 0.3,
-   "dur": 9
-  },
-  {
-   "file": "beep.wav",
-   "at": "scene:S15",
-   "offset": 726,
-   "volume": 0.3,
-   "dur": 9
-  },
-  {
-   "file": "beep.wav",
-   "at": "scene:S15",
+   "file": "cheer.wav",
+   "at": "scene:S13",
    "offset": 750,
-   "volume": 0.3,
-   "dur": 9
+   "volume": 0.1
+  },
+  {
+   "file": "murmur.wav",
+   "at": "scene:S14",
+   "offset": 0,
+   "volume": 0.05,
+   "to": "sceneEnd:S14",
+   "loop": true,
+   "fade": 30
+  },
+  {
+   "file": "beep.wav",
+   "at": "scene:S14",
+   "offset": 500,
+   "volume": 0.1
+  },
+  {
+   "file": "join.wav",
+   "at": "scene:S14",
+   "offset": 528,
+   "volume": 0.12
+  },
+  {
+   "file": "step.wav",
+   "at": "scene:S14",
+   "offset": 714,
+   "volume": 0.1
   },
   {
    "file": "start.wav",
-   "at": "scene:S15",
-   "offset": 774,
-   "volume": 0.36,
-   "dur": 26
+   "at": "scene:S14",
+   "offset": 770,
+   "volume": 0.12
   },
   {
-   "file": "cheer.wav",
+   "file": "join.wav",
    "at": "scene:S15",
-   "offset": 784,
-   "volume": 0.2,
-   "dur": 44
-  },
-  {
-   "file": "run.wav",
-   "at": "scene:S15",
-   "offset": 782,
-   "volume": 0.2,
-   "dur": 38
+   "offset": 2,
+   "volume": 0.12
   },
   {
    "file": "hop.wav",
    "at": "scene:S15",
-   "offset": 798,
-   "volume": 0.2,
-   "dur": 8
+   "offset": 300,
+   "volume": 0.06
+  },
+  {
+   "file": "pop.wav",
+   "at": "scene:S15",
+   "offset": 646,
+   "volume": 0.08
   }
  ]
 }
