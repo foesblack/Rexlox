@@ -37,6 +37,12 @@ npm run render
 | `npm run render:test` | Tes skala 0.5 untuk SH01–SH03. Bisa juga satu shot: `npm run render:test -- SH07`. |
 | `npm run render` | Film penuh → `out/REXLOX_SHORT_BAYANGAN_PENCURI.mp4` (h264 + AAC, CRF 18). |
 
+Jika render gagal dengan `Timed out … while trying to connect to the browser` (headless shell Remotion tidak mau start), pakai Chrome yang terpasang untuk run itu:
+
+```powershell
+$env:REXLOX_CHROME = 'C:\Program Files\Google\Chrome\Application\chrome.exe'; npm run render
+```
+
 Komposisi: `REXLOX-SHORT-BAYANGAN-PENCURI` (satu-satunya di folder ini). Untuk Studio: `npm run dev`.
 
 ## Struktur
