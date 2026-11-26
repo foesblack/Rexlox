@@ -1,0 +1,73 @@
+{
+  "dialogue_id": "S10_PETUGAS_JALAN_001",
+  "speaker": "PETUGAS JALAN",
+  "voice": "Mizani",
+  "duration_seconds": 3.5526875,
+  "duration_method": "decoded_pcm_samples_16000hz",
+  "decoded_duration_seconds": 3.5526875,
+  "peak": 0.8365684151649475,
+  "source_unchanged": true,
+  "expected_text": "Jembatan sebelah sini bisa disambung dari bangunan bawah.",
+  "transcript": "Jembatan sebelah sini bisa disambung dari bangunan bawah.",
+  "text_similarity": 1.0,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 3.28,
+      "text": " Jembatan sebelah sini bisa disambung dari bangunan bawah.",
+      "words": [
+        {
+          "start": 0.0,
+          "end": 0.56,
+          "word": " Jembatan",
+          "probability": 0.8237245976924896
+        },
+        {
+          "start": 0.56,
+          "end": 0.96,
+          "word": " sebelah",
+          "probability": 0.8606929779052734
+        },
+        {
+          "start": 0.96,
+          "end": 1.24,
+          "word": " sini",
+          "probability": 0.896785318851471
+        },
+        {
+          "start": 1.24,
+          "end": 1.62,
+          "word": " bisa",
+          "probability": 0.714999794960022
+        },
+        {
+          "start": 1.62,
+          "end": 2.22,
+          "word": " disambung",
+          "probability": 0.793372372786204
+        },
+        {
+          "start": 2.22,
+          "end": 2.38,
+          "word": " dari",
+          "probability": 0.9212697744369507
+        },
+        {
+          "start": 2.38,
+          "end": 2.78,
+          "word": " bangunan",
+          "probability": 0.8587385614713033
+        },
+        {
+          "start": 2.78,
+          "end": 3.28,
+          "word": " bawah.",
+          "probability": 0.8816537857055664
+        }
+      ]
+    }
+  ],
+  "review_required": false,
+  "activity_start": 0.0326875,
+  "activity_end": 3.2885
+}

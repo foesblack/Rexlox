@@ -1,0 +1,92 @@
+{
+  "dialogue_id": "S06_PEMAIN_KECIL_001",
+  "speaker": "PEMAIN KECIL",
+  "voice": "Zorin",
+  "duration_seconds": 3.709375,
+  "duration_method": "decoded_pcm_samples_16000hz",
+  "decoded_duration_seconds": 3.709375,
+  "peak": 0.543196439743042,
+  "source_unchanged": true,
+  "expected_text": "Kak, angka di menara berkurang setiap ada yang balik.",
+  "transcript": "Kak, angka di menara berkurang setiap ada yang balik. ...",
+  "text_similarity": 1.0,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 3.36,
+      "text": " Kak, angka di menara berkurang setiap ada yang balik.",
+      "words": [
+        {
+          "start": 0.0,
+          "end": 0.22,
+          "word": " Kak,",
+          "probability": 0.16124217212200165
+        },
+        {
+          "start": 0.72,
+          "end": 1.08,
+          "word": " angka",
+          "probability": 0.7098275125026703
+        },
+        {
+          "start": 1.08,
+          "end": 1.2,
+          "word": " di",
+          "probability": 0.7568872570991516
+        },
+        {
+          "start": 1.2,
+          "end": 1.52,
+          "word": " menara",
+          "probability": 0.8191191852092743
+        },
+        {
+          "start": 1.52,
+          "end": 2.14,
+          "word": " berkurang",
+          "probability": 0.9657877484957377
+        },
+        {
+          "start": 2.14,
+          "end": 2.48,
+          "word": " setiap",
+          "probability": 0.9231960972150167
+        },
+        {
+          "start": 2.48,
+          "end": 2.64,
+          "word": " ada",
+          "probability": 0.36842185258865356
+        },
+        {
+          "start": 2.64,
+          "end": 2.78,
+          "word": " yang",
+          "probability": 0.9981868863105774
+        },
+        {
+          "start": 2.78,
+          "end": 3.36,
+          "word": " balik.",
+          "probability": 0.9859632551670074
+        }
+      ]
+    },
+    {
+      "start": 3.36,
+      "end": 3.68,
+      "text": " ...",
+      "words": [
+        {
+          "start": 3.36,
+          "end": 3.68,
+          "word": " ...",
+          "probability": 0.04034902900457382
+        }
+      ]
+    }
+  ],
+  "review_required": false,
+  "activity_start": 0.07475,
+  "activity_end": 3.4194375
+}

@@ -1,0 +1,42 @@
+{
+  "dialogue_id": "S03_PEDAGANG_003",
+  "speaker": "PEDAGANG",
+  "voice": "Dany Saputra",
+  "duration_seconds": 2.2726875,
+  "duration_method": "decoded_pcm_samples_16000hz",
+  "decoded_duration_seconds": 2.2726875,
+  "peak": 0.8920090198516846,
+  "source_unchanged": true,
+  "expected_text": "Muat.",
+  "transcript": "Muat! Muat!",
+  "text_similarity": 0.6153846153846154,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 1.96,
+      "text": " Muat! Muat!",
+      "words": [
+        {
+          "start": 0.0,
+          "end": 1.0,
+          "word": " Muat!",
+          "probability": 0.19858815032057464
+        },
+        {
+          "start": 1.28,
+          "end": 1.96,
+          "word": " Muat!",
+          "probability": 0.943667471408844
+        }
+      ]
+    }
+  ],
+  "review_required": false,
+  "activity_start": 0.120625,
+  "activity_end": 1.9723125,
+  "first_pass_transcript": "Huat! Huat!",
+  "first_pass_similarity": 0.46153846153846156,
+  "second_pass_model": "local_faster_whisper_medium_int8",
+  "review_resolution": "Accepted emphatic repetition of the same word; no audio regeneration or source modification. Subtitles follow recognized final take; original TTS input retained.",
+  "accepted_spoken_text": "Muat! Muat!"
+}

@@ -1,0 +1,31 @@
+{
+  "dialogue_id": "S11_PEMAIN_KECIL_002",
+  "speaker": "PEMAIN KECIL",
+  "voice": "Zorin",
+  "duration_seconds": 1.149375,
+  "duration_method": "decoded_pcm_samples_16000hz",
+  "decoded_duration_seconds": 1.149375,
+  "peak": 0.3899691104888916,
+  "source_unchanged": true,
+  "expected_text": "Sekarang.",
+  "transcript": "Sekarang.",
+  "text_similarity": 1.0,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 0.72,
+      "text": " Sekarang.",
+      "words": [
+        {
+          "start": 0.0,
+          "end": 0.72,
+          "word": " Sekarang.",
+          "probability": 0.6850572576125463
+        }
+      ]
+    }
+  ],
+  "review_required": false,
+  "activity_start": 0.1476875,
+  "activity_end": 0.7966875
+}

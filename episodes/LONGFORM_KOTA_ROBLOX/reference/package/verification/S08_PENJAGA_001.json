@@ -1,0 +1,97 @@
+{
+  "dialogue_id": "S08_PENJAGA_001",
+  "speaker": "PENJAGA",
+  "voice": "Akbar",
+  "duration_seconds": 6.34775,
+  "duration_method": "decoded_pcm_samples_16000hz",
+  "decoded_duration_seconds": 6.34775,
+  "peak": 0.8697222471237183,
+  "source_unchanged": true,
+  "expected_text": "Seluruh penduduk, hentikan percobaan berbahaya. Jangan gunakan respawn. Tetap di tempat aman.",
+  "transcript": "Seluruh penduduk, hentikan percobaan berbahaya. Jangan gunakan respawn. Tetap di tempat aman.",
+  "text_similarity": 1.0,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 6.04,
+      "text": " Seluruh penduduk, hentikan percobaan berbahaya. Jangan gunakan respawn. Tetap di tempat aman.",
+      "words": [
+        {
+          "start": 0.0,
+          "end": 0.48,
+          "word": " Seluruh",
+          "probability": 0.7639249761899313
+        },
+        {
+          "start": 0.48,
+          "end": 1.0,
+          "word": " penduduk,",
+          "probability": 0.9251109957695007
+        },
+        {
+          "start": 1.28,
+          "end": 1.7,
+          "word": " hentikan",
+          "probability": 0.962221086025238
+        },
+        {
+          "start": 1.7,
+          "end": 2.3,
+          "word": " percobaan",
+          "probability": 0.893817126750946
+        },
+        {
+          "start": 2.3,
+          "end": 2.82,
+          "word": " berbahaya.",
+          "probability": 0.9181122183799744
+        },
+        {
+          "start": 3.28,
+          "end": 3.58,
+          "word": " Jangan",
+          "probability": 0.9814891815185547
+        },
+        {
+          "start": 3.58,
+          "end": 4.06,
+          "word": " gunakan",
+          "probability": 0.9722125828266144
+        },
+        {
+          "start": 4.06,
+          "end": 4.62,
+          "word": " respawn.",
+          "probability": 0.08382013812661171
+        },
+        {
+          "start": 4.98,
+          "end": 5.36,
+          "word": " Tetap",
+          "probability": 0.830927848815918
+        },
+        {
+          "start": 5.36,
+          "end": 5.52,
+          "word": " di",
+          "probability": 0.9037948250770569
+        },
+        {
+          "start": 5.52,
+          "end": 5.82,
+          "word": " tempat",
+          "probability": 0.3464724046746899
+        },
+        {
+          "start": 5.82,
+          "end": 6.04,
+          "word": " aman.",
+          "probability": 0.9103242754936218
+        }
+      ]
+    }
+  ],
+  "review_required": false,
+  "activity_start": 0.07075,
+  "activity_end": 6.1835625
+}

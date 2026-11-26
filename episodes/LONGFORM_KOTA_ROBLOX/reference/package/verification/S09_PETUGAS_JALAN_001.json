@@ -1,0 +1,85 @@
+{
+  "dialogue_id": "S09_PETUGAS_JALAN_001",
+  "speaker": "PETUGAS JALAN",
+  "voice": "Mizani",
+  "duration_seconds": 3.631,
+  "duration_method": "decoded_pcm_samples_16000hz",
+  "decoded_duration_seconds": 3.631,
+  "peak": 0.70854651927948,
+  "source_unchanged": true,
+  "expected_text": "Kalau begitu, jelaskan yang kamu tahu. Biar kita bagi pekerjaan.",
+  "transcript": "Kalau begitu, jelaskan yang kamu tahu. Biar kita bagi pekerjaan.",
+  "text_similarity": 1.0,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 3.46,
+      "text": " Kalau begitu, jelaskan yang kamu tahu. Biar kita bagi pekerjaan.",
+      "words": [
+        {
+          "start": 0.0,
+          "end": 0.22,
+          "word": " Kalau",
+          "probability": 0.4872378706932068
+        },
+        {
+          "start": 0.22,
+          "end": 0.52,
+          "word": " begitu,",
+          "probability": 0.9948481321334839
+        },
+        {
+          "start": 0.88,
+          "end": 1.38,
+          "word": " jelaskan",
+          "probability": 0.7578664384782314
+        },
+        {
+          "start": 1.38,
+          "end": 1.48,
+          "word": " yang",
+          "probability": 0.9917478561401367
+        },
+        {
+          "start": 1.48,
+          "end": 1.64,
+          "word": " kamu",
+          "probability": 0.9608054757118225
+        },
+        {
+          "start": 1.64,
+          "end": 1.94,
+          "word": " tahu.",
+          "probability": 0.8265644907951355
+        },
+        {
+          "start": 2.22,
+          "end": 2.46,
+          "word": " Biar",
+          "probability": 0.693044513463974
+        },
+        {
+          "start": 2.46,
+          "end": 2.66,
+          "word": " kita",
+          "probability": 0.991054117679596
+        },
+        {
+          "start": 2.66,
+          "end": 2.98,
+          "word": " bagi",
+          "probability": 0.9682879745960236
+        },
+        {
+          "start": 2.98,
+          "end": 3.46,
+          "word": " pekerjaan.",
+          "probability": 0.9532459676265717
+        }
+      ]
+    }
+  ],
+  "review_required": false,
+  "activity_start": 0.0790625,
+  "activity_end": 3.462
+}

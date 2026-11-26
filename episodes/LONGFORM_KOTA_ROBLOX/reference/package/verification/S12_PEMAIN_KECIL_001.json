@@ -1,0 +1,34 @@
+{
+  "dialogue_id": "S12_PEMAIN_KECIL_001",
+  "speaker": "PEMAIN KECIL",
+  "voice": "Zorin",
+  "duration_seconds": 0.9143125,
+  "duration_method": "decoded_pcm_samples_16000hz",
+  "decoded_duration_seconds": 0.9143125,
+  "peak": 0.2607368230819702,
+  "source_unchanged": true,
+  "expected_text": "Kak?",
+  "transcript": "Kak?",
+  "text_similarity": 1.0,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 0.58,
+      "text": " Kak?",
+      "words": [
+        {
+          "start": 0.0,
+          "end": 0.58,
+          "word": " Kak?",
+          "probability": 0.02879469469189644
+        }
+      ]
+    }
+  ],
+  "review_required": false,
+  "activity_start": 0.2354375,
+  "activity_end": 0.6153125,
+  "first_pass_transcript": "Hmm?",
+  "first_pass_similarity": 0.0,
+  "second_pass_model": "local_faster_whisper_medium_int8"
+}

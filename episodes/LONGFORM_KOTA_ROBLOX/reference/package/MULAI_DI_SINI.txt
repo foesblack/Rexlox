@@ -1,0 +1,10 @@
+REXLOX KOTA BERUBAH JADI ROBLOX — PAKET CLAUDE FINAL
+15 adegan, 121 MP3 final individual, 121 SRT lokal, 172 cue subtitle global.
+Susunan acuan: 10:18, 4K 3840x2160, 30 fps; durasi dapat disesuaikan untuk aksi bermakna.
+Mulai dari PROMPT_CLAUDE_LONGFORM.txt. Gunakan semua audio sesuai timing.json, jangan potong batch speaker.
+Ganesh=NARATOR, Rehan=REXLOX; pendukung Dany Saputra/Mizani/Zorin/Akbar mengikuti manifest. Tidak ada keluarga.
+Audio diukur dan subtitle diselaraskan secara lokal. Verifikasi lokal terlampir; MP3 asli tidak diubah.
+Saldo awal 10.000, akhir teramati 4.898, terpakai 5.102 kredit. 117 permintaan unik + 4 penempatan ulang; tanpa regenerasi. Dua kandidat otomatis per permintaan dari UI, kandidat pertama dipakai.
+MP3 narasi.mp3 dan audio/reference_timeline.mp3 identik: hanya referensi dialog + keheningan, belum mengandung musik/SFX. Jangan diputar bersamaan dengan file per dialog.
+Audio asli harus tetap. Offset global dan jeda aksi adalah keputusan editing; jika digeser, perbarui seluruh timeline/subtitle global/reference mix bersamaan. Jangan memakai subtitle lokal sebagai timestamp global.
+Claude hanya implementasi kode/validasi non-render. Pengguna menjalankan still/render sendiri di laptop. Paket ini belum merupakan video animasi.

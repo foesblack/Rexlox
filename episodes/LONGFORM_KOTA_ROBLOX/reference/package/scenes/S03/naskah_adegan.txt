@@ -1,0 +1,49 @@
+Orang Yang Paling Tahu
+
+AKSI:
+Di pasar, pedagang mengangkat tumpukan barang berat. Rexlox menunjukkan inventory; barang hilang ke slot dan pedagang terkejut karena ringan. Pedagang memasukkan barang sangat besar yang nyaris menabrak warga. Petugas jalan menemukan balok dapat dipasang, dipindah, dibongkar. Pemain kecil menanyakan cara mengembalikan kota; sistem mengarahkan ke pusat. Warga meminta Rexlox memimpin.
+
+KAMERA:
+Gunakan insert barang dan slot, reaksi silang, bahu petugas, tracking rombongan. Setiap penjelasan mekanik harus terlihat bekerja secara fisik.
+
+S03_REXLOX_001 | REXLOX
+[helpful] Masukkan inventaris saja.
+
+S03_PEDAGANG_001 | PEDAGANG
+[confused] Masuk mana?
+
+S03_PEDAGANG_002 | PEDAGANG
+[amazed] Lho! Ringan!
+
+S03_REXLOX_002 | REXLOX
+[rushed] Yang itu belum tentu mu—
+
+S03_PEDAGANG_003 | PEDAGANG
+[pleased] Muat.
+
+S03_REXLOX_003 | REXLOX
+[confident] Pak, sekarang bisa pakai balok.
+
+S03_PETUGAS_JALAN_001 | PETUGAS JALAN
+[curious] Bisa dilepas lagi?
+
+S03_REXLOX_004 | REXLOX
+[explaining] Bisa dipasang, dipindah, dibongkar.
+
+S03_PETUGAS_JALAN_002 | PETUGAS JALAN
+[interested] Ini berguna.
+
+S03_PEMAIN_KECIL_001 | PEMAIN KECIL
+[curious] Kak, tahu cara mengembalikan kotanya?
+
+S03_SISTEM_001 | SISTEM
+[announcing] Transformasi kota selesai. Pengaturan tersedia di pusat kota.
+
+S03_WARGA_PEMANGGIL_001 | WARGA PEMANGGIL
+[hopeful] Kamu yang tadi paling mengerti. Bantu kami, ya?
+
+S03_REXLOX_005 | REXLOX
+[confident] Ikuti aku.
+
+S03_NARATOR_001 | NARATOR
+[upbeat] Biasanya, kamu yang disuruh mendengarkan. Sekarang, seluruh kota menunggu petunjuk darimu.

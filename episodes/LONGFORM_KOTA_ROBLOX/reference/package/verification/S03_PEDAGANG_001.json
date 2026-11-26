@@ -1,0 +1,40 @@
+{
+  "dialogue_id": "S03_PEDAGANG_001",
+  "speaker": "PEDAGANG",
+  "voice": "Dany Saputra",
+  "duration_seconds": 1.306125,
+  "duration_method": "decoded_pcm_samples_16000hz",
+  "decoded_duration_seconds": 1.306125,
+  "peak": 0.4603857398033142,
+  "source_unchanged": true,
+  "expected_text": "Masuk mana?",
+  "transcript": "Masuk mana?",
+  "text_similarity": 1.0,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 0.92,
+      "text": " Masuk mana?",
+      "words": [
+        {
+          "start": 0.0,
+          "end": 0.58,
+          "word": " Masuk",
+          "probability": 0.9614979028701782
+        },
+        {
+          "start": 0.58,
+          "end": 0.92,
+          "word": " mana?",
+          "probability": 0.9722734093666077
+        }
+      ]
+    }
+  ],
+  "review_required": false,
+  "activity_start": 0.1580625,
+  "activity_end": 1.0191875,
+  "first_pass_transcript": "Masuk mana? Nah.",
+  "first_pass_similarity": 0.8333333333333334,
+  "second_pass_model": "local_faster_whisper_medium_int8"
+}

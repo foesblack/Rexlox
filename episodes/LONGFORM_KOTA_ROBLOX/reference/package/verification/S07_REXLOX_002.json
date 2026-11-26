@@ -1,0 +1,43 @@
+{
+  "dialogue_id": "S07_REXLOX_002",
+  "speaker": "REXLOX",
+  "voice": "Rehan - Warm, Youthful and Soothing",
+  "duration_seconds": 2.0375625,
+  "duration_method": "decoded_pcm_samples_16000hz",
+  "decoded_duration_seconds": 2.0375625,
+  "peak": 0.7851689457893372,
+  "source_unchanged": true,
+  "expected_text": "Kalau angkanya habis?",
+  "transcript": "Kalau angkanya habis?",
+  "text_similarity": 1.0,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 1.68,
+      "text": " Kalau angkanya habis?",
+      "words": [
+        {
+          "start": 0.0,
+          "end": 0.44,
+          "word": " Kalau",
+          "probability": 0.13222092390060425
+        },
+        {
+          "start": 0.44,
+          "end": 0.9,
+          "word": " angkanya",
+          "probability": 0.6491860300302505
+        },
+        {
+          "start": 0.9,
+          "end": 1.68,
+          "word": " habis?",
+          "probability": 0.7734454274177551
+        }
+      ]
+    }
+  ],
+  "review_required": false,
+  "activity_start": 0.14025,
+  "activity_end": 1.8129375
+}

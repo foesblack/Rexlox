@@ -1,0 +1,49 @@
+{
+  "dialogue_id": "S01_SISTEM_001",
+  "speaker": "SISTEM",
+  "voice": "Ganesh",
+  "duration_seconds": 2.690625,
+  "duration_method": "decoded_pcm_samples_16000hz",
+  "decoded_duration_seconds": 2.690625,
+  "peak": 0.579738199710846,
+  "source_unchanged": true,
+  "expected_text": "Respawn kota tersisa: satu.",
+  "transcript": "Respawn kota tersisa, satu.",
+  "text_similarity": 1.0,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 2.22,
+      "text": " Respawn kota tersisa, satu.",
+      "words": [
+        {
+          "start": 0.0,
+          "end": 0.68,
+          "word": " Respawn",
+          "probability": 0.3555282528201739
+        },
+        {
+          "start": 0.68,
+          "end": 0.92,
+          "word": " kota",
+          "probability": 0.6025813817977905
+        },
+        {
+          "start": 0.92,
+          "end": 1.52,
+          "word": " tersisa,",
+          "probability": 0.29380375020749244
+        },
+        {
+          "start": 1.84,
+          "end": 2.22,
+          "word": " satu.",
+          "probability": 0.7080041766166687
+        }
+      ]
+    }
+  ],
+  "review_required": false,
+  "activity_start": 0.1245625,
+  "activity_end": 2.3883125
+}

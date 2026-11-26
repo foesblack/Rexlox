@@ -1,0 +1,46 @@
+{
+  "dialogue_id": "S04_PENJAGA_001",
+  "speaker": "PENJAGA",
+  "voice": "Akbar",
+  "duration_seconds": 2.586125,
+  "duration_method": "decoded_pcm_samples_16000hz",
+  "decoded_duration_seconds": 2.586125,
+  "peak": 0.6909456849098206,
+  "source_unchanged": true,
+  "expected_text": "Nah. Tinggal dikembalikan.",
+  "transcript": "Nah. Tinggal dikembalikan.",
+  "text_similarity": 1.0,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 2.36,
+      "text": " Nah. Tinggal dikembalikan.",
+      "words": [
+        {
+          "start": 0.0,
+          "end": 0.9,
+          "word": " Nah.",
+          "probability": 0.9480464458465576
+        },
+        {
+          "start": 1.24,
+          "end": 1.64,
+          "word": " Tinggal",
+          "probability": 0.878510445356369
+        },
+        {
+          "start": 1.64,
+          "end": 2.36,
+          "word": " dikembalikan.",
+          "probability": 0.9437113404273987
+        }
+      ]
+    }
+  ],
+  "review_required": false,
+  "activity_start": 0.090375,
+  "activity_end": 2.4603125,
+  "first_pass_transcript": "Nah. Tinggal dikembalikan. Terima kasih.",
+  "first_pass_similarity": 0.7868852459016393,
+  "second_pass_model": "local_faster_whisper_medium_int8"
+}

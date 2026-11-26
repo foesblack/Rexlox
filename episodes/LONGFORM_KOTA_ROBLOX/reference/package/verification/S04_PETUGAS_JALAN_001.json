@@ -1,0 +1,61 @@
+{
+  "dialogue_id": "S04_PETUGAS_JALAN_001",
+  "speaker": "PETUGAS JALAN",
+  "voice": "Mizani",
+  "duration_seconds": 3.3175625,
+  "duration_method": "decoded_pcm_samples_16000hz",
+  "decoded_duration_seconds": 3.3175625,
+  "peak": 0.6825551390647888,
+  "source_unchanged": true,
+  "expected_text": "Tapi orang-orang perlu kembali bekerja.",
+  "transcript": "Tapi orang-orang perlu kembali bekerja.",
+  "text_similarity": 1.0,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 2.88,
+      "text": " Tapi orang-orang perlu kembali bekerja.",
+      "words": [
+        {
+          "start": 0.0,
+          "end": 0.46,
+          "word": " Tapi",
+          "probability": 0.5285277962684631
+        },
+        {
+          "start": 0.46,
+          "end": 1.08,
+          "word": " orang",
+          "probability": 0.8422289490699768
+        },
+        {
+          "start": 1.08,
+          "end": 1.34,
+          "word": "-orang",
+          "probability": 0.9407239258289337
+        },
+        {
+          "start": 1.34,
+          "end": 1.94,
+          "word": " perlu",
+          "probability": 0.9675949811935425
+        },
+        {
+          "start": 1.94,
+          "end": 2.3,
+          "word": " kembali",
+          "probability": 0.9747598965962728
+        },
+        {
+          "start": 2.3,
+          "end": 2.88,
+          "word": " bekerja.",
+          "probability": 0.920489231745402
+        }
+      ]
+    }
+  ],
+  "review_required": false,
+  "activity_start": 0.125875,
+  "activity_end": 3.1300625
+}

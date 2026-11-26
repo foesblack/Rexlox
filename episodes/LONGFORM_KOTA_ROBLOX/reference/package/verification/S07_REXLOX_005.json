@@ -1,0 +1,43 @@
+{
+  "dialogue_id": "S07_REXLOX_005",
+  "speaker": "REXLOX",
+  "voice": "Rehan - Warm, Youthful and Soothing",
+  "duration_seconds": 1.410625,
+  "duration_method": "decoded_pcm_samples_16000hz",
+  "decoded_duration_seconds": 1.410625,
+  "peak": 0.8788896799087524,
+  "source_unchanged": true,
+  "expected_text": "Aku paling dekat.",
+  "transcript": "Aku paling dekat.",
+  "text_similarity": 1.0,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 0.88,
+      "text": " Aku paling dekat.",
+      "words": [
+        {
+          "start": 0.0,
+          "end": 0.24,
+          "word": " Aku",
+          "probability": 0.7641215324401855
+        },
+        {
+          "start": 0.24,
+          "end": 0.48,
+          "word": " paling",
+          "probability": 0.9933429956436157
+        },
+        {
+          "start": 0.48,
+          "end": 0.88,
+          "word": " dekat.",
+          "probability": 0.7065866738557816
+        }
+      ]
+    }
+  ],
+  "review_required": false,
+  "activity_start": 0.06175,
+  "activity_end": 1.1856875
+}

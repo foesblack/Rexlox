@@ -1,0 +1,19 @@
+Pilihan Terakhir
+
+AKSI:
+Panel konfirmasi pemulihan menampilkan kota kembali normal. Rexlox terdiam karena masih menyukai dunia permainan; ia melihat warga menahan sakelar dan jalan yang kacau. Mengakui menganggap semua orang ingin bermain seperti dirinya, mengucapkan terima kasih, lalu menekan PULIHKAN. Gelombang pemulihan mengembalikan kota bertahap, bus kembali aman di jalan. Tidak ada warga hilang.
+
+KAMERA:
+Close-up wajah yang berubah dari ragu ke lega, insert tombol terbaca, reaksi warga, wide perubahan kota. Pertahankan angka terakhir 1 hingga antarmuka permainan menghilang.
+
+S13_PENJAGA_001 | PENJAGA
+[questioning] Rexlox?
+
+S13_REXLOX_001 | REXLOX
+[sincere] Aku tadi benar-benar senang.
+
+S13_REXLOX_002 | REXLOX
+[regretful] Aku pikir semua orang pasti mau main seperti aku.
+
+S13_REXLOX_003 | REXLOX
+[sincere] Terima kasih sudah bantu.

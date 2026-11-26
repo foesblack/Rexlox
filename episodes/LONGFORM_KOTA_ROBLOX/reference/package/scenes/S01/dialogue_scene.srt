@@ -1,0 +1,31 @@
+1
+00:00:00,300 --> 00:00:01,320
+Jangan lompat!
+
+2
+00:00:01,480 --> 00:00:02,520
+Tunggu bantuan!
+
+3
+00:00:03,033 --> 00:00:03,713
+Tenang!
+
+4
+00:00:03,973 --> 00:00:06,133
+Kalau jatuh, tinggal respawn!
+
+5
+00:00:07,033 --> 00:00:09,253
+Respawn kota tersisa: satu.
+
+6
+00:00:10,133 --> 00:00:12,333
+Satu… buat siapa?
+
+7
+00:00:13,733 --> 00:00:15,773
+Kamu selalu ingin tinggal di Roblox.
+
+8
+00:00:16,153 --> 00:00:21,633
+Sampai seluruh kotamu berubah… dan ternyata, kesempatan mengulangnya bukan milikmu sendiri.

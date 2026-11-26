@@ -1,0 +1,91 @@
+{
+  "dialogue_id": "S03_NARATOR_001",
+  "speaker": "NARATOR",
+  "voice": "Ganesh",
+  "duration_seconds": 6.0343125,
+  "duration_method": "decoded_pcm_samples_16000hz",
+  "decoded_duration_seconds": 6.0343125,
+  "peak": 0.47959935665130615,
+  "source_unchanged": true,
+  "expected_text": "Biasanya, kamu yang disuruh mendengarkan. Sekarang, seluruh kota menunggu petunjuk darimu.",
+  "transcript": "Biasanya, kamu yang disuruh mendengarkan. Sekarang, seluruh kota menunggu petunjuk darimu.",
+  "text_similarity": 1.0,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 5.84,
+      "text": " Biasanya, kamu yang disuruh mendengarkan. Sekarang, seluruh kota menunggu petunjuk darimu.",
+      "words": [
+        {
+          "start": 0.0,
+          "end": 0.58,
+          "word": " Biasanya,",
+          "probability": 0.7269128064314524
+        },
+        {
+          "start": 0.98,
+          "end": 1.26,
+          "word": " kamu",
+          "probability": 0.9698468446731567
+        },
+        {
+          "start": 1.26,
+          "end": 1.44,
+          "word": " yang",
+          "probability": 0.9880890250205994
+        },
+        {
+          "start": 1.44,
+          "end": 1.76,
+          "word": " disuruh",
+          "probability": 0.9362526933352152
+        },
+        {
+          "start": 1.76,
+          "end": 2.18,
+          "word": " mendengarkan.",
+          "probability": 0.8369360367457072
+        },
+        {
+          "start": 2.72,
+          "end": 3.3,
+          "word": " Sekarang,",
+          "probability": 0.9934832652409872
+        },
+        {
+          "start": 3.52,
+          "end": 4.02,
+          "word": " seluruh",
+          "probability": 0.9695830742518107
+        },
+        {
+          "start": 4.02,
+          "end": 4.28,
+          "word": " kota",
+          "probability": 0.8820942342281342
+        },
+        {
+          "start": 4.28,
+          "end": 4.92,
+          "word": " menunggu",
+          "probability": 0.9555433789889017
+        },
+        {
+          "start": 4.92,
+          "end": 5.32,
+          "word": " petunjuk",
+          "probability": 0.9099515080451965
+        },
+        {
+          "start": 5.32,
+          "end": 5.84,
+          "word": " darimu.",
+          "probability": 0.6442591349283854
+        }
+      ]
+    }
+  ],
+  "review_required": false,
+  "activity_start": 0.083625,
+  "activity_end": 5.7891875
+}

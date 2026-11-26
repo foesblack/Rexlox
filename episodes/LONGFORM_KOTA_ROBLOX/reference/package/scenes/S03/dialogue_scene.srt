@@ -1,0 +1,75 @@
+1
+00:00:00,800 --> 00:00:02,380
+Masukkan inventaris saja.
+
+2
+00:00:03,167 --> 00:00:04,087
+Masuk mana?
+
+3
+00:00:07,500 --> 00:00:08,000
+Lho!
+
+4
+00:00:08,180 --> 00:00:08,900
+Ringan!
+
+5
+00:00:09,733 --> 00:00:11,153
+Yang itu belum tentu mu—
+
+6
+00:00:12,733 --> 00:00:13,733
+Muat!
+
+7
+00:00:14,013 --> 00:00:14,693
+Muat!
+
+8
+00:00:18,033 --> 00:00:20,633
+Pak, sekarang bisa pakai balok.
+
+9
+00:00:21,267 --> 00:00:22,327
+Bisa dilepas lagi?
+
+10
+00:00:23,067 --> 00:00:26,287
+Bisa dipasang, dipindah, dibongkar.
+
+11
+00:00:29,700 --> 00:00:30,600
+Ini berguna.
+
+12
+00:00:33,200 --> 00:00:35,440
+Kak, tahu cara mengembalikan kotanya?
+
+13
+00:00:37,000 --> 00:00:38,680
+Transformasi kota selesai.
+
+14
+00:00:39,040 --> 00:00:40,840
+Pengaturan tersedia di pusat kota.
+
+15
+00:00:42,133 --> 00:00:43,913
+Kamu yang tadi paling mengerti.
+
+16
+00:00:44,373 --> 00:00:45,093
+Bantu kami, ya?
+
+17
+00:00:45,833 --> 00:00:46,553
+Ikuti aku.
+
+18
+00:00:48,000 --> 00:00:50,180
+Biasanya, kamu yang disuruh mendengarkan.
+
+19
+00:00:50,720 --> 00:00:53,840
+Sekarang, seluruh kota menunggu petunjuk darimu.

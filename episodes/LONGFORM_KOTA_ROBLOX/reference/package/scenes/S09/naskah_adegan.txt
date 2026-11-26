@@ -1,0 +1,31 @@
+Kamu Bilang Bisa Diulang
+
+AKSI:
+Di tempat aman, penumpang kecewa karena percaya janji Rexlox. Rexlox mengaku mengira aturannya sama. Penjaga menunjukkan tiga jalur putus. Rexlox masih ingin menyelesaikan sendiri, tetapi pemain kecil mengingatkan sakelar harus ditahan bersamaan. Rexlox mengakui tidak bisa sendirian. Petugas mengajak membagi pekerjaan.
+
+KAMERA:
+Turunkan gerak kamera sesaat untuk memberi ruang pada akibat emosional. Penumpang melihat Rexlox, Rexlox menghindari tatapan lalu mengangkat kepala saat mengaku. Hindari wajah tersenyum default.
+
+S09_WARGA_PENUMPANG_001 | WARGA PENUMPANG
+[disappointed] Kamu bilang kalau salah bisa diulang.
+
+S09_REXLOX_001 | REXLOX
+[hesitant] Aku kira aturannya sama…
+
+S09_WARGA_PENUMPANG_002 | WARGA PENUMPANG
+[softly] Kami juga.
+
+S09_PENJAGA_001 | PENJAGA
+[serious] Jalur menuju tiga sakelar sudah terlihat. Tapi beberapa bagiannya putus.
+
+S09_REXLOX_002 | REXLOX
+[determined] Aku coba. Kalian tunggu di sini.
+
+S09_PEMAIN_KECIL_001 | PEMAIN KECIL
+[explaining] Tapi sakelarnya harus ditahan bersamaan.
+
+S09_REXLOX_003 | REXLOX
+[sincere] Aku nggak bisa sendirian.
+
+S09_PETUGAS_JALAN_001 | PETUGAS JALAN
+[practical] Kalau begitu, jelaskan yang kamu tahu. Biar kita bagi pekerjaan.

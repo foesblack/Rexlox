@@ -1,0 +1,22 @@
+{
+  "fictional_game_rules": true,
+  "respawn_is_not_real_world_death": true,
+  "initial_shared_respawns": 100,
+  "first_demonstrated_failure": {
+    "before": 100,
+    "after": 99
+  },
+  "bus_crisis_before_jump": 2,
+  "one_remote_failure_during_jump": {
+    "before": 2,
+    "after": 1
+  },
+  "rexlox_never_respawns_in_rescue": true,
+  "last_respawn_remains_unused": 1,
+  "three_switches_must_be_held_simultaneously": true,
+  "spare_blocks_planted_in": "S10",
+  "spare_blocks_payoff": "S12",
+  "bus_falls_only_after_all_passengers_evacuated": true,
+  "family_characters": false,
+  "named_real_maps": false
+}

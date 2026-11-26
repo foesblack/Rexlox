@@ -1,0 +1,37 @@
+{
+  "dialogue_id": "S10_PETUGAS_JALAN_002",
+  "speaker": "PETUGAS JALAN",
+  "voice": "Mizani",
+  "duration_seconds": 1.149375,
+  "duration_method": "decoded_pcm_samples_16000hz",
+  "decoded_duration_seconds": 1.149375,
+  "peak": 0.7227751612663269,
+  "source_unchanged": true,
+  "expected_text": "Ini cukup?",
+  "transcript": "Ini cukup?",
+  "text_similarity": 1.0,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 0.72,
+      "text": " Ini cukup?",
+      "words": [
+        {
+          "start": 0.0,
+          "end": 0.28,
+          "word": " Ini",
+          "probability": 0.13089346885681152
+        },
+        {
+          "start": 0.28,
+          "end": 0.72,
+          "word": " cukup?",
+          "probability": 0.7378168553113937
+        }
+      ]
+    }
+  ],
+  "review_required": false,
+  "activity_start": 0.1265625,
+  "activity_end": 0.902625
+}

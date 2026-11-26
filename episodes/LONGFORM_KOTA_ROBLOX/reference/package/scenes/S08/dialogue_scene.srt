@@ -1,0 +1,83 @@
+1
+00:00:04,300 --> 00:00:07,120
+Seluruh penduduk, hentikan percobaan berbahaya.
+
+2
+00:00:07,580 --> 00:00:08,920
+Jangan gunakan respawn.
+
+3
+00:00:09,280 --> 00:00:10,340
+Tetap di tempat aman.
+
+4
+00:00:12,667 --> 00:00:14,607
+Semua penumpang sudah di belakang.
+
+5
+00:00:15,107 --> 00:00:16,647
+Tapi busnya terus bergeser.
+
+6
+00:00:17,267 --> 00:00:18,667
+Aku lompat ke gedung.
+
+7
+00:00:18,927 --> 00:00:21,047
+Dari sana aku bikin jalan.
+
+8
+00:00:21,700 --> 00:00:22,720
+Jangan lompat!
+
+9
+00:00:22,880 --> 00:00:23,920
+Tunggu bantuan!
+
+10
+00:00:24,334 --> 00:00:25,014
+Tenang!
+
+11
+00:00:25,274 --> 00:00:27,434
+Kalau jatuh, tinggal respawn!
+
+12
+00:00:29,334 --> 00:00:31,554
+Respawn kota tersisa: satu.
+
+13
+00:00:32,434 --> 00:00:34,634
+Satu… buat siapa?
+
+14
+00:00:37,234 --> 00:00:38,174
+Jangan bergerak!
+
+15
+00:00:38,294 --> 00:00:39,114
+Pegang terus!
+
+16
+00:00:45,367 --> 00:00:45,567
+Kak!
+
+17
+00:00:45,807 --> 00:00:46,707
+Jangan naik dulu.
+
+18
+00:00:47,067 --> 00:00:47,847
+Tunggu baloknya!
+
+19
+00:00:56,300 --> 00:00:57,420
+Makasih.
+
+20
+00:00:59,634 --> 00:01:00,234
+Bantu kami.
+
+21
+00:01:00,714 --> 00:01:01,674
+Busnya masih di sana.

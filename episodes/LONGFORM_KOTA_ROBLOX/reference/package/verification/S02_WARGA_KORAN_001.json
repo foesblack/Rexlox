@@ -1,0 +1,55 @@
+{
+  "dialogue_id": "S02_WARGA_KORAN_001",
+  "speaker": "WARGA KORAN",
+  "voice": "Zorin",
+  "duration_seconds": 2.1943125,
+  "duration_method": "decoded_pcm_samples_16000hz",
+  "decoded_duration_seconds": 2.1943125,
+  "peak": 0.8760462999343872,
+  "source_unchanged": true,
+  "expected_text": "Dari tadi nggak bisa dilipat!",
+  "transcript": "Dari tadi nggak bisa dilipat!",
+  "text_similarity": 1.0,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 1.82,
+      "text": " Dari tadi nggak bisa dilipat!",
+      "words": [
+        {
+          "start": 0.0,
+          "end": 0.32,
+          "word": " Dari",
+          "probability": 0.46120573580265045
+        },
+        {
+          "start": 0.32,
+          "end": 0.78,
+          "word": " tadi",
+          "probability": 0.28935860842466354
+        },
+        {
+          "start": 0.78,
+          "end": 0.92,
+          "word": " nggak",
+          "probability": 0.20458105206489563
+        },
+        {
+          "start": 0.92,
+          "end": 1.1,
+          "word": " bisa",
+          "probability": 0.986049473285675
+        },
+        {
+          "start": 1.1,
+          "end": 1.82,
+          "word": " dilipat!",
+          "probability": 0.7154248555501302
+        }
+      ]
+    }
+  ],
+  "review_required": false,
+  "activity_start": 0.137875,
+  "activity_end": 1.8945
+}

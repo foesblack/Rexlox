@@ -1,0 +1,79 @@
+{
+  "dialogue_id": "S04_REXLOX_002",
+  "speaker": "REXLOX",
+  "voice": "Rehan - Warm, Youthful and Soothing",
+  "duration_seconds": 4.5975625,
+  "duration_method": "decoded_pcm_samples_16000hz",
+  "decoded_duration_seconds": 4.5975625,
+  "peak": 0.8574234247207642,
+  "source_unchanged": true,
+  "expected_text": "Kita baru mulai. Kalian belum lihat bagian paling serunya.",
+  "transcript": "Kita baru mulai. Kalian belum lihat bagian paling serunya.",
+  "text_similarity": 1.0,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 3.98,
+      "text": " Kita baru mulai. Kalian belum lihat bagian paling serunya.",
+      "words": [
+        {
+          "start": 0.0,
+          "end": 0.28,
+          "word": " Kita",
+          "probability": 0.2650422155857086
+        },
+        {
+          "start": 0.28,
+          "end": 0.58,
+          "word": " baru",
+          "probability": 0.9453827738761902
+        },
+        {
+          "start": 0.58,
+          "end": 1.34,
+          "word": " mulai.",
+          "probability": 0.9864286184310913
+        },
+        {
+          "start": 1.66,
+          "end": 2.08,
+          "word": " Kalian",
+          "probability": 0.7246405631303787
+        },
+        {
+          "start": 2.08,
+          "end": 2.32,
+          "word": " belum",
+          "probability": 0.9898143410682678
+        },
+        {
+          "start": 2.32,
+          "end": 2.76,
+          "word": " lihat",
+          "probability": 0.5050200819969177
+        },
+        {
+          "start": 2.76,
+          "end": 3.22,
+          "word": " bagian",
+          "probability": 0.923483669757843
+        },
+        {
+          "start": 3.22,
+          "end": 3.44,
+          "word": " paling",
+          "probability": 0.0907299816608429
+        },
+        {
+          "start": 3.44,
+          "end": 3.98,
+          "word": " serunya.",
+          "probability": 0.4580567516386509
+        }
+      ]
+    }
+  ],
+  "review_required": false,
+  "activity_start": 0.068875,
+  "activity_end": 4.277875
+}

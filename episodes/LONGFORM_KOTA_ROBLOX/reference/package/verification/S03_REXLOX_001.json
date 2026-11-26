@@ -1,0 +1,56 @@
+{
+  "dialogue_id": "S03_REXLOX_001",
+  "speaker": "REXLOX",
+  "voice": "Rehan - Warm, Youthful and Soothing",
+  "duration_seconds": 2.0375625,
+  "duration_method": "decoded_pcm_samples_16000hz",
+  "decoded_duration_seconds": 2.0375625,
+  "peak": 0.5409859418869019,
+  "source_unchanged": true,
+  "expected_text": "Masukkan inventaris saja.",
+  "transcript": "Masukkan inventaris saja. Ya",
+  "text_similarity": 0.9411764705882353,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 1.4,
+      "text": " Masukkan inventaris saja.",
+      "words": [
+        {
+          "start": 0.0,
+          "end": 0.5,
+          "word": " Masukkan",
+          "probability": 0.574783389767011
+        },
+        {
+          "start": 0.5,
+          "end": 1.06,
+          "word": " inventaris",
+          "probability": 0.5658173710107803
+        },
+        {
+          "start": 1.06,
+          "end": 1.4,
+          "word": " saja.",
+          "probability": 0.634742796421051
+        }
+      ]
+    },
+    {
+      "start": 1.4,
+      "end": 1.58,
+      "text": " Ya",
+      "words": [
+        {
+          "start": 1.4,
+          "end": 1.58,
+          "word": " Ya",
+          "probability": 0.034936822950839996
+        }
+      ]
+    }
+  ],
+  "review_required": false,
+  "activity_start": 0.0835,
+  "activity_end": 1.82775
+}

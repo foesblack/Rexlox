@@ -1,0 +1,22 @@
+Tinggal Satu
+
+AKSI:
+Bus miring di ujung jalan layang yang bergeser. Penumpang berkumpul di belakang, pengemudi menahan rem. Rexlox hendak melompat ke balkon, yakin bisa respawn. Lompatan hampir berhasil; tangannya menangkap tepi balkon. Peringatan kota menyala: RESPawn BERSAMA TERSISA 1. Rexlox memandang angka lalu warga di bawah. Potong sebelum penyelamatan; narator mengantar ke pagi sebelumnya.
+
+KAMERA:
+Mulai medium close-up bus miring, insert telapak tergelincir dan angka 1, close-up mata Rexlox. Bahaya terlihat dalam detik pertama. Jangan buka dengan panorama kosong.
+
+S01_PENGEMUDI_BUS_001 | PENGEMUDI BUS
+[worried] Jangan lompat! Tunggu bantuan!
+
+S01_REXLOX_001 | REXLOX
+[confident] Tenang! Kalau jatuh, tinggal respawn!
+
+S01_SISTEM_001 | SISTEM
+[announcing] Respawn kota tersisa: satu.
+
+S01_REXLOX_002 | REXLOX
+[scared] Satu… buat siapa?
+
+S01_NARATOR_001 | NARATOR
+[curious] Kamu selalu ingin tinggal di Roblox. Sampai seluruh kotamu berubah… dan ternyata, kesempatan mengulangnya bukan milikmu sendiri.

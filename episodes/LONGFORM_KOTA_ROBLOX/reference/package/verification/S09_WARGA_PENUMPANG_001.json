@@ -1,0 +1,61 @@
+{
+  "dialogue_id": "S09_WARGA_PENUMPANG_001",
+  "speaker": "WARGA PENUMPANG",
+  "voice": "Zorin",
+  "duration_seconds": 2.92575,
+  "duration_method": "decoded_pcm_samples_16000hz",
+  "decoded_duration_seconds": 2.92575,
+  "peak": 0.35029804706573486,
+  "source_unchanged": true,
+  "expected_text": "Kamu bilang kalau salah bisa diulang.",
+  "transcript": "Kamu bilang kalau salah bisa diulang.",
+  "text_similarity": 1.0,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 2.66,
+      "text": " Kamu bilang kalau salah bisa diulang.",
+      "words": [
+        {
+          "start": 0.0,
+          "end": 0.44,
+          "word": " Kamu",
+          "probability": 0.6578642278909683
+        },
+        {
+          "start": 0.44,
+          "end": 0.82,
+          "word": " bilang",
+          "probability": 0.9823619723320007
+        },
+        {
+          "start": 0.82,
+          "end": 1.16,
+          "word": " kalau",
+          "probability": 0.7289186120033264
+        },
+        {
+          "start": 1.16,
+          "end": 1.52,
+          "word": " salah",
+          "probability": 0.9480608105659485
+        },
+        {
+          "start": 1.52,
+          "end": 1.78,
+          "word": " bisa",
+          "probability": 0.9359331727027893
+        },
+        {
+          "start": 1.78,
+          "end": 2.66,
+          "word": " diulang.",
+          "probability": 0.8051887551943461
+        }
+      ]
+    }
+  ],
+  "review_required": false,
+  "activity_start": 0.1314375,
+  "activity_end": 2.7279375
+}

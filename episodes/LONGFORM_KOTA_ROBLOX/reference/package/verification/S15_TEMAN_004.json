@@ -1,0 +1,43 @@
+{
+  "dialogue_id": "S15_TEMAN_004",
+  "speaker": "TEMAN",
+  "voice": "Dany Saputra",
+  "duration_seconds": 1.22775,
+  "duration_method": "decoded_pcm_samples_16000hz",
+  "decoded_duration_seconds": 1.22775,
+  "peak": 0.7643793821334839,
+  "source_unchanged": true,
+  "expected_text": "Coba baca dulu.",
+  "transcript": "Coba baca dulu.",
+  "text_similarity": 1.0,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 0.7,
+      "text": " Coba baca dulu.",
+      "words": [
+        {
+          "start": 0.0,
+          "end": 0.26,
+          "word": " Coba",
+          "probability": 0.6601177603006363
+        },
+        {
+          "start": 0.26,
+          "end": 0.56,
+          "word": " baca",
+          "probability": 0.17430628091096878
+        },
+        {
+          "start": 0.56,
+          "end": 0.7,
+          "word": " dulu.",
+          "probability": 0.8306944370269775
+        }
+      ]
+    }
+  ],
+  "review_required": false,
+  "activity_start": 0.0664375,
+  "activity_end": 1.225
+}

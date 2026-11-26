@@ -1,0 +1,37 @@
+Kota Tempat Bermain
+
+AKSI:
+Pegawai mencoba rute cepat, pedagang memindah barang, pengemudi mempelajari pengaturan kendaraan. Petugas membuat jembatan kontinu; Rexlox membuat celah karena merasa lebih seru. Pemain kecil ragu melompat. Seorang warga gagal, muncul lagi di titik aman, penghitung berubah 100 ke 99. Ini bukan kematian; mekaniknya adalah kesempatan kembali.
+
+KAMERA:
+Montase aksi dengan awal-akibat-reaksi yang bisa dibaca. Tiap warga memiliki tujuan sendiri. Angka 100 ke 99 disinkronkan dengan satu respawn, tidak berkurang acak.
+
+S05_PEGAWAI_001 | PEGAWAI
+[excited] Biasanya dua puluh menit!
+
+S05_REXLOX_001 | REXLOX
+[pleased] Sekarang dua puluh detik!
+
+S05_PENGEMUDI_BUS_001 | PENGEMUDI BUS
+[curious] Kalau bensinnya habis?
+
+S05_REXLOX_002 | REXLOX
+[casual] Lihat pengaturannya.
+
+S05_PETUGAS_JALAN_001 | PETUGAS JALAN
+[questioning] Kenapa nggak disambung saja?
+
+S05_REXLOX_003 | REXLOX
+[playful] Kalau terlalu gampang, nggak seru!
+
+S05_PEMAIN_KECIL_001 | PEMAIN KECIL
+[cautious] Ini jauh.
+
+S05_REXLOX_004 | REXLOX
+[confident] Begini!
+
+S05_WARGA_PELONCAT_001 | WARGA PELONCAT
+[surprised] Lho! Balik lagi!
+
+S05_REXLOX_005 | REXLOX
+[encouraging] Tuh! Nggak usah takut mencoba!

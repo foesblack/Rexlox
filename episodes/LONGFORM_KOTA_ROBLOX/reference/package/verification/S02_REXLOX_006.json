@@ -1,0 +1,61 @@
+{
+  "dialogue_id": "S02_REXLOX_006",
+  "speaker": "REXLOX",
+  "voice": "Rehan - Warm, Youthful and Soothing",
+  "duration_seconds": 3.3175625,
+  "duration_method": "decoded_pcm_samples_16000hz",
+  "decoded_duration_seconds": 3.3175625,
+  "peak": 0.9247671961784363,
+  "source_unchanged": true,
+  "expected_text": "Dekatkan dulu ke pagarnya. Baru lompat.",
+  "transcript": "Dekatkan dulu ke pagarnya. Baru lompat.",
+  "text_similarity": 1.0,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 3.04,
+      "text": " Dekatkan dulu ke pagarnya. Baru lompat.",
+      "words": [
+        {
+          "start": 0.0,
+          "end": 0.58,
+          "word": " Dekatkan",
+          "probability": 0.5417411923408508
+        },
+        {
+          "start": 0.58,
+          "end": 0.88,
+          "word": " dulu",
+          "probability": 0.9365724921226501
+        },
+        {
+          "start": 0.88,
+          "end": 1.06,
+          "word": " ke",
+          "probability": 0.9483911395072937
+        },
+        {
+          "start": 1.06,
+          "end": 1.58,
+          "word": " pagarnya.",
+          "probability": 0.7301928997039795
+        },
+        {
+          "start": 2.1,
+          "end": 2.52,
+          "word": " Baru",
+          "probability": 0.8132584989070892
+        },
+        {
+          "start": 2.52,
+          "end": 3.04,
+          "word": " lompat.",
+          "probability": 0.7811605532964071
+        }
+      ]
+    }
+  ],
+  "review_required": false,
+  "activity_start": 0.067625,
+  "activity_end": 3.103375
+}

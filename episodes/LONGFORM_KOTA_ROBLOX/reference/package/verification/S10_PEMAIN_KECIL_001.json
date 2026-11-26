@@ -1,0 +1,86 @@
+{
+  "dialogue_id": "S10_PEMAIN_KECIL_001",
+  "speaker": "PEMAIN KECIL",
+  "voice": "Zorin",
+  "duration_seconds": 4.3624375,
+  "duration_method": "decoded_pcm_samples_16000hz",
+  "decoded_duration_seconds": 4.3624375,
+  "peak": 0.6344740986824036,
+  "source_unchanged": true,
+  "expected_text": "Yang ini bukan tangga biasa. Baloknya naik bergantian.",
+  "transcript": "Yang ini bukan tangga biasa. Baloknya naik bergantian. ...",
+  "text_similarity": 1.0,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 3.94,
+      "text": " Yang ini bukan tangga biasa. Baloknya naik bergantian.",
+      "words": [
+        {
+          "start": 0.0,
+          "end": 0.34,
+          "word": " Yang",
+          "probability": 0.2821090519428253
+        },
+        {
+          "start": 0.34,
+          "end": 0.8,
+          "word": " ini",
+          "probability": 0.996713399887085
+        },
+        {
+          "start": 0.8,
+          "end": 1.06,
+          "word": " bukan",
+          "probability": 0.9069983959197998
+        },
+        {
+          "start": 1.06,
+          "end": 1.38,
+          "word": " tangga",
+          "probability": 0.4018438551952386
+        },
+        {
+          "start": 1.38,
+          "end": 1.88,
+          "word": " biasa.",
+          "probability": 0.9831026196479797
+        },
+        {
+          "start": 2.62,
+          "end": 3.1,
+          "word": " Baloknya",
+          "probability": 0.932013471921285
+        },
+        {
+          "start": 3.1,
+          "end": 3.36,
+          "word": " naik",
+          "probability": 0.9046965837478638
+        },
+        {
+          "start": 3.36,
+          "end": 3.94,
+          "word": " bergantian.",
+          "probability": 0.9383063316345215
+        }
+      ]
+    },
+    {
+      "start": 3.94,
+      "end": 4.34,
+      "text": " ...",
+      "words": [
+        {
+          "start": 3.94,
+          "end": 4.34,
+          "word": " ...",
+          "probability": 0.03981133922934532
+        }
+      ]
+    }
+  ],
+  "review_required": false,
+  "activity_start": 0.1934375,
+  "activity_end": 4.1148125
+}

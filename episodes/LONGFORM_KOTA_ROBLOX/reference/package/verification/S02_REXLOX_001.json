@@ -1,0 +1,31 @@
+{
+  "dialogue_id": "S02_REXLOX_001",
+  "speaker": "REXLOX",
+  "voice": "Rehan - Warm, Youthful and Soothing",
+  "duration_seconds": 0.8359375,
+  "duration_method": "decoded_pcm_samples_16000hz",
+  "decoded_duration_seconds": 0.8359375,
+  "peak": 0.6423841714859009,
+  "source_unchanged": true,
+  "expected_text": "Lho?",
+  "transcript": "Lho?",
+  "text_similarity": 1.0,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 0.46,
+      "text": " Lho?",
+      "words": [
+        {
+          "start": 0.0,
+          "end": 0.46,
+          "word": " Lho?",
+          "probability": 0.05127698089927435
+        }
+      ]
+    }
+  ],
+  "review_required": false,
+  "activity_start": 0.13725,
+  "activity_end": 0.6085
+}

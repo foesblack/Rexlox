@@ -1,0 +1,109 @@
+{
+  "dialogue_id": "S10_REXLOX_001",
+  "speaker": "REXLOX",
+  "voice": "Rehan - Warm, Youthful and Soothing",
+  "duration_seconds": 7.2359375,
+  "duration_method": "decoded_pcm_samples_16000hz",
+  "decoded_duration_seconds": 7.2359375,
+  "peak": 0.6008556485176086,
+  "source_unchanged": true,
+  "expected_text": "Tiga sakelar ini membuka pintu pusat. Setelah menyala, seseorang harus masuk dan menekan pemulihan.",
+  "transcript": "Tiga sakelar ini membuka pintu pusat. Setelah menyala, seseorang harus masuk dan menekan pemulihan.",
+  "text_similarity": 1.0,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 6.92,
+      "text": " Tiga sakelar ini membuka pintu pusat. Setelah menyala, seseorang harus masuk dan menekan pemulihan.",
+      "words": [
+        {
+          "start": 0.0,
+          "end": 0.34,
+          "word": " Tiga",
+          "probability": 0.6514268070459366
+        },
+        {
+          "start": 0.34,
+          "end": 0.76,
+          "word": " sakelar",
+          "probability": 0.43473381910007447
+        },
+        {
+          "start": 0.76,
+          "end": 1.14,
+          "word": " ini",
+          "probability": 0.9800423979759216
+        },
+        {
+          "start": 1.14,
+          "end": 1.68,
+          "word": " membuka",
+          "probability": 0.6942211240530014
+        },
+        {
+          "start": 1.68,
+          "end": 2.06,
+          "word": " pintu",
+          "probability": 0.8950084745883942
+        },
+        {
+          "start": 2.06,
+          "end": 2.54,
+          "word": " pusat.",
+          "probability": 0.9601075351238251
+        },
+        {
+          "start": 2.88,
+          "end": 3.32,
+          "word": " Setelah",
+          "probability": 0.9572748939196268
+        },
+        {
+          "start": 3.32,
+          "end": 3.76,
+          "word": " menyala,",
+          "probability": 0.264711432158947
+        },
+        {
+          "start": 4.26,
+          "end": 4.64,
+          "word": " seseorang",
+          "probability": 0.7204778492450714
+        },
+        {
+          "start": 4.64,
+          "end": 5.0,
+          "word": " harus",
+          "probability": 0.9559521079063416
+        },
+        {
+          "start": 5.0,
+          "end": 5.44,
+          "word": " masuk",
+          "probability": 0.9660454392433167
+        },
+        {
+          "start": 5.44,
+          "end": 5.78,
+          "word": " dan",
+          "probability": 0.9714351892471313
+        },
+        {
+          "start": 5.78,
+          "end": 6.32,
+          "word": " menekan",
+          "probability": 0.8371510704358419
+        },
+        {
+          "start": 6.32,
+          "end": 6.92,
+          "word": " pemulihan.",
+          "probability": 0.7019922733306885
+        }
+      ]
+    }
+  ],
+  "review_required": false,
+  "activity_start": 0.114,
+  "activity_end": 7.0216875
+}

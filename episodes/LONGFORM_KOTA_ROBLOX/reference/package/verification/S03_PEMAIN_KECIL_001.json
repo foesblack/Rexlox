@@ -1,0 +1,55 @@
+{
+  "dialogue_id": "S03_PEMAIN_KECIL_001",
+  "speaker": "PEMAIN KECIL",
+  "voice": "Zorin",
+  "duration_seconds": 2.769,
+  "duration_method": "decoded_pcm_samples_16000hz",
+  "decoded_duration_seconds": 2.769,
+  "peak": 0.567030668258667,
+  "source_unchanged": true,
+  "expected_text": "Kak, tahu cara mengembalikan kotanya?",
+  "transcript": "Kak, tahu cara mengembalikan kotanya?",
+  "text_similarity": 1.0,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 2.24,
+      "text": " Kak, tahu cara mengembalikan kotanya?",
+      "words": [
+        {
+          "start": 0.0,
+          "end": 0.24,
+          "word": " Kak,",
+          "probability": 0.07966658473014832
+        },
+        {
+          "start": 0.56,
+          "end": 0.98,
+          "word": " tahu",
+          "probability": 0.037102240006788634
+        },
+        {
+          "start": 0.98,
+          "end": 1.18,
+          "word": " cara",
+          "probability": 0.9324929714202881
+        },
+        {
+          "start": 1.18,
+          "end": 1.76,
+          "word": " mengembalikan",
+          "probability": 0.7176714271306992
+        },
+        {
+          "start": 1.76,
+          "end": 2.24,
+          "word": " kotanya?",
+          "probability": 0.8436274826526642
+        }
+      ]
+    }
+  ],
+  "review_required": false,
+  "activity_start": 0.1589375,
+  "activity_end": 2.401
+}

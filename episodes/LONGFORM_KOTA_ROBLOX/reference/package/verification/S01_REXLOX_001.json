@@ -1,0 +1,55 @@
+{
+  "dialogue_id": "S01_REXLOX_001",
+  "speaker": "REXLOX",
+  "voice": "Rehan - Warm, Youthful and Soothing",
+  "duration_seconds": 3.4743125,
+  "duration_method": "decoded_pcm_samples_16000hz",
+  "decoded_duration_seconds": 3.4743125,
+  "peak": 0.8728631734848022,
+  "source_unchanged": true,
+  "expected_text": "Tenang! Kalau jatuh, tinggal respawn!",
+  "transcript": "Penang! Kalau jatuh, tinggal respawn!",
+  "text_similarity": 0.9705882352941176,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 3.1,
+      "text": " Penang! Kalau jatuh, tinggal respawn!",
+      "words": [
+        {
+          "start": 0.0,
+          "end": 0.68,
+          "word": " Penang!",
+          "probability": 0.805376410484314
+        },
+        {
+          "start": 0.94,
+          "end": 1.3,
+          "word": " Kalau",
+          "probability": 0.580930769443512
+        },
+        {
+          "start": 1.3,
+          "end": 1.94,
+          "word": " jatuh,",
+          "probability": 0.7828017274538676
+        },
+        {
+          "start": 2.16,
+          "end": 2.44,
+          "word": " tinggal",
+          "probability": 0.3463965093966787
+        },
+        {
+          "start": 2.44,
+          "end": 3.1,
+          "word": " respawn!",
+          "probability": 0.6480445563793182
+        }
+      ]
+    }
+  ],
+  "review_required": false,
+  "activity_start": 0.0656875,
+  "activity_end": 3.1608125
+}

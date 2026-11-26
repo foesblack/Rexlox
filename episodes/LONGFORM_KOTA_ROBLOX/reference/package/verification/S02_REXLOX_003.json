@@ -1,0 +1,49 @@
+{
+  "dialogue_id": "S02_REXLOX_003",
+  "speaker": "REXLOX",
+  "voice": "Rehan - Warm, Youthful and Soothing",
+  "duration_seconds": 2.2726875,
+  "duration_method": "decoded_pcm_samples_16000hz",
+  "decoded_duration_seconds": 2.2726875,
+  "peak": 0.7981455326080322,
+  "source_unchanged": true,
+  "expected_text": "Ini baru bangun tidur!",
+  "transcript": "Ini baru bangun tidur!",
+  "text_similarity": 1.0,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 1.84,
+      "text": " Ini baru bangun tidur!",
+      "words": [
+        {
+          "start": 0.0,
+          "end": 0.38,
+          "word": " Ini",
+          "probability": 0.7556095123291016
+        },
+        {
+          "start": 0.38,
+          "end": 0.68,
+          "word": " baru",
+          "probability": 0.9729230999946594
+        },
+        {
+          "start": 0.68,
+          "end": 1.1,
+          "word": " bangun",
+          "probability": 0.5816620662808418
+        },
+        {
+          "start": 1.1,
+          "end": 1.84,
+          "word": " tidur!",
+          "probability": 0.47188930610263924
+        }
+      ]
+    }
+  ],
+  "review_required": false,
+  "activity_start": 0.0484375,
+  "activity_end": 2.0133125
+}

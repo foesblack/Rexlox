@@ -1,0 +1,31 @@
+{
+  "dialogue_id": "S11_PEMAIN_KECIL_003",
+  "speaker": "PEMAIN KECIL",
+  "voice": "Zorin",
+  "duration_seconds": 0.9926875,
+  "duration_method": "decoded_pcm_samples_16000hz",
+  "decoded_duration_seconds": 0.9926875,
+  "peak": 0.6814748644828796,
+  "source_unchanged": true,
+  "expected_text": "Tiga!",
+  "transcript": "Tiga!",
+  "text_similarity": 1.0,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 0.42,
+      "text": " Tiga!",
+      "words": [
+        {
+          "start": 0.0,
+          "end": 0.42,
+          "word": " Tiga!",
+          "probability": 0.42703000782057643
+        }
+      ]
+    }
+  ],
+  "review_required": false,
+  "activity_start": 0.0661875,
+  "activity_end": 0.7398125
+}

@@ -1,0 +1,37 @@
+{
+  "dialogue_id": "S02_WARGA_PAGAR_001",
+  "speaker": "WARGA PAGAR",
+  "voice": "Dany Saputra",
+  "duration_seconds": 1.567375,
+  "duration_method": "decoded_pcm_samples_16000hz",
+  "decoded_duration_seconds": 1.567375,
+  "peak": 0.6131497025489807,
+  "source_unchanged": true,
+  "expected_text": "Bisa begitu?",
+  "transcript": "Bisa begitu?",
+  "text_similarity": 1.0,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 0.74,
+      "text": " Bisa begitu?",
+      "words": [
+        {
+          "start": 0.0,
+          "end": 0.42,
+          "word": " Bisa",
+          "probability": 0.6904890835285187
+        },
+        {
+          "start": 0.42,
+          "end": 0.74,
+          "word": " begitu?",
+          "probability": 0.04437875747680664
+        }
+      ]
+    }
+  ],
+  "review_required": false,
+  "activity_start": 0.0939375,
+  "activity_end": 1.2209375
+}

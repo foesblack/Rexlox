@@ -1,0 +1,20 @@
+{
+  "episode": "SELURUH_KOTAKU_BERUBAH_JADI_ROBLOX",
+  "scene_count": 15,
+  "dialogue_count": 121,
+  "mp3_count": 121,
+  "local_srt_count": 121,
+  "global_srt_cues": 172,
+  "unique_dialogue_ids": 121,
+  "all_sources_unchanged": true,
+  "unresolved_audio_reviews": 0,
+  "duration_frames": 18543,
+  "duration_seconds": 618.1,
+  "speech_audio_seconds_sum": 332.72274999999985,
+  "authored_gaps_seconds": 285.3772500000002,
+  "generation_requests": 117,
+  "reused_placements": 4,
+  "regenerations": 0,
+  "video_rendered": false,
+  "validation_scope": "Local file integrity, exact source speech preservation, audio decoding, independent ASR alignment, subtitle/timeline consistency. No animation preview/render or human listening claim."
+}

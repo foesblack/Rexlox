@@ -1,0 +1,25 @@
+Jatah Siapa
+
+AKSI:
+Di dalam game Roblox sungguhan, teman mengajak Rexlox mencoba obby baru dan berkata bisa respawn. Rexlox berhenti untuk membaca pengaturan: jatah sendiri atau satu server? Temannya ikut mundur dari tepi, menyarankan membaca dulu. Keduanya menunduk membaca. Ending berhenti pada aksi komedi itu, tanpa ceramah tambahan, keluarga, DAY, atau CTA baru.
+
+KAMERA:
+Medium two-shot memperlihatkan tepi platform dan panel aturan. Teman awalnya melangkah cepat, berhenti setelah pertanyaan. Akhiri reaction beat pendek; jangan menambah narasi moral.
+
+S15_TEMAN_001 | TEMAN
+[excited] Ayo! Aku nemu obby baru.
+
+S15_TEMAN_002 | TEMAN
+[casual] Langsung saja. Kalau jatuh, tinggal respawn.
+
+S15_TEMAN_003 | TEMAN
+[confused] Kok belum jalan?
+
+S15_REXLOX_001 | REXLOX
+[serious] Sebentar. Respawn-nya jatah sendiri…
+
+S15_REXLOX_002 | REXLOX
+[questioning] …atau satu server?
+
+S15_TEMAN_004 | TEMAN
+[serious] Coba baca dulu.

@@ -1,0 +1,49 @@
+{
+  "dialogue_id": "S12_PEMAIN_KECIL_003",
+  "speaker": "PEMAIN KECIL",
+  "voice": "Zorin",
+  "duration_seconds": 2.92575,
+  "duration_method": "decoded_pcm_samples_16000hz",
+  "decoded_duration_seconds": 2.92575,
+  "peak": 0.2953348755836487,
+  "source_unchanged": true,
+  "expected_text": "Dua naik… satu turun…",
+  "transcript": "Dua naik… satu turun…",
+  "text_similarity": 1.0,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 2.9,
+      "text": " Dua naik… satu turun…",
+      "words": [
+        {
+          "start": 0.0,
+          "end": 0.44,
+          "word": " Dua",
+          "probability": 0.46907657012343407
+        },
+        {
+          "start": 0.44,
+          "end": 1.56,
+          "word": " naik…",
+          "probability": 0.47361694647891756
+        },
+        {
+          "start": 1.56,
+          "end": 1.94,
+          "word": " satu",
+          "probability": 0.3105115294456482
+        },
+        {
+          "start": 1.94,
+          "end": 2.9,
+          "word": " turun…",
+          "probability": 0.04831322797235771
+        }
+      ]
+    }
+  ],
+  "review_required": false,
+  "activity_start": 0.1255625,
+  "activity_end": 2.5026875
+}

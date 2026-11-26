@@ -1,0 +1,55 @@
+{
+  "dialogue_id": "S03_REXLOX_003",
+  "speaker": "REXLOX",
+  "voice": "Rehan - Warm, Youthful and Soothing",
+  "duration_seconds": 2.92575,
+  "duration_method": "decoded_pcm_samples_16000hz",
+  "decoded_duration_seconds": 2.92575,
+  "peak": 0.8945733904838562,
+  "source_unchanged": true,
+  "expected_text": "Pak, sekarang bisa pakai balok.",
+  "transcript": "Pak, sekarang bisa pakai balok.",
+  "text_similarity": 1.0,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 2.6,
+      "text": " Pak, sekarang bisa pakai balok.",
+      "words": [
+        {
+          "start": 0.0,
+          "end": 0.26,
+          "word": " Pak,",
+          "probability": 0.1953423023223877
+        },
+        {
+          "start": 0.62,
+          "end": 1.24,
+          "word": " sekarang",
+          "probability": 0.9740095138549805
+        },
+        {
+          "start": 1.24,
+          "end": 1.74,
+          "word": " bisa",
+          "probability": 0.9156569242477417
+        },
+        {
+          "start": 1.74,
+          "end": 2.0,
+          "word": " pakai",
+          "probability": 0.7938430905342102
+        },
+        {
+          "start": 2.0,
+          "end": 2.6,
+          "word": " balok.",
+          "probability": 0.8367950022220612
+        }
+      ]
+    }
+  ],
+  "review_required": false,
+  "activity_start": 0.13725,
+  "activity_end": 2.6864375
+}

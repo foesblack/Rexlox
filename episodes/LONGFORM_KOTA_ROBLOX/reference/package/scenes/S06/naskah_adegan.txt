@@ -1,0 +1,28 @@
+Angka Berkurang
+
+AKSI:
+Warga meniru lompatan Rexlox, saling menghalangi di titik sempit dan beberapa kembali ke spawn. Penghitung turun sesuai kegagalan. Pemain kecil melihat hubungan tersebut, Rexlox mengira skor. Penjaga memanggil Rexlox, petugas menghentikan warga agar tidak latihan lagi. Warga yang tertahan berdiri menunggu di area aman.
+
+KAMERA:
+Kamera melebar untuk hubungan kerumunan dan angka menara, lalu potong ke pemain kecil yang mengamati. Jangan menggandakan animasi jatuh secara serempak.
+
+S06_REXLOX_001 | REXLOX
+[excited] Jangan berhenti di tengah. Lari, lompat, lanjut!
+
+S06_PEMAIN_KECIL_001 | PEMAIN KECIL
+[worried] Kak, angka di menara berkurang setiap ada yang balik.
+
+S06_REXLOX_002 | REXLOX
+[dismissive] Mungkin skor kota.
+
+S06_PEMAIN_KECIL_002 | PEMAIN KECIL
+[questioning] Skornya kok makin kecil?
+
+S06_PENJAGA_001 | PENJAGA
+[urgent] Rexlox. Kembali ke pusat pengaturan. Sekarang.
+
+S06_REXLOX_003 | REXLOX
+[reassuring] Latihan dulu. Aku sebentar.
+
+S06_PETUGAS_JALAN_001 | PETUGAS JALAN
+[firm] Jangan. Kita tunggu penjelasannya.

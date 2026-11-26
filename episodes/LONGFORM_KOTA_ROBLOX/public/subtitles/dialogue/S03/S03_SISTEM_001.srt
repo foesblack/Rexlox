@@ -1,0 +1,7 @@
+1
+00:00:00,000 --> 00:00:01,680
+Transformasi kota selesai.
+
+2
+00:00:02,040 --> 00:00:03,840
+Pengaturan tersedia di pusat kota.

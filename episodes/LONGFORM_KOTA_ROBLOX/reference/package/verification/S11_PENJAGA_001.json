@@ -1,0 +1,85 @@
+{
+  "dialogue_id": "S11_PENJAGA_001",
+  "speaker": "PENJAGA",
+  "voice": "Akbar",
+  "duration_seconds": 4.5975625,
+  "duration_method": "decoded_pcm_samples_16000hz",
+  "decoded_duration_seconds": 4.5975625,
+  "peak": 0.8297839760780334,
+  "source_unchanged": true,
+  "expected_text": "Pintu terbuka. Semua tetap di posisi. Rexlox, jalurmu sudah siap.",
+  "transcript": "Pintu terbuka. Semua tetap di posisi. Rexlox, jalurmu sudah siap.",
+  "text_similarity": 1.0,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 4.4,
+      "text": " Pintu terbuka. Semua tetap di posisi. Rexlox, jalurmu sudah siap.",
+      "words": [
+        {
+          "start": 0.0,
+          "end": 0.38,
+          "word": " Pintu",
+          "probability": 0.7519677380720774
+        },
+        {
+          "start": 0.38,
+          "end": 0.78,
+          "word": " terbuka.",
+          "probability": 0.4976688177621327
+        },
+        {
+          "start": 1.16,
+          "end": 1.58,
+          "word": " Semua",
+          "probability": 0.90666863322258
+        },
+        {
+          "start": 1.58,
+          "end": 1.8,
+          "word": " tetap",
+          "probability": 0.34036342285730825
+        },
+        {
+          "start": 1.8,
+          "end": 1.9,
+          "word": " di",
+          "probability": 0.8462448716163635
+        },
+        {
+          "start": 1.9,
+          "end": 2.32,
+          "word": " posisi.",
+          "probability": 0.9339017271995544
+        },
+        {
+          "start": 2.68,
+          "end": 3.2,
+          "word": " Rexlox,",
+          "probability": 0.5542452894151211
+        },
+        {
+          "start": 3.4,
+          "end": 3.84,
+          "word": " jalurmu",
+          "probability": 0.4712997235668202
+        },
+        {
+          "start": 3.84,
+          "end": 4.06,
+          "word": " sudah",
+          "probability": 0.9637484550476074
+        },
+        {
+          "start": 4.06,
+          "end": 4.4,
+          "word": " siap.",
+          "probability": 0.9740369617938995
+        }
+      ]
+    }
+  ],
+  "review_required": false,
+  "activity_start": 0.078625,
+  "activity_end": 4.4700625
+}

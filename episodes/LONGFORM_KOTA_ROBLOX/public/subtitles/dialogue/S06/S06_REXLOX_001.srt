@@ -1,0 +1,7 @@
+1
+00:00:00,000 --> 00:00:01,540
+Jangan berhenti di tengah.
+
+2
+00:00:01,680 --> 00:00:03,800
+Lari, lompat, lanjut!

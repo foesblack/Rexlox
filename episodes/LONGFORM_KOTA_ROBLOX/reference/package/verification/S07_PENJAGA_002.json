@@ -1,0 +1,109 @@
+{
+  "dialogue_id": "S07_PENJAGA_002",
+  "speaker": "PENJAGA",
+  "voice": "Akbar",
+  "duration_seconds": 5.48575,
+  "duration_method": "decoded_pcm_samples_16000hz",
+  "decoded_duration_seconds": 5.48575,
+  "peak": 0.8516489267349243,
+  "source_unchanged": true,
+  "expected_text": "Yang jatuh akan tertahan di ruang tunggu. Mereka baru bisa kembali setelah kota dipulihkan.",
+  "transcript": "Yang jatuh akan ertahan di ruang tunggu. Mereka baru bisa kembali setelah kota dipulihkan.",
+  "text_similarity": 0.9943502824858758,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 5.06,
+      "text": " Yang jatuh akan ertahan di ruang tunggu. Mereka baru bisa kembali setelah kota dipulihkan.",
+      "words": [
+        {
+          "start": 0.0,
+          "end": 0.22,
+          "word": " Yang",
+          "probability": 0.4313409626483917
+        },
+        {
+          "start": 0.22,
+          "end": 0.72,
+          "word": " jatuh",
+          "probability": 0.8826677799224854
+        },
+        {
+          "start": 0.72,
+          "end": 0.96,
+          "word": " akan",
+          "probability": 0.8739029765129089
+        },
+        {
+          "start": 0.96,
+          "end": 1.44,
+          "word": " ertahan",
+          "probability": 0.5677236822345245
+        },
+        {
+          "start": 1.44,
+          "end": 1.62,
+          "word": " di",
+          "probability": 0.8926094770431519
+        },
+        {
+          "start": 1.62,
+          "end": 1.84,
+          "word": " ruang",
+          "probability": 0.9308182597160339
+        },
+        {
+          "start": 1.84,
+          "end": 2.18,
+          "word": " tunggu.",
+          "probability": 0.509447161684875
+        },
+        {
+          "start": 2.62,
+          "end": 2.84,
+          "word": " Mereka",
+          "probability": 0.8768967191378275
+        },
+        {
+          "start": 2.84,
+          "end": 3.04,
+          "word": " baru",
+          "probability": 0.9883993864059448
+        },
+        {
+          "start": 3.04,
+          "end": 3.24,
+          "word": " bisa",
+          "probability": 0.9897885918617249
+        },
+        {
+          "start": 3.24,
+          "end": 3.68,
+          "word": " kembali",
+          "probability": 0.9354468981424967
+        },
+        {
+          "start": 3.68,
+          "end": 4.22,
+          "word": " setelah",
+          "probability": 0.9304274320602417
+        },
+        {
+          "start": 4.22,
+          "end": 4.48,
+          "word": " kota",
+          "probability": 0.7977864146232605
+        },
+        {
+          "start": 4.48,
+          "end": 5.06,
+          "word": " dipulihkan.",
+          "probability": 0.9128643870353699
+        }
+      ]
+    }
+  ],
+  "review_required": false,
+  "activity_start": 0.0250625,
+  "activity_end": 5.1908125
+}

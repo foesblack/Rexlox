@@ -1,0 +1,115 @@
+{
+  "dialogue_id": "S04_REXLOX_003",
+  "speaker": "REXLOX",
+  "voice": "Rehan - Warm, Youthful and Soothing",
+  "duration_seconds": 7.967375,
+  "duration_method": "decoded_pcm_samples_16000hz",
+  "decoded_duration_seconds": 7.967375,
+  "peak": 0.8664734363555908,
+  "source_unchanged": true,
+  "expected_text": "Justru lebih gampang! Jalan bisa dibangun sendiri. Barang bisa masuk tas. Kalau salah, tinggal ulang.",
+  "transcript": "Justru lebih gampang! Jalan bisa dibangun sendiri. Barang bisa masuk tas. Kalau salah, tinggal ulang.",
+  "text_similarity": 1.0,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 7.6,
+      "text": " Justru lebih gampang! Jalan bisa dibangun sendiri. Barang bisa masuk tas. Kalau salah, tinggal ulang.",
+      "words": [
+        {
+          "start": 0.0,
+          "end": 0.5,
+          "word": " Justru",
+          "probability": 0.6529435515403748
+        },
+        {
+          "start": 0.5,
+          "end": 0.74,
+          "word": " lebih",
+          "probability": 0.95860755443573
+        },
+        {
+          "start": 0.74,
+          "end": 1.56,
+          "word": " gampang!",
+          "probability": 0.8697359164555868
+        },
+        {
+          "start": 1.84,
+          "end": 2.5,
+          "word": " Jalan",
+          "probability": 0.9539104700088501
+        },
+        {
+          "start": 2.5,
+          "end": 2.82,
+          "word": " bisa",
+          "probability": 0.9768449068069458
+        },
+        {
+          "start": 2.82,
+          "end": 3.18,
+          "word": " dibangun",
+          "probability": 0.5340272486209869
+        },
+        {
+          "start": 3.18,
+          "end": 3.64,
+          "word": " sendiri.",
+          "probability": 0.9602731466293335
+        },
+        {
+          "start": 4.26,
+          "end": 4.74,
+          "word": " Barang",
+          "probability": 0.9149255454540253
+        },
+        {
+          "start": 4.74,
+          "end": 4.98,
+          "word": " bisa",
+          "probability": 0.9847654104232788
+        },
+        {
+          "start": 4.98,
+          "end": 5.24,
+          "word": " masuk",
+          "probability": 0.9583428502082825
+        },
+        {
+          "start": 5.24,
+          "end": 5.72,
+          "word": " tas.",
+          "probability": 0.2935475343377523
+        },
+        {
+          "start": 6.06,
+          "end": 6.22,
+          "word": " Kalau",
+          "probability": 0.3983032703399658
+        },
+        {
+          "start": 6.22,
+          "end": 6.62,
+          "word": " salah,",
+          "probability": 0.9676757454872131
+        },
+        {
+          "start": 6.94,
+          "end": 7.16,
+          "word": " tinggal",
+          "probability": 0.5802386834063024
+        },
+        {
+          "start": 7.16,
+          "end": 7.6,
+          "word": " ulang.",
+          "probability": 0.790897786617279
+        }
+      ]
+    }
+  ],
+  "review_required": false,
+  "activity_start": 0.044,
+  "activity_end": 7.731375
+}

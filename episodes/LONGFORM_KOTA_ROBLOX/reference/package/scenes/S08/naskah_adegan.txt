@@ -1,0 +1,40 @@
+Jangan Lompat
+
+AKSI:
+Penjaga mengumumkan larangan menggunakan respawn. Penghitung berhenti di 2. Penumpang bergeser ke belakang bus. Rexlox melompat ke gedung; bersamaan seorang warga jauh gagal dan menggunakan satu kesempatan: 2 ke 1. Putar ulang empat dialog pembuka dengan MP3 identik, lalu lanjutkan: Rexlox menggantung di balkon, petugas dan pemain kecil membangun penyangga dari bawah. Rexlox menunggu, dibantu naik, lalu ikut mengevakuasi penumpang lewat belakang bus melalui jembatan berpagar. Setelah SEMUA penumpang aman, bus kosong jatuh. Penghitung tetap 1.
+
+KAMERA:
+Pertahankan geografi: bus, balkon, jalur bantuan, tempat aman. Cross-cut satu kegagalan jauh dan peringatan global; jangan membuat penonton mengira Rexlox sudah jatuh/respawn. Evakuasi merupakan aksi tanpa dialog yang bermakna, 20–30 detik bila perlu.
+
+S08_PENJAGA_001 | PENJAGA
+[announcing] Seluruh penduduk, hentikan percobaan berbahaya. Jangan gunakan respawn. Tetap di tempat aman.
+
+S08_PENGEMUDI_BUS_001 | PENGEMUDI BUS
+[worried] Semua penumpang sudah di belakang. Tapi busnya terus bergeser.
+
+S08_REXLOX_001 | REXLOX
+[confident] Aku lompat ke gedung. Dari sana aku bikin jalan.
+
+S08_PENGEMUDI_BUS_002 | PENGEMUDI BUS
+[worried] Jangan lompat! Tunggu bantuan!
+
+S08_REXLOX_002 | REXLOX
+[confident] Tenang! Kalau jatuh, tinggal respawn!
+
+S08_SISTEM_001 | SISTEM
+[announcing] Respawn kota tersisa: satu.
+
+S08_REXLOX_003 | REXLOX
+[scared] Satu… buat siapa?
+
+S08_PETUGAS_JALAN_001 | PETUGAS JALAN
+[shouting] Jangan bergerak! Pegang terus!
+
+S08_PEMAIN_KECIL_001 | PEMAIN KECIL
+[urgent] Kak! Jangan naik dulu. Tunggu baloknya!
+
+S08_REXLOX_004 | REXLOX
+[softly] Makasih.
+
+S08_PETUGAS_JALAN_002 | PETUGAS JALAN
+[focused] Bantu kami. Busnya masih di sana.

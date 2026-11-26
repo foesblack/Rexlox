@@ -1,0 +1,24 @@
+{
+  "runtime_is_hard_limit": false,
+  "mp3_durations_are_measured": true,
+  "local_srt_is_audio_relative": true,
+  "global_offsets_are_authored": true,
+  "if_retiming_update": [
+    "timing.json",
+    "dialogue_manifest.json global fields",
+    "dialogue_timestamps.csv",
+    "dialogue_global.srt",
+    "narasi.srt",
+    "scene subtitle files",
+    "shot list",
+    "SFX timing",
+    "composition duration",
+    "reference audio mix"
+  ],
+  "do_not_change": [
+    "final original MP3",
+    "local subtitle timing within each MP3",
+    "dialogue text and order"
+  ],
+  "no_padding_to_reach_runtime": true
+}

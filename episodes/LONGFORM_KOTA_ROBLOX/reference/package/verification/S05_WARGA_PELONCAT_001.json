@@ -1,0 +1,56 @@
+{
+  "dialogue_id": "S05_WARGA_PELONCAT_001",
+  "speaker": "WARGA PELONCAT",
+  "voice": "Dany Saputra",
+  "duration_seconds": 1.8024375,
+  "duration_method": "decoded_pcm_samples_16000hz",
+  "decoded_duration_seconds": 1.8024375,
+  "peak": 0.8619346618652344,
+  "source_unchanged": true,
+  "expected_text": "Lho! Balik lagi!",
+  "transcript": "Lho! Balik lagi! ...",
+  "text_similarity": 1.0,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 1.28,
+      "text": " Lho! Balik lagi!",
+      "words": [
+        {
+          "start": 0.0,
+          "end": 0.36,
+          "word": " Lho!",
+          "probability": 0.021493585780262947
+        },
+        {
+          "start": 0.58,
+          "end": 0.92,
+          "word": " Balik",
+          "probability": 0.7375266849994659
+        },
+        {
+          "start": 0.92,
+          "end": 1.28,
+          "word": " lagi!",
+          "probability": 0.9894267320632935
+        }
+      ]
+    },
+    {
+      "start": 1.28,
+      "end": 1.78,
+      "text": " ...",
+      "words": [
+        {
+          "start": 1.28,
+          "end": 1.78,
+          "word": " ...",
+          "probability": 0.036963753402233124
+        }
+      ]
+    }
+  ],
+  "review_required": false,
+  "activity_start": 0.069375,
+  "activity_end": 1.469
+}

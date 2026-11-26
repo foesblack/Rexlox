@@ -1,0 +1,55 @@
+{
+  "dialogue_id": "S07_PENJAGA_001",
+  "speaker": "PENJAGA",
+  "voice": "Akbar",
+  "duration_seconds": 3.0824375,
+  "duration_method": "decoded_pcm_samples_16000hz",
+  "decoded_duration_seconds": 3.0824375,
+  "peak": 0.8245940208435059,
+  "source_unchanged": true,
+  "expected_text": "Satu persediaan untuk seluruh penduduk.",
+  "transcript": "Satu persediaan untuk seluruh penduduk.",
+  "text_similarity": 1.0,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 2.68,
+      "text": " Satu persediaan untuk seluruh penduduk.",
+      "words": [
+        {
+          "start": 0.0,
+          "end": 0.46,
+          "word": " Satu",
+          "probability": 0.6454852968454361
+        },
+        {
+          "start": 0.46,
+          "end": 1.22,
+          "word": " persediaan",
+          "probability": 0.7923356393973032
+        },
+        {
+          "start": 1.22,
+          "end": 1.46,
+          "word": " untuk",
+          "probability": 0.9824061393737793
+        },
+        {
+          "start": 1.46,
+          "end": 2.14,
+          "word": " seluruh",
+          "probability": 0.991604208946228
+        },
+        {
+          "start": 2.14,
+          "end": 2.68,
+          "word": " penduduk.",
+          "probability": 0.9240927298863729
+        }
+      ]
+    }
+  ],
+  "review_required": false,
+  "activity_start": 0.0716875,
+  "activity_end": 2.767375
+}

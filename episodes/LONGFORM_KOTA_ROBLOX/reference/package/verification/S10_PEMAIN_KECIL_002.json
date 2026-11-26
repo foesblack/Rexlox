@@ -1,0 +1,64 @@
+{
+  "dialogue_id": "S10_PEMAIN_KECIL_002",
+  "speaker": "PEMAIN KECIL",
+  "voice": "Zorin",
+  "duration_seconds": 3.3959375,
+  "duration_method": "decoded_pcm_samples_16000hz",
+  "decoded_duration_seconds": 3.3959375,
+  "peak": 0.5394667387008667,
+  "source_unchanged": true,
+  "expected_text": "Dua naik. Satu turun. Terus ulang.",
+  "transcript": "Dua naik. Satu turun. Terus ulang.",
+  "text_similarity": 1.0,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 3.24,
+      "text": " Dua naik. Satu turun. Terus ulang.",
+      "words": [
+        {
+          "start": 0.0,
+          "end": 0.46,
+          "word": " Dua",
+          "probability": 0.7799420356750488
+        },
+        {
+          "start": 0.46,
+          "end": 1.12,
+          "word": " naik.",
+          "probability": 0.9990862905979156
+        },
+        {
+          "start": 1.34,
+          "end": 1.82,
+          "word": " Satu",
+          "probability": 0.9911118447780609
+        },
+        {
+          "start": 1.82,
+          "end": 2.48,
+          "word": " turun.",
+          "probability": 0.9991498589515686
+        },
+        {
+          "start": 2.68,
+          "end": 2.86,
+          "word": " Terus",
+          "probability": 0.9933722019195557
+        },
+        {
+          "start": 2.86,
+          "end": 3.24,
+          "word": " ulang.",
+          "probability": 0.9956009387969971
+        }
+      ]
+    }
+  ],
+  "review_required": false,
+  "activity_start": 0.0755,
+  "activity_end": 3.20875,
+  "first_pass_transcript": "Dua naik. Satu turun. Terus ulang. Mereka memiliki kelihatan kelihatan kelihatan kelihatan",
+  "first_pass_similarity": 0.5254237288135594,
+  "second_pass_model": "local_faster_whisper_medium_int8"
+}

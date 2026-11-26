@@ -1,0 +1,31 @@
+{
+  "dialogue_id": "S13_PENJAGA_001",
+  "speaker": "PENJAGA",
+  "voice": "Akbar",
+  "duration_seconds": 1.22775,
+  "duration_method": "decoded_pcm_samples_16000hz",
+  "decoded_duration_seconds": 1.22775,
+  "peak": 0.6727256774902344,
+  "source_unchanged": true,
+  "expected_text": "Rexlox?",
+  "transcript": "Rexlox?",
+  "text_similarity": 1.0,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 0.88,
+      "text": " Rexlox?",
+      "words": [
+        {
+          "start": 0.0,
+          "end": 0.88,
+          "word": " Rexlox?",
+          "probability": 0.38888072222471237
+        }
+      ]
+    }
+  ],
+  "review_required": false,
+  "activity_start": 0.11875,
+  "activity_end": 0.949
+}

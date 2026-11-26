@@ -1,0 +1,55 @@
+{
+  "dialogue_id": "S15_REXLOX_001",
+  "speaker": "REXLOX",
+  "voice": "Rehan - Warm, Youthful and Soothing",
+  "duration_seconds": 3.3175625,
+  "duration_method": "decoded_pcm_samples_16000hz",
+  "decoded_duration_seconds": 3.3175625,
+  "peak": 0.8425265550613403,
+  "source_unchanged": true,
+  "expected_text": "Sebentar. Respawn-nya jatah sendiri…",
+  "transcript": "Sebentar, Respawn-nya jatah sendiri…",
+  "text_similarity": 1.0,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 3.2,
+      "text": " Sebentar, Respawn-nya jatah sendiri…",
+      "words": [
+        {
+          "start": 0.0,
+          "end": 0.66,
+          "word": " Sebentar,",
+          "probability": 0.49564342573285103
+        },
+        {
+          "start": 1.24,
+          "end": 1.88,
+          "word": " Respawn",
+          "probability": 0.43721434101462364
+        },
+        {
+          "start": 1.88,
+          "end": 1.94,
+          "word": "-nya",
+          "probability": 0.4869857207231689
+        },
+        {
+          "start": 1.94,
+          "end": 2.28,
+          "word": " jatah",
+          "probability": 0.8234549363454183
+        },
+        {
+          "start": 2.28,
+          "end": 3.2,
+          "word": " sendiri…",
+          "probability": 0.39034832594916224
+        }
+      ]
+    }
+  ],
+  "review_required": false,
+  "activity_start": 0.1370625,
+  "activity_end": 3.013625
+}

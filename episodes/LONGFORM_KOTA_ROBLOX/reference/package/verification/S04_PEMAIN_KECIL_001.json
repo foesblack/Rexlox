@@ -1,0 +1,62 @@
+{
+  "dialogue_id": "S04_PEMAIN_KECIL_001",
+  "speaker": "PEMAIN KECIL",
+  "voice": "Zorin",
+  "duration_seconds": 2.92575,
+  "duration_method": "decoded_pcm_samples_16000hz",
+  "decoded_duration_seconds": 2.92575,
+  "peak": 0.3519304394721985,
+  "source_unchanged": true,
+  "expected_text": "Kak, keterangannya belum dibaca.",
+  "transcript": "Kak, keterangannya belum dibaca. Ya.",
+  "text_similarity": 0.9523809523809523,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 2.28,
+      "text": " Kak, keterangannya belum dibaca.",
+      "words": [
+        {
+          "start": 0.0,
+          "end": 0.34,
+          "word": " Kak,",
+          "probability": 0.007181845139712095
+        },
+        {
+          "start": 0.96,
+          "end": 1.52,
+          "word": " keterangannya",
+          "probability": 0.5803207401186228
+        },
+        {
+          "start": 1.52,
+          "end": 1.72,
+          "word": " belum",
+          "probability": 0.9874358177185059
+        },
+        {
+          "start": 1.72,
+          "end": 2.28,
+          "word": " dibaca.",
+          "probability": 0.761222630739212
+        }
+      ]
+    },
+    {
+      "start": 2.28,
+      "end": 2.42,
+      "text": " Ya.",
+      "words": [
+        {
+          "start": 2.28,
+          "end": 2.42,
+          "word": " Ya.",
+          "probability": 0.057197537273168564
+        }
+      ]
+    }
+  ],
+  "review_required": false,
+  "activity_start": 0.1868125,
+  "activity_end": 2.56575
+}

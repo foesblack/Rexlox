@@ -1,0 +1,55 @@
+{
+  "dialogue_id": "S05_REXLOX_005",
+  "speaker": "REXLOX",
+  "voice": "Rehan - Warm, Youthful and Soothing",
+  "duration_seconds": 2.92575,
+  "duration_method": "decoded_pcm_samples_16000hz",
+  "decoded_duration_seconds": 2.92575,
+  "peak": 0.8738374710083008,
+  "source_unchanged": true,
+  "expected_text": "Tuh! Nggak usah takut mencoba!",
+  "transcript": "Tuh! Nggak usah takut mencoba!",
+  "text_similarity": 1.0,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 2.3,
+      "text": " Tuh! Nggak usah takut mencoba!",
+      "words": [
+        {
+          "start": 0.0,
+          "end": 0.54,
+          "word": " Tuh!",
+          "probability": 0.4701579213142395
+        },
+        {
+          "start": 0.72,
+          "end": 1.08,
+          "word": " Nggak",
+          "probability": 0.3982740677893162
+        },
+        {
+          "start": 1.08,
+          "end": 1.34,
+          "word": " usah",
+          "probability": 0.9616888165473938
+        },
+        {
+          "start": 1.34,
+          "end": 1.8,
+          "word": " takut",
+          "probability": 0.292798310867056
+        },
+        {
+          "start": 1.8,
+          "end": 2.3,
+          "word": " mencoba!",
+          "probability": 0.9211491743723551
+        }
+      ]
+    }
+  ],
+  "review_required": false,
+  "activity_start": 0.1223125,
+  "activity_end": 2.6771875
+}

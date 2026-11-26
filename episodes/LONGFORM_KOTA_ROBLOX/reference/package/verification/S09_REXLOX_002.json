@@ -1,0 +1,61 @@
+{
+  "dialogue_id": "S09_REXLOX_002",
+  "speaker": "REXLOX",
+  "voice": "Rehan - Warm, Youthful and Soothing",
+  "duration_seconds": 2.50775,
+  "duration_method": "decoded_pcm_samples_16000hz",
+  "decoded_duration_seconds": 2.50775,
+  "peak": 0.9467504024505615,
+  "source_unchanged": true,
+  "expected_text": "Aku coba. Kalian tunggu di sini.",
+  "transcript": "Aku coba. Kalian tunggu di sini.",
+  "text_similarity": 1.0,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 2.08,
+      "text": " Aku coba. Kalian tunggu di sini.",
+      "words": [
+        {
+          "start": 0.0,
+          "end": 0.3,
+          "word": " Aku",
+          "probability": 0.7350574135780334
+        },
+        {
+          "start": 0.3,
+          "end": 0.68,
+          "word": " coba.",
+          "probability": 0.8579845726490021
+        },
+        {
+          "start": 1.16,
+          "end": 1.46,
+          "word": " Kalian",
+          "probability": 0.7974994778633118
+        },
+        {
+          "start": 1.46,
+          "end": 1.72,
+          "word": " tunggu",
+          "probability": 0.46929464886761707
+        },
+        {
+          "start": 1.72,
+          "end": 1.84,
+          "word": " di",
+          "probability": 0.7569700479507446
+        },
+        {
+          "start": 1.84,
+          "end": 2.08,
+          "word": " sini.",
+          "probability": 0.9954038858413696
+        }
+      ]
+    }
+  ],
+  "review_required": false,
+  "activity_start": 0.1268125,
+  "activity_end": 2.14875
+}

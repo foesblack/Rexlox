@@ -1,0 +1,11 @@
+1
+00:00:00,000 --> 00:00:02,820
+Seluruh penduduk, hentikan percobaan berbahaya.
+
+2
+00:00:03,280 --> 00:00:04,620
+Jangan gunakan respawn.
+
+3
+00:00:04,980 --> 00:00:06,040
+Tetap di tempat aman.

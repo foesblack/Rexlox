@@ -1,0 +1,74 @@
+{
+  "dialogue_id": "S15_TEMAN_002",
+  "speaker": "TEMAN",
+  "voice": "Dany Saputra",
+  "duration_seconds": 3.3959375,
+  "duration_method": "decoded_pcm_samples_16000hz",
+  "decoded_duration_seconds": 3.3959375,
+  "peak": 0.888369083404541,
+  "source_unchanged": true,
+  "expected_text": "Langsung saja. Kalau jatuh, tinggal respawn.",
+  "transcript": "Langsung saja. Kalau jatuh, tinggal respawn. ...",
+  "text_similarity": 1.0,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 3.02,
+      "text": " Langsung saja. Kalau jatuh, tinggal respawn.",
+      "words": [
+        {
+          "start": 0.0,
+          "end": 0.4,
+          "word": " Langsung",
+          "probability": 0.6081718802452087
+        },
+        {
+          "start": 0.4,
+          "end": 0.72,
+          "word": " saja.",
+          "probability": 0.9411328434944153
+        },
+        {
+          "start": 1.18,
+          "end": 1.44,
+          "word": " Kalau",
+          "probability": 0.8072308301925659
+        },
+        {
+          "start": 1.44,
+          "end": 2.02,
+          "word": " jatuh,",
+          "probability": 0.6864005625247955
+        },
+        {
+          "start": 2.22,
+          "end": 2.48,
+          "word": " tinggal",
+          "probability": 0.2917294735804414
+        },
+        {
+          "start": 2.48,
+          "end": 3.02,
+          "word": " respawn.",
+          "probability": 0.6183382123708725
+        }
+      ]
+    },
+    {
+      "start": 3.02,
+      "end": 3.36,
+      "text": " ...",
+      "words": [
+        {
+          "start": 3.02,
+          "end": 3.36,
+          "word": " ...",
+          "probability": 0.04985760524868965
+        }
+      ]
+    }
+  ],
+  "review_required": false,
+  "activity_start": 0.1515625,
+  "activity_end": 3.0853125
+}

@@ -1,0 +1,79 @@
+{
+  "dialogue_id": "S08_REXLOX_001",
+  "speaker": "REXLOX",
+  "voice": "Rehan - Warm, Youthful and Soothing",
+  "duration_seconds": 4.127375,
+  "duration_method": "decoded_pcm_samples_16000hz",
+  "decoded_duration_seconds": 4.127375,
+  "peak": 0.8994757533073425,
+  "source_unchanged": true,
+  "expected_text": "Aku lompat ke gedung. Dari sana aku bikin jalan.",
+  "transcript": "Aku lompat ke gedung. Dari sana aku bikin jalan.",
+  "text_similarity": 1.0,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 3.78,
+      "text": " Aku lompat ke gedung. Dari sana aku bikin jalan.",
+      "words": [
+        {
+          "start": 0.0,
+          "end": 0.32,
+          "word": " Aku",
+          "probability": 0.7070733904838562
+        },
+        {
+          "start": 0.32,
+          "end": 0.88,
+          "word": " lompat",
+          "probability": 0.8350703716278076
+        },
+        {
+          "start": 0.88,
+          "end": 0.98,
+          "word": " ke",
+          "probability": 0.5971348881721497
+        },
+        {
+          "start": 0.98,
+          "end": 1.4,
+          "word": " gedung.",
+          "probability": 0.5530750900506973
+        },
+        {
+          "start": 1.66,
+          "end": 1.96,
+          "word": " Dari",
+          "probability": 0.9320396482944489
+        },
+        {
+          "start": 1.96,
+          "end": 2.34,
+          "word": " sana",
+          "probability": 0.9924353957176208
+        },
+        {
+          "start": 2.34,
+          "end": 2.9,
+          "word": " aku",
+          "probability": 0.39151832461357117
+        },
+        {
+          "start": 2.9,
+          "end": 3.44,
+          "word": " bikin",
+          "probability": 0.9827992916107178
+        },
+        {
+          "start": 3.44,
+          "end": 3.78,
+          "word": " jalan.",
+          "probability": 0.9646593630313873
+        }
+      ]
+    }
+  ],
+  "review_required": false,
+  "activity_start": 0.079,
+  "activity_end": 3.9164375
+}

@@ -1,0 +1,40 @@
+{
+  "base_rigs": 16,
+  "wide_city_visible_range": [
+    40,
+    60
+  ],
+  "street_market_visible_range": [
+    15,
+    30
+  ],
+  "gameplay_crowd_visible_range": [
+    20,
+    35
+  ],
+  "dialogue_background_visible_range": [
+    4,
+    10
+  ],
+  "distance_lod": true,
+  "variants": [
+    "anak sekolah",
+    "remaja",
+    "pegawai muda",
+    "pedagang dewasa",
+    "ibu pekerja",
+    "bapak komuter",
+    "lansia",
+    "petugas jalan",
+    "penjaga",
+    "pengemudi"
+  ],
+  "rules": [
+    "Crowd adalah penduduk nyata dalam cerita, bukan karakter menghadap kamera tanpa tujuan.",
+    "Stagger langkah, arah pandang, blink, dan reaksi; jangan sinkron satu loop.",
+    "Background tidak semua bicara: kota ramai dapat dibangun dengan langkah, kendaraan, ambience dan aksi.",
+    "Gunakan rig master yang ada. Jika NPC baru diperlukan, buat varian pakaian/usia dari rig reusable tanpa mengubah Rexlox.",
+    "Warga membantu pada krisis dan tidak menghilang ketika kamera berubah.",
+    "Variasi tinggi usia tetap mempertahankan bentuk R6 dan proporsi master yang sesuai."
+  ]
+}

@@ -1,0 +1,482 @@
+Tinggal Satu
+
+AKSI:
+Bus miring di ujung jalan layang yang bergeser. Penumpang berkumpul di belakang, pengemudi menahan rem. Rexlox hendak melompat ke balkon, yakin bisa respawn. Lompatan hampir berhasil; tangannya menangkap tepi balkon. Peringatan kota menyala: RESPawn BERSAMA TERSISA 1. Rexlox memandang angka lalu warga di bawah. Potong sebelum penyelamatan; narator mengantar ke pagi sebelumnya.
+
+KAMERA:
+Mulai medium close-up bus miring, insert telapak tergelincir dan angka 1, close-up mata Rexlox. Bahaya terlihat dalam detik pertama. Jangan buka dengan panorama kosong.
+
+S01_PENGEMUDI_BUS_001 | PENGEMUDI BUS
+[worried] Jangan lompat! Tunggu bantuan!
+
+S01_REXLOX_001 | REXLOX
+[confident] Tenang! Kalau jatuh, tinggal respawn!
+
+S01_SISTEM_001 | SISTEM
+[announcing] Respawn kota tersisa: satu.
+
+S01_REXLOX_002 | REXLOX
+[scared] Satu… buat siapa?
+
+S01_NARATOR_001 | NARATOR
+[curious] Kamu selalu ingin tinggal di Roblox. Sampai seluruh kotamu berubah… dan ternyata, kesempatan mengulangnya bukan milikmu sendiri.
+
+Pagi Paling Menyenangkan
+
+AKSI:
+Rexlox terbangun dalam tubuh R6. Saat melompat, kepala membentur lampu dengan efek komedi. Ia membuka tirai: kota padat berubah menjadi Roblox. Ibu pekerja mencoba melipat koran kaku; warga lain terhalang pagar. Rexlox menunjukkan inventory dan cara mendekat sebelum melompati pagar. Warga beragam tetap beraktivitas di tiga lapisan kedalaman.
+
+KAMERA:
+Establishing kota singkat lalu tracking mengikuti Rexlox melewati warga. Reveal transformasi lewat foreground jendela, jalan, dan skyline; bukan bidang hijau kosong.
+
+S02_REXLOX_001 | REXLOX
+[confused] Lho?
+
+S02_REXLOX_002 | REXLOX
+[curious] Tunggu…
+
+S02_REXLOX_003 | REXLOX
+[excited] Ini baru bangun tidur!
+
+S02_WARGA_KORAN_001 | WARGA KORAN
+[annoyed] Dari tadi nggak bisa dilipat!
+
+S02_REXLOX_004 | REXLOX
+[excited] Nggak usah dibuka!
+
+S02_WARGA_PAGAR_001 | WARGA PAGAR
+[surprised] Bisa begitu?
+
+S02_REXLOX_005 | REXLOX
+[confident] Bisa! Sekarang semuanya Roblox!
+
+S02_REXLOX_006 | REXLOX
+[guiding] Dekatkan dulu ke pagarnya. Baru lompat.
+
+Orang Yang Paling Tahu
+
+AKSI:
+Di pasar, pedagang mengangkat tumpukan barang berat. Rexlox menunjukkan inventory; barang hilang ke slot dan pedagang terkejut karena ringan. Pedagang memasukkan barang sangat besar yang nyaris menabrak warga. Petugas jalan menemukan balok dapat dipasang, dipindah, dibongkar. Pemain kecil menanyakan cara mengembalikan kota; sistem mengarahkan ke pusat. Warga meminta Rexlox memimpin.
+
+KAMERA:
+Gunakan insert barang dan slot, reaksi silang, bahu petugas, tracking rombongan. Setiap penjelasan mekanik harus terlihat bekerja secara fisik.
+
+S03_REXLOX_001 | REXLOX
+[helpful] Masukkan inventaris saja.
+
+S03_PEDAGANG_001 | PEDAGANG
+[confused] Masuk mana?
+
+S03_PEDAGANG_002 | PEDAGANG
+[amazed] Lho! Ringan!
+
+S03_REXLOX_002 | REXLOX
+[rushed] Yang itu belum tentu mu—
+
+S03_PEDAGANG_003 | PEDAGANG
+[pleased] Muat.
+
+S03_REXLOX_003 | REXLOX
+[confident] Pak, sekarang bisa pakai balok.
+
+S03_PETUGAS_JALAN_001 | PETUGAS JALAN
+[curious] Bisa dilepas lagi?
+
+S03_REXLOX_004 | REXLOX
+[explaining] Bisa dipasang, dipindah, dibongkar.
+
+S03_PETUGAS_JALAN_002 | PETUGAS JALAN
+[interested] Ini berguna.
+
+S03_PEMAIN_KECIL_001 | PEMAIN KECIL
+[curious] Kak, tahu cara mengembalikan kotanya?
+
+S03_SISTEM_001 | SISTEM
+[announcing] Transformasi kota selesai. Pengaturan tersedia di pusat kota.
+
+S03_WARGA_PEMANGGIL_001 | WARGA PEMANGGIL
+[hopeful] Kamu yang tadi paling mengerti. Bantu kami, ya?
+
+S03_REXLOX_005 | REXLOX
+[confident] Ikuti aku.
+
+S03_NARATOR_001 | NARATOR
+[upbeat] Biasanya, kamu yang disuruh mendengarkan. Sekarang, seluruh kota menunggu petunjuk darimu.
+
+Jangan Dikembalikan Dulu
+
+AKSI:
+Pusat pengaturan menawarkan PULIHKAN KOTA dan MODE PERMAINAN. Penjaga ingin memulihkan. Rexlox membujuk warga mencoba keseruannya; petugas khawatir pekerjaan dan pemain kecil ingin membaca keterangan. Rexlox mengaktifkan MODE PERMAINAN sebelum selesai membaca. Jalan terpecah menjadi platform dan jalur obby. Pemberitahuan RESPawn BERSAMA 100 tampak jelas bagi penonton, diabaikan Rexlox.
+
+KAMERA:
+Panel menghadap kamera pada insert dan tombol disentuh di sisi depan. Tampilkan perbedaan dua opsi, kontak tangan, perubahan status, lalu konsekuensi lingkungan. Dilarang panel tertanam dalam badan/terlihat dari belakang.
+
+S04_PENJAGA_001 | PENJAGA
+[relieved] Nah. Tinggal dikembalikan.
+
+S04_REXLOX_001 | REXLOX
+[urgent] Sebentar!
+
+S04_REXLOX_002 | REXLOX
+[persuasive] Kita baru mulai. Kalian belum lihat bagian paling serunya.
+
+S04_PETUGAS_JALAN_001 | PETUGAS JALAN
+[hesitant] Tapi orang-orang perlu kembali bekerja.
+
+S04_REXLOX_003 | REXLOX
+[excited] Justru lebih gampang! Jalan bisa dibangun sendiri. Barang bisa masuk tas. Kalau salah, tinggal ulang.
+
+S04_PEMAIN_KECIL_001 | PEMAIN KECIL
+[cautious] Kak, keterangannya belum dibaca.
+
+S04_REXLOX_004 | REXLOX
+[confident] Aku sudah tahu cara mainnya.
+
+S04_PENJAGA_002 | PENJAGA
+[worried] Jangan semuanya sekaligus.
+
+S04_REXLOX_005 | REXLOX
+[confident] Aku bantu.
+
+Kota Tempat Bermain
+
+AKSI:
+Pegawai mencoba rute cepat, pedagang memindah barang, pengemudi mempelajari pengaturan kendaraan. Petugas membuat jembatan kontinu; Rexlox membuat celah karena merasa lebih seru. Pemain kecil ragu melompat. Seorang warga gagal, muncul lagi di titik aman, penghitung berubah 100 ke 99. Ini bukan kematian; mekaniknya adalah kesempatan kembali.
+
+KAMERA:
+Montase aksi dengan awal-akibat-reaksi yang bisa dibaca. Tiap warga memiliki tujuan sendiri. Angka 100 ke 99 disinkronkan dengan satu respawn, tidak berkurang acak.
+
+S05_PEGAWAI_001 | PEGAWAI
+[excited] Biasanya dua puluh menit!
+
+S05_REXLOX_001 | REXLOX
+[pleased] Sekarang dua puluh detik!
+
+S05_PENGEMUDI_BUS_001 | PENGEMUDI BUS
+[curious] Kalau bensinnya habis?
+
+S05_REXLOX_002 | REXLOX
+[casual] Lihat pengaturannya.
+
+S05_PETUGAS_JALAN_001 | PETUGAS JALAN
+[questioning] Kenapa nggak disambung saja?
+
+S05_REXLOX_003 | REXLOX
+[playful] Kalau terlalu gampang, nggak seru!
+
+S05_PEMAIN_KECIL_001 | PEMAIN KECIL
+[cautious] Ini jauh.
+
+S05_REXLOX_004 | REXLOX
+[confident] Begini!
+
+S05_WARGA_PELONCAT_001 | WARGA PELONCAT
+[surprised] Lho! Balik lagi!
+
+S05_REXLOX_005 | REXLOX
+[encouraging] Tuh! Nggak usah takut mencoba!
+
+Angka Berkurang
+
+AKSI:
+Warga meniru lompatan Rexlox, saling menghalangi di titik sempit dan beberapa kembali ke spawn. Penghitung turun sesuai kegagalan. Pemain kecil melihat hubungan tersebut, Rexlox mengira skor. Penjaga memanggil Rexlox, petugas menghentikan warga agar tidak latihan lagi. Warga yang tertahan berdiri menunggu di area aman.
+
+KAMERA:
+Kamera melebar untuk hubungan kerumunan dan angka menara, lalu potong ke pemain kecil yang mengamati. Jangan menggandakan animasi jatuh secara serempak.
+
+S06_REXLOX_001 | REXLOX
+[excited] Jangan berhenti di tengah. Lari, lompat, lanjut!
+
+S06_PEMAIN_KECIL_001 | PEMAIN KECIL
+[worried] Kak, angka di menara berkurang setiap ada yang balik.
+
+S06_REXLOX_002 | REXLOX
+[dismissive] Mungkin skor kota.
+
+S06_PEMAIN_KECIL_002 | PEMAIN KECIL
+[questioning] Skornya kok makin kecil?
+
+S06_PENJAGA_001 | PENJAGA
+[urgent] Rexlox. Kembali ke pusat pengaturan. Sekarang.
+
+S06_REXLOX_003 | REXLOX
+[reassuring] Latihan dulu. Aku sebentar.
+
+S06_PETUGAS_JALAN_001 | PETUGAS JALAN
+[firm] Jangan. Kita tunggu penjelasannya.
+
+Kesempatan Semua Orang
+
+AKSI:
+Panel pusat menjelaskan persediaan respawn bersama. Ketika habis, pemain yang jatuh tertahan di ruang tunggu dan baru kembali setelah kota dipulihkan. Pemulihan membutuhkan tiga sakelar yang ditahan bersamaan pada tiga jalur. Rexlox hendak pergi tanpa rencana; panggilan pengemudi mengungkap bus tersangkut di jalan layang yang bergerak. Rexlox berlari karena paling dekat.
+
+KAMERA:
+Visual diagram tiga jalur sebagai bagian panel dunia, bukan presentasi layar penuh panjang. Penjaga menunjuk setiap jalur, Rexlox mengikuti pandangannya sebelum teralihkan kabar bus.
+
+S07_REXLOX_001 | REXLOX
+[disbelieving] Bersama?
+
+S07_PENJAGA_001 | PENJAGA
+[serious] Satu persediaan untuk seluruh penduduk.
+
+S07_REXLOX_002 | REXLOX
+[worried] Kalau angkanya habis?
+
+S07_PENJAGA_002 | PENJAGA
+[explaining] Yang jatuh akan tertahan di ruang tunggu. Mereka baru bisa kembali setelah kota dipulihkan.
+
+S07_REXLOX_003 | REXLOX
+[urgent] Kalau begitu, pulihkan sekarang!
+
+S07_PENJAGA_003 | PENJAGA
+[explaining] Setelah mode permainan aktif, pengamannya tersebar di jalur pusat kota.
+
+S07_REXLOX_004 | REXLOX
+[regretful] Aku ke sana.
+
+S07_PENJAGA_004 | PENJAGA
+[cautious] Kita perlu rencana—
+
+S07_PENGEMUDI_BUS_001 | PENGEMUDI BUS
+[worried] Jalan layang bergerak waktu bus kami lewat! Kami tersangkut!
+
+S07_REXLOX_005 | REXLOX
+[urgent] Aku paling dekat.
+
+Jangan Lompat
+
+AKSI:
+Penjaga mengumumkan larangan menggunakan respawn. Penghitung berhenti di 2. Penumpang bergeser ke belakang bus. Rexlox melompat ke gedung; bersamaan seorang warga jauh gagal dan menggunakan satu kesempatan: 2 ke 1. Putar ulang empat dialog pembuka dengan MP3 identik, lalu lanjutkan: Rexlox menggantung di balkon, petugas dan pemain kecil membangun penyangga dari bawah. Rexlox menunggu, dibantu naik, lalu ikut mengevakuasi penumpang lewat belakang bus melalui jembatan berpagar. Setelah SEMUA penumpang aman, bus kosong jatuh. Penghitung tetap 1.
+
+KAMERA:
+Pertahankan geografi: bus, balkon, jalur bantuan, tempat aman. Cross-cut satu kegagalan jauh dan peringatan global; jangan membuat penonton mengira Rexlox sudah jatuh/respawn. Evakuasi merupakan aksi tanpa dialog yang bermakna, 20–30 detik bila perlu.
+
+S08_PENJAGA_001 | PENJAGA
+[announcing] Seluruh penduduk, hentikan percobaan berbahaya. Jangan gunakan respawn. Tetap di tempat aman.
+
+S08_PENGEMUDI_BUS_001 | PENGEMUDI BUS
+[worried] Semua penumpang sudah di belakang. Tapi busnya terus bergeser.
+
+S08_REXLOX_001 | REXLOX
+[confident] Aku lompat ke gedung. Dari sana aku bikin jalan.
+
+S08_PENGEMUDI_BUS_002 | PENGEMUDI BUS
+[worried] Jangan lompat! Tunggu bantuan!
+
+S08_REXLOX_002 | REXLOX
+[confident] Tenang! Kalau jatuh, tinggal respawn!
+
+S08_SISTEM_001 | SISTEM
+[announcing] Respawn kota tersisa: satu.
+
+S08_REXLOX_003 | REXLOX
+[scared] Satu… buat siapa?
+
+S08_PETUGAS_JALAN_001 | PETUGAS JALAN
+[shouting] Jangan bergerak! Pegang terus!
+
+S08_PEMAIN_KECIL_001 | PEMAIN KECIL
+[urgent] Kak! Jangan naik dulu. Tunggu baloknya!
+
+S08_REXLOX_004 | REXLOX
+[softly] Makasih.
+
+S08_PETUGAS_JALAN_002 | PETUGAS JALAN
+[focused] Bantu kami. Busnya masih di sana.
+
+Kamu Bilang Bisa Diulang
+
+AKSI:
+Di tempat aman, penumpang kecewa karena percaya janji Rexlox. Rexlox mengaku mengira aturannya sama. Penjaga menunjukkan tiga jalur putus. Rexlox masih ingin menyelesaikan sendiri, tetapi pemain kecil mengingatkan sakelar harus ditahan bersamaan. Rexlox mengakui tidak bisa sendirian. Petugas mengajak membagi pekerjaan.
+
+KAMERA:
+Turunkan gerak kamera sesaat untuk memberi ruang pada akibat emosional. Penumpang melihat Rexlox, Rexlox menghindari tatapan lalu mengangkat kepala saat mengaku. Hindari wajah tersenyum default.
+
+S09_WARGA_PENUMPANG_001 | WARGA PENUMPANG
+[disappointed] Kamu bilang kalau salah bisa diulang.
+
+S09_REXLOX_001 | REXLOX
+[hesitant] Aku kira aturannya sama…
+
+S09_WARGA_PENUMPANG_002 | WARGA PENUMPANG
+[softly] Kami juga.
+
+S09_PENJAGA_001 | PENJAGA
+[serious] Jalur menuju tiga sakelar sudah terlihat. Tapi beberapa bagiannya putus.
+
+S09_REXLOX_002 | REXLOX
+[determined] Aku coba. Kalian tunggu di sini.
+
+S09_PEMAIN_KECIL_001 | PEMAIN KECIL
+[explaining] Tapi sakelarnya harus ditahan bersamaan.
+
+S09_REXLOX_003 | REXLOX
+[sincere] Aku nggak bisa sendirian.
+
+S09_PETUGAS_JALAN_001 | PETUGAS JALAN
+[practical] Kalau begitu, jelaskan yang kamu tahu. Biar kita bagi pekerjaan.
+
+Rencana Bisa Diikuti
+
+AKSI:
+Rexlox menjelaskan tiga sakelar dan tombol pusat. Petugas memilih menyambung jembatan dari gedung bawah. Pengemudi tahu jalan servis aman di belakang. Pemain kecil menemukan pola dua balok naik, satu turun. Rexlox mendengarkan dan menyisakan balok cadangan. Montase warga memindah material, menahan balok, membuka rute, menuntun warga lain. Setiap tugas menyelesaikan hambatan yang sudah terlihat.
+
+KAMERA:
+Perlihatkan rencana pada lokasi nyata dan garis pandang, lalu bukti pelaksanaannya. Montase bukan loop kerja generik: jembatan bertambah panjang dan akses benar-benar terbuka.
+
+S10_REXLOX_001 | REXLOX
+[explaining] Tiga sakelar ini membuka pintu pusat. Setelah menyala, seseorang harus masuk dan menekan pemulihan.
+
+S10_PETUGAS_JALAN_001 | PETUGAS JALAN
+[focused] Jembatan sebelah sini bisa disambung dari bangunan bawah.
+
+S10_PENGEMUDI_BUS_001 | PENGEMUDI BUS
+[explaining] Ada jalan servis di belakang gedung. Lebih jauh, tapi nggak perlu lewat platform bergerak.
+
+S10_PEMAIN_KECIL_001 | PEMAIN KECIL
+[observant] Yang ini bukan tangga biasa. Baloknya naik bergantian.
+
+S10_REXLOX_002 | REXLOX
+[curious] Kamu sudah lihat polanya?
+
+S10_PEMAIN_KECIL_002 | PEMAIN KECIL
+[explaining] Dua naik. Satu turun. Terus ulang.
+
+S10_PETUGAS_JALAN_002 | PETUGAS JALAN
+[questioning] Ini cukup?
+
+S10_REXLOX_003 | REXLOX
+[thoughtful] Kita sisakan sebagian. Kalau satu jalur nggak bisa dipakai, kita masih punya pilihan.
+
+S10_NARATOR_001 | NARATOR
+[hopeful] Kota itu belum aman. Tapi kali ini, kamu tidak lagi menyuruh semua orang mengikuti langkahmu. Kalian mulai membuat jalan yang bisa dilewati bersama.
+
+Tiga Sakelar
+
+AKSI:
+Petugas menahan sakelar pertama. Pengemudi mencapai kedua melalui jalan servis. Pemain kecil dan Rexlox melewati platform dengan pola yang dipelajari. Pemain kecil menahan ketiga; Rexlox menuju pintu pusat. Ketiganya harus tetap menahan sakelar, bukan meninggalkan posisi setelah satu sentuhan. Pintu terbuka tetapi jalur akhir memiliki celah.
+
+KAMERA:
+Cross-cut tiga lokasi dengan warna penanda konsisten. Kabel/indikator menyala satu demi satu. Gunakan beat antisipasi dan pijakan sebelum perpindahan berat badan.
+
+S11_PETUGAS_JALAN_001 | PETUGAS JALAN
+[focused] Satu aktif.
+
+S11_PENGEMUDI_BUS_001 | PENGEMUDI BUS
+[relieved] Dua.
+
+S11_PEMAIN_KECIL_001 | PEMAIN KECIL
+[focused] Dua naik… satu turun…
+
+S11_PEMAIN_KECIL_002 | PEMAIN KECIL
+[guiding] Sekarang.
+
+S11_PEMAIN_KECIL_003 | PEMAIN KECIL
+[excited] Tiga!
+
+S11_PENJAGA_001 | PENJAGA
+[guiding] Pintu terbuka. Semua tetap di posisi. Rexlox, jalurmu sudah siap.
+
+Kali Ini Tunggu
+
+AKSI:
+Rexlox hendak melompat, melihat angka 1 dan orang-orang yang menahan sakelar. Ia memilih menyambung celah dengan balok cadangan. Dudukan terakhir bergerak. Pemain kecil mengenali pola yang sama, menghitung, memberi aba-aba. Rexlox menunggu siklus aman, memasang jangkar terakhir, menguji pijakan, baru menyeberang. Tidak ada respawn dipakai.
+
+KAMERA:
+Match-cut posisi siap lompat dari pembuka ke keputusan menurunkan kaki. Insert balok cadangan membayar persiapan scene 10. Jangan teleport karakter atau menyelesaikan gap tanpa kontak fisik.
+
+S12_PEMAIN_KECIL_001 | PEMAIN KECIL
+[worried] Kak?
+
+S12_REXLOX_001 | REXLOX
+[determined] Jangan lompat. Kita sambung.
+
+S12_REXLOX_002 | REXLOX
+[focused] Dudukannya bergerak.
+
+S12_PEMAIN_KECIL_002 | PEMAIN KECIL
+[excited] Polanya sama seperti tangga tadi!
+
+S12_PEMAIN_KECIL_003 | PEMAIN KECIL
+[calm] Dua naik… satu turun…
+
+S12_PEMAIN_KECIL_004 | PEMAIN KECIL
+[guiding] Sekarang!
+
+S12_PENGEMUDI_BUS_001 | PENGEMUDI BUS
+[relieved] Sudah sampai?
+
+S12_REXLOX_003 | REXLOX
+[softly] Sudah.
+
+Pilihan Terakhir
+
+AKSI:
+Panel konfirmasi pemulihan menampilkan kota kembali normal. Rexlox terdiam karena masih menyukai dunia permainan; ia melihat warga menahan sakelar dan jalan yang kacau. Mengakui menganggap semua orang ingin bermain seperti dirinya, mengucapkan terima kasih, lalu menekan PULIHKAN. Gelombang pemulihan mengembalikan kota bertahap, bus kembali aman di jalan. Tidak ada warga hilang.
+
+KAMERA:
+Close-up wajah yang berubah dari ragu ke lega, insert tombol terbaca, reaksi warga, wide perubahan kota. Pertahankan angka terakhir 1 hingga antarmuka permainan menghilang.
+
+S13_PENJAGA_001 | PENJAGA
+[questioning] Rexlox?
+
+S13_REXLOX_001 | REXLOX
+[sincere] Aku tadi benar-benar senang.
+
+S13_REXLOX_002 | REXLOX
+[regretful] Aku pikir semua orang pasti mau main seperti aku.
+
+S13_REXLOX_003 | REXLOX
+[sincere] Terima kasih sudah bantu.
+
+Lewat Pintu Saja
+
+AKSI:
+Pasar dan transportasi kembali berfungsi. Pedagang bercanda fitur tas sebenarnya berguna. Pemain kecil menunjukkan satu kesempatan tersisa tidak dipakai; Rexlox mengangguk lega. Pengemudi mengajak naik bus melalui pintu, memanggil kembali lelucon lompatan. Rexlox naik normal, warga duduk dan bus berjalan melewati kota ramai.
+
+KAMERA:
+Jangan berhenti pada dialog: pintu membuka, Rexlox menapaki tangga, menoleh ke pemain kecil, bus melaju dengan parallax kota. Reaksi lembut dan senyum kecil setelah konflik selesai.
+
+S14_PEDAGANG_001 | PEDAGANG
+[wry] Yang bagian tas tadi sebenarnya lumayan.
+
+S14_PEMAIN_KECIL_001 | PEMAIN KECIL
+[pleased] Tadi masih sisa satu.
+
+S14_REXLOX_001 | REXLOX
+[relieved] Iya.
+
+S14_PEMAIN_KECIL_002 | PEMAIN KECIL
+[proud] Nggak kita pakai.
+
+S14_PENGEMUDI_BUS_001 | PENGEMUDI BUS
+[friendly] Mau ikut?
+
+S14_PENGEMUDI_BUS_002 | PENGEMUDI BUS
+[playful] Kali ini lewat pintu saja.
+
+Jatah Siapa
+
+AKSI:
+Di dalam game Roblox sungguhan, teman mengajak Rexlox mencoba obby baru dan berkata bisa respawn. Rexlox berhenti untuk membaca pengaturan: jatah sendiri atau satu server? Temannya ikut mundur dari tepi, menyarankan membaca dulu. Keduanya menunduk membaca. Ending berhenti pada aksi komedi itu, tanpa ceramah tambahan, keluarga, DAY, atau CTA baru.
+
+KAMERA:
+Medium two-shot memperlihatkan tepi platform dan panel aturan. Teman awalnya melangkah cepat, berhenti setelah pertanyaan. Akhiri reaction beat pendek; jangan menambah narasi moral.
+
+S15_TEMAN_001 | TEMAN
+[excited] Ayo! Aku nemu obby baru.
+
+S15_TEMAN_002 | TEMAN
+[casual] Langsung saja. Kalau jatuh, tinggal respawn.
+
+S15_TEMAN_003 | TEMAN
+[confused] Kok belum jalan?
+
+S15_REXLOX_001 | REXLOX
+[serious] Sebentar. Respawn-nya jatah sendiri…
+
+S15_REXLOX_002 | REXLOX
+[questioning] …atau satu server?
+
+S15_TEMAN_004 | TEMAN
+[serious] Coba baca dulu.

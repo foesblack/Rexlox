@@ -1,0 +1,37 @@
+{
+  "dialogue_id": "S03_PEDAGANG_002",
+  "speaker": "PEDAGANG",
+  "voice": "Dany Saputra",
+  "duration_seconds": 1.8024375,
+  "duration_method": "decoded_pcm_samples_16000hz",
+  "decoded_duration_seconds": 1.8024375,
+  "peak": 0.8781035542488098,
+  "source_unchanged": true,
+  "expected_text": "Lho! Ringan!",
+  "transcript": "Lho! Ringan!",
+  "text_similarity": 1.0,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 1.4,
+      "text": " Lho! Ringan!",
+      "words": [
+        {
+          "start": 0.0,
+          "end": 0.5,
+          "word": " Lho!",
+          "probability": 0.08956408407539129
+        },
+        {
+          "start": 0.68,
+          "end": 1.4,
+          "word": " Ringan!",
+          "probability": 0.6474173069000244
+        }
+      ]
+    }
+  ],
+  "review_required": false,
+  "activity_start": 0.1259375,
+  "activity_end": 1.4924375
+}

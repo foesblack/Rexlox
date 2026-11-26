@@ -1,0 +1,80 @@
+{
+  "dialogue_id": "S06_REXLOX_001",
+  "speaker": "REXLOX",
+  "voice": "Rehan - Warm, Youthful and Soothing",
+  "duration_seconds": 4.20575,
+  "duration_method": "decoded_pcm_samples_16000hz",
+  "decoded_duration_seconds": 4.20575,
+  "peak": 0.9033474326133728,
+  "source_unchanged": true,
+  "expected_text": "Jangan berhenti di tengah. Lari, lompat, lanjut!",
+  "transcript": "Jangan berhenti di tengah. Lari, lompat, lanjut! ...",
+  "text_similarity": 1.0,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 3.68,
+      "text": " Jangan berhenti di tengah. Lari, lompat, lanjut!",
+      "words": [
+        {
+          "start": 0.0,
+          "end": 0.4,
+          "word": " Jangan",
+          "probability": 0.9283187687397003
+        },
+        {
+          "start": 0.4,
+          "end": 0.76,
+          "word": " berhenti",
+          "probability": 0.9364277124404907
+        },
+        {
+          "start": 0.76,
+          "end": 0.92,
+          "word": " di",
+          "probability": 0.8927971720695496
+        },
+        {
+          "start": 0.92,
+          "end": 1.54,
+          "word": " tengah.",
+          "probability": 0.35798285343776115
+        },
+        {
+          "start": 1.68,
+          "end": 2.22,
+          "word": " Lari,",
+          "probability": 0.7646991610527039
+        },
+        {
+          "start": 2.46,
+          "end": 3.06,
+          "word": " lompat,",
+          "probability": 0.5950613762252033
+        },
+        {
+          "start": 3.22,
+          "end": 3.68,
+          "word": " lanjut!",
+          "probability": 0.9464782476425171
+        }
+      ]
+    },
+    {
+      "start": 3.68,
+      "end": 3.8,
+      "text": " ...",
+      "words": [
+        {
+          "start": 3.68,
+          "end": 3.8,
+          "word": " ...",
+          "probability": 0.03221242502331734
+        }
+      ]
+    }
+  ],
+  "review_required": false,
+  "activity_start": 0.044875,
+  "activity_end": 3.9468125
+}

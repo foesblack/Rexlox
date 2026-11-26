@@ -1,0 +1,49 @@
+{
+  "dialogue_id": "S12_REXLOX_001",
+  "speaker": "REXLOX",
+  "voice": "Rehan - Warm, Youthful and Soothing",
+  "duration_seconds": 2.351,
+  "duration_method": "decoded_pcm_samples_16000hz",
+  "decoded_duration_seconds": 2.351,
+  "peak": 0.8880248069763184,
+  "source_unchanged": true,
+  "expected_text": "Jangan lompat. Kita sambung.",
+  "transcript": "Jangan lompat. Kita sambung.",
+  "text_similarity": 1.0,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 2.12,
+      "text": " Jangan lompat. Kita sambung.",
+      "words": [
+        {
+          "start": 0.0,
+          "end": 0.42,
+          "word": " Jangan",
+          "probability": 0.7237275093793869
+        },
+        {
+          "start": 0.42,
+          "end": 1.04,
+          "word": " lompat.",
+          "probability": 0.8315048813819885
+        },
+        {
+          "start": 1.34,
+          "end": 1.6,
+          "word": " Kita",
+          "probability": 0.8911586403846741
+        },
+        {
+          "start": 1.6,
+          "end": 2.12,
+          "word": " sambung.",
+          "probability": 0.8287021517753601
+        }
+      ]
+    }
+  ],
+  "review_required": false,
+  "activity_start": 0.068625,
+  "activity_end": 2.1620625
+}

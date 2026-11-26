@@ -1,0 +1,34 @@
+Rencana Bisa Diikuti
+
+AKSI:
+Rexlox menjelaskan tiga sakelar dan tombol pusat. Petugas memilih menyambung jembatan dari gedung bawah. Pengemudi tahu jalan servis aman di belakang. Pemain kecil menemukan pola dua balok naik, satu turun. Rexlox mendengarkan dan menyisakan balok cadangan. Montase warga memindah material, menahan balok, membuka rute, menuntun warga lain. Setiap tugas menyelesaikan hambatan yang sudah terlihat.
+
+KAMERA:
+Perlihatkan rencana pada lokasi nyata dan garis pandang, lalu bukti pelaksanaannya. Montase bukan loop kerja generik: jembatan bertambah panjang dan akses benar-benar terbuka.
+
+S10_REXLOX_001 | REXLOX
+[explaining] Tiga sakelar ini membuka pintu pusat. Setelah menyala, seseorang harus masuk dan menekan pemulihan.
+
+S10_PETUGAS_JALAN_001 | PETUGAS JALAN
+[focused] Jembatan sebelah sini bisa disambung dari bangunan bawah.
+
+S10_PENGEMUDI_BUS_001 | PENGEMUDI BUS
+[explaining] Ada jalan servis di belakang gedung. Lebih jauh, tapi nggak perlu lewat platform bergerak.
+
+S10_PEMAIN_KECIL_001 | PEMAIN KECIL
+[observant] Yang ini bukan tangga biasa. Baloknya naik bergantian.
+
+S10_REXLOX_002 | REXLOX
+[curious] Kamu sudah lihat polanya?
+
+S10_PEMAIN_KECIL_002 | PEMAIN KECIL
+[explaining] Dua naik. Satu turun. Terus ulang.
+
+S10_PETUGAS_JALAN_002 | PETUGAS JALAN
+[questioning] Ini cukup?
+
+S10_REXLOX_003 | REXLOX
+[thoughtful] Kita sisakan sebagian. Kalau satu jalur nggak bisa dipakai, kita masih punya pilihan.
+
+S10_NARATOR_001 | NARATOR
+[hopeful] Kota itu belum aman. Tapi kali ini, kamu tidak lagi menyuruh semua orang mengikuti langkahmu. Kalian mulai membuat jalan yang bisa dilewati bersama.

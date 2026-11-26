@@ -1,0 +1,79 @@
+{
+  "dialogue_id": "S08_PENGEMUDI_BUS_001",
+  "speaker": "PENGEMUDI BUS",
+  "voice": "Dany Saputra",
+  "duration_seconds": 4.2840625,
+  "duration_method": "decoded_pcm_samples_16000hz",
+  "decoded_duration_seconds": 4.2840625,
+  "peak": 0.6732969284057617,
+  "source_unchanged": true,
+  "expected_text": "Semua penumpang sudah di belakang. Tapi busnya terus bergeser.",
+  "transcript": "Semua penumpang sudah di belakang. Tapi busnya terus bergeser.",
+  "text_similarity": 1.0,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 3.98,
+      "text": " Semua penumpang sudah di belakang. Tapi busnya terus bergeser.",
+      "words": [
+        {
+          "start": 0.0,
+          "end": 0.6,
+          "word": " Semua",
+          "probability": 0.6631448268890381
+        },
+        {
+          "start": 0.6,
+          "end": 1.0,
+          "word": " penumpang",
+          "probability": 0.8004375497500101
+        },
+        {
+          "start": 1.0,
+          "end": 1.22,
+          "word": " sudah",
+          "probability": 0.9733948707580566
+        },
+        {
+          "start": 1.22,
+          "end": 1.38,
+          "word": " di",
+          "probability": 0.4829424023628235
+        },
+        {
+          "start": 1.38,
+          "end": 1.94,
+          "word": " belakang.",
+          "probability": 0.892269233862559
+        },
+        {
+          "start": 2.44,
+          "end": 2.74,
+          "word": " Tapi",
+          "probability": 0.9593523740768433
+        },
+        {
+          "start": 2.74,
+          "end": 3.08,
+          "word": " busnya",
+          "probability": 0.9465049505233765
+        },
+        {
+          "start": 3.08,
+          "end": 3.26,
+          "word": " terus",
+          "probability": 0.9875827431678772
+        },
+        {
+          "start": 3.26,
+          "end": 3.98,
+          "word": " bergeser.",
+          "probability": 0.7556499640146891
+        }
+      ]
+    }
+  ],
+  "review_required": false,
+  "activity_start": 0.1483125,
+  "activity_end": 4.0751875
+}

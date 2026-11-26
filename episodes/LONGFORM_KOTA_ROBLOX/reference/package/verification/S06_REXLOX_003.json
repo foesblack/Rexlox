@@ -1,0 +1,52 @@
+{
+  "dialogue_id": "S06_REXLOX_003",
+  "speaker": "REXLOX",
+  "voice": "Rehan - Warm, Youthful and Soothing",
+  "duration_seconds": 2.429375,
+  "duration_method": "decoded_pcm_samples_16000hz",
+  "decoded_duration_seconds": 2.429375,
+  "peak": 0.7852954864501953,
+  "source_unchanged": true,
+  "expected_text": "Latihan dulu. Aku sebentar.",
+  "transcript": "Latihan dulu. Aku sebentar.",
+  "text_similarity": 1.0,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 2.02,
+      "text": " Latihan dulu. Aku sebentar.",
+      "words": [
+        {
+          "start": 0.0,
+          "end": 0.56,
+          "word": " Latihan",
+          "probability": 0.7956611116727194
+        },
+        {
+          "start": 0.56,
+          "end": 1.0,
+          "word": " dulu.",
+          "probability": 0.9934493899345398
+        },
+        {
+          "start": 1.42,
+          "end": 1.54,
+          "word": " Aku",
+          "probability": 0.9793388247489929
+        },
+        {
+          "start": 1.54,
+          "end": 2.02,
+          "word": " sebentar.",
+          "probability": 0.9973939955234528
+        }
+      ]
+    }
+  ],
+  "review_required": false,
+  "activity_start": 0.0920625,
+  "activity_end": 2.1459375,
+  "first_pass_transcript": "Latihan dulu. Aku sebentar. Dan, untuk membuat kemudian yang sudah berasal,",
+  "first_pass_similarity": 0.5208333333333334,
+  "second_pass_model": "local_faster_whisper_medium_int8"
+}

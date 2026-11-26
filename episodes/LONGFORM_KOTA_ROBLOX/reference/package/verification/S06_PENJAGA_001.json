@@ -1,0 +1,64 @@
+{
+  "dialogue_id": "S06_PENJAGA_001",
+  "speaker": "PENJAGA",
+  "voice": "Akbar",
+  "duration_seconds": 3.1608125,
+  "duration_method": "decoded_pcm_samples_16000hz",
+  "decoded_duration_seconds": 3.1608125,
+  "peak": 0.8833767175674438,
+  "source_unchanged": true,
+  "expected_text": "Rexlox. Kembali ke pusat pengaturan. Sekarang.",
+  "transcript": "Rexlox. Kembali ke pusat pengaturan. Sekarang.",
+  "text_similarity": 1.0,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 3.04,
+      "text": " Rexlox. Kembali ke pusat pengaturan. Sekarang.",
+      "words": [
+        {
+          "start": 0.0,
+          "end": 0.9,
+          "word": " Rexlox.",
+          "probability": 0.5134273506700993
+        },
+        {
+          "start": 1.16,
+          "end": 1.44,
+          "word": " Kembali",
+          "probability": 0.7311417112747828
+        },
+        {
+          "start": 1.44,
+          "end": 1.54,
+          "word": " ke",
+          "probability": 0.9750941395759583
+        },
+        {
+          "start": 1.54,
+          "end": 1.76,
+          "word": " pusat",
+          "probability": 0.8082309365272522
+        },
+        {
+          "start": 1.76,
+          "end": 2.36,
+          "word": " pengaturan.",
+          "probability": 0.9896520574887594
+        },
+        {
+          "start": 2.68,
+          "end": 3.04,
+          "word": " Sekarang.",
+          "probability": 0.9712193608283997
+        }
+      ]
+    }
+  ],
+  "review_required": false,
+  "activity_start": 0.080875,
+  "activity_end": 3.046875,
+  "first_pass_transcript": "Rexlox. Kembali ke pusat pengaturan. Sekarang. Mereka memiliki kelihatan kelihatan kelihatan kelihatan kelihatan kelihatan",
+  "first_pass_similarity": 0.5308641975308642,
+  "second_pass_model": "local_faster_whisper_medium_int8"
+}

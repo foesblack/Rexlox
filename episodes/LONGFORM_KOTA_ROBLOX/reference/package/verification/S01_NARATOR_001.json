@@ -1,0 +1,127 @@
+{
+  "dialogue_id": "S01_NARATOR_001",
+  "speaker": "NARATOR",
+  "voice": "Ganesh",
+  "duration_seconds": 8.2808125,
+  "duration_method": "decoded_pcm_samples_16000hz",
+  "decoded_duration_seconds": 8.2808125,
+  "peak": 0.4006936848163605,
+  "source_unchanged": true,
+  "expected_text": "Kamu selalu ingin tinggal di Roblox. Sampai seluruh kotamu berubah… dan ternyata, kesempatan mengulangnya bukan milikmu sendiri.",
+  "transcript": "Kamu selalu ingin tinggal di Roblox. Sampai seluruh kotamu berubah… dan ternyata, kesempatan mengulangnya bukan milikmu sendiri.",
+  "text_similarity": 1.0,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 7.9,
+      "text": " Kamu selalu ingin tinggal di Roblox. Sampai seluruh kotamu berubah… dan ternyata, kesempatan mengulangnya bukan milikmu sendiri.",
+      "words": [
+        {
+          "start": 0.0,
+          "end": 0.34,
+          "word": " Kamu",
+          "probability": 0.8773948550224304
+        },
+        {
+          "start": 0.34,
+          "end": 0.66,
+          "word": " selalu",
+          "probability": 0.9942709505558014
+        },
+        {
+          "start": 0.66,
+          "end": 0.94,
+          "word": " ingin",
+          "probability": 0.99013552069664
+        },
+        {
+          "start": 0.94,
+          "end": 1.22,
+          "word": " tinggal",
+          "probability": 0.3625190182458482
+        },
+        {
+          "start": 1.22,
+          "end": 1.38,
+          "word": " di",
+          "probability": 0.9268248081207275
+        },
+        {
+          "start": 1.38,
+          "end": 2.04,
+          "word": " Roblox.",
+          "probability": 0.7758768796920776
+        },
+        {
+          "start": 2.42,
+          "end": 2.76,
+          "word": " Sampai",
+          "probability": 0.9232686956723531
+        },
+        {
+          "start": 2.76,
+          "end": 3.06,
+          "word": " seluruh",
+          "probability": 0.9779945214589437
+        },
+        {
+          "start": 3.06,
+          "end": 3.46,
+          "word": " kotamu",
+          "probability": 0.6537145674228668
+        },
+        {
+          "start": 3.46,
+          "end": 4.46,
+          "word": " berubah…",
+          "probability": 0.7143541924306192
+        },
+        {
+          "start": 4.46,
+          "end": 4.58,
+          "word": " dan",
+          "probability": 0.1179671436548233
+        },
+        {
+          "start": 4.58,
+          "end": 5.12,
+          "word": " ternyata,",
+          "probability": 0.42975444070179947
+        },
+        {
+          "start": 5.6,
+          "end": 6.06,
+          "word": " kesempatan",
+          "probability": 0.9313253462314606
+        },
+        {
+          "start": 6.06,
+          "end": 6.7,
+          "word": " mengulangnya",
+          "probability": 0.6175454985059332
+        },
+        {
+          "start": 6.7,
+          "end": 7.14,
+          "word": " bukan",
+          "probability": 0.8962831497192383
+        },
+        {
+          "start": 7.14,
+          "end": 7.56,
+          "word": " milikmu",
+          "probability": 0.5413864686755309
+        },
+        {
+          "start": 7.56,
+          "end": 7.9,
+          "word": " sendiri.",
+          "probability": 0.9810966849327087
+        }
+      ]
+    }
+  ],
+  "review_required": false,
+  "activity_start": 0.0274375,
+  "activity_end": 8.0720625
+}

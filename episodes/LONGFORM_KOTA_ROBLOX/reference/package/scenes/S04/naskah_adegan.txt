@@ -1,0 +1,34 @@
+Jangan Dikembalikan Dulu
+
+AKSI:
+Pusat pengaturan menawarkan PULIHKAN KOTA dan MODE PERMAINAN. Penjaga ingin memulihkan. Rexlox membujuk warga mencoba keseruannya; petugas khawatir pekerjaan dan pemain kecil ingin membaca keterangan. Rexlox mengaktifkan MODE PERMAINAN sebelum selesai membaca. Jalan terpecah menjadi platform dan jalur obby. Pemberitahuan RESPawn BERSAMA 100 tampak jelas bagi penonton, diabaikan Rexlox.
+
+KAMERA:
+Panel menghadap kamera pada insert dan tombol disentuh di sisi depan. Tampilkan perbedaan dua opsi, kontak tangan, perubahan status, lalu konsekuensi lingkungan. Dilarang panel tertanam dalam badan/terlihat dari belakang.
+
+S04_PENJAGA_001 | PENJAGA
+[relieved] Nah. Tinggal dikembalikan.
+
+S04_REXLOX_001 | REXLOX
+[urgent] Sebentar!
+
+S04_REXLOX_002 | REXLOX
+[persuasive] Kita baru mulai. Kalian belum lihat bagian paling serunya.
+
+S04_PETUGAS_JALAN_001 | PETUGAS JALAN
+[hesitant] Tapi orang-orang perlu kembali bekerja.
+
+S04_REXLOX_003 | REXLOX
+[excited] Justru lebih gampang! Jalan bisa dibangun sendiri. Barang bisa masuk tas. Kalau salah, tinggal ulang.
+
+S04_PEMAIN_KECIL_001 | PEMAIN KECIL
+[cautious] Kak, keterangannya belum dibaca.
+
+S04_REXLOX_004 | REXLOX
+[confident] Aku sudah tahu cara mainnya.
+
+S04_PENJAGA_002 | PENJAGA
+[worried] Jangan semuanya sekaligus.
+
+S04_REXLOX_005 | REXLOX
+[confident] Aku bantu.

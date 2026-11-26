@@ -1,0 +1,163 @@
+{
+  "dialogue_id": "S10_NARATOR_001",
+  "speaker": "NARATOR",
+  "voice": "Ganesh",
+  "duration_seconds": 9.090625,
+  "duration_method": "decoded_pcm_samples_16000hz",
+  "decoded_duration_seconds": 9.090625,
+  "peak": 0.48981818556785583,
+  "source_unchanged": true,
+  "expected_text": "Kota itu belum aman. Tapi kali ini, kamu tidak lagi menyuruh semua orang mengikuti langkahmu. Kalian mulai membuat jalan yang bisa dilewati bersama.",
+  "transcript": "Kota itu belum aman. Tapi kali ini, kamu tidak lagi menyuruh semua orang mengikuti langkahmu. Kalian mulai membuat jalan yang bisa dilewati bersama.",
+  "text_similarity": 1.0,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 8.78,
+      "text": " Kota itu belum aman. Tapi kali ini, kamu tidak lagi menyuruh semua orang mengikuti langkahmu. Kalian mulai membuat jalan yang bisa dilewati bersama.",
+      "words": [
+        {
+          "start": 0.0,
+          "end": 0.36,
+          "word": " Kota",
+          "probability": 0.7617278099060059
+        },
+        {
+          "start": 0.36,
+          "end": 0.6,
+          "word": " itu",
+          "probability": 0.9889007806777954
+        },
+        {
+          "start": 0.6,
+          "end": 0.78,
+          "word": " belum",
+          "probability": 0.9955417513847351
+        },
+        {
+          "start": 0.78,
+          "end": 1.2,
+          "word": " aman.",
+          "probability": 0.9311931729316711
+        },
+        {
+          "start": 1.78,
+          "end": 1.96,
+          "word": " Tapi",
+          "probability": 0.9869922399520874
+        },
+        {
+          "start": 1.96,
+          "end": 2.12,
+          "word": " kali",
+          "probability": 0.9422051310539246
+        },
+        {
+          "start": 2.12,
+          "end": 2.48,
+          "word": " ini,",
+          "probability": 0.9920969009399414
+        },
+        {
+          "start": 2.86,
+          "end": 3.02,
+          "word": " kamu",
+          "probability": 0.9841131567955017
+        },
+        {
+          "start": 3.02,
+          "end": 3.18,
+          "word": " tidak",
+          "probability": 0.988183319568634
+        },
+        {
+          "start": 3.18,
+          "end": 3.5,
+          "word": " lagi",
+          "probability": 0.9643999338150024
+        },
+        {
+          "start": 3.5,
+          "end": 3.84,
+          "word": " menyuruh",
+          "probability": 0.7309558788935343
+        },
+        {
+          "start": 3.84,
+          "end": 4.06,
+          "word": " semua",
+          "probability": 0.9968652129173279
+        },
+        {
+          "start": 4.06,
+          "end": 4.42,
+          "word": " orang",
+          "probability": 0.9873398542404175
+        },
+        {
+          "start": 4.42,
+          "end": 4.82,
+          "word": " mengikuti",
+          "probability": 0.6747323175271353
+        },
+        {
+          "start": 4.82,
+          "end": 5.42,
+          "word": " langkahmu.",
+          "probability": 0.8229918082555135
+        },
+        {
+          "start": 5.92,
+          "end": 6.18,
+          "word": " Kalian",
+          "probability": 0.790812611579895
+        },
+        {
+          "start": 6.18,
+          "end": 6.46,
+          "word": " mulai",
+          "probability": 0.987251877784729
+        },
+        {
+          "start": 6.46,
+          "end": 6.76,
+          "word": " membuat",
+          "probability": 0.9932070970535278
+        },
+        {
+          "start": 6.76,
+          "end": 7.16,
+          "word": " jalan",
+          "probability": 0.9692992866039276
+        },
+        {
+          "start": 7.16,
+          "end": 7.44,
+          "word": " yang",
+          "probability": 0.9030987620353699
+        },
+        {
+          "start": 7.44,
+          "end": 7.9,
+          "word": " bisa",
+          "probability": 0.9898198246955872
+        },
+        {
+          "start": 7.9,
+          "end": 8.36,
+          "word": " dilewati",
+          "probability": 0.855101744333903
+        },
+        {
+          "start": 8.36,
+          "end": 8.78,
+          "word": " bersama.",
+          "probability": 0.9950256943702698
+        }
+      ]
+    }
+  ],
+  "review_required": false,
+  "activity_start": 0.110625,
+  "activity_end": 8.8815
+}

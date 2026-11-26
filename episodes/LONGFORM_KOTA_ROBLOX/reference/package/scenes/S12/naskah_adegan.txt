@@ -1,0 +1,31 @@
+Kali Ini Tunggu
+
+AKSI:
+Rexlox hendak melompat, melihat angka 1 dan orang-orang yang menahan sakelar. Ia memilih menyambung celah dengan balok cadangan. Dudukan terakhir bergerak. Pemain kecil mengenali pola yang sama, menghitung, memberi aba-aba. Rexlox menunggu siklus aman, memasang jangkar terakhir, menguji pijakan, baru menyeberang. Tidak ada respawn dipakai.
+
+KAMERA:
+Match-cut posisi siap lompat dari pembuka ke keputusan menurunkan kaki. Insert balok cadangan membayar persiapan scene 10. Jangan teleport karakter atau menyelesaikan gap tanpa kontak fisik.
+
+S12_PEMAIN_KECIL_001 | PEMAIN KECIL
+[worried] Kak?
+
+S12_REXLOX_001 | REXLOX
+[determined] Jangan lompat. Kita sambung.
+
+S12_REXLOX_002 | REXLOX
+[focused] Dudukannya bergerak.
+
+S12_PEMAIN_KECIL_002 | PEMAIN KECIL
+[excited] Polanya sama seperti tangga tadi!
+
+S12_PEMAIN_KECIL_003 | PEMAIN KECIL
+[calm] Dua naik… satu turun…
+
+S12_PEMAIN_KECIL_004 | PEMAIN KECIL
+[guiding] Sekarang!
+
+S12_PENGEMUDI_BUS_001 | PENGEMUDI BUS
+[relieved] Sudah sampai?
+
+S12_REXLOX_003 | REXLOX
+[softly] Sudah.

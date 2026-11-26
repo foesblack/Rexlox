@@ -1,0 +1,68 @@
+{
+  "dialogue_id": "S09_PEMAIN_KECIL_001",
+  "speaker": "PEMAIN KECIL",
+  "voice": "Zorin",
+  "duration_seconds": 3.0824375,
+  "duration_method": "decoded_pcm_samples_16000hz",
+  "decoded_duration_seconds": 3.0824375,
+  "peak": 0.4994666576385498,
+  "source_unchanged": true,
+  "expected_text": "Tapi sakelarnya harus ditahan bersamaan.",
+  "transcript": "Tapi sakelarnya harus ditahan bersamaan. ...",
+  "text_similarity": 1.0,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 2.52,
+      "text": " Tapi sakelarnya harus ditahan bersamaan.",
+      "words": [
+        {
+          "start": 0.0,
+          "end": 0.38,
+          "word": " Tapi",
+          "probability": 0.4915022850036621
+        },
+        {
+          "start": 0.38,
+          "end": 1.12,
+          "word": " sakelarnya",
+          "probability": 0.4790017766257127
+        },
+        {
+          "start": 1.12,
+          "end": 1.44,
+          "word": " harus",
+          "probability": 0.9800149202346802
+        },
+        {
+          "start": 1.44,
+          "end": 1.94,
+          "word": " ditahan",
+          "probability": 0.8979333639144897
+        },
+        {
+          "start": 1.94,
+          "end": 2.52,
+          "word": " bersamaan.",
+          "probability": 0.7135305553674698
+        }
+      ]
+    },
+    {
+      "start": 2.52,
+      "end": 3.06,
+      "text": " ...",
+      "words": [
+        {
+          "start": 2.52,
+          "end": 3.06,
+          "word": " ...",
+          "probability": 0.03369715437293053
+        }
+      ]
+    }
+  ],
+  "review_required": false,
+  "activity_start": 0.049125,
+  "activity_end": 2.7980625
+}

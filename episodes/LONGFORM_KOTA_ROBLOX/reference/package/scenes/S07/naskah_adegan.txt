@@ -1,0 +1,37 @@
+Kesempatan Semua Orang
+
+AKSI:
+Panel pusat menjelaskan persediaan respawn bersama. Ketika habis, pemain yang jatuh tertahan di ruang tunggu dan baru kembali setelah kota dipulihkan. Pemulihan membutuhkan tiga sakelar yang ditahan bersamaan pada tiga jalur. Rexlox hendak pergi tanpa rencana; panggilan pengemudi mengungkap bus tersangkut di jalan layang yang bergerak. Rexlox berlari karena paling dekat.
+
+KAMERA:
+Visual diagram tiga jalur sebagai bagian panel dunia, bukan presentasi layar penuh panjang. Penjaga menunjuk setiap jalur, Rexlox mengikuti pandangannya sebelum teralihkan kabar bus.
+
+S07_REXLOX_001 | REXLOX
+[disbelieving] Bersama?
+
+S07_PENJAGA_001 | PENJAGA
+[serious] Satu persediaan untuk seluruh penduduk.
+
+S07_REXLOX_002 | REXLOX
+[worried] Kalau angkanya habis?
+
+S07_PENJAGA_002 | PENJAGA
+[explaining] Yang jatuh akan tertahan di ruang tunggu. Mereka baru bisa kembali setelah kota dipulihkan.
+
+S07_REXLOX_003 | REXLOX
+[urgent] Kalau begitu, pulihkan sekarang!
+
+S07_PENJAGA_003 | PENJAGA
+[explaining] Setelah mode permainan aktif, pengamannya tersebar di jalur pusat kota.
+
+S07_REXLOX_004 | REXLOX
+[regretful] Aku ke sana.
+
+S07_PENJAGA_004 | PENJAGA
+[cautious] Kita perlu rencana—
+
+S07_PENGEMUDI_BUS_001 | PENGEMUDI BUS
+[worried] Jalan layang bergerak waktu bus kami lewat! Kami tersangkut!
+
+S07_REXLOX_005 | REXLOX
+[urgent] Aku paling dekat.

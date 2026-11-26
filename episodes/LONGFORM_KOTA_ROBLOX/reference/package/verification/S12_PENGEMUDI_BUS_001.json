@@ -1,0 +1,37 @@
+{
+  "dialogue_id": "S12_PENGEMUDI_BUS_001",
+  "speaker": "PENGEMUDI BUS",
+  "voice": "Dany Saputra",
+  "duration_seconds": 1.22775,
+  "duration_method": "decoded_pcm_samples_16000hz",
+  "decoded_duration_seconds": 1.22775,
+  "peak": 0.5286884307861328,
+  "source_unchanged": true,
+  "expected_text": "Sudah sampai?",
+  "transcript": "Sudah sampai?",
+  "text_similarity": 1.0,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 0.62,
+      "text": " Sudah sampai?",
+      "words": [
+        {
+          "start": 0.0,
+          "end": 0.36,
+          "word": " Sudah",
+          "probability": 0.569639578461647
+        },
+        {
+          "start": 0.36,
+          "end": 0.62,
+          "word": " sampai?",
+          "probability": 0.09443119168281555
+        }
+      ]
+    }
+  ],
+  "review_required": false,
+  "activity_start": 0.1035625,
+  "activity_end": 0.9853125
+}

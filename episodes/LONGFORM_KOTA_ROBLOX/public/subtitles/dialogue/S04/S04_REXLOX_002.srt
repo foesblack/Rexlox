@@ -1,0 +1,7 @@
+1
+00:00:00,000 --> 00:00:01,340
+Kita baru mulai.
+
+2
+00:00:01,660 --> 00:00:03,980
+Kalian belum lihat bagian paling serunya.

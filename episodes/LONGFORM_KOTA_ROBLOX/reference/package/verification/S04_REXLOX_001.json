@@ -1,0 +1,31 @@
+{
+  "dialogue_id": "S04_REXLOX_001",
+  "speaker": "REXLOX",
+  "voice": "Rehan - Warm, Youthful and Soothing",
+  "duration_seconds": 0.9926875,
+  "duration_method": "decoded_pcm_samples_16000hz",
+  "decoded_duration_seconds": 0.9926875,
+  "peak": 0.9278169870376587,
+  "source_unchanged": true,
+  "expected_text": "Sebentar!",
+  "transcript": "Sebentar!",
+  "text_similarity": 1.0,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 0.5,
+      "text": " Sebentar!",
+      "words": [
+        {
+          "start": 0.0,
+          "end": 0.5,
+          "word": " Sebentar!",
+          "probability": 0.19311318406835198
+        }
+      ]
+    }
+  ],
+  "review_required": false,
+  "activity_start": 0.0463125,
+  "activity_end": 0.8320625
+}

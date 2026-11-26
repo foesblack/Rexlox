@@ -1,0 +1,37 @@
+{
+  "dialogue_id": "S03_REXLOX_005",
+  "speaker": "REXLOX",
+  "voice": "Rehan - Warm, Youthful and Soothing",
+  "duration_seconds": 1.149375,
+  "duration_method": "decoded_pcm_samples_16000hz",
+  "decoded_duration_seconds": 1.149375,
+  "peak": 0.8570206761360168,
+  "source_unchanged": true,
+  "expected_text": "Ikuti aku.",
+  "transcript": "Ikuti aku.",
+  "text_similarity": 1.0,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 0.72,
+      "text": " Ikuti aku.",
+      "words": [
+        {
+          "start": 0.0,
+          "end": 0.4,
+          "word": " Ikuti",
+          "probability": 0.40964414924383163
+        },
+        {
+          "start": 0.4,
+          "end": 0.72,
+          "word": " aku.",
+          "probability": 0.9431191086769104
+        }
+      ]
+    }
+  ],
+  "review_required": false,
+  "activity_start": 0.1276875,
+  "activity_end": 1.1450625
+}

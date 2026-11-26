@@ -1,0 +1,25 @@
+Lewat Pintu Saja
+
+AKSI:
+Pasar dan transportasi kembali berfungsi. Pedagang bercanda fitur tas sebenarnya berguna. Pemain kecil menunjukkan satu kesempatan tersisa tidak dipakai; Rexlox mengangguk lega. Pengemudi mengajak naik bus melalui pintu, memanggil kembali lelucon lompatan. Rexlox naik normal, warga duduk dan bus berjalan melewati kota ramai.
+
+KAMERA:
+Jangan berhenti pada dialog: pintu membuka, Rexlox menapaki tangga, menoleh ke pemain kecil, bus melaju dengan parallax kota. Reaksi lembut dan senyum kecil setelah konflik selesai.
+
+S14_PEDAGANG_001 | PEDAGANG
+[wry] Yang bagian tas tadi sebenarnya lumayan.
+
+S14_PEMAIN_KECIL_001 | PEMAIN KECIL
+[pleased] Tadi masih sisa satu.
+
+S14_REXLOX_001 | REXLOX
+[relieved] Iya.
+
+S14_PEMAIN_KECIL_002 | PEMAIN KECIL
+[proud] Nggak kita pakai.
+
+S14_PENGEMUDI_BUS_001 | PENGEMUDI BUS
+[friendly] Mau ikut?
+
+S14_PENGEMUDI_BUS_002 | PENGEMUDI BUS
+[playful] Kali ini lewat pintu saja.

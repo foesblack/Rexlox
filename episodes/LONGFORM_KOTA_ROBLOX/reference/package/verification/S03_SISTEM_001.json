@@ -1,0 +1,73 @@
+{
+  "dialogue_id": "S03_SISTEM_001",
+  "speaker": "SISTEM",
+  "voice": "Ganesh",
+  "duration_seconds": 4.127375,
+  "duration_method": "decoded_pcm_samples_16000hz",
+  "decoded_duration_seconds": 4.127375,
+  "peak": 0.5317548513412476,
+  "source_unchanged": true,
+  "expected_text": "Transformasi kota selesai. Pengaturan tersedia di pusat kota.",
+  "transcript": "Transformasi kota selesai. Pengaturan tersedia di pusat kota.",
+  "text_similarity": 1.0,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 3.84,
+      "text": " Transformasi kota selesai. Pengaturan tersedia di pusat kota.",
+      "words": [
+        {
+          "start": 0.0,
+          "end": 0.68,
+          "word": " Transformasi",
+          "probability": 0.7241043746471405
+        },
+        {
+          "start": 0.68,
+          "end": 0.96,
+          "word": " kota",
+          "probability": 0.7597514986991882
+        },
+        {
+          "start": 0.96,
+          "end": 1.68,
+          "word": " selesai.",
+          "probability": 0.8456275860468546
+        },
+        {
+          "start": 2.04,
+          "end": 2.42,
+          "word": " Pengaturan",
+          "probability": 0.7966743111610413
+        },
+        {
+          "start": 2.42,
+          "end": 2.94,
+          "word": " tersedia",
+          "probability": 0.16682329392400183
+        },
+        {
+          "start": 2.94,
+          "end": 3.22,
+          "word": " di",
+          "probability": 0.8564149141311646
+        },
+        {
+          "start": 3.22,
+          "end": 3.58,
+          "word": " pusat",
+          "probability": 0.9463481903076172
+        },
+        {
+          "start": 3.58,
+          "end": 3.84,
+          "word": " kota.",
+          "probability": 0.9793150424957275
+        }
+      ]
+    }
+  ],
+  "review_required": false,
+  "activity_start": 0.070375,
+  "activity_end": 3.9611875
+}

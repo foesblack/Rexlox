@@ -1,0 +1,49 @@
+{
+  "dialogue_id": "S09_REXLOX_001",
+  "speaker": "REXLOX",
+  "voice": "Rehan - Warm, Youthful and Soothing",
+  "duration_seconds": 3.0824375,
+  "duration_method": "decoded_pcm_samples_16000hz",
+  "decoded_duration_seconds": 3.0824375,
+  "peak": 0.5825588703155518,
+  "source_unchanged": true,
+  "expected_text": "Aku kira aturannya sama…",
+  "transcript": "Aku kira aturannya sama…",
+  "text_similarity": 1.0,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 3.06,
+      "text": " Aku kira aturannya sama…",
+      "words": [
+        {
+          "start": 0.0,
+          "end": 0.38,
+          "word": " Aku",
+          "probability": 0.63108891248703
+        },
+        {
+          "start": 0.38,
+          "end": 0.9,
+          "word": " kira",
+          "probability": 0.7700042724609375
+        },
+        {
+          "start": 0.9,
+          "end": 1.92,
+          "word": " aturannya",
+          "probability": 0.6957787871360779
+        },
+        {
+          "start": 1.92,
+          "end": 3.06,
+          "word": " sama…",
+          "probability": 0.496154751162976
+        }
+      ]
+    }
+  ],
+  "review_required": false,
+  "activity_start": 0.1275625,
+  "activity_end": 2.796125
+}

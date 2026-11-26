@@ -1,0 +1,98 @@
+{
+  "dialogue_id": "S09_PENJAGA_001",
+  "speaker": "PENJAGA",
+  "voice": "Akbar",
+  "duration_seconds": 4.989375,
+  "duration_method": "decoded_pcm_samples_16000hz",
+  "decoded_duration_seconds": 4.989375,
+  "peak": 0.7016249299049377,
+  "source_unchanged": true,
+  "expected_text": "Jalur menuju tiga sakelar sudah terlihat. Tapi beberapa bagiannya putus.",
+  "transcript": "Jalur menuju tiga sakelar sudah terlihat. Tapi beberapa bagiannya putus. ...",
+  "text_similarity": 1.0,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 4.72,
+      "text": " Jalur menuju tiga sakelar sudah terlihat. Tapi beberapa bagiannya putus.",
+      "words": [
+        {
+          "start": 0.0,
+          "end": 0.52,
+          "word": " Jalur",
+          "probability": 0.7934062878290812
+        },
+        {
+          "start": 0.52,
+          "end": 0.82,
+          "word": " menuju",
+          "probability": 0.8052857220172882
+        },
+        {
+          "start": 0.82,
+          "end": 1.08,
+          "word": " tiga",
+          "probability": 0.6856690347194672
+        },
+        {
+          "start": 1.08,
+          "end": 1.44,
+          "word": " sakelar",
+          "probability": 0.2908317805704428
+        },
+        {
+          "start": 1.44,
+          "end": 1.7,
+          "word": " sudah",
+          "probability": 0.978972852230072
+        },
+        {
+          "start": 1.7,
+          "end": 2.14,
+          "word": " terlihat.",
+          "probability": 0.9142985542615255
+        },
+        {
+          "start": 2.64,
+          "end": 3.04,
+          "word": " Tapi",
+          "probability": 0.7390184998512268
+        },
+        {
+          "start": 3.04,
+          "end": 3.66,
+          "word": " beberapa",
+          "probability": 0.9934173822402954
+        },
+        {
+          "start": 3.66,
+          "end": 4.16,
+          "word": " bagiannya",
+          "probability": 0.9526833891868591
+        },
+        {
+          "start": 4.16,
+          "end": 4.72,
+          "word": " putus.",
+          "probability": 0.8792802393436432
+        }
+      ]
+    },
+    {
+      "start": 4.72,
+      "end": 4.96,
+      "text": " ...",
+      "words": [
+        {
+          "start": 4.72,
+          "end": 4.96,
+          "word": " ...",
+          "probability": 0.0425926074385643
+        }
+      ]
+    }
+  ],
+  "review_required": false,
+  "activity_start": 0.1421875,
+  "activity_end": 4.806
+}

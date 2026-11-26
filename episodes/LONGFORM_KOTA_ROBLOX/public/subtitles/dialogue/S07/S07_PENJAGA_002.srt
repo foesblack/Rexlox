@@ -1,0 +1,7 @@
+1
+00:00:00,000 --> 00:00:02,180
+Yang jatuh akan tertahan di ruang tunggu.
+
+2
+00:00:02,620 --> 00:00:05,060
+Mereka baru bisa kembali setelah kota dipulihkan.

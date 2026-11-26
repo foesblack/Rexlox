@@ -1,0 +1,61 @@
+{
+  "dialogue_id": "S14_PEDAGANG_001",
+  "speaker": "PEDAGANG",
+  "voice": "Dany Saputra",
+  "duration_seconds": 3.4743125,
+  "duration_method": "decoded_pcm_samples_16000hz",
+  "decoded_duration_seconds": 3.4743125,
+  "peak": 0.4236976206302643,
+  "source_unchanged": true,
+  "expected_text": "Yang bagian tas tadi sebenarnya lumayan.",
+  "transcript": "Yang bagian tas tadi sebenarnya lumayan.",
+  "text_similarity": 1.0,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 3.0,
+      "text": " Yang bagian tas tadi sebenarnya lumayan.",
+      "words": [
+        {
+          "start": 0.0,
+          "end": 0.6,
+          "word": " Yang",
+          "probability": 0.15773609280586243
+        },
+        {
+          "start": 0.6,
+          "end": 1.0,
+          "word": " bagian",
+          "probability": 0.9282973408699036
+        },
+        {
+          "start": 1.0,
+          "end": 1.24,
+          "word": " tas",
+          "probability": 0.014033969750016695
+        },
+        {
+          "start": 1.24,
+          "end": 1.66,
+          "word": " tadi",
+          "probability": 0.2644804446414734
+        },
+        {
+          "start": 1.66,
+          "end": 2.44,
+          "word": " sebenarnya",
+          "probability": 0.7687252163887024
+        },
+        {
+          "start": 2.44,
+          "end": 3.0,
+          "word": " lumayan.",
+          "probability": 0.9351708292961121
+        }
+      ]
+    }
+  ],
+  "review_required": false,
+  "activity_start": 0.0583125,
+  "activity_end": 3.28675
+}

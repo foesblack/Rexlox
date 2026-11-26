@@ -1,0 +1,62 @@
+REXLOX — SELURUH KOTAKU BERUBAH JADI ROBLOX! — LONGFORM 4K
+
+TUGAS DAN BATAS PEKERJAAN
+Implementasikan seluruh 15 scene menjadi animasi 3D R6 di proyek REXLOX yang sudah ada. Paket berisi 117 rekaman unik yang ditempatkan pada 121 dialog; empat penempatan S08 menggunakan ulang cold open S01. Baca paket ini tanpa membutuhkan percakapan sebelumnya. Kerjakan source code dan validasi non-render sampai siap dirender pengguna melalui npm run render. Jangan menjalankan still, render:test, render, export frame/video, preview visual, atau memanggil layanan audio/image. Jangan membuat ulang audio. Ini paket produksi, bukan video yang sudah dirender.
+
+REPOSITORY, INSPEKSI, DAN GIT
+Repository: https://github.com/foesblack/Rexlox
+Lokasi yang pernah dipakai: F:\Rexlox\work\Rexlox dan F:\Rexlox Repo\Rexlox. Periksa lokasi checkout sebenarnya; jangan menganggap salah satunya pasti ada. Baca AGENTS.md yang berlaku, git status, README, package.json, struktur episode, master rig dan Character Bible sebelum mengubah kode. Cari referensi karakter di references/characters/character-sheet-v1.1.png jika tersedia. Pakai komponen, rig dan fungsi animasi yang sudah ada. Jangan membuat proyek/repository pengganti, menghapus episode lama atau menimpa perubahan lokal pengguna. Buat branch feat/longform-kota-roblox pada checkout yang sesuai. Setelah implementasi dan validasi non-render: commit, push branch dan siapkan PR jika akses tersedia. Tidak force push dan tidak merge main. Laporkan status Git sebenarnya bila akses tidak tersedia.
+
+INPUT DAN SUMBER KEBENARAN
+1. naskah.txt serta scenes/Sxx/naskah_adegan.txt: dialog, speaker, ekspresi dan arahan visual.
+2. dialogue_manifest.json: urutan seluruh 121 penempatan, suara, MP3 final, durasi dan timestamp.
+3. audio/dialogue/Sxx/*.mp3: satu dialog satu berkas, termasuk empat salinan identik untuk pengulangan cold open. Mainkan masing-masing tepat sekali pada penempatannya. Jangan mainkan berkas sumber pengulangan dua kali bersamaan.
+4. subtitles/dialogue/Sxx/*.srt: waktu LOKAL terhadap MP3 individual. Jangan dianggap timestamp global.
+5. timing.json, dialogue_timestamps.csv, dialogue_global.srt dan narasi.srt: susunan film dengan jeda aksi editorial yang terkoordinasi.
+6. storyboard.json: urutan kejadian dan kamera 15 scene; continuity_notes.json dan npc_plan.json mengikat kontinuitas serta keramaian kota.
+7. verification/*.json: pengukuran/transkripsi lokal, bukan naskah pengganti.
+8. audio/reference_timeline.mp3 dan narasi.mp3: referensi seluruh dialog dengan keheningan; tidak mengandung musik/SFX. Jangan diputar bersamaan dengan MP3 individual.
+9. voice_cast.json dan elevenlabs_usage.json: pembagian suara final dan penggunaan kredit. Ganesh=NARATOR/SISTEM, Rehan=REXLOX; NPC mengikuti manifest, bukan ditebak dari nama voice.
+
+FORMAT DAN IDENTITAS VISUAL
+Target 3840x2160, 16:9, 30 fps. Gunakan arah produksi longform 3D yang diminta pengguna, sebagai pembaruan atas aturan lama 2D/1080p. Remotion mengatur frame, kamera, audio dan caption. Inspeksi dukungan Three.js, React Three Fiber atau @remotion/three dalam repo sebelum menambah dependensi. Jangan mengubah proyek lama menjadi sistem lain secara menyeluruh. Gerak harus deterministik berdasarkan frame, termasuk langkah dan platform; jangan bergantung pada jam, random tanpa seed, atau simulasi physics yang berjalan bebas.
+Master Rexlox: R6 pendek blocky, kepala dan tangan kuning, rambut hitam runcing, goggles biru di dahi, hoodie biru dengan R putih, celana hitam dan sepatu putih. Pertahankan bentuk, proporsi, rambut, wajah, pakaian, rig dan pivot anatomis dari master. Rambut, mata, kepala dan goggles bergerak sebagai satu hierarki. Jangan memakai ayah/ibu atau anggota keluarga: mereka tidak ada pada cerita ini. NPC baru adalah warga kota dan pemain, bukan modifikasi master Rexlox. Karakter yang berbagi voice tetap avatar berbeda. Simpan cast_visual.json yang menghubungkan speaker ke rig, usia/pakaian, tinggi, ekspresi dan scene kemunculan.
+Tidak memakai gambar AI sebagai frame film, slideshow, billboard wajah frontal untuk mengganti tubuh 3D, atau latar lapangan hijau kosong.
+
+CERITA DAN KONTINUITAS
+Mekanik kota ini fiksi cerita, bukan pengumuman resmi Roblox. Tidak perlu nama map asli atau klaim tren. Tidak ada DAY, subplot keluarga atau CTA baru. Narator tetap sudut pandang kamu.
+100 kesempatan awal adalah RESPawn BERSAMA. Demonstrasi pertama 100 ke 99. Saat krisis bus tersisa 2; satu warga jauh gagal saat Rexlox melompat sehingga 2 ke 1. Rexlox menggantung di balkon dan BELUM respawn. Warga membantunya naik. Bus kosong jatuh hanya setelah semua penumpang aman. Angka 1 tidak habis sampai pemulihan. Jika habis, pemain gagal tertahan di ruang tunggu sampai kota pulih; bukan kematian dunia nyata. Tiga sakelar harus terus ditahan serentak, bukan di-tap lalu ditinggalkan. Balok cadangan ditanam di S10 dan dibayar di S12. Pemulihan S13 dilakukan dengan tombol pusat setelah pintu terbuka. Semua warga kembali aman.
+
+PENYUTRADARAAN SEMUA SCENE
+Baca events dan camera_direction tiap scene pada storyboard.json. Implementasikan semuanya dengan shot list manual yang berisi rentang frame, tujuan informasi/emosi, posisi/target kamera, lensa, blocking, aksi, reaksi, kontak properti dan SFX. autoShots berdasarkan speaker saja tidak cukup.
+S01: konflik bus dan tangan tergelincir langsung terlihat; close-up angka 1 dan ketakutan Rexlox. S02: reveal tubuh/kota melalui aksi bangun, lampu, jendela dan warga. S03: demonstrasi inventory dan balok menunjukkan sebab-akibat nyata. S04: pilihan panel terbaca sebelum diaktifkan dan jalan berubah. S05: kesenangan warga awalnya nyata, lalu satu kegagalan memakai satu respawn. S06: crowd saling menghalangi, pemain kecil mengenali angka turun. S07: aturan bersama dan tiga jalur dijelaskan lewat lingkungan/panel yang bisa dipahami. S08: ulang empat dialog cold open dengan audio identik, lanjutkan penyangga dan evakuasi bus penuh; geografi harus konsisten. S09: beri ruang reaksi kecewa dan pengakuan Rexlox. S10: pembagian tugas, jalan servis, pola platform dan balok cadangan ditunjukkan, diikuti montase pekerjaan yang benar-benar membuka rute. S11: cross-cut tiga sakelar dengan indikator warna konsisten; semua tetap menahan. S12: Rexlox membatalkan lompatan, memakai cadangan, menunggu pola dan menguji pijakan sebelum menyeberang. S13: keputusan emosional lalu pemulihan terlihat bertahap. S14: warga kembali beraktivitas, Rexlox masuk bus lewat pintu sebagai callback. S15: di game Roblox, Rexlox membaca aturan, teman ikut berhenti lalu membaca; akhiri aksi komedi tanpa ceramah tambahan.
+
+ACTING YANG HIDUP
+Ekspresi bukan senyum/mulut terbuka permanen. Susun kurva emosi Rexlox: senang/percaya diri S02–05, meremehkan lalu cemas S06–07, takut dan terbantu S08, malu lalu mau mendengar S09, fokus bekerja sama S10–12, menyesal dan lega S13–14, berhati-hati dengan humor S15. Penjaga, petugas, pengemudi dan pemain kecil punya reaksi yang berbeda dan tetap bereaksi saat diam.
+Tatapan mengarah dulu, kepala mengikuti, tubuh memindah berat, tangan menyentuh prop, objek merespons, lalu settle. Gerak idle sinus dan kamera zoom tidak boleh menjadi pengganti acting. Buat antisipasi, aksen dan recovery untuk lompatan, menapak, mengangkat balok, menahan sakelar, menyentuh panel, menarik diri ke balkon, serta naik bus. Kaki menapak sesuai langkah, tangan tidak menembus benda. Mulut mengikuti aktivitas ujaran MP3 dan menutup saat diam. Word activity bukan data viseme fonem presisi; jangan mengklaim lip-sync fonem tanpa data.
+
+PANEL DAN KAMERA
+Panel dipasang di depan-samping karakter dengan jarak bebas dari torso. Permukaan depan menghadap karakter; insert kamera hampir tegak lurus agar teks terbaca. Tangan menyentuh sisi depan tombol dan tidak menutupi status penting. Jangan tampilkan panel tipis dari belakang, miring tak terbaca, menembus badan atau melayang melekat tanpa penyangga jelas. Buktikan alur: sebelum sentuh, kontak, status berubah, konsekuensi.
+Variasikan wide untuk geografi/crowd, medium untuk interaksi, insert untuk pilihan/angka dan close-up untuk keputusan. Perubahan shot punya alasan informasi. Jangan orbit, shake atau zoom tiap kalimat. Setiap scene tetap memiliki aksi saat dialog berhenti; boleh memberi waktu tambahan untuk evakuasi, pembangunan atau reaksi yang bermakna.
+
+KOTA RAMAI DAN LATAR BERKEDALAMAN
+Ikuti npc_plan.json: 16 basis varian rig dengan usia, pakaian dan pekerjaan berbeda; wide kota 40–60 warga, pasar 15–30, crowd bermain 20–35, latar dialog 4–10 bila framing memungkinkan. Buat LOD/instancing untuk jarak jauh; figur latar tidak perlu semua bicara. Stagger langkah, blink, tatapan dan tugas mereka. Hindari loop gerak serempak atau orang berbaris tanpa tujuan.
+Gunakan foreground, area aksi dan background: trotoar/tiang/pagar, karakter/prop, toko/gedung/jalan bersimpang/skylines. Pasar, halte, pusat pengaturan, jalan layang, jalur servis dan platform memiliki geografi yang nyambung. Banyak NPC bukan berarti memenuhi semua close-up. Warga harus membantu saat krisis; jangan menghilang atau berdiri tersenyum saat bus jatuh.
+Cahaya berarah, fill terkendali, bayangan kontak di kaki/prop dan pemisahan warna dari latar. Material R6 tetap sederhana namun memiliki volume, roughness dan kontak cahaya. Jangan mengganti detail lingkungan dengan bloom berat atau tekstur berisik. Kondisi kota normal S02 dan S14 harus terasa tempat sama sebelum/sesudah transformasi.
+
+AUDIO, SUBTITLE DAN WAKTU
+Audio final tidak boleh dipotong, dipercepat, diganti voice atau diregenerasi. Pasang MP3 individual mengikuti timing.json. SRT dibuat lokal dari MP3, satu kalimat/ucapan pendek per cue; tag ekspresi, label speaker dan ID bukan caption. Gunakan safe area, outline yang cukup, maksimum dua baris jika memungkinkan.
+Durasi MP3 dan cue lokal diukur. Jeda serta offset global adalah susunan editorial yang bisa diubah untuk aksi bermakna. Jika retiming: perbarui timing.json, manifest global fields, CSV, seluruh SRT global/scene, shot list, SFX, durasi komposisi dan reference mix bersamaan. Jangan mengubah timestamp lokal dalam MP3. Tidak perlu mengejar angka durasi tertentu atau menambahkan filler.
+Gunakan ambience kota, bus/rem/pintu, langkah, lampu terbentur, inventory, kontak balok, panel, platform bergerak dan pemulihan sesuai aksi. Musik diturunkan di bawah dialog; beri keheningan relatif di S09. Gunakan aset berlisensi yang sudah tersedia, atau laporkan placeholder jelas. Jangan memakai kredit ElevenLabs untuk SFX/musik.
+
+NPM DAN VALIDASI NON-RENDER
+Pertahankan/siapkan script agar pengguna bisa menjalankan sendiri:
+npm install
+npx playwright install chromium
+npm run validate
+npm run still -- 60 300 1000 1760 2450 2950
+npm run render:test
+npm run render
+Periksa isi script sebelum menjalankan. Claude hanya boleh typecheck/lint serta validasi aset/timeline yang tidak memanggil render/still/browser preview. Jangan menjalankan still, render:test, render atau export apa pun. Berikan contoh frame pemeriksaan khusus panel S04, bus S08, tiga sakelar S11, jembatan S12 dan pemulihan S13 berdasarkan timeline aktual tanpa mengeksekusi.
+Validasi: 15 scene, 121 penempatan, 117 audio unik, empat pengulangan identik, seluruh ID/voice/caption benar, MP3 asli tidak berubah, cue lokal dalam durasi MP3, offset global sesuai frame, tidak ada overlap dialog tak disengaja, font/aset tersedia, cast konsisten, geometri panel terpisah dan transformasi deterministik. Typecheck tidak membuktikan ekspresi, gerak atau clipping; laporkan kebutuhan pemeriksaan visual pengguna dengan jujur.
+Serahkan kode seluruh scene, shot list manual, cast_visual.json, hasil validasi non-render, daftar placeholder jika ada, perintah render lokal, commit dan status PR sebenarnya. Jangan hanya menghasilkan proposal atau satu scene contoh.

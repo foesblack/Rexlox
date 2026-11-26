@@ -1,0 +1,15 @@
+1
+00:00:05,000 --> 00:00:05,880
+Rexlox?
+
+2
+00:00:07,733 --> 00:00:09,873
+Aku tadi benar-benar senang.
+
+3
+00:00:11,933 --> 00:00:15,813
+Aku pikir semua orang pasti mau main seperti aku.
+
+4
+00:00:18,300 --> 00:00:19,960
+Terima kasih sudah bantu.

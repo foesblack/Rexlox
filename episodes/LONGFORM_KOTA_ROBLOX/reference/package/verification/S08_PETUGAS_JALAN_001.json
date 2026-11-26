@@ -1,0 +1,49 @@
+{
+  "dialogue_id": "S08_PETUGAS_JALAN_001",
+  "speaker": "PETUGAS JALAN",
+  "voice": "Mizani",
+  "duration_seconds": 2.1159375,
+  "duration_method": "decoded_pcm_samples_16000hz",
+  "decoded_duration_seconds": 2.1159375,
+  "peak": 0.8768577575683594,
+  "source_unchanged": true,
+  "expected_text": "Jangan bergerak! Pegang terus!",
+  "transcript": "Jangan bergerak! Pegang terus!",
+  "text_similarity": 1.0,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 1.88,
+      "text": " Jangan bergerak! Pegang terus!",
+      "words": [
+        {
+          "start": 0.0,
+          "end": 0.38,
+          "word": " Jangan",
+          "probability": 0.9054786860942841
+        },
+        {
+          "start": 0.38,
+          "end": 0.94,
+          "word": " bergerak!",
+          "probability": 0.8285998900731405
+        },
+        {
+          "start": 1.06,
+          "end": 1.48,
+          "word": " Pegang",
+          "probability": 0.00823581509757787
+        },
+        {
+          "start": 1.48,
+          "end": 1.88,
+          "word": " terus!",
+          "probability": 0.3356627888715593
+        }
+      ]
+    }
+  ],
+  "review_required": false,
+  "activity_start": 0.0713125,
+  "activity_end": 1.958375
+}

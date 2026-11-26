@@ -1,0 +1,49 @@
+{
+  "dialogue_id": "S06_PEMAIN_KECIL_002",
+  "speaker": "PEMAIN KECIL",
+  "voice": "Zorin",
+  "duration_seconds": 2.2726875,
+  "duration_method": "decoded_pcm_samples_16000hz",
+  "decoded_duration_seconds": 2.2726875,
+  "peak": 0.5003880262374878,
+  "source_unchanged": true,
+  "expected_text": "Skornya kok makin kecil?",
+  "transcript": "Skornya kok makin kecil?",
+  "text_similarity": 1.0,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 1.86,
+      "text": " Skornya kok makin kecil?",
+      "words": [
+        {
+          "start": 0.0,
+          "end": 0.78,
+          "word": " Skornya",
+          "probability": 0.6633594532807668
+        },
+        {
+          "start": 0.78,
+          "end": 1.02,
+          "word": " kok",
+          "probability": 0.5903301239013672
+        },
+        {
+          "start": 1.02,
+          "end": 1.4,
+          "word": " makin",
+          "probability": 0.8746630251407623
+        },
+        {
+          "start": 1.4,
+          "end": 1.86,
+          "word": " kecil?",
+          "probability": 0.5570591017603874
+        }
+      ]
+    }
+  ],
+  "review_required": false,
+  "activity_start": 0.1260625,
+  "activity_end": 1.979625
+}

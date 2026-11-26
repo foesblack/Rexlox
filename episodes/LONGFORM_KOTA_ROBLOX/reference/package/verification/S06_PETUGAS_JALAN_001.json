@@ -1,0 +1,49 @@
+{
+  "dialogue_id": "S06_PETUGAS_JALAN_001",
+  "speaker": "PETUGAS JALAN",
+  "voice": "Mizani",
+  "duration_seconds": 2.429375,
+  "duration_method": "decoded_pcm_samples_16000hz",
+  "decoded_duration_seconds": 2.429375,
+  "peak": 0.8025166988372803,
+  "source_unchanged": true,
+  "expected_text": "Jangan. Kita tunggu penjelasannya.",
+  "transcript": "Jangan. Kita tunggu penjelasannya.",
+  "text_similarity": 1.0,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 2.14,
+      "text": " Jangan. Kita tunggu penjelasannya.",
+      "words": [
+        {
+          "start": 0.0,
+          "end": 0.5,
+          "word": " Jangan.",
+          "probability": 0.9549503922462463
+        },
+        {
+          "start": 0.98,
+          "end": 1.16,
+          "word": " Kita",
+          "probability": 0.9338504672050476
+        },
+        {
+          "start": 1.16,
+          "end": 1.54,
+          "word": " tunggu",
+          "probability": 0.4829698988992277
+        },
+        {
+          "start": 1.54,
+          "end": 2.14,
+          "word": " penjelasannya.",
+          "probability": 0.775189958512783
+        }
+      ]
+    }
+  ],
+  "review_required": false,
+  "activity_start": 0.0590625,
+  "activity_end": 2.2505
+}

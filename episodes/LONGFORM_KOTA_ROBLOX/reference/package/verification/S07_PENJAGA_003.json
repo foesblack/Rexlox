@@ -1,0 +1,98 @@
+{
+  "dialogue_id": "S07_PENJAGA_003",
+  "speaker": "PENJAGA",
+  "voice": "Akbar",
+  "duration_seconds": 4.3624375,
+  "duration_method": "decoded_pcm_samples_16000hz",
+  "decoded_duration_seconds": 4.3624375,
+  "peak": 0.859680712223053,
+  "source_unchanged": true,
+  "expected_text": "Setelah mode permainan aktif, pengamannya tersebar di jalur pusat kota.",
+  "transcript": "Setelah mode permainan aktif, pengamannya tersebar di jalur pusat kota. ...",
+  "text_similarity": 1.0,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 3.9,
+      "text": " Setelah mode permainan aktif, pengamannya tersebar di jalur pusat kota.",
+      "words": [
+        {
+          "start": 0.0,
+          "end": 0.46,
+          "word": " Setelah",
+          "probability": 0.8126974403858185
+        },
+        {
+          "start": 0.46,
+          "end": 0.64,
+          "word": " mode",
+          "probability": 0.018538350239396095
+        },
+        {
+          "start": 0.64,
+          "end": 1.16,
+          "word": " permainan",
+          "probability": 0.9450015823046366
+        },
+        {
+          "start": 1.16,
+          "end": 1.74,
+          "word": " aktif,",
+          "probability": 0.7147793918848038
+        },
+        {
+          "start": 1.92,
+          "end": 2.34,
+          "word": " pengamannya",
+          "probability": 0.4824043735861778
+        },
+        {
+          "start": 2.34,
+          "end": 2.84,
+          "word": " tersebar",
+          "probability": 0.5505709001531613
+        },
+        {
+          "start": 2.84,
+          "end": 3.0,
+          "word": " di",
+          "probability": 0.680725634098053
+        },
+        {
+          "start": 3.0,
+          "end": 3.3,
+          "word": " jalur",
+          "probability": 0.7946692705154419
+        },
+        {
+          "start": 3.3,
+          "end": 3.64,
+          "word": " pusat",
+          "probability": 0.9212031364440918
+        },
+        {
+          "start": 3.64,
+          "end": 3.9,
+          "word": " kota.",
+          "probability": 0.7840133607387543
+        }
+      ]
+    },
+    {
+      "start": 3.9,
+      "end": 4.34,
+      "text": " ...",
+      "words": [
+        {
+          "start": 3.9,
+          "end": 4.34,
+          "word": " ...",
+          "probability": 0.03956377133727074
+        }
+      ]
+    }
+  ],
+  "review_required": false,
+  "activity_start": 0.08475,
+  "activity_end": 4.1034375
+}

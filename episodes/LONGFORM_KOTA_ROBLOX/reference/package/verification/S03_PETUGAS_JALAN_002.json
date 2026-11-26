@@ -1,0 +1,37 @@
+{
+  "dialogue_id": "S03_PETUGAS_JALAN_002",
+  "speaker": "PETUGAS JALAN",
+  "voice": "Mizani",
+  "duration_seconds": 1.489,
+  "duration_method": "decoded_pcm_samples_16000hz",
+  "decoded_duration_seconds": 1.489,
+  "peak": 0.6770702600479126,
+  "source_unchanged": true,
+  "expected_text": "Ini berguna.",
+  "transcript": "Ini berguna.",
+  "text_similarity": 1.0,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 0.9,
+      "text": " Ini berguna.",
+      "words": [
+        {
+          "start": 0.0,
+          "end": 0.32,
+          "word": " Ini",
+          "probability": 0.2555984556674957
+        },
+        {
+          "start": 0.32,
+          "end": 0.9,
+          "word": " berguna.",
+          "probability": 0.810825894276301
+        }
+      ]
+    }
+  ],
+  "review_required": false,
+  "activity_start": 0.1249375,
+  "activity_end": 1.22425
+}

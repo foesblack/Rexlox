@@ -1,0 +1,37 @@
+{
+  "dialogue_id": "S05_PEMAIN_KECIL_001",
+  "speaker": "PEMAIN KECIL",
+  "voice": "Zorin",
+  "duration_seconds": 1.64575,
+  "duration_method": "decoded_pcm_samples_16000hz",
+  "decoded_duration_seconds": 1.64575,
+  "peak": 0.2831105887889862,
+  "source_unchanged": true,
+  "expected_text": "Ini jauh.",
+  "transcript": "Ini jauh.",
+  "text_similarity": 1.0,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 1.22,
+      "text": " Ini jauh.",
+      "words": [
+        {
+          "start": 0.0,
+          "end": 0.4,
+          "word": " Ini",
+          "probability": 0.2955048084259033
+        },
+        {
+          "start": 0.4,
+          "end": 1.22,
+          "word": " jauh.",
+          "probability": 0.7274225056171417
+        }
+      ]
+    }
+  ],
+  "review_required": false,
+  "activity_start": 0.193875,
+  "activity_end": 1.314875
+}

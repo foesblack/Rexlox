@@ -1,0 +1,31 @@
+Pagi Paling Menyenangkan
+
+AKSI:
+Rexlox terbangun dalam tubuh R6. Saat melompat, kepala membentur lampu dengan efek komedi. Ia membuka tirai: kota padat berubah menjadi Roblox. Ibu pekerja mencoba melipat koran kaku; warga lain terhalang pagar. Rexlox menunjukkan inventory dan cara mendekat sebelum melompati pagar. Warga beragam tetap beraktivitas di tiga lapisan kedalaman.
+
+KAMERA:
+Establishing kota singkat lalu tracking mengikuti Rexlox melewati warga. Reveal transformasi lewat foreground jendela, jalan, dan skyline; bukan bidang hijau kosong.
+
+S02_REXLOX_001 | REXLOX
+[confused] Lho?
+
+S02_REXLOX_002 | REXLOX
+[curious] Tunggu…
+
+S02_REXLOX_003 | REXLOX
+[excited] Ini baru bangun tidur!
+
+S02_WARGA_KORAN_001 | WARGA KORAN
+[annoyed] Dari tadi nggak bisa dilipat!
+
+S02_REXLOX_004 | REXLOX
+[excited] Nggak usah dibuka!
+
+S02_WARGA_PAGAR_001 | WARGA PAGAR
+[surprised] Bisa begitu?
+
+S02_REXLOX_005 | REXLOX
+[confident] Bisa! Sekarang semuanya Roblox!
+
+S02_REXLOX_006 | REXLOX
+[guiding] Dekatkan dulu ke pagarnya. Baru lompat.

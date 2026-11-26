@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:01,560
+Justru lebih gampang!
+
+2
+00:00:01,840 --> 00:00:03,640
+Jalan bisa dibangun sendiri.
+
+3
+00:00:04,260 --> 00:00:05,720
+Barang bisa masuk tas.
+
+4
+00:00:06,060 --> 00:00:07,600
+Kalau salah, tinggal ulang.

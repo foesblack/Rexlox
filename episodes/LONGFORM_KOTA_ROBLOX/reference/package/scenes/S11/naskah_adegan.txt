@@ -1,0 +1,25 @@
+Tiga Sakelar
+
+AKSI:
+Petugas menahan sakelar pertama. Pengemudi mencapai kedua melalui jalan servis. Pemain kecil dan Rexlox melewati platform dengan pola yang dipelajari. Pemain kecil menahan ketiga; Rexlox menuju pintu pusat. Ketiganya harus tetap menahan sakelar, bukan meninggalkan posisi setelah satu sentuhan. Pintu terbuka tetapi jalur akhir memiliki celah.
+
+KAMERA:
+Cross-cut tiga lokasi dengan warna penanda konsisten. Kabel/indikator menyala satu demi satu. Gunakan beat antisipasi dan pijakan sebelum perpindahan berat badan.
+
+S11_PETUGAS_JALAN_001 | PETUGAS JALAN
+[focused] Satu aktif.
+
+S11_PENGEMUDI_BUS_001 | PENGEMUDI BUS
+[relieved] Dua.
+
+S11_PEMAIN_KECIL_001 | PEMAIN KECIL
+[focused] Dua naik… satu turun…
+
+S11_PEMAIN_KECIL_002 | PEMAIN KECIL
+[guiding] Sekarang.
+
+S11_PEMAIN_KECIL_003 | PEMAIN KECIL
+[excited] Tiga!
+
+S11_PENJAGA_001 | PENJAGA
+[guiding] Pintu terbuka. Semua tetap di posisi. Rexlox, jalurmu sudah siap.

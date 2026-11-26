@@ -1,0 +1,24 @@
+{
+  "speakers": {
+    "PENGEMUDI BUS": "Dany Saputra",
+    "REXLOX": "Rehan - Warm, Youthful and Soothing",
+    "SISTEM": "Ganesh",
+    "NARATOR": "Ganesh",
+    "WARGA KORAN": "Zorin",
+    "WARGA PAGAR": "Dany Saputra",
+    "PEDAGANG": "Dany Saputra",
+    "PETUGAS JALAN": "Mizani",
+    "PEMAIN KECIL": "Zorin",
+    "WARGA PEMANGGIL": "Zorin",
+    "PENJAGA": "Akbar",
+    "PEGAWAI": "Dany Saputra",
+    "WARGA PELONCAT": "Dany Saputra",
+    "WARGA PENUMPANG": "Zorin",
+    "TEMAN": "Dany Saputra"
+  },
+  "fixed_main_voices": {
+    "NARATOR": "Ganesh",
+    "REXLOX": "Rehan"
+  },
+  "note": "Suara NPC dipilih dengan izin pengguna. Bian dan Tio terkunci langganan sehingga tidak digunakan. Tiap peran tetap memakai suara sama pada semua scene. Peran keluarga tidak muncul."
+}

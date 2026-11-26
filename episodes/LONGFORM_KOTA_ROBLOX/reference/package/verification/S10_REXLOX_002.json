@@ -1,0 +1,52 @@
+{
+  "dialogue_id": "S10_REXLOX_002",
+  "speaker": "REXLOX",
+  "voice": "Rehan - Warm, Youthful and Soothing",
+  "duration_seconds": 1.9591875,
+  "duration_method": "decoded_pcm_samples_16000hz",
+  "decoded_duration_seconds": 1.9591875,
+  "peak": 0.6995809078216553,
+  "source_unchanged": true,
+  "expected_text": "Kamu sudah lihat polanya?",
+  "transcript": "Kamu sudah lihat polanya?",
+  "text_similarity": 1.0,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 1.6,
+      "text": " Kamu sudah lihat polanya?",
+      "words": [
+        {
+          "start": 0.0,
+          "end": 0.6,
+          "word": " Kamu",
+          "probability": 0.9283638596534729
+        },
+        {
+          "start": 0.6,
+          "end": 0.82,
+          "word": " sudah",
+          "probability": 0.9841238856315613
+        },
+        {
+          "start": 0.82,
+          "end": 1.12,
+          "word": " lihat",
+          "probability": 0.9705145955085754
+        },
+        {
+          "start": 1.12,
+          "end": 1.6,
+          "word": " polanya?",
+          "probability": 0.965245395898819
+        }
+      ]
+    }
+  ],
+  "review_required": false,
+  "activity_start": 0.1113125,
+  "activity_end": 1.7700625,
+  "first_pass_transcript": "Kamu sudah lihat polanya? Terima kasih.",
+  "first_pass_similarity": 0.7868852459016393,
+  "second_pass_model": "local_faster_whisper_medium_int8"
+}

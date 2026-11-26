@@ -1,0 +1,63 @@
+{
+  "dialogue_id": "S08_PENGEMUDI_BUS_002",
+  "speaker": "PENGEMUDI BUS",
+  "voice": "Dany Saputra",
+  "duration_seconds": 2.429375,
+  "duration_method": "decoded_pcm_samples_16000hz",
+  "decoded_duration_seconds": 2.429375,
+  "peak": 0.9117670655250549,
+  "source_unchanged": true,
+  "expected_text": "Jangan lompat! Tunggu bantuan!",
+  "transcript": "Jangan lompat! Tunggu bantuan! ...",
+  "text_similarity": 1.0,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 2.04,
+      "text": " Jangan lompat! Tunggu bantuan!",
+      "words": [
+        {
+          "start": 0.0,
+          "end": 0.36,
+          "word": " Jangan",
+          "probability": 0.9292519092559814
+        },
+        {
+          "start": 0.36,
+          "end": 1.02,
+          "word": " lompat!",
+          "probability": 0.8749146660168966
+        },
+        {
+          "start": 1.18,
+          "end": 1.52,
+          "word": " Tunggu",
+          "probability": 0.8953192631403605
+        },
+        {
+          "start": 1.52,
+          "end": 2.04,
+          "word": " bantuan!",
+          "probability": 0.8247726162274679
+        }
+      ]
+    },
+    {
+      "start": 2.04,
+      "end": 2.22,
+      "text": " ...",
+      "words": [
+        {
+          "start": 2.04,
+          "end": 2.22,
+          "word": " ...",
+          "probability": 0.028989221900701523
+        }
+      ]
+    }
+  ],
+  "review_required": false,
+  "activity_start": 0.045,
+  "activity_end": 2.23725,
+  "reused_from": "S01_PENGEMUDI_BUS_001"
+}

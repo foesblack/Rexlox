@@ -1,0 +1,79 @@
+{
+  "dialogue_id": "S07_PENGEMUDI_BUS_001",
+  "speaker": "PENGEMUDI BUS",
+  "voice": "Dany Saputra",
+  "duration_seconds": 3.78775,
+  "duration_method": "decoded_pcm_samples_16000hz",
+  "decoded_duration_seconds": 3.78775,
+  "peak": 0.9129709601402283,
+  "source_unchanged": true,
+  "expected_text": "Jalan layang bergerak waktu bus kami lewat! Kami tersangkut!",
+  "transcript": "Jalan layang bergerak waktu bus kami lewat! Kami tersangkut!",
+  "text_similarity": 1.0,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 3.54,
+      "text": " Jalan layang bergerak waktu bus kami lewat! Kami tersangkut!",
+      "words": [
+        {
+          "start": 0.0,
+          "end": 0.34,
+          "word": " Jalan",
+          "probability": 0.3679247871041298
+        },
+        {
+          "start": 0.34,
+          "end": 0.62,
+          "word": " layang",
+          "probability": 0.2897777110338211
+        },
+        {
+          "start": 0.62,
+          "end": 1.18,
+          "word": " bergerak",
+          "probability": 0.9832947651545206
+        },
+        {
+          "start": 1.18,
+          "end": 1.5,
+          "word": " waktu",
+          "probability": 0.8961127400398254
+        },
+        {
+          "start": 1.5,
+          "end": 1.72,
+          "word": " bus",
+          "probability": 0.8224961161613464
+        },
+        {
+          "start": 1.72,
+          "end": 1.9,
+          "word": " kami",
+          "probability": 0.1802448183298111
+        },
+        {
+          "start": 1.9,
+          "end": 2.28,
+          "word": " lewat!",
+          "probability": 0.7223052233457565
+        },
+        {
+          "start": 2.64,
+          "end": 2.92,
+          "word": " Kami",
+          "probability": 0.6165707856416702
+        },
+        {
+          "start": 2.92,
+          "end": 3.54,
+          "word": " tersangkut!",
+          "probability": 0.472069588478189
+        }
+      ]
+    }
+  ],
+  "review_required": false,
+  "activity_start": 0.0681875,
+  "activity_end": 3.6158125
+}

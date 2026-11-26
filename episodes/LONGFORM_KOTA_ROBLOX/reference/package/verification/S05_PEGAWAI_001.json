@@ -1,0 +1,52 @@
+{
+  "dialogue_id": "S05_PEGAWAI_001",
+  "speaker": "PEGAWAI",
+  "voice": "Dany Saputra",
+  "duration_seconds": 2.0375625,
+  "duration_method": "decoded_pcm_samples_16000hz",
+  "decoded_duration_seconds": 2.0375625,
+  "peak": 0.881890594959259,
+  "source_unchanged": true,
+  "expected_text": "Biasanya dua puluh menit!",
+  "transcript": "Biasanya dua puluh menit!",
+  "text_similarity": 1.0,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 1.72,
+      "text": " Biasanya dua puluh menit!",
+      "words": [
+        {
+          "start": 0.0,
+          "end": 0.68,
+          "word": " Biasanya",
+          "probability": 0.8293332060178121
+        },
+        {
+          "start": 0.68,
+          "end": 0.92,
+          "word": " dua",
+          "probability": 0.012468096800148487
+        },
+        {
+          "start": 0.92,
+          "end": 1.16,
+          "word": " puluh",
+          "probability": 0.9969002306461334
+        },
+        {
+          "start": 1.16,
+          "end": 1.72,
+          "word": " menit!",
+          "probability": 0.9928591847419739
+        }
+      ]
+    }
+  ],
+  "review_required": false,
+  "activity_start": 0.097625,
+  "activity_end": 1.736125,
+  "first_pass_transcript": "Biasanya dua puluh menit! Terima kasih banyak.",
+  "first_pass_similarity": 0.7058823529411765,
+  "second_pass_model": "local_faster_whisper_medium_int8"
+}

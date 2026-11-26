@@ -1,0 +1,37 @@
+{
+  "dialogue_id": "S09_WARGA_PENUMPANG_002",
+  "speaker": "WARGA PENUMPANG",
+  "voice": "Zorin",
+  "duration_seconds": 1.410625,
+  "duration_method": "decoded_pcm_samples_16000hz",
+  "decoded_duration_seconds": 1.410625,
+  "peak": 0.302900493144989,
+  "source_unchanged": true,
+  "expected_text": "Kami juga.",
+  "transcript": "Kami juga.",
+  "text_similarity": 1.0,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 0.78,
+      "text": " Kami juga.",
+      "words": [
+        {
+          "start": 0.0,
+          "end": 0.42,
+          "word": " Kami",
+          "probability": 0.5167849995195866
+        },
+        {
+          "start": 0.42,
+          "end": 0.78,
+          "word": " juga.",
+          "probability": 0.8327429890632629
+        }
+      ]
+    }
+  ],
+  "review_required": false,
+  "activity_start": 0.1923125,
+  "activity_end": 1.0555625
+}

@@ -1,0 +1,55 @@
+{
+  "dialogue_id": "S13_REXLOX_001",
+  "speaker": "REXLOX",
+  "voice": "Rehan - Warm, Youthful and Soothing",
+  "duration_seconds": 2.690625,
+  "duration_method": "decoded_pcm_samples_16000hz",
+  "decoded_duration_seconds": 2.690625,
+  "peak": 0.4368457794189453,
+  "source_unchanged": true,
+  "expected_text": "Aku tadi benar-benar senang.",
+  "transcript": "Aku tadi benar-benar senang.",
+  "text_similarity": 1.0,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 2.14,
+      "text": " Aku tadi benar-benar senang.",
+      "words": [
+        {
+          "start": 0.0,
+          "end": 0.36,
+          "word": " Aku",
+          "probability": 0.6341814398765564
+        },
+        {
+          "start": 0.36,
+          "end": 0.7,
+          "word": " tadi",
+          "probability": 0.4224590635858476
+        },
+        {
+          "start": 0.7,
+          "end": 1.1,
+          "word": " benar",
+          "probability": 0.9747357964515686
+        },
+        {
+          "start": 1.1,
+          "end": 1.46,
+          "word": "-benar",
+          "probability": 0.9467384616533915
+        },
+        {
+          "start": 1.46,
+          "end": 2.14,
+          "word": " senang.",
+          "probability": 0.87555792927742
+        }
+      ]
+    }
+  ],
+  "review_required": false,
+  "activity_start": 0.117625,
+  "activity_end": 2.665
+}

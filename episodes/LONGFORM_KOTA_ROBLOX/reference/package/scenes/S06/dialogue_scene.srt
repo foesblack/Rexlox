@@ -1,0 +1,47 @@
+1
+00:00:02,500 --> 00:00:04,040
+Jangan berhenti di tengah.
+
+2
+00:00:04,180 --> 00:00:06,300
+Lari, lompat, lanjut!
+
+3
+00:00:13,733 --> 00:00:17,413
+Kak, angka di menara berkurang setiap ada yang balik.
+
+4
+00:00:17,767 --> 00:00:19,347
+Mungkin skor kota.
+
+5
+00:00:20,200 --> 00:00:22,060
+Skornya kok makin kecil?
+
+6
+00:00:23,500 --> 00:00:24,400
+Rexlox.
+
+7
+00:00:24,660 --> 00:00:25,860
+Kembali ke pusat pengaturan.
+
+8
+00:00:26,180 --> 00:00:26,540
+Sekarang.
+
+9
+00:00:26,967 --> 00:00:27,967
+Latihan dulu.
+
+10
+00:00:28,387 --> 00:00:28,987
+Aku sebentar.
+
+11
+00:00:29,900 --> 00:00:30,400
+Jangan.
+
+12
+00:00:30,880 --> 00:00:32,040
+Kita tunggu penjelasannya.

@@ -1,0 +1,616 @@
+{
+ "note": "Satu sumber kebenaran angka RESPAWN KOTA (bersama). Setiap langkah = satu kegagalan yang terlihat (frame = saat warga muncul lagi di titik aman, relatif adegan). S01 = cold open, cermin dari S08 (2 → 1 saat lompatan). Angka 1 bertahan sampai pemulihan S13 (antarmuka hilang setelah tombol PULIHKAN).",
+ "coldOpen": {
+  "scene": "S01",
+  "from": 2,
+  "to": 1,
+  "frame": 205,
+  "cause": "S01 (cold open, cermin S08): warga jauh gagal saat Rexlox melompat"
+ },
+ "restore": {
+  "scene": "S13",
+  "frame": 640
+ },
+ "steps": [
+  {
+   "value": 100,
+   "scene": "S04",
+   "frame": 972,
+   "cause": "S04: Rexlox menekan tombol MODE PERMAINAN (kontak f966); menara menyala RESPAWN KOTA 100"
+  },
+  {
+   "value": 99,
+   "scene": "S05",
+   "frame": 1040,
+   "cause": "S05: Warga Peloncat meleset di celah jalur Rexlox (jatuh f1000), muncul lagi di TITIK AMAN f1040"
+  },
+  {
+   "value": 98,
+   "scene": "S06",
+   "frame": 236,
+   "cause": "S06: peniru #1 jatuh dari pad sempit (terlihat di jalur Rexlox / platform jauh), muncul lagi di TITIK AMAN"
+  },
+  {
+   "value": 97,
+   "scene": "S06",
+   "frame": 262,
+   "cause": "S06: peniru #2 jatuh dari pad sempit (terlihat di jalur Rexlox / platform jauh), muncul lagi di TITIK AMAN"
+  },
+  {
+   "value": 96,
+   "scene": "S06",
+   "frame": 298,
+   "cause": "S06: peniru #3 jatuh dari pad sempit (terlihat di jalur Rexlox / platform jauh), muncul lagi di TITIK AMAN"
+  },
+  {
+   "value": 95,
+   "scene": "S06",
+   "frame": 318,
+   "cause": "S06: peniru #4 jatuh dari pad sempit (terlihat di jalur Rexlox / platform jauh), muncul lagi di TITIK AMAN"
+  },
+  {
+   "value": 94,
+   "scene": "S06",
+   "frame": 351,
+   "cause": "S06: peniru #5 jatuh dari pad sempit (terlihat di jalur Rexlox / platform jauh), muncul lagi di TITIK AMAN"
+  },
+  {
+   "value": 93,
+   "scene": "S06",
+   "frame": 372,
+   "cause": "S06: peniru #6 jatuh dari pad sempit (terlihat di jalur Rexlox / platform jauh), muncul lagi di TITIK AMAN"
+  },
+  {
+   "value": 92,
+   "scene": "S06",
+   "frame": 440,
+   "cause": "S06: peniru #7 jatuh dari pad sempit (terlihat di jalur Rexlox / platform jauh), muncul lagi di TITIK AMAN"
+  },
+  {
+   "value": 91,
+   "scene": "S06",
+   "frame": 470,
+   "cause": "S06: peniru #8 jatuh dari pad sempit (terlihat di jalur Rexlox / platform jauh), muncul lagi di TITIK AMAN"
+  },
+  {
+   "value": 90,
+   "scene": "S06",
+   "frame": 505,
+   "cause": "S06: peniru #9 jatuh dari pad sempit (terlihat di jalur Rexlox / platform jauh), muncul lagi di TITIK AMAN"
+  },
+  {
+   "value": 89,
+   "scene": "S06",
+   "frame": 540,
+   "cause": "S06: peniru #10 jatuh dari pad sempit (terlihat di jalur Rexlox / platform jauh), muncul lagi di TITIK AMAN"
+  },
+  {
+   "value": 88,
+   "scene": "S06",
+   "frame": 568,
+   "cause": "S06: peniru #11 jatuh dari pad sempit (terlihat di jalur Rexlox / platform jauh), muncul lagi di TITIK AMAN"
+  },
+  {
+   "value": 87,
+   "scene": "S06",
+   "frame": 600,
+   "cause": "S06: peniru #12 jatuh dari pad sempit (terlihat di jalur Rexlox / platform jauh), muncul lagi di TITIK AMAN"
+  },
+  {
+   "value": 86,
+   "scene": "S06",
+   "frame": 640,
+   "cause": "S06: peniru #13 jatuh dari pad sempit (terlihat di jalur Rexlox / platform jauh), muncul lagi di TITIK AMAN"
+  },
+  {
+   "value": 85,
+   "scene": "S06",
+   "frame": 690,
+   "cause": "S06: peniru #14 jatuh dari pad sempit (terlihat di jalur Rexlox / platform jauh), muncul lagi di TITIK AMAN"
+  },
+  {
+   "value": 84,
+   "scene": "S06",
+   "frame": 720,
+   "cause": "S06: peniru #15 jatuh dari pad sempit (terlihat di jalur Rexlox / platform jauh), muncul lagi di TITIK AMAN"
+  },
+  {
+   "value": 83,
+   "scene": "S06",
+   "frame": 760,
+   "cause": "S06: peniru #16 jatuh dari pad sempit (terlihat di jalur Rexlox / platform jauh), muncul lagi di TITIK AMAN"
+  },
+  {
+   "value": 82,
+   "scene": "S06",
+   "frame": 790,
+   "cause": "S06: peniru #17 jatuh dari pad sempit (terlihat di jalur Rexlox / platform jauh), muncul lagi di TITIK AMAN"
+  },
+  {
+   "value": 81,
+   "scene": "S06",
+   "frame": 830,
+   "cause": "S06: peniru #18 jatuh dari pad sempit (terlihat di jalur Rexlox / platform jauh), muncul lagi di TITIK AMAN"
+  },
+  {
+   "value": 80,
+   "scene": "S06",
+   "frame": 860,
+   "cause": "S06: peniru #19 jatuh dari pad sempit (terlihat di jalur Rexlox / platform jauh), muncul lagi di TITIK AMAN"
+  },
+  {
+   "value": 79,
+   "scene": "S06",
+   "frame": 900,
+   "cause": "S06: peniru #20 jatuh dari pad sempit (terlihat di jalur Rexlox / platform jauh), muncul lagi di TITIK AMAN"
+  },
+  {
+   "value": 78,
+   "scene": "S06",
+   "frame": 940,
+   "cause": "S06: peniru #21 jatuh dari pad sempit (terlihat di jalur Rexlox / platform jauh), muncul lagi di TITIK AMAN"
+  },
+  {
+   "value": 77,
+   "scene": "S06",
+   "frame": 980,
+   "cause": "S06: peniru #22 jatuh dari pad sempit (terlihat di jalur Rexlox / platform jauh), muncul lagi di TITIK AMAN"
+  },
+  {
+   "value": 76,
+   "scene": "S06",
+   "frame": 1020,
+   "cause": "S06: peniru #23 jatuh dari pad sempit (terlihat di jalur Rexlox / platform jauh), muncul lagi di TITIK AMAN"
+  },
+  {
+   "value": 75,
+   "scene": "S07",
+   "frame": 24,
+   "cause": "S07: warga kota #1 jatuh di platform jauh di belakang pusat kota (FarFalls), cahaya respawn di pad-nya"
+  },
+  {
+   "value": 74,
+   "scene": "S07",
+   "frame": 42,
+   "cause": "S07: warga kota #2 jatuh di platform jauh di belakang pusat kota (FarFalls), cahaya respawn di pad-nya"
+  },
+  {
+   "value": 73,
+   "scene": "S07",
+   "frame": 54,
+   "cause": "S07: warga kota #3 jatuh di platform jauh di belakang pusat kota (FarFalls), cahaya respawn di pad-nya"
+  },
+  {
+   "value": 72,
+   "scene": "S07",
+   "frame": 67,
+   "cause": "S07: warga kota #4 jatuh di platform jauh di belakang pusat kota (FarFalls), cahaya respawn di pad-nya"
+  },
+  {
+   "value": 71,
+   "scene": "S07",
+   "frame": 86,
+   "cause": "S07: warga kota #5 jatuh di platform jauh di belakang pusat kota (FarFalls), cahaya respawn di pad-nya"
+  },
+  {
+   "value": 70,
+   "scene": "S07",
+   "frame": 102,
+   "cause": "S07: warga kota #6 jatuh di platform jauh di belakang pusat kota (FarFalls), cahaya respawn di pad-nya"
+  },
+  {
+   "value": 69,
+   "scene": "S07",
+   "frame": 113,
+   "cause": "S07: warga kota #7 jatuh di platform jauh di belakang pusat kota (FarFalls), cahaya respawn di pad-nya"
+  },
+  {
+   "value": 68,
+   "scene": "S07",
+   "frame": 129,
+   "cause": "S07: warga kota #8 jatuh di platform jauh di belakang pusat kota (FarFalls), cahaya respawn di pad-nya"
+  },
+  {
+   "value": 67,
+   "scene": "S07",
+   "frame": 148,
+   "cause": "S07: warga kota #9 jatuh di platform jauh di belakang pusat kota (FarFalls), cahaya respawn di pad-nya"
+  },
+  {
+   "value": 66,
+   "scene": "S07",
+   "frame": 162,
+   "cause": "S07: warga kota #10 jatuh di platform jauh di belakang pusat kota (FarFalls), cahaya respawn di pad-nya"
+  },
+  {
+   "value": 65,
+   "scene": "S07",
+   "frame": 173,
+   "cause": "S07: warga kota #11 jatuh di platform jauh di belakang pusat kota (FarFalls), cahaya respawn di pad-nya"
+  },
+  {
+   "value": 64,
+   "scene": "S07",
+   "frame": 191,
+   "cause": "S07: warga kota #12 jatuh di platform jauh di belakang pusat kota (FarFalls), cahaya respawn di pad-nya"
+  },
+  {
+   "value": 63,
+   "scene": "S07",
+   "frame": 209,
+   "cause": "S07: warga kota #13 jatuh di platform jauh di belakang pusat kota (FarFalls), cahaya respawn di pad-nya"
+  },
+  {
+   "value": 62,
+   "scene": "S07",
+   "frame": 221,
+   "cause": "S07: warga kota #14 jatuh di platform jauh di belakang pusat kota (FarFalls), cahaya respawn di pad-nya"
+  },
+  {
+   "value": 61,
+   "scene": "S07",
+   "frame": 234,
+   "cause": "S07: warga kota #15 jatuh di platform jauh di belakang pusat kota (FarFalls), cahaya respawn di pad-nya"
+  },
+  {
+   "value": 60,
+   "scene": "S07",
+   "frame": 253,
+   "cause": "S07: warga kota #16 jatuh di platform jauh di belakang pusat kota (FarFalls), cahaya respawn di pad-nya"
+  },
+  {
+   "value": 59,
+   "scene": "S07",
+   "frame": 270,
+   "cause": "S07: warga kota #17 jatuh di platform jauh di belakang pusat kota (FarFalls), cahaya respawn di pad-nya"
+  },
+  {
+   "value": 58,
+   "scene": "S07",
+   "frame": 281,
+   "cause": "S07: warga kota #18 jatuh di platform jauh di belakang pusat kota (FarFalls), cahaya respawn di pad-nya"
+  },
+  {
+   "value": 57,
+   "scene": "S07",
+   "frame": 295,
+   "cause": "S07: warga kota #19 jatuh di platform jauh di belakang pusat kota (FarFalls), cahaya respawn di pad-nya"
+  },
+  {
+   "value": 56,
+   "scene": "S07",
+   "frame": 315,
+   "cause": "S07: warga kota #20 jatuh di platform jauh di belakang pusat kota (FarFalls), cahaya respawn di pad-nya"
+  },
+  {
+   "value": 55,
+   "scene": "S07",
+   "frame": 330,
+   "cause": "S07: warga kota #21 jatuh di platform jauh di belakang pusat kota (FarFalls), cahaya respawn di pad-nya"
+  },
+  {
+   "value": 54,
+   "scene": "S07",
+   "frame": 340,
+   "cause": "S07: warga kota #22 jatuh di platform jauh di belakang pusat kota (FarFalls), cahaya respawn di pad-nya"
+  },
+  {
+   "value": 53,
+   "scene": "S07",
+   "frame": 358,
+   "cause": "S07: warga kota #23 jatuh di platform jauh di belakang pusat kota (FarFalls), cahaya respawn di pad-nya"
+  },
+  {
+   "value": 52,
+   "scene": "S07",
+   "frame": 377,
+   "cause": "S07: warga kota #24 jatuh di platform jauh di belakang pusat kota (FarFalls), cahaya respawn di pad-nya"
+  },
+  {
+   "value": 51,
+   "scene": "S07",
+   "frame": 389,
+   "cause": "S07: warga kota #25 jatuh di platform jauh di belakang pusat kota (FarFalls), cahaya respawn di pad-nya"
+  },
+  {
+   "value": 50,
+   "scene": "S07",
+   "frame": 401,
+   "cause": "S07: warga kota #26 jatuh di platform jauh di belakang pusat kota (FarFalls), cahaya respawn di pad-nya"
+  },
+  {
+   "value": 49,
+   "scene": "S07",
+   "frame": 420,
+   "cause": "S07: warga kota #27 jatuh di platform jauh di belakang pusat kota (FarFalls), cahaya respawn di pad-nya"
+  },
+  {
+   "value": 48,
+   "scene": "S07",
+   "frame": 437,
+   "cause": "S07: warga kota #28 jatuh di platform jauh di belakang pusat kota (FarFalls), cahaya respawn di pad-nya"
+  },
+  {
+   "value": 47,
+   "scene": "S07",
+   "frame": 448,
+   "cause": "S07: warga kota #29 jatuh di platform jauh di belakang pusat kota (FarFalls), cahaya respawn di pad-nya"
+  },
+  {
+   "value": 46,
+   "scene": "S07",
+   "frame": 462,
+   "cause": "S07: warga kota #30 jatuh di platform jauh di belakang pusat kota (FarFalls), cahaya respawn di pad-nya"
+  },
+  {
+   "value": 45,
+   "scene": "S07",
+   "frame": 482,
+   "cause": "S07: warga kota #31 jatuh di platform jauh di belakang pusat kota (FarFalls), cahaya respawn di pad-nya"
+  },
+  {
+   "value": 44,
+   "scene": "S07",
+   "frame": 497,
+   "cause": "S07: warga kota #32 jatuh di platform jauh di belakang pusat kota (FarFalls), cahaya respawn di pad-nya"
+  },
+  {
+   "value": 43,
+   "scene": "S07",
+   "frame": 508,
+   "cause": "S07: warga kota #33 jatuh di platform jauh di belakang pusat kota (FarFalls), cahaya respawn di pad-nya"
+  },
+  {
+   "value": 42,
+   "scene": "S07",
+   "frame": 524,
+   "cause": "S07: warga kota #34 jatuh di platform jauh di belakang pusat kota (FarFalls), cahaya respawn di pad-nya"
+  },
+  {
+   "value": 41,
+   "scene": "S07",
+   "frame": 544,
+   "cause": "S07: warga kota #35 jatuh di platform jauh di belakang pusat kota (FarFalls), cahaya respawn di pad-nya"
+  },
+  {
+   "value": 40,
+   "scene": "S07",
+   "frame": 557,
+   "cause": "S07: warga kota #36 jatuh di platform jauh di belakang pusat kota (FarFalls), cahaya respawn di pad-nya"
+  },
+  {
+   "value": 39,
+   "scene": "S07",
+   "frame": 568,
+   "cause": "S07: warga kota #37 jatuh di platform jauh di belakang pusat kota (FarFalls), cahaya respawn di pad-nya"
+  },
+  {
+   "value": 38,
+   "scene": "S07",
+   "frame": 587,
+   "cause": "S07: warga kota #38 jatuh di platform jauh di belakang pusat kota (FarFalls), cahaya respawn di pad-nya"
+  },
+  {
+   "value": 37,
+   "scene": "S07",
+   "frame": 605,
+   "cause": "S07: warga kota #39 jatuh di platform jauh di belakang pusat kota (FarFalls), cahaya respawn di pad-nya"
+  },
+  {
+   "value": 36,
+   "scene": "S07",
+   "frame": 616,
+   "cause": "S07: warga kota #40 jatuh di platform jauh di belakang pusat kota (FarFalls), cahaya respawn di pad-nya"
+  },
+  {
+   "value": 35,
+   "scene": "S07",
+   "frame": 629,
+   "cause": "S07: warga kota #41 jatuh di platform jauh di belakang pusat kota (FarFalls), cahaya respawn di pad-nya"
+  },
+  {
+   "value": 34,
+   "scene": "S07",
+   "frame": 649,
+   "cause": "S07: warga kota #42 jatuh di platform jauh di belakang pusat kota (FarFalls), cahaya respawn di pad-nya"
+  },
+  {
+   "value": 33,
+   "scene": "S07",
+   "frame": 665,
+   "cause": "S07: warga kota #43 jatuh di platform jauh di belakang pusat kota (FarFalls), cahaya respawn di pad-nya"
+  },
+  {
+   "value": 32,
+   "scene": "S07",
+   "frame": 675,
+   "cause": "S07: warga kota #44 jatuh di platform jauh di belakang pusat kota (FarFalls), cahaya respawn di pad-nya"
+  },
+  {
+   "value": 31,
+   "scene": "S07",
+   "frame": 691,
+   "cause": "S07: warga kota #45 jatuh di platform jauh di belakang pusat kota (FarFalls), cahaya respawn di pad-nya"
+  },
+  {
+   "value": 30,
+   "scene": "S07",
+   "frame": 711,
+   "cause": "S07: warga kota #46 jatuh di platform jauh di belakang pusat kota (FarFalls), cahaya respawn di pad-nya"
+  },
+  {
+   "value": 29,
+   "scene": "S07",
+   "frame": 724,
+   "cause": "S07: warga kota #47 jatuh di platform jauh di belakang pusat kota (FarFalls), cahaya respawn di pad-nya"
+  },
+  {
+   "value": 28,
+   "scene": "S07",
+   "frame": 735,
+   "cause": "S07: warga kota #48 jatuh di platform jauh di belakang pusat kota (FarFalls), cahaya respawn di pad-nya"
+  },
+  {
+   "value": 27,
+   "scene": "S07",
+   "frame": 753,
+   "cause": "S07: warga kota #49 jatuh di platform jauh di belakang pusat kota (FarFalls), cahaya respawn di pad-nya"
+  },
+  {
+   "value": 26,
+   "scene": "S07",
+   "frame": 772,
+   "cause": "S07: warga kota #50 jatuh di platform jauh di belakang pusat kota (FarFalls), cahaya respawn di pad-nya"
+  },
+  {
+   "value": 25,
+   "scene": "S07",
+   "frame": 783,
+   "cause": "S07: warga kota #51 jatuh di platform jauh di belakang pusat kota (FarFalls), cahaya respawn di pad-nya"
+  },
+  {
+   "value": 24,
+   "scene": "S07",
+   "frame": 796,
+   "cause": "S07: warga kota #52 jatuh di platform jauh di belakang pusat kota (FarFalls), cahaya respawn di pad-nya"
+  },
+  {
+   "value": 23,
+   "scene": "S07",
+   "frame": 816,
+   "cause": "S07: warga kota #53 jatuh di platform jauh di belakang pusat kota (FarFalls), cahaya respawn di pad-nya"
+  },
+  {
+   "value": 22,
+   "scene": "S07",
+   "frame": 832,
+   "cause": "S07: warga kota #54 jatuh di platform jauh di belakang pusat kota (FarFalls), cahaya respawn di pad-nya"
+  },
+  {
+   "value": 21,
+   "scene": "S07",
+   "frame": 843,
+   "cause": "S07: warga kota #55 jatuh di platform jauh di belakang pusat kota (FarFalls), cahaya respawn di pad-nya"
+  },
+  {
+   "value": 20,
+   "scene": "S07",
+   "frame": 858,
+   "cause": "S07: warga kota #56 jatuh di platform jauh di belakang pusat kota (FarFalls), cahaya respawn di pad-nya"
+  },
+  {
+   "value": 19,
+   "scene": "S07",
+   "frame": 878,
+   "cause": "S07: warga kota #57 jatuh di platform jauh di belakang pusat kota (FarFalls), cahaya respawn di pad-nya"
+  },
+  {
+   "value": 18,
+   "scene": "S07",
+   "frame": 892,
+   "cause": "S07: warga kota #58 jatuh di platform jauh di belakang pusat kota (FarFalls), cahaya respawn di pad-nya"
+  },
+  {
+   "value": 17,
+   "scene": "S07",
+   "frame": 903,
+   "cause": "S07: warga kota #59 jatuh di platform jauh di belakang pusat kota (FarFalls), cahaya respawn di pad-nya"
+  },
+  {
+   "value": 16,
+   "scene": "S07",
+   "frame": 920,
+   "cause": "S07: warga kota #60 jatuh di platform jauh di belakang pusat kota (FarFalls), cahaya respawn di pad-nya"
+  },
+  {
+   "value": 15,
+   "scene": "S07",
+   "frame": 939,
+   "cause": "S07: warga kota #61 jatuh di platform jauh di belakang pusat kota (FarFalls), cahaya respawn di pad-nya"
+  },
+  {
+   "value": 14,
+   "scene": "S07",
+   "frame": 951,
+   "cause": "S07: warga kota #62 jatuh di platform jauh di belakang pusat kota (FarFalls), cahaya respawn di pad-nya"
+  },
+  {
+   "value": 13,
+   "scene": "S07",
+   "frame": 963,
+   "cause": "S07: warga kota #63 jatuh di platform jauh di belakang pusat kota (FarFalls), cahaya respawn di pad-nya"
+  },
+  {
+   "value": 12,
+   "scene": "S07",
+   "frame": 982,
+   "cause": "S07: warga kota #64 jatuh di platform jauh di belakang pusat kota (FarFalls), cahaya respawn di pad-nya"
+  },
+  {
+   "value": 11,
+   "scene": "S07",
+   "frame": 1000,
+   "cause": "S07: warga kota #65 jatuh di platform jauh di belakang pusat kota (FarFalls), cahaya respawn di pad-nya"
+  },
+  {
+   "value": 10,
+   "scene": "S07",
+   "frame": 1010,
+   "cause": "S07: warga kota #66 jatuh di platform jauh di belakang pusat kota (FarFalls), cahaya respawn di pad-nya"
+  },
+  {
+   "value": 9,
+   "scene": "S07",
+   "frame": 1025,
+   "cause": "S07: warga kota #67 jatuh di platform jauh di belakang pusat kota (FarFalls), cahaya respawn di pad-nya"
+  },
+  {
+   "value": 8,
+   "scene": "S07",
+   "frame": 1045,
+   "cause": "S07: warga kota #68 jatuh di platform jauh di belakang pusat kota (FarFalls), cahaya respawn di pad-nya"
+  },
+  {
+   "value": 7,
+   "scene": "S08",
+   "frame": 8,
+   "cause": "S08: kegagalan jauh #1 sebelum pengumuman penjaga (platform di kejauhan jalan layang)"
+  },
+  {
+   "value": 6,
+   "scene": "S08",
+   "frame": 28,
+   "cause": "S08: kegagalan jauh #2 sebelum pengumuman penjaga (platform di kejauhan jalan layang)"
+  },
+  {
+   "value": 5,
+   "scene": "S08",
+   "frame": 48,
+   "cause": "S08: kegagalan jauh #3 sebelum pengumuman penjaga (platform di kejauhan jalan layang)"
+  },
+  {
+   "value": 4,
+   "scene": "S08",
+   "frame": 70,
+   "cause": "S08: kegagalan jauh #4 sebelum pengumuman penjaga (platform di kejauhan jalan layang)"
+  },
+  {
+   "value": 3,
+   "scene": "S08",
+   "frame": 92,
+   "cause": "S08: kegagalan jauh #5 sebelum pengumuman penjaga (platform di kejauhan jalan layang)"
+  },
+  {
+   "value": 2,
+   "scene": "S08",
+   "frame": 116,
+   "cause": "S08: kegagalan jauh #6 sebelum pengumuman penjaga (platform di kejauhan jalan layang)"
+  },
+  {
+   "value": 1,
+   "scene": "S08",
+   "frame": 866,
+   "cause": "S08: satu warga jauh gagal tepat saat Rexlox melompat (cross-cut ke platform timur), 2 → 1"
+  }
+ ]
+}

@@ -1,0 +1,52 @@
+{
+  "dialogue_id": "S07_REXLOX_003",
+  "speaker": "REXLOX",
+  "voice": "Rehan - Warm, Youthful and Soothing",
+  "duration_seconds": 2.351,
+  "duration_method": "decoded_pcm_samples_16000hz",
+  "decoded_duration_seconds": 2.351,
+  "peak": 0.8960955142974854,
+  "source_unchanged": true,
+  "expected_text": "Kalau begitu, pulihkan sekarang!",
+  "transcript": "Kalau begitu, pulihkan sekarang!",
+  "text_similarity": 1.0,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 1.96,
+      "text": " Kalau begitu, pulihkan sekarang!",
+      "words": [
+        {
+          "start": 0.0,
+          "end": 0.34,
+          "word": " Kalau",
+          "probability": 0.5818252563476562
+        },
+        {
+          "start": 0.34,
+          "end": 0.84,
+          "word": " begitu,",
+          "probability": 0.9874693155288696
+        },
+        {
+          "start": 1.26,
+          "end": 1.58,
+          "word": " pulihkan",
+          "probability": 0.880874514579773
+        },
+        {
+          "start": 1.58,
+          "end": 1.96,
+          "word": " sekarang!",
+          "probability": 0.9957714676856995
+        }
+      ]
+    }
+  ],
+  "review_required": false,
+  "activity_start": 0.127125,
+  "activity_end": 2.0414375,
+  "first_pass_transcript": "Kalau begitu, pulihkan sekarang! Terima kasih.",
+  "first_pass_similarity": 0.821917808219178,
+  "second_pass_model": "local_faster_whisper_medium_int8"
+}

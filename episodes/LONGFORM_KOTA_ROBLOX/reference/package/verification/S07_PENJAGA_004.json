@@ -1,0 +1,43 @@
+{
+  "dialogue_id": "S07_PENJAGA_004",
+  "speaker": "PENJAGA",
+  "voice": "Akbar",
+  "duration_seconds": 1.8808125,
+  "duration_method": "decoded_pcm_samples_16000hz",
+  "decoded_duration_seconds": 1.8808125,
+  "peak": 0.5960896015167236,
+  "source_unchanged": true,
+  "expected_text": "Kita perlu rencana—",
+  "transcript": "Kita perlu rencana.",
+  "text_similarity": 1.0,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 1.36,
+      "text": " Kita perlu rencana.",
+      "words": [
+        {
+          "start": 0.0,
+          "end": 0.38,
+          "word": " Kita",
+          "probability": 0.1383598893880844
+        },
+        {
+          "start": 0.38,
+          "end": 0.82,
+          "word": " perlu",
+          "probability": 0.934795618057251
+        },
+        {
+          "start": 0.82,
+          "end": 1.36,
+          "word": " rencana.",
+          "probability": 0.876754621664683
+        }
+      ]
+    }
+  ],
+  "review_required": false,
+  "activity_start": 0.045625,
+  "activity_end": 1.7431875
+}

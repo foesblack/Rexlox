@@ -1,0 +1,44 @@
+{
+  "dialogue_id": "S08_REXLOX_003",
+  "speaker": "REXLOX",
+  "voice": "Rehan - Warm, Youthful and Soothing",
+  "duration_seconds": 2.769,
+  "duration_method": "decoded_pcm_samples_16000hz",
+  "decoded_duration_seconds": 2.769,
+  "peak": 0.9121869802474976,
+  "source_unchanged": true,
+  "expected_text": "Satu… buat siapa?",
+  "transcript": "Satu… buat siapa?",
+  "text_similarity": 1.0,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 2.2,
+      "text": " Satu… buat siapa?",
+      "words": [
+        {
+          "start": 0.0,
+          "end": 1.34,
+          "word": " Satu…",
+          "probability": 0.528209300711751
+        },
+        {
+          "start": 1.34,
+          "end": 1.68,
+          "word": " buat",
+          "probability": 0.006747332867234945
+        },
+        {
+          "start": 1.68,
+          "end": 2.2,
+          "word": " siapa?",
+          "probability": 0.6675644218921661
+        }
+      ]
+    }
+  ],
+  "review_required": false,
+  "activity_start": 0.1239375,
+  "activity_end": 2.4948125,
+  "reused_from": "S01_REXLOX_002"
+}

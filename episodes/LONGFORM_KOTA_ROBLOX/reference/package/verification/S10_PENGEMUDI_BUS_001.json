@@ -1,0 +1,109 @@
+{
+  "dialogue_id": "S10_PENGEMUDI_BUS_001",
+  "speaker": "PENGEMUDI BUS",
+  "voice": "Dany Saputra",
+  "duration_seconds": 5.5640625,
+  "duration_method": "decoded_pcm_samples_16000hz",
+  "decoded_duration_seconds": 5.5640625,
+  "peak": 0.7596171498298645,
+  "source_unchanged": true,
+  "expected_text": "Ada jalan servis di belakang gedung. Lebih jauh, tapi nggak perlu lewat platform bergerak.",
+  "transcript": "Ada jalan servis di belakang gedung. Lebih jauh, tapi nggak perlu lewat platform bergerak.",
+  "text_similarity": 1.0,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 5.24,
+      "text": " Ada jalan servis di belakang gedung. Lebih jauh, tapi nggak perlu lewat platform bergerak.",
+      "words": [
+        {
+          "start": 0.0,
+          "end": 0.3,
+          "word": " Ada",
+          "probability": 0.4157755374908447
+        },
+        {
+          "start": 0.3,
+          "end": 0.54,
+          "word": " jalan",
+          "probability": 0.9337862730026245
+        },
+        {
+          "start": 0.54,
+          "end": 1.06,
+          "word": " servis",
+          "probability": 0.5565130710601807
+        },
+        {
+          "start": 1.06,
+          "end": 1.18,
+          "word": " di",
+          "probability": 0.9192078113555908
+        },
+        {
+          "start": 1.18,
+          "end": 1.46,
+          "word": " belakang",
+          "probability": 0.9821017384529114
+        },
+        {
+          "start": 1.46,
+          "end": 1.8,
+          "word": " gedung.",
+          "probability": 0.5033916905522346
+        },
+        {
+          "start": 2.18,
+          "end": 2.46,
+          "word": " Lebih",
+          "probability": 0.9150806069374084
+        },
+        {
+          "start": 2.46,
+          "end": 2.92,
+          "word": " jauh,",
+          "probability": 0.9831172426541647
+        },
+        {
+          "start": 3.1,
+          "end": 3.44,
+          "word": " tapi",
+          "probability": 0.9754685163497925
+        },
+        {
+          "start": 3.44,
+          "end": 3.76,
+          "word": " nggak",
+          "probability": 0.2814418077468872
+        },
+        {
+          "start": 3.76,
+          "end": 4.02,
+          "word": " perlu",
+          "probability": 0.7695438861846924
+        },
+        {
+          "start": 4.02,
+          "end": 4.28,
+          "word": " lewat",
+          "probability": 0.9229643940925598
+        },
+        {
+          "start": 4.28,
+          "end": 4.62,
+          "word": " platform",
+          "probability": 0.9625693559646606
+        },
+        {
+          "start": 4.62,
+          "end": 5.24,
+          "word": " bergerak.",
+          "probability": 0.9772595564524332
+        }
+      ]
+    }
+  ],
+  "review_required": false,
+  "activity_start": 0.143125,
+  "activity_end": 5.2435625
+}

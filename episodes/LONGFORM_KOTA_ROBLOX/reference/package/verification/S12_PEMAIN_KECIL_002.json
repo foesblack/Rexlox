@@ -1,0 +1,55 @@
+{
+  "dialogue_id": "S12_PEMAIN_KECIL_002",
+  "speaker": "PEMAIN KECIL",
+  "voice": "Zorin",
+  "duration_seconds": 2.586125,
+  "duration_method": "decoded_pcm_samples_16000hz",
+  "decoded_duration_seconds": 2.586125,
+  "peak": 0.6292939186096191,
+  "source_unchanged": true,
+  "expected_text": "Polanya sama seperti tangga tadi!",
+  "transcript": "Polanya sama seperti tangga tadi!",
+  "text_similarity": 1.0,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 2.1,
+      "text": " Polanya sama seperti tangga tadi!",
+      "words": [
+        {
+          "start": 0.0,
+          "end": 0.5,
+          "word": " Polanya",
+          "probability": 0.7069087028503418
+        },
+        {
+          "start": 0.5,
+          "end": 0.98,
+          "word": " sama",
+          "probability": 0.9738386273384094
+        },
+        {
+          "start": 0.98,
+          "end": 1.34,
+          "word": " seperti",
+          "probability": 0.9578648805618286
+        },
+        {
+          "start": 1.34,
+          "end": 1.68,
+          "word": " tangga",
+          "probability": 0.36894720026043615
+        },
+        {
+          "start": 1.68,
+          "end": 2.1,
+          "word": " tadi!",
+          "probability": 0.45575414737686515
+        }
+      ]
+    }
+  ],
+  "review_required": false,
+  "activity_start": 0.1760625,
+  "activity_end": 2.3056875
+}

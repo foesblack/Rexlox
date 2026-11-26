@@ -1,0 +1,49 @@
+{
+  "dialogue_id": "S05_REXLOX_001",
+  "speaker": "REXLOX",
+  "voice": "Rehan - Warm, Youthful and Soothing",
+  "duration_seconds": 2.351,
+  "duration_method": "decoded_pcm_samples_16000hz",
+  "decoded_duration_seconds": 2.351,
+  "peak": 0.8218593597412109,
+  "source_unchanged": true,
+  "expected_text": "Sekarang dua puluh detik!",
+  "transcript": "Sekarang dua puluh detik!",
+  "text_similarity": 1.0,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 2.02,
+      "text": " Sekarang dua puluh detik!",
+      "words": [
+        {
+          "start": 0.0,
+          "end": 0.86,
+          "word": " Sekarang",
+          "probability": 0.919081429640452
+        },
+        {
+          "start": 0.86,
+          "end": 1.04,
+          "word": " dua",
+          "probability": 0.01008541788905859
+        },
+        {
+          "start": 1.04,
+          "end": 1.42,
+          "word": " puluh",
+          "probability": 0.7902799546718597
+        },
+        {
+          "start": 1.42,
+          "end": 2.02,
+          "word": " detik!",
+          "probability": 0.547551341354847
+        }
+      ]
+    }
+  ],
+  "review_required": false,
+  "activity_start": 0.062375,
+  "activity_end": 2.1316875
+}

@@ -1,0 +1,31 @@
+{
+  "dialogue_id": "S07_REXLOX_001",
+  "speaker": "REXLOX",
+  "voice": "Rehan - Warm, Youthful and Soothing",
+  "duration_seconds": 1.567375,
+  "duration_method": "decoded_pcm_samples_16000hz",
+  "decoded_duration_seconds": 1.567375,
+  "peak": 0.7266273498535156,
+  "source_unchanged": true,
+  "expected_text": "Bersama?",
+  "transcript": "Bersama?",
+  "text_similarity": 1.0,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 0.92,
+      "text": " Bersama?",
+      "words": [
+        {
+          "start": 0.0,
+          "end": 0.92,
+          "word": " Bersama?",
+          "probability": 0.4272436648607254
+        }
+      ]
+    }
+  ],
+  "review_required": false,
+  "activity_start": 0.101,
+  "activity_end": 1.25975
+}

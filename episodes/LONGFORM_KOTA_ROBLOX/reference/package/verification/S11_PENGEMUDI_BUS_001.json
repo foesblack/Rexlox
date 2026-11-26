@@ -1,0 +1,31 @@
+{
+  "dialogue_id": "S11_PENGEMUDI_BUS_001",
+  "speaker": "PENGEMUDI BUS",
+  "voice": "Dany Saputra",
+  "duration_seconds": 1.7240625,
+  "duration_method": "decoded_pcm_samples_16000hz",
+  "decoded_duration_seconds": 1.7240625,
+  "peak": 0.4784065783023834,
+  "source_unchanged": true,
+  "expected_text": "Dua.",
+  "transcript": "Dua.",
+  "text_similarity": 1.0,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 1.14,
+      "text": " Dua.",
+      "words": [
+        {
+          "start": 0.0,
+          "end": 1.14,
+          "word": " Dua.",
+          "probability": 0.5498783476650715
+        }
+      ]
+    }
+  ],
+  "review_required": false,
+  "activity_start": 0.096625,
+  "activity_end": 1.42975
+}

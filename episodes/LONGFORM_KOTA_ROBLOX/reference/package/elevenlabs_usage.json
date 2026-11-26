@@ -1,0 +1,16 @@
+{
+  "initial_credits": 10000,
+  "final_observed_credits": 4898,
+  "spent_credits": 5102,
+  "generation_requests": 117,
+  "regenerations": 0,
+  "automatic_candidates_per_request": 2,
+  "selected_candidate": 1,
+  "placements": 121,
+  "reused_cold_open_placements": 4,
+  "model": "Eleven v4",
+  "stability": 0.5,
+  "similarity": 0.75,
+  "clone_strength": 0,
+  "srt_created_in_elevenlabs": false
+}

@@ -1,0 +1,31 @@
+{
+  "dialogue_id": "S08_REXLOX_004",
+  "speaker": "REXLOX",
+  "voice": "Rehan - Warm, Youthful and Soothing",
+  "duration_seconds": 1.306125,
+  "duration_method": "decoded_pcm_samples_16000hz",
+  "decoded_duration_seconds": 1.306125,
+  "peak": 0.3665113151073456,
+  "source_unchanged": true,
+  "expected_text": "Makasih.",
+  "transcript": "Makasih.",
+  "text_similarity": 1.0,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 1.12,
+      "text": " Makasih.",
+      "words": [
+        {
+          "start": 0.0,
+          "end": 1.12,
+          "word": " Makasih.",
+          "probability": 0.6016005078951517
+        }
+      ]
+    }
+  ],
+  "review_required": false,
+  "activity_start": 0.1945625,
+  "activity_end": 1.04125
+}

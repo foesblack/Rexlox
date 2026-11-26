@@ -1,0 +1,103 @@
+{
+  "dialogue_id": "S10_REXLOX_003",
+  "speaker": "REXLOX",
+  "voice": "Rehan - Warm, Youthful and Soothing",
+  "duration_seconds": 5.8775625,
+  "duration_method": "decoded_pcm_samples_16000hz",
+  "decoded_duration_seconds": 5.8775625,
+  "peak": 0.5486656427383423,
+  "source_unchanged": true,
+  "expected_text": "Kita sisakan sebagian. Kalau satu jalur nggak bisa dipakai, kita masih punya pilihan.",
+  "transcript": "Kita sisakan sebagian. Kalau satu jalur nggak bisa dipakai, kita masih punya pilihan.",
+  "text_similarity": 1.0,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 5.54,
+      "text": " Kita sisakan sebagian. Kalau satu jalur nggak bisa dipakai, kita masih punya pilihan.",
+      "words": [
+        {
+          "start": 0.0,
+          "end": 0.26,
+          "word": " Kita",
+          "probability": 0.018670901656150818
+        },
+        {
+          "start": 0.26,
+          "end": 0.72,
+          "word": " sisakan",
+          "probability": 0.7105646729469299
+        },
+        {
+          "start": 0.72,
+          "end": 1.36,
+          "word": " sebagian.",
+          "probability": 0.927808403968811
+        },
+        {
+          "start": 1.84,
+          "end": 2.22,
+          "word": " Kalau",
+          "probability": 0.6988427639007568
+        },
+        {
+          "start": 2.22,
+          "end": 2.5,
+          "word": " satu",
+          "probability": 0.490549236536026
+        },
+        {
+          "start": 2.5,
+          "end": 2.84,
+          "word": " jalur",
+          "probability": 0.7387683689594269
+        },
+        {
+          "start": 2.84,
+          "end": 3.0,
+          "word": " nggak",
+          "probability": 0.25557002425193787
+        },
+        {
+          "start": 3.0,
+          "end": 3.2,
+          "word": " bisa",
+          "probability": 0.9889255166053772
+        },
+        {
+          "start": 3.2,
+          "end": 3.98,
+          "word": " dipakai,",
+          "probability": 0.8486734628677368
+        },
+        {
+          "start": 4.24,
+          "end": 4.52,
+          "word": " kita",
+          "probability": 0.9817822575569153
+        },
+        {
+          "start": 4.52,
+          "end": 4.76,
+          "word": " masih",
+          "probability": 0.9901692867279053
+        },
+        {
+          "start": 4.76,
+          "end": 5.02,
+          "word": " punya",
+          "probability": 0.9877738356590271
+        },
+        {
+          "start": 5.02,
+          "end": 5.54,
+          "word": " pilihan.",
+          "probability": 0.9400660395622253
+        }
+      ]
+    }
+  ],
+  "review_required": false,
+  "activity_start": 0.0629375,
+  "activity_end": 5.6639375
+}

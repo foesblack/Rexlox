@@ -1,0 +1,7 @@
+1
+00:00:00,000 --> 00:00:01,880
+Yang ini bukan tangga biasa.
+
+2
+00:00:02,620 --> 00:00:04,340
+Baloknya naik bergantian.
