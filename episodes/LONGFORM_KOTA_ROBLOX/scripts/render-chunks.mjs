@@ -56,14 +56,14 @@ for (const s of tl.scenes) {
 	}
 	const tmp = path.join(CH, `${s.id}.part.mp4`);
 	console.log(`[render] ${s.id} — ${s.title}: frame ${s.start}–${s.end - 1}`);
-	die(npx(['remotion', 'render', 'build', COMP, tmp, `--frames=${s.start}-${s.end - 1}`, '--muted', '--codec=h264', '--crf=18', '--pixel-format=yuv420p', '--timeout=180000']), s.id);
+	die(npx(['remotion', 'render', 'build', COMP, tmp, `--frames=${s.start}-${s.end - 1}`, '--muted', '--codec=h264', '--crf=18', '--pixel-format=yuv420p', '--timeout=1200000']), s.id);
 	fs.renameSync(tmp, out);
 }
 const audio = path.join(CH, 'audio.aac');
 if (!fs.existsSync(audio)) {
 	console.log('[render] audio (127 dialog + musik + SFX)');
 	const tmp = path.join(CH, 'audio.part.aac');
-	die(npx(['remotion', 'render', 'build', COMP, tmp, '--codec=aac']), 'audio');
+	die(npx(['remotion', 'render', 'build', COMP, tmp, '--codec=aac', '--timeout=1200000']), 'audio');
 	fs.renameSync(tmp, audio);
 }
 const list = path.join(CH, 'list.txt');
