@@ -1,0 +1,37 @@
+{
+  "name": "rexlox-ep015-tv-30-detik",
+  "version": "2.0.0",
+  "private": true,
+  "description": "REXLOX EP015 — Bagaimana Jika Kamu Bisa Mengambil APA PUN dari Dalam TV?! Remotion, SVG 2D, 1080x1920, 30 fps. Composition RexloxTv30Detik.",
+  "scripts": {
+    "dev": "node scripts/sync-master.mjs && remotion studio src/index.ts",
+    "sync": "node scripts/sync-master.mjs",
+    "browser": "remotion browser ensure",
+    "validate": "node scripts/sync-master.mjs && node scripts/validate.mjs && tsc --noEmit && node scripts/check-tree.mjs && node scripts/check-world.mjs && node scripts/check-mix.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "npm run validate && npm run typecheck",
+    "still": "node scripts/sync-master.mjs && node scripts/validate.mjs && node scripts/still.mjs",
+    "render:test": "npm run validate && node scripts/render.mjs --test",
+    "render": "npm run validate && node scripts/render.mjs",
+    "sfx": "node scripts/make-sfx-tv.mjs",
+    "semua": "npm install && npm run render",
+    "all": "npm install && npm run render",
+    "check:tree": "node scripts/check-tree.mjs",
+    "check:world": "node scripts/check-world.mjs",
+    "check:mix": "node scripts/check-mix.mjs",
+    "docs": "node scripts/check-world.mjs --docs"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.543",
+    "@remotion/fonts": "4.0.543",
+    "@remotion/media-utils": "4.0.543",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.543"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "typescript": "5.9.3"
+  }
+}

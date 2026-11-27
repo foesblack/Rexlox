@@ -10,7 +10,7 @@ import { UI } from '../style/tokens';
  * Draw inside an SVG in frame coordinates. (x, y) = head center; `size` ≈
  * head width in px (character unitScale × 250).
  */
-export type ComicFxKind = 'sweat' | 'steam' | 'sparkle' | 'rings' | 'shock';
+export type ComicFxKind = 'sweat' | 'steam' | 'sparkle' | 'rings' | 'shock' | 'tears';
 
 export type ComicFxProps = {
 	kind: ComicFxKind;
@@ -121,6 +121,23 @@ const fxBody = ({ kind, x, y, size, seed = 1, smooth = false }: ComicFxProps, f:
 						const t = ((f + i * 8) % 16) / 16;
 						return <circle key={i} cx={x} cy={y} r={(60 + t * 160) * s} stroke="#FFFFFF" strokeWidth={8 * (1 - t) + 2} opacity={rise(t, 0.12) * (1 - t)} />;
 					})}
+				</g>
+			);
+		}
+		case 'tears': {
+			// Crying (EP010): a stream of drops running down from under each eye, fading at the loop ends.
+			return (
+				<g>
+					{[-1, 1].flatMap((side) =>
+						[0, 1, 2].map((i) => {
+							const t = ((f + i * 6 + (side > 0 ? 3 : 0)) % 18) / 18;
+							return (
+								<g key={`${side}${i}`} opacity={smooth ? loopFade(t) : 1 - t}>
+									<Drop x={x + side * 62 * s} y={y + (40 + t * 150) * s} s={s * 0.9} />
+								</g>
+							);
+						}),
+					)}
 				</g>
 			);
 		}

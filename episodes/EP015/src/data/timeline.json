@@ -1,0 +1,70 @@
+{
+  "episode": "EP015",
+  "title": "Bagaimana Jika Kamu Bisa Mengambil APA PUN dari Dalam TV?! 📺😱",
+  "composition": "RexloxTv30Detik",
+  "video": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "audio": {
+    "narration": "narasi.mp3",
+    "srt": "narasi.srt",
+    "script": "naskah.txt",
+    "narrationVolume": 1
+  },
+  "speakers": {
+    "NARATOR": "NARATOR — GANESH",
+    "REXLOX": "REXLOX — REHAN",
+    "AYAH": "AYAH — MIZANI",
+    "IBU": "IBU — ZORIN"
+  },
+  "cueSpeaker": {
+    "1": "NARATOR",
+    "2": "NARATOR",
+    "3": "NARATOR",
+    "4": "NARATOR",
+    "5": "AYAH",
+    "6": "AYAH",
+    "7": "NARATOR",
+    "8": "NARATOR",
+    "9": "NARATOR",
+    "10": "NARATOR",
+    "11": "REXLOX",
+    "12": "REXLOX",
+    "13": "AYAH",
+    "14": "AYAH",
+    "15": "NARATOR",
+    "16": "NARATOR",
+    "17": "NARATOR",
+    "18": "NARATOR",
+    "19": "NARATOR",
+    "20": "NARATOR",
+    "21": "IBU",
+    "22": "AYAH",
+    "23": "IBU",
+    "24": "NARATOR"
+  },
+  "shots": [
+    { "id": "TV01", "first": 1, "last": 1, "title": "TV-01 Hook: tangan menembus layar, timer 30" },
+    { "id": "TV02", "first": 2, "last": 2, "title": "TV-02 Ayam goreng keluar dari acara memasak" },
+    { "id": "TV03", "first": 3, "last": 3, "title": "TV-03 Timer 25, iklan iPhone, satu kardus keluar" },
+    { "id": "TV04", "first": 4, "last": 6, "title": "TV-04 Ayah merebut remote, iklan mobil" },
+    { "id": "TV05", "first": 7, "last": 7, "title": "TV-05 Timer 15, tarik mobil, sofa hancur" },
+    { "id": "TV06", "first": 8, "last": 9, "title": "TV-06 Remote jatuh, kanal dinosaurus" },
+    { "id": "TV07", "first": 10, "last": 14, "title": "TV-07 T-Rex menggigit, mobil ditarik balik" },
+    { "id": "TV08", "first": 15, "last": 18, "title": "TV-08 Tiga, dua, satu: Ayah selamat, portal tertutup" },
+    { "id": "TV09", "first": 19, "last": 22, "title": "TV-09 Ruang berantakan, Ibu pulang, punchline" },
+    { "id": "TV10", "first": 23, "last": 24, "title": "TV-10 Ibu menegur, CTA" }
+  ],
+  "sfx": [],
+  "beats": [
+    [1, "00:30"],
+    [3, "00:25"],
+    [7, "00:15"],
+    [15, "00:03"],
+    [16, "00:02"],
+    [17, "00:01"],
+    [24, "Komentar"]
+  ]
+}
