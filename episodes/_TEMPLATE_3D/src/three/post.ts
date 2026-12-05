@@ -1,0 +1,41 @@
+/**
+ * Camera "lens" of the 3D style (STYLE_3D.md §3): depth of field, vignette,
+ * light film grain, ACES tone mapping. One composer per renderer.
+ */
+import * as THREE from 'three';
+import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
+import { BokehPass } from 'three/examples/jsm/postprocessing/BokehPass.js';
+import { ShaderPass } from 'three/examples/jsm/postprocessing/ShaderPass.js';
+import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
+
+export function buildPost(renderer: THREE.WebGLRenderer, scene: THREE.Scene, camera: THREE.PerspectiveCamera, w: number, h: number) {
+	const composer = new EffectComposer(renderer);
+	composer.setPixelRatio(1);
+	composer.setSize(w, h);
+	composer.addPass(new RenderPass(scene, camera));
+	const bokeh = new BokehPass(scene, camera, { focus: 5, aperture: 0.004, maxblur: 0.014 });
+	composer.addPass(bokeh);
+	const grade = new ShaderPass({
+		uniforms: { tDiffuse: { value: null }, t: { value: 0 }, vig: { value: 0.55 }, fade: { value: 1 }, res: { value: new THREE.Vector2(w, h) } },
+		vertexShader: 'varying vec2 vUv; void main(){vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+		fragmentShader: `uniform sampler2D tDiffuse; uniform float t, vig, fade; uniform vec2 res; varying vec2 vUv;
+      float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233))+t*61.7)*43758.5453);}
+      void main(){ vec4 c=texture2D(tDiffuse,vUv); vec2 d=vUv-.5; d.x*=.75; float v=1.-vig*smoothstep(.25,.8,length(d));
+        c.rgb*=v; c.rgb+=(h(vUv*res)-.5)*.012; c.rgb*=fade; gl_FragColor=c; }`,
+	});
+	composer.addPass(grade);
+	composer.addPass(new OutputPass());
+
+	/** focus = distance in units; aperture ≈ 0.001 (deep) … 0.012 (very shallow). */
+	const lens = (focus: number, aperture: number) => {
+		(bokeh.uniforms as Record<string, THREE.IUniform>).focus.value = focus;
+		(bokeh.uniforms as Record<string, THREE.IUniform>).aperture.value = aperture;
+	};
+	const look = (t: number, vignette: number, fade: number) => {
+		grade.uniforms.t.value = t;
+		grade.uniforms.vig.value = vignette;
+		grade.uniforms.fade.value = fade;
+	};
+	return { composer, lens, look };
+}

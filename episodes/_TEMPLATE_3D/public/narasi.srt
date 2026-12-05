@@ -1,0 +1,15 @@
+1
+00:00:00,100 --> 00:00:02,875
+Setiap malam, kamu pulang lewat jalan yang sama.
+
+2
+00:00:03,712 --> 00:00:05,900
+Tapi malam ini... ada yang mengikutimu.
+
+3
+00:00:06,737 --> 00:00:07,450
+Jangan.
+
+4
+00:00:08,287 --> 00:00:09,075
+Menoleh.
