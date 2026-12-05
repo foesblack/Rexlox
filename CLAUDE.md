@@ -4,9 +4,9 @@ Proyek animasi pendek bertema **Roblox What-If**.
 
 ## Teknologi
 - Dibuat dengan **Remotion**, **React**, dan **TypeScript**.
-- Semua visual berupa **SVG 2D**.
-- **Dilarang** memakai 3D (three.js, model 3D, dan sejenisnya).
-- **Dilarang** memakai gambar buatan AI (AI images).
+- Gaya v2: semua visual berupa **SVG 2D**, tanpa 3D.
+- **Pengecualian: Gaya 3D** (keputusan pemilik, 5 Desember 2026). Episode bergaya 3D boleh memakai **three.js** di dalam Remotion, khusus di folder episode yang dibuat dari [`episodes/_TEMPLATE_3D`](episodes/_TEMPLATE_3D/README.md). Aturannya ada di [`STYLE_3D.md`](STYLE_3D.md). Model 3D dari luar (file .glb/.fbx unduhan) tetap tidak dipakai; semua dibangun di kode.
+- **Dilarang** memakai gambar buatan AI (AI images), di gaya mana pun.
 
 ## Format Video
 - Resolusi **1080x1920** (vertikal 9:16).
@@ -33,7 +33,9 @@ Desain karakter harus sama di setiap scene.
 
 **Gaya resmi sekarang: REXLOX v2 ([`SCENE_STYLE.md` §0](SCENE_STYLE.md), keputusan pemilik 15 November 2026).** Framing dekat, potongan cepat (±1–1,5 detik), caption 1–2 kata di tengah (y 1250), set rumah berlapis vs dunia Roblox dengan HUD, judul "HARI n" kuning gaya kuas, teks bunyi dan efek komik, panel game, dan penutup panel komentar. Desain karakter dan gaya render tetap mengikuti bible.
 
-**Episode baru: salin [`episodes/_TEMPLATE`](episodes/_TEMPLATE/README.md)** ke `episodes/EPxxx`. Template sudah memakai gaya v2, validasi, dan `npm run render`. Jangan mengubah folder episode lama yang sudah diunggah (`episodes/EP006`, `episodes/EP007`). Render satu episode dalam sekali jalan dari root repo: `.\render-episode.cmd EP0xx` (install + validate + render).
+**Gaya 3D ([`STYLE_3D.md`](STYLE_3D.md), keputusan pemilik 5 Desember 2026):** dunia 3D ala Roblox dengan cahaya dan bayangan lembut, depth of field, suasana emosional/seram, potongan ±1,2 detik, dan caption satu kata putih (y 1400). Rexlox 3D mengikuti bible §9. Episode baru bergaya 3D: salin [`episodes/_TEMPLATE_3D`](episodes/_TEMPLATE_3D/README.md).
+
+**Episode baru (gaya v2): salin [`episodes/_TEMPLATE`](episodes/_TEMPLATE/README.md)** ke `episodes/EPxxx`. Template sudah memakai gaya v2, validasi, dan `npm run render`. Jangan mengubah folder episode lama yang sudah diunggah (`episodes/EP006`, `episodes/EP007`). Render satu episode dalam sekali jalan dari root repo: `.\render-episode.cmd EP0xx` (install + validate + render).
 
 ## Narasi
 - Berbahasa **Indonesia**, sudut pandang **orang kedua ("kamu")**.

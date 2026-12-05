@@ -1,0 +1,40 @@
+import { useLayoutEffect, useRef, useState } from 'react';
+import { continueRender, delayRender, useCurrentFrame, useVideoConfig } from 'remotion';
+import { fontsReady } from './fonts';
+import { createWorld } from './episode/world';
+
+/**
+ * The three.js canvas. The world is built once per tab, then every Remotion
+ * frame calls world.render(seconds) synchronously, so the screenshot always
+ * shows exactly that frame (deterministic: order and parallel tabs don't matter).
+ */
+export const Stage3D = () => {
+	const frame = useCurrentFrame();
+	const { fps, width, height } = useVideoConfig();
+	const canvas = useRef<HTMLCanvasElement>(null);
+	const world = useRef<ReturnType<typeof createWorld> | null>(null);
+	const [handle] = useState(() => delayRender('Membangun dunia 3D'));
+	const frameRef = useRef(frame);
+	frameRef.current = frame;
+
+	useLayoutEffect(() => {
+		let alive = true;
+		fontsReady.then(() => {
+			if (!alive || !canvas.current) return;
+			world.current = createWorld(canvas.current, width, height);
+			world.current.render(frameRef.current / fps);
+			continueRender(handle);
+		});
+		return () => {
+			alive = false;
+			world.current?.dispose();
+			world.current = null;
+		};
+	}, [fps, width, height, handle]);
+
+	useLayoutEffect(() => {
+		world.current?.render(frame / fps);
+	}, [frame, fps]);
+
+	return <canvas ref={canvas} width={width} height={height} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%' }} />;
+};

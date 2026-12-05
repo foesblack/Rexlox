@@ -16,7 +16,8 @@ Semua animasi wajib mengikuti dokumen ini.
    - Detail yang tidak terlihat jelas di gambar master ditandai **BELUM DITENTUKAN**. Detail seperti itu tidak boleh dikarang. Minta konfirmasi atau referensi tambahan dulu.
 2. **Rexlox adalah satu-satunya karakter utama permanen.** Jangan membuat karakter utama baru atau versi alternatif Rexlox.
 3. **Desain master tidak boleh diubah.** Bentuk, warna, proporsi, dan aksesori tetap sama di setiap episode dan setiap scene.
-4. Gaya visual **2D SVG, blocky ala Roblox R6**, dengan outline gelap tegas. Tidak memakai 3D, tidak memakai gambar AI, dan tidak memakai anatomi manusia realistis.
+4. Gaya visual **2D SVG, blocky ala Roblox R6**, dengan outline gelap tegas. Tidak memakai gambar AI dan tidak memakai anatomi manusia realistis.
+   - **Pengecualian: Gaya 3D** (keputusan pemilik, 5 Desember 2026). Di episode bergaya 3D ([`STYLE_3D.md`](STYLE_3D.md)), Rexlox digambar sebagai **model 3D** (§9). Desainnya tetap sama: warna, proporsi, tampak depan, dan aksesori mengikuti dokumen ini. Yang berbeda hanya cara render: cahaya dan bayangan lembut, tanpa outline.
 5. Semua bagian tubuh harus selalu ada dan konsisten, kecuali naskah secara eksplisit meminta sebaliknya.
 
 ### Catatan tentang gambar master
@@ -235,7 +236,29 @@ Ekspresi lain di luar tabel ini **tidak boleh dikarang bebas**. Setiap ekspresi 
 
 ---
 
+## 9. Rexlox 3D (Gaya 3D)
+
+**Disetujui pemilik, 5 Desember 2026**, lewat tes 10 detik "Jangan Menoleh". Model: [`episodes/_TEMPLATE_3D/src/three/rexlox3d.ts`](episodes/_TEMPLATE_3D/src/three/rexlox3d.ts). Satuan H = lebar kepala = 1 unit.
+
+Untuk **gaya 3D saja**, keputusan di bawah ini menjawab beberapa butir BELUM DITENTUKAN (§8). Untuk gaya 2D, butir-butir itu tetap belum ditentukan.
+
+| Bagian | Bentuk 3D |
+|---|---|
+| Kepala | Balok kuning bersudut membulat, 1,0 × 0,95 × 0,92 H (lebar × tinggi × kedalaman), radius sudut 0,2 |
+| Puncak kepala, rambut samping & belakang | Topi rambut hitam 1,06 × 0,3 × 0,98 H di atas kepala, dua sisi rambut turun sampai goggles, dan **±13 spike kerucut** dalam tiga baris (depan, tengah, belakang). Spike tengah paling tinggi (±0,62 H), condong sedikit ke luar |
+| Strap goggles | Melingkar penuh di sekeliling kepala setinggi 0,13 H, dengan tiga segmen biru terang di depan |
+| Lensa goggles | Silinder: cincin abu-abu keperakan (r 0,165 H) dan lensa cyan mengilap (r 0,12 H) dengan titik highlight |
+| Torso | 1,04 × 0,93 × 0,52 H. Kerah, tali, kantong kanguru, dan logo "R" sebagai decal di depan. Belakang polos biru. **Tanpa tudung** |
+| Lengan | 0,44 × 0,69 × 0,44 H biru, ditambah tangan kuning 0,43 × 0,3 × 0,43 H, berporos di bahu |
+| Kaki | 0,5 × 0,5 × 0,5 H hitam, ditambah sepatu putih 0,51 × 0,17 × 0,54 H (sedikit menonjol ke depan), berporos di pinggul |
+| Wajah | Decal datar di depan kepala: mata, alis, mulut, dan keringat sesuai §1 dan §6. Ekspresi 3D yang tersedia: senang, datar/curiga, kaget, dan melirik |
+| Material | Plastik halus (roughness 0,45–0,7), tanpa outline |
+
+---
+
 ## 8. Daftar BELUM DITENTUKAN (perlu konfirmasi)
+
+> Untuk gaya 3D, butir 1–4, 8, dan 9 sudah dijawab oleh §9.
 
 1. Bentuk puncak kepala (tertutup rambut)
 2. Rambut dari samping dan belakang
