@@ -2,9 +2,9 @@ import { useCurrentFrame, useVideoConfig } from 'remotion';
 import captions from './generated/captions.json';
 
 /**
- * Captions of the 3D style (STYLE_3D.md §6): one word (max 2) at a time,
- * plain white Fredoka with a soft dark shadow, centred, top of text at y 1400.
- * Built from public/narasi.srt by scripts/validate.mjs.
+ * Captions of the 3D style (STYLE_3D.md §6, owner decision 2026-12-06): at the
+ * bottom like film subtitles, just above the YouTube Shorts overlay
+ * (top of text y 1500), one word at a time, white with a thick black outline.
  */
 export const Captions3D = () => {
 	const frame = useCurrentFrame();
@@ -18,13 +18,15 @@ export const Captions3D = () => {
 				position: 'absolute',
 				left: 0,
 				right: 0,
-				top: 1400,
+				top: 1500,
 				textAlign: 'center',
 				fontFamily: 'Fredoka',
-				fontWeight: 600,
-				fontSize: 93,
+				fontWeight: 700,
+				fontSize: 90,
+				WebkitTextStroke: '12px #000',
+				paintOrder: 'stroke fill',
 				color: '#fff',
-				textShadow: '0 4px 10px rgba(0,0,0,.75), 0 0 3px rgba(0,0,0,.9)',
+				textShadow: '0 6px 10px rgba(0,0,0,.6)',
 			}}
 		>
 			{c.text}

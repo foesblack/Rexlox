@@ -1,6 +1,15 @@
 import { getAudioDurationInSeconds } from '@remotion/media-utils';
 import { Composition, staticFile } from 'remotion';
+import { AbsoluteFill } from 'remotion';
 import { Episode } from './Episode';
+import { Stage3D } from './Stage3D';
+import { createLineup } from './lineup';
+
+const Lineup = () => (
+	<AbsoluteFill style={{ backgroundColor: '#000' }}>
+		<Stage3D factory={createLineup} />
+	</AbsoluteFill>
+);
 
 const FPS = 30;
 
@@ -8,6 +17,8 @@ const FPS = 30;
  * REXLOX 3D episode. 1080x1920, 30 fps, length = narasi.mp3 (no end screen).
  */
 export const RemotionRoot = () => (
+	<>
+	<Composition id="LINEUP" component={Lineup} width={1080} height={1920} fps={FPS} durationInFrames={60} />
 	<Composition
 		id="REXLOX-EPISODE"
 		component={Episode}
@@ -19,4 +30,5 @@ export const RemotionRoot = () => (
 			durationInFrames: Math.max(1, Math.ceil((await getAudioDurationInSeconds(staticFile('narasi.mp3'))) * FPS)),
 		})}
 	/>
+	</>
 );

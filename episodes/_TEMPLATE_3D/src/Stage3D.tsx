@@ -3,16 +3,18 @@ import { continueRender, delayRender, useCurrentFrame, useVideoConfig } from 're
 import { fontsReady } from './fonts';
 import { createWorld } from './episode/world';
 
+type Factory = (c: HTMLCanvasElement, w: number, h: number) => { render: (t: number) => void; dispose: () => void };
+
 /**
  * The three.js canvas. The world is built once per tab, then every Remotion
  * frame calls world.render(seconds) synchronously, so the screenshot always
  * shows exactly that frame (deterministic: order and parallel tabs don't matter).
  */
-export const Stage3D = () => {
+export const Stage3D = ({ factory = createWorld as Factory }: { factory?: Factory }) => {
 	const frame = useCurrentFrame();
 	const { fps, width, height } = useVideoConfig();
 	const canvas = useRef<HTMLCanvasElement>(null);
-	const world = useRef<ReturnType<typeof createWorld> | null>(null);
+	const world = useRef<ReturnType<Factory> | null>(null);
 	const [handle] = useState(() => delayRender('Membangun dunia 3D'));
 	const frameRef = useRef(frame);
 	frameRef.current = frame;
@@ -21,7 +23,7 @@ export const Stage3D = () => {
 		let alive = true;
 		fontsReady.then(() => {
 			if (!alive || !canvas.current) return;
-			world.current = createWorld(canvas.current, width, height);
+			world.current = factory(canvas.current, width, height);
 			world.current.render(frameRef.current / fps);
 			continueRender(handle);
 		});
@@ -30,7 +32,7 @@ export const Stage3D = () => {
 			world.current?.dispose();
 			world.current = null;
 		};
-	}, [fps, width, height, handle]);
+	}, [fps, width, height, handle, factory]);
 
 	useLayoutEffect(() => {
 		world.current?.render(frame / fps);

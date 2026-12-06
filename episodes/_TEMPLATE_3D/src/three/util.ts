@@ -63,3 +63,28 @@ export const glowTexture = () =>
 	});
 
 export const ease = (x: number) => (x < 0 ? 0 : x > 1 ? 1 : x * x * (3 - 2 * x));
+
+/** Classic Roblox head: cylinder with rounded top and bottom edges (owner decision 2026-12-06). Base at y=0. */
+export const roundHead = (r: number, h: number, bevel: number, m: THREE.Material) => {
+	const pts: THREE.Vector2[] = [new THREE.Vector2(0, 0)];
+	const n = 8;
+	for (let i = 0; i <= n; i++) {
+		const a = -Math.PI / 2 + (i / n) * (Math.PI / 2);
+		pts.push(new THREE.Vector2(r - bevel + Math.cos(a) * bevel, bevel + Math.sin(a) * bevel));
+	}
+	for (let i = 0; i <= n; i++) {
+		const a = (i / n) * (Math.PI / 2);
+		pts.push(new THREE.Vector2(r - bevel + Math.cos(a) * bevel, h - bevel + Math.sin(a) * bevel));
+	}
+	pts.push(new THREE.Vector2(0, h));
+	const mesh = new THREE.Mesh(new THREE.LatheGeometry(pts, 48), m);
+	mesh.castShadow = mesh.receiveShadow = true;
+	return mesh;
+};
+/** Curved band on a cylinder around the y axis. theta 0 = front (+z). Open shell, visible from outside. */
+export const shell = (r: number, h: number, thetaStart: number, thetaLength: number, m: THREE.Material) => {
+	const g = new THREE.CylinderGeometry(r, r, h, 48, 1, true, thetaStart, thetaLength);
+	const mesh = new THREE.Mesh(g, m);
+	mesh.castShadow = true;
+	return mesh;
+};

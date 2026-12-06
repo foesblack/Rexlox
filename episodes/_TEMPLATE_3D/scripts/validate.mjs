@@ -35,7 +35,25 @@ const cues = srt.map((b, i) => {
 for (let i = 1; i < cues.length; i++) if (cues[i].from < cues[i - 1].to) fail(`kalimat SRT #${i + 1} tumpang tindih dengan #${i}`);
 
 const captions = [];
+// word timings (ElevenLabs alignment) when available: src/data/utterances.json [{start, words:[[w,a,b]]}]
+const UF = path.join(EP, 'src/data/utterances.json');
+const UTT = fs.existsSync(UF) ? JSON.parse(fs.readFileSync(UF, 'utf8')) : null;
 for (const c of cues) {
+	const u = UTT?.find((x) => Math.abs(x.start - c.from) < 0.06);
+	if (UTT && !u) fail('word timing tidak ditemukan untuk cue: ' + c.text);
+	if (u) {
+		const ws = u.words.map(([w, a, b]) => [w.replace(/\[[^\]]*\]/g, '').replace(/\.\.\.|…/g, '').replace(/[.,!?;:"“”]/g, ''), a, b]).filter(([w]) => w);
+		// STYLE_3D §6: one word; two only when both are very short or the first flashes by (< 0.18 s)
+		const groups = [];
+		for (const w of ws) { const last = groups[groups.length - 1]; if (last && last.length === 1 && (last[0][0].length + w[0].length <= 5 || w[1] - last[0][1] < 0.18)) last.push(w); else groups.push([w]); }
+		groups.forEach((g, i) => {
+			const from = Math.max(c.from, g[0][1]);
+			const to = i + 1 < groups.length ? Math.max(from + 0.05, groups[i + 1][0][1]) : c.to;
+			captions.push({ from: +from.toFixed(3), to: +to.toFixed(3), text: g.map((w) => w[0]).join(' ').toLowerCase() });
+		});
+		continue;
+	}
+
 	const words = c.text.replace(/\.\.\.|…/g, ' ').split(/\s+/).map((w) => w.replace(/[.,!?;:"“”]/g, '')).filter(Boolean);
 	const groups = [];
 	for (const w of words) { const last = groups[groups.length - 1]; if (last && last.length === 1 && (last[0].length + w.length) <= 5) last.push(w); else groups.push([w]); }

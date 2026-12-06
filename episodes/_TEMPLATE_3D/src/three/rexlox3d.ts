@@ -8,7 +8,7 @@
  */
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
-import { box, canvasTex, ease, mat, rbox } from './util';
+import { box, canvasTex, ease, mat, rbox, roundHead, shell } from './util';
 
 export const REX = {
 	skin: 0xf8d038,
@@ -129,20 +129,32 @@ export function buildRexlox() {
 		arms.push(piv);
 	}
 
-	// head: rounded yellow block, spiky black hair, goggles on the forehead
+	// head: classic Roblox cylinder (owner decision 2026-12-06), spiky black hair, goggles on the forehead
 	const head = new THREE.Group();
 	head.position.y = 1.6;
 	body.add(head);
-	const hb = rbox(1.0, 0.95, 0.92, 0.2, skinM);
-	hb.position.y = 0.475;
-	head.add(hb);
-	const cap = rbox(1.06, 0.3, 0.98, 0.1, hairM);
+	head.add(roundHead(0.5, 0.95, 0.16, skinM));
+	const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.535, 0.535, 0.3, 40), hairM);
+	cap.castShadow = true;
 	cap.position.y = 0.87;
 	head.add(cap);
-	for (const x of [-0.5, 0.5]) {
-		const s = rbox(0.12, 0.32, 0.9, 0.05, hairM);
-		s.position.set(x, 0.7, -0.02);
-		head.add(s);
+	// hair covers the sides and the whole back of the head (bible §0.1: back view)
+	for (const sgn of [-1, 1]) {
+		const sd = shell(0.54, 0.32, sgn * Math.PI / 2 - 0.85, 1.7, hairM);
+		sd.position.y = 0.7;
+		head.add(sd);
+	}
+	const backHair = shell(0.545, 0.62, Math.PI / 2, Math.PI, hairM);
+	backHair.position.y = 0.6;
+	head.add(backHair);
+	for (let i = 0; i < 6; i++) {
+		// spiky tips hanging down at the back
+		const a = Math.PI / 2 + 0.3 + (i / 5) * (Math.PI - 0.6);
+		const c = new THREE.Mesh(new THREE.ConeGeometry(0.11, 0.26, 6), hairM);
+		c.position.set(Math.sin(a) * 0.52, 0.2, Math.cos(a) * 0.52);
+		c.rotation.set(Math.PI + Math.cos(a) * 0.3, 0, -Math.sin(a) * 0.3);
+		c.castShadow = true;
+		head.add(c);
 	}
 	// spikes: three rows, the middle ones tallest (bible §1 "Rambut")
 	for (const [row, z, hs] of [
@@ -161,31 +173,42 @@ export function buildRexlox() {
 			head.add(c);
 		}
 	}
-	const band = rbox(1.04, 0.13, 0.96, 0.05, mat(REX.strap, { roughness: 0.6 }));
+	// goggle strap goes all the way round the head (bible §0.1)
+	const band = shell(0.56, 0.13, 0, Math.PI * 2, mat(REX.strap, { roughness: 0.6 }));
 	band.position.y = 0.75;
 	head.add(band);
-	for (const x of [-0.47, 0, 0.47]) {
+	for (const a of [-1.0, 0, 1.0]) {
 		const seg = box(0.1, 0.14, 0.03, mat(REX.strapHi));
-		seg.position.set(x, 0.75, 0.483);
+		seg.position.set(Math.sin(a) * 0.572, 0.75, Math.cos(a) * 0.572);
+		seg.rotation.y = a;
 		head.add(seg);
 	}
 	for (const x of [-0.23, 0.23]) {
+		const a = Math.asin(x / 0.57);
+		const zc = Math.cos(a) * 0.57;
 		const ring = new THREE.Mesh(new THREE.CylinderGeometry(0.165, 0.165, 0.07, 28), mat(REX.ring, { metalness: 0.6, roughness: 0.35 }));
-		ring.rotation.x = Math.PI / 2;
-		ring.position.set(x, 0.76, 0.49);
-		ring.castShadow = true;
-		head.add(ring);
+		ring.rotation.set(Math.PI / 2, 0, 0);
+		const g = new THREE.Group();
+		g.position.set(x, 0.76, zc);
+		g.rotation.y = a;
+		g.add(ring);
+		head.add(g);
 		const lens = new THREE.Mesh(
 			new THREE.CylinderGeometry(0.12, 0.12, 0.075, 28),
 			new THREE.MeshPhysicalMaterial({ color: REX.lens, roughness: 0.08, metalness: 0.1, clearcoat: 1, emissive: 0x0a3a48, emissiveIntensity: 0.6 }),
 		);
 		lens.rotation.x = Math.PI / 2;
-		lens.position.set(x, 0.76, 0.5);
-		head.add(lens);
+		lens.position.z = 0.01;
+		g.add(lens);
 		const hl = new THREE.Mesh(new THREE.CircleGeometry(0.03, 12), new THREE.MeshBasicMaterial({ color: 0xffffff }));
-		hl.position.set(x + 0.05, 0.8, 0.539);
-		head.add(hl);
+		hl.position.set(0.05, 0.04, 0.05);
+		g.add(hl);
 	}
+	// hood resting on the back of the hoodie (bible §0.1)
+	const hood = rbox(0.78, 0.34, 0.22, 0.1, hoodM);
+	hood.position.set(0, 1.5, -0.33);
+	hood.rotation.x = 0.25;
+	body.add(hood);
 
 	// face decal, redrawn only when the expression changes
 	const faceC = document.createElement('canvas');
@@ -195,7 +218,7 @@ export function buildRexlox() {
 	faceTex.colorSpace = THREE.SRGBColorSpace;
 	faceTex.anisotropy = 8;
 	const face = new THREE.Mesh(
-		new THREE.PlaneGeometry(0.86, 0.605),
+		new THREE.CylinderGeometry(0.503, 0.503, 0.605, 32, 1, true, -0.86 / 0.503 / 2, 0.86 / 0.503),
 		new THREE.MeshStandardMaterial({
 			map: faceTex,
 			emissiveMap: faceTex,
@@ -206,7 +229,8 @@ export function buildRexlox() {
 			polygonOffsetFactor: -2,
 		}),
 	);
-	face.position.set(0, 0.36, 0.462);
+	face.position.set(0, 0.36, 0);
+	face.userData.face = true;
 	head.add(face);
 	let lastFace = '';
 	const setFace = (e: Face) => {

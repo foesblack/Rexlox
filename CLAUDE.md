@@ -33,7 +33,7 @@ Desain karakter harus sama di setiap scene.
 
 **Gaya resmi sekarang: REXLOX v2 ([`SCENE_STYLE.md` §0](SCENE_STYLE.md), keputusan pemilik 15 November 2026).** Framing dekat, potongan cepat (±1–1,5 detik), caption 1–2 kata di tengah (y 1250), set rumah berlapis vs dunia Roblox dengan HUD, judul "HARI n" kuning gaya kuas, teks bunyi dan efek komik, panel game, dan penutup panel komentar. Desain karakter dan gaya render tetap mengikuti bible.
 
-**Gaya 3D ([`STYLE_3D.md`](STYLE_3D.md), keputusan pemilik 5 Desember 2026):** dunia 3D ala Roblox dengan cahaya dan bayangan lembut, depth of field, suasana emosional/seram, potongan ±1,2 detik, dan caption satu kata putih (y 1400). Rexlox 3D mengikuti bible §9. Episode baru bergaya 3D: salin [`episodes/_TEMPLATE_3D`](episodes/_TEMPLATE_3D/README.md).
+**Gaya 3D ([`STYLE_3D.md`](STYLE_3D.md), keputusan pemilik 5 Desember 2026):** dunia 3D ala Roblox dengan cahaya dan bayangan lembut, depth of field, suasana emosional/seram, potongan ±1,2 detik, dan caption satu kata putih bergaris hitam di bawah seperti subtitle film (y 1500, revisi 6 Desember 2026). Rexlox 3D mengikuti bible §9. Episode baru bergaya 3D: salin [`episodes/_TEMPLATE_3D`](episodes/_TEMPLATE_3D/README.md).
 
 **Episode baru (gaya v2): salin [`episodes/_TEMPLATE`](episodes/_TEMPLATE/README.md)** ke `episodes/EPxxx`. Template sudah memakai gaya v2, validasi, dan `npm run render`. Jangan mengubah folder episode lama yang sudah diunggah (`episodes/EP006`, `episodes/EP007`). Render satu episode dalam sekali jalan dari root repo: `.\render-episode.cmd EP0xx` (install + validate + render).
 
@@ -53,6 +53,9 @@ Desain karakter harus sama di setiap scene.
 
 ## Audio
 - Volume **SFX harus lebih pelan dari narasi**, supaya narasi tetap jelas terdengar.
+
+## Validasi visual
+- Wajib lolos [`VISUAL_VALIDATION.md`](VISUAL_VALIDATION.md): **ZERO unintended visual violations** (tabrakan, tembus badan, benda melayang, kamera menembus benda, UI menutupi wajah atau objek penting), diperiksa di **setiap frame**.
 
 ## Kamera
 - Kamera **dinamis**: zoom, pan, shake, dan sejenisnya. Hindari shot statis yang lama.

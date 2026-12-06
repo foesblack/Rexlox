@@ -254,6 +254,20 @@ Untuk **gaya 3D saja**, keputusan di bawah ini menjawab beberapa butir BELUM DIT
 | Wajah | Decal datar di depan kepala: mata, alis, mulut, dan keringat sesuai §1 dan §6. Ekspresi 3D yang tersedia: senang, datar/curiga, kaget, dan melirik |
 | Material | Plastik halus (roughness 0,45–0,7), tanpa outline |
 
+### 9.1 Revisi 6 Desember 2026 (keputusan pemilik, berlaku mulai episode setelah EP009)
+Pengecualian §0.1 yang disetujui: **"pokoknya terlihat Roblox"**.
+
+| Bagian | Bentuk baru |
+|---|---|
+| Kepala | **Silinder kepala Roblox klasik**: radius 0,5 H, tinggi 0,95 H, tepi atas dan bawah membulat (bevel 0,16 H). Menggantikan balok |
+| Wajah | Decal **melengkung** mengikuti silinder (radius 0,503 H), tidak lagi bidang datar |
+| Rambut | Topi rambut silinder r 0,535 H, rambut samping melengkung, dan **rambut menutup seluruh belakang kepala** (r 0,545 H, y 0,29–0,91 H) dengan 6 ujung spike menggantung di tengkuk. Spike atas tetap ±13 |
+| Strap goggles | Melingkar penuh **di atas rambut** (r 0,56 H), terlihat dari samping dan belakang. Tiga segmen biru terang di depan dan kedua sisi |
+| Lensa goggles | Menempel di strap, mengikuti lengkung kepala |
+| Tudung hoodie | **Ada**: tudung biru terlipat di punggung atas (0,78 × 0,34 × 0,22 H) |
+
+Tokoh lain (keluarga) memakai kepala silinder. NPC boleh **campuran silinder dan balok** supaya bervariasi (`Spec.head: 'cyl' | 'box'`). EP009 tetap memakai bentuk lama.
+
 ---
 
 ## 8. Daftar BELUM DITENTUKAN (perlu konfirmasi)

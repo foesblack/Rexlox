@@ -15,7 +15,7 @@ Semua nilai di dokumen ini berasal dari kode [`episodes/_TEMPLATE_3D/src/three/`
 - **Lensa sinematik:** depth of field (latar atau depan blur), vignette, film grain tipis, tone mapping ACES.
 - **Cerita emosional atau seram** dengan suasana yang berganti: malam biru gelap, lampu hangat, kedipan lampu, padam total.
 - **Potongan cepat:** satu cut kira-kira setiap **1,2 detik** (§3).
-- **Caption satu kata** warna putih polos (§6).
+- **Caption satu kata** putih bergaris tepi hitam, di bawah seperti subtitle film (§6).
 
 ## 2. Rexlox 3D
 Desain mengikuti [`REXLOX_CHARACTER_BIBLE.md`](REXLOX_CHARACTER_BIBLE.md) (warna, proporsi, tampak depan). Model 3D-nya ada di [`rexlox3d.ts`](episodes/_TEMPLATE_3D/src/three/rexlox3d.ts), dan tampak samping/belakangnya ditetapkan di bible **§9**.
@@ -46,8 +46,9 @@ Desain mengikuti [`REXLOX_CHARACTER_BIBLE.md`](REXLOX_CHARACTER_BIBLE.md) (warna
 
 ## 6. Caption
 - **1 kata** per caption. Dua kata hanya kalau keduanya sangat pendek. Maksimal 3 sesuai CLAUDE.md.
-- **Gaya:** Fredoka 600, **93 px**, putih, bayangan gelap lembut, tengah horizontal, **atas teks di y 1400**. Tanpa warna kata kunci, beda dengan v2.
-- Dibuat otomatis dari `narasi.srt` oleh `scripts/validate.mjs`. Waktu tiap kata dibagi di dalam kalimat SRT menurut panjang hurufnya.
+- **Posisi (keputusan pemilik 6 Desember 2026): di bawah seperti subtitle film**, tepat di atas lapisan tombol YouTube Shorts: **atas teks di y 1500**, tengah horizontal.
+- **Gaya:** Fredoka 700, 90 px, putih dengan **garis tepi hitam tebal** (12 px) dan bayangan lembut. Tanpa warna kata kunci.
+- Dibuat otomatis oleh `scripts/validate.mjs`: dari timing kata asli (`src/data/utterances.json`, alignment ElevenLabs) bila ada, kalau tidak dari `narasi.srt` dibagi menurut panjang huruf.
 
 ## 7. Audio dan render
 - `narasi.mp3` diputar **apa adanya**. Ambience dan SFX ada di `public/bed.wav` (volume 0,8), **selalu lebih pelan dari narasi** dan sudah di-duck di bawah suara.
@@ -55,3 +56,12 @@ Desain mengikuti [`REXLOX_CHARACTER_BIBLE.md`](REXLOX_CHARACTER_BIBLE.md) (warna
 - **Render:** `.\render-episode.cmd EPxxx` dari root repo, atau `npm run render` di folder episode.
 - **WebGL:** `angle` (GPU Windows, default). Di mesin tanpa GPU: `REXLOX_GL=swangle`. Gambarnya sama, hanya lebih lambat (±4,5 menit untuk 10 detik di server tanpa GPU).
 - Semua scene harus **deterministik**: frame yang sama selalu menghasilkan gambar yang sama. Pakai `makeRng(seed)`, jangan `Math.random()`.
+
+
+## 8. Revisi 6 Desember 2026 (keputusan pemilik)
+- **Warna tidak boleh flat:** saturasi +22% dan kontras +6% di grade (`post.ts`), bloom lembut untuk benda bercahaya, matahari lebih terang (2,8) dengan bayangan lebih tegas (radius 1,5), dan hemisphere 1,2 supaya wajah tetap terang. Acuan: kompetitor dengan langit biru cerah, rumput hijau segar, dan bayangan matahari tegas.
+- **Gerak tidak boleh kaku:** pakai `backOut()` (overshoot kecil) untuk ganti pose, `jolt()` untuk reaksi kaget, `breathe()` saat diam, dan `walkCycle()` (lengan tertinggal sedikit, badan berputar halus, fase melayang saat lari).
+- **Kilas balik:** seperti kompetitor, yaitu potong biasa ke masa lalu. Waktu ditunjukkan lewat karakter versi kecil dan properti (kue ulang tahun, mainan, dll.), tanpa bingkai awan.
+- **NPC ramai** di setiap set luar: duduk, mengobrol, naik kendaraan, anak bermain. Bentuk kepala campuran silinder dan balok.
+- **Kepala Roblox silinder** untuk Rexlox dan keluarga (bible §9.1).
+- **Validasi visual ketat:** [`VISUAL_VALIDATION.md`](VISUAL_VALIDATION.md).
