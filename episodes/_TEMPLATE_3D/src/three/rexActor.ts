@@ -11,9 +11,11 @@ export function buildRexActor(): Actor {
 	const r = buildRexlox();
 	// swap the face decal for the shared one (same eyes, more mouths)
 	const old = r.head.children.find((c) => c.userData.face);
-	const face = makeFace({ curved: 0.503 });
+	// bigger eyes, sitting right under the goggles (as in the approved 10 s test)
+	const face = makeFace({ curved: 0.503, size: 1.16 });
 	if (old) {
 		face.mesh.position.copy(old.position);
+		face.mesh.position.y += 0.015;
 		r.head.remove(old);
 	}
 	r.head.add(face.mesh);

@@ -46,3 +46,8 @@ Hasilnya `out/REXLOX_EPxxx.mp4` (H.264 + AAC).
 - Default WebGL `angle` memakai GPU di Windows.
 - Tanpa GPU: `set REXLOX_GL=swangle` (Windows) atau `REXLOX_GL=swangle` (Linux).
 - Kalau Remotion tidak bisa mengunduh browser-nya sendiri, arahkan ke Chrome Headless Shell lain dengan `REXLOX_BROWSER=<path>`.
+
+## Figuran klasik dan detail set (mulai EP010)
+
+- **Figuran Roblox klasik** di `src/three/r6.ts`: `hair: 'bacon' | 'pony' | 'cap' | 'bald'`, `faceStyle: 'classic'` (wajah default: dua mata oval kecil + senyum tipis), `capColor`, serta tekstur baju `stripesTex()` dan `starTex()`. Noob: kulit kuning, baju biru, celana hijau, `hair: 'bald'`. Semua dibuat di kode.
+- **Detail set** di `src/three/dressing.ts`: `dressTown(town.town)` (lampu jalan, tong sampah, hidran, kotak surat, pot bunga, semak, kerucut, ring basket, mobil parkir, daun gugur, daun jatuh, burung), `dressClass(cls.g)` (jam berputar, poster, rak buku, tanaman, kipas angin), `dressHome(home.g)` (jam, foto, karpet, tanaman, rak buku). Panggil `update(t)` tiap frame. Benda yang bergerak/datar diberi `userData.decor = true` supaya tidak dihitung sebagai penghalang.

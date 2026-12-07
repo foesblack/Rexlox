@@ -276,7 +276,7 @@ export function buildRexlox() {
 			g.clip();
 			const pr = 46 * e.pupil;
 			const px = cx + e.lookX * (rx - pr - 6);
-			const py = cy + e.lookY * (ry - pr - 6);
+			const py = cy - e.lookY * (ry - pr - 6); // +lookY = up (canvas y points down)
 			g.fillStyle = REX.ink;
 			g.beginPath();
 			g.arc(px, py, pr, 0, 7);

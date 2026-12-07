@@ -36,7 +36,11 @@ export type Spec = {
 	skirt?: { color: number; cover: number };
 	shoes: number;
 	apron?: { color: number; pocket: number };
-	hair: 'ayah' | 'ibu' | 'guru' | 'short' | 'kid' | 'nenek' | 'peci' | 'long';
+	hair: 'ayah' | 'ibu' | 'guru' | 'short' | 'kid' | 'nenek' | 'peci' | 'long' | 'bacon' | 'pony' | 'cap' | 'bald';
+	/** baseball cap colour (hair 'cap') */
+	capColor?: number;
+	/** 'classic' = the plain default-avatar face: two small oval eyes and a thin smile (crowd variety) */
+	faceStyle?: 'cartoon' | 'classic';
 	hairColor: number;
 	glasses?: number;
 	beard?: boolean;
@@ -88,7 +92,8 @@ export function numberDecal(size = 0.36) {
 }
 
 /** Face decal shared by every character (Rexlox Style Pass v2 eyes). */
-export function makeFace(spec: { lashes?: boolean; brow?: string; beard?: boolean; skin?: number; curved?: number }) {
+export function makeFace(spec: { lashes?: boolean; brow?: string; beard?: boolean; skin?: number; curved?: number; size?: number; classic?: boolean }) {
+	const K = spec.size ?? 1;
 	const faceC = document.createElement('canvas');
 	faceC.width = 512;
 	faceC.height = 360;
@@ -97,8 +102,8 @@ export function makeFace(spec: { lashes?: boolean; brow?: string; beard?: boolea
 	faceTex.anisotropy = 8;
 	// curved = radius of the cylinder head: the decal wraps the head (no floating plane)
 	const geo = spec.curved
-		? new THREE.CylinderGeometry(spec.curved, spec.curved, 0.605, 32, 1, true, -0.86 / spec.curved / 2, 0.86 / spec.curved)
-		: new THREE.PlaneGeometry(0.86, 0.605);
+		? new THREE.CylinderGeometry(spec.curved, spec.curved, 0.605 * K, 32, 1, true, (-0.86 * K) / spec.curved / 2, (0.86 * K) / spec.curved)
+		: new THREE.PlaneGeometry(0.86 * K, 0.605 * K);
 	const mesh = new THREE.Mesh(
 		geo,
 		new THREE.MeshStandardMaterial({ map: faceTex, emissiveMap: faceTex, emissive: 0x0a0a0a, transparent: true, roughness: 0.45, polygonOffset: true, polygonOffsetFactor: -2 }),
@@ -121,7 +126,47 @@ export function makeFace(spec: { lashes?: boolean; brow?: string; beard?: boolea
 				g.fill();
 			}
 		}
-		for (const s of [-1, 1]) {
+		if (spec.classic) {
+			// default-avatar face: small solid oval eyes, thin brows only when the mood needs them
+			for (const s of [-1, 1]) {
+				const cx = w / 2 + s * 70 + e.lookX * 10;
+				const cy = 150 - e.lookY * 12;
+				g.fillStyle = INK;
+				g.strokeStyle = INK;
+				g.lineCap = 'round';
+				if (Math.abs(e.browTilt) > 0.12 || e.brow > 0.2) {
+					g.save();
+					g.translate(cx, 92 - e.brow * 14);
+					g.rotate(s * e.browTilt);
+					g.lineWidth = 9;
+					g.beginPath();
+					g.moveTo(-30, 0);
+					g.lineTo(30, 0);
+					g.stroke();
+					g.restore();
+				}
+				if (e.eyes === 'smile') {
+					g.lineWidth = 10;
+					g.beginPath();
+					g.arc(cx, cy + 14, 26, 1.15 * Math.PI, 1.85 * Math.PI);
+					g.stroke();
+					continue;
+				}
+				const ry = 34 * (1 - e.blink);
+				if (ry < 5) {
+					g.lineWidth = 9;
+					g.beginPath();
+					g.moveTo(cx - 20, cy);
+					g.lineTo(cx + 20, cy);
+					g.stroke();
+					continue;
+				}
+				g.beginPath();
+				g.ellipse(cx, cy, 19, ry, 0, 0, 7);
+				g.fill();
+			}
+		}
+		for (const s of spec.classic ? [] : [-1, 1]) {
 			const cx = w / 2 + s * 108;
 			const cy = 150;
 			const rx = 62;
@@ -177,7 +222,7 @@ export function makeFace(spec: { lashes?: boolean; brow?: string; beard?: boolea
 			g.clip();
 			const pr = 46 * e.pupil;
 			const px = cx + e.lookX * (rx - pr - 6);
-			const py = cy + e.lookY * (ry - pr - 6);
+			const py = cy - e.lookY * (ry - pr - 6); // +lookY = up (canvas y points down)
 			g.fillStyle = INK;
 			g.beginPath();
 			g.arc(px, py, pr, 0, 7);
@@ -392,7 +437,7 @@ export function buildR6(spec: Spec): Actor {
 		hb.position.y = 0.475;
 		head.add(hb);
 	}
-	const face = makeFace({ lashes: spec.lashes, brow: spec.brow, beard: spec.beard, curved: cyl ? 0.503 : undefined });
+	const face = makeFace({ lashes: spec.lashes, brow: spec.brow, beard: spec.beard, curved: cyl ? 0.503 : undefined, classic: spec.faceStyle === 'classic' });
 	face.mesh.position.set(0, 0.36, cyl ? 0 : 0.462);
 	head.add(face.mesh);
 	buildHair(head, spec, hairM, cyl);
@@ -506,6 +551,54 @@ function buildHair(head: THREE.Group, spec: Spec, hairM: THREE.Material, cyl = f
 			}
 			break;
 		}
+		case 'bacon': {
+			// the classic starter "bacon" hair: chunky side-swept fringe and wavy top locks
+			capTop();
+			addR([1.06, 0.18, 0.98, 0.07, hairM], 0, 0.76, -0.01);
+			for (const s of [-1, 1]) addR([0.11, 0.34, 0.72, 0.04, hairM], s * 0.5, 0.62, -0.1);
+			addR([1.04, 0.5, 0.12, 0.05, hairM], 0, 0.6, -0.45);
+			const locks: [number, number, number, number][] = [
+				[-0.26, 0.8, 0.42, 0.32], [0.04, 0.78, 0.44, 0.2], [0.3, 0.76, 0.42, 0.05],
+			];
+			for (const [x, y, z, rz] of locks) {
+				const l = addR([0.36, 0.22, 0.2, 0.07, hairM], x, y, z);
+				l.rotation.z = rz;
+				l.rotation.x = -0.25;
+			}
+			for (const [x, z, rz] of [[-0.22, 0.12, 0.35], [0.12, -0.08, -0.25], [0.3, 0.2, -0.45]] as [number, number, number][]) {
+				const tuft = addR([0.34, 0.16, 0.42, 0.07, hairM], x, 1.03, z);
+				tuft.rotation.z = rz;
+			}
+			break;
+		}
+		case 'pony': {
+			capTop();
+			addR([1.08, 0.16, 1.0, 0.07, hairM], 0, 0.76, 0);
+			const fr = addR([0.7, 0.18, 0.16, 0.06, hairM], 0.1, 0.74, 0.45);
+			fr.rotation.z = -0.2;
+			for (const s of [-1, 1]) addR([0.12, 0.5, 0.62, 0.05, hairM], s * 0.5, 0.58, -0.12);
+			addR([1.06, 0.6, 0.12, 0.05, hairM], 0, 0.55, -0.46);
+			const pt = new THREE.Mesh(new THREE.CapsuleGeometry(0.15, 0.5, 6, 12), hairM);
+			pt.castShadow = true;
+			add(pt, 0, 0.62, -0.66).rotation.x = 0.35;
+			const band = new THREE.Mesh(new THREE.TorusGeometry(0.12, 0.035, 8, 16), mat(0x2a2a30));
+			add(band, 0, 0.92, -0.58).rotation.x = Math.PI / 2 + 0.35;
+			break;
+		}
+		case 'cap': {
+			const cm = mat(spec.capColor ?? 0xd8332f, { roughness: 0.6 });
+			for (const s of [-1, 1]) addR([0.1, 0.3, 0.7, 0.04, hairM], s * 0.5, 0.62, -0.1);
+			addR([1.04, 0.45, 0.12, 0.05, hairM], 0, 0.6, -0.45);
+			const crown = addR([1.08, 0.3, 1.0, 0.1, cm], 0, 0.9, 0);
+			crown.castShadow = true;
+			const brim = add(rbox(0.86, 0.06, 0.42, 0.03, cm), 0, 0.8, 0.62);
+			brim.rotation.x = 0.08;
+			const btn = new THREE.Mesh(new THREE.SphereGeometry(0.06, 10, 8), cm);
+			add(btn, 0, 1.12, 0);
+			break;
+		}
+		case 'bald':
+			break;
 		case 'peci': {
 			const pm = mat(0x1a1a20, { roughness: 0.8 });
 			const p = add(cyl ? new THREE.Mesh(new THREE.CylinderGeometry(0.53, 0.53, 0.3, 40), pm) : rbox(1.04, 0.3, 0.96, 0.04, pm), 0, 0.98, 0);
@@ -516,6 +609,28 @@ function buildHair(head: THREE.Group, spec: Spec, hairM: THREE.Material, cyl = f
 		}
 	}
 }
+
+/** Horizontal stripes (classic starter tee). */
+export const stripesTex = (a: string, b: string, n = 7) => (g: CanvasRenderingContext2D, w: number, h: number) => {
+	g.fillStyle = a;
+	g.fillRect(0, 0, w, h);
+	g.fillStyle = b;
+	for (let i = 0; i < n; i++) g.fillRect(0, (i + 0.5) * (h / n), w, h / n / 2);
+};
+/** Plain tee with a simple chest star (own design). */
+export const starTex = (base: string, star: string) => (g: CanvasRenderingContext2D, w: number, h: number) => {
+	g.fillStyle = base;
+	g.fillRect(0, 0, w, h);
+	g.fillStyle = star;
+	g.beginPath();
+	for (let i = 0; i < 10; i++) {
+		const r = i % 2 ? 40 : 95;
+		const a = -Math.PI / 2 + (i * Math.PI) / 5;
+		g.lineTo(w / 2 + Math.cos(a) * r, h * 0.45 + Math.sin(a) * r);
+	}
+	g.closePath();
+	g.fill();
+};
 
 /** Batik-like repeating motif (own design, IBU_GURU.md §1) or plaid (AYAH.md §1). */
 export const plaidTex = (base: string, line: string, hi: string, collar: string) => (g: CanvasRenderingContext2D, w: number, h: number) => {
@@ -696,8 +811,11 @@ export const SPECS: Record<string, Spec> = {
 export function walkCycle(a: Pick<Actor, 'body' | 'legs' | 'arms' | 'head'> & { hip?: number }, t: number, amount: number, speed = 1.45, swing = 0.55) {
 	const ph = t * 2 * Math.PI * speed;
 	const th = Math.abs(Math.sin(ph)) * swing * amount;
-	// feet stay on the floor: a straight R6 leg at angle th lifts the foot by hip(1-cos th), so the body drops by that
-	const drop = (a.hip ?? 0.67) * (1 - Math.cos(th));
+	// feet stay ON the floor (VISUAL_VALIDATION: no sinking): the lowest point of a straight R6 leg at angle th
+	// is the shoe corner at hip·cos th + d·sin th below the hip (d = half shoe depth minus the rounding),
+	// so the body is placed to keep exactly that corner on the floor
+	const hip = a.hip ?? 0.67;
+	const drop = hip - (hip * Math.cos(th) + 0.235 * Math.sin(th));
 	// runs (swing > 0.8) get a short flight phase when the legs cross
 	const flight = swing > 0.8 ? Math.max(0, Math.cos(2 * ph)) * 0.09 * amount : 0;
 	a.body.position.y = -drop + flight;
