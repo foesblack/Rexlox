@@ -1,0 +1,2262 @@
+[
+ {
+  "scene": "S01",
+  "id": "N01",
+  "voice": "GANESH",
+  "start": 0.0,
+  "end": 3.627,
+  "text": "Di kota ini, ada ANGKA melayang di atas kepala semua orang.",
+  "words": [
+   [
+    "Di",
+    0.08,
+    0.12
+   ],
+   [
+    "kota",
+    0.16,
+    0.4
+   ],
+   [
+    "ini,",
+    0.48,
+    1.04
+   ],
+   [
+    "ada",
+    1.16,
+    1.28
+   ],
+   [
+    "ANGKA",
+    1.36,
+    1.52
+   ],
+   [
+    "melayang",
+    1.56,
+    2.08
+   ],
+   [
+    "di",
+    2.16,
+    2.24
+   ],
+   [
+    "atas",
+    2.32,
+    2.4
+   ],
+   [
+    "kepala",
+    2.48,
+    2.72
+   ],
+   [
+    "semua",
+    2.8,
+    3.04
+   ],
+   [
+    "orang.",
+    3.12,
+    3.627
+   ]
+  ]
+ },
+ {
+  "scene": "S01",
+  "id": "N02",
+  "voice": "GANESH",
+  "start": 3.787,
+  "end": 7.963,
+  "text": "Angka itu menghitung... berapa kali kamu BERBOHONG seumur hidup!",
+  "words": [
+   [
+    "Angka",
+    3.98,
+    4.1
+   ],
+   [
+    "itu",
+    4.18,
+    4.42
+   ],
+   [
+    "menghitung...",
+    4.5,
+    5.62
+   ],
+   [
+    "berapa",
+    5.78,
+    6.1
+   ],
+   [
+    "kali",
+    6.18,
+    6.42
+   ],
+   [
+    "kamu",
+    6.5,
+    6.66
+   ],
+   [
+    "BERBOHONG",
+    6.78,
+    7.3
+   ],
+   [
+    "seumur",
+    7.38,
+    7.62
+   ],
+   [
+    "hidup!",
+    7.7,
+    7.963
+   ]
+  ]
+ },
+ {
+  "scene": "S01",
+  "id": "N03",
+  "voice": "GANESH",
+  "start": 8.123,
+  "end": 10.723,
+  "text": "Dan semua orang bisa melihatnya.",
+  "words": [
+   [
+    "Dan",
+    8.203,
+    8.363
+   ],
+   [
+    "semua",
+    8.443,
+    8.923
+   ],
+   [
+    "orang",
+    9.003,
+    9.403
+   ],
+   [
+    "bisa",
+    9.643,
+    9.963
+   ],
+   [
+    "melihatnya.",
+    10.043,
+    10.723
+   ]
+  ]
+ },
+ {
+  "scene": "S02",
+  "id": "N04",
+  "voice": "GANESH",
+  "start": 11.123,
+  "end": 16.041,
+  "text": "Ibu Guru: nol. Tukang roti: nol. Pak RT: tiga.",
+  "words": [
+   [
+    "Ibu",
+    11.184,
+    11.344
+   ],
+   [
+    "Guru:",
+    11.424,
+    11.944
+   ],
+   [
+    "nol.",
+    12.144,
+    12.704
+   ],
+   [
+    "Tukang",
+    12.864,
+    13.104
+   ],
+   [
+    "roti:",
+    13.224,
+    13.704
+   ],
+   [
+    "nol.",
+    13.904,
+    14.424
+   ],
+   [
+    "Pak",
+    14.624,
+    14.784
+   ],
+   [
+    "RT:",
+    14.864,
+    15.384
+   ],
+   [
+    "tiga.",
+    15.584,
+    16.041
+   ]
+  ]
+ },
+ {
+  "scene": "S02",
+  "id": "N05",
+  "voice": "GANESH",
+  "start": 16.201,
+  "end": 21.652,
+  "text": "Kalau angkamu tinggi, nggak ada yang mau percaya sama kamu. Nggak ada yang mau jualan ke kamu.",
+  "words": [
+   [
+    "Kalau",
+    16.24,
+    16.48
+   ],
+   [
+    "angkamu",
+    16.56,
+    16.8
+   ],
+   [
+    "tinggi,",
+    16.96,
+    17.64
+   ],
+   [
+    "nggak",
+    17.84,
+    18.0
+   ],
+   [
+    "ada",
+    18.08,
+    18.32
+   ],
+   [
+    "yang",
+    18.36,
+    18.4
+   ],
+   [
+    "mau",
+    18.44,
+    18.56
+   ],
+   [
+    "percaya",
+    18.68,
+    18.96
+   ],
+   [
+    "sama",
+    19.04,
+    19.28
+   ],
+   [
+    "kamu.",
+    19.387,
+    19.84
+   ],
+   [
+    "Nggak",
+    20.08,
+    20.24
+   ],
+   [
+    "ada",
+    20.32,
+    20.48
+   ],
+   [
+    "yang",
+    20.52,
+    20.56
+   ],
+   [
+    "mau",
+    20.6,
+    20.72
+   ],
+   [
+    "jualan",
+    20.92,
+    21.12
+   ],
+   [
+    "ke",
+    21.2,
+    21.28
+   ],
+   [
+    "kamu.",
+    21.32,
+    21.652
+   ]
+  ]
+ },
+ {
+  "scene": "S02",
+  "id": "G01",
+  "voice": "ZORIN",
+  "start": 21.812,
+  "end": 25.664,
+  "text": "Ingat, anak-anak! Angka itu NGGAK BISA disembunyikan!",
+  "words": [
+   [
+    "Ingat,",
+    22.012,
+    22.252
+   ],
+   [
+    "anak-anak!",
+    22.292,
+    23.012
+   ],
+   [
+    "Angka",
+    23.252,
+    23.572
+   ],
+   [
+    "itu",
+    23.652,
+    23.972
+   ],
+   [
+    "NGGAK",
+    24.132,
+    24.452
+   ],
+   [
+    "BISA",
+    24.585,
+    24.852
+   ],
+   [
+    "disembunyikan!",
+    24.932,
+    25.664
+   ]
+  ]
+ },
+ {
+  "scene": "S03",
+  "id": "N06",
+  "voice": "GANESH",
+  "start": 26.064,
+  "end": 29.21,
+  "text": "Masalahnya... angkamu SEMBILAN PULUH SEMBILAN!",
+  "words": [
+   [
+    "Masalahnya...",
+    26.064,
+    27.175
+   ],
+   [
+    "angkamu",
+    27.415,
+    27.815
+   ],
+   [
+    "SEMBILAN",
+    27.895,
+    28.135
+   ],
+   [
+    "PULUH",
+    28.215,
+    28.295
+   ],
+   [
+    "SEMBILAN!",
+    28.375,
+    29.21
+   ]
+  ]
+ },
+ {
+  "scene": "S03",
+  "id": "N07",
+  "voice": "GANESH",
+  "start": 29.37,
+  "end": 34.215,
+  "text": "\"Udah mandi, Bu!\" Padahal belum. Ting! Angkanya naik.",
+  "words": [
+   [
+    "\"Udah",
+    29.506,
+    29.849
+   ],
+   [
+    "mandi,",
+    30.049,
+    30.369
+   ],
+   [
+    "Bu!\"",
+    30.409,
+    30.889
+   ],
+   [
+    "Padahal",
+    31.049,
+    31.529
+   ],
+   [
+    "belum.",
+    31.809,
+    32.289
+   ],
+   [
+    "Ting!",
+    32.489,
+    32.889
+   ],
+   [
+    "Angkanya",
+    33.129,
+    33.609
+   ],
+   [
+    "naik.",
+    33.729,
+    34.215
+   ]
+  ]
+ },
+ {
+  "scene": "S03",
+  "id": "N08",
+  "voice": "GANESH",
+  "start": 34.375,
+  "end": 38.779,
+  "text": "\"PR-nya dimakan kucing!\" Kamu nggak punya kucing. Ting!",
+  "words": [
+   [
+    "\"PR-nya",
+    34.581,
+    35.255
+   ],
+   [
+    "dimakan",
+    35.335,
+    35.655
+   ],
+   [
+    "kucing!\"",
+    35.735,
+    36.375
+   ],
+   [
+    "Kamu",
+    36.695,
+    36.935
+   ],
+   [
+    "nggak",
+    36.975,
+    37.095
+   ],
+   [
+    "punya",
+    37.175,
+    37.335
+   ],
+   [
+    "kucing.",
+    37.415,
+    38.135
+   ],
+   [
+    "Ting!",
+    38.295,
+    38.779
+   ]
+  ]
+ },
+ {
+  "scene": "S03",
+  "id": "N09",
+  "voice": "GANESH",
+  "start": 38.939,
+  "end": 44.667,
+  "text": "Teman-temanmu mulai menjauh. Kalau kamu bilang ada es krim gratis, mereka cuma melengos.",
+  "words": [
+   [
+    "Teman-temanmu",
+    38.961,
+    39.681
+   ],
+   [
+    "mulai",
+    39.761,
+    40.001
+   ],
+   [
+    "menjauh.",
+    40.121,
+    40.801
+   ],
+   [
+    "Kalau",
+    41.201,
+    41.361
+   ],
+   [
+    "kamu",
+    41.401,
+    41.601
+   ],
+   [
+    "bilang",
+    41.681,
+    41.841
+   ],
+   [
+    "ada",
+    41.921,
+    42.081
+   ],
+   [
+    "es",
+    42.161,
+    42.241
+   ],
+   [
+    "krim",
+    42.294,
+    42.401
+   ],
+   [
+    "gratis,",
+    42.481,
+    43.281
+   ],
+   [
+    "mereka",
+    43.401,
+    43.601
+   ],
+   [
+    "cuma",
+    43.641,
+    43.841
+   ],
+   [
+    "melengos.",
+    43.921,
+    44.667
+   ]
+  ]
+ },
+ {
+  "scene": "S03",
+  "id": "R01",
+  "voice": "REHAN",
+  "start": 44.827,
+  "end": 47.158,
+  "text": "Beneran! Kali ini BENERAN!",
+  "words": [
+   [
+    "Beneran!",
+    44.907,
+    45.667
+   ],
+   [
+    "Kali",
+    45.867,
+    46.027
+   ],
+   [
+    "ini",
+    46.107,
+    46.267
+   ],
+   [
+    "BENERAN!",
+    46.347,
+    47.158
+   ]
+  ]
+ },
+ {
+  "scene": "S03",
+  "id": "N10",
+  "voice": "GANESH",
+  "start": 47.318,
+  "end": 51.45,
+  "text": "Ting. Seratus. Padahal kamu... jujur.",
+  "words": [
+   [
+    "Ting.",
+    47.399,
+    47.986
+   ],
+   [
+    "Seratus.",
+    48.226,
+    49.146
+   ],
+   [
+    "Padahal",
+    49.426,
+    49.826
+   ],
+   [
+    "kamu...",
+    49.906,
+    50.546
+   ],
+   [
+    "jujur.",
+    50.786,
+    51.45
+   ]
+  ]
+ },
+ {
+  "scene": "S03",
+  "id": "N11",
+  "voice": "GANESH",
+  "start": 51.61,
+  "end": 54.225,
+  "text": "Oh, ternyata es krimnya bayar.",
+  "words": [
+   [
+    "Oh,",
+    51.69,
+    52.21
+   ],
+   [
+    "ternyata",
+    52.41,
+    52.89
+   ],
+   [
+    "es",
+    52.97,
+    53.05
+   ],
+   [
+    "krimnya",
+    53.09,
+    53.45
+   ],
+   [
+    "bayar.",
+    53.65,
+    54.225
+   ]
+  ]
+ },
+ {
+  "scene": "S04",
+  "id": "N12",
+  "voice": "GANESH",
+  "start": 54.625,
+  "end": 57.393,
+  "text": "Malam itu, Ibu duduk di sebelahmu.",
+  "words": [
+   [
+    "Malam",
+    54.692,
+    54.932
+   ],
+   [
+    "itu,",
+    55.012,
+    55.892
+   ],
+   [
+    "Ibu",
+    55.972,
+    56.132
+   ],
+   [
+    "duduk",
+    56.212,
+    56.612
+   ],
+   [
+    "di",
+    56.652,
+    56.692
+   ],
+   [
+    "sebelahmu.",
+    56.772,
+    57.393
+   ]
+  ]
+ },
+ {
+  "scene": "S04",
+  "id": "I01",
+  "voice": "ZORIN",
+  "start": 57.553,
+  "end": 61.714,
+  "text": "Angka itu nggak bisa dihapus... tapi bisa turun.",
+  "words": [
+   [
+    "Angka",
+    57.553,
+    57.866
+   ],
+   [
+    "itu",
+    58.066,
+    58.266
+   ],
+   [
+    "nggak",
+    58.346,
+    58.506
+   ],
+   [
+    "bisa",
+    58.586,
+    58.746
+   ],
+   [
+    "dihapus...",
+    58.786,
+    60.106
+   ],
+   [
+    "tapi",
+    60.186,
+    60.586
+   ],
+   [
+    "bisa",
+    60.906,
+    61.066
+   ],
+   [
+    "turun.",
+    61.146,
+    61.714
+   ]
+  ]
+ },
+ {
+  "scene": "S04",
+  "id": "I02",
+  "voice": "ZORIN",
+  "start": 61.874,
+  "end": 65.711,
+  "text": "Setiap bohong yang kamu AKUI, angkanya berkurang satu.",
+  "words": [
+   [
+    "Setiap",
+    61.89,
+    62.29
+   ],
+   [
+    "bohong",
+    62.37,
+    62.69
+   ],
+   [
+    "yang",
+    62.77,
+    62.85
+   ],
+   [
+    "kamu",
+    62.89,
+    63.09
+   ],
+   [
+    "AKUI,",
+    63.21,
+    63.73
+   ],
+   [
+    "angkanya",
+    64.13,
+    64.69
+   ],
+   [
+    "berkurang",
+    64.77,
+    65.09
+   ],
+   [
+    "satu.",
+    65.17,
+    65.711
+   ]
+  ]
+ },
+ {
+  "scene": "S04",
+  "id": "N13",
+  "voice": "GANESH",
+  "start": 65.871,
+  "end": 68.971,
+  "text": "Seratus kebohongan. Seratus pengakuan.",
+  "words": [
+   [
+    "Seratus",
+    65.948,
+    66.428
+   ],
+   [
+    "kebohongan.",
+    66.508,
+    67.428
+   ],
+   [
+    "Seratus",
+    67.708,
+    68.188
+   ],
+   [
+    "pengakuan.",
+    68.348,
+    68.971
+   ]
+  ]
+ },
+ {
+  "scene": "S05",
+  "id": "N14",
+  "voice": "GANESH",
+  "start": 69.371,
+  "end": 71.316,
+  "text": "Besoknya, kamu mulai.",
+  "words": [
+   [
+    "Besoknya,",
+    69.451,
+    70.171
+   ],
+   [
+    "kamu",
+    70.331,
+    70.571
+   ],
+   [
+    "mulai.",
+    70.651,
+    71.316
+   ]
+  ]
+ },
+ {
+  "scene": "S05",
+  "id": "R02",
+  "voice": "REHAN",
+  "start": 71.476,
+  "end": 76.367,
+  "text": "Bu Guru, PR saya bukan dimakan kucing. Saya main game.",
+  "words": [
+   [
+    "Bu",
+    71.665,
+    71.825
+   ],
+   [
+    "Guru,",
+    71.905,
+    72.545
+   ],
+   [
+    "PR",
+    72.785,
+    73.105
+   ],
+   [
+    "saya",
+    73.185,
+    73.425
+   ],
+   [
+    "bukan",
+    73.505,
+    73.745
+   ],
+   [
+    "dimakan",
+    73.825,
+    74.145
+   ],
+   [
+    "kucing.",
+    74.225,
+    74.985
+   ],
+   [
+    "Saya",
+    75.185,
+    75.345
+   ],
+   [
+    "main",
+    75.425,
+    75.745
+   ],
+   [
+    "game.",
+    75.825,
+    76.367
+   ]
+  ]
+ },
+ {
+  "scene": "S05",
+  "id": "N15",
+  "voice": "GANESH",
+  "start": 76.467,
+  "end": 78.559,
+  "text": "Ting! Sembilan puluh sembilan.",
+  "words": [
+   [
+    "Ting!",
+    76.482,
+    77.122
+   ],
+   [
+    "Sembilan",
+    77.282,
+    77.602
+   ],
+   [
+    "puluh",
+    77.682,
+    77.842
+   ],
+   [
+    "sembilan.",
+    77.922,
+    78.559
+   ]
+  ]
+ },
+ {
+  "scene": "S05",
+  "id": "R03",
+  "voice": "REHAN",
+  "start": 78.719,
+  "end": 81.931,
+  "text": "Ibu, aku belum mandi dari Selasa.",
+  "words": [
+   [
+    "Ibu,",
+    78.799,
+    79.479
+   ],
+   [
+    "aku",
+    79.679,
+    79.999
+   ],
+   [
+    "belum",
+    80.159,
+    80.399
+   ],
+   [
+    "mandi",
+    80.559,
+    80.799
+   ],
+   [
+    "dari",
+    80.879,
+    81.039
+   ],
+   [
+    "Selasa.",
+    81.119,
+    81.931
+   ]
+  ]
+ },
+ {
+  "scene": "S05",
+  "id": "N16",
+  "voice": "GANESH",
+  "start": 82.031,
+  "end": 85.108,
+  "text": "Ting! Ibu langsung menyeretmu ke kamar mandi.",
+  "words": [
+   [
+    "Ting!",
+    82.031,
+    82.49
+   ],
+   [
+    "Ibu",
+    82.89,
+    83.21
+   ],
+   [
+    "langsung",
+    83.37,
+    83.77
+   ],
+   [
+    "menyeretmu",
+    83.85,
+    84.25
+   ],
+   [
+    "ke",
+    84.29,
+    84.33
+   ],
+   [
+    "kamar",
+    84.37,
+    84.57
+   ],
+   [
+    "mandi.",
+    84.65,
+    85.108
+   ]
+  ]
+ },
+ {
+  "scene": "S05",
+  "id": "N17",
+  "voice": "GANESH",
+  "start": 85.268,
+  "end": 93.041,
+  "text": "Delapan puluh. Lima puluh. Dua puluh! Kamu mengaku ke tukang roti, ke tetangga, bahkan ke ayam yang pernah kamu salahkan!",
+  "words": [
+   [
+    "Delapan",
+    85.307,
+    85.627
+   ],
+   [
+    "puluh.",
+    85.707,
+    86.227
+   ],
+   [
+    "Lima",
+    86.427,
+    86.587
+   ],
+   [
+    "puluh.",
+    86.747,
+    87.227
+   ],
+   [
+    "Dua",
+    87.387,
+    87.547
+   ],
+   [
+    "puluh!",
+    87.707,
+    88.267
+   ],
+   [
+    "Kamu",
+    88.427,
+    88.587
+   ],
+   [
+    "mengaku",
+    88.667,
+    88.907
+   ],
+   [
+    "ke",
+    88.947,
+    88.987
+   ],
+   [
+    "tukang",
+    89.067,
+    89.307
+   ],
+   [
+    "roti,",
+    89.467,
+    89.867
+   ],
+   [
+    "ke",
+    89.947,
+    89.987
+   ],
+   [
+    "tetangga,",
+    90.027,
+    90.707
+   ],
+   [
+    "bahkan",
+    90.827,
+    91.147
+   ],
+   [
+    "ke",
+    91.227,
+    91.387
+   ],
+   [
+    "ayam",
+    91.467,
+    91.787
+   ],
+   [
+    "yang",
+    91.867,
+    91.947
+   ],
+   [
+    "pernah",
+    91.987,
+    92.107
+   ],
+   [
+    "kamu",
+    92.147,
+    92.267
+   ],
+   [
+    "salahkan!",
+    92.347,
+    93.041
+   ]
+  ]
+ },
+ {
+  "scene": "S06",
+  "id": "N18",
+  "voice": "GANESH",
+  "start": 93.441,
+  "end": 96.286,
+  "text": "Tapi lalu kamu melihat sesuatu yang aneh.",
+  "words": [
+   [
+    "Tapi",
+    93.479,
+    93.732
+   ],
+   [
+    "lalu",
+    94.052,
+    94.372
+   ],
+   [
+    "kamu",
+    94.452,
+    94.612
+   ],
+   [
+    "melihat",
+    94.692,
+    94.932
+   ],
+   [
+    "sesuatu",
+    95.012,
+    95.332
+   ],
+   [
+    "yang",
+    95.412,
+    95.572
+   ],
+   [
+    "aneh.",
+    95.652,
+    96.286
+   ]
+  ]
+ },
+ {
+  "scene": "S06",
+  "id": "N19",
+  "voice": "GANESH",
+  "start": 96.446,
+  "end": 101.272,
+  "text": "Angka Pak RT naik terus. Sepuluh. Lima puluh. Dua ratus!",
+  "words": [
+   [
+    "Angka",
+    96.65,
+    96.764
+   ],
+   [
+    "Pak",
+    96.844,
+    96.924
+   ],
+   [
+    "RT",
+    97.004,
+    97.244
+   ],
+   [
+    "naik",
+    97.284,
+    97.404
+   ],
+   [
+    "terus.",
+    97.484,
+    98.124
+   ],
+   [
+    "Sepuluh.",
+    98.364,
+    99.044
+   ],
+   [
+    "Lima",
+    99.244,
+    99.404
+   ],
+   [
+    "puluh.",
+    99.564,
+    100.164
+   ],
+   [
+    "Dua",
+    100.364,
+    100.444
+   ],
+   [
+    "ratus!",
+    100.604,
+    101.272
+   ]
+  ]
+ },
+ {
+  "scene": "S06",
+  "id": "N20",
+  "voice": "GANESH",
+  "start": 101.432,
+  "end": 104.488,
+  "text": "Angka Ayah naik. Angka Ibu juga naik!",
+  "words": [
+   [
+    "Angka",
+    101.551,
+    101.791
+   ],
+   [
+    "Ayah",
+    101.871,
+    102.111
+   ],
+   [
+    "naik.",
+    102.191,
+    102.671
+   ],
+   [
+    "Angka",
+    103.151,
+    103.311
+   ],
+   [
+    "Ibu",
+    103.391,
+    103.551
+   ],
+   [
+    "juga",
+    103.631,
+    103.791
+   ],
+   [
+    "naik!",
+    103.871,
+    104.488
+   ]
+  ]
+ },
+ {
+  "scene": "S06",
+  "id": "N21",
+  "voice": "GANESH",
+  "start": 104.648,
+  "end": 107.713,
+  "text": "Dan setiap kamu datang, mereka langsung berhenti bicara.",
+  "words": [
+   [
+    "Dan",
+    104.728,
+    104.808
+   ],
+   [
+    "setiap",
+    104.888,
+    105.128
+   ],
+   [
+    "kamu",
+    105.208,
+    105.368
+   ],
+   [
+    "datang,",
+    105.448,
+    106.168
+   ],
+   [
+    "mereka",
+    106.288,
+    106.488
+   ],
+   [
+    "langsung",
+    106.568,
+    106.728
+   ],
+   [
+    "berhenti",
+    106.808,
+    107.048
+   ],
+   [
+    "bicara.",
+    107.168,
+    107.713
+   ]
+  ]
+ },
+ {
+  "scene": "S06",
+  "id": "A01",
+  "voice": "MIZANI",
+  "start": 107.873,
+  "end": 111.854,
+  "text": "Eh... nggak ada apa-apa! Ayah cuma... lagi lihat awan!",
+  "words": [
+   [
+    "Eh...",
+    107.888,
+    108.368
+   ],
+   [
+    "nggak",
+    108.608,
+    108.741
+   ],
+   [
+    "ada",
+    108.768,
+    108.848
+   ],
+   [
+    "apa-apa!",
+    108.928,
+    109.488
+   ],
+   [
+    "Ayah",
+    109.808,
+    110.048
+   ],
+   [
+    "cuma...",
+    110.088,
+    110.768
+   ],
+   [
+    "lagi",
+    110.848,
+    111.008
+   ],
+   [
+    "lihat",
+    111.048,
+    111.248
+   ],
+   [
+    "awan!",
+    111.328,
+    111.854
+   ]
+  ]
+ },
+ {
+  "scene": "S06",
+  "id": "N22",
+  "voice": "GANESH",
+  "start": 111.954,
+  "end": 112.669,
+  "text": "Ting.",
+  "words": [
+   [
+    "Ting.",
+    111.954,
+    112.669
+   ]
+  ]
+ },
+ {
+  "scene": "S07",
+  "id": "N23",
+  "voice": "GANESH",
+  "start": 113.069,
+  "end": 116.782,
+  "text": "Angkamu tinggal SATU. Kebohongan yang paling berat.",
+  "words": [
+   [
+    "Angkamu",
+    113.267,
+    113.547
+   ],
+   [
+    "tinggal",
+    113.627,
+    113.947
+   ],
+   [
+    "SATU.",
+    113.987,
+    114.427
+   ],
+   [
+    "Kebohongan",
+    114.907,
+    115.547
+   ],
+   [
+    "yang",
+    115.667,
+    115.787
+   ],
+   [
+    "paling",
+    115.867,
+    116.187
+   ],
+   [
+    "berat.",
+    116.307,
+    116.782
+   ]
+  ]
+ },
+ {
+  "scene": "S07",
+  "id": "N24",
+  "voice": "GANESH",
+  "start": 116.942,
+  "end": 121.146,
+  "text": "Dua tahun lalu, radio kesayangan Ayah jatuh dan pecah.",
+  "words": [
+   [
+    "Dua",
+    117.069,
+    117.149
+   ],
+   [
+    "tahun",
+    117.309,
+    117.549
+   ],
+   [
+    "lalu,",
+    117.589,
+    118.029
+   ],
+   [
+    "radio",
+    118.429,
+    118.749
+   ],
+   [
+    "kesayangan",
+    118.829,
+    119.229
+   ],
+   [
+    "Ayah",
+    119.309,
+    119.629
+   ],
+   [
+    "jatuh",
+    119.709,
+    120.189
+   ],
+   [
+    "dan",
+    120.269,
+    120.429
+   ],
+   [
+    "pecah.",
+    120.509,
+    121.146
+   ]
+  ]
+ },
+ {
+  "scene": "S07",
+  "id": "N25",
+  "voice": "GANESH",
+  "start": 121.306,
+  "end": 124.588,
+  "text": "Kamu bilang... kucing tetangga yang memecahkannya.",
+  "words": [
+   [
+    "Kamu",
+    121.314,
+    121.554
+   ],
+   [
+    "bilang...",
+    121.634,
+    122.354
+   ],
+   [
+    "kucing",
+    122.594,
+    122.914
+   ],
+   [
+    "tetangga",
+    123.034,
+    123.474
+   ],
+   [
+    "yang",
+    123.514,
+    123.554
+   ],
+   [
+    "memecahkannya.",
+    123.634,
+    124.588
+   ]
+  ]
+ },
+ {
+  "scene": "S07",
+  "id": "N26",
+  "voice": "GANESH",
+  "start": 124.748,
+  "end": 127.5,
+  "text": "Ayah sampai marah ke tetangga satu minggu.",
+  "words": [
+   [
+    "Ayah",
+    124.819,
+    125.059
+   ],
+   [
+    "sampai",
+    125.139,
+    125.379
+   ],
+   [
+    "marah",
+    125.539,
+    125.859
+   ],
+   [
+    "ke",
+    125.939,
+    126.019
+   ],
+   [
+    "tetangga",
+    126.139,
+    126.499
+   ],
+   [
+    "satu",
+    126.539,
+    126.739
+   ],
+   [
+    "minggu.",
+    126.819,
+    127.5
+   ]
+  ]
+ },
+ {
+  "scene": "S08",
+  "id": "N27",
+  "voice": "GANESH",
+  "start": 127.9,
+  "end": 132.19,
+  "text": "Kamu mencari Ayah ke balai warga. Gelap. Sepi.",
+  "words": [
+   [
+    "Kamu",
+    127.98,
+    128.22
+   ],
+   [
+    "mencari",
+    128.26,
+    128.62
+   ],
+   [
+    "Ayah",
+    128.7,
+    129.02
+   ],
+   [
+    "ke",
+    129.06,
+    129.1
+   ],
+   [
+    "balai",
+    129.18,
+    129.34
+   ],
+   [
+    "warga.",
+    129.42,
+    129.98
+   ],
+   [
+    "Gelap.",
+    130.46,
+    131.02
+   ],
+   [
+    "Sepi.",
+    131.42,
+    132.19
+   ]
+  ]
+ },
+ {
+  "scene": "S08",
+  "id": "R04",
+  "voice": "REHAN",
+  "start": 132.35,
+  "end": 137.539,
+  "text": "Ayah... radio itu... aku yang pecahkan. Maaf.",
+  "words": [
+   [
+    "Ayah...",
+    132.51,
+    133.43
+   ],
+   [
+    "radio",
+    133.71,
+    134.03
+   ],
+   [
+    "itu...",
+    134.11,
+    134.83
+   ],
+   [
+    "aku",
+    135.07,
+    135.31
+   ],
+   [
+    "yang",
+    135.39,
+    135.47
+   ],
+   [
+    "pecahkan.",
+    135.55,
+    136.55
+   ],
+   [
+    "Maaf.",
+    136.83,
+    137.539
+   ]
+  ]
+ },
+ {
+  "scene": "S08",
+  "id": "N28",
+  "voice": "GANESH",
+  "start": 138.089,
+  "end": 139.969,
+  "text": "Ting... NOL.",
+  "words": [
+   [
+    "Ting...",
+    138.089,
+    139.183
+   ],
+   [
+    "NOL.",
+    139.263,
+    139.969
+   ]
+  ]
+ },
+ {
+  "scene": "S08",
+  "id": "N29",
+  "voice": "GANESH",
+  "start": 140.519,
+  "end": 142.318,
+  "text": "Lalu lampunya MENYALA!",
+  "words": [
+   [
+    "Lalu",
+    140.597,
+    140.917
+   ],
+   [
+    "lampunya",
+    140.997,
+    141.397
+   ],
+   [
+    "MENYALA!",
+    141.477,
+    142.318
+   ]
+  ]
+ },
+ {
+  "scene": "S08",
+  "id": "N30",
+  "voice": "GANESH",
+  "start": 142.478,
+  "end": 149.317,
+  "text": "Balon. Kue. Seluruh warga. Spanduk besar: SELAMAT ULANG TAHUN, REXLOX!",
+  "words": [
+   [
+    "Balon.",
+    142.562,
+    143.522
+   ],
+   [
+    "Kue.",
+    143.762,
+    144.522
+   ],
+   [
+    "Seluruh",
+    144.722,
+    145.202
+   ],
+   [
+    "warga.",
+    145.282,
+    145.962
+   ],
+   [
+    "Spanduk",
+    146.162,
+    146.562
+   ],
+   [
+    "besar:",
+    146.642,
+    147.162
+   ],
+   [
+    "SELAMAT",
+    147.362,
+    147.682
+   ],
+   [
+    "ULANG",
+    147.762,
+    147.922
+   ],
+   [
+    "TAHUN,",
+    148.002,
+    148.482
+   ],
+   [
+    "REXLOX!",
+    148.562,
+    149.317
+   ]
+  ]
+ },
+ {
+  "scene": "S08",
+  "id": "N31",
+  "voice": "GANESH",
+  "start": 149.477,
+  "end": 153.29,
+  "text": "Angka Pak RT? SEMBILAN RATUS SEMBILAN PULUH SEMBILAN.",
+  "words": [
+   [
+    "Angka",
+    149.637,
+    150.037
+   ],
+   [
+    "Pak",
+    150.117,
+    150.277
+   ],
+   [
+    "RT?",
+    150.397,
+    151.157
+   ],
+   [
+    "SEMBILAN",
+    151.237,
+    151.477
+   ],
+   [
+    "RATUS",
+    151.557,
+    151.797
+   ],
+   [
+    "SEMBILAN",
+    151.877,
+    152.197
+   ],
+   [
+    "PULUH",
+    152.277,
+    152.397
+   ],
+   [
+    "SEMBILAN.",
+    152.437,
+    153.29
+   ]
+  ]
+ },
+ {
+  "scene": "S08",
+  "id": "I03",
+  "voice": "ZORIN",
+  "start": 153.45,
+  "end": 158.478,
+  "text": "Kamu nggak tahu susahnya bohong sama anak yang lagi belajar jujur!",
+  "words": [
+   [
+    "Kamu",
+    154.437,
+    154.677
+   ],
+   [
+    "nggak",
+    154.717,
+    154.837
+   ],
+   [
+    "tahu",
+    154.997,
+    155.317
+   ],
+   [
+    "susahnya",
+    155.397,
+    155.797
+   ],
+   [
+    "bohong",
+    155.957,
+    156.357
+   ],
+   [
+    "sama",
+    156.437,
+    156.597
+   ],
+   [
+    "anak",
+    156.677,
+    156.917
+   ],
+   [
+    "yang",
+    156.957,
+    156.997
+   ],
+   [
+    "lagi",
+    157.077,
+    157.237
+   ],
+   [
+    "belajar",
+    157.317,
+    157.637
+   ],
+   [
+    "jujur!",
+    157.717,
+    158.478
+   ]
+  ]
+ },
+ {
+  "scene": "S09",
+  "id": "A02",
+  "voice": "MIZANI",
+  "start": 158.878,
+  "end": 164.493,
+  "text": "Soal radio... Ayah sudah tahu dari dulu. Ayah cuma nunggu kamu bilang sendiri.",
+  "words": [
+   [
+    "Soal",
+    158.986,
+    159.306
+   ],
+   [
+    "radio...",
+    159.386,
+    160.666
+   ],
+   [
+    "Ayah",
+    160.746,
+    160.906
+   ],
+   [
+    "sudah",
+    160.986,
+    161.306
+   ],
+   [
+    "tahu",
+    161.346,
+    161.546
+   ],
+   [
+    "dari",
+    161.626,
+    161.786
+   ],
+   [
+    "dulu.",
+    161.866,
+    162.586
+   ],
+   [
+    "Ayah",
+    162.666,
+    162.826
+   ],
+   [
+    "cuma",
+    162.906,
+    163.066
+   ],
+   [
+    "nunggu",
+    163.146,
+    163.306
+   ],
+   [
+    "kamu",
+    163.386,
+    163.546
+   ],
+   [
+    "bilang",
+    163.626,
+    163.786
+   ],
+   [
+    "sendiri.",
+    163.906,
+    164.493
+   ]
+  ]
+ },
+ {
+  "scene": "S09",
+  "id": "N32",
+  "voice": "GANESH",
+  "start": 164.653,
+  "end": 167.195,
+  "text": "Ayah memberimu kado. Radio baru.",
+  "words": [
+   [
+    "Ayah",
+    164.665,
+    164.985
+   ],
+   [
+    "memberimu",
+    165.065,
+    165.465
+   ],
+   [
+    "kado.",
+    165.505,
+    166.145
+   ],
+   [
+    "Radio",
+    166.345,
+    166.665
+   ],
+   [
+    "baru.",
+    166.745,
+    167.195
+   ]
+  ]
+ },
+ {
+  "scene": "S09",
+  "id": "N33",
+  "voice": "GANESH",
+  "start": 167.355,
+  "end": 171.846,
+  "text": "Lalu Ibu menyodorkan kue buatannya. Gosong di semua sisi.",
+  "words": [
+   [
+    "Lalu",
+    167.492,
+    167.892
+   ],
+   [
+    "Ibu",
+    167.972,
+    168.212
+   ],
+   [
+    "menyodorkan",
+    168.292,
+    168.772
+   ],
+   [
+    "kue",
+    168.932,
+    169.172
+   ],
+   [
+    "buatannya.",
+    169.252,
+    170.052
+   ],
+   [
+    "Gosong",
+    170.292,
+    170.852
+   ],
+   [
+    "di",
+    170.892,
+    170.932
+   ],
+   [
+    "semua",
+    171.012,
+    171.252
+   ],
+   [
+    "sisi.",
+    171.332,
+    171.846
+   ]
+  ]
+ },
+ {
+  "scene": "S09",
+  "id": "I04",
+  "voice": "ZORIN",
+  "start": 172.006,
+  "end": 173.327,
+  "text": "Gimana? Enak?",
+  "words": [
+   [
+    "Gimana?",
+    172.076,
+    172.676
+   ],
+   [
+    "Enak?",
+    172.796,
+    173.327
+   ]
+  ]
+ },
+ {
+  "scene": "S09",
+  "id": "N34",
+  "voice": "GANESH",
+  "start": 173.487,
+  "end": 176.065,
+  "text": "Kamu menatap Ibu. Menatap kuenya.",
+  "words": [
+   [
+    "Kamu",
+    173.498,
+    173.738
+   ],
+   [
+    "menatap",
+    173.818,
+    174.218
+   ],
+   [
+    "Ibu.",
+    174.298,
+    174.818
+   ],
+   [
+    "Menatap",
+    175.018,
+    175.418
+   ],
+   [
+    "kuenya.",
+    175.498,
+    176.065
+   ]
+  ]
+ },
+ {
+  "scene": "S09",
+  "id": "R05",
+  "voice": "REHAN",
+  "start": 176.225,
+  "end": 177.557,
+  "text": "E-enak, Bu!",
+  "words": [
+   [
+    "E-enak,",
+    176.239,
+    177.146
+   ],
+   [
+    "Bu!",
+    177.252,
+    177.557
+   ]
+  ]
+ },
+ {
+  "scene": "S09",
+  "id": "N35",
+  "voice": "GANESH",
+  "start": 177.657,
+  "end": 182.714,
+  "text": "Ting. SATU. Seisi balai warga tertawa.",
+  "words": [
+   [
+    "Ting.",
+    178.666,
+    179.306
+   ],
+   [
+    "SATU.",
+    179.786,
+    180.586
+   ],
+   [
+    "Seisi",
+    180.706,
+    181.066
+   ],
+   [
+    "balai",
+    181.146,
+    181.386
+   ],
+   [
+    "warga",
+    181.426,
+    181.786
+   ],
+   [
+    "tertawa.",
+    181.866,
+    182.714
+   ]
+  ]
+ },
+ {
+  "scene": "S09",
+  "id": "N36",
+  "voice": "GANESH",
+  "start": 183.414,
+  "end": 187.941,
+  "text": "Kalau angka bohongmu kelihatan di atas kepala... angkanya berapa? Tulis di komentar!",
+  "words": [
+   [
+    "Kalau",
+    183.486,
+    183.726
+   ],
+   [
+    "angka",
+    183.806,
+    183.966
+   ],
+   [
+    "bohongmu",
+    184.046,
+    184.366
+   ],
+   [
+    "kelihatan",
+    184.446,
+    184.766
+   ],
+   [
+    "di",
+    184.806,
+    184.846
+   ],
+   [
+    "atas",
+    184.966,
+    185.086
+   ],
+   [
+    "kepala...",
+    185.166,
+    185.966
+   ],
+   [
+    "angkanya",
+    186.046,
+    186.366
+   ],
+   [
+    "berapa?",
+    186.686,
+    187.033
+   ],
+   [
+    "Tulis",
+    187.059,
+    187.246
+   ],
+   [
+    "di",
+    187.326,
+    187.366
+   ],
+   [
+    "komentar!",
+    187.406,
+    187.941
+   ]
+  ]
+ }
+]

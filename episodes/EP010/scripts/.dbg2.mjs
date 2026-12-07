@@ -1,0 +1,12 @@
+import { pathToFileURL } from 'node:url';
+const ctx = new Proxy({}, { get: (_o, k) => (k === 'measureText' ? () => ({ width: 10 }) : k === 'canvas' ? {} : () => ctx), set: () => true });
+globalThis.document = { createElement: () => ({ width: 1, height: 1, getContext: () => ctx, style: {} }) };
+globalThis.window = globalThis;
+const M = await import(pathToFileURL('/home/user/rexlox/episodes/EP010/out/.dbg.mjs').href);
+const THREE = await import('three');
+const D = M.buildDirector(new THREE.Scene());
+const T = +process.argv[2], P = +process.argv[3];
+const show = (F) => console.log('shot', F.shot, 'pos', F.cam.pos.toArray().map(v=>v.toFixed(2)).join(','), 'look', F.cam.look.toArray().map(v=>v.toFixed(2)).join(','));
+show(D.apply(T));
+for (let t = P; t < T; t += 1/30) D.apply(t);
+show(D.apply(T));
