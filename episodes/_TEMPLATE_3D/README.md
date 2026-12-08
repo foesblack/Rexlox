@@ -50,4 +50,5 @@ Hasilnya `out/REXLOX_EPxxx.mp4` (H.264 + AAC).
 ## Figuran klasik dan detail set (mulai EP010)
 
 - **Figuran Roblox klasik** di `src/three/r6.ts`: `hair: 'bacon' | 'pony' | 'cap' | 'bald'`, `faceStyle: 'classic'` (wajah default: dua mata oval kecil + senyum tipis), `capColor`, serta tekstur baju `stripesTex()` dan `starTex()`. Noob: kulit kuning, baju biru, celana hijau, `hair: 'bald'`. Semua dibuat di kode.
+- **Dina** (EP011, siap pakai): `buildR6(SPECS.dina)`. Kulit putih, pipi merona (`blush: true`), kuncir dua dengan pita pink (`hair: 'pigtails'`, `bow`), bulu mata, baju pink bergambar hati (`heartTex()`), dan rok pink.
 - **Detail set** di `src/three/dressing.ts`: `dressTown(town.town)` (lampu jalan, tong sampah, hidran, kotak surat, pot bunga, semak, kerucut, ring basket, mobil parkir, daun gugur, daun jatuh, burung), `dressClass(cls.g)` (jam berputar, poster, rak buku, tanaman, kipas angin), `dressHome(home.g)` (jam, foto, karpet, tanaman, rak buku). Panggil `update(t)` tiap frame. Benda yang bergerak/datar diberi `userData.decor = true` supaya tidak dihitung sebagai penghalang.

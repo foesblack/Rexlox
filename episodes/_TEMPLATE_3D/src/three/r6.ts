@@ -36,7 +36,11 @@ export type Spec = {
 	skirt?: { color: number; cover: number };
 	shoes: number;
 	apron?: { color: number; pocket: number };
-	hair: 'ayah' | 'ibu' | 'guru' | 'short' | 'kid' | 'nenek' | 'peci' | 'long' | 'bacon' | 'pony' | 'cap' | 'bald';
+	hair: 'ayah' | 'ibu' | 'guru' | 'short' | 'kid' | 'nenek' | 'peci' | 'long' | 'bacon' | 'pony' | 'cap' | 'bald' | 'pigtails';
+	/** rosy cheeks (cute characters) */
+	blush?: boolean;
+	/** ribbon colour for 'pigtails' */
+	bow?: number;
 	/** baseball cap colour (hair 'cap') */
 	capColor?: number;
 	/** 'classic' = the plain default-avatar face: two small oval eyes and a thin smile (crowd variety) */
@@ -92,7 +96,7 @@ export function numberDecal(size = 0.36) {
 }
 
 /** Face decal shared by every character (Rexlox Style Pass v2 eyes). */
-export function makeFace(spec: { lashes?: boolean; brow?: string; beard?: boolean; skin?: number; curved?: number; size?: number; classic?: boolean }) {
+export function makeFace(spec: { lashes?: boolean; brow?: string; beard?: boolean; skin?: number; curved?: number; size?: number; classic?: boolean; blush?: boolean }) {
 	const K = spec.size ?? 1;
 	const faceC = document.createElement('canvas');
 	faceC.width = 512;
@@ -281,6 +285,14 @@ export function makeFace(spec: { lashes?: boolean; brow?: string; beard?: boolea
 			g.fill();
 			g.stroke();
 		}
+		if (spec.blush) {
+			g.fillStyle = 'rgba(255,120,150,.45)';
+			for (const s of [-1, 1]) {
+				g.beginPath();
+				g.ellipse(w / 2 + s * 150, 232, 42, 24, 0, 0, 7);
+				g.fill();
+			}
+		}
 		if (e.sweat > 0) {
 			const sy = 40 + e.sweat * 60;
 			g.fillStyle = '#9be3f7';
@@ -437,7 +449,7 @@ export function buildR6(spec: Spec): Actor {
 		hb.position.y = 0.475;
 		head.add(hb);
 	}
-	const face = makeFace({ lashes: spec.lashes, brow: spec.brow, beard: spec.beard, curved: cyl ? 0.503 : undefined, classic: spec.faceStyle === 'classic' });
+	const face = makeFace({ lashes: spec.lashes, brow: spec.brow, beard: spec.beard, curved: cyl ? 0.503 : undefined, classic: spec.faceStyle === 'classic', blush: spec.blush });
 	face.mesh.position.set(0, 0.36, cyl ? 0 : 0.462);
 	head.add(face.mesh);
 	buildHair(head, spec, hairM, cyl);
@@ -599,6 +611,29 @@ function buildHair(head: THREE.Group, spec: Spec, hairM: THREE.Material, cyl = f
 		}
 		case 'bald':
 			break;
+		case 'pigtails': {
+			// two side pigtails with ribbons, soft fringe (cute girl)
+			capTop();
+			addR([1.08, 0.16, 1.0, 0.07, hairM], 0, 0.76, 0);
+			const fr = addR([0.86, 0.17, 0.16, 0.07, hairM], 0, 0.75, 0.45);
+			fr.rotation.z = 0.04;
+			for (const s of [-1, 1]) addR([0.12, 0.42, 0.62, 0.05, hairM], s * 0.5, 0.6, -0.1);
+			addR([1.06, 0.55, 0.12, 0.05, hairM], 0, 0.58, -0.46);
+			const bm = mat(spec.bow ?? 0xff6fae, { roughness: 0.5 });
+			for (const s of [-1, 1]) {
+				const tail = new THREE.Mesh(new THREE.CapsuleGeometry(0.15, 0.42, 6, 12), hairM);
+				tail.castShadow = true;
+				add(tail, s * 0.66, 0.5, -0.08).rotation.z = s * 0.35;
+				for (const k of [-1, 1]) {
+					const lobe = new THREE.Mesh(new THREE.SphereGeometry(0.11, 12, 8), bm);
+					lobe.scale.set(1.3, 0.8, 0.6);
+					add(lobe, s * 0.6 + k * 0.12, 0.86, -0.05);
+				}
+				const knot = new THREE.Mesh(new THREE.SphereGeometry(0.06, 10, 8), bm);
+				add(knot, s * 0.6, 0.86, -0.02);
+			}
+			break;
+		}
 		case 'peci': {
 			const pm = mat(0x1a1a20, { roughness: 0.8 });
 			const p = add(cyl ? new THREE.Mesh(new THREE.CylinderGeometry(0.53, 0.53, 0.3, 40), pm) : rbox(1.04, 0.3, 0.96, 0.04, pm), 0, 0.98, 0);
@@ -705,6 +740,22 @@ export const batikTex = (g: CanvasRenderingContext2D, w: number, h: number) => {
 	g.fillRect(w * 0.16 + 14, 122, 80, 6);
 };
 
+/** pink top with a white collar and a small white heart (Dina, EP011) */
+export const heartTex = (base: string) => (g: CanvasRenderingContext2D, w: number, h: number) => {
+	g.fillStyle = base;
+	g.fillRect(0, 0, w, h);
+	g.fillStyle = '#ffffff';
+	g.beginPath();
+	g.ellipse(w / 2, 0, 120, 46, 0, 0, Math.PI);
+	g.fill();
+	const hx = w / 2, hy = h * 0.42, s = 34;
+	g.beginPath();
+	g.moveTo(hx, hy + s);
+	g.bezierCurveTo(hx - s * 1.6, hy - s * 0.2, hx - s * 0.6, hy - s * 1.3, hx, hy - s * 0.4);
+	g.bezierCurveTo(hx + s * 0.6, hy - s * 1.3, hx + s * 1.6, hy - s * 0.2, hx, hy + s);
+	g.fill();
+};
+
 export const SPECS: Record<string, Spec> = {
 	ayah: {
 		skin: 0xf8d038,
@@ -804,6 +855,11 @@ export const SPECS: Record<string, Spec> = {
 	warga1: { skin: 0xf2c08a, top: 0xf06ba8, sleeve: 0.45, pants: 0x3a4a7a, shoes: 0xf2f2f2, hair: 'long', hairColor: 0x7a4b2e, lashes: true, brow: '#5e3720' },
 	warga2: { skin: 0x8d5524, top: 0xe8c547, sleeve: 0.45, pants: 0x333344, shoes: 0x222222, hair: 'short', hairColor: 0x111111 },
 	warga3: { skin: 0xf8d038, top: 0x4fb3a9, sleeve: 0.45, pants: 0x555566, shoes: 0x333333, hair: 'long', hairColor: 0x222222, lashes: true },
+	/** Dina (EP011): fair skin, rosy cheeks, pigtails with pink bows, pink top + skirt ("putih cantik, imut lucu") */
+	dina: {
+		skin: 0xffe6d6, top: 0xff9cc9, topTex: heartTex('#ff9cc9'), sleeve: 0.45, pants: 0xffe6d6, skirt: { color: 0xff6fae, cover: 0.55 }, shoes: 0xff5fa2,
+		hair: 'pigtails', hairColor: 0x3a2418, bow: 0xff4f9a, lashes: true, blush: true, brow: '#4a2a1a', head: 'cyl',
+	},
 	warga4: { skin: 0xe0ac69, top: 0xd9534f, sleeve: 0.45, pants: 0x2b2b33, shoes: 0x5c3a22, hair: 'short', hairColor: 0x3a2a20 },
 };
 
