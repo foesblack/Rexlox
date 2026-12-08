@@ -26,6 +26,7 @@ Desain mengikuti [`REXLOX_CHARACTER_BIBLE.md`](REXLOX_CHARACTER_BIBLE.md) (warna
 - Tidak memakai outline. Gaya render 2D (outline tebal, cel shading) hanya untuk gaya v2.
 
 ## 3. Kamera dan potongan
+- **Tempo cut wajib (mulai episode setelah EP011, keputusan pemilik 8 Desember 2026):** rata-rata panjang shot **≤ 1,25 detik**, tidak ada shot **> 1,8 detik**, dan paling banyak 10% shot di atas 1,5 detik. Hasil audit EP011: rata-rata 1,62 detik, 22 shot di atas 2 detik, dan yang terpanjang 3,7 detik, jadi terasa terlalu lambat. Kalimat panjang dipecah jadi 2–3 sudut (wide → close-up → detail atau reaksi), jangan ditahan satu kamera. Cek dengan `node scripts/cut-check.mjs` sebelum render.
 - **Cut setiap ±1,2 detik.** Pola dasarnya: establishing tinggi → tracking samping → detail (kaki, benda) → close-up wajah → POV atau balik bahu → extreme close-up → shot pengungkapan.
 - **Lensa:** `fov` vertikal 30–58°. Close-up wajah memakai fov 40 dengan jarak kamera ±2–2,6 unit.
 - **Depth of field:** `aperture` 0,001 (semua tajam) sampai 0,012 (sangat blur), dengan `focus` = jarak ke subjek.

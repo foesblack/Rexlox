@@ -11,7 +11,7 @@ Template untuk episode bergaya 3D ([`STYLE_3D.md`](../../STYLE_3D.md)), dibuat d
    - `bed.wav` (ambience + SFX, lebih pelan dari narasi).
    - Lalu hapus `scripts/input.lock.json` supaya narasi baru dikunci ulang.
 3. **Isi `src/data/timeline.json`**: `"episode": "EPxxx"` dan `"title"`.
-4. **Tulis sutradaranya di [`src/episode/world.ts`](src/episode/world.ts):** set yang dipakai, tokoh, daftar shot (`SHOTS`: kamera per ±1,2 detik), akting (jalan, ekspresi), dan isyarat cahaya. Waktunya diambil dari `narasi.srt`. Bagian lain biasanya tidak perlu diubah.
+4. **Tulis sutradaranya di [`src/episode/world.ts`](src/episode/world.ts):** set yang dipakai, tokoh, daftar shot (`SHOTS`: kamera per ±1,2 detik; wajib lolos `node scripts/cut-check.mjs`: rata-rata ≤ 1,25 detik dan tidak ada shot > 1,8 detik, lihat [`STYLE_3D.md` §3](../../STYLE_3D.md)), akting (jalan, ekspresi), dan isyarat cahaya. Waktunya diambil dari `narasi.srt`. Bagian lain biasanya tidak perlu diubah.
 5. **Render** dari root repo: `.\render-episode.cmd EPxxx`, atau di folder episode:
 
 ```

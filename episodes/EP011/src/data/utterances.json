@@ -1,0 +1,1887 @@
+[
+ {
+  "scene": "S01",
+  "id": "N01",
+  "voice": "GANESH",
+  "start": 0.0,
+  "end": 3.821,
+  "text": "Di kota ini, ada satu aturan yang nggak boleh dilanggar.",
+  "words": [
+   [
+    "Di",
+    0.08,
+    0.12
+   ],
+   [
+    "kota",
+    0.16,
+    0.4
+   ],
+   [
+    "ini,",
+    0.48,
+    1.0
+   ],
+   [
+    "ada",
+    1.2,
+    1.36
+   ],
+   [
+    "satu",
+    1.6,
+    1.92
+   ],
+   [
+    "aturan",
+    2.0,
+    2.32
+   ],
+   [
+    "yang",
+    2.4,
+    2.48
+   ],
+   [
+    "nggak",
+    2.52,
+    2.8
+   ],
+   [
+    "boleh",
+    2.96,
+    3.16
+   ],
+   [
+    "dilanggar.",
+    3.2,
+    3.821
+   ]
+  ]
+ },
+ {
+  "scene": "S01",
+  "id": "N02",
+  "voice": "GANESH",
+  "start": 3.981,
+  "end": 6.127,
+  "text": "JANGAN main petak umpet setelah magrib.",
+  "words": [
+   [
+    "JANGAN",
+    4.141,
+    4.381
+   ],
+   [
+    "main",
+    4.461,
+    4.541
+   ],
+   [
+    "petak",
+    4.621,
+    4.781
+   ],
+   [
+    "umpet",
+    4.861,
+    5.101
+   ],
+   [
+    "setelah",
+    5.181,
+    5.421
+   ],
+   [
+    "magrib.",
+    5.501,
+    6.127
+   ]
+  ]
+ },
+ {
+  "scene": "S01",
+  "id": "N03",
+  "voice": "GANESH",
+  "start": 6.627,
+  "end": 12.111,
+  "text": "Katanya, siapa pun yang bersembunyi setelah azan... nggak akan pernah bisa ditemukan.",
+  "words": [
+   [
+    "Katanya,",
+    6.634,
+    7.354
+   ],
+   [
+    "siapa",
+    7.754,
+    8.074
+   ],
+   [
+    "pun",
+    8.154,
+    8.314
+   ],
+   [
+    "yang",
+    8.354,
+    8.394
+   ],
+   [
+    "bersembunyi",
+    8.474,
+    8.954
+   ],
+   [
+    "setelah",
+    9.034,
+    9.274
+   ],
+   [
+    "azan...",
+    9.354,
+    10.314
+   ],
+   [
+    "nggak",
+    10.354,
+    10.474
+   ],
+   [
+    "akan",
+    10.594,
+    10.714
+   ],
+   [
+    "pernah",
+    10.794,
+    11.034
+   ],
+   [
+    "bisa",
+    11.114,
+    11.274
+   ],
+   [
+    "ditemukan.",
+    11.314,
+    12.111
+   ]
+  ]
+ },
+ {
+  "scene": "S02",
+  "id": "N04",
+  "voice": "GANESH",
+  "start": 12.511,
+  "end": 16.332,
+  "text": "Tapi kamu nggak percaya. Sore itu kamu yang jaga.",
+  "words": [
+   [
+    "Tapi",
+    12.632,
+    12.895
+   ],
+   [
+    "kamu",
+    12.975,
+    13.135
+   ],
+   [
+    "nggak",
+    13.175,
+    13.295
+   ],
+   [
+    "percaya.",
+    13.455,
+    14.375
+   ],
+   [
+    "Sore",
+    14.575,
+    14.815
+   ],
+   [
+    "itu",
+    14.895,
+    15.215
+   ],
+   [
+    "kamu",
+    15.455,
+    15.695
+   ],
+   [
+    "yang",
+    15.775,
+    15.855
+   ],
+   [
+    "jaga.",
+    15.935,
+    16.332
+   ]
+  ]
+ },
+ {
+  "scene": "S02",
+  "id": "R01",
+  "voice": "REHAN",
+  "start": 16.492,
+  "end": 19.594,
+  "text": "Satu... dua... tiga...",
+  "words": [
+   [
+    "Satu...",
+    16.618,
+    17.898
+   ],
+   [
+    "dua...",
+    18.018,
+    18.938
+   ],
+   [
+    "tiga...",
+    18.978,
+    19.594
+   ]
+  ]
+ },
+ {
+  "scene": "S02",
+  "id": "N05",
+  "voice": "GANESH",
+  "start": 19.754,
+  "end": 26.459,
+  "text": "Lima teman bersembunyi. Ada si Bacon, si Noob, si kembar, dan Dina yang selalu menang.",
+  "words": [
+   [
+    "Lima",
+    19.822,
+    20.062
+   ],
+   [
+    "teman",
+    20.142,
+    20.462
+   ],
+   [
+    "bersembunyi.",
+    20.542,
+    21.502
+   ],
+   [
+    "Ada",
+    21.662,
+    21.822
+   ],
+   [
+    "si",
+    21.902,
+    21.982
+   ],
+   [
+    "Bacon,",
+    22.062,
+    22.742
+   ],
+   [
+    "si",
+    22.862,
+    22.942
+   ],
+   [
+    "Noob,",
+    23.102,
+    23.502
+   ],
+   [
+    "si",
+    23.582,
+    23.662
+   ],
+   [
+    "kembar,",
+    23.742,
+    24.342
+   ],
+   [
+    "dan",
+    24.462,
+    24.622
+   ],
+   [
+    "Dina",
+    24.782,
+    25.102
+   ],
+   [
+    "yang",
+    25.182,
+    25.342
+   ],
+   [
+    "selalu",
+    25.422,
+    25.902
+   ],
+   [
+    "menang.",
+    26.022,
+    26.459
+   ]
+  ]
+ },
+ {
+  "scene": "S02",
+  "id": "R02",
+  "voice": "REHAN",
+  "start": 26.619,
+  "end": 31.166,
+  "text": "...sembilan... SEPULUH! Siap nggak siap, aku cari!",
+  "words": [
+   [
+    "...sembilan...",
+    26.676,
+    27.767
+   ],
+   [
+    "SEPULUH!",
+    27.967,
+    28.767
+   ],
+   [
+    "Siap",
+    29.007,
+    29.327
+   ],
+   [
+    "nggak",
+    29.367,
+    29.487
+   ],
+   [
+    "siap,",
+    29.567,
+    30.087
+   ],
+   [
+    "aku",
+    30.207,
+    30.447
+   ],
+   [
+    "cari!",
+    30.527,
+    31.166
+   ]
+  ]
+ },
+ {
+  "scene": "S02",
+  "id": "N06",
+  "voice": "GANESH",
+  "start": 31.666,
+  "end": 35.094,
+  "text": "Tepat saat itu... azan magrib berkumandang.",
+  "words": [
+   [
+    "Tepat",
+    31.825,
+    31.974
+   ],
+   [
+    "saat",
+    32.054,
+    32.294
+   ],
+   [
+    "itu...",
+    32.374,
+    33.054
+   ],
+   [
+    "azan",
+    33.334,
+    33.574
+   ],
+   [
+    "magrib",
+    33.654,
+    34.054
+   ],
+   [
+    "berkumandang.",
+    34.134,
+    34.934
+   ]
+  ]
+ },
+ {
+  "scene": "S03",
+  "id": "N07",
+  "voice": "GANESH",
+  "start": 35.494,
+  "end": 38.89,
+  "text": "Kamu mulai mencari. Di balik tong sampah? Kosong.",
+  "words": [
+   [
+    "Kamu",
+    35.524,
+    35.697
+   ],
+   [
+    "mulai",
+    35.777,
+    36.017
+   ],
+   [
+    "mencari.",
+    36.097,
+    36.777
+   ],
+   [
+    "Di",
+    36.977,
+    37.057
+   ],
+   [
+    "balik",
+    37.137,
+    37.297
+   ],
+   [
+    "tong",
+    37.337,
+    37.457
+   ],
+   [
+    "sampah?",
+    37.577,
+    38.097
+   ],
+   [
+    "Kosong.",
+    38.337,
+    38.89
+   ]
+  ]
+ },
+ {
+  "scene": "S03",
+  "id": "N08",
+  "voice": "GANESH",
+  "start": 39.05,
+  "end": 41.913,
+  "text": "Di semak-semak? Cuma ayam.",
+  "words": [
+   [
+    "Di",
+    39.206,
+    39.366
+   ],
+   [
+    "semak-semak?",
+    39.446,
+    40.566
+   ],
+   [
+    "Cuma",
+    40.806,
+    41.126
+   ],
+   [
+    "ayam.",
+    41.286,
+    41.913
+   ]
+  ]
+ },
+ {
+  "scene": "S03",
+  "id": "N09",
+  "voice": "GANESH",
+  "start": 42.073,
+  "end": 46.072,
+  "text": "Di balik mobil? Cuma sandal si Bacon. Sebelah.",
+  "words": [
+   [
+    "Di",
+    42.225,
+    42.385
+   ],
+   [
+    "balik",
+    42.505,
+    42.705
+   ],
+   [
+    "mobil?",
+    42.785,
+    43.545
+   ],
+   [
+    "Cuma",
+    43.745,
+    43.985
+   ],
+   [
+    "sandal",
+    44.065,
+    44.545
+   ],
+   [
+    "si",
+    44.625,
+    44.705
+   ],
+   [
+    "Bacon.",
+    44.745,
+    45.305
+   ],
+   [
+    "Sebelah.",
+    45.505,
+    46.072
+   ]
+  ]
+ },
+ {
+  "scene": "S03",
+  "id": "R03",
+  "voice": "REHAN",
+  "start": 46.232,
+  "end": 48.957,
+  "text": "Bacon? Ini nggak lucu ya!",
+  "words": [
+   [
+    "Bacon?",
+    46.4,
+    47.32
+   ],
+   [
+    "Ini",
+    47.6,
+    47.84
+   ],
+   [
+    "nggak",
+    47.88,
+    48.0
+   ],
+   [
+    "lucu",
+    48.08,
+    48.48
+   ],
+   [
+    "ya!",
+    48.56,
+    48.957
+   ]
+  ]
+ },
+ {
+  "scene": "S03",
+  "id": "N10",
+  "voice": "GANESH",
+  "start": 49.117,
+  "end": 53.915,
+  "text": "Lampu jalan mulai menyala. Satu per satu. Jalanan jadi sepi.",
+  "words": [
+   [
+    "Lampu",
+    49.118,
+    49.398
+   ],
+   [
+    "jalan",
+    49.438,
+    49.758
+   ],
+   [
+    "mulai",
+    49.838,
+    50.078
+   ],
+   [
+    "menyala.",
+    50.158,
+    50.638
+   ],
+   [
+    "Satu",
+    51.118,
+    51.518
+   ],
+   [
+    "per",
+    51.678,
+    51.758
+   ],
+   [
+    "satu.",
+    51.838,
+    52.518
+   ],
+   [
+    "Jalanan",
+    52.798,
+    53.198
+   ],
+   [
+    "jadi",
+    53.318,
+    53.438
+   ],
+   [
+    "sepi.",
+    53.518,
+    53.915
+   ]
+  ]
+ },
+ {
+  "scene": "S03",
+  "id": "N11",
+  "voice": "GANESH",
+  "start": 54.415,
+  "end": 56.991,
+  "text": "Ditemukan: nol dari lima.",
+  "words": [
+   [
+    "Ditemukan:",
+    54.489,
+    55.409
+   ],
+   [
+    "nol",
+    55.689,
+    56.009
+   ],
+   [
+    "dari",
+    56.329,
+    56.489
+   ],
+   [
+    "lima.",
+    56.569,
+    56.991
+   ]
+  ]
+ },
+ {
+  "scene": "S04",
+  "id": "N12",
+  "voice": "GANESH",
+  "start": 57.391,
+  "end": 60.012,
+  "text": "Kamu lari ke rumah Dina. Gelap.",
+  "words": [
+   [
+    "Kamu",
+    57.391,
+    57.62
+   ],
+   [
+    "lari",
+    57.7,
+    57.94
+   ],
+   [
+    "ke",
+    58.02,
+    58.06
+   ],
+   [
+    "rumah",
+    58.1,
+    58.3
+   ],
+   [
+    "Dina.",
+    58.34,
+    59.1
+   ],
+   [
+    "Gelap.",
+    59.38,
+    60.012
+   ]
+  ]
+ },
+ {
+  "scene": "S04",
+  "id": "N13",
+  "voice": "GANESH",
+  "start": 60.172,
+  "end": 62.892,
+  "text": "Ke rumah si kembar. Gelap juga.",
+  "words": [
+   [
+    "Ke",
+    60.252,
+    60.332
+   ],
+   [
+    "rumah",
+    60.412,
+    60.572
+   ],
+   [
+    "si",
+    60.652,
+    60.732
+   ],
+   [
+    "kembar.",
+    60.812,
+    61.652
+   ],
+   [
+    "Gelap",
+    61.932,
+    62.172
+   ],
+   [
+    "juga.",
+    62.252,
+    62.892
+   ]
+  ]
+ },
+ {
+  "scene": "S04",
+  "id": "N14",
+  "voice": "GANESH",
+  "start": 63.052,
+  "end": 66.993,
+  "text": "Kamu pulang ke rumahmu sendiri... dan pintunya terkunci.",
+  "words": [
+   [
+    "Kamu",
+    63.077,
+    63.317
+   ],
+   [
+    "pulang",
+    63.397,
+    63.637
+   ],
+   [
+    "ke",
+    63.677,
+    63.717
+   ],
+   [
+    "rumahmu",
+    63.797,
+    64.117
+   ],
+   [
+    "sendiri...",
+    64.277,
+    65.117
+   ],
+   [
+    "dan",
+    65.397,
+    65.557
+   ],
+   [
+    "pintunya",
+    65.797,
+    66.117
+   ],
+   [
+    "terkunci.",
+    66.237,
+    66.993
+   ]
+  ]
+ },
+ {
+  "scene": "S04",
+  "id": "R04",
+  "voice": "REHAN",
+  "start": 67.153,
+  "end": 68.654,
+  "text": "Ibu? IBU?!",
+  "words": [
+   [
+    "Ibu?",
+    67.238,
+    67.798
+   ],
+   [
+    "IBU?!",
+    68.038,
+    68.654
+   ]
+  ]
+ },
+ {
+  "scene": "S04",
+  "id": "N15",
+  "voice": "GANESH",
+  "start": 68.814,
+  "end": 73.944,
+  "text": "Nggak ada jawaban. Cuma suara jangkrik. Dan bayanganmu sendiri.",
+  "words": [
+   [
+    "Nggak",
+    68.814,
+    68.904
+   ],
+   [
+    "ada",
+    68.984,
+    69.144
+   ],
+   [
+    "jawaban.",
+    69.224,
+    70.184
+   ],
+   [
+    "Cuma",
+    70.424,
+    70.664
+   ],
+   [
+    "suara",
+    70.744,
+    70.984
+   ],
+   [
+    "jangkrik.",
+    71.064,
+    71.944
+   ],
+   [
+    "Dan",
+    72.184,
+    72.424
+   ],
+   [
+    "bayanganmu",
+    72.744,
+    73.224
+   ],
+   [
+    "sendiri.",
+    73.304,
+    73.944
+   ]
+  ]
+ },
+ {
+  "scene": "S05",
+  "id": "N16",
+  "voice": "GANESH",
+  "start": 74.344,
+  "end": 78.111,
+  "text": "Kamu teringat kebun tua di ujung kota. Tempat sembunyi terbaik.",
+  "words": [
+   [
+    "Kamu",
+    74.394,
+    74.567
+   ],
+   [
+    "teringat",
+    74.647,
+    74.887
+   ],
+   [
+    "kebun",
+    74.967,
+    75.207
+   ],
+   [
+    "tua",
+    75.287,
+    75.527
+   ],
+   [
+    "di",
+    75.567,
+    75.607
+   ],
+   [
+    "ujung",
+    75.687,
+    75.847
+   ],
+   [
+    "kota.",
+    75.927,
+    76.527
+   ],
+   [
+    "Tempat",
+    76.727,
+    76.967
+   ],
+   [
+    "sembunyi",
+    77.047,
+    77.367
+   ],
+   [
+    "terbaik.",
+    77.487,
+    78.111
+   ]
+  ]
+ },
+ {
+  "scene": "S05",
+  "id": "N17",
+  "voice": "GANESH",
+  "start": 78.271,
+  "end": 81.355,
+  "text": "Kamu masuk makin dalam. Makin gelap.",
+  "words": [
+   [
+    "Kamu",
+    78.315,
+    78.555
+   ],
+   [
+    "masuk",
+    78.635,
+    79.035
+   ],
+   [
+    "makin",
+    79.075,
+    79.355
+   ],
+   [
+    "dalam.",
+    79.395,
+    80.115
+   ],
+   [
+    "Makin",
+    80.395,
+    80.635
+   ],
+   [
+    "gelap.",
+    80.715,
+    81.355
+   ]
+  ]
+ },
+ {
+  "scene": "S05",
+  "id": "N18",
+  "voice": "GANESH",
+  "start": 81.515,
+  "end": 85.002,
+  "text": "Sampai kamu sadar... kamu nggak tahu jalan pulang.",
+  "words": [
+   [
+    "Sampai",
+    81.6,
+    81.92
+   ],
+   [
+    "kamu",
+    82.0,
+    82.16
+   ],
+   [
+    "sadar...",
+    82.24,
+    83.16
+   ],
+   [
+    "kamu",
+    83.44,
+    83.6
+   ],
+   [
+    "nggak",
+    83.68,
+    83.84
+   ],
+   [
+    "tahu",
+    83.92,
+    84.16
+   ],
+   [
+    "jalan",
+    84.24,
+    84.48
+   ],
+   [
+    "pulang.",
+    84.56,
+    85.002
+   ]
+  ]
+ },
+ {
+  "scene": "S05",
+  "id": "N19",
+  "voice": "GANESH",
+  "start": 85.162,
+  "end": 89.172,
+  "text": "Kamu jongkok di balik pohon besar. Diam. Takut.",
+  "words": [
+   [
+    "Kamu",
+    85.183,
+    85.423
+   ],
+   [
+    "jongkok",
+    85.503,
+    85.983
+   ],
+   [
+    "di",
+    86.063,
+    86.143
+   ],
+   [
+    "balik",
+    86.223,
+    86.383
+   ],
+   [
+    "pohon",
+    86.463,
+    86.623
+   ],
+   [
+    "besar.",
+    86.703,
+    87.383
+   ],
+   [
+    "Diam.",
+    87.663,
+    88.303
+   ],
+   [
+    "Takut.",
+    88.543,
+    89.172
+   ]
+  ]
+ },
+ {
+  "scene": "S06",
+  "id": "N20",
+  "voice": "GANESH",
+  "start": 89.572,
+  "end": 94.128,
+  "text": "Lalu kamu melihat cahaya. Banyak cahaya. Senter!",
+  "words": [
+   [
+    "Lalu",
+    89.572,
+    89.881
+   ],
+   [
+    "kamu",
+    89.961,
+    90.201
+   ],
+   [
+    "melihat",
+    90.281,
+    90.601
+   ],
+   [
+    "cahaya.",
+    90.721,
+    91.401
+   ],
+   [
+    "Banyak",
+    91.961,
+    92.521
+   ],
+   [
+    "cahaya.",
+    92.601,
+    93.081
+   ],
+   [
+    "Senter!",
+    93.481,
+    94.128
+   ]
+  ]
+ },
+ {
+  "scene": "S06",
+  "id": "N21",
+  "voice": "GANESH",
+  "start": 94.288,
+  "end": 98.138,
+  "text": "Seluruh warga berjalan ke kebun, memanggil satu nama.",
+  "words": [
+   [
+    "Seluruh",
+    94.37,
+    94.69
+   ],
+   [
+    "warga",
+    94.77,
+    95.17
+   ],
+   [
+    "berjalan",
+    95.29,
+    95.65
+   ],
+   [
+    "ke",
+    95.69,
+    95.73
+   ],
+   [
+    "kebun,",
+    95.81,
+    96.61
+   ],
+   [
+    "memanggil",
+    96.73,
+    97.25
+   ],
+   [
+    "satu",
+    97.41,
+    97.65
+   ],
+   [
+    "nama.",
+    97.73,
+    98.138
+   ]
+  ]
+ },
+ {
+  "scene": "S06",
+  "id": "P01",
+  "voice": "DANY",
+  "start": 98.298,
+  "end": 101.209,
+  "text": "REXLOX! REXLOX, kamu di mana?!",
+  "words": [
+   [
+    "REXLOX!",
+    98.354,
+    99.234
+   ],
+   [
+    "REXLOX,",
+    99.474,
+    100.194
+   ],
+   [
+    "kamu",
+    100.274,
+    100.434
+   ],
+   [
+    "di",
+    100.514,
+    100.594
+   ],
+   [
+    "mana?!",
+    100.834,
+    101.209
+   ]
+  ]
+ },
+ {
+  "scene": "S06",
+  "id": "N22",
+  "voice": "GANESH",
+  "start": 101.369,
+  "end": 103.95,
+  "text": "Dan saat itu kamu baru paham.",
+  "words": [
+   [
+    "Dan",
+    101.449,
+    101.609
+   ],
+   [
+    "saat",
+    101.689,
+    101.929
+   ],
+   [
+    "itu",
+    102.009,
+    102.409
+   ],
+   [
+    "kamu",
+    102.809,
+    103.049
+   ],
+   [
+    "baru",
+    103.129,
+    103.289
+   ],
+   [
+    "paham.",
+    103.369,
+    103.95
+   ]
+  ]
+ },
+ {
+  "scene": "S06",
+  "id": "N23",
+  "voice": "GANESH",
+  "start": 104.11,
+  "end": 108.71,
+  "text": "Teman-temanmu nggak hilang. Mereka PULANG waktu azan. Seperti aturannya.",
+  "words": [
+   [
+    "Teman-temanmu",
+    104.137,
+    104.71
+   ],
+   [
+    "nggak",
+    104.75,
+    104.95
+   ],
+   [
+    "hilang.",
+    105.11,
+    105.67
+   ],
+   [
+    "Mereka",
+    105.91,
+    106.23
+   ],
+   [
+    "PULANG",
+    106.31,
+    106.63
+   ],
+   [
+    "waktu",
+    106.71,
+    106.87
+   ],
+   [
+    "azan.",
+    106.95,
+    107.55
+   ],
+   [
+    "Seperti",
+    107.75,
+    108.07
+   ],
+   [
+    "aturannya.",
+    108.19,
+    108.71
+   ]
+  ]
+ },
+ {
+  "scene": "S06",
+  "id": "N24",
+  "voice": "GANESH",
+  "start": 109.21,
+  "end": 113.712,
+  "text": "Satu-satunya yang masih bersembunyi setelah magrib... adalah KAMU.",
+  "words": [
+   [
+    "Satu-satunya",
+    109.281,
+    110.081
+   ],
+   [
+    "yang",
+    110.161,
+    110.241
+   ],
+   [
+    "masih",
+    110.321,
+    110.481
+   ],
+   [
+    "bersembunyi",
+    110.561,
+    111.121
+   ],
+   [
+    "setelah",
+    111.201,
+    111.441
+   ],
+   [
+    "magrib...",
+    111.521,
+    112.321
+   ],
+   [
+    "adalah",
+    112.561,
+    112.961
+   ],
+   [
+    "KAMU.",
+    113.041,
+    113.712
+   ]
+  ]
+ },
+ {
+  "scene": "S07",
+  "id": "N25",
+  "voice": "GANESH",
+  "start": 114.112,
+  "end": 117.045,
+  "text": "Sebuah senter berhenti tepat di depanmu.",
+  "words": [
+   [
+    "Sebuah",
+    114.208,
+    114.528
+   ],
+   [
+    "senter",
+    114.608,
+    115.008
+   ],
+   [
+    "berhenti",
+    115.088,
+    115.648
+   ],
+   [
+    "tepat",
+    115.888,
+    116.368
+   ],
+   [
+    "di",
+    116.408,
+    116.448
+   ],
+   [
+    "depanmu.",
+    116.528,
+    117.045
+   ]
+  ]
+ },
+ {
+  "scene": "S07",
+  "id": "A01",
+  "voice": "MIZANI",
+  "start": 117.595,
+  "end": 118.731,
+  "text": "Ketemu.",
+  "words": [
+   [
+    "Ketemu.",
+    117.653,
+    118.731
+   ]
+  ]
+ },
+ {
+  "scene": "S07",
+  "id": "N26",
+  "voice": "GANESH",
+  "start": 119.281,
+  "end": 121.455,
+  "text": "Ayah memelukmu erat sekali.",
+  "words": [
+   [
+    "Ayah",
+    119.36,
+    119.6
+   ],
+   [
+    "memelukmu",
+    119.68,
+    120.32
+   ],
+   [
+    "erat",
+    120.4,
+    120.72
+   ],
+   [
+    "sekali.",
+    120.8,
+    121.455
+   ]
+  ]
+ },
+ {
+  "scene": "S07",
+  "id": "A02",
+  "voice": "MIZANI",
+  "start": 121.615,
+  "end": 126.873,
+  "text": "Waktu kecil, Ayah juga sembunyi di pohon ini. Kakekmu nyari Ayah semalaman.",
+  "words": [
+   [
+    "Waktu",
+    121.615,
+    121.852
+   ],
+   [
+    "kecil,",
+    121.932,
+    122.732
+   ],
+   [
+    "Ayah",
+    122.852,
+    123.052
+   ],
+   [
+    "juga",
+    123.132,
+    123.292
+   ],
+   [
+    "sembunyi",
+    123.412,
+    123.772
+   ],
+   [
+    "di",
+    123.852,
+    123.932
+   ],
+   [
+    "pohon",
+    124.012,
+    124.172
+   ],
+   [
+    "ini.",
+    124.332,
+    124.692
+   ],
+   [
+    "Kakekmu",
+    124.892,
+    125.372
+   ],
+   [
+    "nyari",
+    125.412,
+    125.612
+   ],
+   [
+    "Ayah",
+    125.692,
+    126.012
+   ],
+   [
+    "semalaman.",
+    126.092,
+    126.873
+   ]
+  ]
+ },
+ {
+  "scene": "S07",
+  "id": "A03",
+  "voice": "MIZANI",
+  "start": 127.033,
+  "end": 133.071,
+  "text": "Makanya aturan itu dibuat. Bukan biar kamu takut... tapi biar kamu pulang.",
+  "words": [
+   [
+    "Makanya",
+    127.089,
+    127.649
+   ],
+   [
+    "aturan",
+    127.969,
+    128.369
+   ],
+   [
+    "itu",
+    128.489,
+    128.609
+   ],
+   [
+    "dibuat.",
+    128.662,
+    129.249
+   ],
+   [
+    "Bukan",
+    129.569,
+    129.809
+   ],
+   [
+    "biar",
+    129.849,
+    129.969
+   ],
+   [
+    "kamu",
+    130.049,
+    130.209
+   ],
+   [
+    "takut...",
+    130.289,
+    131.249
+   ],
+   [
+    "tapi",
+    131.382,
+    131.649
+   ],
+   [
+    "biar",
+    131.969,
+    132.129
+   ],
+   [
+    "kamu",
+    132.209,
+    132.369
+   ],
+   [
+    "pulang.",
+    132.529,
+    133.071
+   ]
+  ]
+ },
+ {
+  "scene": "S08",
+  "id": "N27",
+  "voice": "GANESH",
+  "start": 133.471,
+  "end": 137.797,
+  "text": "Di rumah, Ibu menunggu di depan pintu. Matanya merah.",
+  "words": [
+   [
+    "Di",
+    133.523,
+    133.603
+   ],
+   [
+    "rumah,",
+    133.763,
+    134.563
+   ],
+   [
+    "Ibu",
+    134.643,
+    134.803
+   ],
+   [
+    "menunggu",
+    134.883,
+    135.283
+   ],
+   [
+    "di",
+    135.363,
+    135.443
+   ],
+   [
+    "depan",
+    135.483,
+    135.683
+   ],
+   [
+    "pintu.",
+    135.763,
+    136.403
+   ],
+   [
+    "Matanya",
+    136.643,
+    137.123
+   ],
+   [
+    "merah.",
+    137.283,
+    137.797
+   ]
+  ]
+ },
+ {
+  "scene": "S08",
+  "id": "I01",
+  "voice": "ZORIN",
+  "start": 137.957,
+  "end": 140.582,
+  "text": "Kamu bikin Ibu takut setengah mati!",
+  "words": [
+   [
+    "Kamu",
+    137.957,
+    138.253
+   ],
+   [
+    "bikin",
+    138.293,
+    138.573
+   ],
+   [
+    "Ibu",
+    138.613,
+    138.813
+   ],
+   [
+    "takut",
+    138.893,
+    139.373
+   ],
+   [
+    "setengah",
+    139.453,
+    139.773
+   ],
+   [
+    "mati!",
+    139.853,
+    140.582
+   ]
+  ]
+ },
+ {
+  "scene": "S08",
+  "id": "N28",
+  "voice": "GANESH",
+  "start": 140.742,
+  "end": 143.761,
+  "text": "Lalu Ibu memelukmu. Lama.",
+  "words": [
+   [
+    "Lalu",
+    140.781,
+    141.181
+   ],
+   [
+    "Ibu",
+    141.581,
+    141.821
+   ],
+   [
+    "memelukmu.",
+    141.901,
+    142.621
+   ],
+   [
+    "Lama.",
+    143.261,
+    143.761
+   ]
+  ]
+ },
+ {
+  "scene": "S08",
+  "id": "I02",
+  "voice": "ZORIN",
+  "start": 143.921,
+  "end": 145.994,
+  "text": "Besok kamu boleh jaga lagi.",
+  "words": [
+   [
+    "Besok",
+    143.942,
+    144.422
+   ],
+   [
+    "kamu",
+    144.662,
+    144.902
+   ],
+   [
+    "boleh",
+    145.022,
+    145.182
+   ],
+   [
+    "jaga",
+    145.222,
+    145.462
+   ],
+   [
+    "lagi.",
+    145.582,
+    145.994
+   ]
+  ]
+ },
+ {
+  "scene": "S08",
+  "id": "R05",
+  "voice": "REHAN",
+  "start": 146.154,
+  "end": 147.289,
+  "text": "Beneran, Bu?",
+  "words": [
+   [
+    "Beneran,",
+    146.234,
+    146.834
+   ],
+   [
+    "Bu?",
+    146.874,
+    147.274
+   ]
+  ]
+ },
+ {
+  "scene": "S08",
+  "id": "I03",
+  "voice": "ZORIN",
+  "start": 147.449,
+  "end": 150.485,
+  "text": "Iya. Jaga RUMAH. Seminggu.",
+  "words": [
+   [
+    "Iya.",
+    147.613,
+    148.453
+   ],
+   [
+    "Jaga",
+    148.653,
+    148.893
+   ],
+   [
+    "RUMAH.",
+    148.973,
+    149.693
+   ],
+   [
+    "Seminggu.",
+    149.853,
+    150.485
+   ]
+  ]
+ },
+ {
+  "scene": "S08",
+  "id": "N29",
+  "voice": "GANESH",
+  "start": 150.645,
+  "end": 154.753,
+  "text": "Ditemukan: satu dari satu. Yang paling penting.",
+  "words": [
+   [
+    "Ditemukan:",
+    150.706,
+    151.826
+   ],
+   [
+    "satu",
+    151.866,
+    152.226
+   ],
+   [
+    "dari",
+    152.386,
+    152.626
+   ],
+   [
+    "satu.",
+    152.666,
+    153.106
+   ],
+   [
+    "Yang",
+    153.506,
+    153.666
+   ],
+   [
+    "paling",
+    153.906,
+    154.226
+   ],
+   [
+    "penting.",
+    154.306,
+    154.753
+   ]
+  ]
+ },
+ {
+  "scene": "S08",
+  "id": "N30",
+  "voice": "GANESH",
+  "start": 155.453,
+  "end": 158.553,
+  "text": "Kamu pernah dicari orang sekampung? Ceritain di komentar!",
+  "words": [
+   [
+    "Kamu",
+    155.504,
+    155.675
+   ],
+   [
+    "pernah",
+    155.755,
+    155.915
+   ],
+   [
+    "dicari",
+    155.995,
+    156.235
+   ],
+   [
+    "orang",
+    156.315,
+    156.395
+   ],
+   [
+    "sekampung?",
+    156.475,
+    157.195
+   ],
+   [
+    "Ceritain",
+    157.355,
+    157.755
+   ],
+   [
+    "di",
+    157.795,
+    157.835
+   ],
+   [
+    "komentar!",
+    157.875,
+    158.553
+   ]
+  ]
+ }
+]
