@@ -2,7 +2,7 @@ import { OUTLINE, PALETTE } from '../../style/tokens';
 import type { CharacterSpec, Decal } from '../base/types';
 
 /**
- * Nenek preset: DRAFT design (characters/NENEK.md), waiting for owner approval.
+ * Nenek preset: design v1 (characters/NENEK.md), approved by the owner 16 Dec 2026.
  * Rexlox's grandmother. Same R6 body, rig, face and render style as the family.
  * Colors: src/style/tokens.ts. Outline: OUTLINE token everywhere.
  *

@@ -16,7 +16,7 @@ Dirangkum dari naskah yang sudah tayang (EP012–EP015, di branch episode) dan d
 | Ayah | MIZANI | A |
 | Ibu / Ibu Guru | ZORIN | I |
 | Pak RT | DANY | P |
-| Nenek (DRAFT, [`characters/NENEK.md`](characters/NENEK.md)) | NINGSIH | E |
+| Nenek ([`characters/NENEK.md`](characters/NENEK.md)) | NINGSIH | E |
 
 - Anak-anak lain **tidak bersuara**. Reaksi mereka ditampilkan lewat teks komik dan gerak.
 - Narator di luar layar, dan selalu memakai sudut pandang orang kedua ("kamu").

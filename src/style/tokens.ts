@@ -133,7 +133,7 @@ export const PALETTE = {
 	tukangPants: { base: '#4A4F5C', shade: '#343844', highlight: '#6E7484' },
 	tukangHat: { base: '#FFC93C', shade: '#E0A800', highlight: '#FFE58A' },
 	tukangBelt: { base: '#8A5A3A', shade: '#6B4229' },
-	/** Nenek (NENEK.md §3), DRAFT design pending owner approval. Skin: family yellow. Shoes: PALETTE.ibuShoes. */
+	/** Nenek (NENEK.md §3), design v1, approved 16 Dec 2026. Skin: family yellow. Shoes: PALETTE.ibuShoes. */
 	nenekHair: { base: '#D8D5CF', shade: '#AEA9A1', highlight: '#F4F2EE' },
 	nenekBrow: { base: '#8E8880', shade: '#8E8880' },
 	nenekKebaya: { base: '#B48ACB', shade: '#92689F', highlight: '#D3B5E2' },

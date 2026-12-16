@@ -1,7 +1,7 @@
-# NENEK — Character Bible (DRAFT v1)
+# NENEK — Character Bible (Desain v1)
 
 ## §0 Status dan aturan prioritas
-- Status: **DRAFT v1, menunggu persetujuan pemilik proyek.** Jangan dipakai di episode yang diunggah sebelum disetujui.
+- Status: **Desain v1 (gaya v2, SVG 2D), disetujui pemilik proyek 16 Desember 2026.** Versi 3D belum dibuat.
 - Acuan gambar: `references/characters/drafts/nenek-draft-v1.png` (render dari preset, composition `NenekPreview`).
 - Preset: `src/characters/presets/nenek.ts`.
 - Badan, rig, gaya render, ekspresi, dan kedip memakai sistem Rexlox (`REXLOX_CHARACTER_BIBLE.md` §3 dan §6, `CHARACTER_SYSTEM.md`). Outline wajib memakai token dari `src/style/tokens.ts`.
