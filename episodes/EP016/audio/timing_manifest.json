@@ -1,0 +1,272 @@
+{
+ "duration_planned": 72.288,
+ "duration_mp3": 72.333061,
+ "lines": [
+  {
+   "id": "N001",
+   "scene": "S00",
+   "voice": "GANESH",
+   "text": "Bagaimana kalau NENEK kamu jadi PEMILIK ROBLOX?!",
+   "start": 0.1,
+   "end": 3.22,
+   "trim": [
+    0.0,
+    3.161
+   ],
+   "gain_db": 1.9,
+   "generation_id": "skJKVMmr2xmAR04joeqH"
+  },
+  {
+   "id": "N002",
+   "scene": "S01",
+   "voice": "GANESH",
+   "text": "Hari pertama! Nenek membeli Roblox pakai uang tabungan ARISAN!",
+   "start": 3.62,
+   "end": 7.904,
+   "trim": [
+    0.036,
+    4.362
+   ],
+   "gain_db": 1.0,
+   "generation_id": "y1GMHU10rdEsASrh1F8q"
+  },
+  {
+   "id": "E001",
+   "scene": "S01",
+   "voice": "NINGSIH",
+   "text": "Mulai hari ini, semua pemain WAJIB tidur jam DELAPAN!",
+   "start": 8.064,
+   "end": 12.092,
+   "trim": [
+    0.052,
+    4.127
+   ],
+   "gain_db": 0.1,
+   "generation_id": "WwQLokm7BRoNRVmGlPAR"
+  },
+  {
+   "id": "R001",
+   "scene": "S01",
+   "voice": "REHAN",
+   "text": "NEK! Jam delapan itu baru mulai main!",
+   "start": 12.252,
+   "end": 15.274,
+   "trim": [
+    0.098,
+    3.161
+   ],
+   "gain_db": -1.7,
+   "generation_id": "3Sy7IbvL1Pabo8iCF9sR"
+  },
+  {
+   "id": "N003",
+   "scene": "S02",
+   "voice": "GANESH",
+   "text": "Hari kedua! Semua avatar di dunia dipakaikan SWETER rajutan Nenek!",
+   "start": 15.674,
+   "end": 20.441,
+   "trim": [
+    0.034,
+    4.833
+   ],
+   "gain_db": 3.9,
+   "generation_id": "IAYRKrUsumHhifTMWexS"
+  },
+  {
+   "id": "E002",
+   "scene": "S02",
+   "voice": "NINGSIH",
+   "text": "Biar nggak masuk angin, Cu!",
+   "start": 20.601,
+   "end": 22.761,
+   "trim": [
+    0.0,
+    2.194
+   ],
+   "gain_db": 3.8,
+   "generation_id": "YyJ3M2GreTTHwr9GAoLl"
+  },
+  {
+   "id": "R002",
+   "scene": "S02",
+   "voice": "REHAN",
+   "text": "Nek, avatar nggak bisa masuk angin!",
+   "start": 22.921,
+   "end": 25.567,
+   "trim": [
+    0.074,
+    2.769
+   ],
+   "gain_db": -2.5,
+   "generation_id": "Lu1c2mAa76ix2bQ2vkcZ"
+  },
+  {
+   "id": "N004",
+   "scene": "S03",
+   "voice": "GANESH",
+   "text": "Hari ketiga! Nenek membagikan ROBUX ke semua pemain... buat uang jajan!",
+   "start": 25.967,
+   "end": 31.087,
+   "trim": [
+    0.0,
+    5.146
+   ],
+   "gain_db": 1.9,
+   "generation_id": "1wrvDlqTaLX0S1zvGqh2"
+  },
+  {
+   "id": "N005",
+   "scene": "S03",
+   "voice": "GANESH",
+   "text": "Satu server bersorak! Semua pemain menari bareng Nenek!",
+   "start": 31.247,
+   "end": 35.487,
+   "trim": [
+    0.0,
+    4.284
+   ],
+   "gain_db": 0.6,
+   "generation_id": "0zvPwWKJy3N3c8uOXrzz"
+  },
+  {
+   "id": "R003",
+   "scene": "S03",
+   "voice": "REHAN",
+   "text": "NENEK TERBAIK SEDUNIA!",
+   "start": 35.647,
+   "end": 38.767,
+   "trim": [
+    0.0,
+    3.161
+   ],
+   "gain_db": -0.9,
+   "generation_id": "ssfBpUHyIiGmxpCtcdqe"
+  },
+  {
+   "id": "N006",
+   "scene": "S03",
+   "voice": "GANESH",
+   "text": "Yang subscribe dapat uang jajan dari Nenek!",
+   "start": 38.927,
+   "end": 41.921,
+   "trim": [
+    0.045,
+    3.082
+   ],
+   "gain_db": 2.0,
+   "generation_id": "PCLwGYp3Clsvn0CBqYtH"
+  },
+  {
+   "id": "N007",
+   "scene": "S04",
+   "voice": "GANESH",
+   "text": "Hari keempat! Seorang HACKER menyerang server!",
+   "start": 42.321,
+   "end": 45.523,
+   "trim": [
+    0.078,
+    3.318
+   ],
+   "gain_db": -0.8,
+   "generation_id": "IjUg7bozQuyaWeq3uYkY"
+  },
+  {
+   "id": "N008",
+   "scene": "S04",
+   "voice": "GANESH",
+   "text": "Semua pemain panik. Kamu pun ikut kabur!",
+   "start": 45.683,
+   "end": 48.952,
+   "trim": [
+    0.091,
+    3.396
+   ],
+   "gain_db": 1.9,
+   "generation_id": "vIrh0rapYTZYV4kTzuRM"
+  },
+  {
+   "id": "E003",
+   "scene": "S04",
+   "voice": "NINGSIH",
+   "text": "Nak... kamu sudah makan belum?",
+   "start": 49.112,
+   "end": 51.488,
+   "trim": [
+    0.104,
+    2.508
+   ],
+   "gain_db": 4.6,
+   "generation_id": "rZb2pwla8OnRhl1XNdgU"
+  },
+  {
+   "id": "N009",
+   "scene": "S04",
+   "voice": "GANESH",
+   "text": "Hackernya langsung diam. Ternyata dia belum makan dari pagi!",
+   "start": 51.648,
+   "end": 55.663,
+   "trim": [
+    0.065,
+    4.127
+   ],
+   "gain_db": 2.4,
+   "generation_id": "MBgklWtD1WNT0eOks0OR"
+  },
+  {
+   "id": "N010",
+   "scene": "S04",
+   "voice": "GANESH",
+   "text": "Nenek mengirim sepiring RENDANG. Hackernya minta maaf, lalu ikut main bareng.",
+   "start": 55.823,
+   "end": 60.939,
+   "trim": [
+    0.084,
+    5.251
+   ],
+   "gain_db": 6.0,
+   "generation_id": "kuz66KOx6sehOKj0tcIW"
+  },
+  {
+   "id": "E004",
+   "scene": "S05",
+   "voice": "NINGSIH",
+   "text": "Nah! Sekarang sudah jam delapan. Semuanya... TIDUR!",
+   "start": 61.339,
+   "end": 65.437,
+   "trim": [
+    0.062,
+    4.206
+   ],
+   "gain_db": 0.6,
+   "generation_id": "MdvU0jJAwcqdrGk9L7RI"
+  },
+  {
+   "id": "R004",
+   "scene": "S05",
+   "voice": "REHAN",
+   "text": "YAAAH, NEEEK!",
+   "start": 65.597,
+   "end": 67.478,
+   "trim": [
+    0.039,
+    1.959
+   ],
+   "gain_db": -7.5,
+   "generation_id": "1ZMqBZZTF1alTJxdHXL9"
+  },
+  {
+   "id": "N011",
+   "scene": "S05",
+   "voice": "GANESH",
+   "text": "HAHAHA! Komentar NENEK kalau nenekmu juga begini!",
+   "start": 67.638,
+   "end": 72.038,
+   "trim": [
+    0.0,
+    4.441
+   ],
+   "gain_db": 2.1,
+   "generation_id": "Km8y9CGNhCxGGTxdEW8i"
+  }
+ ]
+}

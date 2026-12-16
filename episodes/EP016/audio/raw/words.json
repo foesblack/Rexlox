@@ -1,0 +1,796 @@
+{
+ "N001": {
+  "generation_id": "skJKVMmr2xmAR04joeqH",
+  "prompt": "[excited, curious] Bagaimana kalau NENEK kamu jadi PEMILIK ROBLOX?!",
+  "words": [
+   {
+    "t": "Bagaimana",
+    "s": 0.08,
+    "e": 0.64
+   },
+   {
+    "t": "kalau",
+    "s": 0.72,
+    "e": 0.88
+   },
+   {
+    "t": "NENEK",
+    "s": 0.92,
+    "e": 1.16
+   },
+   {
+    "t": "kamu",
+    "s": 1.2,
+    "e": 1.44
+   },
+   {
+    "t": "jadi",
+    "s": 1.52,
+    "e": 1.68
+   },
+   {
+    "t": "PEMILIK",
+    "s": 1.72,
+    "e": 2
+   },
+   {
+    "t": "ROBLOX?!",
+    "s": 2.08,
+    "e": 3.12
+   }
+  ]
+ },
+ "N002": {
+  "generation_id": "y1GMHU10rdEsASrh1F8q",
+  "prompt": "[energetic] Hari pertama! Nenek membeli Roblox pakai uang tabungan ARISAN!",
+  "words": [
+   {
+    "t": "Hari",
+    "s": 0.08,
+    "e": 0.32
+   },
+   {
+    "t": "pertama!",
+    "s": 0.44,
+    "e": 1
+   },
+   {
+    "t": "Nenek",
+    "s": 1.2,
+    "e": 1.52
+   },
+   {
+    "t": "membeli",
+    "s": 1.56,
+    "e": 1.84
+   },
+   {
+    "t": "Roblox",
+    "s": 1.96,
+    "e": 2.32
+   },
+   {
+    "t": "pakai",
+    "s": 2.4,
+    "e": 2.72
+   },
+   {
+    "t": "uang",
+    "s": 2.8,
+    "e": 2.96
+   },
+   {
+    "t": "tabungan",
+    "s": 3.04,
+    "e": 3.36
+   },
+   {
+    "t": "ARISAN!",
+    "s": 3.44,
+    "e": 4.32
+   }
+  ]
+ },
+ "E001": {
+  "generation_id": "WwQLokm7BRoNRVmGlPAR",
+  "prompt": "[stern, commanding] Mulai hari ini, semua pemain WAJIB tidur jam DELAPAN!",
+  "words": [
+   {
+    "t": "Mulai",
+    "s": 0.16,
+    "e": 0.4
+   },
+   {
+    "t": "hari",
+    "s": 0.48,
+    "e": 0.64
+   },
+   {
+    "t": "ini,",
+    "s": 0.72,
+    "e": 1.12
+   },
+   {
+    "t": "semua",
+    "s": 1.28,
+    "e": 1.68
+   },
+   {
+    "t": "pemain",
+    "s": 1.76,
+    "e": 2.16
+   },
+   {
+    "t": "WAJIB",
+    "s": 2.24,
+    "e": 2.8
+   },
+   {
+    "t": "tidur",
+    "s": 2.88,
+    "e": 3.12
+   },
+   {
+    "t": "jam",
+    "s": 3.2,
+    "e": 3.28
+   },
+   {
+    "t": "DELAPAN!",
+    "s": 3.36,
+    "e": 4.08
+   }
+  ]
+ },
+ "R001": {
+  "generation_id": "3Sy7IbvL1Pabo8iCF9sR",
+  "prompt": "[shocked] NEK! Jam delapan itu baru mulai main!",
+  "words": [
+   {
+    "t": "NEK!",
+    "s": 0.16,
+    "e": 0.56
+   },
+   {
+    "t": "Jam",
+    "s": 0.96,
+    "e": 1.12
+   },
+   {
+    "t": "delapan",
+    "s": 1.2,
+    "e": 1.44
+   },
+   {
+    "t": "itu",
+    "s": 1.52,
+    "e": 1.76
+   },
+   {
+    "t": "baru",
+    "s": 1.88,
+    "e": 2
+   },
+   {
+    "t": "mulai",
+    "s": 2.08,
+    "e": 2.24
+   },
+   {
+    "t": "main!",
+    "s": 2.32,
+    "e": 3.2
+   }
+  ]
+ },
+ "N003": {
+  "generation_id": "IAYRKrUsumHhifTMWexS",
+  "prompt": "[playful] Hari kedua! Semua avatar di dunia dipakaikan SWETER rajutan Nenek!",
+  "words": [
+   {
+    "t": "Hari",
+    "s": 0.08,
+    "e": 0.32
+   },
+   {
+    "t": "kedua!",
+    "s": 0.44,
+    "e": 1.08
+   },
+   {
+    "t": "Semua",
+    "s": 1.28,
+    "e": 1.6
+   },
+   {
+    "t": "avatar",
+    "s": 1.8,
+    "e": 2
+   },
+   {
+    "t": "di",
+    "s": 2.04,
+    "e": 2.08
+   },
+   {
+    "t": "dunia",
+    "s": 2.16,
+    "e": 2.56
+   },
+   {
+    "t": "dipakaikan",
+    "s": 2.6,
+    "e": 3.12
+   },
+   {
+    "t": "SWETER",
+    "s": 3.2,
+    "e": 3.6
+   },
+   {
+    "t": "rajutan",
+    "s": 3.68,
+    "e": 4
+   },
+   {
+    "t": "Nenek!",
+    "s": 4.04,
+    "e": 4.88
+   }
+  ]
+ },
+ "E002": {
+  "generation_id": "YyJ3M2GreTTHwr9GAoLl",
+  "prompt": "[warm, caring] Biar nggak masuk angin, Cu!",
+  "words": [
+   {
+    "t": "Biar",
+    "s": 0.204,
+    "e": 0.24
+   },
+   {
+    "t": "nggak",
+    "s": 0.28,
+    "e": 0.4
+   },
+   {
+    "t": "masuk",
+    "s": 0.52,
+    "e": 0.72
+   },
+   {
+    "t": "angin,",
+    "s": 0.88,
+    "e": 1.32
+   },
+   {
+    "t": "Cu!",
+    "s": 1.36,
+    "e": 2
+   }
+  ]
+ },
+ "R002": {
+  "generation_id": "Lu1c2mAa76ix2bQ2vkcZ",
+  "prompt": "[frustrated] Nek, avatar nggak bisa masuk angin!",
+  "words": [
+   {
+    "t": "Nek,",
+    "s": 0.08,
+    "e": 0.64
+   },
+   {
+    "t": "avatar",
+    "s": 0.8,
+    "e": 1.2
+   },
+   {
+    "t": "nggak",
+    "s": 1.24,
+    "e": 1.36
+   },
+   {
+    "t": "bisa",
+    "s": 1.413,
+    "e": 1.52
+   },
+   {
+    "t": "masuk",
+    "s": 1.6,
+    "e": 1.84
+   },
+   {
+    "t": "angin!",
+    "s": 1.92,
+    "e": 2.8
+   }
+  ]
+ },
+ "N004": {
+  "generation_id": "1wrvDlqTaLX0S1zvGqh2",
+  "prompt": "[excited] Hari ketiga! Nenek membagikan ROBUX ke semua pemain... buat uang jajan!",
+  "words": [
+   {
+    "t": "Hari",
+    "s": 0.08,
+    "e": 0.32
+   },
+   {
+    "t": "ketiga!",
+    "s": 0.44,
+    "e": 1.08
+   },
+   {
+    "t": "Nenek",
+    "s": 1.28,
+    "e": 1.6
+   },
+   {
+    "t": "membagikan",
+    "s": 1.653,
+    "e": 2.08
+   },
+   {
+    "t": "ROBUX",
+    "s": 2.16,
+    "e": 2.56
+   },
+   {
+    "t": "ke",
+    "s": 2.6,
+    "e": 2.64
+   },
+   {
+    "t": "semua",
+    "s": 2.72,
+    "e": 3.12
+   },
+   {
+    "t": "pemain...",
+    "s": 3.2,
+    "e": 3.76
+   },
+   {
+    "t": "buat",
+    "s": 3.88,
+    "e": 4
+   },
+   {
+    "t": "uang",
+    "s": 4.08,
+    "e": 4.24
+   },
+   {
+    "t": "jajan!",
+    "s": 4.32,
+    "e": 5.2
+   }
+  ]
+ },
+ "N005": {
+  "generation_id": "0zvPwWKJy3N3c8uOXrzz",
+  "prompt": "[excited] Satu server bersorak! Semua pemain menari bareng Nenek!",
+  "words": [
+   {
+    "t": "Satu",
+    "s": 0.16,
+    "e": 0.4
+   },
+   {
+    "t": "server",
+    "s": 0.48,
+    "e": 0.8
+   },
+   {
+    "t": "bersorak!",
+    "s": 0.96,
+    "e": 1.84
+   },
+   {
+    "t": "Semua",
+    "s": 2,
+    "e": 2.32
+   },
+   {
+    "t": "pemain",
+    "s": 2.453,
+    "e": 2.72
+   },
+   {
+    "t": "menari",
+    "s": 2.84,
+    "e": 3.28
+   },
+   {
+    "t": "bareng",
+    "s": 3.36,
+    "e": 3.52
+   },
+   {
+    "t": "Nenek!",
+    "s": 3.56,
+    "e": 4.24
+   }
+  ]
+ },
+ "R003": {
+  "generation_id": "ssfBpUHyIiGmxpCtcdqe",
+  "prompt": "[laughing, excited] NENEK TERBAIK SEDUNIA!",
+  "words": [
+   {
+    "t": "NENEK",
+    "s": 0.96,
+    "e": 1.28
+   },
+   {
+    "t": "TERBAIK",
+    "s": 1.44,
+    "e": 2
+   },
+   {
+    "t": "SEDUNIA!",
+    "s": 2.08,
+    "e": 3.12
+   }
+  ]
+ },
+ "N006": {
+  "generation_id": "PCLwGYp3Clsvn0CBqYtH",
+  "prompt": "[cheerful] Yang subscribe dapat uang jajan dari Nenek!",
+  "words": [
+   {
+    "t": "Yang",
+    "s": 0.08,
+    "e": 0.24
+   },
+   {
+    "t": "subscribe",
+    "s": 0.32,
+    "e": 0.88
+   },
+   {
+    "t": "dapat",
+    "s": 1.04,
+    "e": 1.28
+   },
+   {
+    "t": "uang",
+    "s": 1.4,
+    "e": 1.52
+   },
+   {
+    "t": "jajan",
+    "s": 1.6,
+    "e": 1.92
+   },
+   {
+    "t": "dari",
+    "s": 2,
+    "e": 2.16
+   },
+   {
+    "t": "Nenek!",
+    "s": 2.2,
+    "e": 3.04
+   }
+  ]
+ },
+ "N007": {
+  "generation_id": "IjUg7bozQuyaWeq3uYkY",
+  "prompt": "[dramatic] Hari keempat! Seorang HACKER menyerang server!",
+  "words": [
+   {
+    "t": "Hari",
+    "s": 0.08,
+    "e": 0.32
+   },
+   {
+    "t": "keempat!",
+    "s": 0.4,
+    "e": 1.08
+   },
+   {
+    "t": "Seorang",
+    "s": 1.28,
+    "e": 1.6
+   },
+   {
+    "t": "HACKER",
+    "s": 1.68,
+    "e": 2
+   },
+   {
+    "t": "menyerang",
+    "s": 2.08,
+    "e": 2.48
+   },
+   {
+    "t": "server!",
+    "s": 2.72,
+    "e": 3.28
+   }
+  ]
+ },
+ "N008": {
+  "generation_id": "vIrh0rapYTZYV4kTzuRM",
+  "prompt": "[tense] Semua pemain panik. Kamu pun ikut kabur!",
+  "words": [
+   {
+    "t": "Semua",
+    "s": 0.16,
+    "e": 0.48
+   },
+   {
+    "t": "pemain",
+    "s": 0.56,
+    "e": 0.88
+   },
+   {
+    "t": "panik.",
+    "s": 0.96,
+    "e": 1.68
+   },
+   {
+    "t": "Kamu",
+    "s": 1.92,
+    "e": 2.16
+   },
+   {
+    "t": "pun",
+    "s": 2.24,
+    "e": 2.32
+   },
+   {
+    "t": "ikut",
+    "s": 2.44,
+    "e": 2.56
+   },
+   {
+    "t": "kabur!",
+    "s": 2.6,
+    "e": 3.36
+   }
+  ]
+ },
+ "E003": {
+  "generation_id": "rZb2pwla8OnRhl1XNdgU",
+  "prompt": "[calm, gentle] Nak... kamu sudah makan belum?",
+  "words": [
+   {
+    "t": "Nak...",
+    "s": 0.224,
+    "e": 0.96
+   },
+   {
+    "t": "kamu",
+    "s": 1.12,
+    "e": 1.28
+   },
+   {
+    "t": "sudah",
+    "s": 1.36,
+    "e": 1.52
+   },
+   {
+    "t": "makan",
+    "s": 1.6,
+    "e": 1.92
+   },
+   {
+    "t": "belum?",
+    "s": 2.12,
+    "e": 2.56
+   }
+  ]
+ },
+ "N009": {
+  "generation_id": "MBgklWtD1WNT0eOks0OR",
+  "prompt": "[surprised, playful] Hackernya langsung diam. Ternyata dia belum makan dari pagi!",
+  "words": [
+   {
+    "t": "Hackernya",
+    "s": 0.16,
+    "e": 0.64
+   },
+   {
+    "t": "langsung",
+    "s": 0.72,
+    "e": 0.96
+   },
+   {
+    "t": "diam.",
+    "s": 1,
+    "e": 1.68
+   },
+   {
+    "t": "Ternyata",
+    "s": 1.92,
+    "e": 2.32
+   },
+   {
+    "t": "dia",
+    "s": 2.4,
+    "e": 2.48
+   },
+   {
+    "t": "belum",
+    "s": 2.6,
+    "e": 2.72
+   },
+   {
+    "t": "makan",
+    "s": 2.76,
+    "e": 3.12
+   },
+   {
+    "t": "dari",
+    "s": 3.2,
+    "e": 3.36
+   },
+   {
+    "t": "pagi!",
+    "s": 3.52,
+    "e": 4.08
+   }
+  ]
+ },
+ "N010": {
+  "generation_id": "kuz66KOx6sehOKj0tcIW",
+  "prompt": "[warm] Nenek mengirim sepiring RENDANG. Hackernya minta maaf, lalu ikut main bareng.",
+  "words": [
+   {
+    "t": "Nenek",
+    "s": 0.08,
+    "e": 0.48
+   },
+   {
+    "t": "mengirim",
+    "s": 0.52,
+    "e": 0.88
+   },
+   {
+    "t": "sepiring",
+    "s": 0.96,
+    "e": 1.28
+   },
+   {
+    "t": "RENDANG.",
+    "s": 1.36,
+    "e": 1.92
+   },
+   {
+    "t": "Hackernya",
+    "s": 2.24,
+    "e": 2.64
+   },
+   {
+    "t": "minta",
+    "s": 2.72,
+    "e": 2.88
+   },
+   {
+    "t": "maaf,",
+    "s": 3,
+    "e": 3.68
+   },
+   {
+    "t": "lalu",
+    "s": 3.72,
+    "e": 4
+   },
+   {
+    "t": "ikut",
+    "s": 4.16,
+    "e": 4.4
+   },
+   {
+    "t": "main",
+    "s": 4.48,
+    "e": 4.56
+   },
+   {
+    "t": "bareng.",
+    "s": 4.64,
+    "e": 5.28
+   }
+  ]
+ },
+ "E004": {
+  "generation_id": "MdvU0jJAwcqdrGk9L7RI",
+  "prompt": "[stern, playful] Nah! Sekarang sudah jam delapan. Semuanya... TIDUR!",
+  "words": [
+   {
+    "t": "Nah!",
+    "s": 0.16,
+    "e": 0.6
+   },
+   {
+    "t": "Sekarang",
+    "s": 0.8,
+    "e": 1.36
+   },
+   {
+    "t": "sudah",
+    "s": 1.4,
+    "e": 1.6
+   },
+   {
+    "t": "jam",
+    "s": 1.68,
+    "e": 1.76
+   },
+   {
+    "t": "delapan.",
+    "s": 1.84,
+    "e": 2.48
+   },
+   {
+    "t": "Semuanya...",
+    "s": 2.72,
+    "e": 3.44
+   },
+   {
+    "t": "TIDUR!",
+    "s": 3.6,
+    "e": 4.24
+   }
+  ]
+ },
+ "R004": {
+  "generation_id": "1ZMqBZZTF1alTJxdHXL9",
+  "prompt": "[shouting] YAAAH, NEEEK!",
+  "words": [
+   {
+    "t": "YAAAH,",
+    "s": 0.16,
+    "e": 0.8
+   },
+   {
+    "t": "NEEEK!",
+    "s": 0.88,
+    "e": 1.92
+   }
+  ]
+ },
+ "N011": {
+  "generation_id": "Km8y9CGNhCxGGTxdEW8i",
+  "prompt": "[laughing, playful] HAHAHA! Komentar NENEK kalau nenekmu juga begini!",
+  "words": [
+   {
+    "t": "HAHAHA!",
+    "s": 0.373,
+    "e": 1.28
+   },
+   {
+    "t": "Komentar",
+    "s": 1.52,
+    "e": 1.92
+   },
+   {
+    "t": "NENEK",
+    "s": 2,
+    "e": 2.48
+   },
+   {
+    "t": "kalau",
+    "s": 2.56,
+    "e": 2.72
+   },
+   {
+    "t": "nenekmu",
+    "s": 2.8,
+    "e": 3.12
+   },
+   {
+    "t": "juga",
+    "s": 3.16,
+    "e": 3.28
+   },
+   {
+    "t": "begini!",
+    "s": 3.36,
+    "e": 4.4
+   }
+  ]
+ }
+}

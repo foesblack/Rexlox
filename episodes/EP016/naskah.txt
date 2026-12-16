@@ -1,0 +1,37 @@
+REXLOX EP016 — Bagaimana Jika NENEK Jadi Pemilik ROBLOX?! 👵🎮
+NASKAH FINAL — dikunci pemilik 16 Desember 2026. Gaya 3D (STYLE_3D.md).
+Suara: Narator GANESH (N), Rexlox REHAN (R), Nenek NINGSIH (E).
+Pemain lain dan hacker tidak bersuara; reaksi lewat teks komik dan gerak.
+Label, judul bagian, dan arahan visual tidak dibacakan.
+
+[HOOK]
+VISUAL: kartu komentar penonton di pojok atas (isi dari komentar asli), hilang sebelum "Hari pertama!".
+N001 NARATOR [excited, curious]: Bagaimana kalau NENEK kamu jadi PEMILIK ROBLOX?!
+
+[HARI 1]
+N002 NARATOR [energetic]: Hari pertama! Nenek membeli Roblox pakai uang tabungan ARISAN!
+E001 Nenek [stern, commanding]: Mulai hari ini, semua pemain WAJIB tidur jam DELAPAN!
+R001 Rexlox [shocked]: NEK! Jam delapan itu baru mulai main!
+
+[HARI 2]
+N003 NARATOR [playful]: Hari kedua! Semua avatar di dunia dipakaikan SWETER rajutan Nenek!
+E002 Nenek [warm, caring]: Biar nggak masuk angin, Cu!
+R002 Rexlox [frustrated]: Nek, avatar nggak bisa masuk angin!
+
+[HARI 3]
+N004 NARATOR [excited]: Hari ketiga! Nenek membagikan ROBUX ke semua pemain... buat uang jajan!
+N005 NARATOR [excited]: Satu server bersorak! Semua pemain menari bareng Nenek!
+R003 Rexlox [laughing, excited]: NENEK TERBAIK SEDUNIA!
+N006 NARATOR [cheerful]: Yang subscribe dapat uang jajan dari Nenek!
+
+[HARI 4]
+N007 NARATOR [dramatic]: Hari keempat! Seorang HACKER menyerang server!
+N008 NARATOR [tense]: Semua pemain panik. Kamu pun ikut kabur!
+E003 Nenek [calm, gentle]: Nak... kamu sudah makan belum?
+N009 NARATOR [surprised, playful]: Hackernya langsung diam. Ternyata dia belum makan dari pagi!
+N010 NARATOR [warm]: Nenek mengirim sepiring RENDANG. Hackernya minta maaf, lalu ikut main bareng.
+
+[ENDING]
+E004 Nenek [stern, playful]: Nah! Sekarang sudah jam delapan. Semuanya... TIDUR!
+R004 Rexlox [shouting]: YAAAH, NEEEK!
+N011 NARATOR [laughing, playful]: HAHAHA! Komentar NENEK kalau nenekmu juga begini!
