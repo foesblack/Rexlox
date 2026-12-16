@@ -1,0 +1,48 @@
+# REXLOX — Template Episode Gaya 3D
+
+Template untuk episode bergaya 3D ([`STYLE_3D.md`](../../STYLE_3D.md)), dibuat dengan Remotion + three.js, 1080×1920, 30 fps. Isi bawaannya adalah demo 10 detik **"Jangan Menoleh"**: Rexlox pulang di malam hari dan diikuti Bayangan.
+
+## Membuat episode baru
+
+1. **Salin folder ini**: `episodes/_TEMPLATE_3D` → `episodes/EPxxx`.
+2. **Ganti input di `public/`:**
+   - `narasi.mp3` (audio final, **jangan diubah**);
+   - `narasi.srt` (timestamp per kalimat);
+   - `bed.wav` (ambience + SFX, lebih pelan dari narasi).
+   - Lalu hapus `scripts/input.lock.json` supaya narasi baru dikunci ulang.
+3. **Isi `src/data/timeline.json`**: `"episode": "EPxxx"` dan `"title"`.
+4. **Tulis sutradaranya di [`src/episode/world.ts`](src/episode/world.ts):** set yang dipakai, tokoh, daftar shot (`SHOTS`: kamera per ±1,2 detik), akting (jalan, ekspresi), dan isyarat cahaya. Waktunya diambil dari `narasi.srt`. Bagian lain biasanya tidak perlu diubah.
+5. **Render** dari root repo: `.\render-episode.cmd EPxxx`, atau di folder episode:
+
+```
+npm install
+npm run render
+```
+
+Hasilnya `out/REXLOX_EPxxx.mp4` (H.264 + AAC).
+
+| Perintah | Fungsi |
+|---|---|
+| `npm run dev` | Remotion Studio |
+| `npm run validate` | Cek input, kunci SHA-256 `narasi.mp3`, buat caption dari SRT (`src/generated/captions.json`) |
+| `npm run typecheck` | TypeScript |
+| `npm run still -- 40 100 200` | PNG pratinjau di `out/stills/` |
+| `npm run render:test` | Video uji setengah resolusi |
+
+## Isi folder
+
+| File | Isi |
+|---|---|
+| `src/three/rexlox3d.ts` | Rexlox 3D: model, wajah (`setFace`), jalan (`walk`) |
+| `src/three/nightStreet.ts` | Set jalan perumahan malam, lampu (`setLamp`, `flicker`) |
+| `src/three/bayangan.ts` | Tokoh demo "Bayangan" |
+| `src/three/post.ts` | Lensa: depth of field, vignette, grain |
+| `src/three/util.ts` | Bantuan: part membulat, tekstur kanvas, `makeRng` |
+| `src/episode/world.ts` | **Sutradara episode** (shot, akting, cahaya) |
+| `src/Stage3D.tsx` | Kanvas three.js yang dirender per frame Remotion |
+| `src/Captions3D.tsx` | Caption satu kata |
+
+## Catatan render
+- Default WebGL `angle` memakai GPU di Windows.
+- Tanpa GPU: `set REXLOX_GL=swangle` (Windows) atau `REXLOX_GL=swangle` (Linux).
+- Kalau Remotion tidak bisa mengunduh browser-nya sendiri, arahkan ke Chrome Headless Shell lain dengan `REXLOX_BROWSER=<path>`.

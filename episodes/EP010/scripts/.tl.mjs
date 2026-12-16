@@ -1,0 +1,6 @@
+import { pathToFileURL } from 'node:url';
+const ctx = new Proxy({}, { get: (_o, k) => (k === 'measureText' ? () => ({ width: 10 }) : k === 'canvas' ? {} : () => ctx), set: () => true });
+globalThis.document = { createElement: () => ({ width: 1, height: 1, getContext: () => ctx, style: {} }) };
+globalThis.window = globalThis;
+const M = await import(pathToFileURL('/home/user/rexlox/episodes/EP010/out/.dbg.mjs').href);
+console.log(Object.keys(M));
