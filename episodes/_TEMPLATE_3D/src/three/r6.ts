@@ -33,7 +33,8 @@ export type Spec = {
 	sleeve: number; // 0..1 of arm length covered by the top
 	sleeveColor?: number;
 	pants: number;
-	skirt?: { color: number; cover: number };
+	/** top/bottom: radius factors of the 4-sided skirt (× torso width). Default 0.62 / 0.74. */
+	skirt?: { color: number; cover: number; top?: number; bottom?: number };
 	shoes: number;
 	apron?: { color: number; pocket: number };
 	hair: 'ayah' | 'ibu' | 'guru' | 'short' | 'kid' | 'nenek' | 'peci' | 'long' | 'bacon' | 'pony' | 'cap' | 'bald' | 'pigtails';
@@ -375,8 +376,11 @@ export function buildR6(spec: Spec): Actor {
 
 	let skirt: THREE.Mesh | undefined;
 	if (spec.skirt) {
-		const sk = new THREE.Mesh(new THREE.CylinderGeometry(tw * 0.62, tw * 0.74, legH * spec.skirt.cover + 0.06, 4, 1), mat(spec.skirt.color, { roughness: 0.7 }));
-		sk.rotation.y = Math.PI / 4;
+		const skGeo = new THREE.CylinderGeometry(tw * (spec.skirt.top ?? 0.62), tw * (spec.skirt.bottom ?? 0.74), legH * spec.skirt.cover + 0.06, 4, 1);
+		// turn the 4-sided cylinder into an axis-aligned square in the geometry itself, then flatten its depth;
+		// rotating the mesh after a non-uniform scale skewed the skirt into a leaning parallelogram
+		skGeo.rotateY(Math.PI / 4);
+		const sk = new THREE.Mesh(skGeo, mat(spec.skirt.color, { roughness: 0.7 }));
 		sk.scale.set(1, 1, 0.52 / tw + 0.08);
 		sk.position.y = legH - (legH * spec.skirt.cover) / 2 + 0.03;
 		sk.castShadow = true;
@@ -554,7 +558,8 @@ function buildHair(head: THREE.Group, spec: Spec, hairM: THREE.Material, cyl = f
 			if (spec.hair !== 'long') {
 				const bun = new THREE.Mesh(new THREE.SphereGeometry(spec.hair === 'guru' ? 0.185 : 0.175, 20, 14), hairM);
 				bun.castShadow = true;
-				add(bun, 0.08, 1.12, -0.05);
+				// Nenek's bun sits in the middle of the crown (NENEK.md §1); Ibu/Guru slightly to the right
+				add(bun, spec.hair === 'nenek' ? 0 : 0.08, 1.12, -0.05);
 				if (spec.hair === 'guru') {
 					const tie = new THREE.Mesh(new THREE.TorusGeometry(0.15, 0.04, 8, 20), mat(0xf06bb4));
 					tie.rotation.x = Math.PI / 2;
@@ -756,6 +761,37 @@ export const heartTex = (base: string) => (g: CanvasRenderingContext2D, w: numbe
 	g.fill();
 };
 
+/** Nenek's lavender kebaya: white V trim, centre line and three gold brooches (NENEK.md §1, §3). */
+export const kebayaTex = (g: CanvasRenderingContext2D, w: number, h: number) => {
+	g.fillStyle = '#b48acb';
+	g.fillRect(0, 0, w, h);
+	const vy = h * 0.38;
+	g.lineJoin = 'round';
+	g.strokeStyle = '#ffffff';
+	g.lineWidth = 26;
+	g.beginPath();
+	g.moveTo(w * 0.27, 0);
+	g.lineTo(w / 2, vy);
+	g.lineTo(w * 0.73, 0);
+	g.stroke();
+	g.strokeStyle = 'rgba(15,18,28,.55)';
+	g.lineWidth = 5;
+	g.beginPath();
+	g.moveTo(w / 2, vy);
+	g.lineTo(w / 2, h);
+	g.stroke();
+	for (const k of [0.48, 0.65, 0.82]) {
+		g.fillStyle = '#f2c14e';
+		g.beginPath();
+		g.arc(w / 2, h * k, 15, 0, 7);
+		g.fill();
+		g.fillStyle = '#ffe7a3';
+		g.beginPath();
+		g.arc(w / 2 - 4, h * k - 4, 5, 0, 7);
+		g.fill();
+	}
+};
+
 export const SPECS: Record<string, Spec> = {
 	ayah: {
 		skin: 0xf8d038,
@@ -831,17 +867,21 @@ export const SPECS: Record<string, Spec> = {
 		tie: 0xc0282d,
 		scale: { torsoW: 230 / 260, torsoH: 180 / 238, legH: 152 / 168, armH: 190 / 250, armW: 96 / 110 },
 	},
+	/** Nenek, design v1 approved 16 Dec 2026 (characters/NENEK.md): family yellow skin, lavender kebaya, brown jarik, silver bun, thin brown glasses. */
 	nenek: {
-		skin: 0xe0ac69,
-		top: 0x8a5a9e,
-		sleeve: 0.75,
-		pants: 0x5a3b2a,
-		skirt: { color: 0x6b4a33, cover: 0.85 },
-		shoes: 0x3a2a20,
+		skin: 0xf8d038,
+		top: 0xb48acb,
+		topTex: kebayaTex,
+		sleeve: 173 / 245,
+		pants: 0xf8d038,
+		// straight jarik, wide enough to hide both legs (half width ≈ 0.55 > leg edge ≈ 0.51)
+		skirt: { color: 0x7a4b2e, cover: 0.8, top: 0.75, bottom: 0.79 },
+		shoes: 0x5c3a22,
 		hair: 'nenek',
-		hairColor: 0xc9c9cf,
-		glasses: 0x6b5a4a,
-		brow: '#9a9aa2',
+		hairColor: 0xd8d5cf,
+		glasses: 0x8a5a3a,
+		lashes: true,
+		brow: '#8e8880',
 	},
 	pakrt: {
 		skin: 0xc68642,

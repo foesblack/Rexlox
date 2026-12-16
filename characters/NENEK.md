@@ -1,9 +1,13 @@
 # NENEK — Character Bible (Desain v1)
 
 ## §0 Status dan aturan prioritas
-- Status: **Desain v1 (gaya v2, SVG 2D), disetujui pemilik proyek 16 Desember 2026.** Versi 3D belum dibuat.
-- Acuan gambar: `references/characters/drafts/nenek-draft-v1.png` (render dari preset, composition `NenekPreview`).
-- Preset: `src/characters/presets/nenek.ts`.
+- Status: **Desain v1, disetujui pemilik proyek 16 Desember 2026.** Episode Nenek memakai **gaya 3D** ([`STYLE_3D.md`](../STYLE_3D.md), keputusan pemilik 16 Desember 2026).
+- Acuan gambar:
+  - **3D:** `references/characters/drafts/nenek-3d-v1.png` (atas: bersama Rexlox dan Ibu; bawah: depan, samping, belakang). Composition `NENEK` di `episodes/_TEMPLATE_3D`.
+  - **2D (gaya v2):** `references/characters/drafts/nenek-draft-v1.png`, composition `NenekPreview`.
+- Kode:
+  - **3D:** `SPECS.nenek` dan `kebayaTex` di `episodes/_TEMPLATE_3D/src/three/r6.ts` (rambut `'nenek'`, sanggul di tengah).
+  - **2D:** `src/characters/presets/nenek.ts`.
 - Badan, rig, gaya render, ekspresi, dan kedip memakai sistem Rexlox (`REXLOX_CHARACTER_BIBLE.md` §3 dan §6, `CHARACTER_SYSTEM.md`). Outline wajib memakai token dari `src/style/tokens.ts`.
 - Detail bertanda **BELUM DITENTUKAN** tidak boleh dikarang.
 
@@ -29,7 +33,7 @@ Sama dengan Ibu (badan Rexlox Style Pass v2).
 | Torso | ≈1.04H (260) | ≈0.95H (238) |
 | Lengan (termasuk tangan) | ≈0.44H (110) | ≈0.98H (245); lengan kebaya 173 |
 | Kaki (masing-masing, termasuk sepatu) | ≈0.52H (130) | ≈0.67H (168) |
-| Jarik | ≈1.04H di atas, ≈1.08H di bawah | menutupi ≈80% kaki |
+| Jarik | 2D: ≈1.04H di atas, ≈1.08H di bawah. 3D: lurus, faktor radius 0,75 (atas) dan 0,79 (bawah), cukup lebar menutupi kedua kaki | menutupi ≈80% kaki |
 
 ## §3 Palet
 
