@@ -8,6 +8,7 @@ import { DEMO_FRAMES, RexloxDemo } from './demo/RexloxDemo';
 import { AYAH_PREVIEW_FRAMES, AyahPreview } from './previews/AyahPreview';
 import { IBU_PREVIEW_FRAMES, IbuPreview } from './previews/IbuPreview';
 import { FAMILY_PREVIEW_FRAMES, FamilyPreview } from './previews/FamilyPreview';
+import { NENEK_PREVIEW_FRAMES, NenekPreview } from './previews/NenekPreview';
 
 // Video format per CLAUDE.md: 1080x1920 (9:16), 30 fps.
 export const VIDEO_WIDTH = 1080;
@@ -70,6 +71,15 @@ export const RemotionRoot = () => {
 				height={VIDEO_HEIGHT}
 				fps={FPS}
 				durationInFrames={FAMILY_PREVIEW_FRAMES}
+			/>
+			{/* Nenek (DRAFT design) next to Rexlox and Ibu at the same scale (not an episode) */}
+			<Composition
+				id="NenekPreview"
+				component={NenekPreview}
+				width={VIDEO_WIDTH}
+				height={VIDEO_HEIGHT}
+				fps={FPS}
+				durationInFrames={NENEK_PREVIEW_FRAMES}
 			/>
 			{/* 6 s component demo: background, camera, nametag, stat card, captions from demo.srt (not an episode) */}
 			<Composition

@@ -133,6 +133,14 @@ export const PALETTE = {
 	tukangPants: { base: '#4A4F5C', shade: '#343844', highlight: '#6E7484' },
 	tukangHat: { base: '#FFC93C', shade: '#E0A800', highlight: '#FFE58A' },
 	tukangBelt: { base: '#8A5A3A', shade: '#6B4229' },
+	/** Nenek (NENEK.md §3), DRAFT design pending owner approval. Skin: family yellow. Shoes: PALETTE.ibuShoes. */
+	nenekHair: { base: '#D8D5CF', shade: '#AEA9A1', highlight: '#F4F2EE' },
+	nenekBrow: { base: '#8E8880', shade: '#8E8880' },
+	nenekKebaya: { base: '#B48ACB', shade: '#92689F', highlight: '#D3B5E2' },
+	nenekKebayaTrim: { base: '#FFFFFF', shade: '#E9E2EE' },
+	nenekBrooch: { base: '#F2C14E', shade: '#C9952A', highlight: '#FFE7A3' },
+	nenekGlasses: { base: '#8A5A3A', shade: '#8A5A3A' },
+	nenekJarik: { base: '#7A4B2E', shade: '#5E3720', highlight: '#A8714A' },
 } satisfies Record<string, Tone>;
 
 /** Soft ground shadow under the feet (not part of the character design). */
