@@ -113,6 +113,7 @@ export function makeFace(spec: { lashes?: boolean; brow?: string; beard?: boolea
 		geo,
 		new THREE.MeshStandardMaterial({ map: faceTex, emissiveMap: faceTex, emissive: 0x0a0a0a, transparent: true, roughness: 0.45, polygonOffset: true, polygonOffsetFactor: -2 }),
 	);
+	mesh.userData.face = true;
 	let lastFace = '';
 	const set = (e: Face) => {
 		const key = JSON.stringify(e);

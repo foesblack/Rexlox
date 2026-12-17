@@ -15,6 +15,9 @@ const test = process.argv.includes('--test');
 const out = `out/REXLOX_${timeline.episode}${test ? '_test' : ''}.mp4`;
 const started = Date.now();
 const args = ['remotion', 'render', 'src/index.ts', 'REXLOX-EPISODE', out, '--codec=h264', '--audio-codec=aac', '--pixel-format=yuv420p', '--crf=18'];
+// REXLOX_CONCURRENCY=1: one browser tab. Use it with REXLOX_GL=swangle: several software-GL
+// tabs at once can capture corrupted (tiled/stretched) frames.
+if (process.env.REXLOX_CONCURRENCY) args.push(`--concurrency=${process.env.REXLOX_CONCURRENCY}`);
 if (test) args.push('--scale=0.5', '--crf=28', '--x264-preset=veryfast');
 const r = spawnSync('npx', args, { cwd: EP, stdio: 'inherit', shell: process.platform === 'win32' });
 for (const name of fs.readdirSync(os.tmpdir())) {
