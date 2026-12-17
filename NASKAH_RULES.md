@@ -2,6 +2,20 @@
 
 Dirangkum dari naskah yang sudah tayang (EP012–EP015, di branch episode) dan dari sesi penulisan longform "Bagaimana Jika Semua ORANG DEWASA Hilang Seminggu?!" (11 Desember 2026). Aturan teknis video tetap mengikuti [`CLAUDE.md`](CLAUDE.md), [`SCENE_STYLE.md`](SCENE_STYLE.md), dan [`REXLOX_CHARACTER_BIBLE.md`](REXLOX_CHARACTER_BIBLE.md).
 
+## 0. Mencari konten (cara pemilik, 17 Desember 2026)
+Ide episode **diambil dari kompetitor luar negeri yang sedang populer**, bukan dikarang dari nol. Formatnya **tidak harus "What If"**: format apa pun yang sedang ramai boleh dipakai, misalnya Boys Vs Girls, Noob Vs Pro, "This Roblox Player…", cerita sedih, "Roblox 10 tahun lalu", atau Kids Vs Parents.
+1. **Cari yang sedang naik.**
+   - Pakai vidIQ: `vidiq_outliers` untuk video dengan breakout score tinggi, `vidiq_trending_videos`, dan `vidiq_channel_videos` (popular) dari kompetitor.
+   - Kompetitor utama: Skylox, serta channel Roblox story/animasi berbahasa Inggris yang mirip.
+   - Utamakan video **baru (bulan ini) dengan views besar dan breakout tinggi**. Video lama yang tetap laris dipakai sebagai cadangan.
+   - Sebutkan biaya kredit vidIQ sebelum mencari.
+2. **Pilih** 5–10 kandidat. Tunjukkan judul, views, umur video, dan alasannya ke pemilik, lalu tunggu pilihan.
+3. **Ambil transkrip** video terpilih (`vidiq_video_transcript`), lalu **terjemahkan ke bahasa Indonesia**.
+4. **Jadikan Rexlox**: tiru **cara**-nya (format, hook, urutan beat, tempo, twist, penutup ajakan komentar), tapi pakai tokoh REXLOX (Rexlox, Ibu, Ayah, Adik, Nenek, NPC). Narasi tetap orang kedua ("kamu") dan mengikuti §4–§6.
+   - Dialog dan gambar ditulis/dibuat ulang sendiri. Jangan menyalin gambar, karakter, atau nama kompetitor.
+5. **Judul** ikut pola judul yang laris, dalam bahasa Indonesia: pendek, kata kunci HURUF BESAR, 2 emoji (sedih/kaget + lucu). Judul yang laris boleh dibuat **sekuel** ("2", "3").
+6. Lanjut ke alur kerja §1 (draft → "kunci" → audio → video).
+
 ## 1. Alur kerja
 1. Tulis **DRAFT** naskah beserta tanggalnya, kirim ke pemilik, lalu **tunggu persetujuan**.
 2. Revisi diberi nomor (DRAFT v2, v3, dan seterusnya). Jelaskan apa yang berubah dan alasannya. Kalau masukan pemilik benar, akui. Kalau ada bagian yang kurang tepat, luruskan dengan sopan dan beri alasan.
