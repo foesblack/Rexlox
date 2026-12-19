@@ -1,0 +1,37 @@
+REXLOX EP017 — Di Kota Ini, Kamu WAJIB Melambai😨🙏
+NASKAH FINAL — dikunci pemilik 19 Desember 2026. Narasi v2: eleven_v4, gaya excited, tempo 1,2× ("boleh ingat pakai v4"; musik+SFX dibuat Claude di kode).
+Suara: Narator GANESH (N), Rexlox REHAN (R), Nenek NINGSIH (E), Pak RT DANY (P).
+Warga, Pak Pos, si kembar, Bu Guru, dan Si Pelambai tidak bersuara; reaksi lewat gerak dan teks komik.
+Label, judul bagian, dan arahan visual tidak dibacakan.
+
+[HOOK]
+VISUAL: kabut pagi, bukit, siluet raksasa mengangkat tangan.
+N001 NARATOR [mysterious, low]: Di kota ini, kalau DIA melambai... kamu WAJIB melambai balik.
+
+[ATURAN KOTA]
+N002 NARATOR [mysterious]: Tiap jam tujuh pagi, satu kota keluar rumah dan menatap bukit.
+N003 NARATOR [eerie]: Di sana berdiri SI PELAMBAI. Tidak punya mulut. Bisanya cuma... melambai.
+N004 NARATOR [tense, whispering]: Yang tidak melambai balik... HILANG. Tinggal sarung tangan putihnya di tanah.
+
+[NENEK]
+N005 NARATOR [mysterious, sad]: Cuma satu orang yang tidak pernah melambai. NENEK kamu. Dia selalu duduk membelakangi bukit.
+
+[SEMAKIN SERAM]
+N006 NARATOR [scared, tense]: Lalu orang mulai hilang. Pak Pos. Si kembar. Bu Guru.
+P001 Pak RT [stern]: Ini gara-gara Nenek! Besok, Nenek WAJIB melambai!
+R001 Rexlox [pleading, soft]: Nek... sekali ini aja, ya?
+
+[JAM TUJUH]
+N007 NARATOR [suspenseful, slow]: Jam tujuh. Untuk pertama kalinya, Nenek berbalik... menghadap bukit.
+E001 Nenek [whispering, amazed]: Cu... dia bukan melambai. Dia MEMANGGIL.
+
+[TWIST]
+N008 NARATOR [surprised, warm]: Kamu ikut Nenek naik ke balik kabut. Di sana... semua yang hilang sedang memanggang ROTI bareng Si Pelambai!
+N009 NARATOR [warm, emotional]: Ternyata waktu kecil, Nenek teman pertamanya. Nenek membelakangi bukit karena dilarang naik... dan tidak tega melihat temannya melambai sendirian.
+N010 NARATOR [gentle]: Si Pelambai cuma kesepian. Yang tidak melambai ia kira sedih, jadi ia ajak ke atas. Kabutnya saja yang terlalu tebal untuk pulang.
+E002 Nenek [warm, teary]: Maaf ya... Nenek lama nggak main ke sini.
+
+[ENDING]
+P002 Pak RT [embarrassed]: Maaf, Nek. Kami salah sangka.
+N011 NARATOR [warm]: Sekarang tiap jam tujuh, satu kota sarapan bareng Si Pelambai. Dan matanya... TERSENYUM.
+N012 NARATOR [playful, warm]: Komentar LAMBAI kalau kamu mau jadi temannya!

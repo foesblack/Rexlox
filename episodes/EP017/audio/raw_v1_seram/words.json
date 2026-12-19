@@ -1,0 +1,1034 @@
+{
+ "N001": {
+  "generation_id": "VUt8SbPgvy1TOa3TjqLf",
+  "prompt": "[mysterious, low] Di kota ini, kalau DIA melambai... kamu WAJIB melambai balik.",
+  "words": [
+   {
+    "t": "Di",
+    "s": 0.08,
+    "e": 0.16
+   },
+   {
+    "t": "kota",
+    "s": 0.2,
+    "e": 0.4
+   },
+   {
+    "t": "ini,",
+    "s": 0.56,
+    "e": 1.12
+   },
+   {
+    "t": "kalau",
+    "s": 1.36,
+    "e": 1.6
+   },
+   {
+    "t": "DIA",
+    "s": 1.68,
+    "e": 1.84
+   },
+   {
+    "t": "melambai...",
+    "s": 1.92,
+    "e": 2.84
+   },
+   {
+    "t": "kamu",
+    "s": 3.12,
+    "e": 3.36
+   },
+   {
+    "t": "WAJIB",
+    "s": 3.44,
+    "e": 4
+   },
+   {
+    "t": "melambai",
+    "s": 4.08,
+    "e": 4.4
+   },
+   {
+    "t": "balik.",
+    "s": 4.48,
+    "e": 5.12
+   }
+  ]
+ },
+ "N002": {
+  "generation_id": "EtoaZYWymuvPpkhUi5ze",
+  "prompt": "[mysterious] Tiap jam tujuh pagi, satu kota keluar rumah dan menatap bukit.",
+  "words": [
+   {
+    "t": "Tiap",
+    "s": 0.08,
+    "e": 0.32
+   },
+   {
+    "t": "jam",
+    "s": 0.4,
+    "e": 0.56
+   },
+   {
+    "t": "tujuh",
+    "s": 0.6,
+    "e": 0.8
+   },
+   {
+    "t": "pagi,",
+    "s": 0.88,
+    "e": 1.68
+   },
+   {
+    "t": "satu",
+    "s": 1.76,
+    "e": 1.92
+   },
+   {
+    "t": "kota",
+    "s": 2,
+    "e": 2.32
+   },
+   {
+    "t": "keluar",
+    "s": 2.4,
+    "e": 2.64
+   },
+   {
+    "t": "rumah",
+    "s": 2.76,
+    "e": 3.28
+   },
+   {
+    "t": "dan",
+    "s": 3.36,
+    "e": 3.44
+   },
+   {
+    "t": "menatap",
+    "s": 3.52,
+    "e": 3.92
+   },
+   {
+    "t": "bukit.",
+    "s": 3.96,
+    "e": 4.64
+   }
+  ]
+ },
+ "N003": {
+  "generation_id": "i9zioH4OtgQ70jnuEJnO",
+  "prompt": "[eerie] Di sana berdiri SI PELAMBAI. Tidak punya mulut. Bisanya cuma... melambai.",
+  "words": [
+   {
+    "t": "Di",
+    "s": 0.16,
+    "e": 0.24
+   },
+   {
+    "t": "sana",
+    "s": 0.32,
+    "e": 0.72
+   },
+   {
+    "t": "berdiri",
+    "s": 1.04,
+    "e": 1.44
+   },
+   {
+    "t": "SI",
+    "s": 1.52,
+    "e": 1.6
+   },
+   {
+    "t": "PELAMBAI.",
+    "s": 1.64,
+    "e": 2.32
+   },
+   {
+    "t": "Tidak",
+    "s": 2.8,
+    "e": 2.96
+   },
+   {
+    "t": "punya",
+    "s": 3.04,
+    "e": 3.2
+   },
+   {
+    "t": "mulut.",
+    "s": 3.28,
+    "e": 3.84
+   },
+   {
+    "t": "Bisanya",
+    "s": 4.32,
+    "e": 4.64
+   },
+   {
+    "t": "cuma...",
+    "s": 4.72,
+    "e": 5.68
+   },
+   {
+    "t": "melambai.",
+    "s": 5.76,
+    "e": 6.64
+   }
+  ]
+ },
+ "N004": {
+  "generation_id": "GKiyRfmuhmIAYUXM7S0i",
+  "prompt": "[tense, whispering] Yang tidak melambai balik... HILANG. Tinggal sarung tangan putihnya di tanah.",
+  "words": [
+   {
+    "t": "Yang",
+    "s": 0.16,
+    "e": 0.4
+   },
+   {
+    "t": "tidak",
+    "s": 0.48,
+    "e": 0.72
+   },
+   {
+    "t": "melambai",
+    "s": 0.8,
+    "e": 1.28
+   },
+   {
+    "t": "balik...",
+    "s": 1.36,
+    "e": 2.16
+   },
+   {
+    "t": "HILANG.",
+    "s": 2.48,
+    "e": 3.24
+   },
+   {
+    "t": "Tinggal",
+    "s": 3.52,
+    "e": 3.84
+   },
+   {
+    "t": "sarung",
+    "s": 3.92,
+    "e": 4.16
+   },
+   {
+    "t": "tangan",
+    "s": 4.213,
+    "e": 4.32
+   },
+   {
+    "t": "putihnya",
+    "s": 4.48,
+    "e": 4.88
+   },
+   {
+    "t": "di",
+    "s": 4.96,
+    "e": 5.04
+   },
+   {
+    "t": "tanah.",
+    "s": 5.16,
+    "e": 5.76
+   }
+  ]
+ },
+ "N005": {
+  "generation_id": "nmkGQuRw80WOdnTsj40p",
+  "prompt": "[mysterious, sad] Cuma satu orang yang tidak pernah melambai. NENEK kamu. Dia selalu duduk membelakangi bukit.",
+  "words": [
+   {
+    "t": "Cuma",
+    "s": 0.08,
+    "e": 0.32
+   },
+   {
+    "t": "satu",
+    "s": 0.36,
+    "e": 0.64
+   },
+   {
+    "t": "orang",
+    "s": 0.72,
+    "e": 1.04
+   },
+   {
+    "t": "yang",
+    "s": 1.12,
+    "e": 1.2
+   },
+   {
+    "t": "tidak",
+    "s": 1.28,
+    "e": 1.44
+   },
+   {
+    "t": "pernah",
+    "s": 1.52,
+    "e": 1.68
+   },
+   {
+    "t": "melambai.",
+    "s": 1.76,
+    "e": 2.72
+   },
+   {
+    "t": "NENEK",
+    "s": 3.04,
+    "e": 3.28
+   },
+   {
+    "t": "kamu.",
+    "s": 3.36,
+    "e": 3.76
+   },
+   {
+    "t": "Dia",
+    "s": 4.32,
+    "e": 4.48
+   },
+   {
+    "t": "selalu",
+    "s": 4.56,
+    "e": 4.8
+   },
+   {
+    "t": "duduk",
+    "s": 4.88,
+    "e": 5.2
+   },
+   {
+    "t": "membelakangi",
+    "s": 5.253,
+    "e": 5.68
+   },
+   {
+    "t": "bukit.",
+    "s": 5.76,
+    "e": 6.4
+   }
+  ]
+ },
+ "N006": {
+  "generation_id": "3T9LBERZH7y08TWuIoSu",
+  "prompt": "[scared, tense] Lalu orang mulai hilang. Pak Pos. Si kembar. Bu Guru.",
+  "words": [
+   {
+    "t": "Lalu",
+    "s": 0.16,
+    "e": 0.48
+   },
+   {
+    "t": "orang",
+    "s": 0.56,
+    "e": 0.8
+   },
+   {
+    "t": "mulai",
+    "s": 0.88,
+    "e": 1.04
+   },
+   {
+    "t": "hilang.",
+    "s": 1.12,
+    "e": 1.88
+   },
+   {
+    "t": "Pak",
+    "s": 2.16,
+    "e": 2.32
+   },
+   {
+    "t": "Pos.",
+    "s": 2.48,
+    "e": 2.72
+   },
+   {
+    "t": "Si",
+    "s": 3.12,
+    "e": 3.2
+   },
+   {
+    "t": "kembar.",
+    "s": 3.24,
+    "e": 3.76
+   },
+   {
+    "t": "Bu",
+    "s": 4.24,
+    "e": 4.32
+   },
+   {
+    "t": "Guru.",
+    "s": 4.4,
+    "e": 5.12
+   }
+  ]
+ },
+ "P001": {
+  "generation_id": "XaB57B69M2h0O3bKXLs8",
+  "prompt": "[stern] Ini gara-gara Nenek! Besok, Nenek WAJIB melambai!",
+  "words": [
+   {
+    "t": "Ini",
+    "s": 0.08,
+    "e": 0.24
+   },
+   {
+    "t": "gara-gara",
+    "s": 0.28,
+    "e": 0.72
+   },
+   {
+    "t": "Nenek!",
+    "s": 0.76,
+    "e": 1.28
+   },
+   {
+    "t": "Besok,",
+    "s": 1.68,
+    "e": 2.32
+   },
+   {
+    "t": "Nenek",
+    "s": 2.4,
+    "e": 2.72
+   },
+   {
+    "t": "WAJIB",
+    "s": 2.8,
+    "e": 3.2
+   },
+   {
+    "t": "melambai!",
+    "s": 3.28,
+    "e": 4
+   }
+  ]
+ },
+ "R001": {
+  "generation_id": "t5NzEJ6TCcpQcjL1Sk6w",
+  "prompt": "[pleading, soft] Nek... sekali ini aja, ya?",
+  "words": [
+   {
+    "t": "Nek...",
+    "s": 0.16,
+    "e": 0.96
+   },
+   {
+    "t": "sekali",
+    "s": 1.2,
+    "e": 1.52
+   },
+   {
+    "t": "ini",
+    "s": 1.6,
+    "e": 1.76
+   },
+   {
+    "t": "aja,",
+    "s": 1.84,
+    "e": 2.52
+   },
+   {
+    "t": "ya?",
+    "s": 2.72,
+    "e": 3.28
+   }
+  ]
+ },
+ "N007": {
+  "generation_id": "PSPonszHAJ9zji7OHhuJ",
+  "prompt": "[suspenseful, slow] Jam tujuh. Untuk pertama kalinya, Nenek berbalik... menghadap bukit.",
+  "words": [
+   {
+    "t": "Jam",
+    "s": 0.16,
+    "e": 0.48
+   },
+   {
+    "t": "tujuh.",
+    "s": 0.72,
+    "e": 1.68
+   },
+   {
+    "t": "Untuk",
+    "s": 2,
+    "e": 2.24
+   },
+   {
+    "t": "pertama",
+    "s": 2.36,
+    "e": 2.64
+   },
+   {
+    "t": "kalinya,",
+    "s": 2.72,
+    "e": 3.48
+   },
+   {
+    "t": "Nenek",
+    "s": 3.76,
+    "e": 4.08
+   },
+   {
+    "t": "berbalik...",
+    "s": 4.16,
+    "e": 5.16
+   },
+   {
+    "t": "menghadap",
+    "s": 5.44,
+    "e": 6.08
+   },
+   {
+    "t": "bukit.",
+    "s": 6.16,
+    "e": 6.88
+   }
+  ]
+ },
+ "E001": {
+  "generation_id": "NtnW1eJItMC3mT9aDf2L",
+  "prompt": "[whispering, amazed] Cu... dia bukan melambai. Dia MEMANGGIL.",
+  "words": [
+   {
+    "t": "Cu...",
+    "s": 0.16,
+    "e": 0.68
+   },
+   {
+    "t": "dia",
+    "s": 0.88,
+    "e": 1.04
+   },
+   {
+    "t": "bukan",
+    "s": 1.12,
+    "e": 1.36
+   },
+   {
+    "t": "melambai.",
+    "s": 1.44,
+    "e": 2.36
+   },
+   {
+    "t": "Dia",
+    "s": 2.64,
+    "e": 2.8
+   },
+   {
+    "t": "MEMANGGIL.",
+    "s": 2.88,
+    "e": 4
+   }
+  ]
+ },
+ "N008": {
+  "generation_id": "nwsezMUVAwP3X8SxgaIw",
+  "prompt": "[surprised, warm] Kamu ikut Nenek naik ke balik kabut. Di sana... semua yang hilang sedang memanggang ROTI bareng Si Pelambai!",
+  "words": [
+   {
+    "t": "Kamu",
+    "s": 0.08,
+    "e": 0.32
+   },
+   {
+    "t": "ikut",
+    "s": 0.44,
+    "e": 0.56
+   },
+   {
+    "t": "Nenek",
+    "s": 0.64,
+    "e": 1.04
+   },
+   {
+    "t": "naik",
+    "s": 1.12,
+    "e": 1.28
+   },
+   {
+    "t": "ke",
+    "s": 1.32,
+    "e": 1.36
+   },
+   {
+    "t": "balik",
+    "s": 1.44,
+    "e": 1.6
+   },
+   {
+    "t": "kabut.",
+    "s": 1.64,
+    "e": 2.28
+   },
+   {
+    "t": "Di",
+    "s": 2.48,
+    "e": 2.56
+   },
+   {
+    "t": "sana...",
+    "s": 2.64,
+    "e": 3.24
+   },
+   {
+    "t": "semua",
+    "s": 3.44,
+    "e": 3.84
+   },
+   {
+    "t": "yang",
+    "s": 3.92,
+    "e": 4.08
+   },
+   {
+    "t": "hilang",
+    "s": 4.2,
+    "e": 4.48
+   },
+   {
+    "t": "sedang",
+    "s": 4.56,
+    "e": 4.72
+   },
+   {
+    "t": "memanggang",
+    "s": 4.8,
+    "e": 5.12
+   },
+   {
+    "t": "ROTI",
+    "s": 5.2,
+    "e": 5.52
+   },
+   {
+    "t": "bareng",
+    "s": 5.6,
+    "e": 5.8
+   },
+   {
+    "t": "Si",
+    "s": 5.84,
+    "e": 5.92
+   },
+   {
+    "t": "Pelambai!",
+    "s": 6.04,
+    "e": 6.88
+   }
+  ]
+ },
+ "N009": {
+  "generation_id": "F5jIgQvtx8BsSldDCcv5",
+  "prompt": "[warm, emotional] Ternyata waktu kecil, Nenek teman pertamanya. Nenek membelakangi bukit karena dilarang naik... dan tidak tega melihat temannya melambai sendirian.",
+  "words": [
+   {
+    "t": "Ternyata",
+    "s": 0.08,
+    "e": 0.56
+   },
+   {
+    "t": "waktu",
+    "s": 0.6,
+    "e": 0.88
+   },
+   {
+    "t": "kecil,",
+    "s": 1,
+    "e": 1.64
+   },
+   {
+    "t": "Nenek",
+    "s": 1.84,
+    "e": 2.08
+   },
+   {
+    "t": "teman",
+    "s": 2.16,
+    "e": 2.48
+   },
+   {
+    "t": "pertamanya.",
+    "s": 2.56,
+    "e": 3.48
+   },
+   {
+    "t": "Nenek",
+    "s": 3.76,
+    "e": 4
+   },
+   {
+    "t": "membelakangi",
+    "s": 4.053,
+    "e": 4.56
+   },
+   {
+    "t": "bukit",
+    "s": 4.6,
+    "e": 4.96
+   },
+   {
+    "t": "karena",
+    "s": 5.04,
+    "e": 5.2
+   },
+   {
+    "t": "dilarang",
+    "s": 5.28,
+    "e": 5.6
+   },
+   {
+    "t": "naik...",
+    "s": 5.72,
+    "e": 6.36
+   },
+   {
+    "t": "dan",
+    "s": 6.4,
+    "e": 6.56
+   },
+   {
+    "t": "tidak",
+    "s": 6.6,
+    "e": 6.8
+   },
+   {
+    "t": "tega",
+    "s": 6.96,
+    "e": 7.12
+   },
+   {
+    "t": "melihat",
+    "s": 7.2,
+    "e": 7.52
+   },
+   {
+    "t": "temannya",
+    "s": 7.6,
+    "e": 7.92
+   },
+   {
+    "t": "melambai",
+    "s": 8,
+    "e": 8.4
+   },
+   {
+    "t": "sendirian.",
+    "s": 8.52,
+    "e": 9.28
+   }
+  ]
+ },
+ "N010": {
+  "generation_id": "YhJgFPhE8WVQ3NlFd0Xg",
+  "prompt": "[gentle] Si Pelambai cuma kesepian. Yang tidak melambai ia kira sedih, jadi ia ajak ke atas. Kabutnya saja yang terlalu tebal untuk pulang.",
+  "words": [
+   {
+    "t": "Si",
+    "s": 0.16,
+    "e": 0.32
+   },
+   {
+    "t": "Pelambai",
+    "s": 0.4,
+    "e": 0.88
+   },
+   {
+    "t": "cuma",
+    "s": 0.92,
+    "e": 1.12
+   },
+   {
+    "t": "kesepian.",
+    "s": 1.2,
+    "e": 2.24
+   },
+   {
+    "t": "Yang",
+    "s": 2.48,
+    "e": 2.56
+   },
+   {
+    "t": "tidak",
+    "s": 2.64,
+    "e": 2.84
+   },
+   {
+    "t": "melambai",
+    "s": 2.88,
+    "e": 3.52
+   },
+   {
+    "t": "ia",
+    "s": 3.68,
+    "e": 3.84
+   },
+   {
+    "t": "kira",
+    "s": 3.88,
+    "e": 4.08
+   },
+   {
+    "t": "sedih,",
+    "s": 4.16,
+    "e": 4.88
+   },
+   {
+    "t": "jadi",
+    "s": 4.96,
+    "e": 5.28
+   },
+   {
+    "t": "ia",
+    "s": 5.44,
+    "e": 5.6
+   },
+   {
+    "t": "ajak",
+    "s": 5.68,
+    "e": 5.84
+   },
+   {
+    "t": "ke",
+    "s": 5.88,
+    "e": 5.92
+   },
+   {
+    "t": "atas.",
+    "s": 6,
+    "e": 6.68
+   },
+   {
+    "t": "Kabutnya",
+    "s": 6.96,
+    "e": 7.36
+   },
+   {
+    "t": "saja",
+    "s": 7.44,
+    "e": 7.76
+   },
+   {
+    "t": "yang",
+    "s": 7.84,
+    "e": 7.92
+   },
+   {
+    "t": "terlalu",
+    "s": 7.96,
+    "e": 8.16
+   },
+   {
+    "t": "tebal",
+    "s": 8.24,
+    "e": 8.56
+   },
+   {
+    "t": "untuk",
+    "s": 8.64,
+    "e": 8.8
+   },
+   {
+    "t": "pulang.",
+    "s": 8.88,
+    "e": 9.52
+   }
+  ]
+ },
+ "E002": {
+  "generation_id": "xDhqc6C55765mdEiNGFV",
+  "prompt": "[warm, teary] Maaf ya... Nenek lama nggak main ke sini.",
+  "words": [
+   {
+    "t": "Maaf",
+    "s": 0.32,
+    "e": 0.72
+   },
+   {
+    "t": "ya...",
+    "s": 0.8,
+    "e": 1.44
+   },
+   {
+    "t": "Nenek",
+    "s": 1.68,
+    "e": 2
+   },
+   {
+    "t": "lama",
+    "s": 2.08,
+    "e": 2.4
+   },
+   {
+    "t": "nggak",
+    "s": 2.48,
+    "e": 2.64
+   },
+   {
+    "t": "main",
+    "s": 2.76,
+    "e": 2.88
+   },
+   {
+    "t": "ke",
+    "s": 2.96,
+    "e": 3.04
+   },
+   {
+    "t": "sini.",
+    "s": 3.08,
+    "e": 3.76
+   }
+  ]
+ },
+ "P002": {
+  "generation_id": "ufkbFebwkEnWtd0XJ00j",
+  "prompt": "[embarrassed] Maaf, Nek. Kami salah sangka.",
+  "words": [
+   {
+    "t": "Maaf,",
+    "s": 0.72,
+    "e": 1.16
+   },
+   {
+    "t": "Nek.",
+    "s": 1.2,
+    "e": 1.68
+   },
+   {
+    "t": "Kami",
+    "s": 1.92,
+    "e": 2.16
+   },
+   {
+    "t": "salah",
+    "s": 2.24,
+    "e": 2.4
+   },
+   {
+    "t": "sangka.",
+    "s": 2.48,
+    "e": 3.36
+   }
+  ]
+ },
+ "N011": {
+  "generation_id": "1uPprjy4B8gbYtlxPvps",
+  "prompt": "[warm] Sekarang tiap jam tujuh, satu kota sarapan bareng Si Pelambai. Dan matanya... TERSENYUM.",
+  "words": [
+   {
+    "t": "Sekarang",
+    "s": 0.08,
+    "e": 0.56
+   },
+   {
+    "t": "tiap",
+    "s": 0.64,
+    "e": 0.8
+   },
+   {
+    "t": "jam",
+    "s": 0.88,
+    "e": 1.04
+   },
+   {
+    "t": "tujuh,",
+    "s": 1.12,
+    "e": 1.76
+   },
+   {
+    "t": "satu",
+    "s": 1.84,
+    "e": 2
+   },
+   {
+    "t": "kota",
+    "s": 2.08,
+    "e": 2.4
+   },
+   {
+    "t": "sarapan",
+    "s": 2.48,
+    "e": 2.8
+   },
+   {
+    "t": "bareng",
+    "s": 2.88,
+    "e": 3.16
+   },
+   {
+    "t": "Si",
+    "s": 3.2,
+    "e": 3.28
+   },
+   {
+    "t": "Pelambai.",
+    "s": 3.36,
+    "e": 4.16
+   },
+   {
+    "t": "Dan",
+    "s": 4.24,
+    "e": 4.32
+   },
+   {
+    "t": "matanya...",
+    "s": 4.4,
+    "e": 5.44
+   },
+   {
+    "t": "TERSENYUM.",
+    "s": 5.56,
+    "e": 6.56
+   }
+  ]
+ },
+ "N012": {
+  "generation_id": "wsLgCPpD0sweOQr6GASC",
+  "prompt": "[playful, warm] Komentar LAMBAI kalau kamu mau jadi temannya!",
+  "words": [
+   {
+    "t": "Komentar",
+    "s": 0.072,
+    "e": 0.4
+   },
+   {
+    "t": "LAMBAI",
+    "s": 0.48,
+    "e": 1.28
+   },
+   {
+    "t": "kalau",
+    "s": 1.44,
+    "e": 1.68
+   },
+   {
+    "t": "kamu",
+    "s": 1.72,
+    "e": 1.92
+   },
+   {
+    "t": "mau",
+    "s": 2,
+    "e": 2.12
+   },
+   {
+    "t": "jadi",
+    "s": 2.16,
+    "e": 2.32
+   },
+   {
+    "t": "temannya!",
+    "s": 2.44,
+    "e": 3.28
+   }
+  ]
+ }
+}
