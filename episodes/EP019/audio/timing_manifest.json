@@ -1,0 +1,174 @@
+{
+ "duration_planned": 57.033,
+ "duration_mp3": 57.077551,
+ "lines": [
+  {
+   "id": "N001",
+   "scene": "S00",
+   "voice": "GANESH",
+   "text": "Seorang maling naik ke bus sekolah kamu... dan yang pertama dia dengar: TEPUK TANGAN pelan dari kursi belakang.",
+   "start": 0.1,
+   "end": 5.381,
+   "trim": [
+    0.0,
+    6.348
+   ],
+   "gain_db": 2.6,
+   "generation_id": "EzUgA3x4DVv05B7SI2ZN"
+  },
+  {
+   "id": "N002",
+   "scene": "S01",
+   "voice": "GANESH",
+   "text": "Dia teriak ke Bu Sopir, \"Jalan terus! Jangan berhenti!\"",
+   "start": 5.711,
+   "end": 8.786,
+   "trim": [
+    0.071,
+    3.788
+   ],
+   "gain_db": 0.5,
+   "generation_id": "Jhrwyk8sfY7Td9Rwa0ve"
+  },
+  {
+   "id": "N003",
+   "scene": "S01",
+   "voice": "GANESH",
+   "text": "Satu anak nyeletuk, \"Topengnya bolong sendiri, Om, atau dibantuin Mama?\" Satu bus TERTAWA.",
+   "start": 8.916,
+   "end": 14.385,
+   "trim": [
+    0.0,
+    6.609
+   ],
+   "gain_db": 4.9,
+   "generation_id": "Ac5nK6eYYYXNnlNLeJ85"
+  },
+  {
+   "id": "N004",
+   "scene": "S01",
+   "voice": "GANESH",
+   "text": "Dia menggertak, tapi tangannya gemetar sampai kelihatan kayak JOGET.",
+   "start": 14.515,
+   "end": 18.05,
+   "trim": [
+    0.0,
+    4.284
+   ],
+   "gain_db": 4.9,
+   "generation_id": "BK87hakvR7QB6avmhfbY"
+  },
+  {
+   "id": "R001",
+   "scene": "S01",
+   "voice": "REHAN",
+   "text": "Dia nggak tahu ya... ini bus apa?",
+   "start": 18.18,
+   "end": 20.515,
+   "trim": [
+    0.08,
+    2.926
+   ],
+   "gain_db": 5.2,
+   "generation_id": "GMmC8QFwakRSN4X4YN9u"
+  },
+  {
+   "id": "N005",
+   "scene": "S02",
+   "voice": "GANESH",
+   "text": "Yang maling nggak tahu: hari ini bus kamu KARYAWISATA... ke KANTOR POLISI. Dan semua penumpangnya anak PRAMUKA.",
+   "start": 20.845,
+   "end": 26.579,
+   "trim": [
+    0.0,
+    6.922
+   ],
+   "gain_db": 1.6,
+   "generation_id": "TFk2Y0jN4mmiL4tjppd7"
+  },
+  {
+   "id": "N006",
+   "scene": "S02",
+   "voice": "GANESH",
+   "text": "Waktu dia mau merebut setir, empat anak langsung beraksi. Simpul pangkal! Simpul mati! Dalam sepuluh detik, dia terikat di kursi pakai tali pramuka.",
+   "start": 26.709,
+   "end": 33.71,
+   "trim": [
+    0.0,
+    8.438
+   ],
+   "gain_db": 2.8,
+   "generation_id": "6fbMimpVvoKNOtPDRYwb"
+  },
+  {
+   "id": "N007",
+   "scene": "S02",
+   "voice": "GANESH",
+   "text": "Bu Sopir santai ambil radio. \"Pak Polisi, kami sudah sampai. Bawa satu tamu tambahan.\"",
+   "start": 33.84,
+   "end": 38.933,
+   "trim": [
+    0.049,
+    6.191
+   ],
+   "gain_db": 4.0,
+   "generation_id": "FOH9coGQ2IM39WqYFRNC"
+  },
+  {
+   "id": "N008",
+   "scene": "S03",
+   "voice": "GANESH",
+   "text": "Di kantor polisi, balon sudah dipasang buat karyawisata... dan si maling MENANGIS.",
+   "start": 39.263,
+   "end": 43.73,
+   "trim": [
+    0.0,
+    5.407
+   ],
+   "gain_db": 3.4,
+   "generation_id": "ZCe1A0YQJ4iNHNMUclVq"
+  },
+  {
+   "id": "N009",
+   "scene": "S03",
+   "voice": "GANESH",
+   "text": "Ternyata dia belum makan dari kemarin. Kamu dan teman-teman membagi bekal. Pak Polisi bilang, \"Mulai besok kamu kerja bantu bersih-bersih di sini.\"",
+   "start": 43.86,
+   "end": 51.217,
+   "trim": [
+    0.066,
+    8.908
+   ],
+   "gain_db": 4.6,
+   "generation_id": "qTudhYWCL9I8wP7n70AH"
+  },
+  {
+   "id": "R002",
+   "scene": "S03",
+   "voice": "REHAN",
+   "text": "Karyawisata terbaik sepanjang masa!",
+   "start": 51.347,
+   "end": 53.708,
+   "trim": [
+    0.049,
+    2.926
+   ],
+   "gain_db": -1.1,
+   "generation_id": "bYfbjnnEYyMYmrRg1A3U"
+  },
+  {
+   "id": "N010",
+   "scene": "S03",
+   "voice": "GANESH",
+   "text": "Komentar PRAMUKA kalau kamu juga jago simpul!",
+   "start": 53.838,
+   "end": 56.783,
+   "trim": [
+    0.065,
+    3.631
+   ],
+   "gain_db": 3.6,
+   "generation_id": "gfMueoWQP8WGB8Jrjnt4"
+  }
+ ]
+}

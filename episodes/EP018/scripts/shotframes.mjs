@@ -1,0 +1,16 @@
+import { build } from 'esbuild';
+import path from 'node:path';
+import fs from 'node:fs';
+import { pathToFileURL } from 'node:url';
+const EP = process.cwd();
+const ctx = new Proxy({}, { get: (_o, k) => (k === 'measureText' ? () => ({ width: 10 }) : k === 'canvas' ? {} : () => ctx), set: () => true });
+globalThis.document = { createElement: () => ({ width: 1, height: 1, getContext: () => ctx, style: {} }) };
+globalThis.window = globalThis;
+const outfile = path.join(EP, 'out/.sf.mjs');
+await build({ entryPoints: [path.join(EP, 'src/episode/world.ts')], bundle: true, platform: 'node', format: 'esm', outfile, logLevel: 'error', external: ['three', 'three/*'], loader: { '.json': 'json' } });
+const M = await import(pathToFileURL(outfile).href);
+const THREE = await import('three');
+const s = M.buildDirector(new THREE.Scene()).shots.map((x) => x.at);
+const fr = s.map((a, i) => Math.round(((a + (s[i + 1] ?? M.DURATION)) / 2) * 30));
+fs.writeFileSync(path.join(EP, 'out/shotframes.txt'), fr.join(' '));
+console.log(fr.length);

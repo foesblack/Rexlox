@@ -1,0 +1,31 @@
+REXLOX EP022 — Aku Hampir DIHUKUM Karena Menyelamatkan Nenek😭🙏
+NASKAH FINAL — dikunci pemilik 19 Desember 2026 ("sudah buatkan mp3 nya"). Narasi: eleven_v4, gaya excited, tempo 1,2×. Tanpa musik latar (SFX dibuat Claude di kode).
+Suara: Narator GANESH (N), Rexlox REHAN (R), Ibu ZORIN (I), Ayah MIZANI (A), Pak RT DANY (P), Nenek NINGSIH (E).
+Tokoh lain tidak bersuara; reaksi lewat gerak dan teks komik.
+Label dan judul bagian tidak dibacakan.
+
+[HOOK]
+N001 NARATOR [dramatic]: Kamu masuk ke kamar rumah sakit Nenek... dan melihat sepupu kamu mencabut kabel MESIN NAPAS Nenek, cuma buat ngecas HP.
+
+[KEJADIAN]
+R001 Rexlox [panicked]: Eh! Itu buat Nenek napas!
+N002 NARATOR [tense]: Sepupu kamu memutar mata. "Santai. Nenek lagi tidur. Nggak bakal sadar."
+N003 NARATOR [tense, fast]: Kamu lari ke tombol panggil suster... tapi sepupu kamu menghalangi. Kamu teriak sekeras-kerasnya.
+R002 Rexlox [shouting]: TOLONG! Suster!
+
+[DISALAHKAN]
+N004 NARATOR [dramatic]: Pintu terbuka. Ibu dan suster masuk. Kabelnya tercabut... dan yang berdiri paling dekat mesin itu: KAMU.
+N005 NARATOR [sad, tense]: Sepupu kamu langsung menunjuk. "Dia yang main-main sama mesinnya!"
+I001 Ibu [stern, disappointed]: Rexlox! Kamu ngapain?!
+R003 Rexlox [pleading]: Bukan aku, Bu! Aku mau nolong Nenek!
+
+[TWIST]
+N006 NARATOR [surprised]: Lalu Nenek membuka mata... dan melepas selang napasnya sendiri.
+E001 Nenek [calm, firm]: Nenek nggak tidur. Nenek lihat semuanya.
+E002 Nenek [warm]: Mesin itu sudah dua hari nggak Nenek pakai. Yang tadi cabut kabel itu bukan cucu Nenek yang ini.
+
+[ENDING]
+N007 NARATOR [gentle]: Sepupu kamu menangis. "Maaf, Nek... aku takut dimarahi."
+E003 Nenek [warm, wise]: Takut itu wajar. Tapi menyalahkan orang lain... itu yang bikin Nenek sedih.
+N008 NARATOR [warm]: Sepupu kamu minta maaf ke kamu juga. Sore itu, kalian bertiga makan bubur rumah sakit bareng... dan HP-nya dicas di luar.
+N009 NARATOR [playful, warm]: Komentar NENEK kalau kamu juga bakal nolong nenekmu!

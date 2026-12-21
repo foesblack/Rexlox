@@ -1,0 +1,45 @@
+import { AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
+import { Captions3D } from './Captions3D';
+import { CommentsPanel } from './CommentsPanel';
+import { Hud } from './Hud';
+import { Stage3D } from './Stage3D';
+import { FLASHES, PANEL_AT } from './episode/world';
+
+/**
+ * EP020: three.js world + captions + narasi.mp3 (untouched)
+ * + bed.wav (music, ambience and SFX made in code, always quieter than the narration).
+ * No flashes, no HUD.
+ * Ending: comments panel (SCENE_STYLE.md §0.9); faces stay below it (visual-check).
+ * Comment names and texts are our own (CommentsPanel rule).
+ */
+const COMMENTS = [
+	{ user: 'kakakSabar_21', text: 'Ujungnya tidur di lemari berdua 😭', likes: '8,2 rb', pinned: true, avatar: { head: '#F8D038', body: '#2865E8' } },
+	{ user: 'meongOren', text: 'Kucingnya menang banyak 🐱', likes: '5,1 rb', avatar: { head: '#F8D038', body: '#F29A3A' } },
+	{ user: 'adikKecilku', text: 'Garis selotip cuma hiasan 😂', likes: '3,4 rb', avatar: { head: '#FFDBAC', body: '#F46BBE' } },
+	{ user: 'kardusAyah', text: 'Tembok kardus jadi terowongan', likes: '1,9 rb', avatar: { head: '#E0AC69', body: '#C89A62' } },
+];
+
+const Flash = () => {
+	const frame = useCurrentFrame();
+	const { fps } = useVideoConfig();
+	const k = Math.max(0, ...FLASHES.map((x) => 1 - Math.abs(frame / fps - x) / 0.22));
+	if (k <= 0) return null;
+	return <AbsoluteFill style={{ backgroundColor: '#fff', opacity: k * k * (3 - 2 * k) }} />;
+};
+
+export const Episode = () => {
+	const { fps } = useVideoConfig();
+	return (
+		<AbsoluteFill style={{ backgroundColor: '#000' }}>
+			<Stage3D />
+			<Flash />
+			<Hud />
+			<Captions3D />
+			<Sequence from={Math.round(PANEL_AT * fps)}>
+				<CommentsPanel comments={COMMENTS} count="14,7 rb" />
+			</Sequence>
+			<Audio src={staticFile('narasi.mp3')} />
+			<Audio src={staticFile('bed.wav')} volume={1} />
+		</AbsoluteFill>
+	);
+};

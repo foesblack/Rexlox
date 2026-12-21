@@ -1,0 +1,188 @@
+{
+ "duration_planned": 77.375,
+ "duration_mp3": 77.426939,
+ "lines": [
+  {
+   "id": "N001",
+   "scene": "S00",
+   "voice": "GANESH",
+   "text": "Di dunia ini, satu botol AIR lebih mahal daripada sebuah rumah.",
+   "start": 0.1,
+   "end": 4.302,
+   "trim": [
+    0.0,
+    5.068
+   ],
+   "gain_db": 3.6,
+   "generation_id": "TSzJOV3daOM08uhZLCbg"
+  },
+  {
+   "id": "N002",
+   "scene": "S01",
+   "voice": "GANESH",
+   "text": "Laut sudah kering. Sungai hilang. Hujan begitu jarang sampai Adik kamu belum pernah melihatnya.",
+   "start": 4.632,
+   "end": 10.343,
+   "trim": [
+    0.11,
+    7.001
+   ],
+   "gain_db": 7.5,
+   "generation_id": "TYYCPQbVfTvoHM3JteZZ"
+  },
+  {
+   "id": "N003",
+   "scene": "S01",
+   "voice": "GANESH",
+   "text": "Tiap pagi, tiap keluarga cuma dapat satu jeriken kecil. Ibu menyimpan setiap tetes, bahkan air bekas mencuci sayur.",
+   "start": 10.473,
+   "end": 17.472,
+   "trim": [
+    0.092,
+    8.516
+   ],
+   "gain_db": 8.7,
+   "generation_id": "T02CEfm02bh8ykVrn3Jy"
+  },
+  {
+   "id": "N004",
+   "scene": "S01",
+   "voice": "GANESH",
+   "text": "Lalu pengumuman: air mancur kota akan DITUTUP. Kata Juragan Air, airnya hampir habis.",
+   "start": 17.602,
+   "end": 23.133,
+   "trim": [
+    0.089,
+    6.766
+   ],
+   "gain_db": 4.1,
+   "generation_id": "n6mOTLrn0aM0zxG2Uuyh"
+  },
+  {
+   "id": "N005",
+   "scene": "S02",
+   "voice": "GANESH",
+   "text": "Di stasiun kereta tua, kamu menemukan pipa karatan yang menetes. Kamu ikuti pipanya ke dalam terowongan...",
+   "start": 23.463,
+   "end": 28.304,
+   "trim": [
+    0.034,
+    5.878
+   ],
+   "gain_db": 5.5,
+   "generation_id": "2UMISv9nE0OR1HZl43Kp"
+  },
+  {
+   "id": "N006",
+   "scene": "S02",
+   "voice": "GANESH",
+   "text": "Dan di ujungnya... DANAU bawah tanah, penuh sampai ke langit-langit! Cukup untuk satu kota bertahun-tahun.",
+   "start": 28.434,
+   "end": 34.702,
+   "trim": [
+    0.0,
+    7.549
+   ],
+   "gain_db": 3.4,
+   "generation_id": "Tm6lSAVzwhxX9WVHK385"
+  },
+  {
+   "id": "N007",
+   "scene": "S02",
+   "voice": "GANESH",
+   "text": "Ada ruang kendali. Kerannya sengaja DITUTUP. Dan ada buku catatan: Juragan Air sudah tahu dari dulu, dan menjual airnya diam-diam ke orang kaya.",
+   "start": 34.832,
+   "end": 42.907,
+   "trim": [
+    0.0,
+    9.718
+   ],
+   "gain_db": 6.0,
+   "generation_id": "QePoiIwitbhvldx844wz"
+  },
+  {
+   "id": "N008",
+   "scene": "S03",
+   "voice": "GANESH",
+   "text": "Penjaga datang dan membawa kamu ke kantor Juragan Air. Dia menawarkan air GRATIS seumur hidup... asal kamu diam.",
+   "start": 43.237,
+   "end": 49.739,
+   "trim": [
+    0.046,
+    7.889
+   ],
+   "gain_db": 4.2,
+   "generation_id": "jerE76UzwcLyAyIOmm18"
+  },
+  {
+   "id": "R001",
+   "scene": "S03",
+   "voice": "REHAN",
+   "text": "Kalau danau itu memang punya Juragan... kenapa takut ketahuan?",
+   "start": 49.869,
+   "end": 53.673,
+   "trim": [
+    0.08,
+    4.676
+   ],
+   "gain_db": 2.3,
+   "generation_id": "3lD6zbiwqt4FhxTh6ZoP"
+  },
+  {
+   "id": "N009",
+   "scene": "S03",
+   "voice": "GANESH",
+   "text": "Juragan Air tidak bisa menjawab. Dan saat itu, temanmu sudah mengirim foto buku catatan ke LAYAR balai warga!",
+   "start": 53.803,
+   "end": 59.337,
+   "trim": [
+    0.0,
+    6.687
+   ],
+   "gain_db": 2.4,
+   "generation_id": "rncXOIT7CyTwdhw6ztPp"
+  },
+  {
+   "id": "N010",
+   "scene": "S04",
+   "voice": "GANESH",
+   "text": "Satu kota datang. Juragan Air menunduk malu... lalu ikut memutar keran. Air mancur menyala lagi untuk pertama kalinya setelah bertahun-tahun.",
+   "start": 59.667,
+   "end": 68.116,
+   "trim": [
+    0.041,
+    10.188
+   ],
+   "gain_db": 8.0,
+   "generation_id": "j6djE1O5YfZnd0Y2fAHL"
+  },
+  {
+   "id": "N011",
+   "scene": "S04",
+   "voice": "GANESH",
+   "text": "Adik kamu berdiri di bawah air mancur, tertawa basah kuyup. Hari itu, satu kota main air bareng.",
+   "start": 68.246,
+   "end": 74.526,
+   "trim": [
+    0.081,
+    7.628
+   ],
+   "gain_db": 3.5,
+   "generation_id": "qNc1J82OuFRBj8CTXqNl"
+  },
+  {
+   "id": "N012",
+   "scene": "S04",
+   "voice": "GANESH",
+   "text": "Komentar AIR kalau kamu nggak akan diam!",
+   "start": 74.656,
+   "end": 77.125,
+   "trim": [
+    0.0,
+    3.004
+   ],
+   "gain_db": 1.6,
+   "generation_id": "oVo5Iv2RBhZIyCBagAAN"
+  }
+ ]
+}

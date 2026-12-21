@@ -1,0 +1,938 @@
+{
+ "E001": {
+  "generation_id": "vSV860iXmMMNlw3GCxCr",
+  "prompt": "[calm, firm] Nenek nggak tidur. Nenek lihat semuanya.",
+  "words": [
+   {
+    "t": "Nenek",
+    "s": 0.16,
+    "e": 0.48
+   },
+   {
+    "t": "nggak",
+    "s": 0.56,
+    "e": 0.72
+   },
+   {
+    "t": "tidur.",
+    "s": 0.8,
+    "e": 1.56
+   },
+   {
+    "t": "Nenek",
+    "s": 1.76,
+    "e": 2.08
+   },
+   {
+    "t": "lihat",
+    "s": 2.16,
+    "e": 2.56
+   },
+   {
+    "t": "semuanya.",
+    "s": 2.64,
+    "e": 3.52
+   }
+  ]
+ },
+ "E002": {
+  "generation_id": "zdQGVvZy4pYlbDAzNQBy",
+  "prompt": "[warm] Mesin itu sudah dua hari nggak Nenek pakai. Yang tadi cabut kabel itu bukan cucu Nenek yang ini.",
+  "words": [
+   {
+    "t": "Mesin",
+    "s": 0.08,
+    "e": 0.32
+   },
+   {
+    "t": "itu",
+    "s": 0.4,
+    "e": 0.72
+   },
+   {
+    "t": "sudah",
+    "s": 0.8,
+    "e": 1.04
+   },
+   {
+    "t": "dua",
+    "s": 1.08,
+    "e": 1.2
+   },
+   {
+    "t": "hari",
+    "s": 1.36,
+    "e": 1.6
+   },
+   {
+    "t": "nggak",
+    "s": 1.68,
+    "e": 1.84
+   },
+   {
+    "t": "Nenek",
+    "s": 1.88,
+    "e": 2.08
+   },
+   {
+    "t": "pakai.",
+    "s": 2.16,
+    "e": 2.84
+   },
+   {
+    "t": "Yang",
+    "s": 3.04,
+    "e": 3.2
+   },
+   {
+    "t": "tadi",
+    "s": 3.24,
+    "e": 3.44
+   },
+   {
+    "t": "cabut",
+    "s": 3.52,
+    "e": 3.68
+   },
+   {
+    "t": "kabel",
+    "s": 3.76,
+    "e": 4
+   },
+   {
+    "t": "itu",
+    "s": 4.24,
+    "e": 4.48
+   },
+   {
+    "t": "bukan",
+    "s": 4.56,
+    "e": 4.8
+   },
+   {
+    "t": "cucu",
+    "s": 4.853,
+    "e": 5.04
+   },
+   {
+    "t": "Nenek",
+    "s": 5.08,
+    "e": 5.28
+   },
+   {
+    "t": "yang",
+    "s": 5.36,
+    "e": 5.44
+   },
+   {
+    "t": "ini.",
+    "s": 5.52,
+    "e": 6.32
+   }
+  ]
+ },
+ "E003": {
+  "generation_id": "vtyeL7vX661E3AX5U4EP",
+  "prompt": "[warm, wise] Takut itu wajar. Tapi menyalahkan orang lain... itu yang bikin Nenek sedih.",
+  "words": [
+   {
+    "t": "Takut",
+    "s": 0.08,
+    "e": 0.4
+   },
+   {
+    "t": "itu",
+    "s": 0.48,
+    "e": 0.72
+   },
+   {
+    "t": "wajar.",
+    "s": 0.8,
+    "e": 1.76
+   },
+   {
+    "t": "Tapi",
+    "s": 2,
+    "e": 2.32
+   },
+   {
+    "t": "menyalahkan",
+    "s": 2.4,
+    "e": 2.88
+   },
+   {
+    "t": "orang",
+    "s": 3,
+    "e": 3.12
+   },
+   {
+    "t": "lain...",
+    "s": 3.2,
+    "e": 3.96
+   },
+   {
+    "t": "itu",
+    "s": 4.24,
+    "e": 4.56
+   },
+   {
+    "t": "yang",
+    "s": 4.64,
+    "e": 4.72
+   },
+   {
+    "t": "bikin",
+    "s": 4.8,
+    "e": 5.04
+   },
+   {
+    "t": "Nenek",
+    "s": 5.093,
+    "e": 5.28
+   },
+   {
+    "t": "sedih.",
+    "s": 5.36,
+    "e": 6.08
+   }
+  ]
+ },
+ "I001": {
+  "generation_id": "xoHzOYNplxDcoTiHaOfU",
+  "prompt": "[stern, disappointed] Rexlox! Kamu ngapain?!",
+  "words": [
+   {
+    "t": "Rexlox!",
+    "s": 0.081,
+    "e": 0.961
+   },
+   {
+    "t": "Kamu",
+    "s": 1.121,
+    "e": 1.281
+   },
+   {
+    "t": "ngapain?!",
+    "s": 1.361,
+    "e": 2.481
+   }
+  ]
+ },
+ "N001": {
+  "generation_id": "9PCAkIsBlaJzz1djkwPk",
+  "prompt": "[dramatic] Kamu masuk ke kamar rumah sakit Nenek... dan melihat sepupu kamu mencabut kabel MESIN NAPAS Nenek, cuma buat ngecas HP.",
+  "words": [
+   {
+    "t": "Kamu",
+    "s": 0.08,
+    "e": 0.32
+   },
+   {
+    "t": "masuk",
+    "s": 0.4,
+    "e": 0.72
+   },
+   {
+    "t": "ke",
+    "s": 0.76,
+    "e": 0.8
+   },
+   {
+    "t": "kamar",
+    "s": 0.88,
+    "e": 1.04
+   },
+   {
+    "t": "rumah",
+    "s": 1.12,
+    "e": 1.28
+   },
+   {
+    "t": "sakit",
+    "s": 1.32,
+    "e": 1.6
+   },
+   {
+    "t": "Nenek...",
+    "s": 1.64,
+    "e": 2.48
+   },
+   {
+    "t": "dan",
+    "s": 2.56,
+    "e": 2.64
+   },
+   {
+    "t": "melihat",
+    "s": 2.72,
+    "e": 3.04
+   },
+   {
+    "t": "sepupu",
+    "s": 3.08,
+    "e": 3.36
+   },
+   {
+    "t": "kamu",
+    "s": 3.44,
+    "e": 3.68
+   },
+   {
+    "t": "mencabut",
+    "s": 3.72,
+    "e": 4.32
+   },
+   {
+    "t": "kabel",
+    "s": 4.36,
+    "e": 4.56
+   },
+   {
+    "t": "MESIN",
+    "s": 4.64,
+    "e": 4.8
+   },
+   {
+    "t": "NAPAS",
+    "s": 4.88,
+    "e": 5.12
+   },
+   {
+    "t": "Nenek,",
+    "s": 5.2,
+    "e": 5.84
+   },
+   {
+    "t": "cuma",
+    "s": 5.92,
+    "e": 6.08
+   },
+   {
+    "t": "buat",
+    "s": 6.16,
+    "e": 6.32
+   },
+   {
+    "t": "ngecas",
+    "s": 6.4,
+    "e": 6.72
+   },
+   {
+    "t": "HP.",
+    "s": 6.84,
+    "e": 7.68
+   }
+  ]
+ },
+ "N002": {
+  "generation_id": "V2476IPG9wVu0cNsoyAb",
+  "prompt": "[tense] Sepupu kamu memutar mata. \"Santai. Nenek lagi tidur. Nggak bakal sadar.\"",
+  "words": [
+   {
+    "t": "Sepupu",
+    "s": 0.16,
+    "e": 0.48
+   },
+   {
+    "t": "kamu",
+    "s": 0.56,
+    "e": 0.8
+   },
+   {
+    "t": "memutar",
+    "s": 0.88,
+    "e": 1.2
+   },
+   {
+    "t": "mata.",
+    "s": 1.24,
+    "e": 1.68
+   },
+   {
+    "t": "\"Santai.",
+    "s": 2.24,
+    "e": 3.12
+   },
+   {
+    "t": "Nenek",
+    "s": 3.28,
+    "e": 3.48
+   },
+   {
+    "t": "lagi",
+    "s": 3.52,
+    "e": 3.68
+   },
+   {
+    "t": "tidur.",
+    "s": 3.8,
+    "e": 4.28
+   },
+   {
+    "t": "Nggak",
+    "s": 4.4,
+    "e": 4.52
+   },
+   {
+    "t": "bakal",
+    "s": 4.56,
+    "e": 4.72
+   },
+   {
+    "t": "sadar.\"",
+    "s": 4.8,
+    "e": 5.6
+   }
+  ]
+ },
+ "N003": {
+  "generation_id": "sV42Vn3lSZTZTtnetYDg",
+  "prompt": "[tense, fast] Kamu lari ke tombol panggil suster... tapi sepupu kamu menghalangi. Kamu teriak sekeras-kerasnya.",
+  "words": [
+   {
+    "t": "Kamu",
+    "s": 0,
+    "e": 0.24
+   },
+   {
+    "t": "lari",
+    "s": 0.32,
+    "e": 0.64
+   },
+   {
+    "t": "ke",
+    "s": 0.68,
+    "e": 0.72
+   },
+   {
+    "t": "tombol",
+    "s": 0.8,
+    "e": 1.04
+   },
+   {
+    "t": "panggil",
+    "s": 1.08,
+    "e": 1.28
+   },
+   {
+    "t": "suster...",
+    "s": 1.36,
+    "e": 2.24
+   },
+   {
+    "t": "tapi",
+    "s": 2.373,
+    "e": 2.64
+   },
+   {
+    "t": "sepupu",
+    "s": 2.72,
+    "e": 3.08
+   },
+   {
+    "t": "kamu",
+    "s": 3.12,
+    "e": 3.36
+   },
+   {
+    "t": "menghalangi.",
+    "s": 3.4,
+    "e": 4.08
+   },
+   {
+    "t": "Kamu",
+    "s": 4.48,
+    "e": 4.64
+   },
+   {
+    "t": "teriak",
+    "s": 4.8,
+    "e": 5.2
+   },
+   {
+    "t": "sekeras-kerasnya.",
+    "s": 5.28,
+    "e": 6.32
+   }
+  ]
+ },
+ "N004": {
+  "generation_id": "ucKKk2IYqpYtQnzyxd1x",
+  "prompt": "[dramatic] Pintu terbuka. Ibu dan suster masuk. Kabelnya tercabut... dan yang berdiri paling dekat mesin itu: KAMU.",
+  "words": [
+   {
+    "t": "Pintu",
+    "s": 0.08,
+    "e": 0.4
+   },
+   {
+    "t": "terbuka.",
+    "s": 0.48,
+    "e": 1.28
+   },
+   {
+    "t": "Ibu",
+    "s": 1.52,
+    "e": 1.76
+   },
+   {
+    "t": "dan",
+    "s": 1.84,
+    "e": 1.92
+   },
+   {
+    "t": "suster",
+    "s": 2,
+    "e": 2.32
+   },
+   {
+    "t": "masuk.",
+    "s": 2.44,
+    "e": 3.04
+   },
+   {
+    "t": "Kabelnya",
+    "s": 3.28,
+    "e": 3.6
+   },
+   {
+    "t": "tercabut...",
+    "s": 3.72,
+    "e": 4.8
+   },
+   {
+    "t": "dan",
+    "s": 4.88,
+    "e": 4.96
+   },
+   {
+    "t": "yang",
+    "s": 5.04,
+    "e": 5.12
+   },
+   {
+    "t": "berdiri",
+    "s": 5.24,
+    "e": 5.6
+   },
+   {
+    "t": "paling",
+    "s": 5.68,
+    "e": 5.84
+   },
+   {
+    "t": "dekat",
+    "s": 5.88,
+    "e": 6.08
+   },
+   {
+    "t": "mesin",
+    "s": 6.16,
+    "e": 6.32
+   },
+   {
+    "t": "itu:",
+    "s": 6.4,
+    "e": 7
+   },
+   {
+    "t": "KAMU.",
+    "s": 7.28,
+    "e": 7.84
+   }
+  ]
+ },
+ "N005": {
+  "generation_id": "c5t9VlPKoRQCwa4OzrvQ",
+  "prompt": "[sad, tense] Sepupu kamu langsung menunjuk. \"Dia yang main-main sama mesinnya!\"",
+  "words": [
+   {
+    "t": "Sepupu",
+    "s": 0.22,
+    "e": 0.44
+   },
+   {
+    "t": "kamu",
+    "s": 0.48,
+    "e": 0.72
+   },
+   {
+    "t": "langsung",
+    "s": 0.84,
+    "e": 1.04
+   },
+   {
+    "t": "menunjuk.",
+    "s": 1.12,
+    "e": 1.68
+   },
+   {
+    "t": "\"Dia",
+    "s": 2.16,
+    "e": 2.48
+   },
+   {
+    "t": "yang",
+    "s": 2.56,
+    "e": 2.64
+   },
+   {
+    "t": "main-main",
+    "s": 2.72,
+    "e": 3.04
+   },
+   {
+    "t": "sama",
+    "s": 3.093,
+    "e": 3.2
+   },
+   {
+    "t": "mesinnya!\"",
+    "s": 3.32,
+    "e": 4.24
+   }
+  ]
+ },
+ "N006": {
+  "generation_id": "mUThyrEcJOUNoez7D1M6",
+  "prompt": "[surprised] Lalu Nenek membuka mata... dan melepas selang napasnya sendiri.",
+  "words": [
+   {
+    "t": "Lalu",
+    "s": 0.16,
+    "e": 0.4
+   },
+   {
+    "t": "Nenek",
+    "s": 0.48,
+    "e": 0.72
+   },
+   {
+    "t": "membuka",
+    "s": 0.773,
+    "e": 1.04
+   },
+   {
+    "t": "mata...",
+    "s": 1.12,
+    "e": 1.84
+   },
+   {
+    "t": "dan",
+    "s": 2.16,
+    "e": 2.24
+   },
+   {
+    "t": "melepas",
+    "s": 2.28,
+    "e": 2.72
+   },
+   {
+    "t": "selang",
+    "s": 2.8,
+    "e": 2.96
+   },
+   {
+    "t": "napasnya",
+    "s": 3.04,
+    "e": 3.36
+   },
+   {
+    "t": "sendiri.",
+    "s": 3.48,
+    "e": 4.24
+   }
+  ]
+ },
+ "N007": {
+  "generation_id": "V7Gk0IpdmBvYaJbCyUCd",
+  "prompt": "[gentle] Sepupu kamu menangis. \"Maaf, Nek... aku takut dimarahi.\"",
+  "words": [
+   {
+    "t": "Sepupu",
+    "s": 0.16,
+    "e": 0.56
+   },
+   {
+    "t": "kamu",
+    "s": 0.6,
+    "e": 0.8
+   },
+   {
+    "t": "menangis.",
+    "s": 0.88,
+    "e": 1.88
+   },
+   {
+    "t": "\"Maaf,",
+    "s": 2.16,
+    "e": 2.68
+   },
+   {
+    "t": "Nek...",
+    "s": 2.72,
+    "e": 3.52
+   },
+   {
+    "t": "aku",
+    "s": 3.6,
+    "e": 3.68
+   },
+   {
+    "t": "takut",
+    "s": 3.76,
+    "e": 4.08
+   },
+   {
+    "t": "dimarahi.\"",
+    "s": 4.16,
+    "e": 5.2
+   }
+  ]
+ },
+ "N008": {
+  "generation_id": "xF2DfkYF2BCXKJK1p7On",
+  "prompt": "[warm] Sepupu kamu minta maaf ke kamu juga. Sore itu, kalian bertiga makan bubur rumah sakit bareng... dan HP-nya dicas di luar.",
+  "words": [
+   {
+    "t": "Sepupu",
+    "s": 0.08,
+    "e": 0.4
+   },
+   {
+    "t": "kamu",
+    "s": 0.48,
+    "e": 0.8
+   },
+   {
+    "t": "minta",
+    "s": 0.84,
+    "e": 1.04
+   },
+   {
+    "t": "maaf",
+    "s": 1.12,
+    "e": 1.36
+   },
+   {
+    "t": "ke",
+    "s": 1.44,
+    "e": 1.52
+   },
+   {
+    "t": "kamu",
+    "s": 1.56,
+    "e": 1.76
+   },
+   {
+    "t": "juga.",
+    "s": 1.84,
+    "e": 2.4
+   },
+   {
+    "t": "Sore",
+    "s": 2.64,
+    "e": 2.88
+   },
+   {
+    "t": "itu,",
+    "s": 3.08,
+    "e": 3.4
+   },
+   {
+    "t": "kalian",
+    "s": 3.52,
+    "e": 3.76
+   },
+   {
+    "t": "bertiga",
+    "s": 3.88,
+    "e": 4.16
+   },
+   {
+    "t": "makan",
+    "s": 4.2,
+    "e": 4.4
+   },
+   {
+    "t": "bubur",
+    "s": 4.48,
+    "e": 4.64
+   },
+   {
+    "t": "rumah",
+    "s": 4.72,
+    "e": 4.84
+   },
+   {
+    "t": "sakit",
+    "s": 4.88,
+    "e": 5.12
+   },
+   {
+    "t": "bareng...",
+    "s": 5.28,
+    "e": 5.92
+   },
+   {
+    "t": "dan",
+    "s": 6.12,
+    "e": 6.32
+   },
+   {
+    "t": "HP-nya",
+    "s": 6.4,
+    "e": 6.96
+   },
+   {
+    "t": "dicas",
+    "s": 7.12,
+    "e": 7.44
+   },
+   {
+    "t": "di",
+    "s": 7.48,
+    "e": 7.52
+   },
+   {
+    "t": "luar.",
+    "s": 7.6,
+    "e": 8.16
+   }
+  ]
+ },
+ "N009": {
+  "generation_id": "Lx12XfWA9Me4N75AP4PC",
+  "prompt": "[playful, warm] Komentar NENEK kalau kamu juga bakal nolong nenekmu!",
+  "words": [
+   {
+    "t": "Komentar",
+    "s": 0.08,
+    "e": 0.48
+   },
+   {
+    "t": "NENEK",
+    "s": 0.56,
+    "e": 1.2
+   },
+   {
+    "t": "kalau",
+    "s": 1.28,
+    "e": 1.52
+   },
+   {
+    "t": "kamu",
+    "s": 1.56,
+    "e": 1.76
+   },
+   {
+    "t": "juga",
+    "s": 1.84,
+    "e": 2.08
+   },
+   {
+    "t": "bakal",
+    "s": 2.16,
+    "e": 2.32
+   },
+   {
+    "t": "nolong",
+    "s": 2.4,
+    "e": 2.64
+   },
+   {
+    "t": "nenekmu!",
+    "s": 2.76,
+    "e": 3.76
+   }
+  ]
+ },
+ "R001": {
+  "generation_id": "5zY5JQO3Nrz0dHSjAWGD",
+  "prompt": "[panicked] Eh! Itu buat Nenek napas!",
+  "words": [
+   {
+    "t": "Eh!",
+    "s": 0.08,
+    "e": 0.48
+   },
+   {
+    "t": "Itu",
+    "s": 0.64,
+    "e": 0.88
+   },
+   {
+    "t": "buat",
+    "s": 0.96,
+    "e": 1.12
+   },
+   {
+    "t": "Nenek",
+    "s": 1.16,
+    "e": 1.36
+   },
+   {
+    "t": "napas!",
+    "s": 1.44,
+    "e": 2.4
+   }
+  ]
+ },
+ "R002": {
+  "generation_id": "s0jXDH2DCGBewYwqmZ52",
+  "prompt": "[shouting] TOLONG! Suster!",
+  "words": [
+   {
+    "t": "TOLONG!",
+    "s": 0.08,
+    "e": 1.16
+   },
+   {
+    "t": "Suster!",
+    "s": 1.36,
+    "e": 2.48
+   }
+  ]
+ },
+ "R003": {
+  "generation_id": "uLTz6f7GJozJAMigMx1k",
+  "prompt": "[pleading] Bukan aku, Bu! Aku mau nolong Nenek!",
+  "words": [
+   {
+    "t": "Bukan",
+    "s": 0.08,
+    "e": 0.4
+   },
+   {
+    "t": "aku,",
+    "s": 0.48,
+    "e": 0.92
+   },
+   {
+    "t": "Bu!",
+    "s": 0.96,
+    "e": 1.56
+   },
+   {
+    "t": "Aku",
+    "s": 1.76,
+    "e": 1.92
+   },
+   {
+    "t": "mau",
+    "s": 2,
+    "e": 2.16
+   },
+   {
+    "t": "nolong",
+    "s": 2.2,
+    "e": 2.48
+   },
+   {
+    "t": "Nenek!",
+    "s": 2.52,
+    "e": 3.36
+   }
+  ]
+ }
+}

@@ -1,0 +1,882 @@
+{
+ "A001": {
+  "generation_id": "0av4lHx4uPbZuvJvnIlc",
+  "prompt": "[proud] Masalah... selesai!",
+  "words": [
+   {
+    "t": "Masalah...",
+    "s": 0.16,
+    "e": 1.08
+   },
+   {
+    "t": "selesai!",
+    "s": 1.28,
+    "e": 2
+   }
+  ]
+ },
+ "I001": {
+  "generation_id": "2hawgnHCqSAGD2ubJwhZ",
+  "prompt": "[warm] Nah, adil kan? Jangan lewat garis ya!",
+  "words": [
+   {
+    "t": "Nah,",
+    "s": 0.24,
+    "e": 0.76
+   },
+   {
+    "t": "adil",
+    "s": 0.88,
+    "e": 1.28
+   },
+   {
+    "t": "kan?",
+    "s": 1.44,
+    "e": 1.84
+   },
+   {
+    "t": "Jangan",
+    "s": 2.08,
+    "e": 2.24
+   },
+   {
+    "t": "lewat",
+    "s": 2.32,
+    "e": 2.56
+   },
+   {
+    "t": "garis",
+    "s": 2.64,
+    "e": 2.88
+   },
+   {
+    "t": "ya!",
+    "s": 3.04,
+    "e": 3.36
+   }
+  ]
+ },
+ "N001": {
+  "generation_id": "8wzDNTSsEqPs8nWBMZMo",
+  "prompt": "[excited] Nenek datang menginap dan tidur di kamar Adik kamu. Jadi Adik... pindah ke KAMAR KAMU.",
+  "words": [
+   {
+    "t": "Nenek",
+    "s": 0.08,
+    "e": 0.32
+   },
+   {
+    "t": "datang",
+    "s": 0.4,
+    "e": 0.64
+   },
+   {
+    "t": "menginap",
+    "s": 0.72,
+    "e": 1.2
+   },
+   {
+    "t": "dan",
+    "s": 1.32,
+    "e": 1.44
+   },
+   {
+    "t": "tidur",
+    "s": 1.52,
+    "e": 1.92
+   },
+   {
+    "t": "di",
+    "s": 1.96,
+    "e": 2
+   },
+   {
+    "t": "kamar",
+    "s": 2.08,
+    "e": 2.24
+   },
+   {
+    "t": "Adik",
+    "s": 2.28,
+    "e": 2.48
+   },
+   {
+    "t": "kamu.",
+    "s": 2.52,
+    "e": 3.16
+   },
+   {
+    "t": "Jadi",
+    "s": 3.2,
+    "e": 3.44
+   },
+   {
+    "t": "Adik...",
+    "s": 3.52,
+    "e": 4.107
+   },
+   {
+    "t": "pindah",
+    "s": 4.133,
+    "e": 4.48
+   },
+   {
+    "t": "ke",
+    "s": 4.56,
+    "e": 4.64
+   },
+   {
+    "t": "KAMAR",
+    "s": 4.693,
+    "e": 4.88
+   },
+   {
+    "t": "KAMU.",
+    "s": 4.96,
+    "e": 5.6
+   }
+  ]
+ },
+ "N002": {
+  "generation_id": "TJPOUhtichuAxGsfGeOI",
+  "prompt": "[playful] Ibu memasang selotip di tengah lantai. Sisi kamu, sisi Adik.",
+  "words": [
+   {
+    "t": "Ibu",
+    "s": 0.08,
+    "e": 0.4
+   },
+   {
+    "t": "memasang",
+    "s": 0.48,
+    "e": 0.8
+   },
+   {
+    "t": "selotip",
+    "s": 0.92,
+    "e": 1.44
+   },
+   {
+    "t": "di",
+    "s": 1.48,
+    "e": 1.52
+   },
+   {
+    "t": "tengah",
+    "s": 1.56,
+    "e": 1.76
+   },
+   {
+    "t": "lantai.",
+    "s": 1.84,
+    "e": 2.52
+   },
+   {
+    "t": "Sisi",
+    "s": 2.72,
+    "e": 2.96
+   },
+   {
+    "t": "kamu,",
+    "s": 3,
+    "e": 3.48
+   },
+   {
+    "t": "sisi",
+    "s": 3.6,
+    "e": 3.84
+   },
+   {
+    "t": "Adik.",
+    "s": 3.92,
+    "e": 4.48
+   }
+  ]
+ },
+ "N003": {
+  "generation_id": "VYKsup05Cp6mYX1J6zsW",
+  "prompt": "[playful, fast] Lima detik kemudian, kasur Adik sudah nempel ke kasur kamu.",
+  "words": [
+   {
+    "t": "Lima",
+    "s": 0,
+    "e": 0.16
+   },
+   {
+    "t": "detik",
+    "s": 0.24,
+    "e": 0.48
+   },
+   {
+    "t": "kemudian,",
+    "s": 0.533,
+    "e": 1.28
+   },
+   {
+    "t": "kasur",
+    "s": 1.36,
+    "e": 1.6
+   },
+   {
+    "t": "Adik",
+    "s": 1.68,
+    "e": 1.92
+   },
+   {
+    "t": "sudah",
+    "s": 2,
+    "e": 2.24
+   },
+   {
+    "t": "nempel",
+    "s": 2.32,
+    "e": 2.8
+   },
+   {
+    "t": "ke",
+    "s": 2.84,
+    "e": 2.88
+   },
+   {
+    "t": "kasur",
+    "s": 2.96,
+    "e": 3.12
+   },
+   {
+    "t": "kamu.",
+    "s": 3.2,
+    "e": 3.84
+   }
+  ]
+ },
+ "N004": {
+  "generation_id": "bcshAwDv36negau9s3Ep",
+  "prompt": "[excited] Tiap pagi kamu bangun dengan kaki Adik di sisi kamu. Lalu kakinya. Lalu SELURUH Adik.",
+  "words": [
+   {
+    "t": "Tiap",
+    "s": 0.069,
+    "e": 0.24
+   },
+   {
+    "t": "pagi",
+    "s": 0.4,
+    "e": 0.64
+   },
+   {
+    "t": "kamu",
+    "s": 0.72,
+    "e": 0.96
+   },
+   {
+    "t": "bangun",
+    "s": 1.04,
+    "e": 1.36
+   },
+   {
+    "t": "dengan",
+    "s": 1.44,
+    "e": 1.68
+   },
+   {
+    "t": "kaki",
+    "s": 1.787,
+    "e": 2
+   },
+   {
+    "t": "Adik",
+    "s": 2.16,
+    "e": 2.4
+   },
+   {
+    "t": "di",
+    "s": 2.48,
+    "e": 2.52
+   },
+   {
+    "t": "sisi",
+    "s": 2.56,
+    "e": 2.72
+   },
+   {
+    "t": "kamu.",
+    "s": 2.8,
+    "e": 3.467
+   },
+   {
+    "t": "Lalu",
+    "s": 3.493,
+    "e": 3.68
+   },
+   {
+    "t": "kakinya.",
+    "s": 3.72,
+    "e": 4.56
+   },
+   {
+    "t": "Lalu",
+    "s": 4.64,
+    "e": 4.96
+   },
+   {
+    "t": "SELURUH",
+    "s": 5.04,
+    "e": 5.68
+   },
+   {
+    "t": "Adik.",
+    "s": 5.76,
+    "e": 6.4
+   }
+  ]
+ },
+ "N005": {
+  "generation_id": "svqi8vXMz97yaEIJ8qJk",
+  "prompt": "[dramatic, playful] Tiap malam Adik NGOROK. Kasur kamu bergetar sampai jalan sendiri... dan kamu bangun di LORONG.",
+  "words": [
+   {
+    "t": "Tiap",
+    "s": 0.145,
+    "e": 0.32
+   },
+   {
+    "t": "malam",
+    "s": 0.44,
+    "e": 0.72
+   },
+   {
+    "t": "Adik",
+    "s": 0.8,
+    "e": 1.04
+   },
+   {
+    "t": "NGOROK.",
+    "s": 1.12,
+    "e": 1.92
+   },
+   {
+    "t": "Kasur",
+    "s": 2.16,
+    "e": 2.48
+   },
+   {
+    "t": "kamu",
+    "s": 2.56,
+    "e": 2.72
+   },
+   {
+    "t": "bergetar",
+    "s": 2.84,
+    "e": 3.44
+   },
+   {
+    "t": "sampai",
+    "s": 3.52,
+    "e": 3.68
+   },
+   {
+    "t": "jalan",
+    "s": 3.76,
+    "e": 3.92
+   },
+   {
+    "t": "sendiri...",
+    "s": 4,
+    "e": 4.8
+   },
+   {
+    "t": "dan",
+    "s": 4.88,
+    "e": 4.96
+   },
+   {
+    "t": "kamu",
+    "s": 5.12,
+    "e": 5.44
+   },
+   {
+    "t": "bangun",
+    "s": 5.76,
+    "e": 6.08
+   },
+   {
+    "t": "di",
+    "s": 6.16,
+    "e": 6.24
+   },
+   {
+    "t": "LORONG.",
+    "s": 6.28,
+    "e": 6.88
+   }
+  ]
+ },
+ "N006": {
+  "generation_id": "SmU0Or6thURmDibdb2RQ",
+  "prompt": "[excited] Ayah membangun tembok dari kardus, satu per satu.",
+  "words": [
+   {
+    "t": "Ayah",
+    "s": 0.206,
+    "e": 0.32
+   },
+   {
+    "t": "membangun",
+    "s": 0.36,
+    "e": 0.72
+   },
+   {
+    "t": "tembok",
+    "s": 0.8,
+    "e": 1.12
+   },
+   {
+    "t": "dari",
+    "s": 1.2,
+    "e": 1.36
+   },
+   {
+    "t": "kardus,",
+    "s": 1.44,
+    "e": 2.16
+   },
+   {
+    "t": "satu",
+    "s": 2.24,
+    "e": 2.48
+   },
+   {
+    "t": "per",
+    "s": 2.56,
+    "e": 2.64
+   },
+   {
+    "t": "satu.",
+    "s": 2.68,
+    "e": 3.36
+   }
+  ]
+ },
+ "N007": {
+  "generation_id": "bOLZilYnOJG9G4pS2Kqh",
+  "prompt": "[playful] Besok paginya, tembok kardusnya jadi TEROWONGAN. Adik tidur di kasur kamu, memeluk selimut kamu.",
+  "words": [
+   {
+    "t": "Besok",
+    "s": 0.08,
+    "e": 0.32
+   },
+   {
+    "t": "paginya,",
+    "s": 0.4,
+    "e": 1.16
+   },
+   {
+    "t": "tembok",
+    "s": 1.28,
+    "e": 1.52
+   },
+   {
+    "t": "kardusnya",
+    "s": 1.6,
+    "e": 2.08
+   },
+   {
+    "t": "jadi",
+    "s": 2.16,
+    "e": 2.32
+   },
+   {
+    "t": "TEROWONGAN.",
+    "s": 2.4,
+    "e": 3.24
+   },
+   {
+    "t": "Adik",
+    "s": 3.44,
+    "e": 3.68
+   },
+   {
+    "t": "tidur",
+    "s": 3.76,
+    "e": 3.92
+   },
+   {
+    "t": "di",
+    "s": 3.96,
+    "e": 4
+   },
+   {
+    "t": "kasur",
+    "s": 4.08,
+    "e": 4.32
+   },
+   {
+    "t": "kamu,",
+    "s": 4.36,
+    "e": 4.8
+   },
+   {
+    "t": "memeluk",
+    "s": 4.96,
+    "e": 5.44
+   },
+   {
+    "t": "selimut",
+    "s": 5.52,
+    "e": 5.84
+   },
+   {
+    "t": "kamu.",
+    "s": 5.92,
+    "e": 6.48
+   }
+  ]
+ },
+ "N008": {
+  "generation_id": "BuY5um1d7arNTRfsRnFp",
+  "prompt": "[playful] Kamu menyerah dan pindah ke satu-satunya tempat sepi: LEMARI.",
+  "words": [
+   {
+    "t": "Kamu",
+    "s": 0.069,
+    "e": 0.24
+   },
+   {
+    "t": "menyerah",
+    "s": 0.32,
+    "e": 0.8
+   },
+   {
+    "t": "dan",
+    "s": 0.88,
+    "e": 1.04
+   },
+   {
+    "t": "pindah",
+    "s": 1.2,
+    "e": 1.6
+   },
+   {
+    "t": "ke",
+    "s": 1.68,
+    "e": 1.76
+   },
+   {
+    "t": "satu-satunya",
+    "s": 1.84,
+    "e": 2.48
+   },
+   {
+    "t": "tempat",
+    "s": 2.56,
+    "e": 2.72
+   },
+   {
+    "t": "sepi:",
+    "s": 2.8,
+    "e": 3.32
+   },
+   {
+    "t": "LEMARI.",
+    "s": 3.52,
+    "e": 4.48
+   }
+  ]
+ },
+ "N009": {
+  "generation_id": "bBlBMDpoTu1zLlT0geYa",
+  "prompt": "[warm, gentle] Tengah malam, pintu lemari terbuka. Adik masuk sambil memeluk bantal. \"Kak... aku takut tidur sendiri.\"",
+  "words": [
+   {
+    "t": "Tengah",
+    "s": 0.072,
+    "e": 0.32
+   },
+   {
+    "t": "malam,",
+    "s": 0.4,
+    "e": 1.12
+   },
+   {
+    "t": "pintu",
+    "s": 1.36,
+    "e": 1.56
+   },
+   {
+    "t": "lemari",
+    "s": 1.6,
+    "e": 1.92
+   },
+   {
+    "t": "terbuka.",
+    "s": 2.04,
+    "e": 2.8
+   },
+   {
+    "t": "Adik",
+    "s": 3.04,
+    "e": 3.28
+   },
+   {
+    "t": "masuk",
+    "s": 3.36,
+    "e": 3.76
+   },
+   {
+    "t": "sambil",
+    "s": 3.84,
+    "e": 4.08
+   },
+   {
+    "t": "memeluk",
+    "s": 4.16,
+    "e": 4.4
+   },
+   {
+    "t": "bantal.",
+    "s": 4.48,
+    "e": 5.24
+   },
+   {
+    "t": "\"Kak...",
+    "s": 5.52,
+    "e": 6.4
+   },
+   {
+    "t": "aku",
+    "s": 6.52,
+    "e": 6.64
+   },
+   {
+    "t": "takut",
+    "s": 6.72,
+    "e": 7.04
+   },
+   {
+    "t": "tidur",
+    "s": 7.12,
+    "e": 7.36
+   },
+   {
+    "t": "sendiri.\"",
+    "s": 7.48,
+    "e": 8.24
+   }
+  ]
+ },
+ "N010": {
+  "generation_id": "qrw17AsgzkhxQEdzcEqT",
+  "prompt": "[playful] Sekarang kalian berdua tidur di lemari... dan kucing tidur di kasur kamu. Ngoroknya paling keras.",
+  "words": [
+   {
+    "t": "Sekarang",
+    "s": 0.16,
+    "e": 0.88
+   },
+   {
+    "t": "kalian",
+    "s": 0.96,
+    "e": 1.28
+   },
+   {
+    "t": "berdua",
+    "s": 1.4,
+    "e": 1.84
+   },
+   {
+    "t": "tidur",
+    "s": 1.92,
+    "e": 2.16
+   },
+   {
+    "t": "di",
+    "s": 2.2,
+    "e": 2.24
+   },
+   {
+    "t": "lemari...",
+    "s": 2.36,
+    "e": 3.04
+   },
+   {
+    "t": "dan",
+    "s": 3.2,
+    "e": 3.36
+   },
+   {
+    "t": "kucing",
+    "s": 3.52,
+    "e": 4
+   },
+   {
+    "t": "tidur",
+    "s": 4.08,
+    "e": 4.32
+   },
+   {
+    "t": "di",
+    "s": 4.36,
+    "e": 4.4
+   },
+   {
+    "t": "kasur",
+    "s": 4.48,
+    "e": 4.72
+   },
+   {
+    "t": "kamu.",
+    "s": 4.76,
+    "e": 5.2
+   },
+   {
+    "t": "Ngoroknya",
+    "s": 5.44,
+    "e": 6
+   },
+   {
+    "t": "paling",
+    "s": 6.16,
+    "e": 6.64
+   },
+   {
+    "t": "keras.",
+    "s": 6.72,
+    "e": 7.36
+   }
+  ]
+ },
+ "N011": {
+  "generation_id": "CEoyQt0hpChU9LLOBvzh",
+  "prompt": "[playful] Komentar NGOROK kalau di rumahmu ada yang ngoroknya kayak gempa!",
+  "words": [
+   {
+    "t": "Komentar",
+    "s": 0.08,
+    "e": 0.48
+   },
+   {
+    "t": "NGOROK",
+    "s": 0.64,
+    "e": 1.28
+   },
+   {
+    "t": "kalau",
+    "s": 1.36,
+    "e": 1.52
+   },
+   {
+    "t": "di",
+    "s": 1.56,
+    "e": 1.6
+   },
+   {
+    "t": "rumahmu",
+    "s": 1.68,
+    "e": 2.16
+   },
+   {
+    "t": "ada",
+    "s": 2.24,
+    "e": 2.32
+   },
+   {
+    "t": "yang",
+    "s": 2.4,
+    "e": 2.48
+   },
+   {
+    "t": "ngoroknya",
+    "s": 2.52,
+    "e": 2.88
+   },
+   {
+    "t": "kayak",
+    "s": 2.92,
+    "e": 3.2
+   },
+   {
+    "t": "gempa!",
+    "s": 3.24,
+    "e": 4.16
+   }
+  ]
+ },
+ "R001": {
+  "generation_id": "QJ2ShJaGJUhrQjA9V6nG",
+  "prompt": "[frustrated] Dik! Ini kamar Kakak, bukan tempat ngemil!",
+  "words": [
+   {
+    "t": "Dik!",
+    "s": 0.08,
+    "e": 0.64
+   },
+   {
+    "t": "Ini",
+    "s": 0.8,
+    "e": 0.96
+   },
+   {
+    "t": "kamar",
+    "s": 1,
+    "e": 1.28
+   },
+   {
+    "t": "Kakak,",
+    "s": 1.36,
+    "e": 2.04
+   },
+   {
+    "t": "bukan",
+    "s": 2.16,
+    "e": 2.32
+   },
+   {
+    "t": "tempat",
+    "s": 2.4,
+    "e": 2.56
+   },
+   {
+    "t": "ngemil!",
+    "s": 2.64,
+    "e": 3.6
+   }
+  ]
+ },
+ "R002": {
+  "generation_id": "3oPStfbcz9tbvIJysvsv",
+  "prompt": "[warm, laughing] Ya udah... sini. Tapi jangan ngorok.",
+  "words": [
+   {
+    "t": "Ya",
+    "s": 0.96,
+    "e": 1.12
+   },
+   {
+    "t": "udah...",
+    "s": 1.2,
+    "e": 2.24
+   },
+   {
+    "t": "sini.",
+    "s": 2.4,
+    "e": 2.8
+   },
+   {
+    "t": "Tapi",
+    "s": 3.2,
+    "e": 3.68
+   },
+   {
+    "t": "jangan",
+    "s": 3.84,
+    "e": 4.08
+   },
+   {
+    "t": "ngorok.",
+    "s": 4.16,
+    "e": 5.2
+   }
+  ]
+ }
+}

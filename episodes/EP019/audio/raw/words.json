@@ -1,0 +1,849 @@
+{
+ "N001": {
+  "generation_id": "EzUgA3x4DVv05B7SI2ZN",
+  "prompt": "[excited, dramatic] Seorang maling naik ke bus sekolah kamu... dan yang pertama dia dengar: TEPUK TANGAN pelan dari kursi belakang.",
+  "words": [
+   {
+    "t": "Seorang",
+    "s": 0.08,
+    "e": 0.48
+   },
+   {
+    "t": "maling",
+    "s": 0.52,
+    "e": 0.88
+   },
+   {
+    "t": "naik",
+    "s": 0.96,
+    "e": 1.2
+   },
+   {
+    "t": "ke",
+    "s": 1.24,
+    "e": 1.28
+   },
+   {
+    "t": "bus",
+    "s": 1.36,
+    "e": 1.44
+   },
+   {
+    "t": "sekolah",
+    "s": 1.48,
+    "e": 1.76
+   },
+   {
+    "t": "kamu...",
+    "s": 1.84,
+    "e": 2.44
+   },
+   {
+    "t": "dan",
+    "s": 2.64,
+    "e": 2.72
+   },
+   {
+    "t": "yang",
+    "s": 2.8,
+    "e": 2.88
+   },
+   {
+    "t": "pertama",
+    "s": 3.04,
+    "e": 3.36
+   },
+   {
+    "t": "dia",
+    "s": 3.44,
+    "e": 3.52
+   },
+   {
+    "t": "dengar:",
+    "s": 3.6,
+    "e": 4.16
+   },
+   {
+    "t": "TEPUK",
+    "s": 4.4,
+    "e": 4.583
+   },
+   {
+    "t": "TANGAN",
+    "s": 4.594,
+    "e": 4.629
+   },
+   {
+    "t": "pelan",
+    "s": 4.64,
+    "e": 5.12
+   },
+   {
+    "t": "dari",
+    "s": 5.2,
+    "e": 5.36
+   },
+   {
+    "t": "kursi",
+    "s": 5.44,
+    "e": 5.64
+   },
+   {
+    "t": "belakang.",
+    "s": 5.68,
+    "e": 6.4
+   }
+  ]
+ },
+ "N002": {
+  "generation_id": "Jhrwyk8sfY7Td9Rwa0ve",
+  "prompt": "[tense] Dia teriak ke Bu Sopir, \"Jalan terus! Jangan berhenti!\"",
+  "words": [
+   {
+    "t": "Dia",
+    "s": 0.08,
+    "e": 0.24
+   },
+   {
+    "t": "teriak",
+    "s": 0.32,
+    "e": 0.64
+   },
+   {
+    "t": "ke",
+    "s": 0.72,
+    "e": 0.8
+   },
+   {
+    "t": "Bu",
+    "s": 0.84,
+    "e": 0.88
+   },
+   {
+    "t": "Sopir,",
+    "s": 0.92,
+    "e": 1.6
+   },
+   {
+    "t": "\"Jalan",
+    "s": 1.68,
+    "e": 1.92
+   },
+   {
+    "t": "terus!",
+    "s": 2,
+    "e": 2.48
+   },
+   {
+    "t": "Jangan",
+    "s": 2.64,
+    "e": 2.8
+   },
+   {
+    "t": "berhenti!\"",
+    "s": 2.88,
+    "e": 3.76
+   }
+  ]
+ },
+ "N003": {
+  "generation_id": "Ac5nK6eYYYXNnlNLeJ85",
+  "prompt": "[playful] Satu anak nyeletuk, \"Topengnya bolong sendiri, Om, atau dibantuin Mama?\" Satu bus TERTAWA.",
+  "words": [
+   {
+    "t": "Satu",
+    "s": 0.08,
+    "e": 0.32
+   },
+   {
+    "t": "anak",
+    "s": 0.4,
+    "e": 0.56
+   },
+   {
+    "t": "nyeletuk,",
+    "s": 0.6,
+    "e": 1.36
+   },
+   {
+    "t": "\"Topengnya",
+    "s": 1.4,
+    "e": 1.84
+   },
+   {
+    "t": "bolong",
+    "s": 1.92,
+    "e": 2.08
+   },
+   {
+    "t": "sendiri,",
+    "s": 2.2,
+    "e": 2.6
+   },
+   {
+    "t": "Om,",
+    "s": 2.64,
+    "e": 3.04
+   },
+   {
+    "t": "atau",
+    "s": 3.2,
+    "e": 3.52
+   },
+   {
+    "t": "dibantuin",
+    "s": 3.56,
+    "e": 4
+   },
+   {
+    "t": "Mama?\"",
+    "s": 4.107,
+    "e": 4.72
+   },
+   {
+    "t": "Satu",
+    "s": 4.88,
+    "e": 5.12
+   },
+   {
+    "t": "bus",
+    "s": 5.28,
+    "e": 5.52
+   },
+   {
+    "t": "TERTAWA.",
+    "s": 5.56,
+    "e": 6.56
+   }
+  ]
+ },
+ "N004": {
+  "generation_id": "BK87hakvR7QB6avmhfbY",
+  "prompt": "[playful, fast] Dia menggertak, tapi tangannya gemetar sampai kelihatan kayak JOGET.",
+  "words": [
+   {
+    "t": "Dia",
+    "s": 0.08,
+    "e": 0.16
+   },
+   {
+    "t": "menggertak,",
+    "s": 0.24,
+    "e": 1.2
+   },
+   {
+    "t": "tapi",
+    "s": 1.28,
+    "e": 1.44
+   },
+   {
+    "t": "tangannya",
+    "s": 1.48,
+    "e": 1.76
+   },
+   {
+    "t": "gemetar",
+    "s": 1.84,
+    "e": 2.48
+   },
+   {
+    "t": "sampai",
+    "s": 2.56,
+    "e": 2.76
+   },
+   {
+    "t": "kelihatan",
+    "s": 2.8,
+    "e": 3.12
+   },
+   {
+    "t": "kayak",
+    "s": 3.147,
+    "e": 3.28
+   },
+   {
+    "t": "JOGET.",
+    "s": 3.36,
+    "e": 4.24
+   }
+  ]
+ },
+ "N005": {
+  "generation_id": "TFk2Y0jN4mmiL4tjppd7",
+  "prompt": "[dramatic, excited] Yang maling nggak tahu: hari ini bus kamu KARYAWISATA... ke KANTOR POLISI. Dan semua penumpangnya anak PRAMUKA.",
+  "words": [
+   {
+    "t": "Yang",
+    "s": 0.222,
+    "e": 0.24
+   },
+   {
+    "t": "maling",
+    "s": 0.28,
+    "e": 0.56
+   },
+   {
+    "t": "nggak",
+    "s": 0.6,
+    "e": 0.8
+   },
+   {
+    "t": "tahu:",
+    "s": 0.84,
+    "e": 1.48
+   },
+   {
+    "t": "hari",
+    "s": 1.52,
+    "e": 1.68
+   },
+   {
+    "t": "ini",
+    "s": 1.76,
+    "e": 2
+   },
+   {
+    "t": "bus",
+    "s": 2.08,
+    "e": 2.16
+   },
+   {
+    "t": "kamu",
+    "s": 2.24,
+    "e": 2.48
+   },
+   {
+    "t": "KARYAWISATA...",
+    "s": 2.533,
+    "e": 3.44
+   },
+   {
+    "t": "ke",
+    "s": 3.52,
+    "e": 3.6
+   },
+   {
+    "t": "KANTOR",
+    "s": 3.64,
+    "e": 3.92
+   },
+   {
+    "t": "POLISI.",
+    "s": 4,
+    "e": 4.693
+   },
+   {
+    "t": "Dan",
+    "s": 4.747,
+    "e": 4.8
+   },
+   {
+    "t": "semua",
+    "s": 4.88,
+    "e": 5.2
+   },
+   {
+    "t": "penumpangnya",
+    "s": 5.28,
+    "e": 5.92
+   },
+   {
+    "t": "anak",
+    "s": 6,
+    "e": 6.24
+   },
+   {
+    "t": "PRAMUKA.",
+    "s": 6.28,
+    "e": 6.96
+   }
+  ]
+ },
+ "N006": {
+  "generation_id": "6fbMimpVvoKNOtPDRYwb",
+  "prompt": "[excited, fast] Waktu dia mau merebut setir, empat anak langsung beraksi. Simpul pangkal! Simpul mati! Dalam sepuluh detik, dia terikat di kursi pakai tali pramuka.",
+  "words": [
+   {
+    "t": "Waktu",
+    "s": 0.08,
+    "e": 0.32
+   },
+   {
+    "t": "dia",
+    "s": 0.4,
+    "e": 0.48
+   },
+   {
+    "t": "mau",
+    "s": 0.52,
+    "e": 0.6
+   },
+   {
+    "t": "merebut",
+    "s": 0.64,
+    "e": 0.88
+   },
+   {
+    "t": "setir,",
+    "s": 1,
+    "e": 1.36
+   },
+   {
+    "t": "empat",
+    "s": 1.52,
+    "e": 1.76
+   },
+   {
+    "t": "anak",
+    "s": 1.92,
+    "e": 2.16
+   },
+   {
+    "t": "langsung",
+    "s": 2.28,
+    "e": 2.56
+   },
+   {
+    "t": "beraksi.",
+    "s": 2.6,
+    "e": 3.08
+   },
+   {
+    "t": "Simpul",
+    "s": 3.2,
+    "e": 3.44
+   },
+   {
+    "t": "pangkal!",
+    "s": 3.48,
+    "e": 4.027
+   },
+   {
+    "t": "Simpul",
+    "s": 4.053,
+    "e": 4.32
+   },
+   {
+    "t": "mati!",
+    "s": 4.44,
+    "e": 4.92
+   },
+   {
+    "t": "Dalam",
+    "s": 4.96,
+    "e": 5.2
+   },
+   {
+    "t": "sepuluh",
+    "s": 5.28,
+    "e": 5.48
+   },
+   {
+    "t": "detik,",
+    "s": 5.52,
+    "e": 5.96
+   },
+   {
+    "t": "dia",
+    "s": 6,
+    "e": 6.16
+   },
+   {
+    "t": "terikat",
+    "s": 6.28,
+    "e": 6.64
+   },
+   {
+    "t": "di",
+    "s": 6.68,
+    "e": 6.72
+   },
+   {
+    "t": "kursi",
+    "s": 6.8,
+    "e": 7.12
+   },
+   {
+    "t": "pakai",
+    "s": 7.16,
+    "e": 7.44
+   },
+   {
+    "t": "tali",
+    "s": 7.52,
+    "e": 7.68
+   },
+   {
+    "t": "pramuka.",
+    "s": 7.72,
+    "e": 8.4
+   }
+  ]
+ },
+ "N007": {
+  "generation_id": "FOH9coGQ2IM39WqYFRNC",
+  "prompt": "[playful] Bu Sopir santai ambil radio. \"Pak Polisi, kami sudah sampai. Bawa satu tamu tambahan.\"",
+  "words": [
+   {
+    "t": "Bu",
+    "s": 0.08,
+    "e": 0.16
+   },
+   {
+    "t": "Sopir",
+    "s": 0.2,
+    "e": 0.56
+   },
+   {
+    "t": "santai",
+    "s": 0.64,
+    "e": 1.28
+   },
+   {
+    "t": "ambil",
+    "s": 1.4,
+    "e": 1.52
+   },
+   {
+    "t": "radio.",
+    "s": 1.6,
+    "e": 2.28
+   },
+   {
+    "t": "\"Pak",
+    "s": 2.48,
+    "e": 2.56
+   },
+   {
+    "t": "Polisi,",
+    "s": 2.64,
+    "e": 3.2
+   },
+   {
+    "t": "kami",
+    "s": 3.28,
+    "e": 3.44
+   },
+   {
+    "t": "sudah",
+    "s": 3.48,
+    "e": 3.68
+   },
+   {
+    "t": "sampai.",
+    "s": 3.8,
+    "e": 4.16
+   },
+   {
+    "t": "Bawa",
+    "s": 4.4,
+    "e": 4.72
+   },
+   {
+    "t": "satu",
+    "s": 4.8,
+    "e": 4.96
+   },
+   {
+    "t": "tamu",
+    "s": 5.04,
+    "e": 5.2
+   },
+   {
+    "t": "tambahan.\"",
+    "s": 5.28,
+    "e": 6.16
+   }
+  ]
+ },
+ "N008": {
+  "generation_id": "ZCe1A0YQJ4iNHNMUclVq",
+  "prompt": "[surprised] Di kantor polisi, balon sudah dipasang buat karyawisata... dan si maling MENANGIS.",
+  "words": [
+   {
+    "t": "Di",
+    "s": 0.08,
+    "e": 0.16
+   },
+   {
+    "t": "kantor",
+    "s": 0.2,
+    "e": 0.4
+   },
+   {
+    "t": "polisi,",
+    "s": 0.48,
+    "e": 1.16
+   },
+   {
+    "t": "balon",
+    "s": 1.36,
+    "e": 1.6
+   },
+   {
+    "t": "sudah",
+    "s": 1.68,
+    "e": 1.84
+   },
+   {
+    "t": "dipasang",
+    "s": 1.893,
+    "e": 2.24
+   },
+   {
+    "t": "buat",
+    "s": 2.32,
+    "e": 2.4
+   },
+   {
+    "t": "karyawisata...",
+    "s": 2.44,
+    "e": 3.52
+   },
+   {
+    "t": "dan",
+    "s": 3.76,
+    "e": 3.84
+   },
+   {
+    "t": "si",
+    "s": 3.92,
+    "e": 4
+   },
+   {
+    "t": "maling",
+    "s": 4.08,
+    "e": 4.4
+   },
+   {
+    "t": "MENANGIS.",
+    "s": 4.44,
+    "e": 5.44
+   }
+  ]
+ },
+ "N009": {
+  "generation_id": "qTudhYWCL9I8wP7n70AH",
+  "prompt": "[warm] Ternyata dia belum makan dari kemarin. Kamu dan teman-teman membagi bekal. Pak Polisi bilang, \"Mulai besok kamu kerja bantu bersih-bersih di sini.\"",
+  "words": [
+   {
+    "t": "Ternyata",
+    "s": 0.067,
+    "e": 0.64
+   },
+   {
+    "t": "dia",
+    "s": 0.72,
+    "e": 0.8
+   },
+   {
+    "t": "belum",
+    "s": 0.88,
+    "e": 1.04
+   },
+   {
+    "t": "makan",
+    "s": 1.12,
+    "e": 1.44
+   },
+   {
+    "t": "dari",
+    "s": 1.52,
+    "e": 1.68
+   },
+   {
+    "t": "kemarin.",
+    "s": 1.733,
+    "e": 2.36
+   },
+   {
+    "t": "Kamu",
+    "s": 2.56,
+    "e": 2.8
+   },
+   {
+    "t": "dan",
+    "s": 2.88,
+    "e": 2.96
+   },
+   {
+    "t": "teman-teman",
+    "s": 3.04,
+    "e": 3.52
+   },
+   {
+    "t": "membagi",
+    "s": 3.56,
+    "e": 3.92
+   },
+   {
+    "t": "bekal.",
+    "s": 4.04,
+    "e": 4.56
+   },
+   {
+    "t": "Pak",
+    "s": 4.72,
+    "e": 4.8
+   },
+   {
+    "t": "Polisi",
+    "s": 4.88,
+    "e": 5.12
+   },
+   {
+    "t": "bilang,",
+    "s": 5.24,
+    "e": 5.68
+   },
+   {
+    "t": "\"Mulai",
+    "s": 5.84,
+    "e": 6.08
+   },
+   {
+    "t": "besok",
+    "s": 6.16,
+    "e": 6.56
+   },
+   {
+    "t": "kamu",
+    "s": 6.72,
+    "e": 6.96
+   },
+   {
+    "t": "kerja",
+    "s": 7.04,
+    "e": 7.36
+   },
+   {
+    "t": "bantu",
+    "s": 7.44,
+    "e": 7.68
+   },
+   {
+    "t": "bersih-bersih",
+    "s": 7.76,
+    "e": 8.24
+   },
+   {
+    "t": "di",
+    "s": 8.28,
+    "e": 8.32
+   },
+   {
+    "t": "sini.\"",
+    "s": 8.4,
+    "e": 8.96
+   }
+  ]
+ },
+ "N010": {
+  "generation_id": "gfMueoWQP8WGB8Jrjnt4",
+  "prompt": "[playful] Komentar PRAMUKA kalau kamu juga jago simpul!",
+  "words": [
+   {
+    "t": "Komentar",
+    "s": 0.08,
+    "e": 0.48
+   },
+   {
+    "t": "PRAMUKA",
+    "s": 0.56,
+    "e": 1.28
+   },
+   {
+    "t": "kalau",
+    "s": 1.52,
+    "e": 1.76
+   },
+   {
+    "t": "kamu",
+    "s": 1.84,
+    "e": 2.16
+   },
+   {
+    "t": "juga",
+    "s": 2.24,
+    "e": 2.4
+   },
+   {
+    "t": "jago",
+    "s": 2.48,
+    "e": 2.64
+   },
+   {
+    "t": "simpul!",
+    "s": 2.72,
+    "e": 3.68
+   }
+  ]
+ },
+ "R001": {
+  "generation_id": "GMmC8QFwakRSN4X4YN9u",
+  "prompt": "[whispering, curious] Dia nggak tahu ya... ini bus apa?",
+  "words": [
+   {
+    "t": "Dia",
+    "s": 0.08,
+    "e": 0.24
+   },
+   {
+    "t": "nggak",
+    "s": 0.28,
+    "e": 0.48
+   },
+   {
+    "t": "tahu",
+    "s": 0.56,
+    "e": 0.88
+   },
+   {
+    "t": "ya...",
+    "s": 0.96,
+    "e": 1.36
+   },
+   {
+    "t": "ini",
+    "s": 1.6,
+    "e": 1.76
+   },
+   {
+    "t": "bus",
+    "s": 1.88,
+    "e": 2
+   },
+   {
+    "t": "apa?",
+    "s": 2.08,
+    "e": 2.88
+   }
+  ]
+ },
+ "R002": {
+  "generation_id": "bYfbjnnEYyMYmrRg1A3U",
+  "prompt": "[happy] Karyawisata terbaik sepanjang masa!",
+  "words": [
+   {
+    "t": "Karyawisata",
+    "s": 0.067,
+    "e": 0.72
+   },
+   {
+    "t": "terbaik",
+    "s": 0.8,
+    "e": 1.44
+   },
+   {
+    "t": "sepanjang",
+    "s": 1.52,
+    "e": 2
+   },
+   {
+    "t": "masa!",
+    "s": 2.16,
+    "e": 2.88
+   }
+  ]
+ }
+}

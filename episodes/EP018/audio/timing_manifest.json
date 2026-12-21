@@ -1,0 +1,230 @@
+{
+ "duration_planned": 82.182,
+ "duration_mp3": 82.233469,
+ "lines": [
+  {
+   "id": "N001",
+   "scene": "S00",
+   "voice": "GANESH",
+   "text": "Sekolah cowok dan sekolah cewek ada di sebelah-sebelahan... dan sudah PERANG lima puluh tahun!",
+   "start": 0.1,
+   "end": 4.968,
+   "trim": [
+    0.0,
+    5.878
+   ],
+   "gain_db": 2.4,
+   "generation_id": "222WE0LsRd8gItswy6s3"
+  },
+  {
+   "id": "N002",
+   "scene": "S00",
+   "voice": "GANESH",
+   "text": "Yang cowok belum mandi sejak zaman Kakek. Ngobrolnya pakai SENDAWA. Dan nggak ada yang tahu isi sekolah cewek.",
+   "start": 5.098,
+   "end": 11.461,
+   "trim": [
+    0.053,
+    7.706
+   ],
+   "gain_db": 4.4,
+   "generation_id": "dcOFDo3pPBVA7I3z7E0o"
+  },
+  {
+   "id": "N003",
+   "scene": "S01",
+   "voice": "GANESH",
+   "text": "Tiap jam istirahat, perang dimulai. Cowok lempar balon air. Cewek tembak balik pakai SLIME pink!",
+   "start": 11.791,
+   "end": 16.656,
+   "trim": [
+    0.0,
+    5.878
+   ],
+   "gain_db": 1.1,
+   "generation_id": "k7u3esBIgULCig9UQwqx"
+  },
+  {
+   "id": "N004",
+   "scene": "S01",
+   "voice": "GANESH",
+   "text": "Aturannya cuma satu: yang ngobrol sama pihak lawan... PENGKHIANAT.",
+   "start": 16.786,
+   "end": 20.873,
+   "trim": [
+    0.061,
+    4.989
+   ],
+   "gain_db": 0.8,
+   "generation_id": "AnPpyrcGJlFKd7cWfknV"
+  },
+  {
+   "id": "P001",
+   "scene": "S01",
+   "voice": "DANY",
+   "text": "Kita butuh MATA-MATA!",
+   "start": 21.003,
+   "end": 22.514,
+   "trim": [
+    0.037,
+    1.881
+   ],
+   "gain_db": -6.4,
+   "generation_id": "O9dCOlyLWjjV0d1Lp7k3"
+  },
+  {
+   "id": "N005",
+   "scene": "S01",
+   "voice": "GANESH",
+   "text": "Tiga ratus cowok menunjuk... KAMU. Pakai wig dan seragam pinjaman, kamu memanjat tembok.",
+   "start": 22.644,
+   "end": 28.115,
+   "trim": [
+    0.0,
+    6.609
+   ],
+   "gain_db": 4.1,
+   "generation_id": "UfQcEvxV3HW3AewlHKv8"
+  },
+  {
+   "id": "N006",
+   "scene": "S02",
+   "voice": "GANESH",
+   "text": "Di dalam ada air mancur COKELAT, ruang tidur siang penuh bantal... dan Lily, komandan pasukan cewek.",
+   "start": 28.445,
+   "end": 34.194,
+   "trim": [
+    0.0,
+    6.922
+   ],
+   "gain_db": 3.9,
+   "generation_id": "fZ0hKTiN4icE4WrImqLh"
+  },
+  {
+   "id": "N007",
+   "scene": "S02",
+   "voice": "GANESH",
+   "text": "Lily berbisik, \"Jumat ini, roket slime raksasa kita tembakkan ke sekolah cowok!\"",
+   "start": 34.324,
+   "end": 38.793,
+   "trim": [
+    0.0,
+    5.407
+   ],
+   "gain_db": 7.5,
+   "generation_id": "RedcozUqrul8m6lXIPlP"
+  },
+  {
+   "id": "R001",
+   "scene": "S02",
+   "voice": "REHAN",
+   "text": "Gawat... aku harus kasih tahu mereka!",
+   "start": 38.923,
+   "end": 41.185,
+   "trim": [
+    0.091,
+    2.847
+   ],
+   "gain_db": 1.4,
+   "generation_id": "7oigKEUK5JUNqnVRhJJC"
+  },
+  {
+   "id": "N008",
+   "scene": "S03",
+   "voice": "GANESH",
+   "text": "Kamu nggak punya HP. Jadi kamu SENDAWA sekeras-kerasnya pakai bahasa cowok. Tiga ratus cowok sendawa balik. Yang mereka dengar: PIZZA GRATIS hari Jumat!",
+   "start": 41.515,
+   "end": 49.114,
+   "trim": [
+    0.0,
+    9.169
+   ],
+   "gain_db": 2.8,
+   "generation_id": "meg1t0hxFPRCvdl7D0Vq"
+  },
+  {
+   "id": "N009",
+   "scene": "S03",
+   "voice": "GANESH",
+   "text": "Dua ratus cewek menatap kamu. Cuma cowok yang bisa sendawa kayak gitu!",
+   "start": 49.244,
+   "end": 53.401,
+   "trim": [
+    0.05,
+    5.068
+   ],
+   "gain_db": 1.7,
+   "generation_id": "8WBLQYufaN9x9yAUo0s9"
+  },
+  {
+   "id": "R002",
+   "scene": "S03",
+   "voice": "REHAN",
+   "text": "Tunggu! Aku cuma mau perangnya selesai!",
+   "start": 53.531,
+   "end": 56.235,
+   "trim": [
+    0.037,
+    3.318
+   ],
+   "gain_db": 0.7,
+   "generation_id": "Nm6DCFJ37FbGK8f7H0Iy"
+  },
+  {
+   "id": "N010",
+   "scene": "S04",
+   "voice": "GANESH",
+   "text": "Lily menarik kamu ke ruang foto lama. Ternyata perang ini dimulai lima puluh tahun lalu... oleh NENEK kamu dan kakek Lily, gara-gara mereka nggak jadi berdansa di pesta sekolah!",
+   "start": 56.565,
+   "end": 64.621,
+   "trim": [
+    0.091,
+    9.796
+   ],
+   "gain_db": 4.5,
+   "generation_id": "AymvXfciTYt7lmdG3ikm"
+  },
+  {
+   "id": "E001",
+   "scene": "S04",
+   "voice": "NINGSIH",
+   "text": "Aduh... Nenek malu. Waktu itu Nenek ngambek kelamaan.",
+   "start": 64.751,
+   "end": 69.708,
+   "trim": [
+    0.056,
+    6.034
+   ],
+   "gain_db": 3.5,
+   "generation_id": "WgJa5ZNaSpvxWv1tgnt3"
+  },
+  {
+   "id": "N011",
+   "scene": "S05",
+   "voice": "GANESH",
+   "text": "Hari Jumat, roket slime ditembakkan... ke LANGIT, jadi kembang api pink! Nenek dan kakek Lily akhirnya berdansa, dan dua sekolah makan PIZZA bareng.",
+   "start": 70.038,
+   "end": 78.304,
+   "trim": [
+    0.0,
+    9.953
+   ],
+   "gain_db": 2.8,
+   "generation_id": "zoHlc3IkAoM2xHmpFWm5"
+  },
+  {
+   "id": "N012",
+   "scene": "S05",
+   "voice": "GANESH",
+   "text": "Komentar DAMAI kalau kamu tim cowok dan cewek sekaligus!",
+   "start": 78.434,
+   "end": 81.932,
+   "trim": [
+    0.04,
+    4.284
+   ],
+   "gain_db": 4.1,
+   "generation_id": "nc7Jz9lw4qaTH3UdRNDj"
+  }
+ ]
+}

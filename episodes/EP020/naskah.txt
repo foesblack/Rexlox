@@ -1,0 +1,30 @@
+REXLOX EP020 — Adik Pindah ke KAMARKU!😭🤣
+NASKAH FINAL — dikunci pemilik 19 Desember 2026 ("sudah buatkan mp3 nya"). Narasi: eleven_v4, gaya excited, tempo 1,2×. Tanpa musik latar (SFX dibuat Claude di kode).
+Suara: Narator GANESH (N), Rexlox REHAN (R), Ibu ZORIN (I), Ayah MIZANI (A), Pak RT DANY (P), Nenek NINGSIH (E).
+Tokoh lain tidak bersuara; reaksi lewat gerak dan teks komik.
+Label dan judul bagian tidak dibacakan.
+
+[HOOK]
+N001 NARATOR [excited]: Nenek datang menginap dan tidur di kamar Adik kamu. Jadi Adik... pindah ke KAMAR KAMU.
+
+[HARI-HARI]
+N002 NARATOR [playful]: Ibu memasang selotip di tengah lantai. Sisi kamu, sisi Adik.
+I001 Ibu [warm]: Nah, adil kan? Jangan lewat garis ya!
+N003 NARATOR [playful, fast]: Lima detik kemudian, kasur Adik sudah nempel ke kasur kamu.
+N004 NARATOR [excited]: Tiap pagi kamu bangun dengan kaki Adik di sisi kamu. Lalu kakinya. Lalu SELURUH Adik.
+N005 NARATOR [dramatic, playful]: Tiap malam Adik NGOROK. Kasur kamu bergetar sampai jalan sendiri... dan kamu bangun di LORONG.
+R001 Rexlox [frustrated]: Dik! Ini kamar Kakak, bukan tempat ngemil!
+
+[TEMBOK]
+N006 NARATOR [excited]: Ayah membangun tembok dari kardus, satu per satu.
+A001 Ayah [proud]: Masalah... selesai!
+N007 NARATOR [playful]: Besok paginya, tembok kardusnya jadi TEROWONGAN. Adik tidur di kasur kamu, memeluk selimut kamu.
+
+[TWIST]
+N008 NARATOR [playful]: Kamu menyerah dan pindah ke satu-satunya tempat sepi: LEMARI.
+N009 NARATOR [warm, gentle]: Tengah malam, pintu lemari terbuka. Adik masuk sambil memeluk bantal. "Kak... aku takut tidur sendiri."
+R002 Rexlox [warm, laughing]: Ya udah... sini. Tapi jangan ngorok.
+
+[ENDING]
+N010 NARATOR [playful]: Sekarang kalian berdua tidur di lemari... dan kucing tidur di kasur kamu. Ngoroknya paling keras.
+N011 NARATOR [playful]: Komentar NGOROK kalau di rumahmu ada yang ngoroknya kayak gempa!

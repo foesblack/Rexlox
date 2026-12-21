@@ -1,0 +1,1075 @@
+{
+ "N001": {
+  "generation_id": "TSzJOV3daOM08uhZLCbg",
+  "prompt": "[dramatic] Di dunia ini, satu botol AIR lebih mahal daripada sebuah rumah.",
+  "words": [
+   {
+    "t": "Di",
+    "s": 0.08,
+    "e": 0.16
+   },
+   {
+    "t": "dunia",
+    "s": 0.2,
+    "e": 0.48
+   },
+   {
+    "t": "ini,",
+    "s": 0.56,
+    "e": 1.08
+   },
+   {
+    "t": "satu",
+    "s": 1.28,
+    "e": 1.6
+   },
+   {
+    "t": "botol",
+    "s": 1.68,
+    "e": 1.92
+   },
+   {
+    "t": "AIR",
+    "s": 2.08,
+    "e": 2.4
+   },
+   {
+    "t": "lebih",
+    "s": 2.56,
+    "e": 2.8
+   },
+   {
+    "t": "mahal",
+    "s": 2.96,
+    "e": 3.36
+   },
+   {
+    "t": "daripada",
+    "s": 3.44,
+    "e": 3.76
+   },
+   {
+    "t": "sebuah",
+    "s": 3.84,
+    "e": 4.16
+   },
+   {
+    "t": "rumah.",
+    "s": 4.24,
+    "e": 5.04
+   }
+  ]
+ },
+ "N002": {
+  "generation_id": "TYYCPQbVfTvoHM3JteZZ",
+  "prompt": "[sad] Laut sudah kering. Sungai hilang. Hujan begitu jarang sampai Adik kamu belum pernah melihatnya.",
+  "words": [
+   {
+    "t": "Laut",
+    "s": 0.16,
+    "e": 0.48
+   },
+   {
+    "t": "sudah",
+    "s": 0.56,
+    "e": 0.8
+   },
+   {
+    "t": "kering.",
+    "s": 0.88,
+    "e": 1.64
+   },
+   {
+    "t": "Sungai",
+    "s": 1.92,
+    "e": 2.32
+   },
+   {
+    "t": "hilang.",
+    "s": 2.4,
+    "e": 3.16
+   },
+   {
+    "t": "Hujan",
+    "s": 3.44,
+    "e": 3.76
+   },
+   {
+    "t": "begitu",
+    "s": 3.84,
+    "e": 4.08
+   },
+   {
+    "t": "jarang",
+    "s": 4.24,
+    "e": 4.64
+   },
+   {
+    "t": "sampai",
+    "s": 4.72,
+    "e": 4.96
+   },
+   {
+    "t": "Adik",
+    "s": 5.04,
+    "e": 5.2
+   },
+   {
+    "t": "kamu",
+    "s": 5.24,
+    "e": 5.44
+   },
+   {
+    "t": "belum",
+    "s": 5.52,
+    "e": 5.76
+   },
+   {
+    "t": "pernah",
+    "s": 5.88,
+    "e": 6.16
+   },
+   {
+    "t": "melihatnya.",
+    "s": 6.24,
+    "e": 7.04
+   }
+  ]
+ },
+ "N003": {
+  "generation_id": "T02CEfm02bh8ykVrn3Jy",
+  "prompt": "[sad] Tiap pagi, tiap keluarga cuma dapat satu jeriken kecil. Ibu menyimpan setiap tetes, bahkan air bekas mencuci sayur.",
+  "words": [
+   {
+    "t": "Tiap",
+    "s": 0.08,
+    "e": 0.4
+   },
+   {
+    "t": "pagi,",
+    "s": 0.6,
+    "e": 1.44
+   },
+   {
+    "t": "tiap",
+    "s": 1.52,
+    "e": 1.68
+   },
+   {
+    "t": "keluarga",
+    "s": 1.76,
+    "e": 2.16
+   },
+   {
+    "t": "cuma",
+    "s": 2.2,
+    "e": 2.4
+   },
+   {
+    "t": "dapat",
+    "s": 2.48,
+    "e": 2.64
+   },
+   {
+    "t": "satu",
+    "s": 2.8,
+    "e": 3.12
+   },
+   {
+    "t": "jeriken",
+    "s": 3.2,
+    "e": 3.52
+   },
+   {
+    "t": "kecil.",
+    "s": 3.6,
+    "e": 4.4
+   },
+   {
+    "t": "Ibu",
+    "s": 4.48,
+    "e": 4.64
+   },
+   {
+    "t": "menyimpan",
+    "s": 4.72,
+    "e": 5.12
+   },
+   {
+    "t": "setiap",
+    "s": 5.24,
+    "e": 5.52
+   },
+   {
+    "t": "tetes,",
+    "s": 5.68,
+    "e": 6.4
+   },
+   {
+    "t": "bahkan",
+    "s": 6.48,
+    "e": 6.8
+   },
+   {
+    "t": "air",
+    "s": 6.88,
+    "e": 7.12
+   },
+   {
+    "t": "bekas",
+    "s": 7.2,
+    "e": 7.36
+   },
+   {
+    "t": "mencuci",
+    "s": 7.44,
+    "e": 7.76
+   },
+   {
+    "t": "sayur.",
+    "s": 7.92,
+    "e": 8.56
+   }
+  ]
+ },
+ "N004": {
+  "generation_id": "n6mOTLrn0aM0zxG2Uuyh",
+  "prompt": "[tense] Lalu pengumuman: air mancur kota akan DITUTUP. Kata Juragan Air, airnya hampir habis.",
+  "words": [
+   {
+    "t": "Lalu",
+    "s": 0.16,
+    "e": 0.48
+   },
+   {
+    "t": "pengumuman:",
+    "s": 0.64,
+    "e": 1.68
+   },
+   {
+    "t": "air",
+    "s": 1.76,
+    "e": 1.92
+   },
+   {
+    "t": "mancur",
+    "s": 1.96,
+    "e": 2.16
+   },
+   {
+    "t": "kota",
+    "s": 2.24,
+    "e": 2.64
+   },
+   {
+    "t": "akan",
+    "s": 2.8,
+    "e": 3.04
+   },
+   {
+    "t": "DITUTUP.",
+    "s": 3.08,
+    "e": 3.6
+   },
+   {
+    "t": "Kata",
+    "s": 3.92,
+    "e": 4.08
+   },
+   {
+    "t": "Juragan",
+    "s": 4.16,
+    "e": 4.48
+   },
+   {
+    "t": "Air,",
+    "s": 4.56,
+    "e": 5.2
+   },
+   {
+    "t": "airnya",
+    "s": 5.36,
+    "e": 5.6
+   },
+   {
+    "t": "hampir",
+    "s": 5.64,
+    "e": 5.92
+   },
+   {
+    "t": "habis.",
+    "s": 6.04,
+    "e": 6.8
+   }
+  ]
+ },
+ "N005": {
+  "generation_id": "2UMISv9nE0OR1HZl43Kp",
+  "prompt": "[curious, excited] Di stasiun kereta tua, kamu menemukan pipa karatan yang menetes. Kamu ikuti pipanya ke dalam terowongan...",
+  "words": [
+   {
+    "t": "Di",
+    "s": 0.08,
+    "e": 0.16
+   },
+   {
+    "t": "stasiun",
+    "s": 0.24,
+    "e": 0.56
+   },
+   {
+    "t": "kereta",
+    "s": 0.6,
+    "e": 0.8
+   },
+   {
+    "t": "tua,",
+    "s": 0.88,
+    "e": 1.32
+   },
+   {
+    "t": "kamu",
+    "s": 1.44,
+    "e": 1.6
+   },
+   {
+    "t": "menemukan",
+    "s": 1.68,
+    "e": 2.08
+   },
+   {
+    "t": "pipa",
+    "s": 2.16,
+    "e": 2.32
+   },
+   {
+    "t": "karatan",
+    "s": 2.4,
+    "e": 2.72
+   },
+   {
+    "t": "yang",
+    "s": 2.76,
+    "e": 2.8
+   },
+   {
+    "t": "menetes.",
+    "s": 2.92,
+    "e": 3.76
+   },
+   {
+    "t": "Kamu",
+    "s": 3.84,
+    "e": 4
+   },
+   {
+    "t": "ikuti",
+    "s": 4.08,
+    "e": 4.32
+   },
+   {
+    "t": "pipanya",
+    "s": 4.4,
+    "e": 4.72
+   },
+   {
+    "t": "ke",
+    "s": 4.76,
+    "e": 4.8
+   },
+   {
+    "t": "dalam",
+    "s": 4.88,
+    "e": 5.04
+   },
+   {
+    "t": "terowongan...",
+    "s": 5.08,
+    "e": 5.92
+   }
+  ]
+ },
+ "N006": {
+  "generation_id": "Tm6lSAVzwhxX9WVHK385",
+  "prompt": "[amazed] Dan di ujungnya... DANAU bawah tanah, penuh sampai ke langit-langit! Cukup untuk satu kota bertahun-tahun.",
+  "words": [
+   {
+    "t": "Dan",
+    "s": 0.08,
+    "e": 0.24
+   },
+   {
+    "t": "di",
+    "s": 0.28,
+    "e": 0.32
+   },
+   {
+    "t": "ujungnya...",
+    "s": 0.4,
+    "e": 1.68
+   },
+   {
+    "t": "DANAU",
+    "s": 1.76,
+    "e": 2
+   },
+   {
+    "t": "bawah",
+    "s": 2.08,
+    "e": 2.32
+   },
+   {
+    "t": "tanah,",
+    "s": 2.4,
+    "e": 3.12
+   },
+   {
+    "t": "penuh",
+    "s": 3.2,
+    "e": 3.6
+   },
+   {
+    "t": "sampai",
+    "s": 3.68,
+    "e": 3.84
+   },
+   {
+    "t": "ke",
+    "s": 3.88,
+    "e": 3.92
+   },
+   {
+    "t": "langit-langit!",
+    "s": 4,
+    "e": 4.72
+   },
+   {
+    "t": "Cukup",
+    "s": 5.12,
+    "e": 5.36
+   },
+   {
+    "t": "untuk",
+    "s": 5.44,
+    "e": 5.6
+   },
+   {
+    "t": "satu",
+    "s": 5.76,
+    "e": 6
+   },
+   {
+    "t": "kota",
+    "s": 6.08,
+    "e": 6.32
+   },
+   {
+    "t": "bertahun-tahun.",
+    "s": 6.48,
+    "e": 7.6
+   }
+  ]
+ },
+ "N007": {
+  "generation_id": "QePoiIwitbhvldx844wz",
+  "prompt": "[tense] Ada ruang kendali. Kerannya sengaja DITUTUP. Dan ada buku catatan: Juragan Air sudah tahu dari dulu, dan menjual airnya diam-diam ke orang kaya.",
+  "words": [
+   {
+    "t": "Ada",
+    "s": 0.08,
+    "e": 0.24
+   },
+   {
+    "t": "ruang",
+    "s": 0.32,
+    "e": 0.48
+   },
+   {
+    "t": "kendali.",
+    "s": 0.56,
+    "e": 1.2
+   },
+   {
+    "t": "Kerannya",
+    "s": 1.68,
+    "e": 2
+   },
+   {
+    "t": "sengaja",
+    "s": 2.04,
+    "e": 2.48
+   },
+   {
+    "t": "DITUTUP.",
+    "s": 2.52,
+    "e": 3.36
+   },
+   {
+    "t": "Dan",
+    "s": 3.48,
+    "e": 3.6
+   },
+   {
+    "t": "ada",
+    "s": 3.76,
+    "e": 3.84
+   },
+   {
+    "t": "buku",
+    "s": 3.92,
+    "e": 4.08
+   },
+   {
+    "t": "catatan:",
+    "s": 4.16,
+    "e": 4.96
+   },
+   {
+    "t": "Juragan",
+    "s": 5.04,
+    "e": 5.36
+   },
+   {
+    "t": "Air",
+    "s": 5.44,
+    "e": 5.68
+   },
+   {
+    "t": "sudah",
+    "s": 5.72,
+    "e": 6
+   },
+   {
+    "t": "tahu",
+    "s": 6.08,
+    "e": 6.32
+   },
+   {
+    "t": "dari",
+    "s": 6.373,
+    "e": 6.48
+   },
+   {
+    "t": "dulu,",
+    "s": 6.56,
+    "e": 7.12
+   },
+   {
+    "t": "dan",
+    "s": 7.2,
+    "e": 7.28
+   },
+   {
+    "t": "menjual",
+    "s": 7.36,
+    "e": 7.68
+   },
+   {
+    "t": "airnya",
+    "s": 7.76,
+    "e": 8.08
+   },
+   {
+    "t": "diam-diam",
+    "s": 8.16,
+    "e": 8.72
+   },
+   {
+    "t": "ke",
+    "s": 8.8,
+    "e": 8.88
+   },
+   {
+    "t": "orang",
+    "s": 9,
+    "e": 9.12
+   },
+   {
+    "t": "kaya.",
+    "s": 9.16,
+    "e": 9.76
+   }
+  ]
+ },
+ "N008": {
+  "generation_id": "jerE76UzwcLyAyIOmm18",
+  "prompt": "[dramatic] Penjaga datang dan membawa kamu ke kantor Juragan Air. Dia menawarkan air GRATIS seumur hidup... asal kamu diam.",
+  "words": [
+   {
+    "t": "Penjaga",
+    "s": 0.137,
+    "e": 0.4
+   },
+   {
+    "t": "datang",
+    "s": 0.48,
+    "e": 0.96
+   },
+   {
+    "t": "dan",
+    "s": 1.04,
+    "e": 1.12
+   },
+   {
+    "t": "membawa",
+    "s": 1.16,
+    "e": 1.52
+   },
+   {
+    "t": "kamu",
+    "s": 1.56,
+    "e": 1.84
+   },
+   {
+    "t": "ke",
+    "s": 1.92,
+    "e": 2
+   },
+   {
+    "t": "kantor",
+    "s": 2.107,
+    "e": 2.32
+   },
+   {
+    "t": "Juragan",
+    "s": 2.4,
+    "e": 2.72
+   },
+   {
+    "t": "Air.",
+    "s": 2.8,
+    "e": 3.52
+   },
+   {
+    "t": "Dia",
+    "s": 3.6,
+    "e": 3.68
+   },
+   {
+    "t": "menawarkan",
+    "s": 3.76,
+    "e": 4.24
+   },
+   {
+    "t": "air",
+    "s": 4.36,
+    "e": 4.48
+   },
+   {
+    "t": "GRATIS",
+    "s": 4.56,
+    "e": 4.96
+   },
+   {
+    "t": "seumur",
+    "s": 5.04,
+    "e": 5.28
+   },
+   {
+    "t": "hidup...",
+    "s": 5.36,
+    "e": 6.16
+   },
+   {
+    "t": "asal",
+    "s": 6.28,
+    "e": 6.64
+   },
+   {
+    "t": "kamu",
+    "s": 6.88,
+    "e": 7.12
+   },
+   {
+    "t": "diam.",
+    "s": 7.2,
+    "e": 7.84
+   }
+  ]
+ },
+ "N009": {
+  "generation_id": "rncXOIT7CyTwdhw6ztPp",
+  "prompt": "[excited] Juragan Air tidak bisa menjawab. Dan saat itu, temanmu sudah mengirim foto buku catatan ke LAYAR balai warga!",
+  "words": [
+   {
+    "t": "Juragan",
+    "s": 0.08,
+    "e": 0.4
+   },
+   {
+    "t": "Air",
+    "s": 0.48,
+    "e": 0.64
+   },
+   {
+    "t": "tidak",
+    "s": 0.72,
+    "e": 0.88
+   },
+   {
+    "t": "bisa",
+    "s": 0.933,
+    "e": 1.04
+   },
+   {
+    "t": "menjawab.",
+    "s": 1.16,
+    "e": 1.96
+   },
+   {
+    "t": "Dan",
+    "s": 2.16,
+    "e": 2.32
+   },
+   {
+    "t": "saat",
+    "s": 2.36,
+    "e": 2.56
+   },
+   {
+    "t": "itu,",
+    "s": 2.64,
+    "e": 3.04
+   },
+   {
+    "t": "temanmu",
+    "s": 3.12,
+    "e": 3.52
+   },
+   {
+    "t": "sudah",
+    "s": 3.56,
+    "e": 3.76
+   },
+   {
+    "t": "mengirim",
+    "s": 3.813,
+    "e": 4.08
+   },
+   {
+    "t": "foto",
+    "s": 4.2,
+    "e": 4.32
+   },
+   {
+    "t": "buku",
+    "s": 4.36,
+    "e": 4.56
+   },
+   {
+    "t": "catatan",
+    "s": 4.64,
+    "e": 4.96
+   },
+   {
+    "t": "ke",
+    "s": 5.04,
+    "e": 5.2
+   },
+   {
+    "t": "LAYAR",
+    "s": 5.32,
+    "e": 5.52
+   },
+   {
+    "t": "balai",
+    "s": 5.6,
+    "e": 5.76
+   },
+   {
+    "t": "warga!",
+    "s": 5.84,
+    "e": 6.64
+   }
+  ]
+ },
+ "N010": {
+  "generation_id": "j6djE1O5YfZnd0Y2fAHL",
+  "prompt": "[warm, emotional] Satu kota datang. Juragan Air menunduk malu... lalu ikut memutar keran. Air mancur menyala lagi untuk pertama kalinya setelah bertahun-tahun.",
+  "words": [
+   {
+    "t": "Satu",
+    "s": 0.16,
+    "e": 0.4
+   },
+   {
+    "t": "kota",
+    "s": 0.48,
+    "e": 0.8
+   },
+   {
+    "t": "datang.",
+    "s": 0.88,
+    "e": 1.6
+   },
+   {
+    "t": "Juragan",
+    "s": 1.84,
+    "e": 2.24
+   },
+   {
+    "t": "Air",
+    "s": 2.32,
+    "e": 2.56
+   },
+   {
+    "t": "menunduk",
+    "s": 2.68,
+    "e": 3.2
+   },
+   {
+    "t": "malu...",
+    "s": 3.32,
+    "e": 3.8
+   },
+   {
+    "t": "lalu",
+    "s": 4,
+    "e": 4.24
+   },
+   {
+    "t": "ikut",
+    "s": 4.32,
+    "e": 4.64
+   },
+   {
+    "t": "memutar",
+    "s": 4.72,
+    "e": 5.04
+   },
+   {
+    "t": "keran.",
+    "s": 5.12,
+    "e": 5.6
+   },
+   {
+    "t": "Air",
+    "s": 5.76,
+    "e": 5.92
+   },
+   {
+    "t": "mancur",
+    "s": 6,
+    "e": 6.32
+   },
+   {
+    "t": "menyala",
+    "s": 6.4,
+    "e": 6.72
+   },
+   {
+    "t": "lagi",
+    "s": 6.88,
+    "e": 7.12
+   },
+   {
+    "t": "untuk",
+    "s": 7.28,
+    "e": 7.44
+   },
+   {
+    "t": "pertama",
+    "s": 7.6,
+    "e": 8
+   },
+   {
+    "t": "kalinya",
+    "s": 8.08,
+    "e": 8.48
+   },
+   {
+    "t": "setelah",
+    "s": 8.56,
+    "e": 8.88
+   },
+   {
+    "t": "bertahun-tahun.",
+    "s": 8.96,
+    "e": 10.24
+   }
+  ]
+ },
+ "N011": {
+  "generation_id": "qNc1J82OuFRBj8CTXqNl",
+  "prompt": "[happy] Adik kamu berdiri di bawah air mancur, tertawa basah kuyup. Hari itu, satu kota main air bareng.",
+  "words": [
+   {
+    "t": "Adik",
+    "s": 0.08,
+    "e": 0.4
+   },
+   {
+    "t": "kamu",
+    "s": 0.44,
+    "e": 0.72
+   },
+   {
+    "t": "berdiri",
+    "s": 0.84,
+    "e": 1.2
+   },
+   {
+    "t": "di",
+    "s": 1.28,
+    "e": 1.36
+   },
+   {
+    "t": "bawah",
+    "s": 1.413,
+    "e": 1.52
+   },
+   {
+    "t": "air",
+    "s": 1.6,
+    "e": 1.76
+   },
+   {
+    "t": "mancur,",
+    "s": 1.84,
+    "e": 2.56
+   },
+   {
+    "t": "tertawa",
+    "s": 2.64,
+    "e": 3.2
+   },
+   {
+    "t": "basah",
+    "s": 3.36,
+    "e": 3.76
+   },
+   {
+    "t": "kuyup.",
+    "s": 3.84,
+    "e": 4.8
+   },
+   {
+    "t": "Hari",
+    "s": 4.88,
+    "e": 5.04
+   },
+   {
+    "t": "itu,",
+    "s": 5.12,
+    "e": 5.6
+   },
+   {
+    "t": "satu",
+    "s": 5.68,
+    "e": 5.92
+   },
+   {
+    "t": "kota",
+    "s": 6,
+    "e": 6.32
+   },
+   {
+    "t": "main",
+    "s": 6.48,
+    "e": 6.72
+   },
+   {
+    "t": "air",
+    "s": 6.88,
+    "e": 7.04
+   },
+   {
+    "t": "bareng.",
+    "s": 7.12,
+    "e": 7.68
+   }
+  ]
+ },
+ "N012": {
+  "generation_id": "oVo5Iv2RBhZIyCBagAAN",
+  "prompt": "[playful] Komentar AIR kalau kamu nggak akan diam!",
+  "words": [
+   {
+    "t": "Komentar",
+    "s": 0.069,
+    "e": 0.48
+   },
+   {
+    "t": "AIR",
+    "s": 0.64,
+    "e": 1.04
+   },
+   {
+    "t": "kalau",
+    "s": 1.12,
+    "e": 1.36
+   },
+   {
+    "t": "kamu",
+    "s": 1.44,
+    "e": 1.76
+   },
+   {
+    "t": "nggak",
+    "s": 1.8,
+    "e": 1.92
+   },
+   {
+    "t": "akan",
+    "s": 2.04,
+    "e": 2.16
+   },
+   {
+    "t": "diam!",
+    "s": 2.24,
+    "e": 3.04
+   }
+  ]
+ },
+ "R001": {
+  "generation_id": "3lD6zbiwqt4FhxTh6ZoP",
+  "prompt": "[nervous, then brave] Kalau danau itu memang punya Juragan... kenapa takut ketahuan?",
+  "words": [
+   {
+    "t": "Kalau",
+    "s": 0.08,
+    "e": 0.4
+   },
+   {
+    "t": "danau",
+    "s": 0.48,
+    "e": 0.8
+   },
+   {
+    "t": "itu",
+    "s": 0.88,
+    "e": 1.2
+   },
+   {
+    "t": "memang",
+    "s": 1.28,
+    "e": 1.52
+   },
+   {
+    "t": "punya",
+    "s": 1.6,
+    "e": 1.76
+   },
+   {
+    "t": "Juragan...",
+    "s": 1.84,
+    "e": 2.84
+   },
+   {
+    "t": "kenapa",
+    "s": 3.12,
+    "e": 3.36
+   },
+   {
+    "t": "takut",
+    "s": 3.44,
+    "e": 3.68
+   },
+   {
+    "t": "ketahuan?",
+    "s": 3.76,
+    "e": 4.72
+   }
+  ]
+ }
+}

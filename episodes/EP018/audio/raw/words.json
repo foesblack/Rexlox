@@ -1,0 +1,1178 @@
+{
+ "N001": {
+  "generation_id": "222WE0LsRd8gItswy6s3",
+  "prompt": "[excited] Sekolah cowok dan sekolah cewek ada di sebelah-sebelahan... dan sudah PERANG lima puluh tahun!",
+  "words": [
+   {
+    "t": "Sekolah",
+    "s": 0.08,
+    "e": 0.4
+   },
+   {
+    "t": "cowok",
+    "s": 0.48,
+    "e": 0.8
+   },
+   {
+    "t": "dan",
+    "s": 0.88,
+    "e": 0.96
+   },
+   {
+    "t": "sekolah",
+    "s": 1.0,
+    "e": 1.28
+   },
+   {
+    "t": "cewek",
+    "s": 1.36,
+    "e": 1.76
+   },
+   {
+    "t": "ada",
+    "s": 1.84,
+    "e": 1.92
+   },
+   {
+    "t": "di",
+    "s": 1.96,
+    "e": 2.0
+   },
+   {
+    "t": "sebelah-sebelahan...",
+    "s": 2.04,
+    "e": 3.12
+   },
+   {
+    "t": "dan",
+    "s": 3.28,
+    "e": 3.36
+   },
+   {
+    "t": "sudah",
+    "s": 3.44,
+    "e": 3.68
+   },
+   {
+    "t": "PERANG",
+    "s": 3.76,
+    "e": 4.08
+   },
+   {
+    "t": "lima",
+    "s": 4.24,
+    "e": 4.56
+   },
+   {
+    "t": "puluh",
+    "s": 4.64,
+    "e": 4.88
+   },
+   {
+    "t": "tahun!",
+    "s": 4.96,
+    "e": 5.84
+   }
+  ]
+ },
+ "N002": {
+  "generation_id": "dcOFDo3pPBVA7I3z7E0o",
+  "prompt": "[playful] Yang cowok belum mandi sejak zaman Kakek. Ngobrolnya pakai SENDAWA. Dan nggak ada yang tahu isi sekolah cewek.",
+  "words": [
+   {
+    "t": "Yang",
+    "s": 0.08,
+    "e": 0.24
+   },
+   {
+    "t": "cowok",
+    "s": 0.4,
+    "e": 0.72
+   },
+   {
+    "t": "belum",
+    "s": 0.8,
+    "e": 1.04
+   },
+   {
+    "t": "mandi",
+    "s": 1.2,
+    "e": 1.44
+   },
+   {
+    "t": "sejak",
+    "s": 1.52,
+    "e": 1.68
+   },
+   {
+    "t": "zaman",
+    "s": 1.76,
+    "e": 2
+   },
+   {
+    "t": "Kakek.",
+    "s": 2.08,
+    "e": 2.84
+   },
+   {
+    "t": "Ngobrolnya",
+    "s": 3.04,
+    "e": 3.76
+   },
+   {
+    "t": "pakai",
+    "s": 3.84,
+    "e": 4
+   },
+   {
+    "t": "SENDAWA.",
+    "s": 4.12,
+    "e": 5.12
+   },
+   {
+    "t": "Dan",
+    "s": 5.28,
+    "e": 5.44
+   },
+   {
+    "t": "nggak",
+    "s": 5.52,
+    "e": 5.68
+   },
+   {
+    "t": "ada",
+    "s": 5.76,
+    "e": 5.84
+   },
+   {
+    "t": "yang",
+    "s": 5.92,
+    "e": 6.16
+   },
+   {
+    "t": "tahu",
+    "s": 6.293,
+    "e": 6.56
+   },
+   {
+    "t": "isi",
+    "s": 6.64,
+    "e": 6.72
+   },
+   {
+    "t": "sekolah",
+    "s": 6.8,
+    "e": 7.04
+   },
+   {
+    "t": "cewek.",
+    "s": 7.12,
+    "e": 7.76
+   }
+  ]
+ },
+ "N003": {
+  "generation_id": "k7u3esBIgULCig9UQwqx",
+  "prompt": "[excited, fast] Tiap jam istirahat, perang dimulai. Cowok lempar balon air. Cewek tembak balik pakai SLIME pink!",
+  "words": [
+   {
+    "t": "Tiap",
+    "s": 0.072,
+    "e": 0.16
+   },
+   {
+    "t": "jam",
+    "s": 0.24,
+    "e": 0.4
+   },
+   {
+    "t": "istirahat,",
+    "s": 0.48,
+    "e": 1
+   },
+   {
+    "t": "perang",
+    "s": 1.12,
+    "e": 1.36
+   },
+   {
+    "t": "dimulai.",
+    "s": 1.44,
+    "e": 2
+   },
+   {
+    "t": "Cowok",
+    "s": 2.16,
+    "e": 2.48
+   },
+   {
+    "t": "lempar",
+    "s": 2.52,
+    "e": 2.72
+   },
+   {
+    "t": "balon",
+    "s": 2.8,
+    "e": 3.04
+   },
+   {
+    "t": "air.",
+    "s": 3.12,
+    "e": 3.52
+   },
+   {
+    "t": "Cewek",
+    "s": 3.68,
+    "e": 4
+   },
+   {
+    "t": "tembak",
+    "s": 4.08,
+    "e": 4.32
+   },
+   {
+    "t": "balik",
+    "s": 4.4,
+    "e": 4.56
+   },
+   {
+    "t": "pakai",
+    "s": 4.64,
+    "e": 4.88
+   },
+   {
+    "t": "SLIME",
+    "s": 4.92,
+    "e": 5.2
+   },
+   {
+    "t": "pink!",
+    "s": 5.28,
+    "e": 5.84
+   }
+  ]
+ },
+ "N004": {
+  "generation_id": "AnPpyrcGJlFKd7cWfknV",
+  "prompt": "[dramatic] Aturannya cuma satu: yang ngobrol sama pihak lawan... PENGKHIANAT.",
+  "words": [
+   {
+    "t": "Aturannya",
+    "s": 0.08,
+    "e": 0.56
+   },
+   {
+    "t": "cuma",
+    "s": 0.6,
+    "e": 0.8
+   },
+   {
+    "t": "satu:",
+    "s": 0.88,
+    "e": 1.68
+   },
+   {
+    "t": "yang",
+    "s": 1.76,
+    "e": 1.92
+   },
+   {
+    "t": "ngobrol",
+    "s": 2,
+    "e": 2.4
+   },
+   {
+    "t": "sama",
+    "s": 2.44,
+    "e": 2.64
+   },
+   {
+    "t": "pihak",
+    "s": 2.68,
+    "e": 2.88
+   },
+   {
+    "t": "lawan...",
+    "s": 2.96,
+    "e": 3.76
+   },
+   {
+    "t": "PENGKHIANAT.",
+    "s": 3.84,
+    "e": 4.96
+   }
+  ]
+ },
+ "P001": {
+  "generation_id": "O9dCOlyLWjjV0d1Lp7k3",
+  "prompt": "[shouting] Kita butuh MATA-MATA!",
+  "words": [
+   {
+    "t": "Kita",
+    "s": 0.08,
+    "e": 0.32
+   },
+   {
+    "t": "butuh",
+    "s": 0.44,
+    "e": 0.64
+   },
+   {
+    "t": "MATA-MATA!",
+    "s": 0.8,
+    "e": 1.84
+   }
+  ]
+ },
+ "E001": {
+  "generation_id": "WgJa5ZNaSpvxWv1tgnt3",
+  "prompt": "[embarrassed, laughing] Aduh... Nenek malu. Waktu itu Nenek ngambek kelamaan.",
+  "words": [
+   {
+    "t": "Aduh...",
+    "s": 0.8,
+    "e": 1.72
+   },
+   {
+    "t": "Nenek",
+    "s": 2,
+    "e": 2.32
+   },
+   {
+    "t": "malu.",
+    "s": 2.56,
+    "e": 3.32
+   },
+   {
+    "t": "Waktu",
+    "s": 3.6,
+    "e": 3.84
+   },
+   {
+    "t": "itu",
+    "s": 3.92,
+    "e": 4.16
+   },
+   {
+    "t": "Nenek",
+    "s": 4.2,
+    "e": 4.4
+   },
+   {
+    "t": "ngambek",
+    "s": 4.48,
+    "e": 4.88
+   },
+   {
+    "t": "kelamaan.",
+    "s": 4.96,
+    "e": 6.08
+   }
+  ]
+ },
+ "N005": {
+  "generation_id": "UfQcEvxV3HW3AewlHKv8",
+  "prompt": "[playful] Tiga ratus cowok menunjuk... KAMU. Pakai wig dan seragam pinjaman, kamu memanjat tembok.",
+  "words": [
+   {
+    "t": "Tiga",
+    "s": 0.069,
+    "e": 0.24
+   },
+   {
+    "t": "ratus",
+    "s": 0.28,
+    "e": 0.56
+   },
+   {
+    "t": "cowok",
+    "s": 0.64,
+    "e": 0.96
+   },
+   {
+    "t": "menunjuk...",
+    "s": 1.04,
+    "e": 1.96
+   },
+   {
+    "t": "KAMU.",
+    "s": 2,
+    "e": 2.76
+   },
+   {
+    "t": "Pakai",
+    "s": 2.96,
+    "e": 3.2
+   },
+   {
+    "t": "wig",
+    "s": 3.36,
+    "e": 3.6
+   },
+   {
+    "t": "dan",
+    "s": 3.68,
+    "e": 3.76
+   },
+   {
+    "t": "seragam",
+    "s": 3.84,
+    "e": 4.08
+   },
+   {
+    "t": "pinjaman,",
+    "s": 4.16,
+    "e": 4.96
+   },
+   {
+    "t": "kamu",
+    "s": 5,
+    "e": 5.36
+   },
+   {
+    "t": "memanjat",
+    "s": 5.44,
+    "e": 5.84
+   },
+   {
+    "t": "tembok.",
+    "s": 5.96,
+    "e": 6.64
+   }
+  ]
+ },
+ "N006": {
+  "generation_id": "fZ0hKTiN4icE4WrImqLh",
+  "prompt": "[amazed] Di dalam ada air mancur COKELAT, ruang tidur siang penuh bantal... dan Lily, komandan pasukan cewek.",
+  "words": [
+   {
+    "t": "Di",
+    "s": 0.137,
+    "e": 0.16
+   },
+   {
+    "t": "dalam",
+    "s": 0.2,
+    "e": 0.56
+   },
+   {
+    "t": "ada",
+    "s": 0.64,
+    "e": 0.72
+   },
+   {
+    "t": "air",
+    "s": 0.8,
+    "e": 0.96
+   },
+   {
+    "t": "mancur",
+    "s": 1.013,
+    "e": 1.2
+   },
+   {
+    "t": "COKELAT,",
+    "s": 1.36,
+    "e": 2.24
+   },
+   {
+    "t": "ruang",
+    "s": 2.32,
+    "e": 2.48
+   },
+   {
+    "t": "tidur",
+    "s": 2.56,
+    "e": 2.72
+   },
+   {
+    "t": "siang",
+    "s": 2.8,
+    "e": 3.04
+   },
+   {
+    "t": "penuh",
+    "s": 3.093,
+    "e": 3.28
+   },
+   {
+    "t": "bantal...",
+    "s": 3.36,
+    "e": 4.4
+   },
+   {
+    "t": "dan",
+    "s": 4.48,
+    "e": 4.64
+   },
+   {
+    "t": "Lily,",
+    "s": 4.72,
+    "e": 5.28
+   },
+   {
+    "t": "komandan",
+    "s": 5.36,
+    "e": 5.84
+   },
+   {
+    "t": "pasukan",
+    "s": 5.92,
+    "e": 6.24
+   },
+   {
+    "t": "cewek.",
+    "s": 6.32,
+    "e": 6.96
+   }
+  ]
+ },
+ "N007": {
+  "generation_id": "RedcozUqrul8m6lXIPlP",
+  "prompt": "[whispering, excited] Lily berbisik, \"Jumat ini, roket slime raksasa kita tembakkan ke sekolah cowok!\"",
+  "words": [
+   {
+    "t": "Lily",
+    "s": 0.08,
+    "e": 0.32
+   },
+   {
+    "t": "berbisik,",
+    "s": 0.4,
+    "e": 1.12
+   },
+   {
+    "t": "\"Jumat",
+    "s": 1.36,
+    "e": 1.68
+   },
+   {
+    "t": "ini,",
+    "s": 1.76,
+    "e": 2.24
+   },
+   {
+    "t": "roket",
+    "s": 2.4,
+    "e": 2.64
+   },
+   {
+    "t": "slime",
+    "s": 2.72,
+    "e": 2.88
+   },
+   {
+    "t": "raksasa",
+    "s": 2.96,
+    "e": 3.44
+   },
+   {
+    "t": "kita",
+    "s": 3.52,
+    "e": 3.68
+   },
+   {
+    "t": "tembakkan",
+    "s": 3.8,
+    "e": 4.24
+   },
+   {
+    "t": "ke",
+    "s": 4.32,
+    "e": 4.4
+   },
+   {
+    "t": "sekolah",
+    "s": 4.44,
+    "e": 4.64
+   },
+   {
+    "t": "cowok!\"",
+    "s": 4.72,
+    "e": 5.2
+   }
+  ]
+ },
+ "N008": {
+  "generation_id": "meg1t0hxFPRCvdl7D0Vq",
+  "prompt": "[excited, fast] Kamu nggak punya HP. Jadi kamu SENDAWA sekeras-kerasnya pakai bahasa cowok. Tiga ratus cowok sendawa balik. Yang mereka dengar: PIZZA GRATIS hari Jumat!",
+  "words": [
+   {
+    "t": "Kamu",
+    "s": 0.072,
+    "e": 0.24
+   },
+   {
+    "t": "nggak",
+    "s": 0.28,
+    "e": 0.4
+   },
+   {
+    "t": "punya",
+    "s": 0.48,
+    "e": 0.64
+   },
+   {
+    "t": "HP.",
+    "s": 0.76,
+    "e": 1.36
+   },
+   {
+    "t": "Jadi",
+    "s": 1.44,
+    "e": 1.6
+   },
+   {
+    "t": "kamu",
+    "s": 1.68,
+    "e": 1.84
+   },
+   {
+    "t": "SENDAWA",
+    "s": 1.96,
+    "e": 2.48
+   },
+   {
+    "t": "sekeras-kerasnya",
+    "s": 2.52,
+    "e": 3.2
+   },
+   {
+    "t": "pakai",
+    "s": 3.28,
+    "e": 3.44
+   },
+   {
+    "t": "bahasa",
+    "s": 3.48,
+    "e": 3.68
+   },
+   {
+    "t": "cowok.",
+    "s": 3.76,
+    "e": 4.4
+   },
+   {
+    "t": "Tiga",
+    "s": 4.48,
+    "e": 4.64
+   },
+   {
+    "t": "ratus",
+    "s": 4.68,
+    "e": 4.88
+   },
+   {
+    "t": "cowok",
+    "s": 4.96,
+    "e": 5.36
+   },
+   {
+    "t": "sendawa",
+    "s": 5.48,
+    "e": 5.76
+   },
+   {
+    "t": "balik.",
+    "s": 5.84,
+    "e": 6.44
+   },
+   {
+    "t": "Yang",
+    "s": 6.48,
+    "e": 6.56
+   },
+   {
+    "t": "mereka",
+    "s": 6.64,
+    "e": 6.8
+   },
+   {
+    "t": "dengar:",
+    "s": 6.84,
+    "e": 7.44
+   },
+   {
+    "t": "PIZZA",
+    "s": 7.52,
+    "e": 7.76
+   },
+   {
+    "t": "GRATIS",
+    "s": 7.84,
+    "e": 8.24
+   },
+   {
+    "t": "hari",
+    "s": 8.32,
+    "e": 8.4
+   },
+   {
+    "t": "Jumat!",
+    "s": 8.48,
+    "e": 9.2
+   }
+  ]
+ },
+ "N009": {
+  "generation_id": "8WBLQYufaN9x9yAUo0s9",
+  "prompt": "[dramatic] Dua ratus cewek menatap kamu. Cuma cowok yang bisa sendawa kayak gitu!",
+  "words": [
+   {
+    "t": "Dua",
+    "s": 0.16,
+    "e": 0.32
+   },
+   {
+    "t": "ratus",
+    "s": 0.4,
+    "e": 0.64
+   },
+   {
+    "t": "cewek",
+    "s": 0.8,
+    "e": 1.16
+   },
+   {
+    "t": "menatap",
+    "s": 1.2,
+    "e": 1.6
+   },
+   {
+    "t": "kamu.",
+    "s": 1.68,
+    "e": 2.08
+   },
+   {
+    "t": "Cuma",
+    "s": 2.56,
+    "e": 2.8
+   },
+   {
+    "t": "cowok",
+    "s": 2.96,
+    "e": 3.28
+   },
+   {
+    "t": "yang",
+    "s": 3.36,
+    "e": 3.44
+   },
+   {
+    "t": "bisa",
+    "s": 3.493,
+    "e": 3.6
+   },
+   {
+    "t": "sendawa",
+    "s": 3.72,
+    "e": 4
+   },
+   {
+    "t": "kayak",
+    "s": 4.027,
+    "e": 4.16
+   },
+   {
+    "t": "gitu!",
+    "s": 4.24,
+    "e": 5.04
+   }
+  ]
+ },
+ "N010": {
+  "generation_id": "AymvXfciTYt7lmdG3ikm",
+  "prompt": "[surprised] Lily menarik kamu ke ruang foto lama. Ternyata perang ini dimulai lima puluh tahun lalu... oleh NENEK kamu dan kakek Lily, gara-gara mereka nggak jadi berdansa di pesta sekolah!",
+  "words": [
+   {
+    "t": "Lily",
+    "s": 0.16,
+    "e": 0.4
+   },
+   {
+    "t": "menarik",
+    "s": 0.48,
+    "e": 0.8
+   },
+   {
+    "t": "kamu",
+    "s": 0.88,
+    "e": 1.04
+   },
+   {
+    "t": "ke",
+    "s": 1.08,
+    "e": 1.12
+   },
+   {
+    "t": "ruang",
+    "s": 1.16,
+    "e": 1.36
+   },
+   {
+    "t": "foto",
+    "s": 1.48,
+    "e": 1.6
+   },
+   {
+    "t": "lama.",
+    "s": 1.8,
+    "e": 2.48
+   },
+   {
+    "t": "Ternyata",
+    "s": 2.56,
+    "e": 2.96
+   },
+   {
+    "t": "perang",
+    "s": 3.04,
+    "e": 3.2
+   },
+   {
+    "t": "ini",
+    "s": 3.28,
+    "e": 3.44
+   },
+   {
+    "t": "dimulai",
+    "s": 3.52,
+    "e": 3.76
+   },
+   {
+    "t": "lima",
+    "s": 3.84,
+    "e": 3.96
+   },
+   {
+    "t": "puluh",
+    "s": 4,
+    "e": 4.187
+   },
+   {
+    "t": "tahun",
+    "s": 4.24,
+    "e": 4.48
+   },
+   {
+    "t": "lalu...",
+    "s": 4.72,
+    "e": 5.24
+   },
+   {
+    "t": "oleh",
+    "s": 5.28,
+    "e": 5.467
+   },
+   {
+    "t": "NENEK",
+    "s": 5.493,
+    "e": 5.76
+   },
+   {
+    "t": "kamu",
+    "s": 5.8,
+    "e": 6.08
+   },
+   {
+    "t": "dan",
+    "s": 6.16,
+    "e": 6.24
+   },
+   {
+    "t": "kakek",
+    "s": 6.32,
+    "e": 6.52
+   },
+   {
+    "t": "Lily,",
+    "s": 6.56,
+    "e": 7.2
+   },
+   {
+    "t": "gara-gara",
+    "s": 7.24,
+    "e": 7.6
+   },
+   {
+    "t": "mereka",
+    "s": 7.68,
+    "e": 7.84
+   },
+   {
+    "t": "nggak",
+    "s": 7.88,
+    "e": 8
+   },
+   {
+    "t": "jadi",
+    "s": 8.08,
+    "e": 8.16
+   },
+   {
+    "t": "berdansa",
+    "s": 8.24,
+    "e": 8.72
+   },
+   {
+    "t": "di",
+    "s": 8.76,
+    "e": 8.8
+   },
+   {
+    "t": "pesta",
+    "s": 8.84,
+    "e": 9.04
+   },
+   {
+    "t": "sekolah!",
+    "s": 9.12,
+    "e": 9.84
+   }
+  ]
+ },
+ "N011": {
+  "generation_id": "zoHlc3IkAoM2xHmpFWm5",
+  "prompt": "[happy, excited] Hari Jumat, roket slime ditembakkan... ke LANGIT, jadi kembang api pink! Nenek dan kakek Lily akhirnya berdansa, dan dua sekolah makan PIZZA bareng.",
+  "words": [
+   {
+    "t": "Hari",
+    "s": 0.08,
+    "e": 0.24
+   },
+   {
+    "t": "Jumat,",
+    "s": 0.32,
+    "e": 1
+   },
+   {
+    "t": "roket",
+    "s": 1.12,
+    "e": 1.36
+   },
+   {
+    "t": "slime",
+    "s": 1.44,
+    "e": 1.68
+   },
+   {
+    "t": "ditembakkan...",
+    "s": 1.787,
+    "e": 2.8
+   },
+   {
+    "t": "ke",
+    "s": 2.88,
+    "e": 2.96
+   },
+   {
+    "t": "LANGIT,",
+    "s": 3.12,
+    "e": 3.56
+   },
+   {
+    "t": "jadi",
+    "s": 3.6,
+    "e": 3.76
+   },
+   {
+    "t": "kembang",
+    "s": 3.813,
+    "e": 4
+   },
+   {
+    "t": "api",
+    "s": 4.16,
+    "e": 4.32
+   },
+   {
+    "t": "pink!",
+    "s": 4.4,
+    "e": 4.92
+   },
+   {
+    "t": "Nenek",
+    "s": 5.12,
+    "e": 5.44
+   },
+   {
+    "t": "dan",
+    "s": 5.52,
+    "e": 5.6
+   },
+   {
+    "t": "kakek",
+    "s": 5.68,
+    "e": 5.88
+   },
+   {
+    "t": "Lily",
+    "s": 5.92,
+    "e": 6.24
+   },
+   {
+    "t": "akhirnya",
+    "s": 6.32,
+    "e": 6.64
+   },
+   {
+    "t": "berdansa,",
+    "s": 6.76,
+    "e": 7.56
+   },
+   {
+    "t": "dan",
+    "s": 7.6,
+    "e": 7.84
+   },
+   {
+    "t": "dua",
+    "s": 7.92,
+    "e": 8.04
+   },
+   {
+    "t": "sekolah",
+    "s": 8.08,
+    "e": 8.56
+   },
+   {
+    "t": "makan",
+    "s": 8.667,
+    "e": 8.88
+   },
+   {
+    "t": "PIZZA",
+    "s": 8.92,
+    "e": 9.2
+   },
+   {
+    "t": "bareng.",
+    "s": 9.28,
+    "e": 9.92
+   }
+  ]
+ },
+ "N012": {
+  "generation_id": "nc7Jz9lw4qaTH3UdRNDj",
+  "prompt": "[playful] Komentar DAMAI kalau kamu tim cowok dan cewek sekaligus!",
+  "words": [
+   {
+    "t": "Komentar",
+    "s": 0.08,
+    "e": 0.48
+   },
+   {
+    "t": "DAMAI",
+    "s": 0.64,
+    "e": 1.36
+   },
+   {
+    "t": "kalau",
+    "s": 1.52,
+    "e": 1.76
+   },
+   {
+    "t": "kamu",
+    "s": 1.84,
+    "e": 2.08
+   },
+   {
+    "t": "tim",
+    "s": 2.16,
+    "e": 2.32
+   },
+   {
+    "t": "cowok",
+    "s": 2.4,
+    "e": 2.8
+   },
+   {
+    "t": "dan",
+    "s": 2.88,
+    "e": 2.96
+   },
+   {
+    "t": "cewek",
+    "s": 3.04,
+    "e": 3.32
+   },
+   {
+    "t": "sekaligus!",
+    "s": 3.36,
+    "e": 4.32
+   }
+  ]
+ },
+ "R001": {
+  "generation_id": "7oigKEUK5JUNqnVRhJJC",
+  "prompt": "[panicked, whispering] Gawat... aku harus kasih tahu mereka!",
+  "words": [
+   {
+    "t": "Gawat...",
+    "s": 0.08,
+    "e": 0.8
+   },
+   {
+    "t": "aku",
+    "s": 1.04,
+    "e": 1.2
+   },
+   {
+    "t": "harus",
+    "s": 1.24,
+    "e": 1.36
+   },
+   {
+    "t": "kasih",
+    "s": 1.44,
+    "e": 1.68
+   },
+   {
+    "t": "tahu",
+    "s": 1.733,
+    "e": 1.84
+   },
+   {
+    "t": "mereka!",
+    "s": 2,
+    "e": 2.8
+   }
+  ]
+ },
+ "R002": {
+  "generation_id": "Nm6DCFJ37FbGK8f7H0Iy",
+  "prompt": "[nervous, pleading] Tunggu! Aku cuma mau perangnya selesai!",
+  "words": [
+   {
+    "t": "Tunggu!",
+    "s": 0.073,
+    "e": 0.72
+   },
+   {
+    "t": "Aku",
+    "s": 0.96,
+    "e": 1.2
+   },
+   {
+    "t": "cuma",
+    "s": 1.28,
+    "e": 1.44
+   },
+   {
+    "t": "mau",
+    "s": 1.52,
+    "e": 1.68
+   },
+   {
+    "t": "perangnya",
+    "s": 1.76,
+    "e": 2.08
+   },
+   {
+    "t": "selesai!",
+    "s": 2.16,
+    "e": 3.28
+   }
+  ]
+ }
+}

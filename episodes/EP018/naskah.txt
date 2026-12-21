@@ -1,0 +1,33 @@
+REXLOX EP018 — Sekolah COWOK vs Sekolah CEWEK!😱🤣
+NASKAH FINAL — dikunci pemilik 19 Desember 2026 ("sudah buatkan mp3 nya"). Narasi: eleven_v4, gaya excited, tempo 1,2×. Tanpa musik latar (SFX dibuat Claude di kode).
+Suara: Narator GANESH (N), Rexlox REHAN (R), Ibu ZORIN (I), Ayah MIZANI (A), Pak RT DANY (P), Nenek NINGSIH (E).
+Tokoh lain tidak bersuara; reaksi lewat gerak dan teks komik.
+Label dan judul bagian tidak dibacakan.
+
+[HOOK]
+N001 NARATOR [excited]: Sekolah cowok dan sekolah cewek ada di sebelah-sebelahan... dan sudah PERANG lima puluh tahun!
+N002 NARATOR [playful]: Yang cowok belum mandi sejak zaman Kakek. Ngobrolnya pakai SENDAWA. Dan nggak ada yang tahu isi sekolah cewek.
+
+[PERANG]
+N003 NARATOR [excited, fast]: Tiap jam istirahat, perang dimulai. Cowok lempar balon air. Cewek tembak balik pakai SLIME pink!
+N004 NARATOR [dramatic]: Aturannya cuma satu: yang ngobrol sama pihak lawan... PENGKHIANAT.
+P001 Pak RT [shouting]: Kita butuh MATA-MATA!
+N005 NARATOR [playful]: Tiga ratus cowok menunjuk... KAMU. Pakai wig dan seragam pinjaman, kamu memanjat tembok.
+
+[DI SEKOLAH CEWEK]
+N006 NARATOR [amazed]: Di dalam ada air mancur COKELAT, ruang tidur siang penuh bantal... dan Lily, komandan pasukan cewek.
+N007 NARATOR [whispering, excited]: Lily berbisik, "Jumat ini, roket slime raksasa kita tembakkan ke sekolah cowok!"
+R001 Rexlox [panicked, whispering]: Gawat... aku harus kasih tahu mereka!
+
+[KETAHUAN]
+N008 NARATOR [excited, fast]: Kamu nggak punya HP. Jadi kamu SENDAWA sekeras-kerasnya pakai bahasa cowok. Tiga ratus cowok sendawa balik. Yang mereka dengar: PIZZA GRATIS hari Jumat!
+N009 NARATOR [dramatic]: Dua ratus cewek menatap kamu. Cuma cowok yang bisa sendawa kayak gitu!
+R002 Rexlox [nervous, pleading]: Tunggu! Aku cuma mau perangnya selesai!
+
+[TWIST]
+N010 NARATOR [surprised]: Lily menarik kamu ke ruang foto lama. Ternyata perang ini dimulai lima puluh tahun lalu... oleh NENEK kamu dan kakek Lily, gara-gara mereka nggak jadi berdansa di pesta sekolah!
+E001 Nenek [embarrassed, laughing]: Aduh... Nenek malu. Waktu itu Nenek ngambek kelamaan.
+
+[ENDING]
+N011 NARATOR [happy, excited]: Hari Jumat, roket slime ditembakkan... ke LANGIT, jadi kembang api pink! Nenek dan kakek Lily akhirnya berdansa, dan dua sekolah makan PIZZA bareng.
+N012 NARATOR [playful]: Komentar DAMAI kalau kamu tim cowok dan cewek sekaligus!

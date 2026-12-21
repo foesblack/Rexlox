@@ -1,0 +1,230 @@
+{
+ "duration_planned": 68.454,
+ "duration_mp3": 68.493061,
+ "lines": [
+  {
+   "id": "N001",
+   "scene": "S00",
+   "voice": "GANESH",
+   "text": "Kamu masuk ke kamar rumah sakit Nenek... dan melihat sepupu kamu mencabut kabel MESIN NAPAS Nenek, cuma buat ngecas HP.",
+   "start": 0.1,
+   "end": 6.436,
+   "trim": [
+    0.079,
+    7.706
+   ],
+   "gain_db": 3.9,
+   "generation_id": "9PCAkIsBlaJzz1djkwPk"
+  },
+  {
+   "id": "R001",
+   "scene": "S01",
+   "voice": "REHAN",
+   "text": "Eh! Itu buat Nenek napas!",
+   "start": 6.766,
+   "end": 8.766,
+   "trim": [
+    0.0,
+    2.429
+   ],
+   "gain_db": -3.4,
+   "generation_id": "5zY5JQO3Nrz0dHSjAWGD"
+  },
+  {
+   "id": "N002",
+   "scene": "S01",
+   "voice": "GANESH",
+   "text": "Sepupu kamu memutar mata. \"Santai. Nenek lagi tidur. Nggak bakal sadar.\"",
+   "start": 8.896,
+   "end": 13.488,
+   "trim": [
+    0.092,
+    5.642
+   ],
+   "gain_db": 8.1,
+   "generation_id": "V2476IPG9wVu0cNsoyAb"
+  },
+  {
+   "id": "N003",
+   "scene": "S01",
+   "voice": "GANESH",
+   "text": "Kamu lari ke tombol panggil suster... tapi sepupu kamu menghalangi. Kamu teriak sekeras-kerasnya.",
+   "start": 13.618,
+   "end": 18.787,
+   "trim": [
+    0.046,
+    6.269
+   ],
+   "gain_db": 4.9,
+   "generation_id": "sV42Vn3lSZTZTtnetYDg"
+  },
+  {
+   "id": "R002",
+   "scene": "S01",
+   "voice": "REHAN",
+   "text": "TOLONG! Suster!",
+   "start": 18.917,
+   "end": 20.892,
+   "trim": [
+    0.11,
+    2.508
+   ],
+   "gain_db": -7.3,
+   "generation_id": "s0jXDH2DCGBewYwqmZ52"
+  },
+  {
+   "id": "N004",
+   "scene": "S02",
+   "voice": "GANESH",
+   "text": "Pintu terbuka. Ibu dan suster masuk. Kabelnya tercabut... dan yang berdiri paling dekat mesin itu: KAMU.",
+   "start": 21.222,
+   "end": 27.765,
+   "trim": [
+    0.0,
+    7.889
+   ],
+   "gain_db": 5.1,
+   "generation_id": "ucKKk2IYqpYtQnzyxd1x"
+  },
+  {
+   "id": "N005",
+   "scene": "S02",
+   "voice": "GANESH",
+   "text": "Sepupu kamu langsung menunjuk. \"Dia yang main-main sama mesinnya!\"",
+   "start": 27.895,
+   "end": 31.378,
+   "trim": [
+    0.06,
+    4.284
+   ],
+   "gain_db": 2.3,
+   "generation_id": "c5t9VlPKoRQCwa4OzrvQ"
+  },
+  {
+   "id": "I001",
+   "scene": "S02",
+   "voice": "ZORIN",
+   "text": "Rexlox! Kamu ngapain?!",
+   "start": 31.508,
+   "end": 33.575,
+   "trim": [
+    0.0,
+    2.508
+   ],
+   "gain_db": -0.1,
+   "generation_id": "xoHzOYNplxDcoTiHaOfU"
+  },
+  {
+   "id": "R003",
+   "scene": "S02",
+   "voice": "REHAN",
+   "text": "Bukan aku, Bu! Aku mau nolong Nenek!",
+   "start": 33.705,
+   "end": 36.639,
+   "trim": [
+    0.0,
+    3.553
+   ],
+   "gain_db": -0.5,
+   "generation_id": "uLTz6f7GJozJAMigMx1k"
+  },
+  {
+   "id": "N006",
+   "scene": "S03",
+   "voice": "GANESH",
+   "text": "Lalu Nenek membuka mata... dan melepas selang napasnya sendiri.",
+   "start": 36.969,
+   "end": 40.429,
+   "trim": [
+    0.091,
+    4.284
+   ],
+   "gain_db": 2.7,
+   "generation_id": "mUThyrEcJOUNoez7D1M6"
+  },
+  {
+   "id": "E001",
+   "scene": "S03",
+   "voice": "NINGSIH",
+   "text": "Nenek nggak tidur. Nenek lihat semuanya.",
+   "start": 40.559,
+   "end": 43.336,
+   "trim": [
+    0.108,
+    3.474
+   ],
+   "gain_db": 3.1,
+   "generation_id": "vSV860iXmMMNlw3GCxCr"
+  },
+  {
+   "id": "E002",
+   "scene": "S03",
+   "voice": "NINGSIH",
+   "text": "Mesin itu sudah dua hari nggak Nenek pakai. Yang tadi cabut kabel itu bukan cucu Nenek yang ini.",
+   "start": 43.466,
+   "end": 48.598,
+   "trim": [
+    0.085,
+    6.269
+   ],
+   "gain_db": 3.1,
+   "generation_id": "zdQGVvZy4pYlbDAzNQBy"
+  },
+  {
+   "id": "N007",
+   "scene": "S04",
+   "voice": "GANESH",
+   "text": "Sepupu kamu menangis. \"Maaf, Nek... aku takut dimarahi.\"",
+   "start": 48.928,
+   "end": 53.172,
+   "trim": [
+    0.11,
+    5.251
+   ],
+   "gain_db": 10.5,
+   "generation_id": "V7Gk0IpdmBvYaJbCyUCd"
+  },
+  {
+   "id": "E003",
+   "scene": "S04",
+   "voice": "NINGSIH",
+   "text": "Takut itu wajar. Tapi menyalahkan orang lain... itu yang bikin Nenek sedih.",
+   "start": 53.302,
+   "end": 58.247,
+   "trim": [
+    0.083,
+    6.034
+   ],
+   "gain_db": 6.0,
+   "generation_id": "vtyeL7vX661E3AX5U4EP"
+  },
+  {
+   "id": "N008",
+   "scene": "S04",
+   "voice": "GANESH",
+   "text": "Sepupu kamu minta maaf ke kamu juga. Sore itu, kalian bertiga makan bubur rumah sakit bareng... dan HP-nya dicas di luar.",
+   "start": 58.377,
+   "end": 65.057,
+   "trim": [
+    0.063,
+    8.124
+   ],
+   "gain_db": 6.9,
+   "generation_id": "xF2DfkYF2BCXKJK1p7On"
+  },
+  {
+   "id": "N009",
+   "scene": "S04",
+   "voice": "GANESH",
+   "text": "Komentar NENEK kalau kamu juga bakal nolong nenekmu!",
+   "start": 65.187,
+   "end": 68.204,
+   "trim": [
+    0.066,
+    3.709
+   ],
+   "gain_db": 5.0,
+   "generation_id": "Lx12XfWA9Me4N75AP4PC"
+  }
+ ]
+}

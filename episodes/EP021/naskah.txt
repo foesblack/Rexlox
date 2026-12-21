@@ -1,0 +1,28 @@
+REXLOX EP021 — Di Dunia Ini, AIR Lebih Mahal dari RUMAH😢💧
+NASKAH FINAL — dikunci pemilik 19 Desember 2026 ("sudah buatkan mp3 nya"). Narasi: eleven_v4, gaya excited, tempo 1,2×. Tanpa musik latar (SFX dibuat Claude di kode).
+Suara: Narator GANESH (N), Rexlox REHAN (R), Ibu ZORIN (I), Ayah MIZANI (A), Pak RT DANY (P), Nenek NINGSIH (E).
+Tokoh lain tidak bersuara; reaksi lewat gerak dan teks komik.
+Label dan judul bagian tidak dibacakan.
+
+[HOOK]
+N001 NARATOR [dramatic]: Di dunia ini, satu botol AIR lebih mahal daripada sebuah rumah.
+
+[DUNIA KERING]
+N002 NARATOR [sad]: Laut sudah kering. Sungai hilang. Hujan begitu jarang sampai Adik kamu belum pernah melihatnya.
+N003 NARATOR [sad]: Tiap pagi, tiap keluarga cuma dapat satu jeriken kecil. Ibu menyimpan setiap tetes, bahkan air bekas mencuci sayur.
+N004 NARATOR [tense]: Lalu pengumuman: air mancur kota akan DITUTUP. Kata Juragan Air, airnya hampir habis.
+
+[PENEMUAN]
+N005 NARATOR [curious, excited]: Di stasiun kereta tua, kamu menemukan pipa karatan yang menetes. Kamu ikuti pipanya ke dalam terowongan...
+N006 NARATOR [amazed]: Dan di ujungnya... DANAU bawah tanah, penuh sampai ke langit-langit! Cukup untuk satu kota bertahun-tahun.
+N007 NARATOR [tense]: Ada ruang kendali. Kerannya sengaja DITUTUP. Dan ada buku catatan: Juragan Air sudah tahu dari dulu, dan menjual airnya diam-diam ke orang kaya.
+
+[KETAHUAN]
+N008 NARATOR [dramatic]: Penjaga datang dan membawa kamu ke kantor Juragan Air. Dia menawarkan air GRATIS seumur hidup... asal kamu diam.
+R001 Rexlox [nervous, then brave]: Kalau danau itu memang punya Juragan... kenapa takut ketahuan?
+N009 NARATOR [excited]: Juragan Air tidak bisa menjawab. Dan saat itu, temanmu sudah mengirim foto buku catatan ke LAYAR balai warga!
+
+[ENDING]
+N010 NARATOR [warm, emotional]: Satu kota datang. Juragan Air menunduk malu... lalu ikut memutar keran. Air mancur menyala lagi untuk pertama kalinya setelah bertahun-tahun.
+N011 NARATOR [happy]: Adik kamu berdiri di bawah air mancur, tertawa basah kuyup. Hari itu, satu kota main air bareng.
+N012 NARATOR [playful]: Komentar AIR kalau kamu nggak akan diam!

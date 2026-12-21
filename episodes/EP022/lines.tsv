@@ -1,0 +1,16 @@
+S00	N001	GANESH	[dramatic] Kamu masuk ke kamar rumah sakit Nenek... dan melihat sepupu kamu mencabut kabel MESIN NAPAS Nenek, cuma buat ngecas HP.	sedang	-
+S01	R001	REHAN	[panicked] Eh! Itu buat Nenek napas!	sedang	-
+S01	N002	GANESH	[tense] Sepupu kamu memutar mata. "Santai. Nenek lagi tidur. Nggak bakal sadar."	sedang	-
+S01	N003	GANESH	[tense, fast] Kamu lari ke tombol panggil suster... tapi sepupu kamu menghalangi. Kamu teriak sekeras-kerasnya.	sedang	-
+S01	R002	REHAN	[shouting] TOLONG! Suster!	sedang	-
+S02	N004	GANESH	[dramatic] Pintu terbuka. Ibu dan suster masuk. Kabelnya tercabut... dan yang berdiri paling dekat mesin itu: KAMU.	sedang	-
+S02	N005	GANESH	[sad, tense] Sepupu kamu langsung menunjuk. "Dia yang main-main sama mesinnya!"	sedang	-
+S02	I001	ZORIN	[stern, disappointed] Rexlox! Kamu ngapain?!	sedang	-
+S02	R003	REHAN	[pleading] Bukan aku, Bu! Aku mau nolong Nenek!	sedang	-
+S03	N006	GANESH	[surprised] Lalu Nenek membuka mata... dan melepas selang napasnya sendiri.	sedang	-
+S03	E001	NINGSIH	[calm, firm] Nenek nggak tidur. Nenek lihat semuanya.	sedang	-
+S03	E002	NINGSIH	[warm] Mesin itu sudah dua hari nggak Nenek pakai. Yang tadi cabut kabel itu bukan cucu Nenek yang ini.	sedang	-
+S04	N007	GANESH	[gentle] Sepupu kamu menangis. "Maaf, Nek... aku takut dimarahi."	sedang	-
+S04	E003	NINGSIH	[warm, wise] Takut itu wajar. Tapi menyalahkan orang lain... itu yang bikin Nenek sedih.	sedang	-
+S04	N008	GANESH	[warm] Sepupu kamu minta maaf ke kamu juga. Sore itu, kalian bertiga makan bubur rumah sakit bareng... dan HP-nya dicas di luar.	sedang	-
+S04	N009	GANESH	[playful, warm] Komentar NENEK kalau kamu juga bakal nolong nenekmu!	sedang	-
