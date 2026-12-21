@@ -1,0 +1,686 @@
+{
+ "N001": {
+  "generation_id": "rowCpFsvkkK2oWXNv5lh",
+  "prompt": "[excited] Di dunia ini, setiap jam kamu melek, kamu tambah tua SATU tahun. Setiap jam tidur, kamu muda lagi.",
+  "words": [
+   {
+    "t": "Di",
+    "s": 0.08,
+    "e": 0.16
+   },
+   {
+    "t": "dunia",
+    "s": 0.2,
+    "e": 0.48
+   },
+   {
+    "t": "ini,",
+    "s": 0.56,
+    "e": 1
+   },
+   {
+    "t": "setiap",
+    "s": 1.12,
+    "e": 1.44
+   },
+   {
+    "t": "jam",
+    "s": 1.6,
+    "e": 1.76
+   },
+   {
+    "t": "kamu",
+    "s": 1.84,
+    "e": 2
+   },
+   {
+    "t": "melek,",
+    "s": 2.08,
+    "e": 2.52
+   },
+   {
+    "t": "kamu",
+    "s": 2.64,
+    "e": 2.8
+   },
+   {
+    "t": "tambah",
+    "s": 2.84,
+    "e": 3.12
+   },
+   {
+    "t": "tua",
+    "s": 3.16,
+    "e": 3.36
+   },
+   {
+    "t": "SATU",
+    "s": 3.44,
+    "e": 3.68
+   },
+   {
+    "t": "tahun.",
+    "s": 4.04,
+    "e": 4.453
+   },
+   {
+    "t": "Setiap",
+    "s": 4.507,
+    "e": 4.72
+   },
+   {
+    "t": "jam",
+    "s": 4.84,
+    "e": 4.96
+   },
+   {
+    "t": "tidur,",
+    "s": 5.08,
+    "e": 5.56
+   },
+   {
+    "t": "kamu",
+    "s": 5.6,
+    "e": 5.76
+   },
+   {
+    "t": "muda",
+    "s": 5.84,
+    "e": 6
+   },
+   {
+    "t": "lagi.",
+    "s": 6.08,
+    "e": 6.64
+   }
+  ]
+ },
+ "N002": {
+  "generation_id": "rK8Uy57jIAZudBqQsX30",
+  "prompt": "[playful] Jadi satu kota tidur jam tujuh malam. Ayah kamu hobi tidur siang... sekarang umurnya ENAM tahun. Kamu yang gandeng dia nyeberang.",
+  "words": [
+   {
+    "t": "Jadi",
+    "s": 0.16,
+    "e": 0.56
+   },
+   {
+    "t": "satu",
+    "s": 0.8,
+    "e": 1.04
+   },
+   {
+    "t": "kota",
+    "s": 1.12,
+    "e": 1.44
+   },
+   {
+    "t": "tidur",
+    "s": 1.52,
+    "e": 1.76
+   },
+   {
+    "t": "jam",
+    "s": 1.84,
+    "e": 1.92
+   },
+   {
+    "t": "tujuh",
+    "s": 2,
+    "e": 2.16
+   },
+   {
+    "t": "malam.",
+    "s": 2.24,
+    "e": 2.92
+   },
+   {
+    "t": "Ayah",
+    "s": 3.12,
+    "e": 3.28
+   },
+   {
+    "t": "kamu",
+    "s": 3.36,
+    "e": 3.68
+   },
+   {
+    "t": "hobi",
+    "s": 3.76,
+    "e": 3.92
+   },
+   {
+    "t": "tidur",
+    "s": 4,
+    "e": 4.16
+   },
+   {
+    "t": "siang...",
+    "s": 4.24,
+    "e": 5.04
+   },
+   {
+    "t": "sekarang",
+    "s": 5.08,
+    "e": 5.44
+   },
+   {
+    "t": "umurnya",
+    "s": 5.48,
+    "e": 5.76
+   },
+   {
+    "t": "ENAM",
+    "s": 5.8,
+    "e": 5.92
+   },
+   {
+    "t": "tahun.",
+    "s": 6,
+    "e": 6.72
+   },
+   {
+    "t": "Kamu",
+    "s": 6.827,
+    "e": 7.04
+   },
+   {
+    "t": "yang",
+    "s": 7.12,
+    "e": 7.2
+   },
+   {
+    "t": "gandeng",
+    "s": 7.24,
+    "e": 7.52
+   },
+   {
+    "t": "dia",
+    "s": 7.6,
+    "e": 7.68
+   },
+   {
+    "t": "nyeberang.",
+    "s": 7.72,
+    "e": 8.4
+   }
+  ]
+ },
+ "N003": {
+  "generation_id": "hgbGOCNVQkEyOeOOOQ63",
+  "prompt": "[dramatic] Tapi adik kamu nggak tidur tiga hari. Sekarang dia NENEK-NENEK. Masih pakai pita pink... tapi pakai kacamata dan tongkat.",
+  "words": [
+   {
+    "t": "Tapi",
+    "s": 0.069,
+    "e": 0.32
+   },
+   {
+    "t": "adik",
+    "s": 0.4,
+    "e": 0.56
+   },
+   {
+    "t": "kamu",
+    "s": 0.6,
+    "e": 0.8
+   },
+   {
+    "t": "nggak",
+    "s": 0.84,
+    "e": 0.96
+   },
+   {
+    "t": "tidur",
+    "s": 1.12,
+    "e": 1.52
+   },
+   {
+    "t": "tiga",
+    "s": 1.56,
+    "e": 1.76
+   },
+   {
+    "t": "hari.",
+    "s": 1.84,
+    "e": 2.36
+   },
+   {
+    "t": "Sekarang",
+    "s": 2.56,
+    "e": 2.88
+   },
+   {
+    "t": "dia",
+    "s": 2.96,
+    "e": 3.12
+   },
+   {
+    "t": "NENEK-NENEK.",
+    "s": 3.16,
+    "e": 3.84
+   },
+   {
+    "t": "Masih",
+    "s": 4.24,
+    "e": 4.48
+   },
+   {
+    "t": "pakai",
+    "s": 4.56,
+    "e": 4.72
+   },
+   {
+    "t": "pita",
+    "s": 4.76,
+    "e": 5.04
+   },
+   {
+    "t": "pink...",
+    "s": 5.12,
+    "e": 5.76
+   },
+   {
+    "t": "tapi",
+    "s": 5.893,
+    "e": 6.16
+   },
+   {
+    "t": "pakai",
+    "s": 6.32,
+    "e": 6.52
+   },
+   {
+    "t": "kacamata",
+    "s": 6.56,
+    "e": 7.12
+   },
+   {
+    "t": "dan",
+    "s": 7.2,
+    "e": 7.28
+   },
+   {
+    "t": "tongkat.",
+    "s": 7.36,
+    "e": 8.08
+   }
+  ]
+ },
+ "I001": {
+  "generation_id": "KzmJDo69WGMHPlTQZ7Xj",
+  "prompt": "[stern] Kamu yang bikin begini. Kamu yang beresin!",
+  "words": [
+   {
+    "t": "Kamu",
+    "s": 0.08,
+    "e": 0.4
+   },
+   {
+    "t": "yang",
+    "s": 0.48,
+    "e": 0.56
+   },
+   {
+    "t": "bikin",
+    "s": 0.6,
+    "e": 0.8
+   },
+   {
+    "t": "begini.",
+    "s": 0.96,
+    "e": 1.4
+   },
+   {
+    "t": "Kamu",
+    "s": 1.6,
+    "e": 1.84
+   },
+   {
+    "t": "yang",
+    "s": 1.92,
+    "e": 2
+   },
+   {
+    "t": "beresin!",
+    "s": 2.08,
+    "e": 2.8
+   }
+  ]
+ },
+ "N004": {
+  "generation_id": "sCJTS6kvOV1rhOaRnF0D",
+  "prompt": "[playful, fast] Kamu bacakan buku paling membosankan. Yang tidur malah Ayah... sekarang dia BAYI.",
+  "words": [
+   {
+    "t": "Kamu",
+    "s": 0,
+    "e": 0.24
+   },
+   {
+    "t": "bacakan",
+    "s": 0.36,
+    "e": 0.72
+   },
+   {
+    "t": "buku",
+    "s": 0.8,
+    "e": 1.12
+   },
+   {
+    "t": "paling",
+    "s": 1.36,
+    "e": 1.76
+   },
+   {
+    "t": "membosankan.",
+    "s": 1.8,
+    "e": 2.88
+   },
+   {
+    "t": "Yang",
+    "s": 3.12,
+    "e": 3.28
+   },
+   {
+    "t": "tidur",
+    "s": 3.36,
+    "e": 3.68
+   },
+   {
+    "t": "malah",
+    "s": 3.76,
+    "e": 4
+   },
+   {
+    "t": "Ayah...",
+    "s": 4.16,
+    "e": 5.2
+   },
+   {
+    "t": "sekarang",
+    "s": 5.28,
+    "e": 5.6
+   },
+   {
+    "t": "dia",
+    "s": 5.72,
+    "e": 5.84
+   },
+   {
+    "t": "BAYI.",
+    "s": 5.88,
+    "e": 6.64
+   }
+  ]
+ },
+ "N005": {
+  "generation_id": "dbpssZDK5aUs67d0VHsE",
+  "prompt": "[gentle] Jam tiga pagi, adik kamu jalan pakai tongkat ke benteng selimut kamu. Tulisannya: DILARANG ANAK KECIL.",
+  "words": [
+   {
+    "t": "Jam",
+    "s": 0.16,
+    "e": 0.32
+   },
+   {
+    "t": "tiga",
+    "s": 0.4,
+    "e": 0.56
+   },
+   {
+    "t": "pagi,",
+    "s": 0.64,
+    "e": 1.44
+   },
+   {
+    "t": "adik",
+    "s": 1.52,
+    "e": 1.68
+   },
+   {
+    "t": "kamu",
+    "s": 1.76,
+    "e": 1.92
+   },
+   {
+    "t": "jalan",
+    "s": 2,
+    "e": 2.32
+   },
+   {
+    "t": "pakai",
+    "s": 2.4,
+    "e": 2.56
+   },
+   {
+    "t": "tongkat",
+    "s": 2.64,
+    "e": 3.04
+   },
+   {
+    "t": "ke",
+    "s": 3.12,
+    "e": 3.2
+   },
+   {
+    "t": "benteng",
+    "s": 3.24,
+    "e": 3.6
+   },
+   {
+    "t": "selimut",
+    "s": 3.68,
+    "e": 3.92
+   },
+   {
+    "t": "kamu.",
+    "s": 4,
+    "e": 4.48
+   },
+   {
+    "t": "Tulisannya:",
+    "s": 4.64,
+    "e": 5.44
+   },
+   {
+    "t": "DILARANG",
+    "s": 5.68,
+    "e": 6.24
+   },
+   {
+    "t": "ANAK",
+    "s": 6.4,
+    "e": 6.64
+   },
+   {
+    "t": "KECIL.",
+    "s": 6.72,
+    "e": 7.36
+   }
+  ]
+ },
+ "R001": {
+  "generation_id": "F7kPXsZzwcokc9JqTGBp",
+  "prompt": "[surprised, soft] Jadi... kamu begadang biar boleh main sama aku?",
+  "words": [
+   {
+    "t": "Jadi...",
+    "s": 0.16,
+    "e": 0.96
+   },
+   {
+    "t": "kamu",
+    "s": 1.2,
+    "e": 1.44
+   },
+   {
+    "t": "begadang",
+    "s": 1.6,
+    "e": 2.08
+   },
+   {
+    "t": "biar",
+    "s": 2.16,
+    "e": 2.32
+   },
+   {
+    "t": "boleh",
+    "s": 2.4,
+    "e": 2.6
+   },
+   {
+    "t": "main",
+    "s": 2.64,
+    "e": 2.8
+   },
+   {
+    "t": "sama",
+    "s": 2.88,
+    "e": 3.04
+   },
+   {
+    "t": "aku?",
+    "s": 3.2,
+    "e": 3.92
+   }
+  ]
+ },
+ "N006": {
+  "generation_id": "DkR9QXxojDnQ4TVuGavo",
+  "prompt": "[warm] Kamu ganti tulisannya: ADIK BOLEH MASUK, UMUR BERAPA PUN. Dia tidur di lengan kamu... dan pelan-pelan kecil lagi.",
+  "words": [
+   {
+    "t": "Kamu",
+    "s": 0.067,
+    "e": 0.24
+   },
+   {
+    "t": "ganti",
+    "s": 0.32,
+    "e": 0.56
+   },
+   {
+    "t": "tulisannya:",
+    "s": 0.6,
+    "e": 1.4
+   },
+   {
+    "t": "ADIK",
+    "s": 1.6,
+    "e": 1.92
+   },
+   {
+    "t": "BOLEH",
+    "s": 2,
+    "e": 2.2
+   },
+   {
+    "t": "MASUK,",
+    "s": 2.24,
+    "e": 2.76
+   },
+   {
+    "t": "UMUR",
+    "s": 2.88,
+    "e": 3.2
+   },
+   {
+    "t": "BERAPA",
+    "s": 3.28,
+    "e": 3.6
+   },
+   {
+    "t": "PUN.",
+    "s": 3.68,
+    "e": 4.16
+   },
+   {
+    "t": "Dia",
+    "s": 4.4,
+    "e": 4.56
+   },
+   {
+    "t": "tidur",
+    "s": 4.64,
+    "e": 5.04
+   },
+   {
+    "t": "di",
+    "s": 5.08,
+    "e": 5.12
+   },
+   {
+    "t": "lengan",
+    "s": 5.16,
+    "e": 5.44
+   },
+   {
+    "t": "kamu...",
+    "s": 5.48,
+    "e": 6.32
+   },
+   {
+    "t": "dan",
+    "s": 6.48,
+    "e": 6.64
+   },
+   {
+    "t": "pelan-pelan",
+    "s": 6.88,
+    "e": 7.52
+   },
+   {
+    "t": "kecil",
+    "s": 7.68,
+    "e": 8
+   },
+   {
+    "t": "lagi.",
+    "s": 8.12,
+    "e": 8.64
+   }
+  ]
+ },
+ "N007": {
+  "generation_id": "FWVYmzOOPJpePzXK5E3R",
+  "prompt": "[playful] Komentar BOBO kalau kamu juga suka begadang!",
+  "words": [
+   {
+    "t": "Komentar",
+    "s": 0.08,
+    "e": 0.48
+   },
+   {
+    "t": "BOBO",
+    "s": 0.64,
+    "e": 1.2
+   },
+   {
+    "t": "kalau",
+    "s": 1.28,
+    "e": 1.52
+   },
+   {
+    "t": "kamu",
+    "s": 1.6,
+    "e": 1.92
+   },
+   {
+    "t": "juga",
+    "s": 2,
+    "e": 2.16
+   },
+   {
+    "t": "suka",
+    "s": 2.2,
+    "e": 2.4
+   },
+   {
+    "t": "begadang!",
+    "s": 2.52,
+    "e": 3.36
+   }
+  ]
+ }
+}

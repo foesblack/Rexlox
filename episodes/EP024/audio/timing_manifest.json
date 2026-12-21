@@ -1,0 +1,132 @@
+{
+ "duration_planned": 45.908,
+ "duration_mp3": 45.949388,
+ "lines": [
+  {
+   "id": "N001",
+   "scene": "S00",
+   "voice": "GANESH",
+   "text": "Di dunia ini, kalau ada yang hilang gara-gara kamu... dia akan lahir lagi jadi ADIKMU.",
+   "start": 0.1,
+   "end": 5.301,
+   "trim": [
+    0.0,
+    6.269
+   ],
+   "gain_db": 3.8,
+   "generation_id": "JdyMiJ9AIva6BNw5QWf6"
+  },
+  {
+   "id": "N002",
+   "scene": "S00",
+   "voice": "GANESH",
+   "text": "Dulu kamu lupa menutup pagar. Oren, kucing kesayangan kamu, kabur... dan nggak pernah pulang.",
+   "start": 5.431,
+   "end": 11.961,
+   "trim": [
+    0.081,
+    7.967
+   ],
+   "gain_db": 10.5,
+   "generation_id": "i4vT88v8taoLdj5107NQ"
+  },
+  {
+   "id": "N003",
+   "scene": "S01",
+   "voice": "GANESH",
+   "text": "Setahun kemudian, adik kamu lahir. Dia suka ikan asin, tidur di atas kulkas... dan kalau kamu lewat, dia MENATAP kamu.",
+   "start": 12.291,
+   "end": 19.603,
+   "trim": [
+    0.042,
+    8.829
+   ],
+   "gain_db": 6.8,
+   "generation_id": "3c9AlUHk90ZEGelkvAGs"
+  },
+  {
+   "id": "R001",
+   "scene": "S01",
+   "voice": "REHAN",
+   "text": "Dia... masih marah sama aku?",
+   "start": 19.733,
+   "end": 21.986,
+   "trim": [
+    0.177,
+    2.926
+   ],
+   "gain_db": 5.7,
+   "generation_id": "fAYR0rwWibcR9TT43tUJ"
+  },
+  {
+   "id": "N004",
+   "scene": "S01",
+   "voice": "GANESH",
+   "text": "Suatu sore, adik kamu menarik tangan kamu ke taman. Ke kolam... tempat Oren dulu terakhir terlihat.",
+   "start": 22.116,
+   "end": 27.512,
+   "trim": [
+    0.082,
+    6.609
+   ],
+   "gain_db": 8.7,
+   "generation_id": "HjzAlLrfxbkD0Kc8UbBh"
+  },
+  {
+   "id": "N005",
+   "scene": "S02",
+   "voice": "GANESH",
+   "text": "Kamu terpeleset dan jatuh ke kolam! Kamu pikir adik kamu bakal diam saja...",
+   "start": 27.842,
+   "end": 31.443,
+   "trim": [
+    0.0,
+    4.362
+   ],
+   "gain_db": 1.9,
+   "generation_id": "TCZL5Sz1qnoaeL6eS4vI"
+  },
+  {
+   "id": "N006",
+   "scene": "S02",
+   "voice": "GANESH",
+   "text": "Tapi dia langsung teriak minta tolong, dan menarik baju kamu sekuat tenaga sampai kamu naik.",
+   "start": 31.573,
+   "end": 35.96,
+   "trim": [
+    0.032,
+    5.329
+   ],
+   "gain_db": 3.0,
+   "generation_id": "N4NfuliSz0EG19ggdOmp"
+  },
+  {
+   "id": "N007",
+   "scene": "S03",
+   "voice": "GANESH",
+   "text": "Dia memeluk kamu dan bilang, \"Meong.\" Oren sudah lama memaafkan kamu. Dia cuma mau main sama kamu lagi.",
+   "start": 36.29,
+   "end": 42.59,
+   "trim": [
+    0.047,
+    7.628
+   ],
+   "gain_db": 8.3,
+   "generation_id": "yjyrPQfSxRekcNzp68ot"
+  },
+  {
+   "id": "N008",
+   "scene": "S03",
+   "voice": "GANESH",
+   "text": "Komentar MEONG kalau kamu sayang kucing kamu!",
+   "start": 42.72,
+   "end": 45.658,
+   "trim": [
+    0.0,
+    3.553
+   ],
+   "gain_db": 3.3,
+   "generation_id": "oFDho1fIMa8rz6y76teW"
+  }
+ ]
+}

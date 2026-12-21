@@ -1,0 +1,671 @@
+{
+ "N001": {
+  "generation_id": "JdyMiJ9AIva6BNw5QWf6",
+  "prompt": "[dramatic] Di dunia ini, kalau ada yang hilang gara-gara kamu... dia akan lahir lagi jadi ADIKMU.",
+  "words": [
+   {
+    "t": "Di",
+    "s": 0.08,
+    "e": 0.16
+   },
+   {
+    "t": "dunia",
+    "s": 0.2,
+    "e": 0.48
+   },
+   {
+    "t": "ini,",
+    "s": 0.56,
+    "e": 1.2
+   },
+   {
+    "t": "kalau",
+    "s": 1.28,
+    "e": 1.52
+   },
+   {
+    "t": "ada",
+    "s": 1.6,
+    "e": 1.84
+   },
+   {
+    "t": "yang",
+    "s": 1.92,
+    "e": 2
+   },
+   {
+    "t": "hilang",
+    "s": 2.08,
+    "e": 2.32
+   },
+   {
+    "t": "gara-gara",
+    "s": 2.36,
+    "e": 2.72
+   },
+   {
+    "t": "kamu...",
+    "s": 2.8,
+    "e": 3.76
+   },
+   {
+    "t": "dia",
+    "s": 3.88,
+    "e": 4
+   },
+   {
+    "t": "akan",
+    "s": 4.08,
+    "e": 4.24
+   },
+   {
+    "t": "lahir",
+    "s": 4.32,
+    "e": 4.64
+   },
+   {
+    "t": "lagi",
+    "s": 4.8,
+    "e": 5
+   },
+   {
+    "t": "jadi",
+    "s": 5.04,
+    "e": 5.28
+   },
+   {
+    "t": "ADIKMU.",
+    "s": 5.4,
+    "e": 6.24
+   }
+  ]
+ },
+ "N002": {
+  "generation_id": "i4vT88v8taoLdj5107NQ",
+  "prompt": "[sad] Dulu kamu lupa menutup pagar. Oren, kucing kesayangan kamu, kabur... dan nggak pernah pulang.",
+  "words": [
+   {
+    "t": "Dulu",
+    "s": 0.16,
+    "e": 0.48
+   },
+   {
+    "t": "kamu",
+    "s": 0.88,
+    "e": 1.12
+   },
+   {
+    "t": "lupa",
+    "s": 1.16,
+    "e": 1.44
+   },
+   {
+    "t": "menutup",
+    "s": 1.52,
+    "e": 1.92
+   },
+   {
+    "t": "pagar.",
+    "s": 2.04,
+    "e": 2.68
+   },
+   {
+    "t": "Oren,",
+    "s": 2.96,
+    "e": 3.52
+   },
+   {
+    "t": "kucing",
+    "s": 3.68,
+    "e": 3.92
+   },
+   {
+    "t": "kesayangan",
+    "s": 4,
+    "e": 4.32
+   },
+   {
+    "t": "kamu,",
+    "s": 4.4,
+    "e": 5
+   },
+   {
+    "t": "kabur...",
+    "s": 5.2,
+    "e": 6
+   },
+   {
+    "t": "dan",
+    "s": 6.24,
+    "e": 6.48
+   },
+   {
+    "t": "nggak",
+    "s": 6.8,
+    "e": 6.933
+   },
+   {
+    "t": "pernah",
+    "s": 6.96,
+    "e": 7.28
+   },
+   {
+    "t": "pulang.",
+    "s": 7.32,
+    "e": 8
+   }
+  ]
+ },
+ "N003": {
+  "generation_id": "3c9AlUHk90ZEGelkvAGs",
+  "prompt": "[tense] Setahun kemudian, adik kamu lahir. Dia suka ikan asin, tidur di atas kulkas... dan kalau kamu lewat, dia MENATAP kamu.",
+  "words": [
+   {
+    "t": "Setahun",
+    "s": 0.08,
+    "e": 0.48
+   },
+   {
+    "t": "kemudian,",
+    "s": 0.533,
+    "e": 1.52
+   },
+   {
+    "t": "adik",
+    "s": 1.6,
+    "e": 1.72
+   },
+   {
+    "t": "kamu",
+    "s": 1.76,
+    "e": 1.92
+   },
+   {
+    "t": "lahir.",
+    "s": 2,
+    "e": 2.64
+   },
+   {
+    "t": "Dia",
+    "s": 2.88,
+    "e": 3.04
+   },
+   {
+    "t": "suka",
+    "s": 3.08,
+    "e": 3.28
+   },
+   {
+    "t": "ikan",
+    "s": 3.4,
+    "e": 3.52
+   },
+   {
+    "t": "asin,",
+    "s": 3.6,
+    "e": 4.4
+   },
+   {
+    "t": "tidur",
+    "s": 4.48,
+    "e": 4.64
+   },
+   {
+    "t": "di",
+    "s": 4.68,
+    "e": 4.72
+   },
+   {
+    "t": "atas",
+    "s": 4.8,
+    "e": 4.96
+   },
+   {
+    "t": "kulkas...",
+    "s": 5.04,
+    "e": 6.16
+   },
+   {
+    "t": "dan",
+    "s": 6.24,
+    "e": 6.32
+   },
+   {
+    "t": "kalau",
+    "s": 6.4,
+    "e": 6.52
+   },
+   {
+    "t": "kamu",
+    "s": 6.56,
+    "e": 6.72
+   },
+   {
+    "t": "lewat,",
+    "s": 6.8,
+    "e": 7.6
+   },
+   {
+    "t": "dia",
+    "s": 7.68,
+    "e": 7.76
+   },
+   {
+    "t": "MENATAP",
+    "s": 7.8,
+    "e": 8.16
+   },
+   {
+    "t": "kamu.",
+    "s": 8.24,
+    "e": 8.88
+   }
+  ]
+ },
+ "R001": {
+  "generation_id": "fAYR0rwWibcR9TT43tUJ",
+  "prompt": "[nervous, whispering] Dia... masih marah sama aku?",
+  "words": [
+   {
+    "t": "Dia...",
+    "s": 0.24,
+    "e": 0.84
+   },
+   {
+    "t": "masih",
+    "s": 1.04,
+    "e": 1.36
+   },
+   {
+    "t": "marah",
+    "s": 1.44,
+    "e": 1.76
+   },
+   {
+    "t": "sama",
+    "s": 1.84,
+    "e": 2.08
+   },
+   {
+    "t": "aku?",
+    "s": 2.16,
+    "e": 2.88
+   }
+  ]
+ },
+ "N004": {
+  "generation_id": "HjzAlLrfxbkD0Kc8UbBh",
+  "prompt": "[tense] Suatu sore, adik kamu menarik tangan kamu ke taman. Ke kolam... tempat Oren dulu terakhir terlihat.",
+  "words": [
+   {
+    "t": "Suatu",
+    "s": 0.16,
+    "e": 0.4
+   },
+   {
+    "t": "sore,",
+    "s": 0.48,
+    "e": 1.28
+   },
+   {
+    "t": "adik",
+    "s": 1.36,
+    "e": 1.52
+   },
+   {
+    "t": "kamu",
+    "s": 1.56,
+    "e": 1.76
+   },
+   {
+    "t": "menarik",
+    "s": 1.84,
+    "e": 2.08
+   },
+   {
+    "t": "tangan",
+    "s": 2.16,
+    "e": 2.32
+   },
+   {
+    "t": "kamu",
+    "s": 2.4,
+    "e": 2.56
+   },
+   {
+    "t": "ke",
+    "s": 2.64,
+    "e": 2.72
+   },
+   {
+    "t": "taman.",
+    "s": 2.853,
+    "e": 3.2
+   },
+   {
+    "t": "Ke",
+    "s": 3.6,
+    "e": 3.76
+   },
+   {
+    "t": "kolam...",
+    "s": 3.88,
+    "e": 4.56
+   },
+   {
+    "t": "tempat",
+    "s": 4.64,
+    "e": 4.8
+   },
+   {
+    "t": "Oren",
+    "s": 4.88,
+    "e": 5.2
+   },
+   {
+    "t": "dulu",
+    "s": 5.28,
+    "e": 5.44
+   },
+   {
+    "t": "terakhir",
+    "s": 5.52,
+    "e": 5.84
+   },
+   {
+    "t": "terlihat.",
+    "s": 5.92,
+    "e": 6.64
+   }
+  ]
+ },
+ "N005": {
+  "generation_id": "TCZL5Sz1qnoaeL6eS4vI",
+  "prompt": "[dramatic, fast] Kamu terpeleset dan jatuh ke kolam! Kamu pikir adik kamu bakal diam saja...",
+  "words": [
+   {
+    "t": "Kamu",
+    "s": 0.072,
+    "e": 0.24
+   },
+   {
+    "t": "terpeleset",
+    "s": 0.32,
+    "e": 0.72
+   },
+   {
+    "t": "dan",
+    "s": 0.84,
+    "e": 0.96
+   },
+   {
+    "t": "jatuh",
+    "s": 1,
+    "e": 1.28
+   },
+   {
+    "t": "ke",
+    "s": 1.36,
+    "e": 1.44
+   },
+   {
+    "t": "kolam!",
+    "s": 1.52,
+    "e": 1.96
+   },
+   {
+    "t": "Kamu",
+    "s": 2.16,
+    "e": 2.32
+   },
+   {
+    "t": "pikir",
+    "s": 2.4,
+    "e": 2.64
+   },
+   {
+    "t": "adik",
+    "s": 2.72,
+    "e": 2.84
+   },
+   {
+    "t": "kamu",
+    "s": 2.88,
+    "e": 3.04
+   },
+   {
+    "t": "bakal",
+    "s": 3.12,
+    "e": 3.28
+   },
+   {
+    "t": "diam",
+    "s": 3.36,
+    "e": 3.52
+   },
+   {
+    "t": "saja...",
+    "s": 3.6,
+    "e": 4.32
+   }
+  ]
+ },
+ "N006": {
+  "generation_id": "N4NfuliSz0EG19ggdOmp",
+  "prompt": "[surprised] Tapi dia langsung teriak minta tolong, dan menarik baju kamu sekuat tenaga sampai kamu naik.",
+  "words": [
+   {
+    "t": "Tapi",
+    "s": 0.07,
+    "e": 0.24
+   },
+   {
+    "t": "dia",
+    "s": 0.32,
+    "e": 0.4
+   },
+   {
+    "t": "langsung",
+    "s": 0.48,
+    "e": 0.72
+   },
+   {
+    "t": "teriak",
+    "s": 0.8,
+    "e": 1.04
+   },
+   {
+    "t": "minta",
+    "s": 1.12,
+    "e": 1.28
+   },
+   {
+    "t": "tolong,",
+    "s": 1.36,
+    "e": 2.08
+   },
+   {
+    "t": "dan",
+    "s": 2.16,
+    "e": 2.24
+   },
+   {
+    "t": "menarik",
+    "s": 2.36,
+    "e": 2.72
+   },
+   {
+    "t": "baju",
+    "s": 2.76,
+    "e": 2.96
+   },
+   {
+    "t": "kamu",
+    "s": 3.04,
+    "e": 3.2
+   },
+   {
+    "t": "sekuat",
+    "s": 3.28,
+    "e": 3.52
+   },
+   {
+    "t": "tenaga",
+    "s": 3.64,
+    "e": 4.08
+   },
+   {
+    "t": "sampai",
+    "s": 4.16,
+    "e": 4.56
+   },
+   {
+    "t": "kamu",
+    "s": 4.6,
+    "e": 4.8
+   },
+   {
+    "t": "naik.",
+    "s": 4.88,
+    "e": 5.28
+   }
+  ]
+ },
+ "N007": {
+  "generation_id": "yjyrPQfSxRekcNzp68ot",
+  "prompt": "[warm] Dia memeluk kamu dan bilang, \"Meong.\" Oren sudah lama memaafkan kamu. Dia cuma mau main sama kamu lagi.",
+  "words": [
+   {
+    "t": "Dia",
+    "s": 0.08,
+    "e": 0.16
+   },
+   {
+    "t": "memeluk",
+    "s": 0.24,
+    "e": 0.64
+   },
+   {
+    "t": "kamu",
+    "s": 0.68,
+    "e": 1.04
+   },
+   {
+    "t": "dan",
+    "s": 1.12,
+    "e": 1.2
+   },
+   {
+    "t": "bilang,",
+    "s": 1.28,
+    "e": 1.88
+   },
+   {
+    "t": "\"Meong.\"",
+    "s": 2.08,
+    "e": 2.88
+   },
+   {
+    "t": "Oren",
+    "s": 3.36,
+    "e": 3.6
+   },
+   {
+    "t": "sudah",
+    "s": 3.68,
+    "e": 3.84
+   },
+   {
+    "t": "lama",
+    "s": 3.92,
+    "e": 4.24
+   },
+   {
+    "t": "memaafkan",
+    "s": 4.32,
+    "e": 4.8
+   },
+   {
+    "t": "kamu.",
+    "s": 4.88,
+    "e": 5.28
+   },
+   {
+    "t": "Dia",
+    "s": 5.68,
+    "e": 5.76
+   },
+   {
+    "t": "cuma",
+    "s": 5.84,
+    "e": 6
+   },
+   {
+    "t": "mau",
+    "s": 6.04,
+    "e": 6.16
+   },
+   {
+    "t": "main",
+    "s": 6.24,
+    "e": 6.48
+   },
+   {
+    "t": "sama",
+    "s": 6.52,
+    "e": 6.72
+   },
+   {
+    "t": "kamu",
+    "s": 6.76,
+    "e": 6.96
+   },
+   {
+    "t": "lagi.",
+    "s": 7.08,
+    "e": 7.68
+   }
+  ]
+ },
+ "N008": {
+  "generation_id": "oFDho1fIMa8rz6y76teW",
+  "prompt": "[playful] Komentar MEONG kalau kamu sayang kucing kamu!",
+  "words": [
+   {
+    "t": "Komentar",
+    "s": 0.069,
+    "e": 0.48
+   },
+   {
+    "t": "MEONG",
+    "s": 0.56,
+    "e": 1.2
+   },
+   {
+    "t": "kalau",
+    "s": 1.44,
+    "e": 1.68
+   },
+   {
+    "t": "kamu",
+    "s": 1.76,
+    "e": 2
+   },
+   {
+    "t": "sayang",
+    "s": 2.16,
+    "e": 2.64
+   },
+   {
+    "t": "kucing",
+    "s": 2.68,
+    "e": 2.96
+   },
+   {
+    "t": "kamu!",
+    "s": 3,
+    "e": 3.6
+   }
+  ]
+ }
+}

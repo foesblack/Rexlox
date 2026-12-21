@@ -1,0 +1,540 @@
+{
+ "N001": {
+  "generation_id": "rsfiEFR6ULZeHvt93oHS",
+  "prompt": "[dramatic] Rumah kamu kebanjiran. Kamu lari ke loteng, tempat paling tinggi di rumah.",
+  "words": [
+   {
+    "t": "Rumah",
+    "s": 0.08,
+    "e": 0.32
+   },
+   {
+    "t": "kamu",
+    "s": 0.4,
+    "e": 0.64
+   },
+   {
+    "t": "kebanjiran.",
+    "s": 0.72,
+    "e": 1.6
+   },
+   {
+    "t": "Kamu",
+    "s": 1.84,
+    "e": 2
+   },
+   {
+    "t": "lari",
+    "s": 2.08,
+    "e": 2.32
+   },
+   {
+    "t": "ke",
+    "s": 2.36,
+    "e": 2.4
+   },
+   {
+    "t": "loteng,",
+    "s": 2.52,
+    "e": 3.04
+   },
+   {
+    "t": "tempat",
+    "s": 3.16,
+    "e": 3.36
+   },
+   {
+    "t": "paling",
+    "s": 3.52,
+    "e": 3.84
+   },
+   {
+    "t": "tinggi",
+    "s": 3.96,
+    "e": 4.16
+   },
+   {
+    "t": "di",
+    "s": 4.2,
+    "e": 4.24
+   },
+   {
+    "t": "rumah.",
+    "s": 4.32,
+    "e": 4.96
+   }
+  ]
+ },
+ "N002": {
+  "generation_id": "O62yZ97DQqbE47ZetjOt",
+  "prompt": "[tense] Kalau airnya berhenti, kamu aman. Tapi airnya NGGAK berhenti.",
+  "words": [
+   {
+    "t": "Kalau",
+    "s": 0.08,
+    "e": 0.32
+   },
+   {
+    "t": "airnya",
+    "s": 0.4,
+    "e": 0.64
+   },
+   {
+    "t": "berhenti,",
+    "s": 0.72,
+    "e": 1.36
+   },
+   {
+    "t": "kamu",
+    "s": 1.76,
+    "e": 2
+   },
+   {
+    "t": "aman.",
+    "s": 2.2,
+    "e": 2.48
+   },
+   {
+    "t": "Tapi",
+    "s": 2.96,
+    "e": 3.36
+   },
+   {
+    "t": "airnya",
+    "s": 3.76,
+    "e": 4.08
+   },
+   {
+    "t": "NGGAK",
+    "s": 4.12,
+    "e": 4.24
+   },
+   {
+    "t": "berhenti.",
+    "s": 4.32,
+    "e": 5.2
+   }
+  ]
+ },
+ "N003": {
+  "generation_id": "tuCIHJBbgBnAShZcfXSt",
+  "prompt": "[tense, fast] Air naik ke tangga... masuk lewat pintu loteng... sampai lutut kamu. Nggak ada tempat lagi buat naik.",
+  "words": [
+   {
+    "t": "Air",
+    "s": 0.213,
+    "e": 0.24
+   },
+   {
+    "t": "naik",
+    "s": 0.28,
+    "e": 0.4
+   },
+   {
+    "t": "ke",
+    "s": 0.44,
+    "e": 0.48
+   },
+   {
+    "t": "tangga...",
+    "s": 0.56,
+    "e": 1.08
+   },
+   {
+    "t": "masuk",
+    "s": 1.28,
+    "e": 1.52
+   },
+   {
+    "t": "lewat",
+    "s": 1.56,
+    "e": 1.76
+   },
+   {
+    "t": "pintu",
+    "s": 1.813,
+    "e": 2
+   },
+   {
+    "t": "loteng...",
+    "s": 2.08,
+    "e": 2.48
+   },
+   {
+    "t": "sampai",
+    "s": 2.64,
+    "e": 2.96
+   },
+   {
+    "t": "lutut",
+    "s": 3.04,
+    "e": 3.2
+   },
+   {
+    "t": "kamu.",
+    "s": 3.28,
+    "e": 3.6
+   },
+   {
+    "t": "Nggak",
+    "s": 3.92,
+    "e": 4.053
+   },
+   {
+    "t": "ada",
+    "s": 4.107,
+    "e": 4.16
+   },
+   {
+    "t": "tempat",
+    "s": 4.24,
+    "e": 4.4
+   },
+   {
+    "t": "lagi",
+    "s": 4.52,
+    "e": 4.72
+   },
+   {
+    "t": "buat",
+    "s": 4.8,
+    "e": 4.88
+   },
+   {
+    "t": "naik.",
+    "s": 4.96,
+    "e": 5.52
+   }
+  ]
+ },
+ "R001": {
+  "generation_id": "6IIbdPDwks3wLSX79NzU",
+  "prompt": "[panicked] Ayah! Ibu!",
+  "words": [
+   {
+    "t": "Ayah!",
+    "s": 0.08,
+    "e": 0.68
+   },
+   {
+    "t": "Ibu!",
+    "s": 0.88,
+    "e": 1.76
+   }
+  ]
+ },
+ "N004": {
+  "generation_id": "ftETRLP6lptKDPGJZrC7",
+  "prompt": "[dramatic] Lalu kamu lihat palu tua Ayah di pojok. Kamu pukul atapnya. Lagi. Dan lagi. Air sudah sampai dada kamu!",
+  "words": [
+   {
+    "t": "Lalu",
+    "s": 0.08,
+    "e": 0.4
+   },
+   {
+    "t": "kamu",
+    "s": 0.44,
+    "e": 0.64
+   },
+   {
+    "t": "lihat",
+    "s": 0.72,
+    "e": 1.04
+   },
+   {
+    "t": "palu",
+    "s": 1.12,
+    "e": 1.32
+   },
+   {
+    "t": "tua",
+    "s": 1.36,
+    "e": 1.52
+   },
+   {
+    "t": "Ayah",
+    "s": 1.6,
+    "e": 1.84
+   },
+   {
+    "t": "di",
+    "s": 1.88,
+    "e": 1.92
+   },
+   {
+    "t": "pojok.",
+    "s": 2,
+    "e": 2.56
+   },
+   {
+    "t": "Kamu",
+    "s": 2.72,
+    "e": 2.96
+   },
+   {
+    "t": "pukul",
+    "s": 3.12,
+    "e": 3.36
+   },
+   {
+    "t": "atapnya.",
+    "s": 3.44,
+    "e": 4.08
+   },
+   {
+    "t": "Lagi.",
+    "s": 4.24,
+    "e": 4.84
+   },
+   {
+    "t": "Dan",
+    "s": 4.96,
+    "e": 5.12
+   },
+   {
+    "t": "lagi.",
+    "s": 5.2,
+    "e": 5.76
+   },
+   {
+    "t": "Air",
+    "s": 5.92,
+    "e": 6.24
+   },
+   {
+    "t": "sudah",
+    "s": 6.28,
+    "e": 6.48
+   },
+   {
+    "t": "sampai",
+    "s": 6.64,
+    "e": 6.96
+   },
+   {
+    "t": "dada",
+    "s": 7,
+    "e": 7.2
+   },
+   {
+    "t": "kamu!",
+    "s": 7.24,
+    "e": 7.84
+   }
+  ]
+ },
+ "N005": {
+  "generation_id": "zZLIxpdkveJCbao83F4i",
+  "prompt": "[excited] KRAK! Atapnya bolong. Kamu merangkak keluar ke tengah hujan... dan di bawah, Ayah dan Ibu datang naik perahu karet!",
+  "words": [
+   {
+    "t": "KRAK!",
+    "s": 0.069,
+    "e": 0.6
+   },
+   {
+    "t": "Atapnya",
+    "s": 0.72,
+    "e": 1.12
+   },
+   {
+    "t": "bolong.",
+    "s": 1.28,
+    "e": 2.04
+   },
+   {
+    "t": "Kamu",
+    "s": 2.24,
+    "e": 2.4
+   },
+   {
+    "t": "merangkak",
+    "s": 2.48,
+    "e": 2.8
+   },
+   {
+    "t": "keluar",
+    "s": 2.88,
+    "e": 3.12
+   },
+   {
+    "t": "ke",
+    "s": 3.2,
+    "e": 3.24
+   },
+   {
+    "t": "tengah",
+    "s": 3.28,
+    "e": 3.44
+   },
+   {
+    "t": "hujan...",
+    "s": 3.52,
+    "e": 4.08
+   },
+   {
+    "t": "dan",
+    "s": 4.24,
+    "e": 4.32
+   },
+   {
+    "t": "di",
+    "s": 4.4,
+    "e": 4.48
+   },
+   {
+    "t": "bawah,",
+    "s": 4.52,
+    "e": 5
+   },
+   {
+    "t": "Ayah",
+    "s": 5.12,
+    "e": 5.36
+   },
+   {
+    "t": "dan",
+    "s": 5.44,
+    "e": 5.52
+   },
+   {
+    "t": "Ibu",
+    "s": 5.6,
+    "e": 5.84
+   },
+   {
+    "t": "datang",
+    "s": 5.92,
+    "e": 6.32
+   },
+   {
+    "t": "naik",
+    "s": 6.36,
+    "e": 6.48
+   },
+   {
+    "t": "perahu",
+    "s": 6.52,
+    "e": 6.72
+   },
+   {
+    "t": "karet!",
+    "s": 6.8,
+    "e": 7.52
+   }
+  ]
+ },
+ "N006": {
+  "generation_id": "8nmSoJMOa6vmdGLozLed",
+  "prompt": "[warm] Kamu lompat ke pelukan mereka, tepat saat loteng di belakang kamu penuh air.",
+  "words": [
+   {
+    "t": "Kamu",
+    "s": 0.08,
+    "e": 0.32
+   },
+   {
+    "t": "lompat",
+    "s": 0.4,
+    "e": 0.88
+   },
+   {
+    "t": "ke",
+    "s": 0.96,
+    "e": 1.04
+   },
+   {
+    "t": "pelukan",
+    "s": 1.08,
+    "e": 1.36
+   },
+   {
+    "t": "mereka,",
+    "s": 1.48,
+    "e": 2.08
+   },
+   {
+    "t": "tepat",
+    "s": 2.16,
+    "e": 2.56
+   },
+   {
+    "t": "saat",
+    "s": 2.64,
+    "e": 2.88
+   },
+   {
+    "t": "loteng",
+    "s": 3,
+    "e": 3.28
+   },
+   {
+    "t": "di",
+    "s": 3.32,
+    "e": 3.36
+   },
+   {
+    "t": "belakang",
+    "s": 3.4,
+    "e": 3.68
+   },
+   {
+    "t": "kamu",
+    "s": 3.76,
+    "e": 4
+   },
+   {
+    "t": "penuh",
+    "s": 4.16,
+    "e": 4.56
+   },
+   {
+    "t": "air.",
+    "s": 4.64,
+    "e": 5.28
+   }
+  ]
+ },
+ "N007": {
+  "generation_id": "YOmla5KUmBOfr69tf9k8",
+  "prompt": "[playful] Komentar PERAHU kalau kamu bakal selamat juga!",
+  "words": [
+   {
+    "t": "Komentar",
+    "s": 0.08,
+    "e": 0.48
+   },
+   {
+    "t": "PERAHU",
+    "s": 0.56,
+    "e": 1.36
+   },
+   {
+    "t": "kalau",
+    "s": 1.6,
+    "e": 1.84
+   },
+   {
+    "t": "kamu",
+    "s": 1.88,
+    "e": 2.24
+   },
+   {
+    "t": "bakal",
+    "s": 2.32,
+    "e": 2.52
+   },
+   {
+    "t": "selamat",
+    "s": 2.56,
+    "e": 2.88
+   },
+   {
+    "t": "juga!",
+    "s": 2.96,
+    "e": 3.76
+   }
+  ]
+ }
+}

@@ -1,0 +1,21 @@
+REXLOX EP023 — Di Dunia Ini, BEGADANG Bikin Kamu TUA😱
+NASKAH FINAL — dikunci pemilik 21 Desember 2026 ("kunci semuanya"). Narasi: eleven_v4, tempo 1,2×. Tanpa musik latar (SFX dibuat Claude di kode).
+Suara: Narator GANESH (N), Rexlox REHAN (R), Ibu ZORIN (I).
+Label dan judul bagian tidak dibacakan.
+
+[HOOK]
+N001 NARATOR [excited]: Di dunia ini, setiap jam kamu melek, kamu tambah tua SATU tahun. Setiap jam tidur, kamu muda lagi.
+N002 NARATOR [playful]: Jadi satu kota tidur jam tujuh malam. Ayah kamu hobi tidur siang... sekarang umurnya ENAM tahun. Kamu yang gandeng dia nyeberang.
+
+[MASALAH]
+N003 NARATOR [dramatic]: Tapi adik kamu nggak tidur tiga hari. Sekarang dia NENEK-NENEK. Masih pakai pita pink... tapi pakai kacamata dan tongkat.
+I001 Ibu [stern]: Kamu yang bikin begini. Kamu yang beresin!
+N004 NARATOR [playful, fast]: Kamu bacakan buku paling membosankan. Yang tidur malah Ayah... sekarang dia BAYI.
+
+[TWIST]
+N005 NARATOR [gentle]: Jam tiga pagi, adik kamu jalan pakai tongkat ke benteng selimut kamu. Tulisannya: DILARANG ANAK KECIL.
+R001 Rexlox [surprised, soft]: Jadi... kamu begadang biar boleh main sama aku?
+
+[ENDING]
+N006 NARATOR [warm]: Kamu ganti tulisannya: ADIK BOLEH MASUK, UMUR BERAPA PUN. Dia tidur di lengan kamu... dan pelan-pelan kecil lagi.
+N007 NARATOR [playful]: Komentar BOBO kalau kamu juga suka begadang!

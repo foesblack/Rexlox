@@ -1,0 +1,18 @@
+REXLOX EP027 — Banjirnya Naik Terus Sampai LOTENG😱
+NASKAH FINAL — dikunci pemilik 21 Desember 2026 ("kunci semuanya"). Narasi: eleven_v4, tempo 1,2×. Tanpa musik latar (SFX dibuat Claude di kode).
+Suara: Narator GANESH (N), Rexlox REHAN (R), Ibu ZORIN (I).
+Label dan judul bagian tidak dibacakan.
+
+[HOOK]
+N001 NARATOR [dramatic]: Rumah kamu kebanjiran. Kamu lari ke loteng, tempat paling tinggi di rumah.
+N002 NARATOR [tense]: Kalau airnya berhenti, kamu aman. Tapi airnya NGGAK berhenti.
+
+[AIR NAIK]
+N003 NARATOR [tense, fast]: Air naik ke tangga... masuk lewat pintu loteng... sampai lutut kamu. Nggak ada tempat lagi buat naik.
+R001 Rexlox [panicked]: Ayah! Ibu!
+N004 NARATOR [dramatic]: Lalu kamu lihat palu tua Ayah di pojok. Kamu pukul atapnya. Lagi. Dan lagi. Air sudah sampai dada kamu!
+
+[ENDING]
+N005 NARATOR [excited]: KRAK! Atapnya bolong. Kamu merangkak keluar ke tengah hujan... dan di bawah, Ayah dan Ibu datang naik perahu karet!
+N006 NARATOR [warm]: Kamu lompat ke pelukan mereka, tepat saat loteng di belakang kamu penuh air.
+N007 NARATOR [playful]: Komentar PERAHU kalau kamu bakal selamat juga!

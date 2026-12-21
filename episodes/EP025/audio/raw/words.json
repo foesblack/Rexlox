@@ -1,0 +1,616 @@
+{
+ "N001": {
+  "generation_id": "19iFIefC4QWOYboC0h0M",
+  "prompt": "[dramatic] Di kota ini, setiap anak umur sepuluh dapat satu sahabat dari Pak RT. Kalau sahabatmu menolak... kamu jadi ES selamanya.",
+  "words": [
+   {
+    "t": "Di",
+    "s": 0.08,
+    "e": 0.16
+   },
+   {
+    "t": "kota",
+    "s": 0.2,
+    "e": 0.4
+   },
+   {
+    "t": "ini,",
+    "s": 0.48,
+    "e": 0.92
+   },
+   {
+    "t": "setiap",
+    "s": 1.04,
+    "e": 1.44
+   },
+   {
+    "t": "anak",
+    "s": 1.52,
+    "e": 1.68
+   },
+   {
+    "t": "umur",
+    "s": 1.76,
+    "e": 1.92
+   },
+   {
+    "t": "sepuluh",
+    "s": 2.04,
+    "e": 2.32
+   },
+   {
+    "t": "dapat",
+    "s": 2.56,
+    "e": 2.8
+   },
+   {
+    "t": "satu",
+    "s": 2.96,
+    "e": 3.2
+   },
+   {
+    "t": "sahabat",
+    "s": 3.28,
+    "e": 3.68
+   },
+   {
+    "t": "dari",
+    "s": 3.76,
+    "e": 3.92
+   },
+   {
+    "t": "Pak",
+    "s": 4,
+    "e": 4.08
+   },
+   {
+    "t": "RT.",
+    "s": 4.16,
+    "e": 4.88
+   },
+   {
+    "t": "Kalau",
+    "s": 4.96,
+    "e": 5.12
+   },
+   {
+    "t": "sahabatmu",
+    "s": 5.16,
+    "e": 5.6
+   },
+   {
+    "t": "menolak...",
+    "s": 5.68,
+    "e": 6.64
+   },
+   {
+    "t": "kamu",
+    "s": 6.68,
+    "e": 6.88
+   },
+   {
+    "t": "jadi",
+    "s": 6.96,
+    "e": 7.2
+   },
+   {
+    "t": "ES",
+    "s": 7.28,
+    "e": 7.76
+   },
+   {
+    "t": "selamanya.",
+    "s": 7.84,
+    "e": 8.72
+   }
+  ]
+ },
+ "N002": {
+  "generation_id": "bE3aC7yPaBPUwx6wB0G2",
+  "prompt": "[excited] Kamu dapat Lala, teman sebangku yang paling kamu suka. Kamu senang banget!",
+  "words": [
+   {
+    "t": "Kamu",
+    "s": 0.069,
+    "e": 0.24
+   },
+   {
+    "t": "dapat",
+    "s": 0.28,
+    "e": 0.56
+   },
+   {
+    "t": "Lala,",
+    "s": 0.64,
+    "e": 1.28
+   },
+   {
+    "t": "teman",
+    "s": 1.44,
+    "e": 1.6
+   },
+   {
+    "t": "sebangku",
+    "s": 1.68,
+    "e": 2
+   },
+   {
+    "t": "yang",
+    "s": 2.08,
+    "e": 2.32
+   },
+   {
+    "t": "paling",
+    "s": 2.4,
+    "e": 2.72
+   },
+   {
+    "t": "kamu",
+    "s": 2.76,
+    "e": 2.96
+   },
+   {
+    "t": "suka.",
+    "s": 3,
+    "e": 3.44
+   },
+   {
+    "t": "Kamu",
+    "s": 3.6,
+    "e": 3.76
+   },
+   {
+    "t": "senang",
+    "s": 3.84,
+    "e": 4.32
+   },
+   {
+    "t": "banget!",
+    "s": 4.4,
+    "e": 4.96
+   }
+  ]
+ },
+ "N003": {
+  "generation_id": "LFOwvekcmncNpK34lZnZ",
+  "prompt": "[tense] Tapi malam sebelum upacara, Lala memohon: \"Tolong tolak aku.\"",
+  "words": [
+   {
+    "t": "Tapi",
+    "s": 0.067,
+    "e": 0.32
+   },
+   {
+    "t": "malam",
+    "s": 0.56,
+    "e": 0.88
+   },
+   {
+    "t": "sebelum",
+    "s": 0.96,
+    "e": 1.2
+   },
+   {
+    "t": "upacara,",
+    "s": 1.28,
+    "e": 2.16
+   },
+   {
+    "t": "Lala",
+    "s": 2.24,
+    "e": 2.48
+   },
+   {
+    "t": "memohon:",
+    "s": 2.6,
+    "e": 3.12
+   },
+   {
+    "t": "\"Tolong",
+    "s": 3.6,
+    "e": 3.92
+   },
+   {
+    "t": "tolak",
+    "s": 4,
+    "e": 4.24
+   },
+   {
+    "t": "aku.\"",
+    "s": 4.32,
+    "e": 5.04
+   }
+  ]
+ },
+ "R001": {
+  "generation_id": "TXmZOpfroVNxS1njBg9H",
+  "prompt": "[shocked] Kenapa?!",
+  "words": [
+   {
+    "t": "Kenapa?!",
+    "s": 0.08,
+    "e": 1.04
+   }
+  ]
+ },
+ "N004": {
+  "generation_id": "MqKOV9xYfjF4Qw8sAnFg",
+  "prompt": "[sad] Lala sakit, dan obatnya belum ada. Kalau dia jadi es, dia bisa menunggu sampai obatnya ditemukan.",
+  "words": [
+   {
+    "t": "Lala",
+    "s": 0.24,
+    "e": 0.56
+   },
+   {
+    "t": "sakit,",
+    "s": 0.64,
+    "e": 1.6
+   },
+   {
+    "t": "dan",
+    "s": 1.68,
+    "e": 1.76
+   },
+   {
+    "t": "obatnya",
+    "s": 1.84,
+    "e": 2.24
+   },
+   {
+    "t": "belum",
+    "s": 2.36,
+    "e": 2.48
+   },
+   {
+    "t": "ada.",
+    "s": 2.56,
+    "e": 3.44
+   },
+   {
+    "t": "Kalau",
+    "s": 3.52,
+    "e": 3.64
+   },
+   {
+    "t": "dia",
+    "s": 3.68,
+    "e": 3.76
+   },
+   {
+    "t": "jadi",
+    "s": 3.84,
+    "e": 4.08
+   },
+   {
+    "t": "es,",
+    "s": 4.16,
+    "e": 4.8
+   },
+   {
+    "t": "dia",
+    "s": 4.84,
+    "e": 4.88
+   },
+   {
+    "t": "bisa",
+    "s": 4.96,
+    "e": 5.12
+   },
+   {
+    "t": "menunggu",
+    "s": 5.2,
+    "e": 5.6
+   },
+   {
+    "t": "sampai",
+    "s": 5.68,
+    "e": 5.84
+   },
+   {
+    "t": "obatnya",
+    "s": 5.92,
+    "e": 6.16
+   },
+   {
+    "t": "ditemukan.",
+    "s": 6.2,
+    "e": 7.12
+   }
+  ]
+ },
+ "N005": {
+  "generation_id": "MuaxdKXuk1dcFpOlWDij",
+  "prompt": "[sad] Besoknya, dengan suara gemetar, kamu menolak Lala. Dia langsung membeku.",
+  "words": [
+   {
+    "t": "Besoknya,",
+    "s": 0.24,
+    "e": 1.44
+   },
+   {
+    "t": "dengan",
+    "s": 1.48,
+    "e": 1.68
+   },
+   {
+    "t": "suara",
+    "s": 1.76,
+    "e": 2
+   },
+   {
+    "t": "gemetar,",
+    "s": 2.08,
+    "e": 2.96
+   },
+   {
+    "t": "kamu",
+    "s": 3,
+    "e": 3.28
+   },
+   {
+    "t": "menolak",
+    "s": 3.36,
+    "e": 3.68
+   },
+   {
+    "t": "Lala.",
+    "s": 3.72,
+    "e": 4.48
+   },
+   {
+    "t": "Dia",
+    "s": 4.6,
+    "e": 4.72
+   },
+   {
+    "t": "langsung",
+    "s": 4.8,
+    "e": 5.04
+   },
+   {
+    "t": "membeku.",
+    "s": 5.08,
+    "e": 6
+   }
+  ]
+ },
+ "N006": {
+  "generation_id": "ym3tP3Qnrj73ayBGyY6b",
+  "prompt": "[dramatic] Lalu kamu belajar siang dan malam. Puluhan tahun. Sampai kamu jadi kakek-kakek... dan akhirnya menemukan obatnya!",
+  "words": [
+   {
+    "t": "Lalu",
+    "s": 0.08,
+    "e": 0.4
+   },
+   {
+    "t": "kamu",
+    "s": 0.44,
+    "e": 0.64
+   },
+   {
+    "t": "belajar",
+    "s": 0.72,
+    "e": 1.04
+   },
+   {
+    "t": "siang",
+    "s": 1.2,
+    "e": 1.52
+   },
+   {
+    "t": "dan",
+    "s": 1.6,
+    "e": 1.68
+   },
+   {
+    "t": "malam.",
+    "s": 1.76,
+    "e": 2.16
+   },
+   {
+    "t": "Puluhan",
+    "s": 2.48,
+    "e": 2.88
+   },
+   {
+    "t": "tahun.",
+    "s": 3.04,
+    "e": 3.44
+   },
+   {
+    "t": "Sampai",
+    "s": 3.84,
+    "e": 4.08
+   },
+   {
+    "t": "kamu",
+    "s": 4.24,
+    "e": 4.48
+   },
+   {
+    "t": "jadi",
+    "s": 4.56,
+    "e": 4.72
+   },
+   {
+    "t": "kakek-kakek...",
+    "s": 4.773,
+    "e": 5.76
+   },
+   {
+    "t": "dan",
+    "s": 5.84,
+    "e": 5.92
+   },
+   {
+    "t": "akhirnya",
+    "s": 6,
+    "e": 6.56
+   },
+   {
+    "t": "menemukan",
+    "s": 6.88,
+    "e": 7.52
+   },
+   {
+    "t": "obatnya!",
+    "s": 7.6,
+    "e": 8.32
+   }
+  ]
+ },
+ "N007": {
+  "generation_id": "ePl97VKVMLIpBPjOZmhz",
+  "prompt": "[warm] Kamu mencairkan esnya. Lala membuka mata. \"Rexlox... aku tidur berapa lama?\" \"Enam puluh tahun. Masih mau jadi sahabatku?\" Lala mengangguk.",
+  "words": [
+   {
+    "t": "Kamu",
+    "s": 0.08,
+    "e": 0.32
+   },
+   {
+    "t": "mencairkan",
+    "s": 0.4,
+    "e": 0.88
+   },
+   {
+    "t": "esnya.",
+    "s": 0.96,
+    "e": 1.88
+   },
+   {
+    "t": "Lala",
+    "s": 2.16,
+    "e": 2.56
+   },
+   {
+    "t": "membuka",
+    "s": 2.6,
+    "e": 2.96
+   },
+   {
+    "t": "mata.",
+    "s": 3,
+    "e": 3.6
+   },
+   {
+    "t": "\"Rexlox...",
+    "s": 3.84,
+    "e": 4.96
+   },
+   {
+    "t": "aku",
+    "s": 5.12,
+    "e": 5.28
+   },
+   {
+    "t": "tidur",
+    "s": 5.36,
+    "e": 5.52
+   },
+   {
+    "t": "berapa",
+    "s": 5.68,
+    "e": 5.84
+   },
+   {
+    "t": "lama?\"",
+    "s": 6,
+    "e": 6.32
+   },
+   {
+    "t": "\"Enam",
+    "s": 6.64,
+    "e": 6.88
+   },
+   {
+    "t": "puluh",
+    "s": 6.96,
+    "e": 7.12
+   },
+   {
+    "t": "tahun.",
+    "s": 7.2,
+    "e": 7.8
+   },
+   {
+    "t": "Masih",
+    "s": 8,
+    "e": 8.2
+   },
+   {
+    "t": "mau",
+    "s": 8.24,
+    "e": 8.48
+   },
+   {
+    "t": "jadi",
+    "s": 8.56,
+    "e": 8.64
+   },
+   {
+    "t": "sahabatku?\"",
+    "s": 8.72,
+    "e": 9.28
+   },
+   {
+    "t": "Lala",
+    "s": 9.68,
+    "e": 10.08
+   },
+   {
+    "t": "mengangguk.",
+    "s": 10.16,
+    "e": 10.96
+   }
+  ]
+ },
+ "N008": {
+  "generation_id": "gRWc6ZXYe8woM3kSmW6e",
+  "prompt": "[playful] Komentar SAHABAT kalau kamu juga bakal menunggu sahabatmu!",
+  "words": [
+   {
+    "t": "Komentar",
+    "s": 0.069,
+    "e": 0.4
+   },
+   {
+    "t": "SAHABAT",
+    "s": 0.48,
+    "e": 1.12
+   },
+   {
+    "t": "kalau",
+    "s": 1.2,
+    "e": 1.44
+   },
+   {
+    "t": "kamu",
+    "s": 1.52,
+    "e": 1.84
+   },
+   {
+    "t": "juga",
+    "s": 1.92,
+    "e": 2.08
+   },
+   {
+    "t": "bakal",
+    "s": 2.16,
+    "e": 2.32
+   },
+   {
+    "t": "menunggu",
+    "s": 2.4,
+    "e": 2.72
+   },
+   {
+    "t": "sahabatmu!",
+    "s": 2.76,
+    "e": 3.84
+   }
+  ]
+ }
+}

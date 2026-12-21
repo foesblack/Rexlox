@@ -1,0 +1,21 @@
+REXLOX EP024 — Kucing yang Hilang Gara-Gara Kamu Lahir Lagi Jadi ADIKMU😱
+NASKAH FINAL — dikunci pemilik 21 Desember 2026 ("kunci semuanya"). Narasi: eleven_v4, tempo 1,2×. Tanpa musik latar (SFX dibuat Claude di kode).
+Suara: Narator GANESH (N), Rexlox REHAN (R), Ibu ZORIN (I).
+Label dan judul bagian tidak dibacakan.
+
+[HOOK]
+N001 NARATOR [dramatic]: Di dunia ini, kalau ada yang hilang gara-gara kamu... dia akan lahir lagi jadi ADIKMU.
+N002 NARATOR [sad]: Dulu kamu lupa menutup pagar. Oren, kucing kesayangan kamu, kabur... dan nggak pernah pulang.
+
+[ADIK]
+N003 NARATOR [tense]: Setahun kemudian, adik kamu lahir. Dia suka ikan asin, tidur di atas kulkas... dan kalau kamu lewat, dia MENATAP kamu.
+R001 Rexlox [nervous, whispering]: Dia... masih marah sama aku?
+N004 NARATOR [tense]: Suatu sore, adik kamu menarik tangan kamu ke taman. Ke kolam... tempat Oren dulu terakhir terlihat.
+
+[TWIST]
+N005 NARATOR [dramatic, fast]: Kamu terpeleset dan jatuh ke kolam! Kamu pikir adik kamu bakal diam saja...
+N006 NARATOR [surprised]: Tapi dia langsung teriak minta tolong, dan menarik baju kamu sekuat tenaga sampai kamu naik.
+
+[ENDING]
+N007 NARATOR [warm]: Dia memeluk kamu dan bilang, "Meong." Oren sudah lama memaafkan kamu. Dia cuma mau main sama kamu lagi.
+N008 NARATOR [playful]: Komentar MEONG kalau kamu sayang kucing kamu!

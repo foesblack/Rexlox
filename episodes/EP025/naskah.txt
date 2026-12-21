@@ -1,0 +1,21 @@
+REXLOX EP025 — Kalau SAHABATMU Menolak, Kamu Jadi ES Selamanya❄️
+NASKAH FINAL — dikunci pemilik 21 Desember 2026 ("kunci semuanya"). Narasi: eleven_v4, tempo 1,2×. Tanpa musik latar (SFX dibuat Claude di kode).
+Suara: Narator GANESH (N), Rexlox REHAN (R), Ibu ZORIN (I).
+Label dan judul bagian tidak dibacakan.
+
+[HOOK]
+N001 NARATOR [dramatic]: Di kota ini, setiap anak umur sepuluh dapat satu sahabat dari Pak RT. Kalau sahabatmu menolak... kamu jadi ES selamanya.
+N002 NARATOR [excited]: Kamu dapat Lala, teman sebangku yang paling kamu suka. Kamu senang banget!
+
+[MASALAH]
+N003 NARATOR [tense]: Tapi malam sebelum upacara, Lala memohon: "Tolong tolak aku."
+R001 Rexlox [shocked]: Kenapa?!
+N004 NARATOR [sad]: Lala sakit, dan obatnya belum ada. Kalau dia jadi es, dia bisa menunggu sampai obatnya ditemukan.
+
+[PENGORBANAN]
+N005 NARATOR [sad]: Besoknya, dengan suara gemetar, kamu menolak Lala. Dia langsung membeku.
+N006 NARATOR [dramatic]: Lalu kamu belajar siang dan malam. Puluhan tahun. Sampai kamu jadi kakek-kakek... dan akhirnya menemukan obatnya!
+
+[ENDING]
+N007 NARATOR [warm]: Kamu mencairkan esnya. Lala membuka mata. "Rexlox... aku tidur berapa lama?" "Enam puluh tahun. Masih mau jadi sahabatku?" Lala mengangguk.
+N008 NARATOR [playful]: Komentar SAHABAT kalau kamu juga bakal menunggu sahabatmu!

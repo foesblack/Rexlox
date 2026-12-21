@@ -1,0 +1,118 @@
+{
+ "duration_planned": 36.054,
+ "duration_mp3": 36.101224,
+ "lines": [
+  {
+   "id": "N001",
+   "scene": "S00",
+   "voice": "GANESH",
+   "text": "Rumah kamu kebanjiran. Kamu lari ke loteng, tempat paling tinggi di rumah.",
+   "start": 0.1,
+   "end": 4.187,
+   "trim": [
+    0.057,
+    4.989
+   ],
+   "gain_db": 1.9,
+   "generation_id": "rsfiEFR6ULZeHvt93oHS"
+  },
+  {
+   "id": "N002",
+   "scene": "S00",
+   "voice": "GANESH",
+   "text": "Kalau airnya berhenti, kamu aman. Tapi airnya NGGAK berhenti.",
+   "start": 4.317,
+   "end": 8.557,
+   "trim": [
+    0.033,
+    5.146
+   ],
+   "gain_db": 7.2,
+   "generation_id": "O62yZ97DQqbE47ZetjOt"
+  },
+  {
+   "id": "N003",
+   "scene": "S01",
+   "voice": "GANESH",
+   "text": "Air naik ke tangga... masuk lewat pintu loteng... sampai lutut kamu. Nggak ada tempat lagi buat naik.",
+   "start": 8.887,
+   "end": 13.426,
+   "trim": [
+    0.0,
+    5.486
+   ],
+   "gain_db": 5.7,
+   "generation_id": "tuCIHJBbgBnAShZcfXSt"
+  },
+  {
+   "id": "R001",
+   "scene": "S01",
+   "voice": "REHAN",
+   "text": "Ayah! Ibu!",
+   "start": 13.556,
+   "end": 15.024,
+   "trim": [
+    0.0,
+    1.802
+   ],
+   "gain_db": -5.4,
+   "generation_id": "6IIbdPDwks3wLSX79NzU"
+  },
+  {
+   "id": "N004",
+   "scene": "S01",
+   "voice": "GANESH",
+   "text": "Lalu kamu lihat palu tua Ayah di pojok. Kamu pukul atapnya. Lagi. Dan lagi. Air sudah sampai dada kamu!",
+   "start": 15.154,
+   "end": 21.609,
+   "trim": [
+    0.091,
+    7.889
+   ],
+   "gain_db": 1.1,
+   "generation_id": "ftETRLP6lptKDPGJZrC7"
+  },
+  {
+   "id": "N005",
+   "scene": "S02",
+   "voice": "GANESH",
+   "text": "KRAK! Atapnya bolong. Kamu merangkak keluar ke tengah hujan... dan di bawah, Ayah dan Ibu datang naik perahu karet!",
+   "start": 21.939,
+   "end": 28.147,
+   "trim": [
+    0.0,
+    7.471
+   ],
+   "gain_db": 2.8,
+   "generation_id": "zZLIxpdkveJCbao83F4i"
+  },
+  {
+   "id": "N006",
+   "scene": "S02",
+   "voice": "GANESH",
+   "text": "Kamu lompat ke pelukan mereka, tepat saat loteng di belakang kamu penuh air.",
+   "start": 28.277,
+   "end": 32.539,
+   "trim": [
+    0.08,
+    5.251
+   ],
+   "gain_db": 7.9,
+   "generation_id": "8nmSoJMOa6vmdGLozLed"
+  },
+  {
+   "id": "N007",
+   "scene": "S02",
+   "voice": "GANESH",
+   "text": "Komentar PERAHU kalau kamu bakal selamat juga!",
+   "start": 32.669,
+   "end": 35.804,
+   "trim": [
+    0.0,
+    3.788
+   ],
+   "gain_db": 4.2,
+   "generation_id": "YOmla5KUmBOfr69tf9k8"
+  }
+ ]
+}

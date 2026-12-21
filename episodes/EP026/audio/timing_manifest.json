@@ -1,0 +1,132 @@
+{
+ "duration_planned": 51.111,
+ "duration_mp3": 51.147755,
+ "lines": [
+  {
+   "id": "N001",
+   "scene": "S00",
+   "voice": "GANESH",
+   "text": "Desa kamu desa paling kaya di dunia... tapi sudah empat ratus tahun pura-pura MISKIN.",
+   "start": 0.1,
+   "end": 4.835,
+   "trim": [
+    0.0,
+    5.721
+   ],
+   "gain_db": 4.9,
+   "generation_id": "3Wa2u60JwswkdS61sSIZ"
+  },
+  {
+   "id": "N002",
+   "scene": "S00",
+   "voice": "GANESH",
+   "text": "Ada tembok tak terlihat. Dari pesawat cuma kelihatan sawah dan kambing. Di bawahnya: kereta emas, rumah sakit canggih, dan es krim gratis!",
+   "start": 4.965,
+   "end": 12.839,
+   "trim": [
+    0.0,
+    9.482
+   ],
+   "gain_db": 3.7,
+   "generation_id": "SaVstdzra0Fugse1aHFn"
+  },
+  {
+   "id": "N003",
+   "scene": "S01",
+   "voice": "GANESH",
+   "text": "Kakek kamu, kepala desa, punya satu aturan: kita nggak menolong siapa pun, dan nggak bilang siapa pun.",
+   "start": 13.169,
+   "end": 18.987,
+   "trim": [
+    0.065,
+    7.079
+   ],
+   "gain_db": 6.4,
+   "generation_id": "5kddreUZC1xP54SF09ek"
+  },
+  {
+   "id": "N004",
+   "scene": "S01",
+   "voice": "GANESH",
+   "text": "Kakek pensiun. Sekarang kamu kepala desa yang baru.",
+   "start": 19.117,
+   "end": 22.866,
+   "trim": [
+    0.069,
+    4.598
+   ],
+   "gain_db": 8.7,
+   "generation_id": "2diftAi7AE8CeQnln1w5"
+  },
+  {
+   "id": "N005",
+   "scene": "S02",
+   "voice": "GANESH",
+   "text": "Lalu seorang anak dari desa sebelah menembus tembok. Bajunya robek, sandalnya putus. Ternyata dia SEPUPU kamu.",
+   "start": 23.196,
+   "end": 30.16,
+   "trim": [
+    0.061,
+    8.438
+   ],
+   "gain_db": 2.9,
+   "generation_id": "X7E8lqZ0DlCp8EGoqAUD"
+  },
+  {
+   "id": "N006",
+   "scene": "S02",
+   "voice": "GANESH",
+   "text": "Dia menatap semua orang dan bilang, \"Kalian punya semuanya... dan kalian cuma menonton.\" Semua orang menunduk. Karena dia benar.",
+   "start": 30.29,
+   "end": 38.498,
+   "trim": [
+    0.0,
+    9.874
+   ],
+   "gain_db": 7.7,
+   "generation_id": "yRy77F5mrYbxcSPmI8lL"
+  },
+  {
+   "id": "R001",
+   "scene": "S03",
+   "voice": "REHAN",
+   "text": "Mulai hari ini, gerbangnya kita BUKA.",
+   "start": 38.828,
+   "end": 41.401,
+   "trim": [
+    0.115,
+    3.239
+   ],
+   "gain_db": -1.9,
+   "generation_id": "2wxDAZNjwbILkDLUmPyg"
+  },
+  {
+   "id": "N007",
+   "scene": "S03",
+   "voice": "GANESH",
+   "text": "Kereta emas sekarang jalan ke desa sebelah, rumah sakitnya buka untuk semua orang... dan es krimnya dibagi dua.",
+   "start": 41.531,
+   "end": 47.832,
+   "trim": [
+    0.035,
+    7.628
+   ],
+   "gain_db": 6.5,
+   "generation_id": "ply2hN1xVhevjisuS8x4"
+  },
+  {
+   "id": "N008",
+   "scene": "S03",
+   "voice": "GANESH",
+   "text": "Komentar BUKA kalau kamu juga bakal berbagi!",
+   "start": 47.962,
+   "end": 50.861,
+   "trim": [
+    0.045,
+    3.553
+   ],
+   "gain_db": 4.1,
+   "generation_id": "aVEfLfEcnM8hm0pgo806"
+  }
+ ]
+}

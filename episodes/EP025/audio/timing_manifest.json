@@ -1,0 +1,132 @@
+{
+ "duration_planned": 48.267,
+ "duration_mp3": 48.300408,
+ "lines": [
+  {
+   "id": "N001",
+   "scene": "S00",
+   "voice": "GANESH",
+   "text": "Di kota ini, setiap anak umur sepuluh dapat satu sahabat dari Pak RT. Kalau sahabatmu menolak... kamu jadi ES selamanya.",
+   "start": 0.1,
+   "end": 7.368,
+   "trim": [
+    0.0,
+    8.751
+   ],
+   "gain_db": 5.9,
+   "generation_id": "19iFIefC4QWOYboC0h0M"
+  },
+  {
+   "id": "N002",
+   "scene": "S00",
+   "voice": "GANESH",
+   "text": "Kamu dapat Lala, teman sebangku yang paling kamu suka. Kamu senang banget!",
+   "start": 7.498,
+   "end": 11.569,
+   "trim": [
+    0.0,
+    4.911
+   ],
+   "gain_db": 1.6,
+   "generation_id": "bE3aC7yPaBPUwx6wB0G2"
+  },
+  {
+   "id": "N003",
+   "scene": "S01",
+   "voice": "GANESH",
+   "text": "Tapi malam sebelum upacara, Lala memohon: \"Tolong tolak aku.\"",
+   "start": 11.899,
+   "end": 16.101,
+   "trim": [
+    0.0,
+    5.068
+   ],
+   "gain_db": 5.5,
+   "generation_id": "LFOwvekcmncNpK34lZnZ"
+  },
+  {
+   "id": "R001",
+   "scene": "S01",
+   "voice": "REHAN",
+   "text": "Kenapa?!",
+   "start": 16.231,
+   "end": 17.165,
+   "trim": [
+    0.083,
+    1.228
+   ],
+   "gain_db": -5.1,
+   "generation_id": "TXmZOpfroVNxS1njBg9H"
+  },
+  {
+   "id": "N004",
+   "scene": "S01",
+   "voice": "GANESH",
+   "text": "Lala sakit, dan obatnya belum ada. Kalau dia jadi es, dia bisa menunggu sampai obatnya ditemukan.",
+   "start": 17.295,
+   "end": 23.066,
+   "trim": [
+    0.125,
+    7.079
+   ],
+   "gain_db": 8.5,
+   "generation_id": "MqKOV9xYfjF4Qw8sAnFg"
+  },
+  {
+   "id": "N005",
+   "scene": "S02",
+   "voice": "GANESH",
+   "text": "Besoknya, dengan suara gemetar, kamu menolak Lala. Dia langsung membeku.",
+   "start": 23.396,
+   "end": 28.348,
+   "trim": [
+    0.064,
+    6.034
+   ],
+   "gain_db": 8.2,
+   "generation_id": "MuaxdKXuk1dcFpOlWDij"
+  },
+  {
+   "id": "N006",
+   "scene": "S02",
+   "voice": "GANESH",
+   "text": "Lalu kamu belajar siang dan malam. Puluhan tahun. Sampai kamu jadi kakek-kakek... dan akhirnya menemukan obatnya!",
+   "start": 28.478,
+   "end": 35.287,
+   "trim": [
+    0.065,
+    8.281
+   ],
+   "gain_db": 4.0,
+   "generation_id": "ym3tP3Qnrj73ayBGyY6b"
+  },
+  {
+   "id": "N007",
+   "scene": "S03",
+   "voice": "GANESH",
+   "text": "Kamu mencairkan esnya. Lala membuka mata. \"Rexlox... aku tidur berapa lama?\" \"Enam puluh tahun. Masih mau jadi sahabatku?\" Lala mengangguk.",
+   "start": 35.617,
+   "end": 44.685,
+   "trim": [
+    0.0,
+    10.919
+   ],
+   "gain_db": 7.4,
+   "generation_id": "ePl97VKVMLIpBPjOZmhz"
+  },
+  {
+   "id": "N008",
+   "scene": "S03",
+   "voice": "GANESH",
+   "text": "Komentar SAHABAT kalau kamu juga bakal menunggu sahabatmu!",
+   "start": 44.815,
+   "end": 48.017,
+   "trim": [
+    0.0,
+    3.866
+   ],
+   "gain_db": 3.9,
+   "generation_id": "gRWc6ZXYe8woM3kSmW6e"
+  }
+ ]
+}

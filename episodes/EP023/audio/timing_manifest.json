@@ -1,0 +1,132 @@
+{
+ "duration_planned": 47.745,
+ "duration_mp3": 47.777959,
+ "lines": [
+  {
+   "id": "N001",
+   "scene": "S00",
+   "voice": "GANESH",
+   "text": "Di dunia ini, setiap jam kamu melek, kamu tambah tua SATU tahun. Setiap jam tidur, kamu muda lagi.",
+   "start": 0.1,
+   "end": 5.577,
+   "trim": [
+    0.0,
+    6.609
+   ],
+   "gain_db": 3.7,
+   "generation_id": "rowCpFsvkkK2oWXNv5lh"
+  },
+  {
+   "id": "N002",
+   "scene": "S00",
+   "voice": "GANESH",
+   "text": "Jadi satu kota tidur jam tujuh malam. Ayah kamu hobi tidur siang... sekarang umurnya ENAM tahun. Kamu yang gandeng dia nyeberang.",
+   "start": 5.707,
+   "end": 12.59,
+   "trim": [
+    0.068,
+    8.359
+   ],
+   "gain_db": 5.6,
+   "generation_id": "rK8Uy57jIAZudBqQsX30"
+  },
+  {
+   "id": "N003",
+   "scene": "S01",
+   "voice": "GANESH",
+   "text": "Tapi adik kamu nggak tidur tiga hari. Sekarang dia NENEK-NENEK. Masih pakai pita pink... tapi pakai kacamata dan tongkat.",
+   "start": 12.92,
+   "end": 19.601,
+   "trim": [
+    0.0,
+    8.046
+   ],
+   "gain_db": 6.0,
+   "generation_id": "hgbGOCNVQkEyOeOOOQ63"
+  },
+  {
+   "id": "I001",
+   "scene": "S01",
+   "voice": "ZORIN",
+   "text": "Kamu yang bikin begini. Kamu yang beresin!",
+   "start": 19.731,
+   "end": 21.984,
+   "trim": [
+    0.1,
+    2.847
+   ],
+   "gain_db": 0.5,
+   "generation_id": "KzmJDo69WGMHPlTQZ7Xj"
+  },
+  {
+   "id": "N004",
+   "scene": "S01",
+   "voice": "GANESH",
+   "text": "Kamu bacakan buku paling membosankan. Yang tidur malah Ayah... sekarang dia BAYI.",
+   "start": 22.114,
+   "end": 27.587,
+   "trim": [
+    0.0,
+    6.609
+   ],
+   "gain_db": 7.1,
+   "generation_id": "sCJTS6kvOV1rhOaRnF0D"
+  },
+  {
+   "id": "N005",
+   "scene": "S02",
+   "voice": "GANESH",
+   "text": "Jam tiga pagi, adik kamu jalan pakai tongkat ke benteng selimut kamu. Tulisannya: DILARANG ANAK KECIL.",
+   "start": 27.917,
+   "end": 33.901,
+   "trim": [
+    0.098,
+    7.314
+   ],
+   "gain_db": 6.7,
+   "generation_id": "dbpssZDK5aUs67d0VHsE"
+  },
+  {
+   "id": "R001",
+   "scene": "S02",
+   "voice": "REHAN",
+   "text": "Jadi... kamu begadang biar boleh main sama aku?",
+   "start": 34.031,
+   "end": 37.216,
+   "trim": [
+    0.097,
+    3.971
+   ],
+   "gain_db": 3.5,
+   "generation_id": "F7kPXsZzwcokc9JqTGBp"
+  },
+  {
+   "id": "N006",
+   "scene": "S03",
+   "voice": "GANESH",
+   "text": "Kamu ganti tulisannya: ADIK BOLEH MASUK, UMUR BERAPA PUN. Dia tidur di lengan kamu... dan pelan-pelan kecil lagi.",
+   "start": 37.546,
+   "end": 44.67,
+   "trim": [
+    0.034,
+    8.594
+   ],
+   "gain_db": 8.4,
+   "generation_id": "DkR9QXxojDnQ4TVuGavo"
+  },
+  {
+   "id": "N007",
+   "scene": "S03",
+   "voice": "GANESH",
+   "text": "Komentar BOBO kalau kamu juga suka begadang!",
+   "start": 44.8,
+   "end": 47.495,
+   "trim": [
+    0.05,
+    3.318
+   ],
+   "gain_db": 2.8,
+   "generation_id": "FWVYmzOOPJpePzXK5E3R"
+  }
+ ]
+}
