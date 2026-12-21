@@ -277,7 +277,7 @@ for (let f = Math.floor(from * FPS); f < Math.min(nFrames, Math.ceil(to * FPS));
 			ray.far = d - 0.45;
 			ray.near = 0.06;
 			const hit = ray.intersectObjects(meshes, false).find((h) => actorOf.get(h.object) !== a && !(h.object.material && h.object.material.transparent && h.object.material.opacity < 0.6));
-			if (hit) { blocked++; by = actorOf.has(hit.object) ? nameOf(actorOf.get(hit.object)) : hit.object.geometry?.type; }
+			if (hit) { blocked++; by = actorOf.has(hit.object) ? nameOf(actorOf.get(hit.object)) : hit.object.geometry?.type + (process.env.DBG ? '@' + hit.point.toArray().map((v) => v.toFixed(2)).join(',') : ''); }
 		}
 		if (blocked >= 2 && D.story.has(a)) report(f, F.shot, 'FACE_BLOCKED', who, 'by ' + by);
 		// NUMBER_OVER_FACE

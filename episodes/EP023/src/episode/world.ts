@@ -1,124 +1,150 @@
 /**
- * EP022 "Aku Hampir DIHUKUM Karena Menyelamatkan Nenek" — direction (3D style).
+ * EP023 "Di Dunia Ini, BEGADANG Bikin Kamu TUA" — direction (3D style).
  * Script LOCKED (naskah.txt), narration eleven_v4. All timing from src/data/utterances.json.
  *
- * You walk into Nenek's hospital room and catch your cousin unplugging her breathing
- * machine to charge a phone. You run for the nurse button, the cousin blocks you, you
- * yell. Ibu and the nurse come in: the cable is out and the one standing next to the
- * machine (holding the cable) is YOU. The cousin points at you; Ibu is angry. Then Nenek
- * opens her eyes, takes off the mask herself: she saw everything, and she hasn't used the
- * machine for two days. The cousin cries and says sorry; that evening the three of you
- * eat hospital porridge together, and the phone charges in the hallway.
+ * Every hour awake adds a year, every hour asleep takes one away. The town goes to bed at
+ * seven; Ayah naps so much he is six now, and you hold his hand across the street. Adik
+ * skipped sleep for three days: she is a granny with her pink bow, glasses and a cane.
+ * Ibu: you fix it. You read the most boring book: Ayah falls asleep and becomes a baby.
+ * Three a.m.: Adik walks with her cane to your blanket fort ("DILARANG ANAK KECIL"). She
+ * stayed up so she could play with you. You change the sign, she sleeps on your arm and
+ * slowly grows small again.
  */
 import * as THREE from 'three';
-import { BED, BUTTON, CHAIR_A, CHAIR_B, CHAIR_SEAT, HALL_SHELF, MACHINE, SOCKET, buildBowl, buildCable, buildMask, buildPhone, buildRoom } from '../three/hospital';
+import { buildZzz } from '../three/bedroom';
+import { buildBook } from '../three/kota';
 import { daylight } from '../three/light';
 import { buildPost } from '../three/post';
-import { type Actor, type Face, SPECS, buildR6, breathe } from '../three/r6';
+import { FORT, buildBench, buildBow, buildCane, buildClock, buildFort, buildSign, hairOf } from '../three/props';
+import { type Actor, type Face, SPECS, type Spec, buildR6, breathe, heartTex } from '../three/r6';
 import { buildRexActor } from '../three/rexActor';
-import { ANGRY, type Cam, E, type FrameInfo, HAPPY, SAD, SHOCK, S, V, W, WORRY, createKit, faceTo, lerp, seg } from './kit';
+import { buildHome, buildTown } from '../three/sets';
+import { dressHome, dressTown } from '../three/dressing';
+import { type Cam, E, type FrameInfo, HAPPY, SAD, SHOCK, S, V, W, WORRY, createKit, faceTo, seg } from './kit';
 
 export type { Cam, FrameInfo };
 
-/** = narasi.mp3 length (68.49 s) */
-export const DURATION = 68.45;
+/** = narasi.mp3 length (47.78 s) */
+export const DURATION = 47.75;
 export const FLASHES: number[] = [];
 export const FLASH_AT = -10;
-export const PANEL_AT = 65.19;
+export const PANEL_AT = S('N007') - 0.05;
 export const HUD_RECT = { x0: 80, x1: 1060, y0: 100, y1: 410 };
 export const hudAt = (_t: number): { text: string; good: boolean; pulse: number; start?: number; end?: number } | null => null;
-export const floorAt = (_x: number, _z: number) => 0;
+export const floorAt = (x: number, z: number) => (x < 150 && Math.abs(z) >= 3.0 && Math.abs(z) <= 5.2 ? 0.18 : 0);
 
 // ---- beats ----
-const T_SEE = W('N001', 7) - 0.1;
-const T_UNPLUG = W('N001', 11) - 0.05;
-const T_PHONE = W('N001', 17) - 0.1;
-const T_R1 = S('R001') - 0.1;
-const T_EYES = W('N002', 2) - 0.1;
-const T_Q1 = W('N002', 4) - 0.05;
-const T_RUN = W('N003', 1) - 0.15;
-const T_BLOCK = W('N003', 6) - 0.1;
-const T_YELL = W('N003', 10) - 0.1;
-const T_R2 = S('R002') - 0.05;
-const T_DOOR = W('N004', 0) - 0.05;
-const T_ENTER = W('N004', 2) - 0.25;
-const T_GRAB = W('N004', 6) - 0.5;
-const T_KAMU = W('N004', 15) - 0.1;
-const T_POINT = W('N005', 3) - 0.1;
-const T_Q2 = W('N005', 4) - 0.05;
+const T_GREY = W('N001', 3) - 0.1;
+const T_YEAR = W('N001', 10) - 0.15;
+const T_YOUNG = W('N001', 12) - 0.1;
+const T_SEVEN = S('N002') - 0.1;
+const T_AYAH = W('N002', 7) - 0.1;
+const T_AY0 = T_AYAH - 0.25;
+const T_SIX = W('N002', 14) - 0.1;
+const T_CROSS = W('N002', 16) - 0.1;
+const T_HOME = S('N003') - 0.1;
+const T_GRANNY = W('N003', 7) - 0.1;
+const T_BOW = W('N003', 12) - 0.1;
+const T_CANE = W('N003', 15) - 0.1;
 const T_I1 = S('I001') - 0.1;
-const T_R3 = S('R003') - 0.1;
-const T_OPEN = W('N006', 2) - 0.05;
-const T_MASK = W('N006', 5) - 0.1;
-const T_SITUP = S('E001') - 0.25;
-const T_NOT = W('E002', 8) - 0.1;
-const T_THIS = W('E002', 13) - 0.1;
-const T_CRY = S('N007') - 0.1;
-const T_Q3 = W('N007', 3) - 0.05;
-const T_WISE = S('E003') - 0.1;
-const T_SORRY = S('N008') - 0.05;
-const T_EVE = W('N008', 7) - 0.15;
-const T_HALLPH = W('N008', 16) - 0.15;
-const T_FIN = PANEL_AT - 0.02;
+const T_READ = S('N004') - 0.1;
+const T_AYSLEEP = W('N004', 5) - 0.1;
+const T_BABY = W('N004', 9) - 0.1;
+const T_NIGHT = S('N005') - 0.1;
+const T_SIGN = W('N005', 12) - 0.1;
+const T_R1 = S('R001') - 0.1;
+const T_SWAP = W('N006', 1) - 0.1;
+const T_SLEEP = W('N006', 9) - 0.15;
+const T_SMALL = W('N006', 14) - 0.1;
+const T_FIN = PANEL_AT;
 
-// ---- places ----
-const R_IN0 = V(8.2, 0, 2.0);
-const R_IN1 = V(3.4, 0, 1.6);
-const R_BTN = V(3.9, 0, -2.55);
-const R_MACH = V(1.55, 0, -2.45);
-const C_SOCK = V(SOCKET.x + 0.05, 0, -4.25);
-const C_BLOCK = V(4.15, 0, -3.95);
-const C_AWAY = V(5.2, 0, -2.6);
-const C_TALK = V(2.8, 0, -1.4);
-const I_IN0 = V(7.6, 0, 1.6);
-const I_AT = V(3.4, 0, 0.9);
-const N_IN0 = V(9.8, 0, 2.2);
-const N_AT = V(5.4, 0, 2.6);
-const DOORWAY = V(6.0, 0, 2.0);
-const NEN_FEET = V(BED.x, 0, BED.z + 1.3);
-const NEN_HEAD = V(BED.x, 1.35, BED.z - 0.85);
-const NEN_SIT = V(BED.x, 0, BED.z - 0.95);
-const YELL_Y = faceTo(R_BTN, V(6, 0, 2));
+// ---- places (town, x along the road, sidewalk z 3..5.2 at y 0.18) ----
+const SW = 0.18;
+const sideY = (z: number) => SW * (1 - Math.min(1, Math.max(0, (3.15 - Math.abs(z)) / 0.3)));
+const REX_ST = V(-1.5, SW, 4.3);
+const NPC1_AT = V(1.6, SW, 4.1);
+const BENCH_AT = V(-5.6, SW, 4.75);
+const CROSS_A = 4.3;
+const CROSS_B = -4.3;
+// home (HOME = x 300): sofa seat top 0.8 at z -4.6, table centre (0.2, -0.25)
+const H = (x: number, z: number, y = 0) => V(300 + x, y, z);
+/** camera points in the home: P(x, y, z) */
+const P = (x: number, y: number, z: number) => V(300 + x, y, z);
+const SOFA_TOP = 0.8;
+const ADIK_SOFA = H(-3.35, -4.45);
+const AYAH_SOFA = H(-4.75, -4.45);
+const REX_READ = H(-2.05, -4.45);
+const REX_H = H(-2.9, 1.9);
+const IBU_H = H(2.3, 2.0);
+const ADIK_A = H(4.2, -2.6);
+const ADIK_B = H(1.3, -2.6);
+const FORT_AT = H(3.9, 1.2);
+const REX_FORT = H(3.35, 1.25);
+const ADIK_FORT = H(4.5, 1.25);
+const SIGN_AT = H(1.95, 2.75);
+const ADIK_N0 = H(-3.2, -2.4);
+const ADIK_N1 = H(-3.2, 3.6);
+const ADIK_N2 = H(0.6, 3.9);
 
 export function buildDirector(scene: THREE.Scene) {
-	const room = buildRoom(scene);
+	const town = buildTown(scene);
+	const dt = dressTown(town.town);
+	const home = buildHome(scene);
+	const dh = dressHome(home.g);
 	const L = daylight(scene);
 	const K = createKit(scene);
-	const { all, counters, props, mk, addProp, reset, place, hide, sit, lie, waveCam, armsCrossed, point, handsUp, walkTo, breatheIdle, speaks, faceOf, headOf, faceCam, drift, fixed, mv, insertAt, shot } = K;
+	const { all, counters, props, mk, addProp, reset, place, hide, sit, lie, point, handsUp, walkTo, breatheIdle, speaks, faceOf, headOf, faceCam, drift, fixed, mv, insertAt, shot } = K;
+	const skyM = town.skyDome.material as THREE.MeshBasicMaterial;
 
 	// ---------- cast ----------
+	const ADIK: Spec = {
+		skin: 0xf8d038, top: 0xf46bbe, topTex: heartTex('#f46bbe'), sleeve: 0.4, pants: 0xf8d038, skirt: { color: 0x96479e, cover: 0.5 }, shoes: 0xf46bbe,
+		hair: 'pigtails', bow: 0xf06bb4, hairColor: 0x7a4b2e, lashes: true, brow: '#5e3720',
+		scale: { torsoW: 230 / 260, torsoH: 180 / 238, legH: 152 / 168, armH: 190 / 250, armW: 96 / 110 },
+	};
 	const rex = mk(buildRexActor());
-	const nenek = mk(buildR6(SPECS.nenek));
+	const adik = mk(buildR6(ADIK));
+	const granny = mk(buildR6({ ...ADIK, hair: 'nenek', hairColor: 0xd8d5cf, glasses: 0x8a5a3a, brow: '#8e8880' }));
 	const ibu = mk(buildR6(SPECS.ibu));
-	const cousin = mk(buildR6({ skin: 0xf8d038, top: 0xf0a020, sleeve: 0.45, pants: 0x2a3a6a, shoes: 0xe8443a, hair: 'short', hairColor: 0x3a2414, brow: '#3a2414' }));
-	const nurse = mk(buildR6({ skin: 0xe0ac69, top: 0x4ab8b0, sleeve: 0.45, pants: 0x4ab8b0, shoes: 0xffffff, hair: 'pony', hairColor: 0x1a120c, brow: '#2a1a10', lashes: true }));
+	const ayah = mk(buildR6(SPECS.ayah), 0.55);
+	const npc1 = mk(buildR6(SPECS.warga2));
+	const npc2 = mk(buildR6(SPECS.warga4));
+	const npc3 = mk(buildR6(SPECS.warga1));
+	const npc4 = mk(buildR6(SPECS.warga3));
 	speaks(rex, 'R');
 	speaks(ibu, 'I');
-	speaks(nenek, 'E');
+	const greyNpc1 = hairOf(npc1, SPECS.warga2.hairColor);
+	const greyNpc2 = hairOf(npc2, SPECS.warga4.hairColor);
 	const story = new Set<Actor>([rex]);
 	const featMap = new Map<number, Actor[]>();
 
 	// ---------- props ----------
-	const mask = addProp(buildMask(), nenek.head);
-	mask.position.set(0, 0.22, 0.48);
-	const phone = addProp(buildPhone(), cousin.arms[1]);
-	phone.position.set(0, -0.85, 0.22);
-	phone.rotation.x = -0.6;
-	const hallPhone = addProp(buildPhone());
-	hallPhone.position.copy(HALL_SHELF).add(V(0, 0.2, 0));
-	hallPhone.rotation.set(-0.3, -Math.PI / 2, 0);
-	const bowlR = addProp(buildBowl(), rex.arms[0]);
-	const bowlC = addProp(buildBowl(), cousin.arms[0]);
-	const bowlN = addProp(buildBowl(), nenek.arms[0]);
-	for (const b of [bowlR, bowlC, bowlN]) b.position.set(0.15, -0.95, 0.25);
-	const mCable = buildCable();
-	scene.add(mCable.m);
-	const pCable = buildCable(0xffffff);
-	scene.add(pCable.m);
-	const hCable = buildCable(0xffffff);
-	scene.add(hCable.m);
-	hCable.set(V(10.0, 1.3, -0.5), hallPhone.position.clone().add(V(0, -0.15, 0)), 0.15, 1.03);
-	const held = [mask, phone, bowlR, bowlC, bowlN, hallPhone];
+	const clockT = buildClock(0.75, 3.2);
+	clockT.g.position.set(2.2, SW + 4.0, -5.0);
+	scene.add(clockT.g);
+	const clockH = buildClock(0.45);
+	clockH.g.position.copy(H(-0.4, -5.75, 3.4));
+	scene.add(clockH.g);
+	const bench = buildBench();
+	bench.position.copy(BENCH_AT);
+	scene.add(bench);
+	const fort = buildFort();
+	fort.position.copy(FORT_AT);
+	scene.add(fort);
+	const sign = buildSign('DILARANG\nANAK KECIL');
+	sign.g.position.copy(SIGN_AT);
+	scene.add(sign.g);
+	const cane = addProp(buildCane(), granny.arms[1]);
+	cane.position.set(0, -0.78, 0.12);
+	const bow = addProp(buildBow(), granny.head);
+	bow.position.set(0.32, 0.78, 0.18);
+	bow.rotation.z = -0.4;
+	const book = addProp(buildBook(), rex.arms[1]);
+	book.position.set(0, -0.92, 0.32);
+	book.rotation.x = -1.2;
+	const zzz = [buildZzz(), buildZzz(), buildZzz(), buildZzz()];
+	for (const z of zzz) addProp(z.g);
+	const held = [cane, bow, book, ...zzz.map((z) => z.g)];
 
 	// ---------- helpers ----------
 	let F: FrameInfo;
@@ -132,12 +158,6 @@ export function buildDirector(scene: THREE.Scene) {
 		while (d < -Math.PI) d += 2 * Math.PI;
 		return from + d * seg(t, t0, t0 + dur);
 	};
-	const mime = (t: number, t0: number, t1: number) => (t < t0 || t > t1 ? 0 : 0.3 + 0.5 * Math.abs(Math.sin((t - t0) * 11)));
-	const handPos = (a: Actor, side = 1) => {
-		a.root.updateMatrixWorld(true);
-		return a.arms[side].localToWorld(V(0, -1.0, 0.1));
-	};
-	/** walk through a waypoint list over [t0, t1] */
 	const walkPath = (a: Actor, pts: THREE.Vector3[], t: number, t0: number, t1: number, speed = 1.6) => {
 		const lens = pts.slice(1).map((p, i) => p.distanceTo(pts[i]));
 		const tot = lens.reduce((x, y) => x + y, 0);
@@ -145,419 +165,348 @@ export function buildDirector(scene: THREE.Scene) {
 		for (let i = 0; i < lens.length; i++) {
 			const d = ((t1 - t0) * lens[i]) / tot;
 			if (t < acc + d || i === lens.length - 1) {
-				place(a, pts[i].clone().lerp(pts[i + 1], Math.min(1, Math.max(0, (t - acc) / d))), faceTo(pts[i], pts[i + 1]));
-				K.walkTo(a, pts[i], pts[i + 1], t, acc, acc + d, speed);
+				walkTo(a, pts[i], pts[i + 1], t, acc, acc + d, speed);
 				return;
 			}
 			acc += d;
 		}
 	};
-	const port = room.port;
-	const plugAt = SOCKET.clone().add(V(0, 0, 0.06));
+	/** granny pose: hunched a little, cane hand forward */
+	const hunch = (a: Actor) => {
+		a.body.rotation.x = 0.12;
+		a.head.rotation.x -= 0.1;
+		a.arms[1].rotation.x = -0.35;
+	};
+	const zAt = (i: number, a: Actor, t: number, k: number, size = 0.45) => {
+		const h = headOf(a);
+		zzz[i].g.position.copy(h).add(V(0.25, 0.25, 0));
+		zzz[i].update(t, k, size);
+	};
 
 	// ---------- staging ----------
 	const stageAll = (t: number) => {
 		for (const a of all) reset(a);
 		for (const p of props) p.visible = false;
 		for (const h of held) F.held.add(h);
-		const evening = t >= T_EVE ? 1 : 0;
-		room.update({ on: t < T_UNPLUG + 0.15, door: t < T_DOOR ? 1 - seg(t, 1.7, 2.4) : t < T_EVE ? seg(t, T_DOOR, T_DOOR + 0.6) : 0, evening });
-		hide(ibu, nurse);
-		mCable.m.visible = true;
-		pCable.m.visible = false;
-		hCable.m.visible = false;
-		stageNenek(t);
-		if (t < T_EVE) {
-			stageRex(t);
-			stageCousin(t);
-			stageGrownups(t);
-		} else stageEvening(t);
+		hide(...all);
+		greyNpc1(0xe8e8e8, 0);
+		greyNpc2(0xe8e8e8, 0);
+		town.update(t);
+		dt.update(t);
+		dh.update(t);
+		clockT.set(t < T_SEVEN ? 6 : 7, t < T_SEVEN ? 40 + 15 * seg(t, 0, T_SEVEN) : 0);
+		clockH.set(t < T_NIGHT ? 4 : 3, t < T_NIGHT ? 20 : 0);
+		fort.visible = sign.g.visible = t >= T_NIGHT;
+		sign.swap(t < T_SWAP + 0.5 ? 'DILARANG\nANAK KECIL' : 'ADIK BOLEH MASUK,\nUMUR BERAPA PUN');
+		home.setNight(t >= T_NIGHT);
+		if (t < T_HOME) stageTown(t);
+		else if (t < T_NIGHT) stageDay(t);
+		else stageNight(t);
 	};
 
-	const stageNenek = (t: number) => {
-		if (t < T_SITUP) {
-			place(nenek, NEN_FEET, 0);
-			lie(nenek, BED.top + 0.05);
-			const eyes = t >= T_OPEN ? 0 : 1;
-			faceOf(nenek, t, { mouth: 'flat', blink: eyes, eyes: 'open', lookX: t >= T_OPEN ? 0.3 : 0 });
-			mask.visible = t < T_MASK + 0.5;
-			if (t >= T_MASK - 0.2) {
-				const k = seg(t, T_MASK - 0.2, T_MASK + 0.3) * (1 - seg(t, T_MASK + 0.6, T_MASK + 1.0));
-				nenek.arms[1].rotation.x = -2.2 * k;
-				if (t >= T_MASK + 0.2) mask.position.set(0.25, 0.22, 0.48 + 0.4 * seg(t, T_MASK + 0.2, T_MASK + 0.5));
-			} else mask.position.set(0, 0.22, 0.48);
+	const stageTown = (t: number) => {
+		rex.root.visible = npc1.root.visible = npc2.root.visible = npc3.root.visible = true;
+		const night = seg(t, T_SEVEN, T_SEVEN + 1.5);
+		skyM.color.setRGB(1 - 0.75 * night, 1 - 0.7 * night, 1 - 0.5 * night);
+		if (t < T_AY0) {
+			// Rex on the sidewalk, npc1 greying, npc2 asleep on the bench (getting younger)
+			stand(rex, REX_ST, t < T_YOUNG ? faceTo(REX_ST, NPC1_AT) : turn(faceTo(REX_ST, NPC1_AT), faceTo(REX_ST, BENCH_AT), t, T_YOUNG, 0.3), t, 1);
+			faceOf(rex, t, t >= T_YEAR ? SHOCK : t >= T_GREY ? WORRY : { mouth: 'smile' });
+			stand(npc1, NPC1_AT, Math.PI + 0.5, t, 2);
+			greyNpc1(0xeeeeee, seg(t, T_GREY, T_YEAR + 0.6));
+			npc1.head.rotation.x += 0.12 * seg(t, T_GREY, T_YEAR);
+			faceOf(npc1, t, t >= T_YEAR ? { ...WORRY, sweat: 0.5 } : { mouth: 'flat', blink: 0.4 * Math.max(0, Math.sin(t * 2)) });
+			place(npc2, V(BENCH_AT.x, SW, BENCH_AT.z), Math.PI);
+			sit(npc2, SW + 0.55);
+			breathe(npc2, t, 3, 0.6);
+			npc2.head.rotation.x = 0.25;
+			greyNpc2(0xeeeeee, 1 - seg(t, T_YOUNG, T_YOUNG + 1.2));
+			faceOf(npc2, t, { mouth: 'flat', eyes: 'smile' });
+			zAt(0, npc2, t, 1);
+			walkTo(npc3, V(-12, SW, -4.1), V(8, SW, -4.1), t, 0, 9, 1.3);
+			faceOf(npc3, t, { mouth: 'smile' });
+		} else hide(npc1, npc2, npc3);
+		if (t >= T_SEVEN && t < T_AY0) {
+			// everyone yawns and heads home
+			walkTo(npc1, NPC1_AT, V(7, SW, 4.1), t, T_SEVEN + 0.3, T_SEVEN + 4.0, 1.2);
+			faceOf(npc1, t, { mouth: 'o', open: 0.8 * Math.max(0, Math.sin((t - T_SEVEN) * 2)), eyes: 'smile' });
+		}
+		if (t >= T_AY0) {
+			ayah.root.visible = true;
+			const ay0 = V(-1.0, SW, CROSS_A);
+			const rx0 = V(-2.4, SW, CROSS_A);
+			if (t < T_CROSS) {
+				stand(ayah, ay0, Math.PI + 0.35, t, 4);
+				stand(rex, rx0, Math.PI - 0.35, t, 1);
+				const yawn = seg(t, T_AYAH + 0.2, T_AYAH + 0.6) * (1 - seg(t, T_SIX - 0.4, T_SIX));
+				ayah.arms[0].rotation.x = -2.6 * yawn;
+				ayah.arms[1].rotation.x = -2.6 * yawn;
+				faceOf(ayah, t, yawn > 0.3 ? { mouth: 'o', open: 0.9, eyes: 'smile' } : t >= T_SIX ? { mouth: 'grin', open: 0.5, eyes: 'smile' } : { mouth: 'smile' });
+				faceOf(rex, t, t >= T_SIX ? { mouth: 'o', open: 0.4, brow: 1, browTilt: 0.2 } : { mouth: 'flat', browTilt: 0.1 });
+				if (t >= T_SIX) handsUp(rex, 0.4 * seg(t, T_SIX, T_SIX + 0.3));
+			} else {
+				// hand in hand across the road (Rex on the left = west)
+				const k = seg(t, T_CROSS + 0.2, T_HOME - 0.1);
+				const z = CROSS_A + (CROSS_B - CROSS_A) * k;
+				const walking = seg(t, T_CROSS + 0.1, T_CROSS + 0.4) * (1 - seg(t, T_HOME - 0.4, T_HOME - 0.1));
+				place(rex, V(-2.4, sideY(z), z), Math.PI);
+				place(ayah, V(-1.0, sideY(z), z), Math.PI);
+				if (walking > 0) {
+					K.walkTo(rex, V(-2.4, 0, z), V(-2.4, 0, z - 0.01), t, t - 1, t + 1, 1.5);
+					K.walkTo(ayah, V(-1.0, 0, z), V(-1.0, 0, z - 0.01), t, t - 1, t + 1, 2.0);
+					rex.root.position.y = ayah.root.position.y = sideY(z);
+				}
+				rex.root.rotation.y = ayah.root.rotation.y = Math.PI;
+				// joined hands
+				rex.arms[0].rotation.set(0, 0, 0.42);
+				ayah.arms[1].rotation.set(0, 0, -0.9);
+				faceOf(rex, t, { mouth: 'smile', browTilt: 0.15 });
+				faceOf(ayah, t, { mouth: 'grin', open: 0.4, eyes: 'smile' });
+				F.contacts.push([rex, ayah]);
+			}
+			walkTo(npc4, V(9, SW, -4.2), V(-9, SW, -4.2), t, T_AYAH, T_HOME + 1, 1.3);
+			npc4.root.visible = true;
+			faceOf(npc4, t, { mouth: 'o', open: 0.6, eyes: 'smile' });
+		}
+	};
+
+	const stageDay = (t: number) => {
+		L.hemi.intensity = 1.1;
+		if (t < T_READ) {
+			// granny Adik shuffles across the room, Rex and Ibu by the door side
+			granny.root.visible = rex.root.visible = true;
+			if (t < T_I1 - 0.2) walkTo(granny, ADIK_A, ADIK_B, t, T_HOME, T_I1 - 0.2, 0.9);
+			else stand(granny, ADIK_B, turn(faceTo(ADIK_A, ADIK_B), faceTo(ADIK_B, REX_H), t, T_I1 - 0.2, 0.5), t, 5);
+			hunch(granny);
+			cane.visible = bow.visible = true;
+			faceOf(granny, t, { mouth: 'flat', eyes: 'open', blink: 0.5, browTilt: 0.2 });
+			stand(rex, REX_H, faceTo(REX_H, ADIK_B), t, 1);
+			let rf: Partial<Face> = SHOCK;
+			if (t >= T_I1) {
+				rf = { ...WORRY, sweat: 0.6 };
+				rex.root.rotation.y = turn(faceTo(REX_H, ADIK_B), faceTo(REX_H, IBU_H), t, T_I1, 0.35);
+			}
+			faceOf(rex, t, rf);
+			if (t >= T_I1 - 1.2) {
+				ibu.root.visible = true;
+				stand(ibu, IBU_H, faceTo(IBU_H, REX_H), t, 6);
+				if (t >= T_I1) point(ibu, seg(t, T_I1, T_I1 + 0.25), t);
+				faceOf(ibu, t, t >= T_I1 ? { mouth: 'yell', open: 0.5, brow: 1, browTilt: -0.3 } : { mouth: 'flat', browTilt: -0.2 });
+			}
 			return;
 		}
-		place(nenek, NEN_SIT, 0);
-		sit(nenek, BED.top + 0.02, seg(t, T_SITUP, T_SITUP + 0.5));
-		nenek.root.userData.pose = 'sit';
-		breathe(nenek, t, 2, 0.5);
-		let f: Partial<Face> = { mouth: 'smile', browTilt: -0.1 };
-		if (t >= T_NOT - 0.1 && t < T_CRY) {
-			point(nenek, seg(t, T_NOT - 0.1, T_NOT + 0.2) * (1 - seg(t, T_THIS - 0.2, T_THIS)), t);
-			nenek.arms[1].rotation.z = 0.35;
-			if (t >= T_THIS) {
-				nenek.arms[0].rotation.x = -1.0 * seg(t, T_THIS, T_THIS + 0.3);
-				nenek.arms[0].rotation.z = 0.5 * seg(t, T_THIS, T_THIS + 0.3);
-			}
-			f = { mouth: 'flat', browTilt: -0.2 };
-		}
-		if (t >= T_WISE) f = { mouth: 'smile', browTilt: 0.2, eyes: 'open' };
-		if (t >= T_SORRY) f = HAPPY;
-		faceOf(nenek, t, f);
-		if (t >= T_EVE) {
-			bowlN.visible = true;
-			nenek.arms[0].rotation.x = -1.1;
-			nenek.arms[1].rotation.x = -1.0 - 0.35 * Math.max(0, Math.sin(t * 3));
-		}
+		// reading time on the sofa
+		granny.root.visible = rex.root.visible = ayah.root.visible = true;
+		place(granny, ADIK_SOFA, 0);
+		sit(granny, SOFA_TOP);
+		breathe(granny, t, 5, 0.5);
+		cane.visible = bow.visible = true;
+		faceOf(granny, t, t >= T_AYSLEEP ? { mouth: 'o', open: 0.3, pupil: 1.1, eyes: 'open' } : { mouth: 'flat', eyes: 'open', pupil: 1.1 });
+		const baby = seg(t, T_BABY, T_BABY + 1.0);
+		ayah.root.scale.setScalar(0.55 - 0.22 * baby);
+		place(ayah, AYAH_SOFA, 0);
+		sit(ayah, SOFA_TOP);
+		breathe(ayah, t, 4, 0.5);
+		const asleep = seg(t, T_AYSLEEP, T_AYSLEEP + 0.5);
+		ayah.head.rotation.x = 0.35 * asleep;
+		ayah.head.rotation.z = 0.25 * asleep;
+		faceOf(ayah, t, asleep > 0.5 ? { mouth: 'o', open: 0.25, eyes: 'smile' } : { mouth: 'flat', blink: 0.6 });
+		zAt(1, ayah, t, asleep, 0.4);
+		place(rex, REX_READ, 0);
+		sit(rex, SOFA_TOP);
+		breathe(rex, t, 1, 0.5);
+		F.contacts.push([rex, granny], [granny, ayah]);
+		book.visible = true;
+		rex.arms[1].rotation.x = -1.1;
+		rex.arms[0].rotation.x = -0.9;
+		rex.arms[0].rotation.z = -0.3;
+		const reading = t < T_AYSLEEP + 0.4;
+		faceOf(rex, t, reading ? { mouth: Math.sin(t * 6) > 0 ? 'o' : 'flat', open: 0.4, eyes: 'open', lookY: -0.5 } : t >= T_BABY ? SHOCK : { mouth: 'flat', browTilt: 0.2 });
 	};
 
-	const stageRex = (t: number) => {
-		let rf: Partial<Face> = { mouth: 'smile' };
-		if (t < T_RUN) {
-			if (t < 1.6) walkTo(rex, R_IN0, R_IN1, t, 0, 1.6, 1.5);
-			else stand(rex, R_IN1, turn(faceTo(R_IN0, R_IN1), faceTo(R_IN1, C_SOCK), t, 1.6, 0.4), t, 1);
-			if (t >= T_SEE) rf = SHOCK;
-			if (t >= T_R1) {
-				rf = { mouth: 'yell', open: 0.7, brow: 1, browTilt: 0.35 };
-				point(rex, seg(t, T_R1, T_R1 + 0.25), t);
+	const stageNight = (t: number) => {
+		L.hemi.intensity = 0.55;
+		rex.root.visible = true;
+		if (t < T_SLEEP - 0.3) {
+			granny.root.visible = true;
+			cane.visible = bow.visible = true;
+			if (t < T_SIGN - 0.2) walkPath(granny, [ADIK_N0, ADIK_N1, ADIK_N2], t, T_NIGHT + 0.1, T_SIGN - 0.2, 0.95);
+			else stand(granny, ADIK_N2, turn(faceTo(ADIK_N1, ADIK_N2), faceTo(ADIK_N2, REX_FORT), t, T_SIGN - 0.2, 0.5), t, 5);
+			hunch(granny);
+			let gf: Partial<Face> = { mouth: 'flat', eyes: 'open', blink: 0.4, browTilt: 0.25 };
+			if (t >= T_R1) gf = { mouth: 'smile', browTilt: 0.35, eyes: 'open' };
+			if (t >= T_SWAP + 0.5) gf = HAPPY;
+			faceOf(granny, t, gf);
+		}
+		// Rex in the fort
+		place(rex, REX_FORT, 0);
+		sit(rex, 0.12);
+		breathe(rex, t, 1, 0.5);
+		let rf: Partial<Face> = { mouth: 'flat', browTilt: 0.1, blink: 0.3 };
+		if (t >= T_SIGN) rf = { mouth: 'o', open: 0.4, brow: 1 };
+		if (t >= T_R1) rf = { mouth: 'o', open: 0.3, browTilt: 0.35 };
+		if (t >= T_SWAP) {
+			rf = HAPPY;
+			// reaches over and flips the sign
+			const k = seg(t, T_SWAP, T_SWAP + 0.3) * (1 - seg(t, T_SWAP + 0.9, T_SWAP + 1.2));
+			rex.arms[0].rotation.x = -1.2 * k;
+			rex.arms[0].rotation.z = -0.5 * k;
+		}
+		if (t >= T_SLEEP - 0.3) {
+			rf = { mouth: 'smile', browTilt: 0.2, eyes: 'smile' };
+			const who = t < T_SMALL + 0.1 ? granny : adik;
+			who.root.visible = true;
+			place(who, ADIK_FORT, 0);
+			sit(who, 0.12);
+			breathe(who, t, 5, 0.4);
+			who.body.rotation.z = 0.12;
+			who.head.rotation.z = 0.32;
+			who.head.rotation.x = 0.1;
+			faceOf(who, t, { mouth: 'smile', eyes: 'smile' });
+			F.contacts.push([rex, who]);
+			if (who === granny) bow.visible = true;
+			zAt(2, who, t, seg(t, T_SLEEP, T_SLEEP + 0.6), 0.35);
+			if (t >= T_FIN) {
+				rf = HAPPY;
+				K.wave(rex, t, seg(t, T_FIN + 0.3, T_FIN + 0.7), 0);
 			}
-			if (t >= T_EYES) rf = { mouth: 'o', open: 0.5, brow: 1, browTilt: 0.3 };
-		} else if (t < T_DOOR) {
-			if (t < T_BLOCK + 0.3) walkTo(rex, R_IN1, R_BTN, t, T_RUN, T_BLOCK + 0.3, 2.4);
-			else stand(rex, R_BTN, turn(faceTo(R_IN1, R_BTN), faceTo(R_BTN, C_BLOCK), t, T_BLOCK + 0.3, 0.3), t, 1);
-			rf = { mouth: 'o', open: 0.6, brow: 1, browTilt: 0.3 };
-			if (t >= T_YELL - 0.45) {
-				rf = { mouth: 'yell', open: 0.9, brow: 1, browTilt: 0.4 };
-				rex.root.rotation.y = turn(faceTo(R_BTN, C_BLOCK), YELL_Y, t, T_YELL - 0.45, 0.4);
-				handsUp(rex, seg(t, T_YELL, T_YELL + 0.3));
-			}
-			if (t >= T_R2) {
-				rex.arms[0].rotation.x = rex.arms[1].rotation.x = -2.6 * seg(t, T_R2, T_R2 + 0.25);
-				rex.arms[0].rotation.z = 0.3;
-				rex.arms[1].rotation.z = -0.3;
-			}
-		} else {
-			// grabs the dangling cable: caught next to the machine
-			if (t < T_GRAB) stand(rex, R_BTN, turn(YELL_Y, faceTo(R_BTN, R_MACH), t, T_DOOR, 0.4), t, 1);
-			else if (t < T_GRAB + 0.7) walkTo(rex, R_BTN, R_MACH, t, T_GRAB, T_GRAB + 0.7, 1.4);
-			else stand(rex, R_MACH, turn(faceTo(R_BTN, R_MACH), faceTo(R_MACH, I_AT), t, T_GRAB + 0.7, 0.4), t, 1);
-			rf = { mouth: 'o', open: 0.5, brow: 1 };
-			if (t >= T_GRAB + 0.7 && t < T_R3 + 0.5) {
-				rex.arms[1].rotation.x = -0.9;
-				mCable.set(port, handPos(rex), 0.35);
-			}
-			if (t >= T_KAMU) rf = SHOCK;
-			if (t >= T_POINT) rf = { ...WORRY, sweat: 0.6 };
-			if (t >= T_R3) {
-				rf = { mouth: 'o', open: 0.3 + 0.4 * Math.abs(Math.sin(t * 9)), brow: 1, browTilt: 0.45, pupil: 0.8 };
-				handsUp(rex, seg(t, T_R3 + 0.4, T_R3 + 0.7));
-			}
-			if (t >= T_OPEN) {
-				rf = { mouth: 'o', open: 0.5, brow: 1, lookX: -0.5 };
-				rex.root.rotation.y = turn(faceTo(R_MACH, I_AT), faceTo(R_MACH, NEN_SIT), t, T_OPEN, 0.4);
-			}
-			if (t >= T_NOT) rf = { mouth: 'smile', browTilt: 0.2 };
-			if (t >= T_THIS) rf = HAPPY;
-			if (t >= T_CRY) rf = { mouth: 'flat', browTilt: 0.2 };
-			if (t >= T_SORRY) rf = HAPPY;
 		}
 		faceOf(rex, t, rf);
 	};
 
-	const stageCousin = (t: number) => {
-		let cf: Partial<Face> = { mouth: 'grin', open: 0.3 };
-		// cable state before Rex grabs it
-		if (t < T_UNPLUG) mCable.set(port, plugAt, 0.4);
-		else if (t < T_UNPLUG + 0.6 && t < T_GRAB + 0.7) mCable.set(port, handPos(cousin), 0.35);
-		else if (t < T_GRAB + 0.7 || t >= T_R3 + 0.5) mCable.set(port, V(SOCKET.x - 0.35, 0.03, -4.05), 0.4);
-		if (t < T_BLOCK - 0.1) {
-			stand(cousin, C_SOCK, t < T_PHONE + 0.5 ? Math.PI : turn(Math.PI, faceTo(C_SOCK, R_IN1), t, T_PHONE + 0.5, 0.4), t, 3);
-			if (t >= T_UNPLUG - 0.3 && t < T_UNPLUG + 0.6) cousin.arms[1].rotation.x = -0.8 + 0.4 * seg(t, T_UNPLUG, T_UNPLUG + 0.3);
-			phone.visible = t >= T_PHONE - 0.4;
-			if (t >= T_PHONE - 0.4) {
-				cousin.arms[1].rotation.x = -1.2;
-				pCable.m.visible = true;
-				pCable.set(plugAt, handPos(cousin), 0.25);
-			}
-			if (t >= T_SEE) cf = { mouth: 'flat', browTilt: -0.2 };
-			if (t >= T_EYES) cf = { mouth: 'flat', lookY: 0.9, blink: 0.3, browTilt: -0.15 };
-			if (t >= T_Q1) {
-				cf = { mouth: 'grin', open: mime(t, T_Q1, E('N002') - 0.05) * 0.7, browTilt: -0.2, eyes: 'open' };
-				cousin.arms[0].rotation.x = -0.5 + Math.sin(t * 4) * 0.15;
-			}
-		} else if (t < T_ENTER) {
-			// steps in front of the nurse button
-			if (t < T_BLOCK + 0.6) walkTo(cousin, C_SOCK, C_BLOCK, t, T_BLOCK - 0.1, T_BLOCK + 0.6, 1.8);
-			else stand(cousin, C_BLOCK, turn(faceTo(C_SOCK, C_BLOCK), faceTo(C_BLOCK, R_BTN), t, T_BLOCK + 0.6, 0.3), t, 3);
-			cousin.arms[0].rotation.z = 1.3 * seg(t, T_BLOCK + 0.4, T_BLOCK + 0.8);
-			cousin.arms[1].rotation.z = -1.3 * seg(t, T_BLOCK + 0.4, T_BLOCK + 0.8);
-			cf = { mouth: 'flat', browTilt: -0.3 };
-			if (t >= T_YELL) cf = { ...WORRY, mouth: 'o' };
-		} else {
-			// slips away and points at Rex
-			if (t < T_ENTER + 0.8) walkTo(cousin, C_BLOCK, C_AWAY, t, T_ENTER, T_ENTER + 0.8, 1.6);
-			else stand(cousin, C_AWAY, turn(faceTo(C_BLOCK, C_AWAY), faceTo(C_AWAY, R_MACH), t, T_ENTER + 0.8, 0.35), t, 3);
-			cf = { mouth: 'flat', browTilt: 0.2 };
-			if (t >= T_POINT && t < T_I1 + 0.5) {
-				point(cousin, seg(t, T_POINT, T_POINT + 0.25), t);
-				cf = { mouth: 'grin', open: mime(t, T_Q2, E('N005') - 0.05) * 0.7, browTilt: 0.3, brow: 1 };
-			}
-			if (t >= T_OPEN) {
-				cf = SHOCK;
-				cousin.root.rotation.y = turn(faceTo(C_AWAY, R_MACH), faceTo(C_AWAY, NEN_SIT), t, T_OPEN, 0.4);
-			}
-			if (t >= T_NOT) cf = { ...WORRY, sweat: 0.8 };
-			if (t >= T_CRY - 0.4) {
-				if (t < T_CRY + 0.6) walkTo(cousin, C_AWAY, C_TALK, t, T_CRY - 0.4, T_CRY + 0.6, 1.4);
-				else stand(cousin, C_TALK, turn(faceTo(C_AWAY, C_TALK), faceTo(C_TALK, NEN_SIT), t, T_CRY + 0.6, 0.35), t, 3);
-				cf = { ...SAD, mouth: 'frown', open: 0.4 };
-				const q = mime(t, T_Q3, E('N007') - 0.05);
-				if (q > 0) cf = { ...SAD, mouth: 'o', open: q * 0.6 };
-				cousin.head.rotation.x = 0.15;
-				cousin.arms[0].rotation.x = -1.6 * seg(t, T_CRY + 0.6, T_CRY + 0.9) * (1 - seg(t, T_Q3 - 0.2, T_Q3));
-			}
-			if (t >= T_WISE) {
-				cf = { ...SAD, mouth: 'frown' };
-				cousin.head.rotation.x = 0.2;
-			}
-			if (t >= T_SORRY) {
-				cousin.root.rotation.y = turn(faceTo(C_TALK, NEN_SIT), faceTo(C_TALK, R_MACH), t, T_SORRY, 0.35);
-				const b = seg(t, T_SORRY + 0.4, T_SORRY + 0.8) * (1 - seg(t, T_SORRY + 1.4, T_SORRY + 1.8));
-				cousin.head.rotation.x = 0.45 * b;
-				cousin.arms[0].rotation.x = cousin.arms[1].rotation.x = -0.5 * b;
-				cf = { mouth: 'smile', browTilt: 0.3, eyes: 'smile' };
-			}
-		}
-		faceOf(cousin, t, cf);
-	};
-
-	const stageGrownups = (t: number) => {
-		if (t < T_DOOR - 1) return;
-		ibu.root.visible = nurse.root.visible = true;
-		if (t < T_ENTER) stand(ibu, I_IN0, faceTo(I_IN0, DOORWAY), t, 4);
-		else if (t < T_ENTER + 1.2) walkPath(ibu, [I_IN0, DOORWAY, I_AT], t, T_ENTER, T_ENTER + 1.2, 1.5);
-		else stand(ibu, I_AT, turn(faceTo(DOORWAY, I_AT), faceTo(I_AT, R_MACH), t, T_ENTER + 1.1, 0.35), t, 4);
-		if (t < T_ENTER + 0.35) stand(nurse, N_IN0, faceTo(N_IN0, DOORWAY), t, 5);
-		else if (t < T_ENTER + 1.55) walkPath(nurse, [N_IN0, V(6.0, 0, 2.3), N_AT], t, T_ENTER + 0.35, T_ENTER + 1.55, 1.5);
-		else stand(nurse, N_AT, turn(faceTo(V(6.0, 0, 2.3), N_AT), faceTo(N_AT, MACHINE), t, T_ENTER + 1.3, 0.35), t, 5);
-		let ifc: Partial<Face> = { ...WORRY };
-		if (t >= T_KAMU) ifc = { mouth: 'o', open: 0.5, brow: 1, browTilt: -0.1 };
-		if (t >= T_I1) {
-			ifc = { ...ANGRY, open: 0.5 };
-			point(ibu, seg(t, T_I1, T_I1 + 0.25) * (1 - seg(t, T_R3, T_R3 + 0.3)), t);
-		}
-		if (t >= T_R3) {
-			ifc = { mouth: 'flat', browTilt: -0.2 };
-			armsCrossed(ibu, seg(t, T_R3, T_R3 + 0.3));
-		}
-		if (t >= T_OPEN) {
-			ifc = SHOCK;
-			armsCrossed(ibu, 1 - seg(t, T_OPEN, T_OPEN + 0.3));
-			ibu.root.rotation.y = turn(faceTo(I_AT, R_MACH), faceTo(I_AT, NEN_SIT), t, T_OPEN, 0.4);
-		}
-		if (t >= T_THIS) ifc = { mouth: 'smile', browTilt: 0.25 };
-		if (t >= T_WISE) ifc = { mouth: 'smile', browTilt: 0.15 };
-		faceOf(ibu, t, ifc);
-		faceOf(nurse, t, t >= T_OPEN ? { mouth: 'o', open: 0.4, brow: 1 } : { mouth: 'flat', browTilt: 0.2 });
-	};
-
-	const stageEvening = (t: number) => {
-		mCable.set(port, plugAt, 0.4);
-		place(rex, CHAIR_A, -Math.PI / 2);
-		sit(rex, CHAIR_SEAT);
-		breathe(rex, t, 1, 0.5);
-		place(cousin, CHAIR_B, Math.PI);
-		sit(cousin, CHAIR_SEAT);
-		breathe(cousin, t, 3, 0.5);
-		bowlR.visible = bowlC.visible = true;
-		for (const [a, s] of [[rex, 0], [cousin, 1.4]] as [Actor, number][]) {
-			a.arms[0].rotation.x = -1.1;
-			a.arms[1].rotation.x = -1.0 - 0.4 * Math.max(0, Math.sin(t * 3 + s));
-			faceOf(a, t, { mouth: Math.sin(t * 3 + s) > 0.3 ? 'o' : 'grin', open: 0.4, eyes: 'smile' });
-		}
-		if (t >= T_FIN) {
-			waveCam(rex, t, seg(t, T_FIN + 0.3, T_FIN + 0.7), 0);
-			rex.arms[1].rotation.x = 0;
-		}
-		hallPhone.visible = true;
-		hCable.m.visible = true;
-	};
-
 	// ---------- shots ----------
-	const R = 'room';
+	const T = 'town', I = 'home';
 	const feat = (...as: Actor[]) => featMap.set(K.shots.length - 1, as);
+	const fc = (a: Actor, d: number, ang: number, fov = 40, push = 0.06, up = 0.05) => (_t: number, u: number) => drift(faceCam(a, d, ang, up, fov, -0.05), u, push);
 	const headY = (a: Actor, dy = -0.1) => headOf(a).add(V(0, dy, 0));
-	// N001
-	const top = (a: THREE.Vector3, b: THREE.Vector3, u: number, fov = 40) => fixed(mv(a, b, u), NEN_HEAD, fov, 0.003);
-	const fc = (a: Actor, d: number, ang: number, fov = 40, push = 0.06) => (_t: number, u: number) => drift(faceCam(a, d, ang, 0.05, fov, -0.05), u, push);
-	shot(0.0, R, (_t, u) => fixed(mv(V(0.4, 2.3, 2.4), V(0.7, 2.3, 2.3), u), headY(rex, -0.3), 44, 0.002));
+	// N001: the town at golden hour
+	shot(0.0, T, (_t, u) => fixed(mv(V(-7, 4.2, -2.8), V(-5.8, 4.0, -2.4), u), V(-1.5, 1.5, 4.2), 46, 0.0015));
+	feat();
+	shot(1.1, T, fc(rex, 2.2, 0, 40, 0.08));
 	feat(rex);
-	shot(1.35, R, (_t, u) => top(V(-0.7, 3.8, -0.9), V(-0.75, 3.7, -1.1), u));
-	feat(nenek);
-	shot(2.1, R, fc(rex, 2.2, 0, 40, 0.1));
+	shot(T_GREY + 0.15, T, fc(npc1, 2.2, -0.1, 40, 0.1));
+	feat(npc1);
+	shot(T_YEAR - 0.6, T, (_t, u) => insertAt(clockT.g.position.clone(), V(0.2, -0.3, 2.6), u, 40));
+	feat();
+	shot(T_YEAR + 0.4, T, fc(rex, 2.1, 0.9, 40, 0.1));
 	feat(rex);
-	shot(2.95, R, (_t, u) => fixed(mv(V(5.2, 2.8, -0.8), V(5.0, 2.7, -1.0), u), V(1.7, 1.0, -4.4), 52, 0.003));
-	feat();
-	shot(3.75, R, (_t, u) => insertAt(MACHINE.clone().add(V(-0.12, 1.3, 0.23)), V(-0.35, 0.25, 1.4), u, 40));
-	feat();
-	shot(4.7, R, (_t, u) => fixed(mv(V(3.8, 2.6, 0.2), V(3.6, 2.5, 0.0), u), V(1.6, 1.0, -4.3), 40, 0.002));
-	feat();
-	shot(5.65, R, (_t, u) => fixed(mv(V(4.0, 2.2, -2.2), V(3.9, 2.15, -2.35), u), V(1.6, 0.9, -4.5), 48, 0.004));
-	feat();
-	// R001
-	shot(T_R1, R, fc(rex, 2.2, 0.15, 40, 0.08));
+	shot(T_YOUNG, T, (_t, u) => drift(faceCam(npc2, 2.2, 0.2, 0.3, 40, -0.1), u, 0.06));
+	feat(npc2);
+	shot(T_YOUNG + 0.95, T, fc(rex, 2.2, -0.7, 38, 0.06));
 	feat(rex);
-	shot(7.75, R, fc(cousin, 2.2, 0.1));
-	feat(cousin);
-	// N002
-	shot(8.85, R, fc(cousin, 2.2, -0.25, 38));
-	feat(cousin);
-	shot(10.0, R, fc(rex, 2.2, -0.2));
+	// N002: seven o'clock, the town goes to bed
+	shot(T_SEVEN, T, (_t, u) => insertAt(clockT.g.position.clone(), V(-0.3, -0.2, 2.6), u, 40));
+	feat();
+	shot(T_SEVEN + 0.95, T, (_t, u) => fixed(mv(V(-8, 3.4, 1.5), V(-6.5, 3.2, 1.2), u), V(2, 1.4, 4), 44, 0.0015));
+	feat();
+	shot(T_AY0, T, (_t, u) => fixed(mv(V(5, 1.2, -6.5), V(4.6, 1.2, -6.2), u), V(-1.7, 1.2, 4.2), 34, 0.002));
+	feat();
+	shot(T_AYAH + 0.85, T, (_t, u) => drift(faceCam(ayah, 1.6, -0.2, 0.2, 30, -0.05), u, 0.06));
+	feat(ayah);
+	shot(T_SIX - 0.2, T, (_t, u) => drift(faceCam(ayah, 1.5, -0.35, 0.15, 28, -0.05), u, 0.08));
+	feat(ayah);
+	shot(T_SIX + 0.85, T, fc(rex, 2.2, 0.35));
 	feat(rex);
-	shot(10.65, R, fc(cousin, 2.3, 0.3));
-	feat(cousin);
-	shot(11.75, R, (_t, u) => top(V(-1.6, 3.8, -0.8), V(-1.55, 3.7, -1.0), u));
-	feat(nenek);
-	shot(12.6, R, fc(cousin, 2.1, -0.1, 38));
-	feat(cousin);
-	// N003
-	shot(T_RUN, R, (_t, u) => fixed(mv(V(1.0, 3.0, 4.6), V(1.3, 3.0, 4.3), u), V(3.3, 1.3, -2.0), 46, 0.0015));
+	shot(T_CROSS + 0.05, T, (_t, u) => fixed(mv(V(6.0, 2.6, 0.8), V(5.6, 2.5, 0.4), u), V(-1.7, 1.1, CROSS_A + (CROSS_B - CROSS_A) * (0.15 + u * 0.45)), 40, 0.0015));
 	feat();
-	shot(14.7, R, (_t, u) => insertAt(BUTTON.clone(), V(-0.6, 0.15, 1.4), u, 40));
+	shot(T_CROSS + 1.15, T, (_t, u) => fixed(mv(V(6.5, 2.6, -3.8), V(6.2, 2.6, -3.7), u), V(-1.7, 1.3, -3.2), 40, 0.002));
+	feat(rex, ayah);
+	// N003: granny Adik
+	shot(T_HOME, I, (_t, u) => fixed(mv(P(0.5, 3.6, 7.5), P(0.6, 3.4, 7.0), u), P(2.6, 1.3, -2.6), 46, 0.0015));
 	feat();
-	shot(15.5, R, (_t, u) => fixed(mv(V(1.0, 2.6, -0.2), V(0.9, 2.6, -0.4), u), V(3.6, 1.4, -3.3), 44, 0.002));
-	feat();
-	shot(16.45, R, (_t, u) => fixed(mv(V(1.6, 2.3, -3.6), V(1.7, 2.3, -3.5), u), headY(cousin), 56, 0.003));
-	feat(cousin);
-	shot(17.25, R, (_t, u) => fixed(mv(V(3.0, 2.5, 0.6), V(3.1, 2.5, 0.4), u), headY(rex), 44, 0.003));
+	shot(T_HOME + 1.1, I, (_t, u) => drift(faceCam(granny, 1.7, -0.25, 0.25, 34, -0.05), u, 0.06));
+	feat(granny);
+	shot(T_GRANNY - 0.3, I, fc(rex, 2.2, 0.15));
 	feat(rex);
-	shot(18.05, R, (_t, u) => fixed(mv(V(4.6, 2.3, 0.4), V(4.5, 2.3, 0.2), u), headY(rex), 46, 0.003));
-	feat(rex);
-	// R002
-	shot(T_R2, R, fc(rex, 2.2, -0.1));
-	feat(rex);
-	shot(19.9, R, (_t, u) => fixed(mv(V(1.0, 3.0, 3.2), V(1.3, 3.0, 3.0), u), V(3.6, 1.3, -2.6), 46, 0.0015));
-	feat();
-	// N004
-	shot(21.15, R, (_t, u) => fixed(mv(V(1.6, 2.2, 0.2), V(1.9, 2.2, 0.0), u), V(6.0, 1.5, 2.0), 44, 0.002));
-	feat();
-	shot(22.4, R, (_t, u) => fixed(mv(V(1.0, 2.4, 0.4), V(1.2, 2.4, 0.3), u), headY(ibu), 46, 0.003));
-	feat(ibu);
-	shot(23.4, R, (_t, u) => fixed(mv(V(0.6, 2.4, 1.4), V(0.7, 2.4, 1.3), u), headY(ibu), 52, 0.003));
-	feat(ibu);
-	shot(24.3, R, (_t, u) => insertAt(MACHINE.clone().add(V(-0.12, 1.3, 0.23)), V(-0.35, 0.25, 1.4), u, 40));
-	feat();
-	shot(25.2, R, (_t, u) => fixed(mv(V(4.6, 2.8, -0.6), V(4.4, 2.8, -0.8), u), V(1.2, 1.2, -2.8), 46, 0.0015));
-	feat();
-	shot(26.3, R, fc(rex, 2.2, -0.55));
-	feat(rex);
-	shot(27.25, R, fc(rex, 2.0, -0.75, 36, 0.08));
-	feat(rex);
-	// N005
-	shot(T_POINT - 0.6, R, (_t, u) => fixed(mv(V(4.2, 2.4, -0.6), V(4.3, 2.4, -0.5), u), headY(cousin), 56, 0.003));
-	feat(cousin);
-	shot(29.45, R, (_t, u) => fixed(mv(V(4.5, 2.2, -0.4), V(4.4, 2.2, -0.45), u), headY(cousin), 58, 0.003));
-	feat(cousin);
-	shot(30.5, R, (_t, u) => fixed(mv(V(1.4, 2.5, -0.6), V(1.5, 2.5, -0.5), u), headY(ibu), 54, 0.003));
-	feat(ibu);
+	shot(T_GRANNY + 0.7, I, (_t, u) => fixed(mv(P(2.0, 2.6, 2.6), P(1.9, 2.4, 2.4), u), headY(granny, -0.5), 46, 0.002));
+	feat(granny);
+	shot(T_BOW - 0.05, I, (_t, u) => drift(faceCam(granny, 1.6, 0.35, 0.3, 32, 0.05), u, 0.06));
+	feat(granny);
+	shot(T_CANE - 0.05, I, (_t, u) => drift(faceCam(granny, 1.6, 0.35, 0.2, 34, -0.12), u, 0.08));
+	feat(granny);
 	// I001
-	shot(T_I1, R, (_t, u) => fixed(mv(V(1.0, 2.3, -0.2), V(1.15, 2.3, -0.1), u), headY(ibu), 52, 0.003));
+	shot(T_I1, I, fc(ibu, 2.2, 0.1, 40, 0.08));
 	feat(ibu);
-	shot(32.45, R, (_t, u) => fixed(mv(V(1.4, 2.5, -0.6), V(1.55, 2.45, -0.5), u), headY(ibu), 48, 0.003));
-	feat(ibu);
-	// R003
-	shot(T_R3, R, fc(rex, 2.2, -0.6));
+	shot(T_I1 + 1.15, I, fc(rex, 2.1, -0.2, 38, 0.08));
 	feat(rex);
-	shot(34.75, R, (_t, u) => fixed(mv(V(0.6, 2.6, 1.6), V(0.8, 2.6, 1.4), u), V(2.0, 1.4, -1.6), 46, 0.0015));
+	// N004: the boring book
+	shot(T_READ, I, (_t, u) => fixed(mv(P(-0.5, 2.6, 2.5), P(-0.7, 2.6, 2.2), u), P(-2.6, 1.3, -3.6), 48, 0.0015));
 	feat();
-	shot(35.6, R, fc(rex, 2.0, -0.75, 36, 0.08));
+	shot(T_READ + 1.15, I, fc(rex, 2.2, -0.35, 40, 0.06));
 	feat(rex);
-	// N006
-	shot(36.9, R, (_t, u) => top(V(-0.7, 3.8, -0.9), V(-0.75, 3.7, -1.1), u));
-	feat(nenek);
-	shot(37.75, R, (_t, u) => top(V(-0.8, 3.4, -1.4), V(-0.85, 3.35, -1.5), u, 50));
-	feat(nenek);
-	shot(38.6, R, (_t, u) => top(V(-1.5, 3.8, -0.9), V(-1.45, 3.7, -1.1), u));
-	feat(nenek);
-	shot(39.6, R, (_t, u) => fixed(mv(V(4.2, 2.4, -0.6), V(4.3, 2.4, -0.55), u), headY(cousin), 56, 0.003));
-	feat(cousin);
-	// E001
-	shot(T_SITUP, R, fc(nenek, 2.2, 0));
-	feat(nenek);
-	shot(41.5, R, fc(nenek, 2.0, -0.3, 38, 0.08));
-	feat(nenek);
-	shot(42.6, R, (_t, u) => fixed(mv(V(1.0, 2.3, -0.2), V(1.1, 2.3, -0.1), u), headY(ibu), 52, 0.003));
-	feat(ibu);
-	// E002
-	shot(43.4, R, fc(nenek, 2.2, 0.2));
-	feat(nenek);
-	shot(44.6, R, (_t, u) => fixed(mv(V(4.5, 2.2, -0.4), V(4.4, 2.2, -0.5), u), headY(cousin), 58, 0.003));
-	feat(cousin);
-	shot(45.75, R, fc(nenek, 2.0, -0.25, 38, 0.08));
-	feat(nenek);
-	shot(46.85, R, fc(rex, 2.2, 0.8));
+	shot(W('N004', 4) - 0.05, I, fc(granny, 1.8, 0.25, 34, 0.08));
+	feat(granny);
+	shot(T_AYSLEEP + 0.05, I, (_t, u) => drift(faceCam(ayah, 1.4, 0.3, 0.3, 28, -0.05), u, 0.08));
+	feat(ayah);
+	shot(T_BABY - 0.3, I, (_t, u) => fixed(mv(P(-4.6, 2.0, -0.6), P(-4.6, 1.9, -1.0), u), headY(ayah, -0.3), 40, 0.003));
+	feat(ayah);
+	shot(T_BABY + 1.05, I, fc(rex, 2.1, -0.5, 38, 0.1));
 	feat(rex);
-	shot(47.75, R, fc(nenek, 2.2, -0.4));
-	feat(nenek);
-	// N007
-	shot(T_CRY, R, (_t, u) => fixed(mv(V(1.2, 2.4, 0.2), V(1.0, 2.4, 0.1), u), headY(cousin), 58, 0.003));
-	feat(cousin);
-	shot(50.0, R, fc(cousin, 2.2, 0.6));
-	feat(cousin);
-	shot(51.0, R, fc(cousin, 2.0, 0.85, 36, 0.08));
-	feat(cousin);
-	shot(52.0, R, fc(cousin, 2.2, 0.7, 38));
-	feat(cousin);
-	// E003
-	shot(T_WISE, R, fc(nenek, 2.2, 0.15));
-	feat(nenek);
-	shot(54.3, R, (_t, u) => fixed(mv(V(-0.6, 2.8, 1.8), V(-0.4, 2.8, 1.6), u), V(1.0, 1.5, -2.0), 46, 0.0015));
+	// N005: three a.m.
+	shot(T_NIGHT, I, (_t, u) => insertAt(clockH.g.position.clone(), V(0.2, -0.2, 2.0), u, 40));
 	feat();
-	shot(55.25, R, fc(nenek, 2.0, -0.25, 38, 0.08));
-	feat(nenek);
-	shot(56.25, R, fc(cousin, 2.2, 0.75));
-	feat(cousin);
-	shot(57.2, R, fc(nenek, 2.1, 0.3, 38));
-	feat(nenek);
-	// N008
-	shot(T_SORRY, R, (_t, u) => fixed(mv(V(4.2, 2.4, -3.6), V(4.1, 2.4, -3.5), u), V(2.2, 1.5, -1.8), 46, 0.002));
+	shot(T_NIGHT + 1.0, I, (_t, u) => fixed(mv(P(-6.5, 3.0, 7.0), P(-6.0, 2.9, 6.6), u), P(-2.5, 1.2, 0.5), 46, 0.0015));
 	feat();
-	shot(59.5, R, fc(rex, 2.2, 0.8));
-	feat(rex);
-	shot(T_EVE, R, (_t, u) => fixed(mv(V(3.4, 2.8, 3.2), V(3.1, 2.8, 2.9), u), V(-0.4, 1.2, -1.2), 46, 0.0015));
+	shot(W('N005', 5) - 0.05, I, (_t, u) => fixed(mv(P(3.5, 2.2, 7.4), P(3.2, 2.2, 7.0), u), granny.root.position.clone().add(V(0, 1.2, 0)), 40, 0.002));
 	feat();
-	shot(61.4, R, (_t, u) => fixed(mv(V(-1.0, 2.2, -1.2), V(-0.9, 2.2, -1.1), u), headY(rex), 54, 0.003));
-	feat(rex);
-	shot(62.2, R, (_t, u) => fixed(mv(V(0.2, 2.2, -1.3), V(0.1, 2.2, -1.2), u), headY(cousin), 54, 0.003));
-	feat(cousin);
-	shot(T_HALLPH, R, (_t, u) => insertAt(hallPhone.position.clone(), V(-1.2, 0.4, 0.8), u, 40));
+	shot(W('N005', 9) - 0.1, I, (_t, u) => fixed(mv(P(2.4, 2.4, 7.2), P(2.6, 2.3, 6.8), u), P(3.6, 1.4, 1.6), 44, 0.0015));
 	feat();
-	shot(64.35, R, (_t, u) => fixed(mv(V(0.2, 2.4, -1.0), V(0.1, 2.4, -1.05), u), headY(nenek), 50, 0.003));
-	feat(nenek);
-	// N009 final + panel: faces below y 800
-	shot(T_FIN, R, (_t, u) => fixed(mv(V(-1.0, 1.4, -1.6), V(-0.9, 1.4, -1.5), u), V(1.3, 3.4, -0.2), 50, 0.0015));
+	shot(T_SIGN, I, (_t, u) => insertAt(sign.board.getWorldPosition(V(0, 0, 0)), V(0.9, 0.3, 2.6), u, 40));
+	feat();
+	shot(T_SIGN + 1.1, I, fc(rex, 2.2, 0.1, 40, 0.08));
 	feat(rex);
-	shot(66.75, R, (_t, u) => fixed(mv(V(-2.6, 1.5, 0.2), V(-2.5, 1.5, 0.0), u), V(-1.1, 3.1, -2.8), 46, 0.0015));
-	feat(nenek);
+	// R001
+	shot(T_R1 + 0.2, I, (_t, u) => drift(faceCam(granny, 1.7, -0.9, 0.25, 34, -0.05), u, 0.06));
+	feat(granny);
+	shot(T_R1 + 1.4, I, fc(rex, 2.1, -0.15, 38, 0.08));
+	feat(rex);
+	shot(T_R1 + 2.5, I, (_t, u) => drift(faceCam(granny, 1.6, -1.1, 0.2, 32, -0.05), u, 0.06));
+	feat(granny);
+	// N006: the new sign, she falls asleep and grows small again
+	shot(T_SWAP + 0.2, I, (_t, u) => insertAt(sign.board.getWorldPosition(V(0, 0, 0)), V(1.0, 0.35, 2.6), u, 40));
+	feat();
+	shot(T_SWAP + 1.3, I, (_t, u) => drift(faceCam(granny, 1.6, -0.8, 0.2, 32, -0.05), u, 0.06));
+	feat(granny);
+	shot(T_SWAP + 2.5, I, (_t, u) => fixed(mv(P(3.9, 2.4, 6.8), P(3.9, 2.3, 6.4), u), P(3.9, 1.6, 1.2), 40, 0.0015));
+	feat(rex);
+	shot(T_SLEEP + 0.5, I, (_t, u) => fixed(mv(P(5.0, 2.3, 5.4), P(4.9, 2.25, 5.2), u), headY(granny, -0.05), 40, 0.003));
+	feat(granny);
+	shot(T_SMALL + 0.1, I, (_t, u) => fixed(mv(P(5.2, 2.1, 5.9), P(5.1, 2.05, 5.7), u), headY(adik, -0.05), 40, 0.003));
+	feat(adik);
+	shot(T_SMALL + 1.2, I, fc(rex, 2.1, -0.25, 38, 0.06));
+	feat(rex);
+	// N007 + panel: faces below the panel (y > 800)
+	shot(T_FIN, I, (_t, u) => fixed(mv(P(4.8, 1.6, 7.6), P(4.7, 1.6, 7.3), u), P(4.2, 2.4, 1.2), 46, 0.0015));
+	feat(rex, adik);
+	shot(T_FIN + 1.35, I, (_t, u) => fixed(mv(P(5.4, 1.6, 7.4), P(5.2, 1.6, 7.2), u), P(3.7, 2.4, 1.2), 44, 0.0015));
+	feat(rex, adik);
 
 	// ---------- per-frame apply ----------
 	const apply = (t: number): FrameInfo => {
 		const { id, sh, u } = K.shotAt(t, DURATION);
 		story.clear();
 		for (const a of featMap.get(id) ?? [rex]) story.add(a);
-		F = { cam: null as unknown as Cam, shot: id, set: sh.set, warm: 0, contacts: [[rex, cousin]], air: new Set(), held: new Set(), flash: 0 };
+		F = { cam: null as unknown as Cam, shot: id, set: sh.set, warm: 0, contacts: [], air: new Set(), held: new Set(), flash: 0 };
 		stageAll(t);
-		const ev = t >= T_EVE;
-		L.hemi.intensity = ev ? 0.9 : 1.2;
-		L.sun.intensity = ev ? 2.0 : 2.8;
-		L.sun.color.setHex(ev ? 0xffb070 : 0xfff0d6);
+		const dusk = t < T_HOME ? seg(t, 0, T_SEVEN + 1.5) : 0;
+		const night = t >= T_NIGHT;
+		if (t < T_HOME) {
+			L.hemi.intensity = 1.2 - 0.6 * dusk;
+			L.sun.intensity = 2.6 - 1.5 * dusk;
+			L.sun.color.setRGB(1, 0.85 - 0.3 * dusk, 0.6 - 0.15 * dusk);
+		} else {
+			L.sun.intensity = night ? 0.6 : 2.4;
+			L.sun.color.setHex(night ? 0x8aa0ff : 0xfff0d6);
+		}
 		scene.updateMatrixWorld(true);
 		F.cam = sh.cam(t, u);
 		return F;
 	};
-	void lerp;
-	return { apply, shots: K.shots, all, story, counters, scene, L, props, named: { rex, nenek, ibu, cousin, nurse } };
+	void E;
+	void SAD;
+	void lie;
+	void FORT;
+	return { apply, shots: K.shots, all, story, counters, scene, L, props, named: { rex, adik, granny, ibu, ayah, npc1, npc2, npc3, npc4 } };
 }
 
 export function createWorld(canvas: HTMLCanvasElement, w: number, h: number) {
@@ -568,7 +517,7 @@ export function createWorld(canvas: HTMLCanvasElement, w: number, h: number) {
 	renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 	renderer.toneMapping = THREE.ACESFilmicToneMapping;
 	const scene = new THREE.Scene();
-	scene.background = new THREE.Color(0xd6ecea);
+	scene.background = new THREE.Color(0x1a2438);
 	const camera = new THREE.PerspectiveCamera(40, w / h, 0.05, 600);
 	const D = buildDirector(scene);
 	const post = buildPost(renderer, scene, camera, w, h);

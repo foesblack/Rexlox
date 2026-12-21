@@ -13,10 +13,10 @@ import { FLASHES, PANEL_AT } from './episode/world';
  * Comment names and texts are our own (CommentsPanel rule).
  */
 const COMMENTS = [
-	{ user: 'cucuNenek_88', text: 'NENEK! Aku juga bakal nolong 🙏', likes: '9,2 rb', pinned: true, avatar: { head: '#F8D038', body: '#B48ACB' } },
-	{ user: 'susterBaik', text: 'Nenek ternyata lihat semua 😭', likes: '5,4 rb', avatar: { head: '#E0AC69', body: '#4AB8B0' } },
-	{ user: 'BlokBiru_07', text: 'Sepupunya untung minta maaf', likes: '3,1 rb', avatar: { head: '#F8D038', body: '#2865E8' } },
-	{ user: 'buburAyam', text: 'Bubur bertiga 🥣 lucu', likes: '1,9 rb', avatar: { head: '#FFDBAC', body: '#F0A020' } },
+	{ user: 'bobo_jam7', text: 'BOBO! Aku begadang tiap malam 😭', likes: '8,7 rb', pinned: true, avatar: { head: '#F8D038', body: '#F46BBE' } },
+	{ user: 'kakakBaik', text: 'Adiknya cuma mau main 🥺', likes: '5,1 rb', avatar: { head: '#E0AC69', body: '#5AA0E0' } },
+	{ user: 'BlokBiru_07', text: 'Ayah jadi BAYI wkwk', likes: '3,3 rb', avatar: { head: '#F8D038', body: '#2865E8' } },
+	{ user: 'bentengSelimut', text: 'ADIK BOLEH MASUK ❤️', likes: '2,0 rb', avatar: { head: '#FFDBAC', body: '#F2C14E' } },
 ];
 
 const Flash = () => {
@@ -36,7 +36,7 @@ export const Episode = () => {
 			<Hud />
 			<Captions3D />
 			<Sequence from={Math.round(PANEL_AT * fps)}>
-				<CommentsPanel comments={COMMENTS} count="16,8 rb" />
+				<CommentsPanel comments={COMMENTS} count="14,2 rb" />
 			</Sequence>
 			<Audio src={staticFile('narasi.mp3')} />
 			<Audio src={staticFile('bed.wav')} volume={1} />

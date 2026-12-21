@@ -101,14 +101,14 @@ export function buildPlaza(scene: THREE.Scene) {
 			c.arc(40 + i * 72, i % 2 ? 26 : h - 26, 12, 0, Math.PI * 2);
 			c.fill();
 		}
-		c.font = FONT.replace('{s}', '120');
+		c.font = FONT.replace('{s}', '96');
 		c.textAlign = 'center';
 		c.textBaseline = 'middle';
 		c.lineWidth = 16;
 		c.strokeStyle = '#3a2350';
-		c.strokeText('SERVER NENEK', w / 2, h / 2 + 6);
+		c.strokeText('UPACARA SAHABAT', w / 2, h / 2 + 6);
 		c.fillStyle = '#ffffff';
-		c.fillText('SERVER NENEK', w / 2, h / 2 + 6);
+		c.fillText('UPACARA SAHABAT', w / 2, h / 2 + 6);
 	});
 	const banner = new THREE.Mesh(new THREE.PlaneGeometry(6.4, 1.6), mat(0xffffff, { map: bannerTex, roughness: 0.6 }));
 	banner.position.set(-0.9, STAGE.h + 3.35, back.position.z + 0.16);

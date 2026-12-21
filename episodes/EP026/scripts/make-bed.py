@@ -1,4 +1,4 @@
-"""EP022 ambience + SFX bed (music off by default), synthesised in code (no samples, no AI audio).
+"""EP023 ambience + SFX bed (music off by default), synthesised in code (no samples, no AI audio).
 
 Owner's rule: ElevenLabs only makes the narration; music and SFX are made here.
 Writes public/bed.wav (48 kHz stereo, same length as the narration).
@@ -472,46 +472,40 @@ def steps(t0, t1, every, gain):
         add(t, thud(), db(gain - rng.uniform(0, 3)))
         t += every
 
-# ---------------------------------------------------------------- EP022 events
-def beep(n):
-    x = tt(n)
-    return np.sin(2 * np.pi * 1180 * x) * np.exp(-x * 9)
-
+# ---------------------------------------------------------------- EP026 events
 region(0.0, END, air, -47, 0.3, 0.3)
-birds(0.2, 60.3, 0.25, -42)
-region(60.4, END, crickets, -48, 0.6, 0.4, -0.3)
-add(0.0, creak(0.5), db(-33), 0.4)                   # door
-steps(0.15, 1.6, 0.36, -37)
-add(2.35, thud(), db(-35), 0.4)                      # door shuts
-t = 0.3
-while t < 3.2:                                       # heart monitor
-    add(t, beep(int(0.25 * SR)), db(-37), -0.2)
-    t += 0.9
-add(3.25, whoosh(0.7, 900, 140), db(-30))            # machine powers down
-add(5.4, ding(1568, 0.22), db(-32))                  # phone charging
-add(6.75, whoosh(0.4, 500, 1600), db(-30))
-add(9.5, whoosh(0.35, 1200, 700), db(-34))           # eye roll
-steps(13.75, 15.6, 0.24, -34)                        # you run
-add(14.75, ding(988, 0.25), db(-32))                 # the button
-add(15.9, whoosh(0.4, 300, 900), db(-30))            # blocked
-add(17.32, boom(0.6), db(-30))                       # you yell
-add(21.25, creak(0.7), db(-29), 0.4)                 # door opens
-steps(22.3, 23.9, 0.34, -36)
-add(23.95, whoosh(0.4, 800, 300), db(-33))           # cable
-add(27.29, boom(0.8), db(-28))                       # KAMU
-add(28.3, whoosh(0.35, 400, 1500), db(-31))          # pointing
-add(31.52, thud(), db(-31))                          # Ibu
-add(37.82, shimmer(0.9, 500, 1300), db(-31))         # Nenek opens her eyes
-add(38.85, whoosh(0.5, 300, 1000), db(-32))          # mask off
-add(40.35, creak(0.5), db(-33))                      # bed creaks, she sits up
-add(45.85, ding(784, 0.3), db(-31))
-add(47.15, ding(1046.5, 0.4), db(-29))
-add(59.2, whoosh(0.5, 900, 300), db(-34))            # bow
-add(60.45, shimmer(0.8, 400, 900), db(-33))          # evening
-for i in range(9):
-    add(61.3 + i * 0.33 + rng.uniform(0, 0.1), ding(2600 + rng.uniform(-200, 200), 0.08), db(-40))   # spoons
-add(63.7, ding(1568, 0.25), db(-31))                 # phone in the hallway
-add(65.2, ding(2093, 0.3), db(-28), 0.3)             # comments panel
+birds(0.2, 23.0, 0.3, -43)
+add(1.2, shimmer(1.2, 1200, 2400), db(-32))          # richest
+add(3.95, whoosh(0.4, 900, 300), db(-34))            # pretends to be POOR
+add(5.1, shimmer(1.2, 2200, 1100), db(-32))          # invisible wall
+add(6.5, whoosh(1.4, 300, 600), db(-36))             # the plane
+add(8.25, ding(988, 0.25), db(-36))                  # goats
+add(8.95, whoosh(0.7, 1200, 300), db(-33))           # dive under
+add(9.75, shimmer(0.9, 1500, 2600), db(-33))         # golden carriage
+steps(9.8, 11.2, 0.25, -42)
+add(10.6, ding(1318, 0.3), db(-33))                  # hospital
+add(11.75, ding(1568, 0.3), db(-32))                 # free ice cream
+add(15.0, tick(), db(-34))                           # one rule
+add(16.4, whoosh(0.3, 600, 300), db(-36))
+add(18.0, shimmer(0.6, 600, 300), db(-37))           # tell no one
+add(19.55, bell(784, 1.6), db(-34))                  # retires
+add(21.7, shimmer(1.0, 900, 1800), db(-33))          # new head
+for i in range(6):
+    add(22.4 + i * 0.18, clap(), db(-40))
+steps(23.3, 26.0, 0.42, -40)
+add(24.9, shimmer(1.2, 2200, 1100), db(-31))         # through the wall
+add(27.45, thud(), db(-36))                          # broken sandal
+add(29.3, boom(0.6), db(-31))                        # COUSIN
+add(32.4, whoosh(0.35, 300, 600), db(-37))
+add(36.15, shimmer(1.0, 500, 250), db(-36))          # everyone looks down
+add(38.8, boom(0.5), db(-33))                        # Rexlox decides
+add(40.85, creak(0.8), db(-31))                      # gate opens
+add(40.9, shimmer(1.2, 900, 2200), db(-33))
+birds(41.0, END, 0.3, -44)
+steps(41.6, 45.6, 0.3, -41)
+add(44.4, ding(1318, 0.3), db(-33))                  # open for all
+add(46.3, ding(1568, 0.3), db(-32))                  # shared ice cream
+add(48.0, ding(2093, 0.3), db(-28), 0.3)             # comments panel
 
 # ---------------------------------------------------------------- duck + mix
 env = np.abs(nar)

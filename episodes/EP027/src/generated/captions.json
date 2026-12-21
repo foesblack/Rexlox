@@ -1,727 +1,422 @@
 [
  {
-  "from": 0.1,
-  "to": 0.367,
+  "from": 0.12,
+  "to": 0.386,
+  "text": "rumah"
+ },
+ {
+  "from": 0.386,
+  "to": 0.653,
   "text": "kamu"
  },
  {
-  "from": 0.367,
-  "to": 0.667,
-  "text": "masuk"
+  "from": 0.653,
+  "to": 1.586,
+  "text": "kebanjiran"
  },
  {
-  "from": 0.667,
-  "to": 0.967,
-  "text": "ke kamar"
- },
- {
-  "from": 0.967,
-  "to": 1.4,
-  "text": "rumah sakit"
- },
- {
-  "from": 1.4,
-  "to": 2.167,
-  "text": "nenek"
- },
- {
-  "from": 2.167,
-  "to": 2.6,
-  "text": "dan melihat"
- },
- {
-  "from": 2.6,
-  "to": 2.9,
-  "text": "sepupu"
- },
- {
-  "from": 2.9,
-  "to": 3.134,
+  "from": 1.586,
+  "to": 1.786,
   "text": "kamu"
  },
  {
-  "from": 3.134,
-  "to": 3.667,
-  "text": "mencabut"
- },
- {
-  "from": 3.667,
-  "to": 3.9,
-  "text": "kabel"
- },
- {
-  "from": 3.9,
-  "to": 4.1,
-  "text": "mesin"
- },
- {
-  "from": 4.1,
-  "to": 4.367,
-  "text": "napas"
- },
- {
-  "from": 4.367,
-  "to": 4.967,
-  "text": "nenek"
- },
- {
-  "from": 4.967,
-  "to": 5.167,
-  "text": "cuma"
- },
- {
-  "from": 5.167,
-  "to": 5.367,
-  "text": "buat"
- },
- {
-  "from": 5.367,
-  "to": 5.734,
-  "text": "ngecas"
- },
- {
-  "from": 5.734,
-  "to": 6.832,
-  "text": "hp"
- },
- {
-  "from": 6.832,
-  "to": 7.566,
-  "text": "eh itu"
- },
- {
-  "from": 7.566,
-  "to": 7.966,
-  "text": "buat nenek"
- },
- {
-  "from": 7.966,
-  "to": 8.953,
-  "text": "napas"
- },
- {
-  "from": 8.953,
-  "to": 9.286,
-  "text": "sepupu"
- },
- {
-  "from": 9.286,
-  "to": 9.553,
-  "text": "kamu"
- },
- {
-  "from": 9.553,
-  "to": 9.853,
-  "text": "memutar"
- },
- {
-  "from": 9.853,
-  "to": 10.686,
-  "text": "mata"
- },
- {
-  "from": 10.686,
-  "to": 11.553,
-  "text": "santai"
- },
- {
-  "from": 11.553,
-  "to": 11.753,
-  "text": "nenek"
- },
- {
-  "from": 11.753,
-  "to": 11.986,
-  "text": "lagi"
- },
- {
-  "from": 11.986,
-  "to": 12.486,
-  "text": "tidur"
- },
- {
-  "from": 12.486,
-  "to": 12.819,
-  "text": "nggak bakal"
- },
- {
-  "from": 12.819,
-  "to": 13.618,
-  "text": "sadar"
- },
- {
-  "from": 13.618,
-  "to": 13.846,
-  "text": "kamu"
- },
- {
-  "from": 13.846,
-  "to": 14.146,
+  "from": 1.786,
+  "to": 2.02,
   "text": "lari"
  },
  {
-  "from": 14.146,
-  "to": 14.479,
-  "text": "ke tombol"
+  "from": 2.02,
+  "to": 2.686,
+  "text": "ke loteng"
  },
  {
-  "from": 14.479,
-  "to": 14.713,
-  "text": "panggil"
+  "from": 2.686,
+  "to": 2.986,
+  "text": "tempat"
  },
  {
-  "from": 14.713,
-  "to": 15.557,
-  "text": "suster"
+  "from": 2.986,
+  "to": 3.353,
+  "text": "paling"
  },
  {
-  "from": 15.557,
-  "to": 15.846,
-  "text": "tapi"
+  "from": 3.353,
+  "to": 3.553,
+  "text": "tinggi"
  },
  {
-  "from": 15.846,
-  "to": 16.179,
-  "text": "sepupu"
+  "from": 3.553,
+  "to": 4.356,
+  "text": "di rumah"
  },
  {
-  "from": 16.179,
-  "to": 16.413,
-  "text": "kamu"
- },
- {
-  "from": 16.413,
-  "to": 17.313,
-  "text": "menghalangi"
- },
- {
-  "from": 17.313,
-  "to": 17.579,
-  "text": "kamu"
- },
- {
-  "from": 17.579,
-  "to": 17.979,
-  "text": "teriak"
- },
- {
-  "from": 17.979,
-  "to": 18.917,
-  "text": "sekeras-kerasnya"
- },
- {
-  "from": 18.917,
-  "to": 19.959,
-  "text": "tolong"
- },
- {
-  "from": 19.959,
-  "to": 21.289,
-  "text": "suster"
- },
- {
-  "from": 21.289,
-  "to": 21.622,
-  "text": "pintu"
- },
- {
-  "from": 21.622,
-  "to": 22.489,
-  "text": "terbuka"
- },
- {
-  "from": 22.489,
-  "to": 22.756,
-  "text": "ibu"
- },
- {
-  "from": 22.756,
-  "to": 23.256,
-  "text": "dan suster"
- },
- {
-  "from": 23.256,
-  "to": 23.956,
-  "text": "masuk"
- },
- {
-  "from": 23.956,
-  "to": 24.322,
-  "text": "kabelnya"
- },
- {
-  "from": 24.322,
-  "to": 25.289,
-  "text": "tercabut"
- },
- {
-  "from": 25.289,
-  "to": 25.589,
-  "text": "dan yang"
- },
- {
-  "from": 25.589,
-  "to": 25.956,
-  "text": "berdiri"
- },
- {
-  "from": 25.956,
-  "to": 26.356,
-  "text": "paling dekat"
- },
- {
-  "from": 26.356,
-  "to": 26.556,
-  "text": "mesin"
- },
- {
-  "from": 26.556,
-  "to": 27.289,
-  "text": "itu"
- },
- {
-  "from": 27.289,
-  "to": 28.029,
-  "text": "kamu"
- },
- {
-  "from": 28.029,
-  "to": 28.245,
-  "text": "sepupu"
- },
- {
-  "from": 28.245,
-  "to": 28.545,
-  "text": "kamu"
- },
- {
-  "from": 28.545,
-  "to": 28.779,
-  "text": "langsung"
- },
- {
-  "from": 28.779,
-  "to": 29.645,
-  "text": "menunjuk"
- },
- {
-  "from": 29.645,
-  "to": 29.979,
-  "text": "dia"
- },
- {
-  "from": 29.979,
-  "to": 30.423,
-  "text": "yang main-main"
- },
- {
-  "from": 30.423,
-  "to": 30.612,
-  "text": "sama"
- },
- {
-  "from": 30.612,
-  "to": 31.576,
-  "text": "mesinnya"
- },
- {
-  "from": 31.576,
-  "to": 32.443,
-  "text": "rexlox"
- },
- {
-  "from": 32.443,
-  "to": 32.643,
-  "text": "kamu"
- },
- {
-  "from": 32.643,
-  "to": 33.772,
-  "text": "ngapain"
- },
- {
-  "from": 33.772,
-  "to": 34.105,
-  "text": "bukan"
- },
- {
-  "from": 34.105,
-  "to": 35.172,
-  "text": "aku bu"
- },
- {
-  "from": 35.172,
-  "to": 35.372,
-  "text": "aku"
- },
- {
-  "from": 35.372,
-  "to": 35.805,
-  "text": "mau nolong"
- },
- {
-  "from": 35.805,
-  "to": 37.026,
-  "text": "nenek"
- },
- {
-  "from": 37.026,
-  "to": 37.293,
-  "text": "lalu"
- },
- {
-  "from": 37.293,
-  "to": 37.537,
-  "text": "nenek"
- },
- {
-  "from": 37.537,
-  "to": 37.826,
-  "text": "membuka"
- },
- {
-  "from": 37.826,
-  "to": 38.693,
-  "text": "mata"
- },
- {
-  "from": 38.693,
-  "to": 39.226,
-  "text": "dan melepas"
- },
- {
-  "from": 39.226,
-  "to": 39.426,
-  "text": "selang"
- },
- {
-  "from": 39.426,
-  "to": 39.793,
-  "text": "napasnya"
- },
- {
-  "from": 39.793,
-  "to": 40.602,
-  "text": "sendiri"
- },
- {
-  "from": 40.602,
-  "to": 40.935,
-  "text": "nenek"
- },
- {
-  "from": 40.935,
-  "to": 41.135,
-  "text": "nggak"
- },
- {
-  "from": 41.135,
-  "to": 41.935,
-  "text": "tidur"
- },
- {
-  "from": 41.935,
-  "to": 42.268,
-  "text": "nenek"
- },
- {
-  "from": 42.268,
-  "to": 42.668,
-  "text": "lihat"
- },
- {
-  "from": 42.668,
-  "to": 43.466,
-  "text": "semuanya"
- },
- {
-  "from": 43.466,
-  "to": 43.729,
-  "text": "mesin"
- },
- {
-  "from": 43.729,
-  "to": 44.062,
-  "text": "itu"
- },
- {
-  "from": 44.062,
-  "to": 44.296,
-  "text": "sudah"
- },
- {
-  "from": 44.296,
-  "to": 44.529,
-  "text": "dua"
- },
- {
-  "from": 44.529,
-  "to": 44.796,
-  "text": "hari"
- },
- {
-  "from": 44.796,
-  "to": 45.196,
-  "text": "nggak nenek"
- },
- {
-  "from": 45.196,
-  "to": 45.929,
-  "text": "pakai"
- },
- {
-  "from": 45.929,
-  "to": 46.329,
-  "text": "yang tadi"
- },
- {
-  "from": 46.329,
-  "to": 46.529,
-  "text": "cabut"
- },
- {
-  "from": 46.529,
-  "to": 46.929,
-  "text": "kabel"
- },
- {
-  "from": 46.929,
-  "to": 47.196,
-  "text": "itu"
- },
- {
-  "from": 47.196,
-  "to": 47.44,
-  "text": "bukan"
- },
- {
-  "from": 47.44,
-  "to": 47.629,
-  "text": "cucu"
- },
- {
-  "from": 47.629,
-  "to": 47.862,
-  "text": "nenek"
- },
- {
-  "from": 47.862,
-  "to": 48.969,
-  "text": "yang ini"
- },
- {
-  "from": 48.969,
-  "to": 49.336,
-  "text": "sepupu"
- },
- {
-  "from": 49.336,
-  "to": 49.569,
-  "text": "kamu"
- },
- {
-  "from": 49.569,
-  "to": 50.636,
-  "text": "menangis"
- },
- {
-  "from": 50.636,
-  "to": 51.103,
-  "text": "maaf"
- },
- {
-  "from": 51.103,
-  "to": 51.836,
-  "text": "nek"
- },
- {
-  "from": 51.836,
-  "to": 52.303,
-  "text": "aku takut"
- },
- {
-  "from": 52.303,
-  "to": 53.302,
-  "text": "dimarahi"
- },
- {
-  "from": 53.302,
-  "to": 53.633,
-  "text": "takut"
- },
- {
-  "from": 53.633,
-  "to": 53.899,
-  "text": "itu"
- },
- {
-  "from": 53.899,
-  "to": 54.899,
-  "text": "wajar"
- },
- {
-  "from": 54.899,
-  "to": 55.233,
-  "text": "tapi"
- },
- {
-  "from": 55.233,
-  "to": 55.733,
-  "text": "menyalahkan"
- },
- {
-  "from": 55.733,
-  "to": 56.766,
-  "text": "orang lain"
- },
- {
-  "from": 56.766,
-  "to": 57.099,
-  "text": "itu"
- },
- {
-  "from": 57.099,
-  "to": 57.477,
-  "text": "yang bikin"
- },
- {
-  "from": 57.477,
-  "to": 57.699,
-  "text": "nenek"
- },
- {
-  "from": 57.699,
-  "to": 58.391,
-  "text": "sedih"
- },
- {
-  "from": 58.391,
-  "to": 58.724,
-  "text": "sepupu"
- },
- {
-  "from": 58.724,
-  "to": 59.024,
-  "text": "kamu"
- },
- {
-  "from": 59.024,
-  "to": 59.258,
-  "text": "minta"
- },
- {
-  "from": 59.258,
-  "to": 59.524,
-  "text": "maaf"
- },
- {
-  "from": 59.524,
-  "to": 59.858,
-  "text": "ke kamu"
- },
- {
-  "from": 59.858,
-  "to": 60.524,
-  "text": "juga"
- },
- {
-  "from": 60.524,
-  "to": 60.891,
-  "text": "sore"
- },
- {
-  "from": 60.891,
-  "to": 61.258,
-  "text": "itu"
- },
- {
-  "from": 61.258,
-  "to": 61.558,
-  "text": "kalian"
- },
- {
-  "from": 61.558,
-  "to": 61.824,
-  "text": "bertiga"
- },
- {
-  "from": 61.824,
-  "to": 62.058,
-  "text": "makan"
- },
- {
-  "from": 62.058,
-  "to": 62.258,
-  "text": "bubur"
- },
- {
-  "from": 62.258,
-  "to": 62.724,
-  "text": "rumah sakit"
- },
- {
-  "from": 62.724,
-  "to": 63.424,
-  "text": "bareng"
- },
- {
-  "from": 63.424,
-  "to": 63.658,
-  "text": "dan"
- },
- {
-  "from": 63.658,
-  "to": 64.258,
-  "text": "hp-nya"
- },
- {
-  "from": 64.258,
-  "to": 64.558,
-  "text": "dicas"
- },
- {
-  "from": 64.558,
-  "to": 65.199,
-  "text": "di luar"
- },
- {
-  "from": 65.199,
-  "to": 65.599,
-  "text": "komentar"
- },
- {
-  "from": 65.599,
-  "to": 66.199,
-  "text": "nenek"
- },
- {
-  "from": 66.199,
-  "to": 66.432,
+  "from": 4.356,
+  "to": 4.623,
   "text": "kalau"
  },
  {
-  "from": 66.432,
-  "to": 66.666,
+  "from": 4.623,
+  "to": 4.889,
+  "text": "airnya"
+ },
+ {
+  "from": 4.889,
+  "to": 5.756,
+  "text": "berhenti"
+ },
+ {
+  "from": 5.756,
+  "to": 6.123,
   "text": "kamu"
  },
  {
-  "from": 66.666,
-  "to": 66.932,
-  "text": "juga"
+  "from": 6.123,
+  "to": 6.756,
+  "text": "aman"
  },
  {
-  "from": 66.932,
-  "to": 67.132,
+  "from": 6.756,
+  "to": 7.423,
+  "text": "tapi"
+ },
+ {
+  "from": 7.423,
+  "to": 7.723,
+  "text": "airnya"
+ },
+ {
+  "from": 7.723,
+  "to": 9.064,
+  "text": "nggak berhenti"
+ },
+ {
+  "from": 9.064,
+  "to": 9.254,
+  "text": "air naik"
+ },
+ {
+  "from": 9.254,
+  "to": 9.954,
+  "text": "ke tangga"
+ },
+ {
+  "from": 9.954,
+  "to": 10.187,
+  "text": "masuk"
+ },
+ {
+  "from": 10.187,
+  "to": 10.398,
+  "text": "lewat"
+ },
+ {
+  "from": 10.398,
+  "to": 10.62,
+  "text": "pintu"
+ },
+ {
+  "from": 10.62,
+  "to": 11.087,
+  "text": "loteng"
+ },
+ {
+  "from": 11.087,
+  "to": 11.42,
+  "text": "sampai"
+ },
+ {
+  "from": 11.42,
+  "to": 11.62,
+  "text": "lutut"
+ },
+ {
+  "from": 11.62,
+  "to": 12.154,
+  "text": "kamu"
+ },
+ {
+  "from": 12.154,
+  "to": 12.42,
+  "text": "nggak ada"
+ },
+ {
+  "from": 12.42,
+  "to": 12.654,
+  "text": "tempat"
+ },
+ {
+  "from": 12.654,
+  "to": 12.887,
+  "text": "lagi"
+ },
+ {
+  "from": 12.887,
+  "to": 13.622,
+  "text": "buat naik"
+ },
+ {
+  "from": 13.622,
+  "to": 14.289,
+  "text": "ayah"
+ },
+ {
+  "from": 14.289,
+  "to": 15.154,
+  "text": "ibu"
+ },
+ {
+  "from": 15.154,
+  "to": 15.445,
+  "text": "lalu"
+ },
+ {
+  "from": 15.445,
+  "to": 15.678,
+  "text": "kamu"
+ },
+ {
+  "from": 15.678,
+  "to": 16.012,
+  "text": "lihat"
+ },
+ {
+  "from": 16.012,
+  "to": 16.212,
+  "text": "palu"
+ },
+ {
+  "from": 16.212,
+  "to": 16.412,
+  "text": "tua"
+ },
+ {
+  "from": 16.412,
+  "to": 16.645,
+  "text": "ayah"
+ },
+ {
+  "from": 16.645,
+  "to": 17.345,
+  "text": "di pojok"
+ },
+ {
+  "from": 17.345,
+  "to": 17.678,
+  "text": "kamu"
+ },
+ {
+  "from": 17.678,
+  "to": 17.945,
+  "text": "pukul"
+ },
+ {
+  "from": 17.945,
+  "to": 18.612,
+  "text": "atapnya"
+ },
+ {
+  "from": 18.612,
+  "to": 19.212,
+  "text": "lagi"
+ },
+ {
+  "from": 19.212,
+  "to": 19.412,
+  "text": "dan"
+ },
+ {
+  "from": 19.412,
+  "to": 20.012,
+  "text": "lagi"
+ },
+ {
+  "from": 20.012,
+  "to": 20.312,
+  "text": "air"
+ },
+ {
+  "from": 20.312,
+  "to": 20.612,
+  "text": "sudah"
+ },
+ {
+  "from": 20.612,
+  "to": 20.912,
+  "text": "sampai"
+ },
+ {
+  "from": 20.912,
+  "to": 21.112,
+  "text": "dada"
+ },
+ {
+  "from": 21.112,
+  "to": 21.997,
+  "text": "kamu"
+ },
+ {
+  "from": 21.997,
+  "to": 22.539,
+  "text": "krak"
+ },
+ {
+  "from": 22.539,
+  "to": 23.006,
+  "text": "atapnya"
+ },
+ {
+  "from": 23.006,
+  "to": 23.806,
+  "text": "bolong"
+ },
+ {
+  "from": 23.806,
+  "to": 24.006,
+  "text": "kamu"
+ },
+ {
+  "from": 24.006,
+  "to": 24.339,
+  "text": "merangkak"
+ },
+ {
+  "from": 24.339,
+  "to": 24.606,
+  "text": "keluar"
+ },
+ {
+  "from": 24.606,
+  "to": 24.872,
+  "text": "ke tengah"
+ },
+ {
+  "from": 24.872,
+  "to": 25.472,
+  "text": "hujan"
+ },
+ {
+  "from": 25.472,
+  "to": 25.706,
+  "text": "dan di"
+ },
+ {
+  "from": 25.706,
+  "to": 26.206,
+  "text": "bawah"
+ },
+ {
+  "from": 26.206,
+  "to": 26.472,
+  "text": "ayah"
+ },
+ {
+  "from": 26.472,
+  "to": 26.872,
+  "text": "dan ibu"
+ },
+ {
+  "from": 26.872,
+  "to": 27.239,
+  "text": "datang"
+ },
+ {
+  "from": 27.239,
+  "to": 27.606,
+  "text": "naik perahu"
+ },
+ {
+  "from": 27.606,
+  "to": 28.277,
+  "text": "karet"
+ },
+ {
+  "from": 28.277,
+  "to": 28.543,
+  "text": "kamu"
+ },
+ {
+  "from": 28.543,
+  "to": 29.01,
+  "text": "lompat"
+ },
+ {
+  "from": 29.01,
+  "to": 29.443,
+  "text": "ke pelukan"
+ },
+ {
+  "from": 29.443,
+  "to": 30.01,
+  "text": "mereka"
+ },
+ {
+  "from": 30.01,
+  "to": 30.41,
+  "text": "tepat"
+ },
+ {
+  "from": 30.41,
+  "to": 30.71,
+  "text": "saat"
+ },
+ {
+  "from": 30.71,
+  "to": 30.977,
+  "text": "loteng"
+ },
+ {
+  "from": 30.977,
+  "to": 31.343,
+  "text": "di belakang"
+ },
+ {
+  "from": 31.343,
+  "to": 31.677,
+  "text": "kamu"
+ },
+ {
+  "from": 31.677,
+  "to": 32.077,
+  "text": "penuh"
+ },
+ {
+  "from": 32.077,
+  "to": 32.736,
+  "text": "air"
+ },
+ {
+  "from": 32.736,
+  "to": 33.136,
+  "text": "komentar"
+ },
+ {
+  "from": 33.136,
+  "to": 34.002,
+  "text": "perahu"
+ },
+ {
+  "from": 34.002,
+  "to": 34.236,
+  "text": "kalau"
+ },
+ {
+  "from": 34.236,
+  "to": 34.602,
+  "text": "kamu"
+ },
+ {
+  "from": 34.602,
+  "to": 34.802,
   "text": "bakal"
  },
  {
-  "from": 67.132,
-  "to": 67.432,
-  "text": "nolong"
+  "from": 34.802,
+  "to": 35.136,
+  "text": "selamat"
  },
  {
-  "from": 67.432,
-  "to": 68.804,
-  "text": "nenekmu"
+  "from": 35.136,
+  "to": 36.404,
+  "text": "juga"
  }
 ]

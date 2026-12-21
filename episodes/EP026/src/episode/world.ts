@@ -1,128 +1,197 @@
 /**
- * EP022 "Aku Hampir DIHUKUM Karena Menyelamatkan Nenek" — direction (3D style).
+ * EP026 "Desaku Pura-Pura MISKIN, Padahal Paling KAYA di Dunia" — direction (3D style).
  * Script LOCKED (naskah.txt), narration eleven_v4. All timing from src/data/utterances.json.
  *
- * You walk into Nenek's hospital room and catch your cousin unplugging her breathing
- * machine to charge a phone. You run for the nurse button, the cousin blocks you, you
- * yell. Ibu and the nurse come in: the cable is out and the one standing next to the
- * machine (holding the cable) is YOU. The cousin points at you; Ibu is angry. Then Nenek
- * opens her eyes, takes off the mask herself: she saw everything, and she hasn't used the
- * machine for two days. The cousin cries and says sorry; that evening the three of you
- * eat hospital porridge together, and the phone charges in the hallway.
+ * Your village is the richest in the world but has pretended to be poor for 400 years behind
+ * an invisible wall: from a plane you only see rice fields and goats; underneath, a golden
+ * carriage, a modern hospital, free ice cream. Grandpa, the village head, has one rule:
+ * help no one, tell no one. He retires; you are the new head. A ragged kid from the next
+ * village walks through the wall: your COUSIN. "You have everything... and you just watch."
+ * Everyone looks down. You open the gate: the carriage rolls out, the hospital is open to
+ * all, and the ice cream is shared in two.
  */
 import * as THREE from 'three';
-import { BED, BUTTON, CHAIR_A, CHAIR_B, CHAIR_SEAT, HALL_SHELF, MACHINE, SOCKET, buildBowl, buildCable, buildMask, buildPhone, buildRoom } from '../three/hospital';
 import { daylight } from '../three/light';
 import { buildPost } from '../three/post';
-import { type Actor, type Face, SPECS, buildR6, breathe } from '../three/r6';
+import { type Actor, type Face, SPECS, type Spec, batikTex, buildR6 } from '../three/r6';
 import { buildRexActor } from '../three/rexActor';
-import { ANGRY, type Cam, E, type FrameInfo, HAPPY, SAD, SHOCK, S, V, W, WORRY, createKit, faceTo, lerp, seg } from './kit';
+import { canvasTex, mat } from '../three/util';
+import { CART, COVER_Y, HOSP, PAV, WALL_Z, buildCarriage, buildGoldBar, buildIceCream, buildSash, buildVillage } from '../three/village';
+import { type Cam, type FrameInfo, HAPPY, SAD, SHOCK, S, V, W, WORRY, createKit, faceTo, seg } from './kit';
 
 export type { Cam, FrameInfo };
 
-/** = narasi.mp3 length (68.49 s) */
-export const DURATION = 68.45;
+/** = narasi.mp3 length (51.15 s) */
+export const DURATION = 51.12;
 export const FLASHES: number[] = [];
 export const FLASH_AT = -10;
-export const PANEL_AT = 65.19;
+export const PANEL_AT = S('N008') - 0.05;
 export const HUD_RECT = { x0: 80, x1: 1060, y0: 100, y1: 410 };
 export const hudAt = (_t: number): { text: string; good: boolean; pulse: number; start?: number; end?: number } | null => null;
-export const floorAt = (_x: number, _z: number) => 0;
+export const floorAt = (x: number, z: number) => (Math.abs(x - PAV.x) < PAV.w / 2 && Math.abs(z - PAV.z) < PAV.d / 2 ? PAV.h : 0);
 
 // ---- beats ----
-const T_SEE = W('N001', 7) - 0.1;
-const T_UNPLUG = W('N001', 11) - 0.05;
-const T_PHONE = W('N001', 17) - 0.1;
+const T_RICH = W('N001', 4) - 0.1;
+const T_POOR = W('N001', 12) - 0.15;
+const T_WALL = S('N002') - 0.1;
+const T_PLANE = W('N002', 4) - 0.1;
+const T_FIELD = W('N002', 8) - 0.1;
+const T_UNDER = W('N002', 11) - 0.1;
+const T_CARR = W('N002', 13) - 0.1;
+const T_HOSP = W('N002', 15) - 0.1;
+const T_ICE = W('N002', 18) - 0.1;
+const T_KAKEK = S('N003') - 0.1;
+const T_RULE = W('N003', 4) - 0.1;
+const T_NOHELP = W('N003', 7) - 0.1;
+const T_NOTELL = W('N003', 12) - 0.1;
+const T_RETIRE = S('N004') - 0.1;
+const T_NEWHEAD = W('N004', 2) - 0.1;
+const T_KID = S('N005') - 0.1;
+const T_THROUGH = W('N005', 6) - 0.1;
+const T_TORN = W('N005', 8) - 0.1;
+const T_SANDAL = W('N005', 10) - 0.1;
+const T_COUSIN = W('N005', 12) - 0.1;
+const T_STARE = S('N006') - 0.1;
+const T_SAYS = W('N006', 6) - 0.1;
+const T_SAYS1 = W('N006', 12) + 0.5;
+const T_BOW = W('N006', 13) - 0.1;
+const T_RIGHT = W('N006', 16) - 0.1;
 const T_R1 = S('R001') - 0.1;
-const T_EYES = W('N002', 2) - 0.1;
-const T_Q1 = W('N002', 4) - 0.05;
-const T_RUN = W('N003', 1) - 0.15;
-const T_BLOCK = W('N003', 6) - 0.1;
-const T_YELL = W('N003', 10) - 0.1;
-const T_R2 = S('R002') - 0.05;
-const T_DOOR = W('N004', 0) - 0.05;
-const T_ENTER = W('N004', 2) - 0.25;
-const T_GRAB = W('N004', 6) - 0.5;
-const T_KAMU = W('N004', 15) - 0.1;
-const T_POINT = W('N005', 3) - 0.1;
-const T_Q2 = W('N005', 4) - 0.05;
-const T_I1 = S('I001') - 0.1;
-const T_R3 = S('R003') - 0.1;
-const T_OPEN = W('N006', 2) - 0.05;
-const T_MASK = W('N006', 5) - 0.1;
-const T_SITUP = S('E001') - 0.25;
-const T_NOT = W('E002', 8) - 0.1;
-const T_THIS = W('E002', 13) - 0.1;
-const T_CRY = S('N007') - 0.1;
-const T_Q3 = W('N007', 3) - 0.05;
-const T_WISE = S('E003') - 0.1;
-const T_SORRY = S('N008') - 0.05;
-const T_EVE = W('N008', 7) - 0.15;
-const T_HALLPH = W('N008', 16) - 0.15;
-const T_FIN = PANEL_AT - 0.02;
+const T_OPEN = W('R001', 5) - 0.1;
+const T_OUT = S('N007') - 0.1;
+const T_HOSP2 = W('N007', 7) - 0.1;
+const T_SHARE = W('N007', 13) - 0.1;
+const T_FIN = PANEL_AT;
 
 // ---- places ----
-const R_IN0 = V(8.2, 0, 2.0);
-const R_IN1 = V(3.4, 0, 1.6);
-const R_BTN = V(3.9, 0, -2.55);
-const R_MACH = V(1.55, 0, -2.45);
-const C_SOCK = V(SOCKET.x + 0.05, 0, -4.25);
-const C_BLOCK = V(4.15, 0, -3.95);
-const C_AWAY = V(5.2, 0, -2.6);
-const C_TALK = V(2.8, 0, -1.4);
-const I_IN0 = V(7.6, 0, 1.6);
-const I_AT = V(3.4, 0, 0.9);
-const N_IN0 = V(9.8, 0, 2.2);
-const N_AT = V(5.4, 0, 2.6);
-const DOORWAY = V(6.0, 0, 2.0);
-const NEN_FEET = V(BED.x, 0, BED.z + 1.3);
-const NEN_HEAD = V(BED.x, 1.35, BED.z - 0.85);
-const NEN_SIT = V(BED.x, 0, BED.z - 0.95);
-const YELL_Y = faceTo(R_BTN, V(6, 0, 2));
+const REX_A = V(1.6, 0, -1.2);
+const REX_WALL = V(5.0, 0, WALL_Z - 0.75);
+const REX_CART = V(CART.x + 1.4, 0, CART.z + 3.0);
+const KAKEK_P = V(-0.6, PAV.h, -8.4);
+const REX_P0 = V(1.8, 0, -5.4);
+const REX_P1 = V(1.4, PAV.h, -8.2);
+const REX_G = V(-1.4, 0, 5.6);
+const KID0 = V(8.0, 0, 17);
+const KID1 = V(1.6, 0, 9.0);
+const RICH: [number, number, number][] = [
+	[-2.4, 0.6, 0.2],
+	[4.6, -3.4, -0.6],
+	[-8.5, -3.5, 0.8],
+	[-0.6, -5.2, 0.2],
+];
+const CROWD: [number, number][] = [
+	[-5.0, 3.8],
+	[-2.6, 2.3],
+	[3.4, 3.6],
+	[5.6, 4.0],
+];
+const OPEN_CROWD: [number, number][] = [
+	[-6.0, 2.6],
+	[-4.0, 0.6],
+	[-8.0, 4.0],
+	[-3.2, -2.0],
+];
+const KAKEK_C = V(-7.4, 0, 5.4);
+const HALL: [number, number][] = [
+	[-6.6, -6.0],
+	[4.8, -4.0],
+	[-6.2, -2.2],
+	[6.0, -2.4],
+];
+const CARR_Y = 0;
 
 export function buildDirector(scene: THREE.Scene) {
-	const room = buildRoom(scene);
+	const vil = buildVillage(scene);
 	const L = daylight(scene);
 	const K = createKit(scene);
-	const { all, counters, props, mk, addProp, reset, place, hide, sit, lie, waveCam, armsCrossed, point, handsUp, walkTo, breatheIdle, speaks, faceOf, headOf, faceCam, drift, fixed, mv, insertAt, shot } = K;
+	const { all, counters, props, mk, addProp, reset, place, hide, walkTo, breatheIdle, speaks, faceOf, faceCam, pairCam, drift, fixed, mv, insertAt, shot } = K;
 
 	// ---------- cast ----------
+	const KID = { torsoW: 230 / 260, torsoH: 180 / 238, legH: 152 / 168, armH: 190 / 250, armW: 96 / 110 };
+	const tornTex = canvasTex(256, 256, (g, w, h) => {
+		g.fillStyle = '#8a6a4a';
+		g.fillRect(0, 0, w, h);
+		g.fillStyle = '#6a4a30';
+		for (const [x, y, r] of [
+			[60, 80, 22],
+			[180, 150, 28],
+			[90, 200, 18],
+		]) {
+			g.beginPath();
+			for (let k = 0; k < 9; k++) {
+				const a = (k / 9) * Math.PI * 2;
+				const rr = r * (k % 2 ? 0.55 : 1);
+				g.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr);
+			}
+			g.fill();
+		}
+		g.fillStyle = '#b8946a';
+		g.fillRect(140, 40, 40, 34); // patch
+	});
+	void tornTex;
+	const COUSIN: Spec = {
+		skin: 0xe0ac69, top: 0x8a6a4a, topTex: (g, w, h) => {
+			g.fillStyle = '#8a6a4a';
+			g.fillRect(0, 0, w, h);
+			g.fillStyle = '#5a3a22';
+			for (const [x, y, r] of [
+				[0.25, 0.35, 0.09],
+				[0.7, 0.6, 0.11],
+				[0.35, 0.8, 0.07],
+			]) {
+				g.beginPath();
+				for (let k = 0; k < 10; k++) {
+					const a = (k / 10) * Math.PI * 2;
+					const rr = r * (k % 2 ? 0.5 : 1) * w;
+					g.lineTo(x * w + Math.cos(a) * rr, y * h + Math.sin(a) * rr);
+				}
+				g.fill();
+			}
+			g.fillStyle = '#b8946a';
+			g.fillRect(0.55 * w, 0.15 * h, 0.16 * w, 0.13 * h);
+		},
+		sleeve: 0.3, pants: 0x5a4a3a, shoes: 0x7a5a3a, hair: 'short', hairColor: 0x1a1414, brow: '#2a1a10', scale: KID,
+	};
+	const KAKEK: Spec = { skin: 0xf8d038, top: 0x7a3a1a, topTex: batikTex, sleeve: 0.9, pants: 0x2a2a30, shoes: 0x3a2a1a, hair: 'peci', hairColor: 0xe8e8e8, beard: true, glasses: 0x8a5a3a, brow: '#dddddd', scale: SPECS.ayah.scale };
 	const rex = mk(buildRexActor());
-	const nenek = mk(buildR6(SPECS.nenek));
-	const ibu = mk(buildR6(SPECS.ibu));
-	const cousin = mk(buildR6({ skin: 0xf8d038, top: 0xf0a020, sleeve: 0.45, pants: 0x2a3a6a, shoes: 0xe8443a, hair: 'short', hairColor: 0x3a2414, brow: '#3a2414' }));
-	const nurse = mk(buildR6({ skin: 0xe0ac69, top: 0x4ab8b0, sleeve: 0.45, pants: 0x4ab8b0, shoes: 0xffffff, hair: 'pony', hairColor: 0x1a120c, brow: '#2a1a10', lashes: true }));
+	const cousin = mk(buildR6(COUSIN));
+	const kakek = mk(buildR6(KAKEK));
+	const rich = [
+		mk(buildR6({ ...SPECS.warga2, top: 0xf2c14e })),
+		mk(buildR6({ ...SPECS.warga1, top: 0xf2c14e, sleeveColor: 0xd4a017 })),
+		mk(buildR6({ ...SPECS.warga3, top: 0xd4a017 })),
+		mk(buildR6({ ...SPECS.warga4, top: 0xf6d36b })),
+	];
+	const poor = [mk(buildR6({ ...SPECS.warga1, top: 0x9a8a7a })), mk(buildR6({ ...SPECS.warga2, top: 0x7a8a6a }))];
 	speaks(rex, 'R');
-	speaks(ibu, 'I');
-	speaks(nenek, 'E');
 	const story = new Set<Actor>([rex]);
 	const featMap = new Map<number, Actor[]>();
 
 	// ---------- props ----------
-	const mask = addProp(buildMask(), nenek.head);
-	mask.position.set(0, 0.22, 0.48);
-	const phone = addProp(buildPhone(), cousin.arms[1]);
-	phone.position.set(0, -0.85, 0.22);
-	phone.rotation.x = -0.6;
-	const hallPhone = addProp(buildPhone());
-	hallPhone.position.copy(HALL_SHELF).add(V(0, 0.2, 0));
-	hallPhone.rotation.set(-0.3, -Math.PI / 2, 0);
-	const bowlR = addProp(buildBowl(), rex.arms[0]);
-	const bowlC = addProp(buildBowl(), cousin.arms[0]);
-	const bowlN = addProp(buildBowl(), nenek.arms[0]);
-	for (const b of [bowlR, bowlC, bowlN]) b.position.set(0.15, -0.95, 0.25);
-	const mCable = buildCable();
-	scene.add(mCable.m);
-	const pCable = buildCable(0xffffff);
-	scene.add(pCable.m);
-	const hCable = buildCable(0xffffff);
-	scene.add(hCable.m);
-	hCable.set(V(10.0, 1.3, -0.5), hallPhone.position.clone().add(V(0, -0.15, 0)), 0.15, 1.03);
-	const held = [mask, phone, bowlR, bowlC, bowlN, hallPhone];
+	const carr = buildCarriage();
+	addProp(carr.g);
+	for (const d of vil.doors) props.push(d);
+	const gold = addProp(buildGoldBar(), rex.arms[1]);
+	gold.position.set(0, -0.92, 0.12);
+	const caping = addProp(new THREE.Mesh(new THREE.ConeGeometry(0.82, 0.34, 16), mat(0xd9b86a, { roughness: 0.9 })), rex.head);
+	caping.position.set(0, 1.22, 0);
+	const sash = addProp(buildSash(), rex.body);
+	sash.position.set(0, 1.08, 0.27);
+	const sashK = addProp(buildSash(), kakek.body);
+	sashK.position.set(0, 1.18, 0.3);
+	const ice = addProp(buildIceCream(), rex.arms[1]);
+	ice.position.set(0, -0.95, 0.16);
+	const iceC = addProp(buildIceCream(), cousin.arms[1]);
+	iceC.position.set(0, -0.8, 0.14);
+	const sandal = addProp(new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.04, 0.38), mat(0x3a6ea5)), cousin.arms[0]);
+	sandal.position.set(0, -0.8, 0.18);
+	sandal.rotation.x = 1.2;
+	const held = [gold, caping, sash, sashK, ice, iceC, sandal];
 
 	// ---------- helpers ----------
 	let F: FrameInfo;
 	const stand = (a: Actor, p: THREE.Vector3, ry: number, t: number, seed: number) => {
+		a.root.visible = true;
 		place(a, p, ry);
 		breatheIdle(a, t, seed);
 	};
@@ -132,432 +201,373 @@ export function buildDirector(scene: THREE.Scene) {
 		while (d < -Math.PI) d += 2 * Math.PI;
 		return from + d * seg(t, t0, t0 + dur);
 	};
-	const mime = (t: number, t0: number, t1: number) => (t < t0 || t > t1 ? 0 : 0.3 + 0.5 * Math.abs(Math.sin((t - t0) * 11)));
-	const handPos = (a: Actor, side = 1) => {
-		a.root.updateMatrixWorld(true);
-		return a.arms[side].localToWorld(V(0, -1.0, 0.1));
+	const talkF = (t: number, base: Partial<Face> = {}): Partial<Face> => ({ ...base, mouth: 'o', open: 0.25 + 0.45 * Math.abs(Math.sin(t * 13)) });
+	const cheat = (ry: number, k = 0.6) => ry - Math.sign(ry) * k;
+	const clap = (a: Actor, t: number, k: number, seed: number) => {
+		const c = Math.abs(Math.sin(t * 9 + seed));
+		a.arms[0].rotation.x = a.arms[1].rotation.x = -1.2 * k;
+		a.arms[0].rotation.z = (0.2 + 0.25 * c) * k;
+		a.arms[1].rotation.z = -(0.2 + 0.25 * c) * k;
 	};
-	/** walk through a waypoint list over [t0, t1] */
-	const walkPath = (a: Actor, pts: THREE.Vector3[], t: number, t0: number, t1: number, speed = 1.6) => {
-		const lens = pts.slice(1).map((p, i) => p.distanceTo(pts[i]));
-		const tot = lens.reduce((x, y) => x + y, 0);
-		let acc = t0;
-		for (let i = 0; i < lens.length; i++) {
-			const d = ((t1 - t0) * lens[i]) / tot;
-			if (t < acc + d || i === lens.length - 1) {
-				place(a, pts[i].clone().lerp(pts[i + 1], Math.min(1, Math.max(0, (t - acc) / d))), faceTo(pts[i], pts[i + 1]));
-				K.walkTo(a, pts[i], pts[i + 1], t, acc, acc + d, speed);
-				return;
-			}
-			acc += d;
-		}
-	};
-	const port = room.port;
-	const plugAt = SOCKET.clone().add(V(0, 0, 0.06));
 
 	// ---------- staging ----------
 	const stageAll = (t: number) => {
 		for (const a of all) reset(a);
 		for (const p of props) p.visible = false;
 		for (const h of held) F.held.add(h);
-		const evening = t >= T_EVE ? 1 : 0;
-		room.update({ on: t < T_UNPLUG + 0.15, door: t < T_DOOR ? 1 - seg(t, 1.7, 2.4) : t < T_EVE ? seg(t, T_DOOR, T_DOOR + 0.6) : 0, evening });
-		hide(ibu, nurse);
-		mCable.m.visible = true;
-		pCable.m.visible = false;
-		hCable.m.visible = false;
-		stageNenek(t);
-		if (t < T_EVE) {
-			stageRex(t);
-			stageCousin(t);
-			stageGrownups(t);
-		} else stageEvening(t);
+		hide(...all);
+		vil.update(t);
+		// the wall shimmers only when touched or crossed
+		const sh = Math.max(seg(t, T_WALL, T_WALL + 0.3) * (1 - seg(t, T_PLANE - 0.3, T_PLANE)), seg(t, T_THROUGH - 0.3, T_THROUGH) * (1 - seg(t, T_TORN - 0.2, T_TORN + 0.2)));
+		vil.wallM.opacity = sh * (0.32 + 0.1 * Math.sin(t * 9));
+		vil.cover.visible = t >= T_PLANE - 0.05 && t < T_UNDER + 0.45;
+		vil.plane.visible = t >= T_PLANE - 0.05 && t < T_FIELD + 0.5;
+		vil.plane.position.set(-16 + (t - T_PLANE) * 9, 34, -6);
+		// the gate opens at "BUKA"
+		const open = seg(t, T_OPEN, T_OPEN + 0.8);
+		for (const d of vil.doors) d.visible = true;
+		vil.doors[0].rotation.y = -1.6 * open;
+		vil.doors[1].rotation.y = 1.6 * open;
+		// golden carriage
+		carr.g.visible = t < T_ICE - 0.4 || t >= T_OUT;
+		if (t < T_OUT) {
+			const x = -26 + Math.max(0, t - T_CARR + 1.2) * 6;
+			carr.g.position.set(Math.min(x, 30), CARR_Y, 6.5);
+			carr.g.rotation.y = 0;
+			carr.roll(x);
+		} else {
+			const z = 1.0 + Math.max(0, t - T_OUT) * 6.5;
+			carr.g.position.set(0, CARR_Y, z);
+			carr.g.rotation.y = -Math.PI / 2;
+			carr.roll(z);
+		}
+		if (t < T_KAKEK) stageVillage(t);
+		else if (t < T_KID) stageHall(t);
+		else if (t < T_OUT) stageGate(t);
+		else stageOpen(t);
 	};
 
-	const stageNenek = (t: number) => {
-		if (t < T_SITUP) {
-			place(nenek, NEN_FEET, 0);
-			lie(nenek, BED.top + 0.05);
-			const eyes = t >= T_OPEN ? 0 : 1;
-			faceOf(nenek, t, { mouth: 'flat', blink: eyes, eyes: 'open', lookX: t >= T_OPEN ? 0.3 : 0 });
-			mask.visible = t < T_MASK + 0.5;
-			if (t >= T_MASK - 0.2) {
-				const k = seg(t, T_MASK - 0.2, T_MASK + 0.3) * (1 - seg(t, T_MASK + 0.6, T_MASK + 1.0));
-				nenek.arms[1].rotation.x = -2.2 * k;
-				if (t >= T_MASK + 0.2) mask.position.set(0.25, 0.22, 0.48 + 0.4 * seg(t, T_MASK + 0.2, T_MASK + 0.5));
-			} else mask.position.set(0, 0.22, 0.48);
+	const richIdle = (t: number) => {
+		rich.forEach((a, i) => {
+			const [x, z, ry] = RICH[i];
+			stand(a, V(x, 0, z), ry, t, i + 4);
+			faceOf(a, t, HAPPY);
+		});
+	};
+
+	const stageVillage = (t: number) => {
+		if (t < T_WALL || t >= T_ICE - 0.4) richIdle(t);
+		if (t < T_WALL) {
+			stand(rex, REX_A, 0.3, t, 1);
+			gold.visible = true;
+			let rf: Partial<Face> = HAPPY;
+			rex.arms[1].rotation.x = -1.2;
+			if (t >= T_POOR) {
+				// hides the gold behind the back, straw hat on, innocent face
+				const k = seg(t, T_POOR, T_POOR + 0.3);
+				rex.arms[1].rotation.x = -1.2 + 1.7 * k;
+				gold.visible = k < 0.5;
+				caping.visible = k > 0.2;
+				rf = { mouth: 'flat', eyes: 'open', pupil: 0.7, lookX: 0.4, brow: 1, browTilt: 0.2 };
+			}
+			faceOf(rex, t, rf);
 			return;
 		}
-		place(nenek, NEN_SIT, 0);
-		sit(nenek, BED.top + 0.02, seg(t, T_SITUP, T_SITUP + 0.5));
-		nenek.root.userData.pose = 'sit';
-		breathe(nenek, t, 2, 0.5);
-		let f: Partial<Face> = { mouth: 'smile', browTilt: -0.1 };
-		if (t >= T_NOT - 0.1 && t < T_CRY) {
-			point(nenek, seg(t, T_NOT - 0.1, T_NOT + 0.2) * (1 - seg(t, T_THIS - 0.2, T_THIS)), t);
-			nenek.arms[1].rotation.z = 0.35;
-			if (t >= T_THIS) {
-				nenek.arms[0].rotation.x = -1.0 * seg(t, T_THIS, T_THIS + 0.3);
-				nenek.arms[0].rotation.z = 0.5 * seg(t, T_THIS, T_THIS + 0.3);
-			}
-			f = { mouth: 'flat', browTilt: -0.2 };
+		if (t < T_ICE - 0.4) {
+			// touches the invisible wall
+			stand(rex, REX_WALL, 0, t, 1);
+			const touch = seg(t, T_WALL + 0.2, T_WALL + 0.5);
+			rex.arms[1].rotation.x = -1.5 * touch;
+			faceOf(rex, t, { mouth: 'o', open: 0.5, eyes: 'open', brow: 1 });
+			return;
 		}
-		if (t >= T_WISE) f = { mouth: 'smile', browTilt: 0.2, eyes: 'open' };
-		if (t >= T_SORRY) f = HAPPY;
-		faceOf(nenek, t, f);
-		if (t >= T_EVE) {
-			bowlN.visible = true;
-			nenek.arms[0].rotation.x = -1.1;
-			nenek.arms[1].rotation.x = -1.0 - 0.35 * Math.max(0, Math.sin(t * 3));
+		// free ice cream
+		stand(rex, REX_CART, faceTo(REX_CART, V(-3, 0, -6)), t, 1);
+		ice.visible = true;
+		const lick = Math.max(0, Math.sin((t - T_ICE) * 5));
+		rex.arms[1].rotation.x = -1.6 - 0.3 * lick;
+		faceOf(rex, t, { mouth: lick > 0.5 ? 'o' : 'grin', open: 0.5, eyes: 'smile' });
+	};
+
+	const stageHall = (t: number) => {
+		rich.forEach((a, i) => {
+			const [x, z] = HALL[i];
+			stand(a, V(x, 0, z), faceTo(V(x, 0, z), V(0, 0, -9)), t, i + 4);
+			faceOf(a, t, HAPPY);
+			if (t >= T_NEWHEAD + 0.3) clap(a, t, seg(t, T_NEWHEAD + 0.3, T_NEWHEAD + 0.6), i);
+		});
+		stand(kakek, KAKEK_P, t < T_RETIRE ? 0.15 : cheat(faceTo(KAKEK_P, REX_P1)), t, 3);
+		let kf: Partial<Face> = { mouth: 'flat', brow: 1, browTilt: -0.15 };
+		if (t < T_RETIRE) {
+			sashK.visible = true;
+			if (t >= T_RULE && t < T_NOHELP) {
+				K.point(kakek, seg(t, T_RULE, T_RULE + 0.25), 0);
+				kakek.arms[1].rotation.x = -2.6 * seg(t, T_RULE, T_RULE + 0.25); // one finger up
+			}
+			if (t >= T_NOHELP && t < T_NOTELL) {
+				kakek.arms[1].rotation.x = -2.2;
+				kakek.arms[1].rotation.z = Math.sin(t * 10) * 0.25; // wagging
+				kf = { mouth: 'yell', open: 0.4, brow: 1, browTilt: -0.3 };
+			}
+			if (t >= T_NOTELL) {
+				kakek.arms[1].rotation.x = -2.0 * seg(t, T_NOTELL, T_NOTELL + 0.3); // finger to the lips
+				kakek.arms[1].rotation.z = 0.35 * seg(t, T_NOTELL, T_NOTELL + 0.3);
+				kf = { mouth: 'flat', brow: 1, browTilt: -0.1, eyes: 'smile' };
+			}
+		} else {
+			// hands the sash to you
+			const give = seg(t, T_RETIRE + 0.4, T_RETIRE + 0.8) * (1 - seg(t, T_NEWHEAD - 0.3, T_NEWHEAD));
+			kakek.arms[1].rotation.x = -1.4 * give;
+			if (give > 0) F.contacts.push([rex, kakek]);
+			sashK.visible = t < T_RETIRE + 0.5;
+			kf = { mouth: 'smile', eyes: 'smile', browTilt: 0.2 };
+		}
+		faceOf(kakek, t, kf);
+		if (t < T_RETIRE) {
+			stand(rex, REX_P0, faceTo(REX_P0, KAKEK_P), t, 1);
+			faceOf(rex, t, t >= T_NOHELP ? { mouth: 'flat', brow: 1, browTilt: 0.15 } : { mouth: 'smile' });
+		} else {
+			stand(rex, REX_P1, cheat(faceTo(REX_P1, KAKEK_P), 0.7), t, 1);
+			sash.visible = t >= T_NEWHEAD - 0.1;
+			faceOf(rex, t, t >= T_NEWHEAD ? HAPPY : { mouth: 'o', open: 0.4 });
+			if (t >= T_NEWHEAD + 0.3) K.wave(rex, t, seg(t, T_NEWHEAD + 0.3, T_NEWHEAD + 0.6), 0, 0.6);
 		}
 	};
 
-	const stageRex = (t: number) => {
-		let rf: Partial<Face> = { mouth: 'smile' };
-		if (t < T_RUN) {
-			if (t < 1.6) walkTo(rex, R_IN0, R_IN1, t, 0, 1.6, 1.5);
-			else stand(rex, R_IN1, turn(faceTo(R_IN0, R_IN1), faceTo(R_IN1, C_SOCK), t, 1.6, 0.4), t, 1);
-			if (t >= T_SEE) rf = SHOCK;
-			if (t >= T_R1) {
-				rf = { mouth: 'yell', open: 0.7, brow: 1, browTilt: 0.35 };
-				point(rex, seg(t, T_R1, T_R1 + 0.25), t);
-			}
-			if (t >= T_EYES) rf = { mouth: 'o', open: 0.5, brow: 1, browTilt: 0.3 };
-		} else if (t < T_DOOR) {
-			if (t < T_BLOCK + 0.3) walkTo(rex, R_IN1, R_BTN, t, T_RUN, T_BLOCK + 0.3, 2.4);
-			else stand(rex, R_BTN, turn(faceTo(R_IN1, R_BTN), faceTo(R_BTN, C_BLOCK), t, T_BLOCK + 0.3, 0.3), t, 1);
-			rf = { mouth: 'o', open: 0.6, brow: 1, browTilt: 0.3 };
-			if (t >= T_YELL - 0.45) {
-				rf = { mouth: 'yell', open: 0.9, brow: 1, browTilt: 0.4 };
-				rex.root.rotation.y = turn(faceTo(R_BTN, C_BLOCK), YELL_Y, t, T_YELL - 0.45, 0.4);
-				handsUp(rex, seg(t, T_YELL, T_YELL + 0.3));
-			}
-			if (t >= T_R2) {
-				rex.arms[0].rotation.x = rex.arms[1].rotation.x = -2.6 * seg(t, T_R2, T_R2 + 0.25);
-				rex.arms[0].rotation.z = 0.3;
-				rex.arms[1].rotation.z = -0.3;
-			}
-		} else {
-			// grabs the dangling cable: caught next to the machine
-			if (t < T_GRAB) stand(rex, R_BTN, turn(YELL_Y, faceTo(R_BTN, R_MACH), t, T_DOOR, 0.4), t, 1);
-			else if (t < T_GRAB + 0.7) walkTo(rex, R_BTN, R_MACH, t, T_GRAB, T_GRAB + 0.7, 1.4);
-			else stand(rex, R_MACH, turn(faceTo(R_BTN, R_MACH), faceTo(R_MACH, I_AT), t, T_GRAB + 0.7, 0.4), t, 1);
-			rf = { mouth: 'o', open: 0.5, brow: 1 };
-			if (t >= T_GRAB + 0.7 && t < T_R3 + 0.5) {
-				rex.arms[1].rotation.x = -0.9;
-				mCable.set(port, handPos(rex), 0.35);
-			}
-			if (t >= T_KAMU) rf = SHOCK;
-			if (t >= T_POINT) rf = { ...WORRY, sweat: 0.6 };
-			if (t >= T_R3) {
-				rf = { mouth: 'o', open: 0.3 + 0.4 * Math.abs(Math.sin(t * 9)), brow: 1, browTilt: 0.45, pupil: 0.8 };
-				handsUp(rex, seg(t, T_R3 + 0.4, T_R3 + 0.7));
-			}
-			if (t >= T_OPEN) {
-				rf = { mouth: 'o', open: 0.5, brow: 1, lookX: -0.5 };
-				rex.root.rotation.y = turn(faceTo(R_MACH, I_AT), faceTo(R_MACH, NEN_SIT), t, T_OPEN, 0.4);
-			}
-			if (t >= T_NOT) rf = { mouth: 'smile', browTilt: 0.2 };
-			if (t >= T_THIS) rf = HAPPY;
-			if (t >= T_CRY) rf = { mouth: 'flat', browTilt: 0.2 };
-			if (t >= T_SORRY) rf = HAPPY;
+	const crowdAt = (t: number, bow: number) => {
+		rich.forEach((a, i) => {
+			const [x, z] = CROWD[i];
+			const p = V(x, 0, z);
+			stand(a, p, faceTo(p, cousin.root.position), t, i + 4);
+			a.head.rotation.x = 0.45 * bow;
+			faceOf(a, t, bow > 0.5 ? { ...SAD, eyes: 'open' } : t >= T_COUSIN ? SHOCK : WORRY);
+		});
+		stand(kakek, KAKEK_C, faceTo(KAKEK_C, cousin.root.position), t, 3);
+		kakek.head.rotation.x = 0.45 * bow;
+		faceOf(kakek, t, bow > 0.5 ? SAD : WORRY);
+	};
+
+	const stageGate = (t: number) => {
+		sash.visible = true;
+		// the kid walks through the wall
+		if (t < T_TORN - 0.2) {
+			walkTo(cousin, KID0, KID1, t, T_KID + 0.2, T_TORN - 0.2, 1.3);
+			cousin.root.visible = true;
+		} else stand(cousin, KID1, t < T_STARE ? faceTo(KID1, REX_G) : faceTo(KID1, V(0, 0, 2)) + 0.5 * Math.sin((t - T_STARE) * 1.6) * (1 - seg(t, T_SAYS, T_SAYS + 0.3)), t, 2);
+		let cf: Partial<Face> = { ...SAD, sweat: 0.4 };
+		if (t >= T_SANDAL - 0.4 && t < T_COUSIN) {
+			sandal.visible = true;
+			cousin.arms[0].rotation.x = -1.3;
+		}
+		if (t >= T_STARE) cf = { mouth: 'flat', brow: 1, browTilt: -0.2, pupil: 0.8 };
+		if (t >= T_SAYS && t < T_SAYS1) {
+			cf = talkF(t, { brow: 1, browTilt: -0.25 });
+			cousin.arms[1].rotation.x = -0.9 * seg(t, T_SAYS + 0.4, T_SAYS + 0.7) * (1 - seg(t, T_SAYS1 - 0.3, T_SAYS1));
+		}
+		if (t >= T_SAYS1) cf = { mouth: 'frown', brow: 1, browTilt: 0.3 };
+		faceOf(cousin, t, cf);
+		crowdAt(t, seg(t, T_BOW, T_BOW + 0.4));
+		const ry = t < T_R1 ? faceTo(REX_G, KID1) : turn(faceTo(REX_G, KID1), 0.25, t, T_R1, 0.4);
+		stand(rex, REX_G, ry, t, 1);
+		let rf: Partial<Face> = WORRY;
+		if (t >= T_COUSIN) rf = SHOCK;
+		if (t >= T_COUSIN + 1.0) rf = { mouth: 'o', open: 0.4, brow: 1, browTilt: 0.3 };
+		if (t >= T_BOW) {
+			rf = SAD;
+			rex.head.rotation.x = 0.45 * seg(t, T_BOW, T_BOW + 0.4) * (1 - seg(t, T_RIGHT + 0.6, T_RIGHT + 1.0));
+		}
+		if (t >= T_R1) {
+			rf = { mouth: 'yell', open: 0.4, brow: 1, browTilt: -0.3 };
+			K.point(rex, seg(t, T_R1 + 0.6, T_R1 + 0.9), t);
 		}
 		faceOf(rex, t, rf);
 	};
 
-	const stageCousin = (t: number) => {
-		let cf: Partial<Face> = { mouth: 'grin', open: 0.3 };
-		// cable state before Rex grabs it
-		if (t < T_UNPLUG) mCable.set(port, plugAt, 0.4);
-		else if (t < T_UNPLUG + 0.6 && t < T_GRAB + 0.7) mCable.set(port, handPos(cousin), 0.35);
-		else if (t < T_GRAB + 0.7 || t >= T_R3 + 0.5) mCable.set(port, V(SOCKET.x - 0.35, 0.03, -4.05), 0.4);
-		if (t < T_BLOCK - 0.1) {
-			stand(cousin, C_SOCK, t < T_PHONE + 0.5 ? Math.PI : turn(Math.PI, faceTo(C_SOCK, R_IN1), t, T_PHONE + 0.5, 0.4), t, 3);
-			if (t >= T_UNPLUG - 0.3 && t < T_UNPLUG + 0.6) cousin.arms[1].rotation.x = -0.8 + 0.4 * seg(t, T_UNPLUG, T_UNPLUG + 0.3);
-			phone.visible = t >= T_PHONE - 0.4;
-			if (t >= T_PHONE - 0.4) {
-				cousin.arms[1].rotation.x = -1.2;
-				pCable.m.visible = true;
-				pCable.set(plugAt, handPos(cousin), 0.25);
-			}
-			if (t >= T_SEE) cf = { mouth: 'flat', browTilt: -0.2 };
-			if (t >= T_EYES) cf = { mouth: 'flat', lookY: 0.9, blink: 0.3, browTilt: -0.15 };
-			if (t >= T_Q1) {
-				cf = { mouth: 'grin', open: mime(t, T_Q1, E('N002') - 0.05) * 0.7, browTilt: -0.2, eyes: 'open' };
-				cousin.arms[0].rotation.x = -0.5 + Math.sin(t * 4) * 0.15;
-			}
-		} else if (t < T_ENTER) {
-			// steps in front of the nurse button
-			if (t < T_BLOCK + 0.6) walkTo(cousin, C_SOCK, C_BLOCK, t, T_BLOCK - 0.1, T_BLOCK + 0.6, 1.8);
-			else stand(cousin, C_BLOCK, turn(faceTo(C_SOCK, C_BLOCK), faceTo(C_BLOCK, R_BTN), t, T_BLOCK + 0.6, 0.3), t, 3);
-			cousin.arms[0].rotation.z = 1.3 * seg(t, T_BLOCK + 0.4, T_BLOCK + 0.8);
-			cousin.arms[1].rotation.z = -1.3 * seg(t, T_BLOCK + 0.4, T_BLOCK + 0.8);
-			cf = { mouth: 'flat', browTilt: -0.3 };
-			if (t >= T_YELL) cf = { ...WORRY, mouth: 'o' };
-		} else {
-			// slips away and points at Rex
-			if (t < T_ENTER + 0.8) walkTo(cousin, C_BLOCK, C_AWAY, t, T_ENTER, T_ENTER + 0.8, 1.6);
-			else stand(cousin, C_AWAY, turn(faceTo(C_BLOCK, C_AWAY), faceTo(C_AWAY, R_MACH), t, T_ENTER + 0.8, 0.35), t, 3);
-			cf = { mouth: 'flat', browTilt: 0.2 };
-			if (t >= T_POINT && t < T_I1 + 0.5) {
-				point(cousin, seg(t, T_POINT, T_POINT + 0.25), t);
-				cf = { mouth: 'grin', open: mime(t, T_Q2, E('N005') - 0.05) * 0.7, browTilt: 0.3, brow: 1 };
-			}
-			if (t >= T_OPEN) {
-				cf = SHOCK;
-				cousin.root.rotation.y = turn(faceTo(C_AWAY, R_MACH), faceTo(C_AWAY, NEN_SIT), t, T_OPEN, 0.4);
-			}
-			if (t >= T_NOT) cf = { ...WORRY, sweat: 0.8 };
-			if (t >= T_CRY - 0.4) {
-				if (t < T_CRY + 0.6) walkTo(cousin, C_AWAY, C_TALK, t, T_CRY - 0.4, T_CRY + 0.6, 1.4);
-				else stand(cousin, C_TALK, turn(faceTo(C_AWAY, C_TALK), faceTo(C_TALK, NEN_SIT), t, T_CRY + 0.6, 0.35), t, 3);
-				cf = { ...SAD, mouth: 'frown', open: 0.4 };
-				const q = mime(t, T_Q3, E('N007') - 0.05);
-				if (q > 0) cf = { ...SAD, mouth: 'o', open: q * 0.6 };
-				cousin.head.rotation.x = 0.15;
-				cousin.arms[0].rotation.x = -1.6 * seg(t, T_CRY + 0.6, T_CRY + 0.9) * (1 - seg(t, T_Q3 - 0.2, T_Q3));
-			}
-			if (t >= T_WISE) {
-				cf = { ...SAD, mouth: 'frown' };
-				cousin.head.rotation.x = 0.2;
-			}
-			if (t >= T_SORRY) {
-				cousin.root.rotation.y = turn(faceTo(C_TALK, NEN_SIT), faceTo(C_TALK, R_MACH), t, T_SORRY, 0.35);
-				const b = seg(t, T_SORRY + 0.4, T_SORRY + 0.8) * (1 - seg(t, T_SORRY + 1.4, T_SORRY + 1.8));
-				cousin.head.rotation.x = 0.45 * b;
-				cousin.arms[0].rotation.x = cousin.arms[1].rotation.x = -0.5 * b;
-				cf = { mouth: 'smile', browTilt: 0.3, eyes: 'smile' };
-			}
+	const stageOpen = (t: number) => {
+		sash.visible = true;
+		if (t < T_SHARE - 0.05) {
+			// neighbours walk into the open hospital; the crowd watches the carriage roll out
+			poor.forEach((a, i) => {
+				const p0 = V(HOSP.x - 3 - i * 1.6, 0, HOSP.z + 9 + i), p1 = V(HOSP.x - 3.6, 0, HOSP.z + 0.6 + i * 1.6);
+				a.root.visible = true;
+				walkTo(a, p0, p1, t, T_OUT + 0.6 + i * 0.4, T_SHARE - 0.5, 1.4);
+				faceOf(a, t, HAPPY);
+			});
+			rich.forEach((a, i) => {
+				const [x, z] = CROWD[i];
+				const p = V(OPEN_CROWD[i][0], 0, OPEN_CROWD[i][1]);
+				void x;
+				void z;
+				stand(a, p, faceTo(p, V(0, 0, 9)), t, i + 4);
+				faceOf(a, t, HAPPY);
+			});
+			stand(rex, V(-2.6, 0, 5.0), faceTo(V(-2.6, 0, 5.0), V(0, 0, 10)), t, 1);
+			stand(cousin, V(3.0, 0, 5.2), faceTo(V(3.0, 0, 5.2), V(0, 0, 10)), t, 2);
+			K.cheer(cousin, t, seg(t, T_OUT + 0.6, T_OUT + 0.9), 1);
+			faceOf(rex, t, HAPPY);
+			faceOf(cousin, t, HAPPY);
+			return;
 		}
-		faceOf(cousin, t, cf);
-	};
-
-	const stageGrownups = (t: number) => {
-		if (t < T_DOOR - 1) return;
-		ibu.root.visible = nurse.root.visible = true;
-		if (t < T_ENTER) stand(ibu, I_IN0, faceTo(I_IN0, DOORWAY), t, 4);
-		else if (t < T_ENTER + 1.2) walkPath(ibu, [I_IN0, DOORWAY, I_AT], t, T_ENTER, T_ENTER + 1.2, 1.5);
-		else stand(ibu, I_AT, turn(faceTo(DOORWAY, I_AT), faceTo(I_AT, R_MACH), t, T_ENTER + 1.1, 0.35), t, 4);
-		if (t < T_ENTER + 0.35) stand(nurse, N_IN0, faceTo(N_IN0, DOORWAY), t, 5);
-		else if (t < T_ENTER + 1.55) walkPath(nurse, [N_IN0, V(6.0, 0, 2.3), N_AT], t, T_ENTER + 0.35, T_ENTER + 1.55, 1.5);
-		else stand(nurse, N_AT, turn(faceTo(V(6.0, 0, 2.3), N_AT), faceTo(N_AT, MACHINE), t, T_ENTER + 1.3, 0.35), t, 5);
-		let ifc: Partial<Face> = { ...WORRY };
-		if (t >= T_KAMU) ifc = { mouth: 'o', open: 0.5, brow: 1, browTilt: -0.1 };
-		if (t >= T_I1) {
-			ifc = { ...ANGRY, open: 0.5 };
-			point(ibu, seg(t, T_I1, T_I1 + 0.25) * (1 - seg(t, T_R3, T_R3 + 0.3)), t);
-		}
-		if (t >= T_R3) {
-			ifc = { mouth: 'flat', browTilt: -0.2 };
-			armsCrossed(ibu, seg(t, T_R3, T_R3 + 0.3));
-		}
-		if (t >= T_OPEN) {
-			ifc = SHOCK;
-			armsCrossed(ibu, 1 - seg(t, T_OPEN, T_OPEN + 0.3));
-			ibu.root.rotation.y = turn(faceTo(I_AT, R_MACH), faceTo(I_AT, NEN_SIT), t, T_OPEN, 0.4);
-		}
-		if (t >= T_THIS) ifc = { mouth: 'smile', browTilt: 0.25 };
-		if (t >= T_WISE) ifc = { mouth: 'smile', browTilt: 0.15 };
-		faceOf(ibu, t, ifc);
-		faceOf(nurse, t, t >= T_OPEN ? { mouth: 'o', open: 0.4, brow: 1 } : { mouth: 'flat', browTilt: 0.2 });
-	};
-
-	const stageEvening = (t: number) => {
-		mCable.set(port, plugAt, 0.4);
-		place(rex, CHAIR_A, -Math.PI / 2);
-		sit(rex, CHAIR_SEAT);
-		breathe(rex, t, 1, 0.5);
-		place(cousin, CHAIR_B, Math.PI);
-		sit(cousin, CHAIR_SEAT);
-		breathe(cousin, t, 3, 0.5);
-		bowlR.visible = bowlC.visible = true;
-		for (const [a, s] of [[rex, 0], [cousin, 1.4]] as [Actor, number][]) {
-			a.arms[0].rotation.x = -1.1;
-			a.arms[1].rotation.x = -1.0 - 0.4 * Math.max(0, Math.sin(t * 3 + s));
-			faceOf(a, t, { mouth: Math.sin(t * 3 + s) > 0.3 ? 'o' : 'grin', open: 0.4, eyes: 'smile' });
-		}
+		// sharing ice cream at the cart
+		const pr = V(CART.x - 0.3, 0, CART.z + 3.1), pc = V(CART.x + 2.0, 0, CART.z + 3.1);
+		stand(rex, pr, cheat(faceTo(pr, pc)), t, 1);
+		stand(cousin, pc, cheat(faceTo(pc, pr)), t, 2);
+		ice.visible = true;
+		iceC.visible = t >= T_SHARE + 0.2;
+		rex.arms[1].rotation.x = -1.4;
+		cousin.arms[1].rotation.x = -1.4 * seg(t, T_SHARE, T_SHARE + 0.3);
 		if (t >= T_FIN) {
-			waveCam(rex, t, seg(t, T_FIN + 0.3, T_FIN + 0.7), 0);
-			rex.arms[1].rotation.x = 0;
+			K.wave(rex, t, 0, 0);
+			rex.arms[0].rotation.z = (2.3 + Math.sin(t * 9) * 0.3) * seg(t, T_FIN + 0.3, T_FIN + 0.7);
 		}
-		hallPhone.visible = true;
-		hCable.m.visible = true;
+		faceOf(rex, t, HAPPY);
+		faceOf(cousin, t, HAPPY);
 	};
 
 	// ---------- shots ----------
-	const R = 'room';
+	const VI = 'village', SK = 'sky', HA = 'hall', GA = 'gate', OP = 'open';
 	const feat = (...as: Actor[]) => featMap.set(K.shots.length - 1, as);
-	const headY = (a: Actor, dy = -0.1) => headOf(a).add(V(0, dy, 0));
+	const fc = (a: Actor, d: number, ang: number, fov = 40, push = 0.06, up = 0.05) => (_t: number, u: number) => drift(faceCam(a, d, ang, up, fov, -0.05), u, push);
 	// N001
-	const top = (a: THREE.Vector3, b: THREE.Vector3, u: number, fov = 40) => fixed(mv(a, b, u), NEN_HEAD, fov, 0.003);
-	const fc = (a: Actor, d: number, ang: number, fov = 40, push = 0.06) => (_t: number, u: number) => drift(faceCam(a, d, ang, 0.05, fov, -0.05), u, push);
-	shot(0.0, R, (_t, u) => fixed(mv(V(0.4, 2.3, 2.4), V(0.7, 2.3, 2.3), u), headY(rex, -0.3), 44, 0.002));
+	shot(0.0, VI, (_t, u) => fixed(mv(V(-9, 7.5, 16), V(-8, 7.0, 15), u), V(1, 1.5, -4), 46, 0.0015));
+	feat();
+	shot(T_RICH - 0.05, VI, fc(rex, 2.2, 0.2, 38, 0.08));
 	feat(rex);
-	shot(1.35, R, (_t, u) => top(V(-0.7, 3.8, -0.9), V(-0.75, 3.7, -1.1), u));
-	feat(nenek);
-	shot(2.1, R, fc(rex, 2.2, 0, 40, 0.1));
+	shot(T_RICH + 0.95, VI, (_t, u) => fixed(mv(V(5.0, 3.4, 8.0), V(4.6, 3.2, 7.5), u), V(-1, 2.0, -8), 44, 0.0015));
+	feat();
+	shot(T_RICH + 2.0, VI, (_t, u) => fixed(mv(V(-4.5, 2.2, 3.4), V(-4.2, 2.2, 3.0), u), V(-3.5, 1.2, -4.5), 38, 0.002));
+	feat();
+	shot(T_POOR - 0.1, VI, fc(rex, 2.2, -0.2, 40, 0.06, 0.25));
 	feat(rex);
-	shot(2.95, R, (_t, u) => fixed(mv(V(5.2, 2.8, -0.8), V(5.0, 2.7, -1.0), u), V(1.7, 1.0, -4.4), 52, 0.003));
-	feat();
-	shot(3.75, R, (_t, u) => insertAt(MACHINE.clone().add(V(-0.12, 1.3, 0.23)), V(-0.35, 0.25, 1.4), u, 40));
-	feat();
-	shot(4.7, R, (_t, u) => fixed(mv(V(3.8, 2.6, 0.2), V(3.6, 2.5, 0.0), u), V(1.6, 1.0, -4.3), 40, 0.002));
-	feat();
-	shot(5.65, R, (_t, u) => fixed(mv(V(4.0, 2.2, -2.2), V(3.9, 2.15, -2.35), u), V(1.6, 0.9, -4.5), 48, 0.004));
-	feat();
-	// R001
-	shot(T_R1, R, fc(rex, 2.2, 0.15, 40, 0.08));
-	feat(rex);
-	shot(7.75, R, fc(cousin, 2.2, 0.1));
-	feat(cousin);
 	// N002
-	shot(8.85, R, fc(cousin, 2.2, -0.25, 38));
-	feat(cousin);
-	shot(10.0, R, fc(rex, 2.2, -0.2));
-	feat(rex);
-	shot(10.65, R, fc(cousin, 2.3, 0.3));
-	feat(cousin);
-	shot(11.75, R, (_t, u) => top(V(-1.6, 3.8, -0.8), V(-1.55, 3.7, -1.0), u));
-	feat(nenek);
-	shot(12.6, R, fc(cousin, 2.1, -0.1, 38));
-	feat(cousin);
-	// N003
-	shot(T_RUN, R, (_t, u) => fixed(mv(V(1.0, 3.0, 4.6), V(1.3, 3.0, 4.3), u), V(3.3, 1.3, -2.0), 46, 0.0015));
+	shot(T_WALL, VI, (_t, u) => fixed(mv(V(1.4, 1.8, WALL_Z - 4.2), V(1.6, 1.8, WALL_Z - 3.8), u), V(5.0, 1.7, WALL_Z), 40, 0.002));
 	feat();
-	shot(14.7, R, (_t, u) => insertAt(BUTTON.clone(), V(-0.6, 0.15, 1.4), u, 40));
+	shot(T_WALL + 0.95, VI, (_t, u) => fixed(mv(V(7.8, 1.6, WALL_Z + 2.6), V(7.5, 1.6, WALL_Z + 2.3), u), V(5.0, 1.7, WALL_Z - 0.5), 38, 0.002));
 	feat();
-	shot(15.5, R, (_t, u) => fixed(mv(V(1.0, 2.6, -0.2), V(0.9, 2.6, -0.4), u), V(3.6, 1.4, -3.3), 44, 0.002));
+	shot(T_PLANE, SK, (_t, u) => fixed(mv(V(-14, 37, 2), V(-12, 36.5, 1), u), vil.plane.position.clone(), 40, 0.002));
 	feat();
-	shot(16.45, R, (_t, u) => fixed(mv(V(1.6, 2.3, -3.6), V(1.7, 2.3, -3.5), u), headY(cousin), 56, 0.003));
-	feat(cousin);
-	shot(17.25, R, (_t, u) => fixed(mv(V(3.0, 2.5, 0.6), V(3.1, 2.5, 0.4), u), headY(rex), 44, 0.003));
-	feat(rex);
-	shot(18.05, R, (_t, u) => fixed(mv(V(4.6, 2.3, 0.4), V(4.5, 2.3, 0.2), u), headY(rex), 46, 0.003));
-	feat(rex);
-	// R002
-	shot(T_R2, R, fc(rex, 2.2, -0.1));
-	feat(rex);
-	shot(19.9, R, (_t, u) => fixed(mv(V(1.0, 3.0, 3.2), V(1.3, 3.0, 3.0), u), V(3.6, 1.3, -2.6), 46, 0.0015));
+	shot(T_PLANE + 0.75, SK, (_t, u) => fixed(mv(V(0, 50, 3), V(0, 49, 2.5), u), V(0, COVER_Y, -12), 46, 0.0015));
 	feat();
+	shot(T_FIELD + 0.05, SK, (_t, u) => fixed(mv(V(-1, 21, 0), V(-1.2, 20.5, -0.6), u), V(-4, COVER_Y + 0.8, -8), 36, 0.003));
+	feat();
+	shot(T_UNDER, SK, (_t, u) => fixed(mv(V(-2, 21.5, 5), V(-2, 14.2, 4.2), u), mv(V(-2, COVER_Y, -10), V(0, 2.5, -6), u), 46, 0.0015));
+	feat();
+	shot(T_CARR, VI, (_t, u) => fixed(mv(V(-6, 1.6, 12.5), V(-5.5, 1.6, 12.0), u), carr.g.position.clone().add(V(0, 1.4, 0)), 40, 0.002));
+	feat();
+	shot(T_HOSP - 0.05, VI, (_t, u) => fixed(mv(V(1.5, 1.4, 6.5), V(2.0, 1.6, 6.0), u), HOSP.clone().add(V(0, 3.0, 0)), 44, 0.0015));
+	feat();
+	shot(T_ICE - 0.3, VI, (_t, u) => fixed(mv(V(CART.x - 1.2, 1.8, CART.z + 4.6), V(CART.x - 0.9, 1.8, CART.z + 4.2), u), CART.clone().add(V(0.3, 1.3, 0.8)), 40, 0.002));
+	feat();
+	shot(T_ICE + 0.5, VI, fc(rex, 2.1, 0.0, 38, 0.06));
+	feat(rex);
+	// N003 grandpa's rule
+	shot(T_KAKEK, HA, (_t, u) => fixed(mv(V(5.5, 2.4, -1.0), V(5.0, 2.3, -1.4), u), V(-0.3, 1.8, -8.0), 42, 0.0015));
+	feat();
+	shot(T_KAKEK + 0.95, HA, fc(kakek, 2.4, -0.2, 38, 0.06));
+	feat(kakek);
+	shot(T_RULE - 0.1, HA, fc(kakek, 2.4, -0.3, 40, 0.06));
+	feat(kakek);
+	shot(T_RULE + 0.85, HA, fc(rex, 2.1, 0.8, 38, 0.06));
+	feat(rex);
+	shot(T_NOHELP - 0.1, HA, fc(kakek, 2.3, -0.35, 36, 0.08));
+	feat(kakek);
+	shot(T_NOHELP + 0.9, HA, fc(kakek, 2.2, -0.2, 34, 0.08));
+	feat(kakek);
+	shot(T_NOTELL - 0.05, HA, fc(kakek, 2.1, -0.3, 32, 0.08));
+	feat(kakek);
 	// N004
-	shot(21.15, R, (_t, u) => fixed(mv(V(1.6, 2.2, 0.2), V(1.9, 2.2, 0.0), u), V(6.0, 1.5, 2.0), 44, 0.002));
-	feat();
-	shot(22.4, R, (_t, u) => fixed(mv(V(1.0, 2.4, 0.4), V(1.2, 2.4, 0.3), u), headY(ibu), 46, 0.003));
-	feat(ibu);
-	shot(23.4, R, (_t, u) => fixed(mv(V(0.6, 2.4, 1.4), V(0.7, 2.4, 1.3), u), headY(ibu), 52, 0.003));
-	feat(ibu);
-	shot(24.3, R, (_t, u) => insertAt(MACHINE.clone().add(V(-0.12, 1.3, 0.23)), V(-0.35, 0.25, 1.4), u, 40));
-	feat();
-	shot(25.2, R, (_t, u) => fixed(mv(V(4.6, 2.8, -0.6), V(4.4, 2.8, -0.8), u), V(1.2, 1.2, -2.8), 46, 0.0015));
-	feat();
-	shot(26.3, R, fc(rex, 2.2, -0.55));
+	shot(T_RETIRE, HA, (_t, u) => drift(pairCam(kakek, rex, 6.5, 1, 0.4, 48), u, 0.04));
+	feat(kakek, rex);
+	shot(T_RETIRE + 1.0, HA, fc(kakek, 2.3, -0.5, 38, 0.06));
+	feat(kakek);
+	shot(T_NEWHEAD - 0.1, HA, fc(rex, 2.1, 0.5, 36, 0.08));
 	feat(rex);
-	shot(27.25, R, fc(rex, 2.0, -0.75, 36, 0.08));
+	shot(T_NEWHEAD + 0.85, HA, (_t, u) => fixed(mv(V(0.8, 2.0, -1.0), V(0.8, 2.0, -1.6), u), V(0.8, 2.2, -8.2), 44, 0.0015));
+	feat();
+	shot(T_NEWHEAD + 1.75, HA, fc(rex, 2.2, 0.5, 40, 0.06, 0.2));
 	feat(rex);
-	// N005
-	shot(T_POINT - 0.6, R, (_t, u) => fixed(mv(V(4.2, 2.4, -0.6), V(4.3, 2.4, -0.5), u), headY(cousin), 56, 0.003));
+	// N005 the kid through the wall
+	shot(T_KID, GA, (_t, u) => fixed(mv(V(0.6, 2.4, 1.2), V(0.8, 2.4, 1.6), u), V(2.4, 1.4, 14.5), 40, 0.002));
+	feat();
+	shot(T_KID + 1.0, GA, (_t, u) => fixed(mv(V(-1.4, 1.6, 10.6), V(-1.3, 1.6, 10.9), u), cousin.root.position.clone().add(V(0, 1.3, 0)), 38, 0.003));
+	feat();
+	shot(T_THROUGH + 0.1, GA, (_t, u) => fixed(mv(V(7.6, 1.6, 9.2), V(7.3, 1.6, 9.4), u), V(3.6, 1.3, 12.0), 40, 0.002));
+	feat();
+	shot(T_TORN - 0.1, GA, fc(cousin, 1.8, 0.6, 36, 0.06));
 	feat(cousin);
-	shot(29.45, R, (_t, u) => fixed(mv(V(4.5, 2.2, -0.4), V(4.4, 2.2, -0.45), u), headY(cousin), 58, 0.003));
-	feat(cousin);
-	shot(30.5, R, (_t, u) => fixed(mv(V(1.4, 2.5, -0.6), V(1.5, 2.5, -0.5), u), headY(ibu), 54, 0.003));
-	feat(ibu);
-	// I001
-	shot(T_I1, R, (_t, u) => fixed(mv(V(1.0, 2.3, -0.2), V(1.15, 2.3, -0.1), u), headY(ibu), 52, 0.003));
-	feat(ibu);
-	shot(32.45, R, (_t, u) => fixed(mv(V(1.4, 2.5, -0.6), V(1.55, 2.45, -0.5), u), headY(ibu), 48, 0.003));
-	feat(ibu);
-	// R003
-	shot(T_R3, R, fc(rex, 2.2, -0.6));
-	feat(rex);
-	shot(34.75, R, (_t, u) => fixed(mv(V(0.6, 2.6, 1.6), V(0.8, 2.6, 1.4), u), V(2.0, 1.4, -1.6), 46, 0.0015));
+	shot(T_SANDAL - 0.05, GA, (_t, u) => insertAt(cousin.arms[0].localToWorld(V(0, -0.8, 0.18)), V(-0.9, 0.3, -1.0), u, 36));
 	feat();
-	shot(35.6, R, fc(rex, 2.0, -0.75, 36, 0.08));
+	shot(T_SANDAL + 0.75, GA, fc(rex, 2.1, 0.6, 38, 0.06));
+	feat(rex);
+	shot(T_COUSIN - 0.1, GA, fc(cousin, 1.7, -0.6, 32, 0.08));
+	feat(cousin);
+	shot(T_COUSIN + 1.0, GA, fc(rex, 2.0, -0.6, 34, 0.1));
 	feat(rex);
 	// N006
-	shot(36.9, R, (_t, u) => top(V(-0.7, 3.8, -0.9), V(-0.75, 3.7, -1.1), u));
-	feat(nenek);
-	shot(37.75, R, (_t, u) => top(V(-0.8, 3.4, -1.4), V(-0.85, 3.35, -1.5), u, 50));
-	feat(nenek);
-	shot(38.6, R, (_t, u) => top(V(-1.5, 3.8, -0.9), V(-1.45, 3.7, -1.1), u));
-	feat(nenek);
-	shot(39.6, R, (_t, u) => fixed(mv(V(4.2, 2.4, -0.6), V(4.3, 2.4, -0.55), u), headY(cousin), 56, 0.003));
+	shot(T_STARE, GA, (_t, u) => fixed(mv(V(0.6, 2.4, 13.6), V(0.6, 2.4, 13.2), u), V(-0.5, 1.1, 3.8), 46, 0.0015));
+	feat();
+	shot(T_STARE + 1.0, GA, fc(cousin, 1.7, -0.75, 34, 0.06));
 	feat(cousin);
-	// E001
-	shot(T_SITUP, R, fc(nenek, 2.2, 0));
-	feat(nenek);
-	shot(41.5, R, fc(nenek, 2.0, -0.3, 38, 0.08));
-	feat(nenek);
-	shot(42.6, R, (_t, u) => fixed(mv(V(1.0, 2.3, -0.2), V(1.1, 2.3, -0.1), u), headY(ibu), 52, 0.003));
-	feat(ibu);
-	// E002
-	shot(43.4, R, fc(nenek, 2.2, 0.2));
-	feat(nenek);
-	shot(44.6, R, (_t, u) => fixed(mv(V(4.5, 2.2, -0.4), V(4.4, 2.2, -0.5), u), headY(cousin), 58, 0.003));
+	shot(T_SAYS - 0.1, GA, fc(cousin, 1.6, -0.75, 30, 0.08));
 	feat(cousin);
-	shot(45.75, R, fc(nenek, 2.0, -0.25, 38, 0.08));
-	feat(nenek);
-	shot(46.85, R, fc(rex, 2.2, 0.8));
+	shot(T_SAYS + 0.9, GA, (_t, u) => fixed(mv(V(3.4, 1.8, 10.6), V(3.5, 1.8, 10.9), u), V(-0.5, 1.3, 4.0), 40, 0.002));
+	feat();
+	shot(T_SAYS + 1.85, GA, fc(cousin, 1.5, -0.75, 32, 0.04));
+	feat(cousin);
+	shot(T_SAYS + 2.8, GA, fc(rex, 2.0, 0.6, 36, 0.06));
 	feat(rex);
-	shot(47.75, R, fc(nenek, 2.2, -0.4));
-	feat(nenek);
+	shot(T_BOW - 0.05, GA, (_t, u) => fixed(mv(V(-1.2, 3.0, 11.4), V(-1.2, 3.0, 11.0), u), V(-0.5, 1.0, 3.8), 44, 0.0015));
+	feat();
+	shot(T_BOW + 0.9, GA, fc(kakek, 2.2, 0.3, 36, 0.06, -0.3));
+	feat();
+	shot(T_RIGHT - 0.05, GA, fc(rex, 2.0, 0.6, 46, 0.03, -0.25));
+	feat(rex);
+	// R001
+	shot(T_R1, GA, fc(rex, 2.0, -0.6, 34, 0.1));
+	feat(rex);
+	shot(T_R1 + 1.0, GA, fc(rex, 2.2, -0.7, 38, 0.06));
+	feat(rex);
+	shot(T_OPEN - 0.15, GA, (_t, u) => fixed(mv(V(0.8, 2.0, 3.8), V(0.8, 2.1, 4.6), u), V(0, 1.8, WALL_Z), 40, 0.002));
+	feat();
 	// N007
-	shot(T_CRY, R, (_t, u) => fixed(mv(V(1.2, 2.4, 0.2), V(1.0, 2.4, 0.1), u), headY(cousin), 58, 0.003));
-	feat(cousin);
-	shot(50.0, R, fc(cousin, 2.2, 0.6));
-	feat(cousin);
-	shot(51.0, R, fc(cousin, 2.0, 0.85, 36, 0.08));
-	feat(cousin);
-	shot(52.0, R, fc(cousin, 2.2, 0.7, 38));
-	feat(cousin);
-	// E003
-	shot(T_WISE, R, fc(nenek, 2.2, 0.15));
-	feat(nenek);
-	shot(54.3, R, (_t, u) => fixed(mv(V(-0.6, 2.8, 1.8), V(-0.4, 2.8, 1.6), u), V(1.0, 1.5, -2.0), 46, 0.0015));
+	shot(T_OUT, OP, (_t, u) => fixed(mv(V(-1.0, 2.2, 16.5), V(-0.8, 2.2, 16.0), u), V(0, 1.4, 11.0), 42, 0.0015));
 	feat();
-	shot(55.25, R, fc(nenek, 2.0, -0.25, 38, 0.08));
-	feat(nenek);
-	shot(56.25, R, fc(cousin, 2.2, 0.75));
+	shot(T_OUT + 1.0, OP, (_t, u) => fixed(mv(V(5.5, 4.5, 30), V(5.0, 4.2, 29), u), carr.g.position.clone().add(V(0, 1.2, 0)), 40, 0.002));
+	feat();
+	shot(T_HOSP2 - 0.1, OP, (_t, u) => fixed(mv(V(1.0, 1.8, 7.0), V(1.4, 1.8, 6.6), u), HOSP.clone().add(V(-2.5, 1.6, 0.8)), 42, 0.0015));
+	feat();
+	shot(T_HOSP2 + 0.9, OP, (_t, u) => fixed(mv(V(2.5, 7.5, 7.5), V(2.7, 7.4, 7.2), u), HOSP.clone().add(V(-2.3, 2.6, 0.65)), 26, 0.0015));
+	feat();
+	shot(T_HOSP2 + 1.75, OP, fc(cousin, 1.8, 0.2, 36, 0.06));
 	feat(cousin);
-	shot(57.2, R, fc(nenek, 2.1, 0.3, 38));
-	feat(nenek);
-	// N008
-	shot(T_SORRY, R, (_t, u) => fixed(mv(V(4.2, 2.4, -3.6), V(4.1, 2.4, -3.5), u), V(2.2, 1.5, -1.8), 46, 0.002));
-	feat();
-	shot(59.5, R, fc(rex, 2.2, 0.8));
-	feat(rex);
-	shot(T_EVE, R, (_t, u) => fixed(mv(V(3.4, 2.8, 3.2), V(3.1, 2.8, 2.9), u), V(-0.4, 1.2, -1.2), 46, 0.0015));
-	feat();
-	shot(61.4, R, (_t, u) => fixed(mv(V(-1.0, 2.2, -1.2), V(-0.9, 2.2, -1.1), u), headY(rex), 54, 0.003));
-	feat(rex);
-	shot(62.2, R, (_t, u) => fixed(mv(V(0.2, 2.2, -1.3), V(0.1, 2.2, -1.2), u), headY(cousin), 54, 0.003));
+	shot(T_SHARE - 0.05, OP, (_t, u) => drift(pairCam(rex, cousin, 8.5, 1, 0.4, 46), u, 0.03));
+	feat(rex, cousin);
+	shot(T_SHARE + 0.95, OP, fc(cousin, 1.7, 0.45, 32, 0.06));
 	feat(cousin);
-	shot(T_HALLPH, R, (_t, u) => insertAt(hallPhone.position.clone(), V(-1.2, 0.4, 0.8), u, 40));
-	feat();
-	shot(64.35, R, (_t, u) => fixed(mv(V(0.2, 2.4, -1.0), V(0.1, 2.4, -1.05), u), headY(nenek), 50, 0.003));
-	feat(nenek);
-	// N009 final + panel: faces below y 800
-	shot(T_FIN, R, (_t, u) => fixed(mv(V(-1.0, 1.4, -1.6), V(-0.9, 1.4, -1.5), u), V(1.3, 3.4, -0.2), 50, 0.0015));
-	feat(rex);
-	shot(66.75, R, (_t, u) => fixed(mv(V(-2.6, 1.5, 0.2), V(-2.5, 1.5, 0.0), u), V(-1.1, 3.1, -2.8), 46, 0.0015));
-	feat(nenek);
+	// N008 + panel: faces below the panel
+	const finLook = V(CART.x + 0.85, 2.7, CART.z + 3.2);
+	shot(T_FIN, OP, (_t, u) => fixed(mv(V(CART.x + 0.85, 1.6, CART.z + 11.0), V(CART.x + 0.85, 1.6, CART.z + 10.6), u), finLook, 50, 0.0015));
+	feat(rex, cousin);
+	shot(T_FIN + 1.1, OP, (_t, u) => fixed(mv(V(CART.x + 2.4, 1.6, CART.z + 10.8), V(CART.x + 2.2, 1.6, CART.z + 10.5), u), finLook, 50, 0.0015));
+	feat(rex, cousin);
+	shot(T_FIN + 2.2, OP, (_t, u) => fixed(mv(V(CART.x - 0.6, 1.6, CART.z + 10.8), V(CART.x - 0.4, 1.6, CART.z + 10.5), u), finLook, 50, 0.0015));
+	feat(rex, cousin);
 
 	// ---------- per-frame apply ----------
 	const apply = (t: number): FrameInfo => {
 		const { id, sh, u } = K.shotAt(t, DURATION);
 		story.clear();
 		for (const a of featMap.get(id) ?? [rex]) story.add(a);
-		F = { cam: null as unknown as Cam, shot: id, set: sh.set, warm: 0, contacts: [[rex, cousin]], air: new Set(), held: new Set(), flash: 0 };
+		F = { cam: null as unknown as Cam, shot: id, set: sh.set, warm: 0, contacts: [], air: new Set(), held: new Set(), flash: 0 };
 		stageAll(t);
-		const ev = t >= T_EVE;
-		L.hemi.intensity = ev ? 0.9 : 1.2;
-		L.sun.intensity = ev ? 2.0 : 2.8;
-		L.sun.color.setHex(ev ? 0xffb070 : 0xfff0d6);
+		L.hemi.intensity = 1.2;
+		L.sun.intensity = 2.8;
 		scene.updateMatrixWorld(true);
 		F.cam = sh.cam(t, u);
 		return F;
 	};
-	void lerp;
-	return { apply, shots: K.shots, all, story, counters, scene, L, props, named: { rex, nenek, ibu, cousin, nurse } };
+	void insertAt;
+	return { apply, shots: K.shots, all, story, counters, scene, L, props, named: { rex, cousin, kakek } };
 }
 
 export function createWorld(canvas: HTMLCanvasElement, w: number, h: number) {

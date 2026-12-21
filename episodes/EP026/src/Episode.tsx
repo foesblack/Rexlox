@@ -13,10 +13,10 @@ import { FLASHES, PANEL_AT } from './episode/world';
  * Comment names and texts are our own (CommentsPanel rule).
  */
 const COMMENTS = [
-	{ user: 'cucuNenek_88', text: 'NENEK! Aku juga bakal nolong 🙏', likes: '9,2 rb', pinned: true, avatar: { head: '#F8D038', body: '#B48ACB' } },
-	{ user: 'susterBaik', text: 'Nenek ternyata lihat semua 😭', likes: '5,4 rb', avatar: { head: '#E0AC69', body: '#4AB8B0' } },
-	{ user: 'BlokBiru_07', text: 'Sepupunya untung minta maaf', likes: '3,1 rb', avatar: { head: '#F8D038', body: '#2865E8' } },
-	{ user: 'buburAyam', text: 'Bubur bertiga 🥣 lucu', likes: '1,9 rb', avatar: { head: '#FFDBAC', body: '#F0A020' } },
+	{ user: 'desaBerbagi', text: 'BUKA! Es krimnya dibagi dua 🍦', likes: '14,1 rb', pinned: true, avatar: { head: '#F8D038', body: '#F2C14E' } },
+	{ user: 'sepupuJauh', text: 'Kata-kata sepupunya nampar banget 😭', likes: '7,8 rb', avatar: { head: '#E0AC69', body: '#8A6A4A' } },
+	{ user: 'BlokBiru_07', text: 'Kepala desa baru paling keren', likes: '4,4 rb', avatar: { head: '#F8D038', body: '#2865E8' } },
+	{ user: 'kambingSawah', text: 'Aku kambing yang dari pesawat 🐐', likes: '2,9 rb', avatar: { head: '#FFDBAC', body: '#4FBF5A' } },
 ];
 
 const Flash = () => {
@@ -36,7 +36,7 @@ export const Episode = () => {
 			<Hud />
 			<Captions3D />
 			<Sequence from={Math.round(PANEL_AT * fps)}>
-				<CommentsPanel comments={COMMENTS} count="16,8 rb" />
+				<CommentsPanel comments={COMMENTS} count="17,3 rb" />
 			</Sequence>
 			<Audio src={staticFile('narasi.mp3')} />
 			<Audio src={staticFile('bed.wav')} volume={1} />

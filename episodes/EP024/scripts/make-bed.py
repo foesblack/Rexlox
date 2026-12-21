@@ -1,4 +1,4 @@
-"""EP022 ambience + SFX bed (music off by default), synthesised in code (no samples, no AI audio).
+"""EP023 ambience + SFX bed (music off by default), synthesised in code (no samples, no AI audio).
 
 Owner's rule: ElevenLabs only makes the narration; music and SFX are made here.
 Writes public/bed.wav (48 kHz stereo, same length as the narration).
@@ -472,46 +472,36 @@ def steps(t0, t1, every, gain):
         add(t, thud(), db(gain - rng.uniform(0, 3)))
         t += every
 
-# ---------------------------------------------------------------- EP022 events
-def beep(n):
-    x = tt(n)
-    return np.sin(2 * np.pi * 1180 * x) * np.exp(-x * 9)
-
+# ---------------------------------------------------------------- EP024 events
 region(0.0, END, air, -47, 0.3, 0.3)
-birds(0.2, 60.3, 0.25, -42)
-region(60.4, END, crickets, -48, 0.6, 0.4, -0.3)
-add(0.0, creak(0.5), db(-33), 0.4)                   # door
-steps(0.15, 1.6, 0.36, -37)
-add(2.35, thud(), db(-35), 0.4)                      # door shuts
-t = 0.3
-while t < 3.2:                                       # heart monitor
-    add(t, beep(int(0.25 * SR)), db(-37), -0.2)
-    t += 0.9
-add(3.25, whoosh(0.7, 900, 140), db(-30))            # machine powers down
-add(5.4, ding(1568, 0.22), db(-32))                  # phone charging
-add(6.75, whoosh(0.4, 500, 1600), db(-30))
-add(9.5, whoosh(0.35, 1200, 700), db(-34))           # eye roll
-steps(13.75, 15.6, 0.24, -34)                        # you run
-add(14.75, ding(988, 0.25), db(-32))                 # the button
-add(15.9, whoosh(0.4, 300, 900), db(-30))            # blocked
-add(17.32, boom(0.6), db(-30))                       # you yell
-add(21.25, creak(0.7), db(-29), 0.4)                 # door opens
-steps(22.3, 23.9, 0.34, -36)
-add(23.95, whoosh(0.4, 800, 300), db(-33))           # cable
-add(27.29, boom(0.8), db(-28))                       # KAMU
-add(28.3, whoosh(0.35, 400, 1500), db(-31))          # pointing
-add(31.52, thud(), db(-31))                          # Ibu
-add(37.82, shimmer(0.9, 500, 1300), db(-31))         # Nenek opens her eyes
-add(38.85, whoosh(0.5, 300, 1000), db(-32))          # mask off
-add(40.35, creak(0.5), db(-33))                      # bed creaks, she sits up
-add(45.85, ding(784, 0.3), db(-31))
-add(47.15, ding(1046.5, 0.4), db(-29))
-add(59.2, whoosh(0.5, 900, 300), db(-34))            # bow
-add(60.45, shimmer(0.8, 400, 900), db(-33))          # evening
-for i in range(9):
-    add(61.3 + i * 0.33 + rng.uniform(0, 0.1), ding(2600 + rng.uniform(-200, 200), 0.08), db(-40))   # spoons
-add(63.7, ding(1568, 0.25), db(-31))                 # phone in the hallway
-add(65.2, ding(2093, 0.3), db(-28), 0.3)             # comments panel
+birds(0.2, 12.2, 0.3, -43)
+add(4.5, shimmer(1.2, 600, 1400), db(-32))           # ADIKMU
+steps(5.5, 6.9, 0.45, -40)
+add(6.95, creak(0.6), db(-34))                       # gate left open
+add(7.75, chirp(), db(-35))                          # Oren
+add(9.6, whoosh(0.5, 900, 300), db(-34))             # runs off
+add(11.35, shimmer(1.0, 900, 400), db(-35))          # never came home
+add(13.85, ding(1568, 0.3), db(-32))                 # born
+add(15.0, ding(1318, 0.25), db(-34))                 # salted fish
+add(16.4, whoosh(0.4, 500, 1200), db(-36))           # fridge top
+steps(17.5, 18.5, 0.4, -40)
+add(18.7, boom(0.6), db(-32))                        # STARE
+add(21.3, shimmer(0.8, 700, 350), db(-36))           # still angry?
+birds(22.1, 28.0, 0.3, -43)
+steps(23.5, 25.2, 0.35, -39)
+add(25.2, shimmer(0.9, 400, 900), db(-36))           # the pond
+add(27.75, whoosh(0.3, 1200, 500), db(-33))          # flash
+add(28.1, scrape(int(0.3 * SR)), db(-36))            # slip
+add(29.05, splash(), db(-29))
+add(29.3, splash(), db(-35))
+add(32.2, whoosh(0.35, 500, 1500), db(-33))          # she screams
+add(33.5, scrape(int(0.5 * SR)), db(-38))            # pulls the hoodie
+add(35.6, splash(), db(-33))                         # out of the water
+add(36.45, shimmer(1.2, 500, 1100), db(-34))         # hug
+add(37.95, chirp(), db(-32))                         # Meong
+add(39.8, shimmer(1.4, 1300, 2200), db(-34))         # forgiven
+birds(40.5, END, 0.3, -44)
+add(42.75, ding(2093, 0.3), db(-28), 0.3)            # comments panel
 
 # ---------------------------------------------------------------- duck + mix
 env = np.abs(nar)

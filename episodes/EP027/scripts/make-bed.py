@@ -1,4 +1,4 @@
-"""EP022 ambience + SFX bed (music off by default), synthesised in code (no samples, no AI audio).
+"""EP023 ambience + SFX bed (music off by default), synthesised in code (no samples, no AI audio).
 
 Owner's rule: ElevenLabs only makes the narration; music and SFX are made here.
 Writes public/bed.wav (48 kHz stereo, same length as the narration).
@@ -472,47 +472,44 @@ def steps(t0, t1, every, gain):
         add(t, thud(), db(gain - rng.uniform(0, 3)))
         t += every
 
-# ---------------------------------------------------------------- EP022 events
-def beep(n):
-    x = tt(n)
-    return np.sin(2 * np.pi * 1180 * x) * np.exp(-x * 9)
-
-region(0.0, END, air, -47, 0.3, 0.3)
-birds(0.2, 60.3, 0.25, -42)
-region(60.4, END, crickets, -48, 0.6, 0.4, -0.3)
-add(0.0, creak(0.5), db(-33), 0.4)                   # door
-steps(0.15, 1.6, 0.36, -37)
-add(2.35, thud(), db(-35), 0.4)                      # door shuts
-t = 0.3
-while t < 3.2:                                       # heart monitor
-    add(t, beep(int(0.25 * SR)), db(-37), -0.2)
-    t += 0.9
-add(3.25, whoosh(0.7, 900, 140), db(-30))            # machine powers down
-add(5.4, ding(1568, 0.22), db(-32))                  # phone charging
-add(6.75, whoosh(0.4, 500, 1600), db(-30))
-add(9.5, whoosh(0.35, 1200, 700), db(-34))           # eye roll
-steps(13.75, 15.6, 0.24, -34)                        # you run
-add(14.75, ding(988, 0.25), db(-32))                 # the button
-add(15.9, whoosh(0.4, 300, 900), db(-30))            # blocked
-add(17.32, boom(0.6), db(-30))                       # you yell
-add(21.25, creak(0.7), db(-29), 0.4)                 # door opens
-steps(22.3, 23.9, 0.34, -36)
-add(23.95, whoosh(0.4, 800, 300), db(-33))           # cable
-add(27.29, boom(0.8), db(-28))                       # KAMU
-add(28.3, whoosh(0.35, 400, 1500), db(-31))          # pointing
-add(31.52, thud(), db(-31))                          # Ibu
-add(37.82, shimmer(0.9, 500, 1300), db(-31))         # Nenek opens her eyes
-add(38.85, whoosh(0.5, 300, 1000), db(-32))          # mask off
-add(40.35, creak(0.5), db(-33))                      # bed creaks, she sits up
-add(45.85, ding(784, 0.3), db(-31))
-add(47.15, ding(1046.5, 0.4), db(-29))
-add(59.2, whoosh(0.5, 900, 300), db(-34))            # bow
-add(60.45, shimmer(0.8, 400, 900), db(-33))          # evening
-for i in range(9):
-    add(61.3 + i * 0.33 + rng.uniform(0, 0.1), ding(2600 + rng.uniform(-200, 200), 0.08), db(-40))   # spoons
-add(63.7, ding(1568, 0.25), db(-31))                 # phone in the hallway
-add(65.2, ding(2093, 0.3), db(-28), 0.3)             # comments panel
-
+# ---------------------------------------------------------------- EP027 events
+def rain(n):
+    rng = np.random.default_rng(27)
+    return bp_fast(rng.standard_normal(n), 900, 7000) * 0.6
+def water(n):
+    rng = np.random.default_rng(72)
+    return lp_fast(rng.standard_normal(n), 420) * 1.4
+region(0.0, END, rain, -41, 0.3, 0.4)
+region(0.0, 2.2, air, -44, 0.2, 0.4)
+add(0.4, boom(1.4), db(-34))                         # thunder
+add(1.7, creak(0.5), db(-36))                        # climbs the stairs
+add(2.35, thud(), db(-36))
+add(4.9, shimmer(1.0, 500, 1000), db(-37))           # safe
+add(6.7, whoosh(0.5, 300, 900), db(-34))             # but NO
+region(7.2, 31.5, water, -40, 1.5, 0.8)              # water rising
+add(9.3, splash(), db(-36))                          # the stairs
+add(10.3, creak(0.6), db(-36))                       # the hatch
+add(11.4, splash(), db(-34))                         # knees
+add(12.2, boom(1.2), db(-35))                        # nowhere
+add(15.3, shimmer(0.8, 900, 1500), db(-36))          # you see
+add(16.85, scrape(int(0.25 * SR)), db(-37))          # grabs the hammer
+for t in (17.63, 18.56, 19.36):
+    add(t, thud(), db(-30))                          # hammer on the roof
+    add(t, tick(), db(-34))
+add(20.9, splash(), db(-37))                         # chest
+add(21.95, crunch(int(0.35 * SR)), db(-29))          # KRAK
+add(21.95, boom(0.9), db(-31))
+add(22.9, whoosh(0.4, 600, 1600), db(-35))           # a hole
+add(24.0, scrape(int(0.6 * SR)), db(-38))            # crawls out
+add(26.3, boom(1.4), db(-35))                        # thunder
+add(27.3, whoosh(0.6, 300, 700), db(-36))            # the boat
+add(28.45, whoosh(0.4, 500, 1400), db(-33))          # jump
+add(29.0, splash(), db(-31))                         # lands in the boat
+add(29.15, shimmer(1.4, 500, 1100), db(-34))         # hug
+add(30.6, splash(), db(-33))                         # attic fills
+add(31.0, water(int(0.8 * SR)), db(-36))
+add(32.6, shimmer(1.4, 1300, 2200), db(-35))         # safe
+add(32.62, ding(2093, 0.3), db(-28), 0.3)            # comments panel
 # ---------------------------------------------------------------- duck + mix
 env = np.abs(nar)
 k = sec(0.08)
