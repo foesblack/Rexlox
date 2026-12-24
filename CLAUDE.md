@@ -10,6 +10,7 @@ Proyek animasi pendek bertema **Roblox What-If**.
 
 ## Format Video
 - Resolusi **1080x1920** (vertikal 9:16).
+- **Pengecualian: long form** (keputusan pemilik, 24 Desember 2026): video panjang memakai **1920x1080** (horizontal 16:9). Shorts tetap 1080x1920.
 - **30 fps**.
 - **Tanpa end screen**: video selesai begitu konten selesai.
 
