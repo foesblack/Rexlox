@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peta tim agent REXLOX</title>
+<meta name="claude:search" content="Peta isometrik pixel art berisi tujuh ruangan tim agent produksi video REXLOX (riset, naskah, audio, produksi, QC, upload, analitik) yang melayang di luar angkasa di sekitar markas pusat bercahaya cyan, dihubungkan jembatan konveyor dengan jalur umpan balik. Klik ruangan untuk melihat tugas, alat, dan syarat lolosnya, lalu pilih episode untuk melihat posisinya di pipeline.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Fredoka:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0d0b1c;--bg2:#15122a;--card:#1c1836;--ink:#f4f2ff;--soft:#a9a3cf;--cy:#3ee6ff;--yel:#ffd23f;--cor:#ff6b5a;--line:#2c2750}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Fredoka,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(22px,3.5vw,44px);padding-left:max(3vw,16px);padding-right:max(3vw,16px)}
+.wrap{max-width:1280px;margin:0 auto}
+.hero{background:#120f26}
+.frame{position:relative;border-radius:16px;overflow:hidden;background:#141128}
+.head{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:clamp(14px,2.6vw,34px);pointer-events:none;z-index:2}
+h1{font:700 clamp(26px,4.6vw,60px)/1.02 'Pixelify Sans',monospace;margin:0;text-shadow:0 3px 0 #000}
+h1 small{display:block;font:500 clamp(15px,2.2vw,28px)/1.2 'Pixelify Sans',monospace;color:#d8d4f5;margin-top:8px}
+.tag{font:500 clamp(13px,1.4vw,17px) 'Pixelify Sans',monospace;border:2px solid #6b66a0;background:#1c1836;color:#d8d4f5;border-radius:8px;padding:4px 12px;white-space:nowrap}
+#cv{display:block;width:100%;height:auto;image-rendering:pixelated;image-rendering:crisp-edges}
+#ov{position:absolute;inset:0;width:100%;height:100%}
+.hit{fill:transparent;cursor:pointer}
+.hit:focus{outline:none}
+.hit:focus-visible{stroke:var(--cy);stroke-width:4}
+.sel{fill:none;stroke:#fff;stroke-width:4;stroke-dasharray:10 6;pointer-events:none}
+.ring{fill:none;stroke:transparent;pointer-events:none}
+.floor{font-weight:700;font-family:'Pixelify Sans',monospace;fill:#e4e0ff;opacity:.9;pointer-events:none}
+.hubt{font-weight:700;font-family:'Pixelify Sans',monospace;fill:#3ee6ff;pointer-events:none}
+.redt{font-weight:700;font-family:'Pixelify Sans',monospace;fill:#ff8a7a;pointer-events:none}
+.flow{fill:none;stroke:var(--yel);stroke-width:4;stroke-dasharray:4 14;stroke-linecap:round;animation:mv 1.2s linear infinite;pointer-events:none}
+.back{fill:none;stroke:var(--cor);stroke-width:4;stroke-dasharray:4 14;stroke-linecap:round;animation:mv 1.2s linear infinite reverse;pointer-events:none}
+@keyframes mv{to{stroke-dashoffset:-36}}
+@media(prefers-reduced-motion:reduce){.flow,.back{animation:none}}
+.legend{display:flex;flex-wrap:wrap;gap:8px 20px;color:var(--soft);font-size:15px;margin-top:12px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px}
+h2{font:700 26px/1.1 'Pixelify Sans',monospace;margin:0 0 14px}
+p{margin:0 0 10px;max-width:68ch}
+.sub{color:var(--soft)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:24px;align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:22px}
+.panel h3{font:700 30px/1.1 'Pixelify Sans',monospace;margin:0 0 4px}
+.panel .who{color:var(--yel);margin:0 0 12px}
+.panel h4{font-size:15px;color:var(--soft);font-weight:500;margin:14px 0 4px}
+.panel ul{margin:0;padding-left:20px}
+.panel li{margin:3px 0}
+.lock{display:inline-block;background:var(--cor);color:#fff;border-radius:999px;padding:2px 12px;font-size:14px;margin-top:12px}
+.eps{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.eps button{font:500 16px Fredoka,sans-serif;min-height:44px;padding:0 14px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:#fff;cursor:pointer}
+.eps button[aria-pressed=true]{background:var(--yel);border-color:var(--yel);color:#15122a}
+.eps button:focus-visible{outline:3px solid var(--cy);outline-offset:2px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px}
+.stp{border-radius:10px;padding:10px 12px;background:var(--card);border-top:6px solid var(--line)}
+.stp b{display:block;font:700 18px 'Pixelify Sans',monospace}
+.stp span{color:var(--soft);font-size:14px}
+.stp.done{border-top-color:var(--yel)}
+.stp.wait{border-top-color:var(--cor)}
+.stp.now{border-top-color:var(--cy)}
+.lower{background:var(--bg2)}
+.cmd{margin-top:16px}
+.cmd h3{font:700 24px/1.1 'Pixelify Sans',monospace;margin:0 0 6px}
+.qb{display:flex;flex-direction:column;gap:8px;margin:12px 0 14px}
+.qb button,.go{font:500 16px Fredoka,sans-serif;min-height:44px;padding:8px 14px;border-radius:10px;cursor:pointer;text-align:left}
+.qb button{background:#26214a;border:2px solid #3a3470;color:#fff}
+.qb button:hover{border-color:var(--cy)}
+.qb button[aria-pressed=true]{border-color:var(--cy);background:#1d3550}
+.go{background:var(--cy);border:0;color:#0d0b1c;font-weight:600;text-align:center}
+.go:disabled{opacity:.5;cursor:default}
+.qb button:focus-visible,.go:focus-visible,textarea:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+textarea{width:100%;margin-top:6px;font:16px Fredoka,sans-serif;background:#120f26;color:#fff;border:2px solid #3a3470;border-radius:10px;padding:10px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:10px}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+@media(max-width:700px){.cols{grid-template-columns:minmax(0,1fr)}}
+.box{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:20px}
+.box h3{margin:0 0 6px;font:700 24px 'Pixelify Sans',monospace}
+.box.win h3{color:var(--yel)}
+.box.lose h3{color:var(--cor)}
+.rule{display:flex;gap:10px;align-items:baseline;margin:6px 0}
+.rule strong{font:700 26px 'Pixelify Sans',monospace;white-space:nowrap}
+.note{color:var(--soft);font-size:14px;margin-top:14px}
+</style>
+</head>
+<body>
+<section class="band hero" style="padding:0">
+ <div class="wrap">
+  <div class="frame">
+   <div class="head"><h1>Markas Tim Agent REXLOX<small>dari ide sampai data</small></h1><span class="tag">Pipeline produksi</span></div>
+   <canvas id="cv" width="560" height="424" aria-hidden="true"></canvas>
+   <svg id="ov" viewBox="-700 -540 1400 1060" role="group" aria-label="Peta tujuh ruangan tim agent. Pilih ruangan untuk melihat tugasnya."></svg>
+  </div>
+  <div class="legend" style="display:none"><span><i style="background:#ffd23f"></i>Lampu kuning: selesai</span><span><i style="background:#ff6b5a"></i>Lampu merah: menunggu pemilik</span><span><i style="background:#4a63a8"></i>Lampu biru: belum</span><span>Titik kuning: alur produksi · merah: umpan balik</span><span style="color:#3ee6ff">Klik ruangan, lalu beri perintah di panel bawah</span></div>
+ </div>
+</section>
+
+<section class="band" style="display:none">
+ <div class="wrap grid">
+  <div>
+  <aside class="panel" id="info" aria-live="polite"></aside>
+  <div class="panel cmd" id="cmd">
+   <h3>Perintah untuk <span id="cmdTo">Riset</span></h3>
+   <p class="sub">Tombol ini mengirim perintah ke Claude di chat ini. Claude mengerjakannya dan membalas di komentar.</p>
+   <div class="qb" id="qb"></div>
+   <label for="cmdTxt" class="sub">Atau tulis perintah sendiri</label>
+   <textarea id="cmdTxt" rows="3" placeholder="Contoh: cari 3 ide dari kompetitor luar negeri minggu ini"></textarea>
+   <div class="row"><button type="button" class="go" id="cmdGo">Kirim ke agent</button><span id="cmdSt" class="sub" aria-live="polite"></span></div>
+  </div>
+ </div>
+  <div>
+   <h2>Posisi episode di pipeline</h2>
+   <div class="eps" id="eps" role="group" aria-label="Pilih episode"></div>
+   <div class="steps" id="steps"></div>
+   <p class="note">Status per 24 Desember 2026: lima episode sudah lolos QC teknis dan menunggu persetujuan upload. Analitik belum punya data.</p>
+  </div>
+ </div>
+</section>
+
+<section class="band lower" style="display:none">
+ <div class="wrap">
+  <h2>Aturan Analitik untuk Riset</h2>
+  <div class="cols">
+   <div class="box win">
+    <h3>Hook menang</h3>
+    <div class="rule"><strong>≥ 1,5×</strong><span>views rata-rata channel di umur yang sama, atau retensi hook ≥ 70%</span></div>
+    <p>Pola masuk daftar menang. Riset boleh memakainya lagi atau membuatnya lebih kuat.</p>
+    <p class="sub">Daftar: belum ada data.</p>
+   </div>
+   <div class="box lose">
+    <h3>Pola dibuang</h3>
+    <div class="rule"><strong>≤ 0,5×</strong><span>views rata-rata, atau tidak bergerak dalam 48 jam</span></div>
+    <p>Pola masuk daftar dibuang. Riset wajib mencari ide dengan pola lain.</p>
+    <p class="sub">Daftar: belum ada data.</p>
+   </div>
+  </div>
+  <p class="note">Pengecekan dilakukan pada jam ke-24, ke-48, dan hari ke-7. Semua keputusan dicatat di ANALITIK_LOG.md.</p>
+ </div>
+</section>
+
+<script>
+{
+const S=[
+ {n:'Riset',g:[-1,-1],who:'Tim riset',f:'riset',
+  job:['Cari video kompetitor luar negeri yang viral (≥ 1 juta views atau breakout tinggi)','Ambil transkrip, hook, urutan beat, durasi, jumlah part','Baca daftar menang dan dibuang dari Analitik dulu'],
+  tool:['vidIQ: outliers, trending, channel videos, transcript'],pass:['3–5 ide dengan link sumber dan angka views','Tidak memakai pola dari daftar dibuang']},
+ {n:'Naskah',g:[0,-1],who:'Claude',f:'naskah',lock:'Menunggu "kunci" dari pemilik',
+  job:['Tulis naskah sesuai NASKAH_RULES.md','Tiru cara-nya: format, hook, beat, tempo, twist, penutup','Tokoh REXLOX, sudut pandang "kamu"'],
+  tool:['Claude'],pass:['Struktur ≥ 90% mirip sumber','Teks dan gambar < 30% sama dengan sumber']},
+ {n:'Audio',g:[1,-1],who:'Tim audio',f:'audio',lock:'Perkiraan kredit disetujui pemilik',
+  job:['Narasi dari naskah yang sudah dikunci','Cek sisa kredit sebelum mulai, berhenti kalau habis'],
+  tool:['ElevenLabs v4'],pass:['narasi.mp3, narasi.srt, dan kunci SHA','narasi.mp3 tidak diubah setelah dikunci']},
+ {n:'Produksi',g:[1,0],who:'Tim produksi',f:'prod',
+  job:['Scene 3D dari kode, SFX sintetis, panel komentar','Render MP4 1080×1920, 30 fps'],
+  tool:['Remotion, three.js, make-bed.py'],pass:['Ikut STYLE_3D.md, bible §9, SCENE_STYLE.md','Tanpa gambar AI, SFX lebih pelan dari narasi']},
+ {n:'QC',g:[1,1],who:'Tim QC',f:'qc',
+  job:['Cek teknis di setiap frame','Bandingkan dengan video sumber: durasi, part, hook, tempo, logika, realisme','Gagal: kembali ke Produksi atau Naskah'],
+  tool:['visual-check, cut-check, validate, stills'],pass:['0 pelanggaran visual, Tempo OK','Durasi ±15%, part ±1, hook dalam 3 detik']},
+ {n:'Upload',g:[0,1],who:'Tim upload',f:'up',lock:'Draft disetujui pemilik',
+  job:['Judul, deskripsi, tag, dan thumbnail','Upload atau jadwalkan ke YouTube dan Facebook Page'],
+  tool:['vidIQ publishing'],pass:['Draft dibuat dulu, upload setelah disetujui']},
+ {n:'Analitik',g:[-1,1],who:'Tim analitik',f:'ana',
+  job:['Baca views, retensi detik ke-3, rata-rata ditonton, swipe away, komentar','Cek di jam ke-24, ke-48, dan hari ke-7','Kirim keputusan menang atau dibuang ke Riset'],
+  tool:['vidIQ analytics, ANALITIK_LOG.md'],pass:['Setiap video punya keputusan dan alasannya']}
+];
+const EP=[['EP023','Begadang bikin tua'],['EP024','Kucing jadi adik'],['EP025','Sahabat jadi es'],['EP026','Desa pura-pura miskin'],['EP027','Banjir sampai loteng']]
+ .map(([k,t])=>({k,t,s:['done','done','done','done','done','wait','todo']}));
+const CMD={
+ Riset:['Cari 3 ide baru dari kompetitor luar negeri yang viral','Ambil transkrip video sumber terpilih','Cek daftar menang dan dibuang dari Analitik'],
+ Naskah:['Tulis naskah dari ide terpilih','Bandingkan struktur naskah dengan video sumber','Revisi naskah sesuai catatan saya'],
+ Audio:['Cek sisa kredit ElevenLabs dan perkiraan biaya','Buat narasi dari naskah yang sudah dikunci'],
+ Produksi:['Bangun scene dan render MP4 episode ini','Tunjukkan stills untuk saya cek'],
+ QC:['Jalankan QC teknis episode ini','Bandingkan hasil dengan video sumber'],
+ Upload:['Buat draft judul, deskripsi, dan tag','Buat brief thumbnail','Siapkan jadwal upload YouTube dan Facebook'],
+ Analitik:['Cek performa video yang sudah diunggah','Tulis keputusan menang atau dibuang ke ANALITIK_LOG.md']
+};
+const LBL={done:'Selesai',wait:'Menunggu pemilik',now:'Sedang dikerjakan',todo:'Belum'};
+const LAMP={done:'#ffd23f',wait:'#ff6b5a',now:'#3ee6ff',todo:'#4a63a8'};
+
+const cv=document.getElementById('cv'),c2=cv.getContext('2d'),ov=document.getElementById('ov');
+let cur=0,ep=0,tok=0;
+
+const sh=(hex,k)=>{const n=parseInt(hex.slice(1),16);return '#'+[n>>16,(n>>8)&255,n&255].map(v=>Math.max(0,Math.min(255,Math.round(v*k))).toString(16).padStart(2,'0')).join('')};
+const KX=0.86,KY=0.5,D=300,L=100,H=118,OY=40;
+const P=(u,v,z)=>[(u-v)*KX,(u+v)*KY-z+OY];
+const pts=a=>a.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');
+const box=(u,v,w,d,h,c,z=0)=>{
+ const t=[P(u,v,z+h),P(u+w,v,z+h),P(u+w,v+d,z+h),P(u,v+d,z+h)];
+ const lf=[P(u,v+d,z+h),P(u+w,v+d,z+h),P(u+w,v+d,z),P(u,v+d,z)];
+ const rt=[P(u+w,v,z+h),P(u+w,v+d,z+h),P(u+w,v+d,z),P(u+w,v,z)];
+ return `<polygon points="${pts(lf)}" fill="${sh(c,.7)}"/><polygon points="${pts(rt)}" fill="${sh(c,.52)}"/><polygon points="${pts(t)}" fill="${c}"/>`;
+};
+const BK=['#e05a5a','#5ec8ff','#ffd23f','#59c27a','#b07ae0','#f08a3a'];
+const books=(u,v,n,z,axis)=>Array.from({length:n},(_,i)=>axis?[u,v+i*9,8,7,14+(i%3)*3,BK[i%6],z]:[u+i*9,v,7,8,14+(i%3)*3,BK[i%6],z]);
+const shelf=(u,v,len,axis)=>[[u,v,axis?16:len,axis?len:16,78,'#4a3a5c'],...books(u+(axis?4:3),v+(axis?3:4),Math.floor(len/9)-1,24,axis),...books(u+(axis?4:3),v+(axis?3:4),Math.floor(len/9)-1,52,axis)];
+const desk=(u,v,w,d)=>[[u,v,w,d,22,'#7a5a42'],[u+w/2-4,v+4,8,d-12,26,'#1c1f3a',22],[u+w/2-6,v+6,4,d-16,20,'#57c6ff',26]];
+const crate=(u,v,s,z=0)=>[[u,v,s,s,s,'#b08050',z]];
+const F={
+ riset:[...shelf(-96,-96,90,0),...shelf(-96,-80,80,1),...desk(-10,-30,60,40),[-14,40,16,16,16,'#5a3a7a'],...crate(50,40,26),...crate(54,44,18,26),[30,-80,30,10,40,'#2a2648'],[32,-78,26,6,30,'#57c6ff',6]],
+ naskah:[[-96,-96,10,150,70,'#e6e9fb'],[-94,-80,4,40,24,'#7b8fc4',30],[-94,-30,4,50,30,'#ffd23f',24],...desk(-20,-50,80,44),[0,-40,22,26,8,'#ffffff',22],[26,-44,18,22,14,'#ffffff',22],...shelf(-80,-96,70,0),...crate(50,50,24),[-50,40,30,22,30,'#5d4ab0']],
+ audio:[[-96,-96,170,12,80,'#5b4aa8'],[-96,-96,12,170,80,'#4a3c90'],...Array.from({length:5},(_,i)=>[-84+i*32,-84,22,4,60,'#3a2f74',10]),[-10,-10,6,6,62,'#1c1f3a'],[-16,-16,18,18,14,'#2f3570',62],[44,-60,24,24,56,'#1c1f3a'],[44,30,24,24,56,'#1c1f3a'],[46,-58,20,20,4,'#3ee6ff',56],...desk(-70,30,60,40)],
+ prod:[[-96,-96,24,50,96,'#1c1f3a'],[-96,-40,24,50,96,'#1c1f3a'],[-96,16,24,50,96,'#1c1f3a'],...Array.from({length:6},(_,i)=>[-74,-90+i*28,2,12,4,i%2?'#59ff9c':'#3ee6ff',30+(i%3)*20]),...desk(-20,-60,80,44),...desk(-20,10,80,44),...crate(60,60,24),[40,-96,50,10,60,'#2a2648'],[42,-94,46,6,50,'#57c6ff',5]],
+ qc:[[-60,-24,12,12,86,'#ffd23f'],[40,-24,12,12,86,'#ffd23f'],[-60,-24,112,12,12,'#1c1f3a',86],[-56,-20,104,4,6,'#ff6b5a',90],[-50,-14,90,40,4,'#2a2a2a'],...crate(-30,40,30),...crate(10,44,24),[50,40,30,30,40,'#3f8f5a'],...shelf(-96,-96,70,0)],
+ up:[[-70,-96,12,130,86,'#1c1f3a'],[-66,-92,4,122,74,'#ff4b4b',6],[-66,-52,4,40,30,'#ffffff',28],...crate(20,0,32),...crate(26,6,22,32),...crate(54,50,26),[-30,40,60,14,10,'#2a2a2a'],...crate(-24,42,16,10)],
+ ana:[[-96,-96,10,150,96,'#1c1f3a'],[-92,-80,4,18,24,'#ff6b5a',24],[-92,-56,4,18,40,'#57c6ff',24],[-92,-32,4,18,56,'#ffd23f',24],[-92,-8,4,18,34,'#59c27a',24],[-80,-96,140,10,70,'#2a2648'],[-70,-94,40,6,40,'#57c6ff',14],[-20,-94,50,6,40,'#57c6ff',14],...desk(-10,-20,70,40),...crate(50,50,24),[-60,40,22,22,40,'#3f8f5a']]
+};
+const floorTiles=(u0,v0,R,step,col)=>{let g='';for(let t=-R+step;t<R;t+=step)g+=`<polyline points="${pts([P(u0+t,v0-R,0),P(u0+t,v0+R,0)])}" stroke="${col}" stroke-width="2"/><polyline points="${pts([P(u0-R,v0+t,0),P(u0+R,v0+t,0)])}" stroke="${col}" stroke-width="2"/>`;return g};
+const room=(s,k)=>{
+ const u0=s.g[0]*D,v0=s.g[1]*D;
+ let g=box(u0-L,v0-L,2*L,2*L,30,'#2b2740',-30);
+ g+=`<polygon points="${pts([P(u0-L,v0-L,0),P(u0+L,v0-L,0),P(u0+L,v0+L,0),P(u0-L,v0+L,0)])}" fill="#3c3656"/>`+floorTiles(u0,v0,L,25,'#332e4b');
+ g+=box(u0-L,v0-L,2*L,6,28,'#4a4468')+box(u0-L,v0-L,6,2*L,28,'#433d60');
+ const items=F[s.f].map(a=>[u0+a[0],v0+a[1],a[2],a[3],a[4],a[5],a[6]||0]).sort((a,b)=>(a[0]+a[1]+a[6]*.01)-(b[0]+b[1]+b[6]*.01));
+ g+=items.map(a=>box(...a)).join('');
+ g+=box(u0+L-22,v0+L-22,14,14,10,'#1c1f3a')+box(u0+L-20,v0+L-20,10,10,10,LAMP[k],10);
+ if(s.lock)g+=box(u0-L+8,v0+L-22,14,10,12,'#ff6b5a')+box(u0-L+11,v0+L-20,8,6,6,'#7a2a24',12);
+ return g;
+};
+const hub=()=>{
+ let g=box(-H,-H,2*H,2*H,44,'#2b2740',-44)+`<polygon points="${pts([P(-H,-H,0),P(H,-H,0),P(H,H,0),P(-H,H,0)])}" fill="#3e3860"/>`+floorTiles(0,0,H,24,'#343050');
+ g+=`<polygon points="${pts([P(-H,-H,0),P(H,-H,0),P(H,H,0),P(-H,H,0)])}" fill="none" stroke="#3ee6ff" stroke-width="5" filter="url(#gl)"/>`;
+ const TU=-H+4,TV=H-52;for(const [a,b] of [[0,0],[40,0],[0,40],[40,40]])g+=box(TU+a,TV+b,5,5,150,'#7a7a8a');
+ for(const z of [50,100,146])g+=box(TU,TV,45,5,4,'#8a8a9a',z)+box(TU,TV,5,45,4,'#8a8a9a',z)+box(TU,TV+40,45,5,4,'#8a8a9a',z)+box(TU+40,TV,5,45,4,'#8a8a9a',z);
+ g+=box(TU+4,TV+4,36,36,4,'#9a7a50',100)+box(TU+10,TV+10,18,18,18,'#b08050',104);
+ g+=box(-60,-60,120,120,16,'#4a4478')+box(-40,-40,80,80,16,'#55509a',16);
+ for(let i=0;i<4;i++)g+=box(-20,40+i*10,40,10,24-i*6,'#5e58a8',0);
+ g+=box(-12,-12,24,24,70,'#3ee6ff',32);
+ g+=`<polygon points="${pts([P(-12,-12,102),P(12,-12,102),P(12,12,102),P(-12,12,102)])}" fill="#d6fbff"/>`;
+ g+=box(-H+10,-H+6,30,8,46,'#1c1f3a')+box(-H+12,-H+8,26,4,36,'#57c6ff',6)+box(-H+50,-H+6,30,8,46,'#1c1f3a')+box(-H+52,-H+8,26,4,36,'#57c6ff',6);
+ g+=box(-H+6,H-50,8,34,46,'#1c1f3a')+box(-H+8,H-48,4,30,36,'#57c6ff',6);
+ return g;
+};
+const bridgeBox=(a,b)=>{
+ const au=a[0]*D,av=a[1]*D,bu=b[0]*D,bv=b[1]*D,W=34;let g='';
+ if(au==bu){const v1=Math.min(av,bv)+(Math.abs(Math.min(av,bv)-0)<1&&au==-D?40:L),v2=Math.max(av,bv)-(Math.abs(Math.max(av,bv))<1&&au==-D?40:L);g+=box(au-W/2,v1,W,v2-v1,8,'#6b4a30',-8);for(let v=v1+4;v<v2;v+=12)g+=box(au-W/2,v,W,6,2,'#9a6a40',0);g+=box(au-W/2,v1,3,v2-v1,14,'#8a8a9a')+box(au+W/2-3,v1,3,v2-v1,14,'#8a8a9a');}
+ else{const u1=Math.min(au,bu)+L,u2=Math.max(au,bu)-L;g+=box(u1,av-W/2,u2-u1,W,8,'#6b4a30',-8);for(let u=u1+4;u<u2;u+=12)g+=box(u,av-W/2,6,W,2,'#9a6a40',0);g+=box(u1,av-W/2,u2-u1,3,14,'#8a8a9a')+box(u1,av+W/2-3,u2-u1,3,14,'#8a8a9a');}
+ return g;
+};
+let stars='';
+{let s=11;const r=()=>(s=(s*16807)%2147483647)/2147483647;for(let i=0;i<160;i++){const x=-700+r()*1400,y=-540+r()*1060,z=r();stars+=`<rect x="${x.toFixed(0)}" y="${y.toFixed(0)}" width="${z>.85?5:3}" height="${z>.85?5:3}" fill="#fff" opacity="${(.3+z*.6).toFixed(2)}"/>`}}
+
+const scene=()=>{
+ const st=EP[ep].s;
+ let br='';
+ for(let i=0;i<S.length-1;i++)br+=bridgeBox(S[i].g,S[i+1].g);
+ br+=bridgeBox(S[6].g,[-1,0])+bridgeBox([-1,0],S[0].g);
+ const pipe=S.map(s=>{const a=P(0,0,30),b=P(s.g[0]*D*0.66,s.g[1]*D*0.66,30);return `<polyline points="${pts([a,b])}" stroke="#2aa8c0" stroke-width="8"/><polyline points="${pts([a,b])}" stroke="#7ff0ff" stroke-width="2"/>`}).join('');
+ const mid=box(-D-40,-40,80,80,16,'#2b2740',-16)+`<polygon points="${pts([P(-D-40,-40,0),P(-D+40,-40,0),P(-D+40,40,0),P(-D-40,40,0)])}" fill="#3c3656"/>`;
+ const order=S.map((s,i)=>i).sort((a,b)=>(S[a].g[0]+S[a].g[1])-(S[b].g[0]+S[b].g[1]));
+ let body='';
+ for(const i of order.filter(i=>S[i].g[0]+S[i].g[1]<0))body+=room(S[i],st[i]);
+ body+=hub();
+ for(const i of order.filter(i=>S[i].g[0]+S[i].g[1]>=0))body+=room(S[i],st[i]);
+ return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-700 -540 1400 1060" width="${cv.width}" height="${cv.height}"><defs><filter id="gl" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><radialGradient id="sp" cx="50%" cy="55%" r="65%"><stop offset="0" stop-color="#2a2350"/><stop offset="1" stop-color="#110e22"/></radialGradient></defs><rect x="-700" y="-540" width="1400" height="1060" fill="url(#sp)"/>${stars}${br}${pipe}${mid}${body}</svg>`;
+};
+const paint=()=>{
+ const my=++tok,img=new Image();
+ img.onload=()=>{if(my!=tok)return;c2.imageSmoothingEnabled=false;c2.clearRect(0,0,cv.width,cv.height);c2.drawImage(img,0,0,cv.width,cv.height)};
+ img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(scene());
+};
+const iso=(u,v,size,cls,txt)=>{const [x,y]=P(u,v,0);return `<text class="${cls}" font-size="${size}" transform="matrix(${KX},${KY},${-KX},${KY},${x.toFixed(1)},${y.toFixed(1)})">${txt}</text>`};
+const overlay=()=>{
+ let o='';
+ const seg=(a,b,cls,ea=L,eb=L)=>{const au=a[0]*D,av=a[1]*D,bu=b[0]*D,bv=b[1]*D,su=Math.sign(bu-au),sv=Math.sign(bv-av);const A=P(au+su*ea,av+sv*ea,8),B=P(bu-su*eb,bv-sv*eb,8);return `<line class="${cls}" x1="${A[0]}" y1="${A[1]}" x2="${B[0]}" y2="${B[1]}"/>`};
+ for(let i=0;i<S.length-1;i++)o+=seg(S[i].g,S[i+1].g,'flow');
+ o+=seg(S[6].g,[-1,0],'back',L,0)+seg([-1,0],S[0].g,'back',0,L);
+ o+=iso(-D+46,-150,20,'redt','UMPAN BALIK');
+ o+=iso(-10,H-12,24,'hubt','CLAUDE');
+ S.forEach((s,i)=>{
+  const u0=s.g[0]*D,v0=s.g[1]*D;
+  o+=iso(u0-L+28,v0+L-6,28,'floor',s.n.toUpperCase());
+  const poly=pts([P(u0-L,v0-L,0),P(u0+L,v0-L,0),P(u0+L,v0+L,0),P(u0-L,v0+L,0)]);
+  const hit=pts([P(u0-L,v0-L,100),P(u0+L,v0-L,100),P(u0+L,v0+L,0),P(u0+L,v0+L,-30),P(u0-L,v0+L,-30),P(u0-L,v0+L,0)]);
+  o+=`<polygon class="hit" points="${hit}" tabindex="0" role="button" aria-label="${s.n}: ${LBL[EP[ep].s[i]]}" data-i="${i}"/>`;
+  if(i==cur)o+=`<polygon class="sel" points="${poly}"/>`;
+ });
+ ov.innerHTML=o;
+ ov.querySelectorAll('.hit').forEach(h=>{
+  const go=()=>{cur=+h.dataset.i;try{parent.postMessage({rexloxGo:S[cur].n.toLowerCase()},'*')}catch(_){};overlay();info2();ov.querySelector(`[data-i="${cur}"]`).focus()};
+  h.addEventListener('click',go);
+  h.addEventListener('keydown',e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();go()}});
+ });
+};
+const info=()=>{
+ const s=S[cur],k=EP[ep].s[cur],li=a=>a.map(t=>`<li>${t}</li>`).join('');
+ document.getElementById('info').innerHTML=`<h3>${s.n}</h3><p class="who">${s.who} · ${EP[ep].k}: ${LBL[k]}</p>
+  <h4>Tugas</h4><ul>${li(s.job)}</ul><h4>Alat</h4><ul>${li(s.tool)}</ul><h4>Syarat lolos</h4><ul>${li(s.pass)}</ul>
+  ${s.lock?`<span class="lock">Persetujuan: ${s.lock}</span>`:''}`;
+};
+const steps=()=>{
+ document.getElementById('eps').innerHTML=EP.map((e,i)=>`<button type="button" id="ep-${e.k}" aria-pressed="${i==ep}" data-e="${i}">${e.k} · ${e.t}</button>`).join('');
+ document.getElementById('steps').innerHTML=S.map((s,i)=>{const k=EP[ep].s[i];return `<div class="stp ${k}"><b>${s.n}</b><span>${LBL[k]}</span></div>`}).join('');
+ document.querySelectorAll('#eps button').forEach(b=>b.addEventListener('click',()=>{ep=+b.dataset.e;steps();paint();overlay();info2()}));
+};
+let pick='';
+const cmdUI=()=>{
+ const s=S[cur];document.getElementById('cmdTo').textContent=s.n;pick='';
+ const qb=document.getElementById('qb');qb.innerHTML='';
+ CMD[s.n].forEach(t=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.setAttribute('aria-pressed','false');
+  b.onclick=()=>{qb.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');pick=t;};qb.appendChild(b)});
+};
+const _info=info;
+const info2=()=>{_info();cmdUI()};
+const st=document.getElementById('cmdSt'),go=document.getElementById('cmdGo'),tx=document.getElementById('cmdTxt');
+go.onclick=async()=>{
+ const own=tx.value.trim(),what=own||pick;
+ if(!what){st.textContent='Pilih tombol perintah atau tulis perintah dulu.';return}
+ const msg=`[Perintah dashboard] Tim ${S[cur].n} · ${EP[ep].k} (${EP[ep].t}): ${what}`;
+ const c=await claude.use('comments').catch(()=>null);
+ if(c&&c.sendToClaude){
+  const ok=await c.canSendToClaude().catch(()=>'off');
+  if(ok==='available'){
+   go.disabled=true;st.textContent='Mengirim…';
+   try{const a=await c.anchorFor(document.getElementById('cmd'));await c.sendToClaude({anchor:a,text:msg});st.textContent='Terkirim. Balasan Claude muncul di komentar halaman ini.';tx.value='';}
+   catch(e){st.textContent=e&&e.code==='consent_required'?'Belum terkirim: izinkan halaman ini berkomentar atas nama Anda, lalu klik lagi.':'Belum terkirim. Teks perintah sudah disalin, tempel saja di chat.';try{await navigator.clipboard.writeText(msg)}catch(_){}}
+   go.disabled=false;return;
+  }
+ }
+ try{await navigator.clipboard.writeText(msg);st.textContent='Chat Claude sedang tidak tersambung. Perintah sudah disalin, tempel di chat.'}catch(_){st.textContent='Salin perintah ini ke chat: '+msg}
+};
+steps();paint();overlay();info2();
+}
+</script>
+</body>
+</html>

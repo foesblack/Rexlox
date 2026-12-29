@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peta tim agent REXLOX</title>
+<meta name="claude:search" content="Aplikasi kerja tim agent REXLOX: ringkasan pipeline, peta markas pixel art, dan satu halaman untuk setiap tim (riset, naskah, audio, produksi, QC, upload, analitik) berisi data episode EP023 sampai EP027, sumber kompetitor, status kunci, hasil QC, dan tombol untuk memberi perintah ke agent.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Pixelify+Sans:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b0a17;--side:#100e22;--card:#16142c;--card2:#1c1a38;--line:#28254a;--ink:#f3f2fb;--soft:#a19dc4;--mute:#6f6b94;--cy:#3ee6ff;--yel:#ffd23f;--ok:#4ade80;--bad:#ff6b5a;--vio:#8b7bff}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 'Plus Jakarta Sans',system-ui,sans-serif}
+button{font:inherit;color:inherit}
+.app{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh}
+aside.nav{background:var(--side);border-right:1px solid var(--line);padding:20px 14px;position:sticky;top:0;height:100vh;overflow:auto;display:flex;flex-direction:column;gap:4px}
+.brand{display:flex;align-items:center;gap:10px;padding:4px 10px 18px}
+.logo{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,#3ee6ff,#8b7bff);display:grid;place-items:center;font:700 18px 'Pixelify Sans';color:#0b0a17}
+.brand b{font:700 19px 'Pixelify Sans',monospace;letter-spacing:.5px}
+.brand small{display:block;color:var(--mute);font-size:12px}
+.sec{color:var(--mute);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:14px 10px 6px}
+.nav button{display:flex;align-items:center;gap:10px;width:100%;min-height:40px;padding:8px 10px;border:0;border-radius:9px;background:none;cursor:pointer;text-align:left;color:var(--soft);font-weight:500}
+.nav button:hover{background:#1a1834;color:var(--ink)}
+.nav button[aria-current=page]{background:#211e44;color:#fff}
+.nav button:focus-visible{outline:2px solid var(--cy)}
+.nav .dot{width:8px;height:8px;border-radius:50%;flex:none}
+.nav .ct{margin-left:auto;font-size:12px;background:#2b2752;border-radius:999px;padding:0 8px;color:var(--soft)}
+.nav .ct.w{background:#4a2026;color:#ffb0a6}
+main{padding:26px clamp(16px,3vw,40px) 60px;max-width:1360px;width:100%}
+.top{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:space-between;margin-bottom:22px}
+.top h1{font-size:clamp(24px,2.6vw,32px);font-weight:800;margin:0;letter-spacing:-.02em}
+.top p{margin:4px 0 0;color:var(--soft);max-width:70ch}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.p-ok{background:#14321f;color:#86efac}.p-w{background:#3a1d22;color:#ffb0a6}.p-i{background:#122c38;color:#8ff0ff}.p-m{background:#24223f;color:var(--soft)}.p-y{background:#3a3014;color:#ffe08a}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-bottom:18px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.kpi span{color:var(--soft);font-size:13px}
+.kpi b{display:block;font-size:30px;font-weight:800;letter-spacing:-.02em;margin:4px 0 2px;font-variant-numeric:tabular-nums}
+.kpi small{color:var(--mute);font-size:12.5px}
+.grid2{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:1100px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
+.card h2{font-size:16px;font-weight:700;margin:0 0 4px}
+.card .sub{color:var(--soft);font-size:13px;margin:0 0 14px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{color:var(--mute);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.05em;text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:11px 10px;border-bottom:1px solid #201d3e;vertical-align:top}
+tr:last-child td{border-bottom:0}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ep{font-weight:700;white-space:nowrap}
+.t2{color:var(--soft);font-size:12.5px}
+.board{display:grid;grid-template-columns:repeat(7,minmax(150px,1fr));gap:10px;overflow-x:auto;padding-bottom:4px}
+.col{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px;min-height:150px}
+.col h3{font-size:13px;margin:0 0 8px;display:flex;justify-content:space-between;align-items:center}
+.chip{background:#252249;border:1px solid #34306a;border-radius:9px;padding:7px 9px;margin-bottom:6px;font-size:12.5px}
+.chip b{display:block;font-size:13px}
+.chip.w{border-color:#6b2e33}
+.todo li{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid #201d3e;list-style:none}
+.todo{margin:0;padding:0}
+.todo li:last-child{border:0}
+.todo i{width:8px;height:8px;border-radius:50%;margin-top:7px;flex:none}
+.log li{list-style:none;padding:8px 0;border-bottom:1px solid #201d3e;display:flex;gap:12px}
+.log{margin:0;padding:0}.log li:last-child{border:0}
+.log time{color:var(--mute);font-size:12.5px;white-space:nowrap;min-width:92px}
+.bars{display:flex;flex-direction:column;gap:10px}
+.bar{display:grid;grid-template-columns:64px minmax(0,1fr) 120px;gap:10px;align-items:center;font-size:13px}
+.track{height:22px;background:#201d3e;border-radius:6px;position:relative;overflow:hidden}
+.fill{position:absolute;inset:0 auto 0 0;border-radius:6px}
+.mark{position:absolute;top:-3px;bottom:-3px;width:2px;background:#fff}
+.band{position:absolute;top:0;bottom:0;background:rgba(255,255,255,.08)}
+.empty{text-align:center;padding:34px 16px;color:var(--soft)}
+.empty b{display:block;color:var(--ink);font-size:17px;margin-bottom:6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:8px 14px;border-radius:10px;border:1px solid #3a3570;background:#221f45;cursor:pointer;font-weight:600;font-size:14px}
+.btn:hover{border-color:var(--cy)}
+.btn.pri{background:var(--cy);border-color:var(--cy);color:#0b0a17}
+.btn:disabled{opacity:.5;cursor:default}
+.btn:focus-visible,textarea:focus-visible{outline:2px solid var(--yel);outline-offset:2px}
+.cmd .qs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.cmd .qs .btn[aria-pressed=true]{border-color:var(--cy);background:#163246}
+textarea{width:100%;font:inherit;background:#0f0d20;color:#fff;border:1px solid #34306a;border-radius:10px;padding:10px 12px;resize:vertical}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+.st{color:var(--soft);font-size:13px}
+.kv{display:grid;grid-template-columns:max-content 1fr;gap:6px 16px;font-size:14px;margin:0}
+.kv dt{color:var(--mute)}.kv dd{margin:0}
+iframe{width:100%;aspect-ratio:1400/1060;border:0;border-radius:14px;display:block}
+.menu{display:none}
+@media(max-width:860px){
+ .app{grid-template-columns:minmax(0,1fr)}
+ aside.nav{position:fixed;inset:0 auto 0 0;width:260px;z-index:20;transform:translateX(-100%);transition:transform .2s}
+ aside.nav.open{transform:none;box-shadow:0 0 0 100vmax rgba(0,0,0,.5)}
+ .menu{display:inline-flex;margin-bottom:12px}
+}
+@media(prefers-reduced-motion:reduce){aside.nav{transition:none}}
+</style>
+</head>
+<body>
+<div class="app">
+ <aside class="nav" id="nav" aria-label="Navigasi">
+  <div class="brand"><div class="logo">R</div><div><b>REXLOX</b><small>Markas tim agent</small></div></div>
+  <div id="navList"></div>
+ </aside>
+ <main id="main">
+  <button class="btn menu" id="menuBtn" type="button" aria-controls="nav" aria-expanded="false">☰ Menu</button>
+  <div id="view"></div>
+ </main>
+</div>
+
+<script>
+{
+// ---------- data (dari repo, 24 Des 2026) ----------
+const EP=[
+ {id:'EP023',t:'Begadang bikin kamu TUA',src:'Being Awake Makes You OLDER…',ch:'playit',v:'1,5 jt',vn:1.5,br:null,sd:null,d:47.78,shots:53,mp4:100.7,sha:'e7216a91b3',thumb:'ADIKKU JADI NENEK',qc:{vis:0,cut:true,hook:true,full:'24 Des 09:45'}},
+ {id:'EP024',t:'Kucing hilang lahir lagi jadi ADIKMU',src:'In This World, Your Child Is Haunted',ch:'studby',v:'12 jt',vn:12,br:'8,4×',sd:42,d:45.95,shots:53,mp4:86.7,sha:'f2bdf3d85b',thumb:'ADIKKU KUCINGKU?',qc:{vis:0,cut:true}},
+ {id:'EP025',t:'Sahabat menolak, kamu jadi ES',src:'You Must Get Married Or Freeze',ch:'Gneef',v:'4,7 jt',vn:4.7,br:null,sd:44,d:48.30,shots:63,mp4:93.0,sha:'0b81183a8e',thumb:'60 TAHUN MENUNGGU',qc:{vis:0,cut:true}},
+ {id:'EP026',t:'Desa pura-pura MISKIN, paling KAYA',src:'Hidden Kingdom 👑',ch:'Ashyyy',v:'2,8 jt',vn:2.8,br:null,sd:49,d:51.15,shots:65,mp4:90.6,sha:'852113212a',thumb:'MISKIN? / KAYA!',qc:{vis:0,cut:true}},
+ {id:'EP027',t:'Banjir naik terus sampai LOTENG',src:'The Water KEPT RISING Into His ATTIC 😱',ch:'Rako',v:'2,4 jt',vn:2.4,br:null,sd:27,d:36.10,shots:47,mp4:118.6,sha:'22a1871766',thumb:'SAMPAI LOTENG!',qc:{vis:0,cut:true}}
+];
+const durDiff=e=>e.sd?Math.round((e.d-e.sd)/e.sd*100):null;
+const durOK=e=>e.sd==null?null:Math.abs(durDiff(e))<=15;
+const STN=[
+ {k:'ringkasan',n:'Ringkasan',sec:0},
+ {k:'peta',n:'Peta markas',sec:0},
+ {k:'riset',n:'Riset',c:'#5ec8ff',sec:1},
+ {k:'naskah',n:'Naskah',c:'#b8a9ff',sec:1,lock:1},
+ {k:'audio',n:'Audio',c:'#8b7bff',sec:1,lock:1},
+ {k:'produksi',n:'Produksi',c:'#ffd23f',sec:1},
+ {k:'qc',n:'QC',c:'#4ade80',sec:1},
+ {k:'upload',n:'Upload',c:'#ff6b5a',sec:1,lock:1},
+ {k:'analitik',n:'Analitik',c:'#3ee6ff',sec:1}
+];
+const ESC=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fm=s=>{const m=Math.floor(s/60),r=Math.round(s%60);return m+':'+String(r).padStart(2,'0')};
+const nf=(x,d=1)=>x.toLocaleString('id-ID',{minimumFractionDigits:d,maximumFractionDigits:d});
+const waiting=()=>{const w=[];EP.forEach(e=>{w.push({s:'upload',t:`Setujui draft upload ${e.id}`})});const bad=EP.filter(e=>durOK(e)===false);bad.forEach(e=>w.push({s:'qc',t:`${e.id}: durasi ${durDiff(e)>0?'+':''}${durDiff(e)}% dari sumber, di luar batas ±15%. Terima atau minta Produksi memotong?`}));w.push({s:'analitik',t:'Pilih channel untuk Analitik (vidIQ tersambung ke channel lain, bukan REXLOX)'});return w};
+const W=waiting();
+const cnt={upload:W.filter(x=>x.s=='upload').length,qc:W.filter(x=>x.s=='qc').length,analitik:W.filter(x=>x.s=='analitik').length};
+
+// ---------- perintah ----------
+const CMD={
+ ringkasan:['Laporkan status semua tim sekarang','Apa yang harus saya setujui hari ini?'],
+ riset:['Cari 3 ide baru setelah proyek ini selesai','Ambil transkrip video sumber terpilih','Cek daftar menang dan dibuang dari Analitik'],
+ naskah:['Tulis naskah dari ide terpilih','Bandingkan struktur naskah dengan sumber','Revisi naskah sesuai catatan saya'],
+ audio:['Cek sisa kredit ElevenLabs dan perkiraan biaya','Buat narasi dari naskah yang sudah dikunci'],
+ produksi:['Render ulang episode ini','Tunjukkan stills untuk saya cek','Potong durasi supaya masuk batas ±15%'],
+ qc:['Jalankan QC lengkap episode ini','Bandingkan hasil dengan video sumber'],
+ upload:['Buat draft judul, deskripsi, dan tag','Buat brief thumbnail','Siapkan jadwal upload YouTube dan Facebook'],
+ analitik:['Tarik data channel 90 hari dari vidIQ (±45 kredit)','Cek performa video terbaru','Tulis keputusan menang atau dibuang']
+};
+let page='ringkasan',epSel='EP023',pick='';
+const cmdCard=k=>{
+ const qs=(CMD[k]||[]).map((t,i)=>`<button type="button" class="btn" data-q="${i}" aria-pressed="false">${ESC(t)}</button>`).join('');
+ const eps=EP.map(e=>`<option ${e.id==epSel?'selected':''}>${e.id}</option>`).join('');
+ return `<section class="card cmd" id="cmd"><h2>Beri perintah ke tim ${ESC(STN.find(s=>s.k==k).n)}</h2><p class="sub">Dikirim ke Claude di chat proyek. Balasan muncul di komentar halaman ini. Yang memakai kredit, commit, atau upload tetap minta persetujuan Anda dulu.</p>
+ <div class="qs">${qs}</div>
+ <label class="t2" for="cTxt">Atau tulis sendiri</label><textarea id="cTxt" rows="2" placeholder="Tulis perintah…"></textarea>
+ <div class="row"><label class="t2" for="cEp">Episode</label><select id="cEp" class="btn">${eps}<option>Semua</option></select><button type="button" class="btn pri" id="cGo">Kirim ke agent</button><span class="st" id="cSt" aria-live="polite"></span></div></section>`;
+};
+const wireCmd=k=>{
+ const box=document.getElementById('cmd');if(!box)return;pick='';
+ box.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{box.querySelectorAll('[data-q]').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');pick=CMD[k][+b.dataset.q]});
+ const st=document.getElementById('cSt'),go=document.getElementById('cGo'),tx=document.getElementById('cTxt'),se=document.getElementById('cEp');
+ se.onchange=()=>{epSel=se.value};
+ go.onclick=async()=>{
+  const what=tx.value.trim()||pick;
+  if(!what){st.textContent='Pilih perintah atau tulis dulu.';return}
+  const msg=`[Perintah dashboard] Tim ${STN.find(s=>s.k==k).n} · ${se.value}: ${what}`;
+  const c=await claude.use('comments').catch(()=>null);
+  if(c&&c.sendToClaude&&(await c.canSendToClaude().catch(()=>'off'))==='available'){
+   go.disabled=true;st.textContent='Mengirim…';
+   try{const a=await c.anchorFor(box);await c.sendToClaude({anchor:a,text:msg});st.textContent='Terkirim. Lihat balasan di komentar.';tx.value='';}
+   catch(e){st.textContent=e&&e.code==='consent_required'?'Izinkan halaman ini berkomentar atas nama Anda, lalu kirim lagi.':'Belum terkirim. Perintah disalin, tempel di chat.';try{await navigator.clipboard.writeText(msg)}catch(_){}}
+   go.disabled=false;return;
+  }
+  try{await navigator.clipboard.writeText(msg);st.textContent='Chat Claude tidak tersambung. Perintah disalin, tempel di chat.'}catch(_){st.textContent='Tempel di chat: '+msg}
+ };
+};
+
+// ---------- halaman ----------
+const head=(t,p,pills='')=>`<div class="top"><div><h1>${t}</h1><p>${p}</p></div><div>${pills}</div></div>`;
+const kpi=(l,v,s)=>`<div class="kpi"><span>${l}</span><b>${v}</b><small>${s}</small></div>`;
+const yes='<span class="pill p-ok">✓ Lolos</span>',no='<span class="pill p-w">✕ Gagal</span>',na='<span class="pill p-m">Belum diukur</span>';
+const P={};
+P.ringkasan=()=>{
+ const col=(n,items,w)=>`<div class="col"><h3>${n}<span class="pill ${w?'p-w':'p-m'}">${items.length}</span></h3>${items.map(x=>`<div class="chip ${w?'w':''}"><b>${x}</b></div>`).join('')}</div>`;
+ const ids=EP.map(e=>e.id);
+ return head('Ringkasan','Kondisi seluruh pipeline per 24 Desember 2026.',`<span class="pill p-y">${W.length} menunggu Anda</span>`)+
+ `<div class="kpis">${kpi('Episode siap upload','5','EP023–EP027, MP4 1080×1920')}${kpi('Sudah terunggah','0','menunggu persetujuan')}${kpi('Lolos QC teknis','5/5','visual 0, tempo OK')}${kpi('Durasi sesuai sumber',EP.filter(e=>durOK(e)).length+'/'+EP.filter(e=>e.sd).length,'batas ±15%; EP023 sumber belum diukur')}${kpi('Kredit vidIQ','80','65 terpakai: riset long form + EP028–032')}</div>
+ <section class="card"><h2>Papan pipeline</h2><p class="sub">Posisi setiap episode di tujuh tim.</p><div class="board">
+ ${col('Riset',[])}${col('Naskah',[])}${col('Audio',[])}${col('Produksi',[])}${col('QC',EP.filter(e=>durOK(e)===false).map(e=>e.id+' · durasi'),true)}${col('Upload',ids,true)}${col('Analitik',[])}</div></section>
+ <div class="grid2"><section class="card"><h2>Menunggu keputusan Anda</h2><p class="sub">Klik untuk membuka tim terkait.</p><ul class="todo">${W.map(x=>`<li><i style="background:${STN.find(s=>s.k==x.s).c}"></i><div><button type="button" class="btn" style="min-height:0;padding:2px 8px;font-size:12px;margin-bottom:4px" data-go="${x.s}">${STN.find(s=>s.k==x.s).n}</button><div>${ESC(x.t)}</div></div></li>`).join('')}</ul></section>
+ <section class="card"><h2>Aktivitas terakhir</h2><p class="sub">Dari riwayat commit repo.</p><ul class="log">
+ <li><time>24 Des 08:02</time><span>Pipeline 7 tim ditulis (TIM_AGENT.md)</span></li><li><time>24 Des 05:53</time><span>Brief thumbnail EP023–EP027</span></li><li><time>21 Des 11:56</time><span>Dunia 3D, SFX, validasi visual 0</span></li><li><time>21 Des 10:42</time><span>Narasi dikunci (ElevenLabs v4)</span></li><li><time>21 Des 10:35</time><span>Ide dan naskah dikunci</span></li></ul></section></div>`+cmdCard('ringkasan');
+};
+P.peta=()=>head('Peta markas','Tampilan pixel art tujuh ruangan tim. Klik ruangan untuk membuka halaman timnya.')+`<section class="card" style="padding:8px"><iframe src="map.html" title="Peta markas tim agent"></iframe></section>`;
+P.riset=()=>head('Tim Riset','Mencari video kompetitor luar negeri yang viral dan mengambil polanya.','<span class="pill p-ok">Selesai untuk batch ini</span>')+
+ `<div class="kpis">${kpi('Sumber dipakai','5','semua dari luar negeri')}${kpi('Rata-rata views sumber',nf(EP.reduce((a,e)=>a+e.vn,0)/5)+' jt','terendah 1,5 jt')}${kpi('Kredit vidIQ terpakai','70','45 batch Shorts + 25 riset long form')}${kpi('Pola menang / dibuang','0 / 0','belum ada data Analitik')}</div>
+ <section class="card"><h2>Riset long form · 24 Des 2026</h2><p class="sub">Kompetitor luar negeri, animasi Roblox long form. 25 kredit vidIQ. Laporan lengkap: <code>ideas/RISET_LONGFORM.md</code></p><div class="tw"><table><thead><tr><th>Judul</th><th>Channel</th><th class="n">Views</th><th class="n">Breakout</th><th class="n">Durasi</th><th>Format</th></tr></thead><tbody><tr><td>In This World/In This Town … Compilation</td><td>VoidCast</td><td class="n">2 jt</td><td class="n">4,2×</td><td class="n">21:37</td><td class="t2">Kompilasi 10 cerita ±2 menit, format sama dengan REXLOX</td></tr><tr><td>ANIMAL HOSPITAL, BUT STALKER IS FRIENDLY!? (All episodes)</td><td>MrSamBoost</td><td class="n">3,8 jt</td><td class="n">5,1×</td><td class="n">18:45</td><td class="t2">Serial "X, tapi Y" digabung, hampir tanpa dialog</td></tr><tr><td>My CRUSH… I Can SEE A RED THREAD…</td><td>Fraby</td><td class="n">1,9 jt</td><td class="n">8×</td><td class="n">28:38</td><td class="t2">Cerita orang pertama dengan kekuatan aneh</td></tr><tr><td>What If VIRAL Roblox Games Turned Into ANIMATED Movies?</td><td>Matal</td><td class="n">1,2 jt</td><td class="n">4,9×</td><td class="n">8:02</td><td class="t2">Vlog proses + 3 animasi game</td></tr><tr><td>He Promised He Would Come Back… (Shorts Compilation)</td><td>NitroBoosty</td><td class="n">790 rb</td><td class="n">39×</td><td class="n">9:12</td><td class="t2">Shorts lama digabung jadi satu</td></tr></tbody></table></div></section><section class="card"><h2>3 ide long form · menunggu pilihan Anda</h2><ul class="todo"><li><i style="background:#5ec8ff"></i><div><b>1. "Di Dunia Ini…" Kompilasi 10 Cerita (±20 menit)</b><div class="t2">10 cerita baru ±2 menit, pola VoidCast: aturan, lelucon dunia, keluarga, bencana, akal, twist hangat</div></div></li><li><i style="background:#5ec8ff"></i><div><b>2. Kompilasi Shorts REXLOX (±20 menit)</b><div class="t2">Gabungkan EP001–EP027. Tanpa audio baru, 0 kredit ElevenLabs</div></div></li><li><i style="background:#5ec8ff"></i><div><b>3. Serial "X, TAPI Y" (±15–20 menit)</b><div class="t2">Contoh: "RUMAH HANTU, TAPI HANTUNYA BAIK!?", sedikit dialog seperti MrSamBoost</div></div></li></ul></section><section class="card"><h2>Video sumber per episode</h2><p class="sub">Yang ditiru hanya caranya: aturan dunia, urutan beat, twist, penutup.</p><div class="tw"><table><thead><tr><th>Episode</th><th>Judul sumber</th><th>Channel</th><th class="n">Views</th><th class="n">Breakout</th><th class="n">Durasi</th></tr></thead><tbody>
+ ${EP.map(e=>`<tr><td class="ep">${e.id}</td><td>${ESC(e.src)}</td><td>${ESC(e.ch)}</td><td class="n">${e.v}</td><td class="n">${e.br||'—'}</td><td class="n">${e.sd?fm(e.sd):'—'}</td></tr>`).join('')}</tbody></table></div></section>
+ <section class="card"><h2>Views video sumber</h2><p class="sub">Juta views.</p><div class="bars">${EP.map(e=>`<div class="bar"><span class="ep">${e.id}</span><div class="track"><div class="fill" style="width:${e.vn/12*100}%;background:#5ec8ff"></div></div><span>${e.v} · ${ESC(e.ch)}</span></div>`).join('')}</div></section>`+cmdCard('riset');
+P.naskah=()=>head('Tim Naskah','Claude menulis naskah dari pola sumber. Dikunci pemilik sebelum audio.','<span class="pill p-ok">5 naskah dikunci</span>')+
+ `<div class="kpis">${kpi('Naskah dikunci','5/5','21 Des 2026, "kunci semuanya"')}${kpi('Sudut pandang','"kamu"','bahasa Indonesia')}${kpi('Kemiripan struktur','≥ 90%','target; dicek manual')}${kpi('Teks/gambar sama','< 30%','target; dicek manual')}</div>
+ <section class="card"><h2>Daftar naskah</h2><p class="sub">Isi yang diubah dari sumber supaya ramah anak dan berakhir hangat.</p><div class="tw"><table><thead><tr><th>Episode</th><th>Judul</th><th>Status</th><th>Perubahan dari sumber</th></tr></thead><tbody>
+ <tr><td class="ep">EP023</td><td>${EP[0].t}</td><td><span class="pill p-ok">Dikunci</span></td><td class="t2">Aturan kota: melek bikin tua, tidur bikin muda</td></tr>
+ <tr><td class="ep">EP024</td><td>${EP[1].t}</td><td><span class="pill p-ok">Dikunci</span></td><td class="t2">Tanpa kematian; yang kembali kucing yang hilang</td></tr>
+ <tr><td class="ep">EP025</td><td>${EP[2].t}</td><td><span class="pill p-ok">Dikunci</span></td><td class="t2">Bukan pernikahan, tapi sahabat yang ditentukan kota</td></tr>
+ <tr><td class="ep">EP026</td><td>${EP[3].t}</td><td><span class="pill p-ok">Dikunci</span></td><td class="t2">Bukan kerajaan, tanpa pembunuh; ending berbagi</td></tr>
+ <tr><td class="ep">EP027</td><td>${EP[4].t}</td><td><span class="pill p-ok">Dikunci</span></td><td class="t2">Kapak jadi palu Ayah, ditambah perahu keluarga</td></tr></tbody></table></div></section>`+cmdCard('naskah');
+P.audio=()=>head('Tim Audio','Narasi ElevenLabs dari naskah yang sudah dikunci. File tidak diubah setelah dikunci.','<span class="pill p-ok">5 narasi dikunci</span>')+
+ `<div class="kpis">${kpi('Narasi dikunci','5/5','eleven_v4, tempo 1,2×')}${kpi('Total durasi',fm(EP.reduce((a,e)=>a+e.d,0)),'5 episode')}${kpi('Rata-rata',fm(EP.reduce((a,e)=>a+e.d,0)/5),'per episode')}${kpi('Kredit ElevenLabs','—','konektor perlu disambung ulang')}</div>
+ <div class="grid2"><section class="card"><h2>File narasi</h2><p class="sub">Kunci SHA-256 (10 karakter awal) memastikan file tidak berubah.</p><div class="tw"><table><thead><tr><th>Episode</th><th class="n">Durasi</th><th>SHA-256</th><th>Status</th></tr></thead><tbody>
+ ${EP.map(e=>`<tr><td class="ep">${e.id}</td><td class="n">${fm(e.d)}</td><td><code>${e.sha}</code></td><td><span class="pill p-ok">Terkunci</span></td></tr>`).join('')}</tbody></table></div></section>
+ <section class="card"><h2>Pemeran suara</h2><dl class="kv"><dt>Narator</dt><dd>Ganesh</dd><dt>Rexlox</dt><dd>Rehan</dd><dt>Ibu</dt><dd>Zorin</dd><dt>Ayah</dt><dd>Mizani</dd><dt>Nenek</dt><dd>Ningsih</dd><dt>Musik</dt><dd>Tidak ada; SFX dibuat di kode</dd></dl></section></div>`+cmdCard('audio');
+P.produksi=()=>head('Tim Produksi','Scene 3D dibangun di kode (three.js + Remotion), lalu dirender jadi MP4.','<span class="pill p-ok">5 MP4 selesai</span>')+
+ `<div class="kpis">${kpi('MP4 dirender','5/5','1080×1920, 30 fps')}${kpi('Total shot',EP.reduce((a,e)=>a+e.shots,0),'rata-rata '+Math.round(EP.reduce((a,e)=>a+e.shots,0)/5)+' per episode')}${kpi('Ukuran total',nf(EP.reduce((a,e)=>a+e.mp4,0)/1000,2)+' GB','semua MP4')}${kpi('Gambar AI','0','semua dari kode')}</div>
+ <section class="card"><h2>Hasil render</h2><div class="tw"><table><thead><tr><th>Episode</th><th class="n">Durasi</th><th class="n">Shot</th><th class="n">Detik per shot</th><th class="n">Ukuran</th><th>File</th></tr></thead><tbody>
+ ${EP.map(e=>`<tr><td class="ep">${e.id}</td><td class="n">${fm(e.d)}</td><td class="n">${e.shots}</td><td class="n">${nf(e.d/e.shots,2)}</td><td class="n">${nf(e.mp4)} MB</td><td class="t2"><code>out/REXLOX_${e.id}.mp4</code></td></tr>`).join('')}</tbody></table></div></section>`+cmdCard('produksi');
+P.qc=()=>{
+ const rows=EP.map(e=>{const dd=durDiff(e),ok=durOK(e);return `<tr><td class="ep">${e.id}</td><td>${yes}</td><td>${yes}</td><td class="n">${fm(e.d)}</td><td class="n">${e.sd?fm(e.sd):'—'}</td><td class="n">${dd==null?'—':(dd>0?'+':'')+dd+'%'}</td><td>${ok==null?na:ok?yes:no}</td><td>${e.qc.hook?yes:na}</td><td>${e.qc.full?yes:na}</td></tr>`}).join('');
+ const bars=EP.map(e=>{const mx=60,sd=e.sd;return `<div class="bar"><span class="ep">${e.id}</span><div class="track">${sd?`<div class="band" style="left:${sd*.85/mx*100}%;width:${sd*.3/mx*100}%"></div>`:''}<div class="fill" style="width:${e.d/mx*100}%;background:${durOK(e)===false?'#ff6b5a':'#4ade80'};opacity:.75"></div>${sd?`<div class="mark" style="left:${sd/mx*100}%"></div>`:''}</div><span>${fm(e.d)}${sd?' vs '+fm(sd):''}</span></div>`}).join('');
+ return head('Tim QC','Cek teknis di setiap frame, lalu dibandingkan dengan video sumber.',`<span class="pill p-w">${cnt.qc} perlu keputusan</span>`)+
+ `<div class="kpis">${kpi('Pelanggaran visual','0','semua frame, 5 episode')}${kpi('Tempo potongan','5/5 OK','cut-check')}${kpi('Durasi dalam ±15%',EP.filter(e=>durOK(e)).length+'/'+EP.filter(e=>e.sd).length,'1 sumber belum diukur')}${kpi('Hook dalam 3 detik',EP.filter(e=>e.qc.hook).length+'/5 dicek','QC lengkap: '+EP.filter(e=>e.qc.full).map(e=>e.id).join(', '))}</div>
+ <section class="card"><h2>Hasil QC per episode</h2><div class="tw"><table><thead><tr><th>Episode</th><th>Visual</th><th>Tempo</th><th class="n">Durasi kita</th><th class="n">Sumber</th><th class="n">Selisih</th><th>±15%</th><th>Hook ≤ 3 dtk</th><th>Audio</th></tr></thead><tbody>${rows}</tbody></table></div></section>
+ <section class="card"><h2>Laporan QC lengkap EP023</h2><p class="sub">Dijalankan 24 Des 2026 09:45.</p><dl class="kv"><dt>Visual</dt><dd>1.433 frame dicek, 0 pelanggaran</dd><dt>Tempo</dt><dd>46 shot, rata-rata 1,04 dtk, Tempo OK</dd><dt>Caption</dt><dd>110 caption dari 9 kalimat SRT, validasi OK</dd><dt>Format</dt><dd>1080×1920, 30 fps, durasi video 47,77 dtk = narasi 47,78 dtk</dd><dt>Narasi</dt><dd>SHA-256 cocok (e7216a91b3), tidak berubah</dd><dt>Volume</dt><dd>Narasi rata-rata −16 dB, SFX −47 dB (puncak −29 dB): SFX jauh lebih pelan</dd><dt>Hook</dt><dd>Aturan dunia sudah diucapkan di 0–5,6 dtk; frame pertama gelap (fade-in), gambar muncul sebelum detik 1,5</dd><dt>Durasi sumber</dt><dd>Belum tercatat. Perlu 1 cek vidIQ (±5 kredit) untuk membandingkan</dd></dl></section>
+ <section class="card"><h2>Durasi dibanding sumber</h2><p class="sub">Garis putih adalah durasi sumber. Area terang adalah batas ±15%.</p><div class="bars">${bars}</div></section>`+cmdCard('qc');
+};
+P.upload=()=>head('Tim Upload','Menyiapkan judul, deskripsi, tag, dan thumbnail, lalu mengunggah setelah disetujui.',`<span class="pill p-w">${cnt.upload} menunggu persetujuan</span>`)+
+ `<div class="kpis">${kpi('Siap diunggah','5','MP4 dan brief thumbnail ada')}${kpi('Draft metadata','0/5','belum dibuat')}${kpi('YouTube','0','terunggah')}${kpi('Facebook Page','0','terunggah')}</div>
+ <section class="card"><h2>Antrean upload</h2><div class="tw"><table><thead><tr><th>Episode</th><th>Judul kerja</th><th>Teks thumbnail</th><th>Draft</th><th>Status</th></tr></thead><tbody>
+ ${EP.map(e=>`<tr><td class="ep">${e.id}</td><td>${e.t}</td><td><b>${ESC(e.thumb)}</b></td><td><span class="pill p-m">Belum</span></td><td><span class="pill p-w">Menunggu Anda</span></td></tr>`).join('')}</tbody></table></div></section>`+cmdCard('upload');
+P.analitik=()=>head('Tim Analitik','Membaca performa video di jam ke-24, ke-48, dan hari ke-7, lalu memberi keputusan ke Riset.','<span class="pill p-w">Butuh channel</span>')+
+ `<div class="kpis">${kpi('Video dipantau','0','belum ada yang diunggah')}${kpi('Pola menang','0','≥ 1,5× rata-rata atau retensi hook ≥ 70%')}${kpi('Pola dibuang','0','≤ 0,5× atau diam 48 jam')}${kpi('Kredit vidIQ','80','tarik data 90 hari ±45')}</div>
+ <section class="card"><div class="empty"><b>Belum ada data channel</b>vidIQ sekarang tersambung ke channel <b style="display:inline;font-size:inherit">Savage Timeline</b>, bukan REXLOX. Sambungkan channel REXLOX di vidIQ, lalu kirim perintah "Tarik data channel 90 hari".</div></section>
+ <section class="card"><h2>Yang akan tampil setelah data masuk</h2><div class="tw"><table><thead><tr><th>Bagian</th><th>Isi</th></tr></thead><tbody>
+ <tr><td>Pertumbuhan</td><td class="t2">Views, subscriber, jam tonton harian 90 hari, dibanding periode sebelumnya</td></tr>
+ <tr><td>Video</td><td class="t2">Peringkat per video: views, retensi, subscriber didapat, keputusan menang atau dibuang</td></tr>
+ <tr><td>Shorts dan long form</td><td class="t2">Perbandingan views dan jam tonton</td></tr>
+ <tr><td>Asal penonton</td><td class="t2">Feed Shorts, pencarian, saran video, luar YouTube</td></tr>
+ <tr><td>Penonton</td><td class="t2">Negara, umur, jenis kelamin, jam aktif</td></tr>
+ <tr><td>Kecepatan views</td><td class="t2">Kurva video baru dibanding video lama</td></tr></tbody></table></div></section>`+cmdCard('analitik');
+
+// ---------- navigasi ----------
+const nav=()=>{
+ let h='',s=-1;
+ STN.forEach(x=>{if(x.sec!==s){s=x.sec;h+=`<div class="sec">${s?'Tim agent':'Umum'}</div>`}
+  const c=cnt[x.k];h+=`<button type="button" data-p="${x.k}" ${x.k==page?'aria-current="page"':''}>${x.c?`<span class="dot" style="background:${x.c}"></span>`:'<span class="dot" style="background:#3a3570"></span>'}${x.n}${x.lock?' 🔒':''}${c?`<span class="ct w">${c}</span>`:''}</button>`});
+ document.getElementById('navList').innerHTML=h;
+ document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>go(b.dataset.p));
+};
+const go=p=>{page=p;nav();document.getElementById('view').innerHTML=P[p]();wireCmd(p);
+ document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
+ document.getElementById('nav').classList.remove('open');document.getElementById('menuBtn').setAttribute('aria-expanded','false');
+ history.replaceState(null,'','#'+p);window.scrollTo(0,0)};
+document.getElementById('menuBtn').onclick=()=>{const n=document.getElementById('nav'),o=n.classList.toggle('open');document.getElementById('menuBtn').setAttribute('aria-expanded',o)};
+window.addEventListener('message',e=>{const k=e.data&&e.data.rexloxGo;if(typeof k==='string'&&P[k]&&e.source===document.querySelector('iframe')?.contentWindow)go(k)});
+go(STN.some(s=>'#'+s.k==location.hash)?location.hash.slice(1):'ringkasan');
+}
+</script>
+</body>
+</html>
