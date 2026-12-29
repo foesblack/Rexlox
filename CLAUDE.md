@@ -6,6 +6,7 @@ Proyek animasi pendek bertema **Roblox What-If**.
 - Dibuat dengan **Remotion**, **React**, dan **TypeScript**.
 - Gaya v2: semua visual berupa **SVG 2D**, tanpa 3D.
 - **Pengecualian: Gaya 3D** (keputusan pemilik, 5 Desember 2026). Episode bergaya 3D boleh memakai **three.js** di dalam Remotion, khusus di folder episode yang dibuat dari [`episodes/_TEMPLATE_3D`](episodes/_TEMPLATE_3D/README.md). Aturannya ada di [`STYLE_3D.md`](STYLE_3D.md). Model 3D dari luar (file .glb/.fbx unduhan) tetap tidak dipakai; semua dibangun di kode.
+- **Pengecualian: aset CC0** (keputusan pemilik, 29 Desember 2026): aset gratis berlisensi CC0 (bebas, bukan buatan AI) boleh dipakai, misalnya HDRI langit dan normal map dari `@pmndrs/assets` (Poly Haven), Kenney, Poly Haven. Simpan di `public/cc0/` beserta file lisensinya.
 - **Dilarang** memakai gambar buatan AI (AI images), di gaya mana pun.
 
 ## Format Video
