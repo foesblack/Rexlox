@@ -1,0 +1,7769 @@
+{
+  "fps": 30,
+  "duration_s": 1761.6333333333334,
+  "scenes": [
+    {
+      "scene": "001_L001",
+      "babak": 1,
+      "start_frame": 0,
+      "end_frame_exclusive": 93
+    },
+    {
+      "scene": "002_L001c3",
+      "babak": 1,
+      "start_frame": 93,
+      "end_frame_exclusive": 144
+    },
+    {
+      "scene": "003_L002",
+      "babak": 1,
+      "start_frame": 144,
+      "end_frame_exclusive": 215
+    },
+    {
+      "scene": "004_L002p06",
+      "babak": 1,
+      "start_frame": 215,
+      "end_frame_exclusive": 272
+    },
+    {
+      "scene": "005_L003m025",
+      "babak": 1,
+      "start_frame": 272,
+      "end_frame_exclusive": 326
+    },
+    {
+      "scene": "006_L003ea015",
+      "babak": 1,
+      "start_frame": 326,
+      "end_frame_exclusive": 483
+    },
+    {
+      "scene": "007_L005",
+      "babak": 1,
+      "start_frame": 483,
+      "end_frame_exclusive": 760
+    },
+    {
+      "scene": "008_L006",
+      "babak": 1,
+      "start_frame": 760,
+      "end_frame_exclusive": 957
+    },
+    {
+      "scene": "009_L007",
+      "babak": 1,
+      "start_frame": 957,
+      "end_frame_exclusive": 1006
+    },
+    {
+      "scene": "010_L008",
+      "babak": 1,
+      "start_frame": 1006,
+      "end_frame_exclusive": 1147
+    },
+    {
+      "scene": "011_L009",
+      "babak": 1,
+      "start_frame": 1147,
+      "end_frame_exclusive": 1307
+    },
+    {
+      "scene": "012_L010",
+      "babak": 1,
+      "start_frame": 1307,
+      "end_frame_exclusive": 1413
+    },
+    {
+      "scene": "013_L011",
+      "babak": 1,
+      "start_frame": 1413,
+      "end_frame_exclusive": 1465
+    },
+    {
+      "scene": "014_L012",
+      "babak": 1,
+      "start_frame": 1465,
+      "end_frame_exclusive": 1608
+    },
+    {
+      "scene": "015_L013",
+      "babak": 1,
+      "start_frame": 1608,
+      "end_frame_exclusive": 1641
+    },
+    {
+      "scene": "016_L014",
+      "babak": 1,
+      "start_frame": 1641,
+      "end_frame_exclusive": 1690
+    },
+    {
+      "scene": "017_L015",
+      "babak": 1,
+      "start_frame": 1690,
+      "end_frame_exclusive": 1811
+    },
+    {
+      "scene": "018_L016c0",
+      "babak": 1,
+      "start_frame": 1811,
+      "end_frame_exclusive": 1822
+    },
+    {
+      "scene": "019_L016c1",
+      "babak": 1,
+      "start_frame": 1822,
+      "end_frame_exclusive": 1851
+    },
+    {
+      "scene": "020_L016c2",
+      "babak": 1,
+      "start_frame": 1851,
+      "end_frame_exclusive": 1872
+    },
+    {
+      "scene": "021_L016c3",
+      "babak": 1,
+      "start_frame": 1872,
+      "end_frame_exclusive": 1896
+    },
+    {
+      "scene": "022_L016c4",
+      "babak": 1,
+      "start_frame": 1896,
+      "end_frame_exclusive": 1919
+    },
+    {
+      "scene": "023_L016c5",
+      "babak": 1,
+      "start_frame": 1919,
+      "end_frame_exclusive": 1966
+    },
+    {
+      "scene": "024_L016c7",
+      "babak": 1,
+      "start_frame": 1966,
+      "end_frame_exclusive": 2180
+    },
+    {
+      "scene": "025_L017",
+      "babak": 1,
+      "start_frame": 2180,
+      "end_frame_exclusive": 2260
+    },
+    {
+      "scene": "026_L017p06",
+      "babak": 1,
+      "start_frame": 2260,
+      "end_frame_exclusive": 2319
+    },
+    {
+      "scene": "027_L018",
+      "babak": 1,
+      "start_frame": 2319,
+      "end_frame_exclusive": 2377
+    },
+    {
+      "scene": "028_L018p035",
+      "babak": 1,
+      "start_frame": 2377,
+      "end_frame_exclusive": 2421
+    },
+    {
+      "scene": "029_L018p062",
+      "babak": 1,
+      "start_frame": 2421,
+      "end_frame_exclusive": 2493
+    },
+    {
+      "scene": "030_L019",
+      "babak": 1,
+      "start_frame": 2493,
+      "end_frame_exclusive": 2579
+    },
+    {
+      "scene": "031_L020",
+      "babak": 1,
+      "start_frame": 2579,
+      "end_frame_exclusive": 2609
+    },
+    {
+      "scene": "032_L021",
+      "babak": 1,
+      "start_frame": 2609,
+      "end_frame_exclusive": 2653
+    },
+    {
+      "scene": "033_L022",
+      "babak": 1,
+      "start_frame": 2653,
+      "end_frame_exclusive": 2873
+    },
+    {
+      "scene": "034_L023",
+      "babak": 2,
+      "start_frame": 2873,
+      "end_frame_exclusive": 3059
+    },
+    {
+      "scene": "035_L024",
+      "babak": 2,
+      "start_frame": 3059,
+      "end_frame_exclusive": 3209
+    },
+    {
+      "scene": "036_L025",
+      "babak": 2,
+      "start_frame": 3209,
+      "end_frame_exclusive": 3390
+    },
+    {
+      "scene": "037_L026",
+      "babak": 2,
+      "start_frame": 3390,
+      "end_frame_exclusive": 3475
+    },
+    {
+      "scene": "038_L026p055",
+      "babak": 2,
+      "start_frame": 3475,
+      "end_frame_exclusive": 3554
+    },
+    {
+      "scene": "039_L027",
+      "babak": 2,
+      "start_frame": 3554,
+      "end_frame_exclusive": 3692
+    },
+    {
+      "scene": "040_L028",
+      "babak": 2,
+      "start_frame": 3692,
+      "end_frame_exclusive": 3772
+    },
+    {
+      "scene": "041_L029",
+      "babak": 2,
+      "start_frame": 3772,
+      "end_frame_exclusive": 3825
+    },
+    {
+      "scene": "042_L030",
+      "babak": 2,
+      "start_frame": 3825,
+      "end_frame_exclusive": 3900
+    },
+    {
+      "scene": "043_L031",
+      "babak": 2,
+      "start_frame": 3900,
+      "end_frame_exclusive": 3982
+    },
+    {
+      "scene": "044_L031p04",
+      "babak": 2,
+      "start_frame": 3982,
+      "end_frame_exclusive": 4112
+    },
+    {
+      "scene": "045_L032",
+      "babak": 2,
+      "start_frame": 4112,
+      "end_frame_exclusive": 4288
+    },
+    {
+      "scene": "046_L032p055",
+      "babak": 2,
+      "start_frame": 4288,
+      "end_frame_exclusive": 4456
+    },
+    {
+      "scene": "047_L033",
+      "babak": 3,
+      "start_frame": 4456,
+      "end_frame_exclusive": 4637
+    },
+    {
+      "scene": "048_L034",
+      "babak": 3,
+      "start_frame": 4637,
+      "end_frame_exclusive": 4704
+    },
+    {
+      "scene": "049_L034p05",
+      "babak": 3,
+      "start_frame": 4704,
+      "end_frame_exclusive": 4777
+    },
+    {
+      "scene": "050_L035",
+      "babak": 3,
+      "start_frame": 4777,
+      "end_frame_exclusive": 4925
+    },
+    {
+      "scene": "051_L036",
+      "babak": 3,
+      "start_frame": 4925,
+      "end_frame_exclusive": 5102
+    },
+    {
+      "scene": "052_L037",
+      "babak": 3,
+      "start_frame": 5102,
+      "end_frame_exclusive": 5165
+    },
+    {
+      "scene": "053_L038",
+      "babak": 3,
+      "start_frame": 5165,
+      "end_frame_exclusive": 5387
+    },
+    {
+      "scene": "054_L039",
+      "babak": 3,
+      "start_frame": 5387,
+      "end_frame_exclusive": 5549
+    },
+    {
+      "scene": "055_L040",
+      "babak": 3,
+      "start_frame": 5549,
+      "end_frame_exclusive": 5599
+    },
+    {
+      "scene": "056_L041",
+      "babak": 3,
+      "start_frame": 5599,
+      "end_frame_exclusive": 5699
+    },
+    {
+      "scene": "057_L042",
+      "babak": 3,
+      "start_frame": 5699,
+      "end_frame_exclusive": 5918
+    },
+    {
+      "scene": "058_L043m02",
+      "babak": 3,
+      "start_frame": 5918,
+      "end_frame_exclusive": 5983
+    },
+    {
+      "scene": "059_L044",
+      "babak": 3,
+      "start_frame": 5983,
+      "end_frame_exclusive": 6056
+    },
+    {
+      "scene": "060_L045",
+      "babak": 3,
+      "start_frame": 6056,
+      "end_frame_exclusive": 6111
+    },
+    {
+      "scene": "061_L045p027",
+      "babak": 3,
+      "start_frame": 6111,
+      "end_frame_exclusive": 6159
+    },
+    {
+      "scene": "062_L045p05",
+      "babak": 3,
+      "start_frame": 6159,
+      "end_frame_exclusive": 6210
+    },
+    {
+      "scene": "063_L045p075",
+      "babak": 3,
+      "start_frame": 6210,
+      "end_frame_exclusive": 6273
+    },
+    {
+      "scene": "064_L046m04",
+      "babak": 3,
+      "start_frame": 6273,
+      "end_frame_exclusive": 6351
+    },
+    {
+      "scene": "065_L047",
+      "babak": 4,
+      "start_frame": 6351,
+      "end_frame_exclusive": 6549
+    },
+    {
+      "scene": "066_L047p07",
+      "babak": 4,
+      "start_frame": 6549,
+      "end_frame_exclusive": 6629
+    },
+    {
+      "scene": "067_L048",
+      "babak": 4,
+      "start_frame": 6629,
+      "end_frame_exclusive": 6706
+    },
+    {
+      "scene": "068_L048p06",
+      "babak": 4,
+      "start_frame": 6706,
+      "end_frame_exclusive": 6762
+    },
+    {
+      "scene": "069_L049",
+      "babak": 4,
+      "start_frame": 6762,
+      "end_frame_exclusive": 6899
+    },
+    {
+      "scene": "070_L050",
+      "babak": 4,
+      "start_frame": 6899,
+      "end_frame_exclusive": 6971
+    },
+    {
+      "scene": "071_L050p04",
+      "babak": 4,
+      "start_frame": 6971,
+      "end_frame_exclusive": 7034
+    },
+    {
+      "scene": "072_L050p075",
+      "babak": 4,
+      "start_frame": 7034,
+      "end_frame_exclusive": 7088
+    },
+    {
+      "scene": "073_L051",
+      "babak": 4,
+      "start_frame": 7088,
+      "end_frame_exclusive": 7152
+    },
+    {
+      "scene": "074_L052",
+      "babak": 4,
+      "start_frame": 7152,
+      "end_frame_exclusive": 7199
+    },
+    {
+      "scene": "075_L053",
+      "babak": 4,
+      "start_frame": 7199,
+      "end_frame_exclusive": 7377
+    },
+    {
+      "scene": "076_L054",
+      "babak": 4,
+      "start_frame": 7377,
+      "end_frame_exclusive": 7449
+    },
+    {
+      "scene": "077_L054p033",
+      "babak": 4,
+      "start_frame": 7449,
+      "end_frame_exclusive": 7521
+    },
+    {
+      "scene": "078_L054p066",
+      "babak": 4,
+      "start_frame": 7521,
+      "end_frame_exclusive": 7605
+    },
+    {
+      "scene": "079_L055",
+      "babak": 4,
+      "start_frame": 7605,
+      "end_frame_exclusive": 7691
+    },
+    {
+      "scene": "080_L056",
+      "babak": 4,
+      "start_frame": 7691,
+      "end_frame_exclusive": 7771
+    },
+    {
+      "scene": "081_L057",
+      "babak": 4,
+      "start_frame": 7771,
+      "end_frame_exclusive": 7857
+    },
+    {
+      "scene": "082_L058",
+      "babak": 4,
+      "start_frame": 7857,
+      "end_frame_exclusive": 8040
+    },
+    {
+      "scene": "083_L059",
+      "babak": 4,
+      "start_frame": 8040,
+      "end_frame_exclusive": 8189
+    },
+    {
+      "scene": "084_L059p062",
+      "babak": 4,
+      "start_frame": 8189,
+      "end_frame_exclusive": 8300
+    },
+    {
+      "scene": "085_L060",
+      "babak": 4,
+      "start_frame": 8300,
+      "end_frame_exclusive": 8369
+    },
+    {
+      "scene": "086_L061",
+      "babak": 4,
+      "start_frame": 8369,
+      "end_frame_exclusive": 8468
+    },
+    {
+      "scene": "087_L062",
+      "babak": 5,
+      "start_frame": 8468,
+      "end_frame_exclusive": 8716
+    },
+    {
+      "scene": "088_L063",
+      "babak": 5,
+      "start_frame": 8716,
+      "end_frame_exclusive": 8885
+    },
+    {
+      "scene": "089_L064",
+      "babak": 5,
+      "start_frame": 8885,
+      "end_frame_exclusive": 8920
+    },
+    {
+      "scene": "090_L065",
+      "babak": 5,
+      "start_frame": 8920,
+      "end_frame_exclusive": 8952
+    },
+    {
+      "scene": "091_L066",
+      "babak": 5,
+      "start_frame": 8952,
+      "end_frame_exclusive": 9014
+    },
+    {
+      "scene": "092_L067",
+      "babak": 5,
+      "start_frame": 9014,
+      "end_frame_exclusive": 9053
+    },
+    {
+      "scene": "093_L068",
+      "babak": 5,
+      "start_frame": 9053,
+      "end_frame_exclusive": 9143
+    },
+    {
+      "scene": "094_L068p045",
+      "babak": 5,
+      "start_frame": 9143,
+      "end_frame_exclusive": 9263
+    },
+    {
+      "scene": "095_L069",
+      "babak": 5,
+      "start_frame": 9263,
+      "end_frame_exclusive": 9301
+    },
+    {
+      "scene": "096_L070",
+      "babak": 5,
+      "start_frame": 9301,
+      "end_frame_exclusive": 9338
+    },
+    {
+      "scene": "097_L071",
+      "babak": 5,
+      "start_frame": 9338,
+      "end_frame_exclusive": 9383
+    },
+    {
+      "scene": "098_L072",
+      "babak": 5,
+      "start_frame": 9383,
+      "end_frame_exclusive": 9418
+    },
+    {
+      "scene": "099_L073",
+      "babak": 5,
+      "start_frame": 9418,
+      "end_frame_exclusive": 9606
+    },
+    {
+      "scene": "100_L074",
+      "babak": 5,
+      "start_frame": 9606,
+      "end_frame_exclusive": 9706
+    },
+    {
+      "scene": "101_L074p05",
+      "babak": 5,
+      "start_frame": 9706,
+      "end_frame_exclusive": 9769
+    },
+    {
+      "scene": "102_L074p082",
+      "babak": 5,
+      "start_frame": 9769,
+      "end_frame_exclusive": 9815
+    },
+    {
+      "scene": "103_L075",
+      "babak": 5,
+      "start_frame": 9815,
+      "end_frame_exclusive": 9875
+    },
+    {
+      "scene": "104_L076",
+      "babak": 5,
+      "start_frame": 9875,
+      "end_frame_exclusive": 10008
+    },
+    {
+      "scene": "105_L077",
+      "babak": 5,
+      "start_frame": 10008,
+      "end_frame_exclusive": 10166
+    },
+    {
+      "scene": "106_L078",
+      "babak": 5,
+      "start_frame": 10166,
+      "end_frame_exclusive": 10203
+    },
+    {
+      "scene": "107_L079",
+      "babak": 5,
+      "start_frame": 10203,
+      "end_frame_exclusive": 10269
+    },
+    {
+      "scene": "108_L080",
+      "babak": 5,
+      "start_frame": 10269,
+      "end_frame_exclusive": 10344
+    },
+    {
+      "scene": "109_L081",
+      "babak": 5,
+      "start_frame": 10344,
+      "end_frame_exclusive": 10571
+    },
+    {
+      "scene": "110_L082",
+      "babak": 5,
+      "start_frame": 10571,
+      "end_frame_exclusive": 10695
+    },
+    {
+      "scene": "111_L082p06",
+      "babak": 5,
+      "start_frame": 10695,
+      "end_frame_exclusive": 10787
+    },
+    {
+      "scene": "112_L083",
+      "babak": 5,
+      "start_frame": 10787,
+      "end_frame_exclusive": 10824
+    },
+    {
+      "scene": "113_L084",
+      "babak": 5,
+      "start_frame": 10824,
+      "end_frame_exclusive": 10885
+    },
+    {
+      "scene": "114_L085",
+      "babak": 5,
+      "start_frame": 10885,
+      "end_frame_exclusive": 10956
+    },
+    {
+      "scene": "115_L086",
+      "babak": 6,
+      "start_frame": 10956,
+      "end_frame_exclusive": 11129
+    },
+    {
+      "scene": "116_L087",
+      "babak": 6,
+      "start_frame": 11129,
+      "end_frame_exclusive": 11262
+    },
+    {
+      "scene": "117_L087p055",
+      "babak": 6,
+      "start_frame": 11262,
+      "end_frame_exclusive": 11377
+    },
+    {
+      "scene": "118_L088",
+      "babak": 6,
+      "start_frame": 11377,
+      "end_frame_exclusive": 11483
+    },
+    {
+      "scene": "119_L088p04",
+      "babak": 6,
+      "start_frame": 11483,
+      "end_frame_exclusive": 11568
+    },
+    {
+      "scene": "120_L088p072",
+      "babak": 6,
+      "start_frame": 11568,
+      "end_frame_exclusive": 11648
+    },
+    {
+      "scene": "121_L089",
+      "babak": 6,
+      "start_frame": 11648,
+      "end_frame_exclusive": 11695
+    },
+    {
+      "scene": "122_L090",
+      "babak": 6,
+      "start_frame": 11695,
+      "end_frame_exclusive": 11752
+    },
+    {
+      "scene": "123_L091",
+      "babak": 6,
+      "start_frame": 11752,
+      "end_frame_exclusive": 11847
+    },
+    {
+      "scene": "124_L092",
+      "babak": 6,
+      "start_frame": 11847,
+      "end_frame_exclusive": 11876
+    },
+    {
+      "scene": "125_L093",
+      "babak": 6,
+      "start_frame": 11876,
+      "end_frame_exclusive": 11912
+    },
+    {
+      "scene": "126_L094",
+      "babak": 6,
+      "start_frame": 11912,
+      "end_frame_exclusive": 12046
+    },
+    {
+      "scene": "127_L095",
+      "babak": 6,
+      "start_frame": 12046,
+      "end_frame_exclusive": 12280
+    },
+    {
+      "scene": "128_L096",
+      "babak": 6,
+      "start_frame": 12280,
+      "end_frame_exclusive": 12353
+    },
+    {
+      "scene": "129_L097",
+      "babak": 6,
+      "start_frame": 12353,
+      "end_frame_exclusive": 12411
+    },
+    {
+      "scene": "130_L097p035",
+      "babak": 6,
+      "start_frame": 12411,
+      "end_frame_exclusive": 12478
+    },
+    {
+      "scene": "131_L097p075",
+      "babak": 6,
+      "start_frame": 12478,
+      "end_frame_exclusive": 12530
+    },
+    {
+      "scene": "132_L098",
+      "babak": 6,
+      "start_frame": 12530,
+      "end_frame_exclusive": 12596
+    },
+    {
+      "scene": "133_L099",
+      "babak": 6,
+      "start_frame": 12596,
+      "end_frame_exclusive": 12713
+    },
+    {
+      "scene": "134_L100",
+      "babak": 6,
+      "start_frame": 12713,
+      "end_frame_exclusive": 12816
+    },
+    {
+      "scene": "135_L100p04",
+      "babak": 6,
+      "start_frame": 12816,
+      "end_frame_exclusive": 12984
+    },
+    {
+      "scene": "136_L101m03",
+      "babak": 6,
+      "start_frame": 12984,
+      "end_frame_exclusive": 13039
+    },
+    {
+      "scene": "137_L102",
+      "babak": 7,
+      "start_frame": 13039,
+      "end_frame_exclusive": 13139
+    },
+    {
+      "scene": "138_L102p08",
+      "babak": 7,
+      "start_frame": 13139,
+      "end_frame_exclusive": 13164
+    },
+    {
+      "scene": "139_L103",
+      "babak": 7,
+      "start_frame": 13164,
+      "end_frame_exclusive": 13326
+    },
+    {
+      "scene": "140_L104",
+      "babak": 7,
+      "start_frame": 13326,
+      "end_frame_exclusive": 13443
+    },
+    {
+      "scene": "141_L105",
+      "babak": 7,
+      "start_frame": 13443,
+      "end_frame_exclusive": 13499
+    },
+    {
+      "scene": "142_L105p06",
+      "babak": 7,
+      "start_frame": 13499,
+      "end_frame_exclusive": 13547
+    },
+    {
+      "scene": "143_L106",
+      "babak": 7,
+      "start_frame": 13547,
+      "end_frame_exclusive": 13581
+    },
+    {
+      "scene": "144_L107",
+      "babak": 7,
+      "start_frame": 13581,
+      "end_frame_exclusive": 13645
+    },
+    {
+      "scene": "145_L108",
+      "babak": 7,
+      "start_frame": 13645,
+      "end_frame_exclusive": 13912
+    },
+    {
+      "scene": "146_L109",
+      "babak": 7,
+      "start_frame": 13912,
+      "end_frame_exclusive": 14102
+    },
+    {
+      "scene": "147_L110",
+      "babak": 7,
+      "start_frame": 14102,
+      "end_frame_exclusive": 14194
+    },
+    {
+      "scene": "148_L111",
+      "babak": 7,
+      "start_frame": 14194,
+      "end_frame_exclusive": 14361
+    },
+    {
+      "scene": "149_L112",
+      "babak": 7,
+      "start_frame": 14361,
+      "end_frame_exclusive": 14464
+    },
+    {
+      "scene": "150_L113",
+      "babak": 7,
+      "start_frame": 14464,
+      "end_frame_exclusive": 14587
+    },
+    {
+      "scene": "151_L114",
+      "babak": 7,
+      "start_frame": 14587,
+      "end_frame_exclusive": 14627
+    },
+    {
+      "scene": "152_L115",
+      "babak": 7,
+      "start_frame": 14627,
+      "end_frame_exclusive": 14664
+    },
+    {
+      "scene": "153_L116",
+      "babak": 7,
+      "start_frame": 14664,
+      "end_frame_exclusive": 14698
+    },
+    {
+      "scene": "154_L117",
+      "babak": 7,
+      "start_frame": 14698,
+      "end_frame_exclusive": 14799
+    },
+    {
+      "scene": "155_L118",
+      "babak": 7,
+      "start_frame": 14799,
+      "end_frame_exclusive": 14835
+    },
+    {
+      "scene": "156_L119",
+      "babak": 7,
+      "start_frame": 14835,
+      "end_frame_exclusive": 14905
+    },
+    {
+      "scene": "157_L120",
+      "babak": 7,
+      "start_frame": 14905,
+      "end_frame_exclusive": 14958
+    },
+    {
+      "scene": "158_L121",
+      "babak": 7,
+      "start_frame": 14958,
+      "end_frame_exclusive": 15021
+    },
+    {
+      "scene": "159_L121p07",
+      "babak": 7,
+      "start_frame": 15021,
+      "end_frame_exclusive": 15061
+    },
+    {
+      "scene": "160_L122",
+      "babak": 7,
+      "start_frame": 15061,
+      "end_frame_exclusive": 15222
+    },
+    {
+      "scene": "161_L123",
+      "babak": 7,
+      "start_frame": 15222,
+      "end_frame_exclusive": 15372
+    },
+    {
+      "scene": "162_L123p055",
+      "babak": 7,
+      "start_frame": 15372,
+      "end_frame_exclusive": 15519
+    },
+    {
+      "scene": "163_L124",
+      "babak": 8,
+      "start_frame": 15519,
+      "end_frame_exclusive": 15737
+    },
+    {
+      "scene": "164_L125",
+      "babak": 8,
+      "start_frame": 15737,
+      "end_frame_exclusive": 15893
+    },
+    {
+      "scene": "165_L126",
+      "babak": 8,
+      "start_frame": 15893,
+      "end_frame_exclusive": 16032
+    },
+    {
+      "scene": "166_L126p06",
+      "babak": 8,
+      "start_frame": 16032,
+      "end_frame_exclusive": 16134
+    },
+    {
+      "scene": "167_L127",
+      "babak": 8,
+      "start_frame": 16134,
+      "end_frame_exclusive": 16236
+    },
+    {
+      "scene": "168_L128",
+      "babak": 8,
+      "start_frame": 16236,
+      "end_frame_exclusive": 16292
+    },
+    {
+      "scene": "169_L129",
+      "babak": 8,
+      "start_frame": 16292,
+      "end_frame_exclusive": 16353
+    },
+    {
+      "scene": "170_L130",
+      "babak": 8,
+      "start_frame": 16353,
+      "end_frame_exclusive": 16404
+    },
+    {
+      "scene": "171_L131",
+      "babak": 8,
+      "start_frame": 16404,
+      "end_frame_exclusive": 16589
+    },
+    {
+      "scene": "172_L132",
+      "babak": 8,
+      "start_frame": 16589,
+      "end_frame_exclusive": 16667
+    },
+    {
+      "scene": "173_L132p05",
+      "babak": 8,
+      "start_frame": 16667,
+      "end_frame_exclusive": 16751
+    },
+    {
+      "scene": "174_L133",
+      "babak": 8,
+      "start_frame": 16751,
+      "end_frame_exclusive": 16962
+    },
+    {
+      "scene": "175_L134",
+      "babak": 8,
+      "start_frame": 16962,
+      "end_frame_exclusive": 17126
+    },
+    {
+      "scene": "176_L135",
+      "babak": 8,
+      "start_frame": 17126,
+      "end_frame_exclusive": 17207
+    },
+    {
+      "scene": "177_L136",
+      "babak": 8,
+      "start_frame": 17207,
+      "end_frame_exclusive": 17393
+    },
+    {
+      "scene": "178_L137",
+      "babak": 8,
+      "start_frame": 17393,
+      "end_frame_exclusive": 17460
+    },
+    {
+      "scene": "179_L138",
+      "babak": 8,
+      "start_frame": 17460,
+      "end_frame_exclusive": 17505
+    },
+    {
+      "scene": "180_L139",
+      "babak": 8,
+      "start_frame": 17505,
+      "end_frame_exclusive": 17633
+    },
+    {
+      "scene": "181_L140",
+      "babak": 8,
+      "start_frame": 17633,
+      "end_frame_exclusive": 17766
+    },
+    {
+      "scene": "182_L141",
+      "babak": 8,
+      "start_frame": 17766,
+      "end_frame_exclusive": 17823
+    },
+    {
+      "scene": "183_L142",
+      "babak": 8,
+      "start_frame": 17823,
+      "end_frame_exclusive": 17891
+    },
+    {
+      "scene": "184_L143",
+      "babak": 8,
+      "start_frame": 17891,
+      "end_frame_exclusive": 17988
+    },
+    {
+      "scene": "185_L144",
+      "babak": 8,
+      "start_frame": 17988,
+      "end_frame_exclusive": 18194
+    },
+    {
+      "scene": "186_L145",
+      "babak": 8,
+      "start_frame": 18194,
+      "end_frame_exclusive": 18375
+    },
+    {
+      "scene": "187_L146",
+      "babak": 8,
+      "start_frame": 18375,
+      "end_frame_exclusive": 18504
+    },
+    {
+      "scene": "188_L147",
+      "babak": 8,
+      "start_frame": 18504,
+      "end_frame_exclusive": 18602
+    },
+    {
+      "scene": "189_L148",
+      "babak": 8,
+      "start_frame": 18602,
+      "end_frame_exclusive": 18650
+    },
+    {
+      "scene": "190_L149",
+      "babak": 8,
+      "start_frame": 18650,
+      "end_frame_exclusive": 18708
+    },
+    {
+      "scene": "191_L150",
+      "babak": 8,
+      "start_frame": 18708,
+      "end_frame_exclusive": 18853
+    },
+    {
+      "scene": "192_L151",
+      "babak": 8,
+      "start_frame": 18853,
+      "end_frame_exclusive": 19151
+    },
+    {
+      "scene": "193_L152",
+      "babak": 8,
+      "start_frame": 19151,
+      "end_frame_exclusive": 19460
+    },
+    {
+      "scene": "194_L153",
+      "babak": 8,
+      "start_frame": 19460,
+      "end_frame_exclusive": 19569
+    },
+    {
+      "scene": "195_L154",
+      "babak": 8,
+      "start_frame": 19569,
+      "end_frame_exclusive": 19739
+    },
+    {
+      "scene": "196_L155",
+      "babak": 8,
+      "start_frame": 19739,
+      "end_frame_exclusive": 19882
+    },
+    {
+      "scene": "197_L156",
+      "babak": 8,
+      "start_frame": 19882,
+      "end_frame_exclusive": 19955
+    },
+    {
+      "scene": "198_L156p05",
+      "babak": 8,
+      "start_frame": 19955,
+      "end_frame_exclusive": 20052
+    },
+    {
+      "scene": "199_L157",
+      "babak": 9,
+      "start_frame": 20052,
+      "end_frame_exclusive": 20321
+    },
+    {
+      "scene": "200_L158",
+      "babak": 9,
+      "start_frame": 20321,
+      "end_frame_exclusive": 20407
+    },
+    {
+      "scene": "201_L159",
+      "babak": 9,
+      "start_frame": 20407,
+      "end_frame_exclusive": 20459
+    },
+    {
+      "scene": "202_L160",
+      "babak": 9,
+      "start_frame": 20459,
+      "end_frame_exclusive": 20639
+    },
+    {
+      "scene": "203_L161",
+      "babak": 9,
+      "start_frame": 20639,
+      "end_frame_exclusive": 20858
+    },
+    {
+      "scene": "204_L162",
+      "babak": 9,
+      "start_frame": 20858,
+      "end_frame_exclusive": 21064
+    },
+    {
+      "scene": "205_L163",
+      "babak": 9,
+      "start_frame": 21064,
+      "end_frame_exclusive": 21165
+    },
+    {
+      "scene": "206_L164",
+      "babak": 9,
+      "start_frame": 21165,
+      "end_frame_exclusive": 21347
+    },
+    {
+      "scene": "207_L165",
+      "babak": 9,
+      "start_frame": 21347,
+      "end_frame_exclusive": 21447
+    },
+    {
+      "scene": "208_L166",
+      "babak": 9,
+      "start_frame": 21447,
+      "end_frame_exclusive": 21511
+    },
+    {
+      "scene": "209_L167",
+      "babak": 9,
+      "start_frame": 21511,
+      "end_frame_exclusive": 21579
+    },
+    {
+      "scene": "210_L168",
+      "babak": 9,
+      "start_frame": 21579,
+      "end_frame_exclusive": 21744
+    },
+    {
+      "scene": "211_L169",
+      "babak": 9,
+      "start_frame": 21744,
+      "end_frame_exclusive": 21818
+    },
+    {
+      "scene": "212_L170",
+      "babak": 9,
+      "start_frame": 21818,
+      "end_frame_exclusive": 21890
+    },
+    {
+      "scene": "213_L170p06",
+      "babak": 9,
+      "start_frame": 21890,
+      "end_frame_exclusive": 21947
+    },
+    {
+      "scene": "214_L171",
+      "babak": 9,
+      "start_frame": 21947,
+      "end_frame_exclusive": 21980
+    },
+    {
+      "scene": "215_L172",
+      "babak": 9,
+      "start_frame": 21980,
+      "end_frame_exclusive": 22013
+    },
+    {
+      "scene": "216_L173",
+      "babak": 9,
+      "start_frame": 22013,
+      "end_frame_exclusive": 22045
+    },
+    {
+      "scene": "217_L174",
+      "babak": 9,
+      "start_frame": 22045,
+      "end_frame_exclusive": 22081
+    },
+    {
+      "scene": "218_L175",
+      "babak": 9,
+      "start_frame": 22081,
+      "end_frame_exclusive": 22307
+    },
+    {
+      "scene": "219_L176",
+      "babak": 9,
+      "start_frame": 22307,
+      "end_frame_exclusive": 22552
+    },
+    {
+      "scene": "220_L177",
+      "babak": 9,
+      "start_frame": 22552,
+      "end_frame_exclusive": 22670
+    },
+    {
+      "scene": "221_L178",
+      "babak": 9,
+      "start_frame": 22670,
+      "end_frame_exclusive": 22733
+    },
+    {
+      "scene": "222_L179",
+      "babak": 9,
+      "start_frame": 22733,
+      "end_frame_exclusive": 22936
+    },
+    {
+      "scene": "223_L180",
+      "babak": 9,
+      "start_frame": 22936,
+      "end_frame_exclusive": 23138
+    },
+    {
+      "scene": "224_L181",
+      "babak": 9,
+      "start_frame": 23138,
+      "end_frame_exclusive": 23282
+    },
+    {
+      "scene": "225_L182",
+      "babak": 9,
+      "start_frame": 23282,
+      "end_frame_exclusive": 23370
+    },
+    {
+      "scene": "226_L182p055",
+      "babak": 9,
+      "start_frame": 23370,
+      "end_frame_exclusive": 23452
+    },
+    {
+      "scene": "227_L183",
+      "babak": 9,
+      "start_frame": 23452,
+      "end_frame_exclusive": 23475
+    },
+    {
+      "scene": "228_L184",
+      "babak": 9,
+      "start_frame": 23475,
+      "end_frame_exclusive": 23536
+    },
+    {
+      "scene": "229_L184p06",
+      "babak": 9,
+      "start_frame": 23536,
+      "end_frame_exclusive": 23587
+    },
+    {
+      "scene": "230_L185",
+      "babak": 9,
+      "start_frame": 23587,
+      "end_frame_exclusive": 23660
+    },
+    {
+      "scene": "231_L186",
+      "babak": 9,
+      "start_frame": 23660,
+      "end_frame_exclusive": 23785
+    },
+    {
+      "scene": "232_L186p06",
+      "babak": 9,
+      "start_frame": 23785,
+      "end_frame_exclusive": 23874
+    },
+    {
+      "scene": "233_L187",
+      "babak": 9,
+      "start_frame": 23874,
+      "end_frame_exclusive": 23949
+    },
+    {
+      "scene": "234_L188",
+      "babak": 10,
+      "start_frame": 23949,
+      "end_frame_exclusive": 24141
+    },
+    {
+      "scene": "235_L189",
+      "babak": 10,
+      "start_frame": 24141,
+      "end_frame_exclusive": 24382
+    },
+    {
+      "scene": "236_L190",
+      "babak": 10,
+      "start_frame": 24382,
+      "end_frame_exclusive": 24496
+    },
+    {
+      "scene": "237_L191",
+      "babak": 10,
+      "start_frame": 24496,
+      "end_frame_exclusive": 24645
+    },
+    {
+      "scene": "238_L192",
+      "babak": 10,
+      "start_frame": 24645,
+      "end_frame_exclusive": 24768
+    },
+    {
+      "scene": "239_L192p055",
+      "babak": 10,
+      "start_frame": 24768,
+      "end_frame_exclusive": 24875
+    },
+    {
+      "scene": "240_L193",
+      "babak": 10,
+      "start_frame": 24875,
+      "end_frame_exclusive": 25100
+    },
+    {
+      "scene": "241_L194",
+      "babak": 10,
+      "start_frame": 25100,
+      "end_frame_exclusive": 25239
+    },
+    {
+      "scene": "242_L195",
+      "babak": 10,
+      "start_frame": 25239,
+      "end_frame_exclusive": 25334
+    },
+    {
+      "scene": "243_L196",
+      "babak": 10,
+      "start_frame": 25334,
+      "end_frame_exclusive": 25415
+    },
+    {
+      "scene": "244_L197",
+      "babak": 10,
+      "start_frame": 25415,
+      "end_frame_exclusive": 25451
+    },
+    {
+      "scene": "245_L198",
+      "babak": 10,
+      "start_frame": 25451,
+      "end_frame_exclusive": 25486
+    },
+    {
+      "scene": "246_L199",
+      "babak": 10,
+      "start_frame": 25486,
+      "end_frame_exclusive": 25640
+    },
+    {
+      "scene": "247_L199p06",
+      "babak": 10,
+      "start_frame": 25640,
+      "end_frame_exclusive": 25748
+    },
+    {
+      "scene": "248_L200",
+      "babak": 10,
+      "start_frame": 25748,
+      "end_frame_exclusive": 25970
+    },
+    {
+      "scene": "249_L201",
+      "babak": 11,
+      "start_frame": 25970,
+      "end_frame_exclusive": 26161
+    },
+    {
+      "scene": "250_L202",
+      "babak": 11,
+      "start_frame": 26161,
+      "end_frame_exclusive": 26390
+    },
+    {
+      "scene": "251_L203",
+      "babak": 11,
+      "start_frame": 26390,
+      "end_frame_exclusive": 26451
+    },
+    {
+      "scene": "252_L204",
+      "babak": 11,
+      "start_frame": 26451,
+      "end_frame_exclusive": 26542
+    },
+    {
+      "scene": "253_L205",
+      "babak": 11,
+      "start_frame": 26542,
+      "end_frame_exclusive": 26654
+    },
+    {
+      "scene": "254_L205p055",
+      "babak": 11,
+      "start_frame": 26654,
+      "end_frame_exclusive": 26752
+    },
+    {
+      "scene": "255_L206",
+      "babak": 11,
+      "start_frame": 26752,
+      "end_frame_exclusive": 26802
+    },
+    {
+      "scene": "256_L207",
+      "babak": 11,
+      "start_frame": 26802,
+      "end_frame_exclusive": 26888
+    },
+    {
+      "scene": "257_L208",
+      "babak": 11,
+      "start_frame": 26888,
+      "end_frame_exclusive": 27011
+    },
+    {
+      "scene": "258_L208p06",
+      "babak": 11,
+      "start_frame": 27011,
+      "end_frame_exclusive": 27099
+    },
+    {
+      "scene": "259_L209",
+      "babak": 11,
+      "start_frame": 27099,
+      "end_frame_exclusive": 27136
+    },
+    {
+      "scene": "260_L209p018",
+      "babak": 11,
+      "start_frame": 27136,
+      "end_frame_exclusive": 27162
+    },
+    {
+      "scene": "261_L209p03",
+      "babak": 11,
+      "start_frame": 27162,
+      "end_frame_exclusive": 27193
+    },
+    {
+      "scene": "262_L209p045",
+      "babak": 11,
+      "start_frame": 27193,
+      "end_frame_exclusive": 27220
+    },
+    {
+      "scene": "263_L209p058",
+      "babak": 11,
+      "start_frame": 27220,
+      "end_frame_exclusive": 27256
+    },
+    {
+      "scene": "264_L209p075",
+      "babak": 11,
+      "start_frame": 27256,
+      "end_frame_exclusive": 27314
+    },
+    {
+      "scene": "265_L210",
+      "babak": 11,
+      "start_frame": 27314,
+      "end_frame_exclusive": 27433
+    },
+    {
+      "scene": "266_L211",
+      "babak": 11,
+      "start_frame": 27433,
+      "end_frame_exclusive": 27562
+    },
+    {
+      "scene": "267_L211p07",
+      "babak": 11,
+      "start_frame": 27562,
+      "end_frame_exclusive": 27627
+    },
+    {
+      "scene": "268_L212",
+      "babak": 11,
+      "start_frame": 27627,
+      "end_frame_exclusive": 27713
+    },
+    {
+      "scene": "269_L213",
+      "babak": 11,
+      "start_frame": 27713,
+      "end_frame_exclusive": 27783
+    },
+    {
+      "scene": "270_L213p05",
+      "babak": 11,
+      "start_frame": 27783,
+      "end_frame_exclusive": 27818
+    },
+    {
+      "scene": "271_L213p075",
+      "babak": 11,
+      "start_frame": 27818,
+      "end_frame_exclusive": 27868
+    },
+    {
+      "scene": "272_L214",
+      "babak": 11,
+      "start_frame": 27868,
+      "end_frame_exclusive": 28018
+    },
+    {
+      "scene": "273_L215",
+      "babak": 11,
+      "start_frame": 28018,
+      "end_frame_exclusive": 28217
+    },
+    {
+      "scene": "274_L215p07",
+      "babak": 11,
+      "start_frame": 28217,
+      "end_frame_exclusive": 28311
+    },
+    {
+      "scene": "275_L216",
+      "babak": 11,
+      "start_frame": 28311,
+      "end_frame_exclusive": 28402
+    },
+    {
+      "scene": "276_L217",
+      "babak": 11,
+      "start_frame": 28402,
+      "end_frame_exclusive": 28463
+    },
+    {
+      "scene": "277_L218",
+      "babak": 11,
+      "start_frame": 28463,
+      "end_frame_exclusive": 28540
+    },
+    {
+      "scene": "278_L219",
+      "babak": 11,
+      "start_frame": 28540,
+      "end_frame_exclusive": 28815
+    },
+    {
+      "scene": "279_L220",
+      "babak": 11,
+      "start_frame": 28815,
+      "end_frame_exclusive": 28925
+    },
+    {
+      "scene": "280_L220p055",
+      "babak": 11,
+      "start_frame": 28925,
+      "end_frame_exclusive": 29021
+    },
+    {
+      "scene": "281_L221",
+      "babak": 11,
+      "start_frame": 29021,
+      "end_frame_exclusive": 29090
+    },
+    {
+      "scene": "282_L221p055",
+      "babak": 11,
+      "start_frame": 29090,
+      "end_frame_exclusive": 29156
+    },
+    {
+      "scene": "283_L222",
+      "babak": 11,
+      "start_frame": 29156,
+      "end_frame_exclusive": 29194
+    },
+    {
+      "scene": "284_L223",
+      "babak": 11,
+      "start_frame": 29194,
+      "end_frame_exclusive": 29224
+    },
+    {
+      "scene": "285_L224",
+      "babak": 11,
+      "start_frame": 29224,
+      "end_frame_exclusive": 29301
+    },
+    {
+      "scene": "286_L225",
+      "babak": 12,
+      "start_frame": 29301,
+      "end_frame_exclusive": 29381
+    },
+    {
+      "scene": "287_L226",
+      "babak": 12,
+      "start_frame": 29381,
+      "end_frame_exclusive": 29456
+    },
+    {
+      "scene": "288_L227",
+      "babak": 12,
+      "start_frame": 29456,
+      "end_frame_exclusive": 29537
+    },
+    {
+      "scene": "289_L228",
+      "babak": 12,
+      "start_frame": 29537,
+      "end_frame_exclusive": 29574
+    },
+    {
+      "scene": "290_L229",
+      "babak": 12,
+      "start_frame": 29574,
+      "end_frame_exclusive": 29668
+    },
+    {
+      "scene": "291_L229p06",
+      "babak": 12,
+      "start_frame": 29668,
+      "end_frame_exclusive": 29737
+    },
+    {
+      "scene": "292_L230",
+      "babak": 12,
+      "start_frame": 29737,
+      "end_frame_exclusive": 29858
+    },
+    {
+      "scene": "293_L231",
+      "babak": 12,
+      "start_frame": 29858,
+      "end_frame_exclusive": 29942
+    },
+    {
+      "scene": "294_L231p06",
+      "babak": 12,
+      "start_frame": 29942,
+      "end_frame_exclusive": 30008
+    },
+    {
+      "scene": "295_L232",
+      "babak": 12,
+      "start_frame": 30008,
+      "end_frame_exclusive": 30066
+    },
+    {
+      "scene": "296_L233",
+      "babak": 12,
+      "start_frame": 30066,
+      "end_frame_exclusive": 30337
+    },
+    {
+      "scene": "297_L234",
+      "babak": 12,
+      "start_frame": 30337,
+      "end_frame_exclusive": 30550
+    },
+    {
+      "scene": "298_L235",
+      "babak": 12,
+      "start_frame": 30550,
+      "end_frame_exclusive": 30701
+    },
+    {
+      "scene": "299_L236",
+      "babak": 12,
+      "start_frame": 30701,
+      "end_frame_exclusive": 30884
+    },
+    {
+      "scene": "300_L237",
+      "babak": 12,
+      "start_frame": 30884,
+      "end_frame_exclusive": 31053
+    },
+    {
+      "scene": "301_L238",
+      "babak": 12,
+      "start_frame": 31053,
+      "end_frame_exclusive": 31180
+    },
+    {
+      "scene": "302_L239",
+      "babak": 12,
+      "start_frame": 31180,
+      "end_frame_exclusive": 31259
+    },
+    {
+      "scene": "303_L240",
+      "babak": 12,
+      "start_frame": 31259,
+      "end_frame_exclusive": 31347
+    },
+    {
+      "scene": "304_L241",
+      "babak": 12,
+      "start_frame": 31347,
+      "end_frame_exclusive": 31412
+    },
+    {
+      "scene": "305_L241p06",
+      "babak": 12,
+      "start_frame": 31412,
+      "end_frame_exclusive": 31473
+    },
+    {
+      "scene": "306_L242",
+      "babak": 12,
+      "start_frame": 31473,
+      "end_frame_exclusive": 31544
+    },
+    {
+      "scene": "307_L242p06",
+      "babak": 12,
+      "start_frame": 31544,
+      "end_frame_exclusive": 31616
+    },
+    {
+      "scene": "308_L243",
+      "babak": 13,
+      "start_frame": 31616,
+      "end_frame_exclusive": 31900
+    },
+    {
+      "scene": "309_L244",
+      "babak": 13,
+      "start_frame": 31900,
+      "end_frame_exclusive": 32097
+    },
+    {
+      "scene": "310_L245",
+      "babak": 13,
+      "start_frame": 32097,
+      "end_frame_exclusive": 32342
+    },
+    {
+      "scene": "311_L246",
+      "babak": 13,
+      "start_frame": 32342,
+      "end_frame_exclusive": 32564
+    },
+    {
+      "scene": "312_L247",
+      "babak": 13,
+      "start_frame": 32564,
+      "end_frame_exclusive": 32688
+    },
+    {
+      "scene": "313_L248",
+      "babak": 13,
+      "start_frame": 32688,
+      "end_frame_exclusive": 32956
+    },
+    {
+      "scene": "314_L249",
+      "babak": 13,
+      "start_frame": 32956,
+      "end_frame_exclusive": 33012
+    },
+    {
+      "scene": "315_L250",
+      "babak": 13,
+      "start_frame": 33012,
+      "end_frame_exclusive": 33139
+    },
+    {
+      "scene": "316_L250p05",
+      "babak": 13,
+      "start_frame": 33139,
+      "end_frame_exclusive": 33273
+    },
+    {
+      "scene": "317_L251",
+      "babak": 13,
+      "start_frame": 33273,
+      "end_frame_exclusive": 33562
+    },
+    {
+      "scene": "318_L252",
+      "babak": 13,
+      "start_frame": 33562,
+      "end_frame_exclusive": 33743
+    },
+    {
+      "scene": "319_L253",
+      "babak": 13,
+      "start_frame": 33743,
+      "end_frame_exclusive": 33992
+    },
+    {
+      "scene": "320_L254",
+      "babak": 13,
+      "start_frame": 33992,
+      "end_frame_exclusive": 34029
+    },
+    {
+      "scene": "321_L255",
+      "babak": 13,
+      "start_frame": 34029,
+      "end_frame_exclusive": 34242
+    },
+    {
+      "scene": "322_L256",
+      "babak": 13,
+      "start_frame": 34242,
+      "end_frame_exclusive": 34409
+    },
+    {
+      "scene": "323_L257",
+      "babak": 13,
+      "start_frame": 34409,
+      "end_frame_exclusive": 34523
+    },
+    {
+      "scene": "324_L257p05",
+      "babak": 13,
+      "start_frame": 34523,
+      "end_frame_exclusive": 34643
+    },
+    {
+      "scene": "325_L258",
+      "babak": 13,
+      "start_frame": 34643,
+      "end_frame_exclusive": 34726
+    },
+    {
+      "scene": "326_L258p05",
+      "babak": 13,
+      "start_frame": 34726,
+      "end_frame_exclusive": 34815
+    },
+    {
+      "scene": "327_L259",
+      "babak": 13,
+      "start_frame": 34815,
+      "end_frame_exclusive": 34950
+    },
+    {
+      "scene": "328_L260",
+      "babak": 14,
+      "start_frame": 34950,
+      "end_frame_exclusive": 35170
+    },
+    {
+      "scene": "329_L261",
+      "babak": 14,
+      "start_frame": 35170,
+      "end_frame_exclusive": 35370
+    },
+    {
+      "scene": "330_L262",
+      "babak": 14,
+      "start_frame": 35370,
+      "end_frame_exclusive": 35517
+    },
+    {
+      "scene": "331_L263",
+      "babak": 14,
+      "start_frame": 35517,
+      "end_frame_exclusive": 35847
+    },
+    {
+      "scene": "332_L264",
+      "babak": 14,
+      "start_frame": 35847,
+      "end_frame_exclusive": 35970
+    },
+    {
+      "scene": "333_L265",
+      "babak": 14,
+      "start_frame": 35970,
+      "end_frame_exclusive": 36197
+    },
+    {
+      "scene": "334_L266",
+      "babak": 14,
+      "start_frame": 36197,
+      "end_frame_exclusive": 36506
+    },
+    {
+      "scene": "335_L267",
+      "babak": 14,
+      "start_frame": 36506,
+      "end_frame_exclusive": 36775
+    },
+    {
+      "scene": "336_L268",
+      "babak": 14,
+      "start_frame": 36775,
+      "end_frame_exclusive": 36855
+    },
+    {
+      "scene": "337_L269",
+      "babak": 14,
+      "start_frame": 36855,
+      "end_frame_exclusive": 36926
+    },
+    {
+      "scene": "338_L270",
+      "babak": 14,
+      "start_frame": 36926,
+      "end_frame_exclusive": 37015
+    },
+    {
+      "scene": "339_L271",
+      "babak": 14,
+      "start_frame": 37015,
+      "end_frame_exclusive": 37099
+    },
+    {
+      "scene": "340_L272",
+      "babak": 14,
+      "start_frame": 37099,
+      "end_frame_exclusive": 37206
+    },
+    {
+      "scene": "341_L273",
+      "babak": 14,
+      "start_frame": 37206,
+      "end_frame_exclusive": 37330
+    },
+    {
+      "scene": "342_L274",
+      "babak": 14,
+      "start_frame": 37330,
+      "end_frame_exclusive": 37450
+    },
+    {
+      "scene": "343_L275",
+      "babak": 14,
+      "start_frame": 37450,
+      "end_frame_exclusive": 37580
+    },
+    {
+      "scene": "344_L276",
+      "babak": 14,
+      "start_frame": 37580,
+      "end_frame_exclusive": 37651
+    },
+    {
+      "scene": "345_L277",
+      "babak": 15,
+      "start_frame": 37651,
+      "end_frame_exclusive": 37881
+    },
+    {
+      "scene": "346_L278",
+      "babak": 15,
+      "start_frame": 37881,
+      "end_frame_exclusive": 38009
+    },
+    {
+      "scene": "347_L279",
+      "babak": 15,
+      "start_frame": 38009,
+      "end_frame_exclusive": 38054
+    },
+    {
+      "scene": "348_L280",
+      "babak": 15,
+      "start_frame": 38054,
+      "end_frame_exclusive": 38143
+    },
+    {
+      "scene": "349_L281",
+      "babak": 15,
+      "start_frame": 38143,
+      "end_frame_exclusive": 38357
+    },
+    {
+      "scene": "350_L282",
+      "babak": 15,
+      "start_frame": 38357,
+      "end_frame_exclusive": 38689
+    },
+    {
+      "scene": "351_L283",
+      "babak": 15,
+      "start_frame": 38689,
+      "end_frame_exclusive": 38966
+    },
+    {
+      "scene": "352_L285",
+      "babak": 15,
+      "start_frame": 38966,
+      "end_frame_exclusive": 39224
+    },
+    {
+      "scene": "353_L286",
+      "babak": 15,
+      "start_frame": 39224,
+      "end_frame_exclusive": 39386
+    },
+    {
+      "scene": "354_L287",
+      "babak": 15,
+      "start_frame": 39386,
+      "end_frame_exclusive": 39419
+    },
+    {
+      "scene": "355_L288",
+      "babak": 15,
+      "start_frame": 39419,
+      "end_frame_exclusive": 39439
+    },
+    {
+      "scene": "356_L289",
+      "babak": 15,
+      "start_frame": 39439,
+      "end_frame_exclusive": 39616
+    },
+    {
+      "scene": "357_L290",
+      "babak": 15,
+      "start_frame": 39616,
+      "end_frame_exclusive": 39807
+    },
+    {
+      "scene": "358_L291",
+      "babak": 15,
+      "start_frame": 39807,
+      "end_frame_exclusive": 39871
+    },
+    {
+      "scene": "359_L292",
+      "babak": 15,
+      "start_frame": 39871,
+      "end_frame_exclusive": 40044
+    },
+    {
+      "scene": "360_L293",
+      "babak": 15,
+      "start_frame": 40044,
+      "end_frame_exclusive": 40091
+    },
+    {
+      "scene": "361_L294",
+      "babak": 15,
+      "start_frame": 40091,
+      "end_frame_exclusive": 40338
+    },
+    {
+      "scene": "362_L295",
+      "babak": 15,
+      "start_frame": 40338,
+      "end_frame_exclusive": 40396
+    },
+    {
+      "scene": "363_L296",
+      "babak": 15,
+      "start_frame": 40396,
+      "end_frame_exclusive": 40507
+    },
+    {
+      "scene": "364_L297",
+      "babak": 15,
+      "start_frame": 40507,
+      "end_frame_exclusive": 40765
+    },
+    {
+      "scene": "365_L298",
+      "babak": 15,
+      "start_frame": 40765,
+      "end_frame_exclusive": 40917
+    },
+    {
+      "scene": "366_L299",
+      "babak": 16,
+      "start_frame": 40917,
+      "end_frame_exclusive": 41093
+    },
+    {
+      "scene": "367_L300",
+      "babak": 16,
+      "start_frame": 41093,
+      "end_frame_exclusive": 41290
+    },
+    {
+      "scene": "368_L301",
+      "babak": 16,
+      "start_frame": 41290,
+      "end_frame_exclusive": 41352
+    },
+    {
+      "scene": "369_L301p06",
+      "babak": 16,
+      "start_frame": 41352,
+      "end_frame_exclusive": 41399
+    },
+    {
+      "scene": "370_L302",
+      "babak": 16,
+      "start_frame": 41399,
+      "end_frame_exclusive": 41527
+    },
+    {
+      "scene": "371_L303",
+      "babak": 16,
+      "start_frame": 41527,
+      "end_frame_exclusive": 41813
+    },
+    {
+      "scene": "372_L304",
+      "babak": 16,
+      "start_frame": 41813,
+      "end_frame_exclusive": 41943
+    },
+    {
+      "scene": "373_L305",
+      "babak": 16,
+      "start_frame": 41943,
+      "end_frame_exclusive": 42124
+    },
+    {
+      "scene": "374_L306",
+      "babak": 16,
+      "start_frame": 42124,
+      "end_frame_exclusive": 42226
+    },
+    {
+      "scene": "375_L307",
+      "babak": 16,
+      "start_frame": 42226,
+      "end_frame_exclusive": 42483
+    },
+    {
+      "scene": "376_L308",
+      "babak": 16,
+      "start_frame": 42483,
+      "end_frame_exclusive": 42522
+    },
+    {
+      "scene": "377_L308p05",
+      "babak": 16,
+      "start_frame": 42522,
+      "end_frame_exclusive": 42566
+    },
+    {
+      "scene": "378_L309",
+      "babak": 16,
+      "start_frame": 42566,
+      "end_frame_exclusive": 42670
+    },
+    {
+      "scene": "379_L310",
+      "babak": 16,
+      "start_frame": 42670,
+      "end_frame_exclusive": 42907
+    },
+    {
+      "scene": "380_L311",
+      "babak": 16,
+      "start_frame": 42907,
+      "end_frame_exclusive": 43012
+    },
+    {
+      "scene": "381_L311p05",
+      "babak": 16,
+      "start_frame": 43012,
+      "end_frame_exclusive": 43128
+    },
+    {
+      "scene": "382_L312",
+      "babak": 16,
+      "start_frame": 43128,
+      "end_frame_exclusive": 43272
+    },
+    {
+      "scene": "383_L313",
+      "babak": 16,
+      "start_frame": 43272,
+      "end_frame_exclusive": 43430
+    },
+    {
+      "scene": "384_L314",
+      "babak": 16,
+      "start_frame": 43430,
+      "end_frame_exclusive": 43572
+    },
+    {
+      "scene": "385_L315",
+      "babak": 17,
+      "start_frame": 43572,
+      "end_frame_exclusive": 43714
+    },
+    {
+      "scene": "386_L316",
+      "babak": 17,
+      "start_frame": 43714,
+      "end_frame_exclusive": 43846
+    },
+    {
+      "scene": "387_L317",
+      "babak": 17,
+      "start_frame": 43846,
+      "end_frame_exclusive": 43918
+    },
+    {
+      "scene": "388_L318",
+      "babak": 17,
+      "start_frame": 43918,
+      "end_frame_exclusive": 43955
+    },
+    {
+      "scene": "389_L319",
+      "babak": 17,
+      "start_frame": 43955,
+      "end_frame_exclusive": 44003
+    },
+    {
+      "scene": "390_L320",
+      "babak": 17,
+      "start_frame": 44003,
+      "end_frame_exclusive": 44064
+    },
+    {
+      "scene": "391_L321",
+      "babak": 17,
+      "start_frame": 44064,
+      "end_frame_exclusive": 44172
+    },
+    {
+      "scene": "392_L322",
+      "babak": 17,
+      "start_frame": 44172,
+      "end_frame_exclusive": 44310
+    },
+    {
+      "scene": "393_L323",
+      "babak": 17,
+      "start_frame": 44310,
+      "end_frame_exclusive": 44415
+    },
+    {
+      "scene": "394_L324",
+      "babak": 17,
+      "start_frame": 44415,
+      "end_frame_exclusive": 44453
+    },
+    {
+      "scene": "395_L325",
+      "babak": 17,
+      "start_frame": 44453,
+      "end_frame_exclusive": 44516
+    },
+    {
+      "scene": "396_L326",
+      "babak": 17,
+      "start_frame": 44516,
+      "end_frame_exclusive": 44590
+    },
+    {
+      "scene": "397_L327",
+      "babak": 17,
+      "start_frame": 44590,
+      "end_frame_exclusive": 44674
+    },
+    {
+      "scene": "398_L328",
+      "babak": 17,
+      "start_frame": 44674,
+      "end_frame_exclusive": 44812
+    },
+    {
+      "scene": "399_L328p04",
+      "babak": 17,
+      "start_frame": 44812,
+      "end_frame_exclusive": 44916
+    },
+    {
+      "scene": "400_L328p07",
+      "babak": 17,
+      "start_frame": 44916,
+      "end_frame_exclusive": 45029
+    },
+    {
+      "scene": "401_L329",
+      "babak": 17,
+      "start_frame": 45029,
+      "end_frame_exclusive": 45168
+    },
+    {
+      "scene": "402_L330",
+      "babak": 17,
+      "start_frame": 45168,
+      "end_frame_exclusive": 45215
+    },
+    {
+      "scene": "403_L331",
+      "babak": 17,
+      "start_frame": 45215,
+      "end_frame_exclusive": 45246
+    },
+    {
+      "scene": "404_L332",
+      "babak": 17,
+      "start_frame": 45246,
+      "end_frame_exclusive": 45531
+    },
+    {
+      "scene": "405_L333",
+      "babak": 17,
+      "start_frame": 45531,
+      "end_frame_exclusive": 45743
+    },
+    {
+      "scene": "406_L334",
+      "babak": 17,
+      "start_frame": 45743,
+      "end_frame_exclusive": 45918
+    },
+    {
+      "scene": "407_L335",
+      "babak": 17,
+      "start_frame": 45918,
+      "end_frame_exclusive": 46100
+    },
+    {
+      "scene": "408_L336",
+      "babak": 17,
+      "start_frame": 46100,
+      "end_frame_exclusive": 46414
+    },
+    {
+      "scene": "409_L337",
+      "babak": 18,
+      "start_frame": 46414,
+      "end_frame_exclusive": 46614
+    },
+    {
+      "scene": "410_L338",
+      "babak": 18,
+      "start_frame": 46614,
+      "end_frame_exclusive": 46765
+    },
+    {
+      "scene": "411_L339",
+      "babak": 18,
+      "start_frame": 46765,
+      "end_frame_exclusive": 46971
+    },
+    {
+      "scene": "412_L340",
+      "babak": 18,
+      "start_frame": 46971,
+      "end_frame_exclusive": 47116
+    },
+    {
+      "scene": "413_L341",
+      "babak": 18,
+      "start_frame": 47116,
+      "end_frame_exclusive": 47293
+    },
+    {
+      "scene": "414_L342",
+      "babak": 18,
+      "start_frame": 47293,
+      "end_frame_exclusive": 47374
+    },
+    {
+      "scene": "415_L343",
+      "babak": 18,
+      "start_frame": 47374,
+      "end_frame_exclusive": 47672
+    },
+    {
+      "scene": "416_L344",
+      "babak": 18,
+      "start_frame": 47672,
+      "end_frame_exclusive": 47772
+    },
+    {
+      "scene": "417_L344p05",
+      "babak": 18,
+      "start_frame": 47772,
+      "end_frame_exclusive": 47878
+    },
+    {
+      "scene": "418_L345",
+      "babak": 18,
+      "start_frame": 47878,
+      "end_frame_exclusive": 48063
+    },
+    {
+      "scene": "419_L346",
+      "babak": 18,
+      "start_frame": 48063,
+      "end_frame_exclusive": 48128
+    },
+    {
+      "scene": "420_L347",
+      "babak": 18,
+      "start_frame": 48128,
+      "end_frame_exclusive": 48204
+    },
+    {
+      "scene": "421_L348",
+      "babak": 18,
+      "start_frame": 48204,
+      "end_frame_exclusive": 48249
+    },
+    {
+      "scene": "422_L349",
+      "babak": 18,
+      "start_frame": 48249,
+      "end_frame_exclusive": 48358
+    },
+    {
+      "scene": "423_L349p06",
+      "babak": 18,
+      "start_frame": 48358,
+      "end_frame_exclusive": 48437
+    },
+    {
+      "scene": "424_L350",
+      "babak": 18,
+      "start_frame": 48437,
+      "end_frame_exclusive": 48509
+    },
+    {
+      "scene": "425_L351",
+      "babak": 18,
+      "start_frame": 48509,
+      "end_frame_exclusive": 48587
+    },
+    {
+      "scene": "426_L352",
+      "babak": 18,
+      "start_frame": 48587,
+      "end_frame_exclusive": 48638
+    },
+    {
+      "scene": "427_L353",
+      "babak": 18,
+      "start_frame": 48638,
+      "end_frame_exclusive": 48677
+    },
+    {
+      "scene": "428_L354",
+      "babak": 18,
+      "start_frame": 48677,
+      "end_frame_exclusive": 48743
+    },
+    {
+      "scene": "429_L355",
+      "babak": 19,
+      "start_frame": 48743,
+      "end_frame_exclusive": 48919
+    },
+    {
+      "scene": "430_L355p055",
+      "babak": 19,
+      "start_frame": 48919,
+      "end_frame_exclusive": 49050
+    },
+    {
+      "scene": "431_L356",
+      "babak": 19,
+      "start_frame": 49050,
+      "end_frame_exclusive": 49184
+    },
+    {
+      "scene": "432_L356p06",
+      "babak": 19,
+      "start_frame": 49184,
+      "end_frame_exclusive": 49294
+    },
+    {
+      "scene": "433_L357",
+      "babak": 19,
+      "start_frame": 49294,
+      "end_frame_exclusive": 49357
+    },
+    {
+      "scene": "434_L358",
+      "babak": 19,
+      "start_frame": 49357,
+      "end_frame_exclusive": 49399
+    },
+    {
+      "scene": "435_L359",
+      "babak": 19,
+      "start_frame": 49399,
+      "end_frame_exclusive": 49444
+    },
+    {
+      "scene": "436_L360",
+      "babak": 19,
+      "start_frame": 49444,
+      "end_frame_exclusive": 49605
+    },
+    {
+      "scene": "437_L361",
+      "babak": 19,
+      "start_frame": 49605,
+      "end_frame_exclusive": 49803
+    },
+    {
+      "scene": "438_L362",
+      "babak": 19,
+      "start_frame": 49803,
+      "end_frame_exclusive": 49874
+    },
+    {
+      "scene": "439_L363",
+      "babak": 19,
+      "start_frame": 49874,
+      "end_frame_exclusive": 49952
+    },
+    {
+      "scene": "440_L363p05",
+      "babak": 19,
+      "start_frame": 49952,
+      "end_frame_exclusive": 50055
+    },
+    {
+      "scene": "441_L364",
+      "babak": 20,
+      "start_frame": 50055,
+      "end_frame_exclusive": 50187
+    },
+    {
+      "scene": "442_L365",
+      "babak": 20,
+      "start_frame": 50187,
+      "end_frame_exclusive": 50443
+    },
+    {
+      "scene": "443_L366",
+      "babak": 20,
+      "start_frame": 50443,
+      "end_frame_exclusive": 50583
+    },
+    {
+      "scene": "444_L367",
+      "babak": 20,
+      "start_frame": 50583,
+      "end_frame_exclusive": 50705
+    },
+    {
+      "scene": "445_L368",
+      "babak": 20,
+      "start_frame": 50705,
+      "end_frame_exclusive": 50779
+    },
+    {
+      "scene": "446_L369",
+      "babak": 20,
+      "start_frame": 50779,
+      "end_frame_exclusive": 50861
+    },
+    {
+      "scene": "447_L369p06",
+      "babak": 20,
+      "start_frame": 50861,
+      "end_frame_exclusive": 50926
+    },
+    {
+      "scene": "448_L370",
+      "babak": 20,
+      "start_frame": 50926,
+      "end_frame_exclusive": 50997
+    },
+    {
+      "scene": "449_L371",
+      "babak": 20,
+      "start_frame": 50997,
+      "end_frame_exclusive": 51268
+    },
+    {
+      "scene": "450_L372",
+      "babak": 20,
+      "start_frame": 51268,
+      "end_frame_exclusive": 51368
+    },
+    {
+      "scene": "451_L373m015",
+      "babak": 20,
+      "start_frame": 51368,
+      "end_frame_exclusive": 51428
+    },
+    {
+      "scene": "452_L374",
+      "babak": 20,
+      "start_frame": 51428,
+      "end_frame_exclusive": 51621
+    },
+    {
+      "scene": "453_L375",
+      "babak": 20,
+      "start_frame": 51621,
+      "end_frame_exclusive": 51682
+    },
+    {
+      "scene": "454_L376",
+      "babak": 20,
+      "start_frame": 51682,
+      "end_frame_exclusive": 51756
+    },
+    {
+      "scene": "455_L377",
+      "babak": 20,
+      "start_frame": 51756,
+      "end_frame_exclusive": 51804
+    },
+    {
+      "scene": "456_L378",
+      "babak": 20,
+      "start_frame": 51804,
+      "end_frame_exclusive": 51842
+    },
+    {
+      "scene": "457_L379",
+      "babak": 20,
+      "start_frame": 51842,
+      "end_frame_exclusive": 51907
+    },
+    {
+      "scene": "458_L380",
+      "babak": 20,
+      "start_frame": 51907,
+      "end_frame_exclusive": 51979
+    },
+    {
+      "scene": "459_L381",
+      "babak": 20,
+      "start_frame": 51979,
+      "end_frame_exclusive": 52182
+    },
+    {
+      "scene": "460_L382",
+      "babak": 20,
+      "start_frame": 52182,
+      "end_frame_exclusive": 52297
+    },
+    {
+      "scene": "461_L383",
+      "babak": 20,
+      "start_frame": 52297,
+      "end_frame_exclusive": 52528
+    },
+    {
+      "scene": "462_L384",
+      "babak": 20,
+      "start_frame": 52528,
+      "end_frame_exclusive": 52611
+    },
+    {
+      "scene": "463_L385",
+      "babak": 20,
+      "start_frame": 52611,
+      "end_frame_exclusive": 52748
+    },
+    {
+      "scene": "464_L385e",
+      "babak": 20,
+      "start_frame": 52748,
+      "end_frame_exclusive": 52849
+    }
+  ],
+  "changes": [],
+  "cues": [
+    {
+      "id": "M0",
+      "file": "BGM/M0_Takdir.mp3",
+      "event": "001_L001/mulai",
+      "anchor_s": 0.0,
+      "anchor_frame": 0,
+      "film_in_s": 0.0,
+      "film_out_s": 10.866667,
+      "source_in_s": 0.0,
+      "source_out_s": 10.866667,
+      "duration_s": 10.866667,
+      "gain_db": -7,
+      "pan": 0,
+      "fade_in_s": 0.18,
+      "fade_out_s": 0.45
+    },
+    {
+      "id": "F48",
+      "file": "SFX/F48_Sunyi.mp3",
+      "event": "001_L001/sunyi",
+      "anchor_s": 0.0,
+      "anchor_frame": 0,
+      "film_in_s": 0,
+      "film_out_s": 8.96,
+      "source_in_s": 0.04,
+      "source_out_s": 9.0,
+      "duration_s": 8.96,
+      "gain_db": -13.4,
+      "pan": -0.12,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F1",
+      "file": "SFX/F1_Judul.mp3",
+      "event": "006_L003ea015/judul",
+      "anchor_s": 10.866667,
+      "anchor_frame": 326,
+      "film_in_s": 10.626667,
+      "film_out_s": 14.626667,
+      "source_in_s": 0,
+      "source_out_s": 4.0,
+      "duration_s": 4.0,
+      "gain_db": -5.4,
+      "pan": -0.12,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "M0",
+      "file": "BGM/M0_Takdir.mp3",
+      "event": "006_L003ea015/mulai",
+      "anchor_s": 10.866667,
+      "anchor_frame": 326,
+      "film_in_s": 10.866667,
+      "film_out_s": 40.666667,
+      "source_in_s": 0.0,
+      "source_out_s": 29.8,
+      "duration_s": 29.8,
+      "gain_db": -7,
+      "pan": 0,
+      "fade_in_s": 0.18,
+      "fade_out_s": 0.35
+    },
+    {
+      "id": "F33",
+      "file": "SFX/F33_Api.mp3",
+      "event": "007_L005/api",
+      "anchor_s": 18.866667,
+      "anchor_frame": 566,
+      "film_in_s": 18.796667,
+      "film_out_s": 23.776667,
+      "source_in_s": 0.02,
+      "source_out_s": 5.0,
+      "duration_s": 4.98,
+      "gain_db": -14.6,
+      "pan": -0.4,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F6",
+      "file": "SFX/F6_Ciprat.mp3",
+      "event": "007_L005/ciprat",
+      "anchor_s": 20.733333,
+      "anchor_frame": 622,
+      "film_in_s": 20.573333,
+      "film_out_s": 22.573333,
+      "source_in_s": 0,
+      "source_out_s": 2.0,
+      "duration_s": 2.0,
+      "gain_db": -12.0,
+      "pan": 0.2,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F27",
+      "file": "SFX/F27_Petir.mp3",
+      "event": "007_L005/petir",
+      "anchor_s": 23.033333,
+      "anchor_frame": 691,
+      "film_in_s": 22.933333,
+      "film_out_s": 24.233333,
+      "source_in_s": 0,
+      "source_out_s": 1.3,
+      "duration_s": 1.3,
+      "gain_db": -12.0,
+      "pan": 0.5,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F35",
+      "file": "SFX/F35_Angin.mp3",
+      "event": "008_L006/angin",
+      "anchor_s": 26.666667,
+      "anchor_frame": 800,
+      "film_in_s": 26.596667,
+      "film_out_s": 31.466667,
+      "source_in_s": 0.13,
+      "source_out_s": 5.0,
+      "duration_s": 4.87,
+      "gain_db": -16.8,
+      "pan": -0.24,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "M0",
+      "file": "BGM/M0_Takdir.mp3",
+      "event": "006_L003ea015/mulai",
+      "anchor_s": 40.316667,
+      "anchor_frame": 1210,
+      "film_in_s": 40.316667,
+      "film_out_s": 70.116667,
+      "source_in_s": 0,
+      "source_out_s": 29.8,
+      "duration_s": 29.8,
+      "gain_db": -7,
+      "pan": 0,
+      "fade_in_s": 0.35,
+      "fade_out_s": 0.35
+    },
+    {
+      "id": "F9",
+      "file": "SFX/F9_Komedi.mp3",
+      "event": "016_L014/komedi",
+      "anchor_s": 56.166667,
+      "anchor_frame": 1685,
+      "film_in_s": 56.026667,
+      "film_out_s": 57.326667,
+      "source_in_s": 0,
+      "source_out_s": 1.3,
+      "duration_s": 1.3,
+      "gain_db": -17.4,
+      "pan": -0.12,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F2",
+      "file": "SFX/F2_Hadiah.mp3",
+      "event": "017_L015/hadiah",
+      "anchor_s": 56.733333,
+      "anchor_frame": 1702,
+      "film_in_s": 56.553333,
+      "film_out_s": 59.553333,
+      "source_in_s": 0,
+      "source_out_s": 3.0,
+      "duration_s": 3.0,
+      "gain_db": -13.4,
+      "pan": -0.12,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "M0",
+      "file": "BGM/M0_Takdir.mp3",
+      "event": "006_L003ea015/mulai",
+      "anchor_s": 69.766667,
+      "anchor_frame": 2093,
+      "film_in_s": 69.766667,
+      "film_out_s": 95.766667,
+      "source_in_s": 0,
+      "source_out_s": 26.0,
+      "duration_s": 26.0,
+      "gain_db": -7,
+      "pan": 0,
+      "fade_in_s": 0.35,
+      "fade_out_s": 0.45
+    },
+    {
+      "id": "F41",
+      "file": "SFX/F41_Retak.mp3",
+      "event": "027_L018/retak",
+      "anchor_s": 77.3,
+      "anchor_frame": 2319,
+      "film_in_s": 77.23,
+      "film_out_s": 82.21,
+      "source_in_s": 0.02,
+      "source_out_s": 5.0,
+      "duration_s": 4.98,
+      "gain_db": -13.2,
+      "pan": 0.24,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F48",
+      "file": "SFX/F48_Sunyi.mp3",
+      "event": "028_L018p035/sunyi",
+      "anchor_s": 79.233333,
+      "anchor_frame": 2377,
+      "film_in_s": 79.193333,
+      "film_out_s": 88.193333,
+      "source_in_s": 0,
+      "source_out_s": 9.0,
+      "duration_s": 9.0,
+      "gain_db": -20.6,
+      "pan": 0.12,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F42",
+      "file": "SFX/F42_Angkat.mp3",
+      "event": "029_L018p062/angkat",
+      "anchor_s": 80.7,
+      "anchor_frame": 2421,
+      "film_in_s": 80.63,
+      "film_out_s": 90.33,
+      "source_in_s": 0.3,
+      "source_out_s": 10.0,
+      "duration_s": 9.7,
+      "gain_db": -11.4,
+      "pan": -0.12,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F49",
+      "file": "SFX/F49_Gravitasi.mp3",
+      "event": "029_L018p062/gravitasi",
+      "anchor_s": 81.2,
+      "anchor_frame": 2436,
+      "film_in_s": 81.15,
+      "film_out_s": 89.15,
+      "source_in_s": 0,
+      "source_out_s": 8.0,
+      "duration_s": 8.0,
+      "gain_db": -17.4,
+      "pan": -0.12,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F12",
+      "file": "SFX/F12_Pesawat.mp3",
+      "event": "032_L021/pesawat",
+      "anchor_s": 87.266667,
+      "anchor_frame": 2618,
+      "film_in_s": 87.196667,
+      "film_out_s": 94.196667,
+      "source_in_s": 0,
+      "source_out_s": 7.0,
+      "duration_s": 7.0,
+      "gain_db": -15.4,
+      "pan": 0.5,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F47",
+      "file": "SFX/F47_Klik.mp3",
+      "event": "033_L022/klik",
+      "anchor_s": 92.833333,
+      "anchor_frame": 2785,
+      "film_in_s": 92.773333,
+      "film_out_s": 93.773333,
+      "source_in_s": 0,
+      "source_out_s": 1.0,
+      "duration_s": 1.0,
+      "gain_db": -14.0,
+      "pan": 0.0,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "M0",
+      "file": "BGM/M0_Takdir.mp3",
+      "event": "034_L023/mulai",
+      "anchor_s": 95.766667,
+      "anchor_frame": 2873,
+      "film_in_s": 95.766667,
+      "film_out_s": 106.966667,
+      "source_in_s": 12.04,
+      "source_out_s": 23.24,
+      "duration_s": 11.2,
+      "gain_db": -8,
+      "pan": 0,
+      "fade_in_s": 0.18,
+      "fade_out_s": 0.45
+    },
+    {
+      "id": "F43",
+      "file": "SFX/F43_Puing.mp3",
+      "event": "034_L023/puing",
+      "anchor_s": 101.033333,
+      "anchor_frame": 3031,
+      "film_in_s": 100.973333,
+      "film_out_s": 104.973333,
+      "source_in_s": 0,
+      "source_out_s": 4.0,
+      "duration_s": 4.0,
+      "gain_db": -16.6,
+      "pan": 0.12,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F9",
+      "file": "SFX/F9_Komedi.mp3",
+      "event": "035_L024/komedi",
+      "anchor_s": 105.466667,
+      "anchor_frame": 3164,
+      "film_in_s": 105.326667,
+      "film_out_s": 106.626667,
+      "source_in_s": 0,
+      "source_out_s": 1.3,
+      "duration_s": 1.3,
+      "gain_db": -16.8,
+      "pan": -0.24,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "M5",
+      "file": "BGM/M5_Arka.mp3",
+      "event": "036_L025/mulai",
+      "anchor_s": 106.966667,
+      "anchor_frame": 3209,
+      "film_in_s": 106.966667,
+      "film_out_s": 136.866667,
+      "source_in_s": 30.0,
+      "source_out_s": 59.9,
+      "duration_s": 29.9,
+      "gain_db": -8,
+      "pan": 0,
+      "fade_in_s": 0.18,
+      "fade_out_s": 0.35
+    },
+    {
+      "id": "F21",
+      "file": "SFX/F21_Kain.mp3",
+      "event": "038_L026p055/kain",
+      "anchor_s": 116.066667,
+      "anchor_frame": 3482,
+      "film_in_s": 115.816667,
+      "film_out_s": 117.016667,
+      "source_in_s": 0,
+      "source_out_s": 1.2,
+      "duration_s": 1.2,
+      "gain_db": -21.2,
+      "pan": 0.24,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F3",
+      "file": "SFX/F3_Kacamata.mp3",
+      "event": "038_L026p055/kacamata",
+      "anchor_s": 117.133333,
+      "anchor_frame": 3514,
+      "film_in_s": 117.053333,
+      "film_out_s": 118.753333,
+      "source_in_s": 0.3,
+      "source_out_s": 2.0,
+      "duration_s": 1.7,
+      "gain_db": -15.2,
+      "pan": 0.24,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F48",
+      "file": "SFX/F48_Sunyi.mp3",
+      "event": "043_L031/sunyi",
+      "anchor_s": 130.833333,
+      "anchor_frame": 3925,
+      "film_in_s": 130.793333,
+      "film_out_s": 139.793333,
+      "source_in_s": 0,
+      "source_out_s": 9.0,
+      "duration_s": 9.0,
+      "gain_db": -16.6,
+      "pan": 0.12,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "M5",
+      "file": "BGM/M5_Arka.mp3",
+      "event": "036_L025/mulai",
+      "anchor_s": 136.516667,
+      "anchor_frame": 4095,
+      "film_in_s": 136.516667,
+      "film_out_s": 148.533333,
+      "source_in_s": 0,
+      "source_out_s": 12.016667,
+      "duration_s": 12.016667,
+      "gain_db": -8,
+      "pan": 0,
+      "fade_in_s": 0.35,
+      "fade_out_s": 0.45
+    },
+    {
+      "id": "F32",
+      "file": "SFX/F32_Bintang.mp3",
+      "event": "045_L032/bintang",
+      "anchor_s": 138.533333,
+      "anchor_frame": 4156,
+      "film_in_s": 138.283333,
+      "film_out_s": 142.263333,
+      "source_in_s": 0.02,
+      "source_out_s": 4.0,
+      "duration_s": 3.98,
+      "gain_db": -13.4,
+      "pan": -0.12,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F0",
+      "file": "SFX/F0_Lonceng.mp3",
+      "event": "046_L032p055/lonceng",
+      "anchor_s": 147.133333,
+      "anchor_frame": 4414,
+      "film_in_s": 147.053333,
+      "film_out_s": 154.013333,
+      "source_in_s": 0.04,
+      "source_out_s": 7.0,
+      "duration_s": 6.96,
+      "gain_db": -8.8,
+      "pan": -0.24,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "M1",
+      "file": "BGM/M1_Bambang.mp3",
+      "event": "047_L033/mulai",
+      "anchor_s": 148.533333,
+      "anchor_frame": 4456,
+      "film_in_s": 148.533333,
+      "film_out_s": 166.383333,
+      "source_in_s": 0.0,
+      "source_out_s": 17.85,
+      "duration_s": 17.85,
+      "gain_db": -7,
+      "pan": 0,
+      "fade_in_s": 0.18,
+      "fade_out_s": 0.35
+    },
+    {
+      "id": "F5",
+      "file": "SFX/F5_Sedot.mp3",
+      "event": "047_L033/sedot",
+      "anchor_s": 152.766667,
+      "anchor_frame": 4583,
+      "film_in_s": 152.696667,
+      "film_out_s": 157.436667,
+      "source_in_s": 0.26,
+      "source_out_s": 5.0,
+      "duration_s": 4.74,
+      "gain_db": -14.0,
+      "pan": 0.0,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F11",
+      "file": "SFX/F11_Kota.mp3",
+      "event": "050_L035/kota",
+      "anchor_s": 159.233333,
+      "anchor_frame": 4777,
+      "film_in_s": 159.203333,
+      "film_out_s": 171.203333,
+      "source_in_s": 0,
+      "source_out_s": 12.0,
+      "duration_s": 12.0,
+      "gain_db": -24.6,
+      "pan": 0.12,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F4",
+      "file": "SFX/F4_Ombak.mp3",
+      "event": "051_L036/ombak",
+      "anchor_s": 164.166667,
+      "anchor_frame": 4925,
+      "film_in_s": 164.136667,
+      "film_out_s": 173.136667,
+      "source_in_s": 0,
+      "source_out_s": 9.0,
+      "duration_s": 9.0,
+      "gain_db": -24.8,
+      "pan": -0.24,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "M1",
+      "file": "BGM/M1_Bambang.mp3",
+      "event": "047_L033/mulai",
+      "anchor_s": 166.033333,
+      "anchor_frame": 4981,
+      "film_in_s": 166.033333,
+      "film_out_s": 183.833333,
+      "source_in_s": 22.1,
+      "source_out_s": 39.9,
+      "duration_s": 17.8,
+      "gain_db": -7,
+      "pan": 0,
+      "fade_in_s": 0.35,
+      "fade_out_s": 0.35
+    },
+    {
+      "id": "F7",
+      "file": "SFX/F7_Buih.mp3",
+      "event": "053_L038/buih",
+      "anchor_s": 173.633333,
+      "anchor_frame": 5209,
+      "film_in_s": 173.563333,
+      "film_out_s": 179.733333,
+      "source_in_s": 0.83,
+      "source_out_s": 7.0,
+      "duration_s": 6.17,
+      "gain_db": -17.2,
+      "pan": 0.24,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F6",
+      "file": "SFX/F6_Ciprat.mp3",
+      "event": "054_L039/ciprat",
+      "anchor_s": 182.933333,
+      "anchor_frame": 5488,
+      "film_in_s": 182.773333,
+      "film_out_s": 184.773333,
+      "source_in_s": 0,
+      "source_out_s": 2.0,
+      "duration_s": 2.0,
+      "gain_db": -15.2,
+      "pan": 0.24,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "M1",
+      "file": "BGM/M1_Bambang.mp3",
+      "event": "047_L033/mulai",
+      "anchor_s": 183.483333,
+      "anchor_frame": 5504,
+      "film_in_s": 183.483333,
+      "film_out_s": 201.333333,
+      "source_in_s": 0,
+      "source_out_s": 17.85,
+      "duration_s": 17.85,
+      "gain_db": -7,
+      "pan": 0,
+      "fade_in_s": 0.35,
+      "fade_out_s": 0.35
+    },
+    {
+      "id": "F8",
+      "file": "SFX/F8_Pintu.mp3",
+      "event": "055_L040/pintu",
+      "anchor_s": 185.666667,
+      "anchor_frame": 5570,
+      "film_in_s": 185.496667,
+      "film_out_s": 187.496667,
+      "source_in_s": 0,
+      "source_out_s": 2.0,
+      "duration_s": 2.0,
+      "gain_db": -10.0,
+      "pan": 0.0,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F6",
+      "file": "SFX/F6_Ciprat.mp3",
+      "event": "058_L043m02/ciprat",
+      "anchor_s": 198.133333,
+      "anchor_frame": 5944,
+      "film_in_s": 197.973333,
+      "film_out_s": 199.973333,
+      "source_in_s": 0,
+      "source_out_s": 2.0,
+      "duration_s": 2.0,
+      "gain_db": -14.6,
+      "pan": 0.12,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F9",
+      "file": "SFX/F9_Komedi.mp3",
+      "event": "059_L044/komedi",
+      "anchor_s": 199.933333,
+      "anchor_frame": 5998,
+      "film_in_s": 199.793333,
+      "film_out_s": 201.093333,
+      "source_in_s": 0,
+      "source_out_s": 1.3,
+      "duration_s": 1.3,
+      "gain_db": -19.2,
+      "pan": 0.24,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "M1",
+      "file": "BGM/M1_Bambang.mp3",
+      "event": "047_L033/mulai",
+      "anchor_s": 200.983333,
+      "anchor_frame": 6030,
+      "film_in_s": 200.983333,
+      "film_out_s": 211.7,
+      "source_in_s": 22.1,
+      "source_out_s": 32.816667,
+      "duration_s": 10.716667,
+      "gain_db": -7,
+      "pan": 0,
+      "fade_in_s": 0.35,
+      "fade_out_s": 0.45
+    },
+    {
+      "id": "F7",
+      "file": "SFX/F7_Buih.mp3",
+      "event": "064_L046m04/buih",
+      "anchor_s": 209.9,
+      "anchor_frame": 6297,
+      "film_in_s": 209.83,
+      "film_out_s": 216.0,
+      "source_in_s": 0.83,
+      "source_out_s": 7.0,
+      "duration_s": 6.17,
+      "gain_db": -16.8,
+      "pan": -0.24,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "M1",
+      "file": "BGM/M1_Bambang.mp3",
+      "event": "065_L047/mulai",
+      "anchor_s": 211.7,
+      "anchor_frame": 6351,
+      "film_in_s": 211.7,
+      "film_out_s": 229.55,
+      "source_in_s": 0.0,
+      "source_out_s": 17.85,
+      "duration_s": 17.85,
+      "gain_db": -7,
+      "pan": 0,
+      "fade_in_s": 0.18,
+      "fade_out_s": 0.35
+    },
+    {
+      "id": "F36",
+      "file": "SFX/F36_Rimba.mp3",
+      "event": "067_L048/rimba",
+      "anchor_s": 220.966667,
+      "anchor_frame": 6629,
+      "film_in_s": 220.896667,
+      "film_out_s": 224.776667,
+      "source_in_s": 0.12,
+      "source_out_s": 4.0,
+      "duration_s": 3.88,
+      "gain_db": -10.0,
+      "pan": 0.0,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F41",
+      "file": "SFX/F41_Retak.mp3",
+      "event": "067_L048/retak",
+      "anchor_s": 222.0,
+      "anchor_frame": 6660,
+      "film_in_s": 221.93,
+      "film_out_s": 226.91,
+      "source_in_s": 0.02,
+      "source_out_s": 5.0,
+      "duration_s": 4.98,
+      "gain_db": -17.2,
+      "pan": 0.24,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F35",
+      "file": "SFX/F35_Angin.mp3",
+      "event": "069_L049/angin",
+      "anchor_s": 225.4,
+      "anchor_frame": 6762,
+      "film_in_s": 225.33,
+      "film_out_s": 230.2,
+      "source_in_s": 0.13,
+      "source_out_s": 5.0,
+      "duration_s": 4.87,
+      "gain_db": -23.4,
+      "pan": -0.12,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "M1",
+      "file": "BGM/M1_Bambang.mp3",
+      "event": "065_L047/mulai",
+      "anchor_s": 229.2,
+      "anchor_frame": 6876,
+      "film_in_s": 229.2,
+      "film_out_s": 247.0,
+      "source_in_s": 22.1,
+      "source_out_s": 39.9,
+      "duration_s": 17.8,
+      "gain_db": -7,
+      "pan": 0,
+      "fade_in_s": 0.35,
+      "fade_out_s": 0.35
+    },
+    {
+      "id": "F8",
+      "file": "SFX/F8_Pintu.mp3",
+      "event": "072_L050p075/pintu",
+      "anchor_s": 234.8,
+      "anchor_frame": 7044,
+      "film_in_s": 234.63,
+      "film_out_s": 236.63,
+      "source_in_s": 0,
+      "source_out_s": 2.0,
+      "duration_s": 2.0,
+      "gain_db": -17.2,
+      "pan": 0.24,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F33",
+      "file": "SFX/F33_Api.mp3",
+      "event": "076_L054/api",
+      "anchor_s": 246.166667,
+      "anchor_frame": 7385,
+      "film_in_s": 246.096667,
+      "film_out_s": 251.076667,
+      "source_in_s": 0.02,
+      "source_out_s": 5.0,
+      "duration_s": 4.98,
+      "gain_db": -22.0,
+      "pan": 0.0,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "M1",
+      "file": "BGM/M1_Bambang.mp3",
+      "event": "065_L047/mulai",
+      "anchor_s": 246.65,
+      "anchor_frame": 7399,
+      "film_in_s": 246.65,
+      "film_out_s": 261.9,
+      "source_in_s": 0,
+      "source_out_s": 15.25,
+      "duration_s": 15.25,
+      "gain_db": -7,
+      "pan": 0,
+      "fade_in_s": 0.35,
+      "fade_out_s": 0.45
+    },
+    {
+      "id": "F33",
+      "file": "SFX/F33_Api.mp3",
+      "event": "077_L054p033/api",
+      "anchor_s": 248.3,
+      "anchor_frame": 7449,
+      "film_in_s": 248.23,
+      "film_out_s": 253.21,
+      "source_in_s": 0.02,
+      "source_out_s": 5.0,
+      "duration_s": 4.98,
+      "gain_db": -14.6,
+      "pan": 0.12,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F9",
+      "file": "SFX/F9_Komedi.mp3",
+      "event": "081_L057/komedi",
+      "anchor_s": 261.333333,
+      "anchor_frame": 7840,
+      "film_in_s": 261.193333,
+      "film_out_s": 262.493333,
+      "source_in_s": 0,
+      "source_out_s": 1.3,
+      "duration_s": 1.3,
+      "gain_db": -17.4,
+      "pan": -0.12,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "M6",
+      "file": "BGM/M6_Lira.mp3",
+      "event": "082_L058/mulai",
+      "anchor_s": 261.9,
+      "anchor_frame": 7857,
+      "film_in_s": 261.9,
+      "film_out_s": 282.266667,
+      "source_in_s": 20.0,
+      "source_out_s": 40.366667,
+      "duration_s": 20.366667,
+      "gain_db": -7,
+      "pan": 0,
+      "fade_in_s": 0.18,
+      "fade_out_s": 0.45
+    },
+    {
+      "id": "F13",
+      "file": "SFX/F13_Sekolah.mp3",
+      "event": "087_L062/sekolah",
+      "anchor_s": 282.266667,
+      "anchor_frame": 8468,
+      "film_in_s": 282.236667,
+      "film_out_s": 294.236667,
+      "source_in_s": 0,
+      "source_out_s": 12.0,
+      "duration_s": 12.0,
+      "gain_db": -24.0,
+      "pan": 0.0,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "M1",
+      "file": "BGM/M1_Bambang.mp3",
+      "event": "087_L062/mulai",
+      "anchor_s": 282.266667,
+      "anchor_frame": 8468,
+      "film_in_s": 282.266667,
+      "film_out_s": 300.116667,
+      "source_in_s": 0.0,
+      "source_out_s": 17.85,
+      "duration_s": 17.85,
+      "gain_db": -7,
+      "pan": 0,
+      "fade_in_s": 0.18,
+      "fade_out_s": 0.35
+    },
+    {
+      "id": "F33",
+      "file": "SFX/F33_Api.mp3",
+      "event": "087_L062/api",
+      "anchor_s": 284.733333,
+      "anchor_frame": 8542,
+      "film_in_s": 284.663333,
+      "film_out_s": 289.643333,
+      "source_in_s": 0.02,
+      "source_out_s": 5.0,
+      "duration_s": 4.98,
+      "gain_db": -20.6,
+      "pan": 0.12,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F7",
+      "file": "SFX/F7_Buih.mp3",
+      "event": "087_L062/buih",
+      "anchor_s": 287.233333,
+      "anchor_frame": 8617,
+      "film_in_s": 287.163333,
+      "film_out_s": 293.333333,
+      "source_in_s": 0.83,
+      "source_out_s": 7.0,
+      "duration_s": 6.17,
+      "gain_db": -18.6,
+      "pan": 0.12,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "M1",
+      "file": "BGM/M1_Bambang.mp3",
+      "event": "087_L062/mulai",
+      "anchor_s": 299.766667,
+      "anchor_frame": 8993,
+      "film_in_s": 299.766667,
+      "film_out_s": 304.766667,
+      "source_in_s": 22.1,
+      "source_out_s": 27.1,
+      "duration_s": 5.0,
+      "gain_db": -7,
+      "pan": 0,
+      "fade_in_s": 0.35,
+      "fade_out_s": 0.45
+    },
+    {
+      "id": "F9",
+      "file": "SFX/F9_Komedi.mp3",
+      "event": "092_L067/komedi",
+      "anchor_s": 300.733333,
+      "anchor_frame": 9022,
+      "film_in_s": 300.593333,
+      "film_out_s": 301.893333,
+      "source_in_s": 0,
+      "source_out_s": 1.3,
+      "duration_s": 1.3,
+      "gain_db": -18.0,
+      "pan": 0.0,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "M2",
+      "file": "BGM/M2_Akademi.mp3",
+      "event": "094_L068p045/mulai",
+      "anchor_s": 304.766667,
+      "anchor_frame": 9143,
+      "film_in_s": 304.766667,
+      "film_out_s": 342.266667,
+      "source_in_s": 18.0,
+      "source_out_s": 55.5,
+      "duration_s": 37.5,
+      "gain_db": -7,
+      "pan": 0,
+      "fade_in_s": 0.18,
+      "fade_out_s": 0.35
+    },
+    {
+      "id": "F35",
+      "file": "SFX/F35_Angin.mp3",
+      "event": "099_L073/angin",
+      "anchor_s": 314.566667,
+      "anchor_frame": 9437,
+      "film_in_s": 314.496667,
+      "film_out_s": 319.366667,
+      "source_in_s": 0.13,
+      "source_out_s": 5.0,
+      "duration_s": 4.87,
+      "gain_db": -13.4,
+      "pan": -0.12,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F41",
+      "file": "SFX/F41_Retak.mp3",
+      "event": "099_L073/retak",
+      "anchor_s": 318.933333,
+      "anchor_frame": 9568,
+      "film_in_s": 318.863333,
+      "film_out_s": 323.843333,
+      "source_in_s": 0.02,
+      "source_out_s": 5.0,
+      "duration_s": 4.98,
+      "gain_db": -13.4,
+      "pan": -0.12,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F23",
+      "file": "SFX/F23_Terbang.mp3",
+      "event": "100_L074/terbang",
+      "anchor_s": 320.2,
+      "anchor_frame": 9606,
+      "film_in_s": 320.18,
+      "film_out_s": 324.18,
+      "source_in_s": 0,
+      "source_out_s": 4.0,
+      "duration_s": 4.0,
+      "gain_db": -15.4,
+      "pan": -0.12,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F22",
+      "file": "SFX/F22_Hindar.mp3",
+      "event": "100_L074/hindar",
+      "anchor_s": 320.866667,
+      "anchor_frame": 9626,
+      "film_in_s": 320.706667,
+      "film_out_s": 321.496667,
+      "source_in_s": 0.21,
+      "source_out_s": 1.0,
+      "duration_s": 0.79,
+      "gain_db": -16.0,
+      "pan": 0.0,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F20",
+      "file": "SFX/F20_Langkah.mp3",
+      "event": "101_L074p05/langkah",
+      "anchor_s": 323.533333,
+      "anchor_frame": 9706,
+      "film_in_s": 323.503333,
+      "film_out_s": 326.503333,
+      "source_in_s": 0,
+      "source_out_s": 3.0,
+      "duration_s": 3.0,
+      "gain_db": -17.2,
+      "pan": 0.24,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F36",
+      "file": "SFX/F36_Rimba.mp3",
+      "event": "104_L076/rimba",
+      "anchor_s": 329.166667,
+      "anchor_frame": 9875,
+      "film_in_s": 329.096667,
+      "film_out_s": 332.976667,
+      "source_in_s": 0.12,
+      "source_out_s": 4.0,
+      "duration_s": 3.88,
+      "gain_db": -13.2,
+      "pan": 0.24,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F25",
+      "file": "SFX/F25_Jatuh.mp3",
+      "event": "104_L076/jatuh",
+      "anchor_s": 330.933333,
+      "anchor_frame": 9928,
+      "film_in_s": 330.833333,
+      "film_out_s": 332.333333,
+      "source_in_s": 0,
+      "source_out_s": 1.5,
+      "duration_s": 1.5,
+      "gain_db": -13.4,
+      "pan": -0.12,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F21",
+      "file": "SFX/F21_Kain.mp3",
+      "event": "105_L077/kain",
+      "anchor_s": 335.2,
+      "anchor_frame": 10056,
+      "film_in_s": 334.95,
+      "film_out_s": 336.15,
+      "source_in_s": 0,
+      "source_out_s": 1.2,
+      "duration_s": 1.2,
+      "gain_db": -17.4,
+      "pan": -0.12,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "M2",
+      "file": "BGM/M2_Akademi.mp3",
+      "event": "094_L068p045/mulai",
+      "anchor_s": 341.916667,
+      "anchor_frame": 10257,
+      "film_in_s": 341.916667,
+      "film_out_s": 344.8,
+      "source_in_s": 0,
+      "source_out_s": 2.883333,
+      "duration_s": 2.883333,
+      "gain_db": -7,
+      "pan": 0,
+      "fade_in_s": 0.35,
+      "fade_out_s": 0.45
+    },
+    {
+      "id": "F9",
+      "file": "SFX/F9_Komedi.mp3",
+      "event": "108_L080/komedi",
+      "anchor_s": 344.3,
+      "anchor_frame": 10329,
+      "film_in_s": 344.16,
+      "film_out_s": 345.46,
+      "source_in_s": 0,
+      "source_out_s": 1.3,
+      "duration_s": 1.3,
+      "gain_db": -18.6,
+      "pan": 0.12,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "M6",
+      "file": "BGM/M6_Lira.mp3",
+      "event": "109_L081/mulai",
+      "anchor_s": 344.8,
+      "anchor_frame": 10344,
+      "film_in_s": 344.8,
+      "film_out_s": 365.2,
+      "source_in_s": 20.0,
+      "source_out_s": 40.4,
+      "duration_s": 20.4,
+      "gain_db": -7,
+      "pan": 0,
+      "fade_in_s": 0.18,
+      "fade_out_s": 0.45
+    },
+    {
+      "id": "F8",
+      "file": "SFX/F8_Pintu.mp3",
+      "event": "111_L082p06/pintu",
+      "anchor_s": 356.5,
+      "anchor_frame": 10695,
+      "film_in_s": 356.33,
+      "film_out_s": 358.33,
+      "source_in_s": 0,
+      "source_out_s": 2.0,
+      "duration_s": 2.0,
+      "gain_db": -16.6,
+      "pan": 0.12,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F9",
+      "file": "SFX/F9_Komedi.mp3",
+      "event": "114_L085/komedi",
+      "anchor_s": 364.966667,
+      "anchor_frame": 10949,
+      "film_in_s": 364.826667,
+      "film_out_s": 366.126667,
+      "source_in_s": 0,
+      "source_out_s": 1.3,
+      "duration_s": 1.3,
+      "gain_db": -19.2,
+      "pan": 0.24,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "M1",
+      "file": "BGM/M1_Bambang.mp3",
+      "event": "115_L086/mulai",
+      "anchor_s": 365.2,
+      "anchor_frame": 10956,
+      "film_in_s": 365.2,
+      "film_out_s": 383.05,
+      "source_in_s": 0.0,
+      "source_out_s": 17.85,
+      "duration_s": 17.85,
+      "gain_db": -7,
+      "pan": 0,
+      "fade_in_s": 0.18,
+      "fade_out_s": 0.35
+    },
+    {
+      "id": "F35",
+      "file": "SFX/F35_Angin.mp3",
+      "event": "117_L087p055/angin",
+      "anchor_s": 376.566667,
+      "anchor_frame": 11297,
+      "film_in_s": 376.496667,
+      "film_out_s": 381.366667,
+      "source_in_s": 0.13,
+      "source_out_s": 5.0,
+      "duration_s": 4.87,
+      "gain_db": -19.2,
+      "pan": 0.24,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F28",
+      "file": "SFX/F28_Badai.mp3",
+      "event": "118_L088/badai",
+      "anchor_s": 379.233333,
+      "anchor_frame": 11377,
+      "film_in_s": 379.173333,
+      "film_out_s": 388.173333,
+      "source_in_s": 0,
+      "source_out_s": 9.0,
+      "duration_s": 9.0,
+      "gain_db": -20.0,
+      "pan": 0.0,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "M1",
+      "file": "BGM/M1_Bambang.mp3",
+      "event": "115_L086/mulai",
+      "anchor_s": 382.7,
+      "anchor_frame": 11481,
+      "film_in_s": 382.7,
+      "film_out_s": 400.5,
+      "source_in_s": 22.1,
+      "source_out_s": 39.9,
+      "duration_s": 17.8,
+      "gain_db": -7,
+      "pan": 0,
+      "fade_in_s": 0.35,
+      "fade_out_s": 0.35
+    },
+    {
+      "id": "F28",
+      "file": "SFX/F28_Badai.mp3",
+      "event": "123_L091/badai",
+      "anchor_s": 392.7,
+      "anchor_frame": 11781,
+      "film_in_s": 392.64,
+      "film_out_s": 401.64,
+      "source_in_s": 0,
+      "source_out_s": 9.0,
+      "duration_s": 9.0,
+      "gain_db": -16.0,
+      "pan": 0.0,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F9",
+      "file": "SFX/F9_Komedi.mp3",
+      "event": "125_L093/komedi",
+      "anchor_s": 396.933333,
+      "anchor_frame": 11908,
+      "film_in_s": 396.793333,
+      "film_out_s": 398.093333,
+      "source_in_s": 0,
+      "source_out_s": 1.3,
+      "duration_s": 1.3,
+      "gain_db": -18.8,
+      "pan": -0.24,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F7",
+      "file": "SFX/F7_Buih.mp3",
+      "event": "126_L094/buih",
+      "anchor_s": 397.066667,
+      "anchor_frame": 11912,
+      "film_in_s": 396.996667,
+      "film_out_s": 403.166667,
+      "source_in_s": 0.83,
+      "source_out_s": 7.0,
+      "duration_s": 6.17,
+      "gain_db": -20.0,
+      "pan": 0.0,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F6",
+      "file": "SFX/F6_Ciprat.mp3",
+      "event": "126_L094/ciprat",
+      "anchor_s": 399.3,
+      "anchor_frame": 11979,
+      "film_in_s": 399.14,
+      "film_out_s": 401.14,
+      "source_in_s": 0,
+      "source_out_s": 2.0,
+      "duration_s": 2.0,
+      "gain_db": -19.4,
+      "pan": -0.12,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "M1",
+      "file": "BGM/M1_Bambang.mp3",
+      "event": "115_L086/mulai",
+      "anchor_s": 400.15,
+      "anchor_frame": 12004,
+      "film_in_s": 400.15,
+      "film_out_s": 418.0,
+      "source_in_s": 0,
+      "source_out_s": 17.85,
+      "duration_s": 17.85,
+      "gain_db": -7,
+      "pan": 0,
+      "fade_in_s": 0.35,
+      "fade_out_s": 0.35
+    },
+    {
+      "id": "F34",
+      "file": "SFX/F34_Air.mp3",
+      "event": "127_L095/air",
+      "anchor_s": 401.533333,
+      "anchor_frame": 12046,
+      "film_in_s": 401.463333,
+      "film_out_s": 407.323333,
+      "source_in_s": 0.14,
+      "source_out_s": 6.0,
+      "duration_s": 5.86,
+      "gain_db": -8.8,
+      "pan": -0.24,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F42",
+      "file": "SFX/F42_Angkat.mp3",
+      "event": "127_L095/angkat",
+      "anchor_s": 403.1,
+      "anchor_frame": 12093,
+      "film_in_s": 403.03,
+      "film_out_s": 412.73,
+      "source_in_s": 0.3,
+      "source_out_s": 10.0,
+      "duration_s": 9.7,
+      "gain_db": -17.2,
+      "pan": 0.24,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F23",
+      "file": "SFX/F23_Terbang.mp3",
+      "event": "130_L097p035/terbang",
+      "anchor_s": 413.933333,
+      "anchor_frame": 12418,
+      "film_in_s": 413.913333,
+      "film_out_s": 417.913333,
+      "source_in_s": 0,
+      "source_out_s": 4.0,
+      "duration_s": 4.0,
+      "gain_db": -11.4,
+      "pan": -0.12,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F40",
+      "file": "SFX/F40_Ledak.mp3",
+      "event": "131_L097p075/ledak",
+      "anchor_s": 416.633333,
+      "anchor_frame": 12499,
+      "film_in_s": 416.553333,
+      "film_out_s": 423.553333,
+      "source_in_s": 0,
+      "source_out_s": 7.0,
+      "duration_s": 7.0,
+      "gain_db": -23.4,
+      "pan": -0.12,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "M1",
+      "file": "BGM/M1_Bambang.mp3",
+      "event": "115_L086/mulai",
+      "anchor_s": 417.65,
+      "anchor_frame": 12530,
+      "film_in_s": 417.65,
+      "film_out_s": 434.633333,
+      "source_in_s": 22.1,
+      "source_out_s": 39.083333,
+      "duration_s": 16.983333,
+      "gain_db": -7,
+      "pan": 0,
+      "fade_in_s": 0.35,
+      "fade_out_s": 0.45
+    },
+    {
+      "id": "F46",
+      "file": "SFX/F46_Kertas.mp3",
+      "event": "133_L099/kertas",
+      "anchor_s": 422.2,
+      "anchor_frame": 12666,
+      "film_in_s": 422.16,
+      "film_out_s": 424.16,
+      "source_in_s": 0,
+      "source_out_s": 2.0,
+      "duration_s": 2.0,
+      "gain_db": -16.8,
+      "pan": -0.24,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F9",
+      "file": "SFX/F9_Komedi.mp3",
+      "event": "136_L101m03/komedi",
+      "anchor_s": 433.9,
+      "anchor_frame": 13017,
+      "film_in_s": 433.76,
+      "film_out_s": 435.06,
+      "source_in_s": 0,
+      "source_out_s": 1.3,
+      "duration_s": 1.3,
+      "gain_db": -17.4,
+      "pan": -0.12,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F11",
+      "file": "SFX/F11_Kota.mp3",
+      "event": "137_L102/kota",
+      "anchor_s": 434.633333,
+      "anchor_frame": 13039,
+      "film_in_s": 434.603333,
+      "film_out_s": 446.603333,
+      "source_in_s": 0,
+      "source_out_s": 12.0,
+      "duration_s": 12.0,
+      "gain_db": -22.8,
+      "pan": -0.24,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "M2",
+      "file": "BGM/M2_Akademi.mp3",
+      "event": "137_L102/mulai",
+      "anchor_s": 434.633333,
+      "anchor_frame": 13039,
+      "film_in_s": 434.633333,
+      "film_out_s": 452.433333,
+      "source_in_s": 0.0,
+      "source_out_s": 17.8,
+      "duration_s": 17.8,
+      "gain_db": -6,
+      "pan": 0,
+      "fade_in_s": 0.18,
+      "fade_out_s": 0.35
+    },
+    {
+      "id": "F40",
+      "file": "SFX/F40_Ledak.mp3",
+      "event": "137_L102/ledak",
+      "anchor_s": 437.133333,
+      "anchor_frame": 13114,
+      "film_in_s": 437.053333,
+      "film_out_s": 444.053333,
+      "source_in_s": 0,
+      "source_out_s": 7.0,
+      "duration_s": 7.0,
+      "gain_db": -20.0,
+      "pan": 0.0,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F12",
+      "file": "SFX/F12_Pesawat.mp3",
+      "event": "139_L103/pesawat",
+      "anchor_s": 438.8,
+      "anchor_frame": 13164,
+      "film_in_s": 438.73,
+      "film_out_s": 445.73,
+      "source_in_s": 0,
+      "source_out_s": 7.0,
+      "duration_s": 7.0,
+      "gain_db": -14.6,
+      "pan": 0.12,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F21",
+      "file": "SFX/F21_Kain.mp3",
+      "event": "142_L105p06/kain",
+      "anchor_s": 450.133333,
+      "anchor_frame": 13504,
+      "film_in_s": 449.883333,
+      "film_out_s": 451.083333,
+      "source_in_s": 0,
+      "source_out_s": 1.2,
+      "duration_s": 1.2,
+      "gain_db": -18.6,
+      "pan": 0.12,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "M2",
+      "file": "BGM/M2_Akademi.mp3",
+      "event": "137_L102/mulai",
+      "anchor_s": 452.083333,
+      "anchor_frame": 13562,
+      "film_in_s": 452.083333,
+      "film_out_s": 489.583333,
+      "source_in_s": 18,
+      "source_out_s": 55.5,
+      "duration_s": 37.5,
+      "gain_db": -6,
+      "pan": 0,
+      "fade_in_s": 0.35,
+      "fade_out_s": 0.35
+    },
+    {
+      "id": "F23",
+      "file": "SFX/F23_Terbang.mp3",
+      "event": "144_L107/terbang",
+      "anchor_s": 453.566667,
+      "anchor_frame": 13607,
+      "film_in_s": 453.546667,
+      "film_out_s": 457.546667,
+      "source_in_s": 0,
+      "source_out_s": 4.0,
+      "duration_s": 4.0,
+      "gain_db": -8.8,
+      "pan": -0.24,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F35",
+      "file": "SFX/F35_Angin.mp3",
+      "event": "145_L108/angin",
+      "anchor_s": 454.833333,
+      "anchor_frame": 13645,
+      "film_in_s": 454.763333,
+      "film_out_s": 459.633333,
+      "source_in_s": 0.13,
+      "source_out_s": 5.0,
+      "duration_s": 4.87,
+      "gain_db": -18.0,
+      "pan": 0.0,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F35",
+      "file": "SFX/F35_Angin.mp3",
+      "event": "146_L109/angin",
+      "anchor_s": 465.633333,
+      "anchor_frame": 13969,
+      "film_in_s": 465.563333,
+      "film_out_s": 470.433333,
+      "source_in_s": 0.13,
+      "source_out_s": 5.0,
+      "duration_s": 4.87,
+      "gain_db": -12.6,
+      "pan": 0.12,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F41",
+      "file": "SFX/F41_Retak.mp3",
+      "event": "147_L110/retak",
+      "anchor_s": 470.066667,
+      "anchor_frame": 14102,
+      "film_in_s": 469.996667,
+      "film_out_s": 474.976667,
+      "source_in_s": 0.02,
+      "source_out_s": 5.0,
+      "duration_s": 4.98,
+      "gain_db": -13.2,
+      "pan": 0.24,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F40",
+      "file": "SFX/F40_Ledak.mp3",
+      "event": "147_L110/ledak",
+      "anchor_s": 470.4,
+      "anchor_frame": 14112,
+      "film_in_s": 470.32,
+      "film_out_s": 477.32,
+      "source_in_s": 0,
+      "source_out_s": 7.0,
+      "duration_s": 7.0,
+      "gain_db": -16.0,
+      "pan": 0.0,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F37",
+      "file": "SFX/F37_Batu.mp3",
+      "event": "148_L111/batu",
+      "anchor_s": 473.133333,
+      "anchor_frame": 14194,
+      "film_in_s": 473.063333,
+      "film_out_s": 478.053333,
+      "source_in_s": 0.01,
+      "source_out_s": 5.0,
+      "duration_s": 4.99,
+      "gain_db": -10.6,
+      "pan": 0.12,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F49",
+      "file": "SFX/F49_Gravitasi.mp3",
+      "event": "148_L111/gravitasi",
+      "anchor_s": 474.266667,
+      "anchor_frame": 14228,
+      "film_in_s": 474.216667,
+      "film_out_s": 482.216667,
+      "source_in_s": 0,
+      "source_out_s": 8.0,
+      "duration_s": 8.0,
+      "gain_db": -16.8,
+      "pan": -0.24,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F43",
+      "file": "SFX/F43_Puing.mp3",
+      "event": "149_L112/puing",
+      "anchor_s": 479.733333,
+      "anchor_frame": 14392,
+      "film_in_s": 479.673333,
+      "film_out_s": 483.673333,
+      "source_in_s": 0,
+      "source_out_s": 4.0,
+      "duration_s": 4.0,
+      "gain_db": -16.6,
+      "pan": 0.12,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F14",
+      "file": "SFX/F14_Arena.mp3",
+      "event": "150_L113/arena",
+      "anchor_s": 482.133333,
+      "anchor_frame": 14464,
+      "film_in_s": 482.063333,
+      "film_out_s": 485.423333,
+      "source_in_s": 0.34,
+      "source_out_s": 3.7,
+      "duration_s": 3.36,
+      "gain_db": -19.4,
+      "pan": -0.12,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "M2",
+      "file": "BGM/M2_Akademi.mp3",
+      "event": "137_L102/mulai",
+      "anchor_s": 489.233333,
+      "anchor_frame": 14677,
+      "film_in_s": 489.233333,
+      "film_out_s": 500.7,
+      "source_in_s": 0,
+      "source_out_s": 11.466667,
+      "duration_s": 11.466667,
+      "gain_db": -6,
+      "pan": 0,
+      "fade_in_s": 0.35,
+      "fade_out_s": 0.45
+    },
+    {
+      "id": "F9",
+      "file": "SFX/F9_Komedi.mp3",
+      "event": "153_L116/komedi",
+      "anchor_s": 489.733333,
+      "anchor_frame": 14692,
+      "film_in_s": 489.593333,
+      "film_out_s": 490.893333,
+      "source_in_s": 0,
+      "source_out_s": 1.3,
+      "duration_s": 1.3,
+      "gain_db": -18.6,
+      "pan": 0.12,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F9",
+      "file": "SFX/F9_Komedi.mp3",
+      "event": "157_L120/komedi",
+      "anchor_s": 498.433333,
+      "anchor_frame": 14953,
+      "film_in_s": 498.293333,
+      "film_out_s": 499.593333,
+      "source_in_s": 0,
+      "source_out_s": 1.3,
+      "duration_s": 1.3,
+      "gain_db": -18.0,
+      "pan": 0.0,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F41",
+      "file": "SFX/F41_Retak.mp3",
+      "event": "159_L121p07/retak",
+      "anchor_s": 500.766667,
+      "anchor_frame": 15023,
+      "film_in_s": 500.696667,
+      "film_out_s": 505.676667,
+      "source_in_s": 0.02,
+      "source_out_s": 5.0,
+      "duration_s": 4.98,
+      "gain_db": -15.4,
+      "pan": -0.12,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "M3",
+      "file": "BGM/M3_Rahasia.mp3",
+      "event": "160_L122/mulai",
+      "anchor_s": 502.033333,
+      "anchor_frame": 15061,
+      "film_in_s": 502.033333,
+      "film_out_s": 517.3,
+      "source_in_s": 20.0,
+      "source_out_s": 35.266667,
+      "duration_s": 15.266667,
+      "gain_db": -6,
+      "pan": 0,
+      "fade_in_s": 0.18,
+      "fade_out_s": 0.45
+    },
+    {
+      "id": "F32",
+      "file": "SFX/F32_Bintang.mp3",
+      "event": "160_L122/bintang",
+      "anchor_s": 504.733333,
+      "anchor_frame": 15142,
+      "film_in_s": 504.483333,
+      "film_out_s": 508.463333,
+      "source_in_s": 0.02,
+      "source_out_s": 4.0,
+      "duration_s": 3.98,
+      "gain_db": -13.4,
+      "pan": -0.12,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F10",
+      "file": "SFX/F10_Jam.mp3",
+      "event": "162_L123p055/jam",
+      "anchor_s": 513.866667,
+      "anchor_frame": 15416,
+      "film_in_s": 513.796667,
+      "film_out_s": 520.876667,
+      "source_in_s": 0.92,
+      "source_out_s": 8.0,
+      "duration_s": 7.08,
+      "gain_db": -13.4,
+      "pan": -0.12,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F13",
+      "file": "SFX/F13_Sekolah.mp3",
+      "event": "163_L124/sekolah",
+      "anchor_s": 517.3,
+      "anchor_frame": 15519,
+      "film_in_s": 517.27,
+      "film_out_s": 529.27,
+      "source_in_s": 0,
+      "source_out_s": 12.0,
+      "duration_s": 12.0,
+      "gain_db": -22.6,
+      "pan": 0.12,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "M2",
+      "file": "BGM/M2_Akademi.mp3",
+      "event": "163_L124/mulai",
+      "anchor_s": 517.3,
+      "anchor_frame": 15519,
+      "film_in_s": 517.3,
+      "film_out_s": 535.1,
+      "source_in_s": 0.0,
+      "source_out_s": 17.8,
+      "duration_s": 17.8,
+      "gain_db": -7,
+      "pan": 0,
+      "fade_in_s": 0.18,
+      "fade_out_s": 0.35
+    },
+    {
+      "id": "M2",
+      "file": "BGM/M2_Akademi.mp3",
+      "event": "163_L124/mulai",
+      "anchor_s": 534.75,
+      "anchor_frame": 16042,
+      "film_in_s": 534.75,
+      "film_out_s": 546.8,
+      "source_in_s": 18,
+      "source_out_s": 30.05,
+      "duration_s": 12.05,
+      "gain_db": -7,
+      "pan": 0,
+      "fade_in_s": 0.35,
+      "fade_out_s": 0.45
+    },
+    {
+      "id": "F9",
+      "file": "SFX/F9_Komedi.mp3",
+      "event": "170_L130/komedi",
+      "anchor_s": 546.466667,
+      "anchor_frame": 16394,
+      "film_in_s": 546.326667,
+      "film_out_s": 547.626667,
+      "source_in_s": 0,
+      "source_out_s": 1.3,
+      "duration_s": 1.3,
+      "gain_db": -16.8,
+      "pan": -0.24,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "M3",
+      "file": "BGM/M3_Rahasia.mp3",
+      "event": "171_L131/mulai",
+      "anchor_s": 546.8,
+      "anchor_frame": 16404,
+      "film_in_s": 546.8,
+      "film_out_s": 566.7,
+      "source_in_s": 20.0,
+      "source_out_s": 39.9,
+      "duration_s": 19.9,
+      "gain_db": -7,
+      "pan": 0,
+      "fade_in_s": 0.18,
+      "fade_out_s": 0.35
+    },
+    {
+      "id": "F16",
+      "file": "SFX/F16_Scan.mp3",
+      "event": "172_L132/scan",
+      "anchor_s": 553.2,
+      "anchor_frame": 16596,
+      "film_in_s": 553.14,
+      "film_out_s": 555.54,
+      "source_in_s": 0,
+      "source_out_s": 2.4,
+      "duration_s": 2.4,
+      "gain_db": -14.8,
+      "pan": -0.24,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F16",
+      "file": "SFX/F16_Scan.mp3",
+      "event": "173_L132p05/scan",
+      "anchor_s": 555.833333,
+      "anchor_frame": 16675,
+      "film_in_s": 555.773333,
+      "film_out_s": 558.173333,
+      "source_in_s": 0,
+      "source_out_s": 2.4,
+      "duration_s": 2.4,
+      "gain_db": -15.4,
+      "pan": -0.12,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F16",
+      "file": "SFX/F16_Scan.mp3",
+      "event": "175_L134/scan",
+      "anchor_s": 565.4,
+      "anchor_frame": 16962,
+      "film_in_s": 565.34,
+      "film_out_s": 567.74,
+      "source_in_s": 0,
+      "source_out_s": 2.4,
+      "duration_s": 2.4,
+      "gain_db": -14.6,
+      "pan": 0.12,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "M3",
+      "file": "BGM/M3_Rahasia.mp3",
+      "event": "171_L131/mulai",
+      "anchor_s": 566.35,
+      "anchor_frame": 16990,
+      "film_in_s": 566.35,
+      "film_out_s": 586.25,
+      "source_in_s": 0,
+      "source_out_s": 19.9,
+      "duration_s": 19.9,
+      "gain_db": -7,
+      "pan": 0,
+      "fade_in_s": 0.35,
+      "fade_out_s": 0.35
+    },
+    {
+      "id": "F29",
+      "file": "SFX/F29_Sambar.mp3",
+      "event": "175_L134/sambar",
+      "anchor_s": 567.866667,
+      "anchor_frame": 17036,
+      "film_in_s": 567.716667,
+      "film_out_s": 572.676667,
+      "source_in_s": 0.04,
+      "source_out_s": 5.0,
+      "duration_s": 4.96,
+      "gain_db": -12.0,
+      "pan": 0.0,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F14",
+      "file": "SFX/F14_Arena.mp3",
+      "event": "177_L136/arena",
+      "anchor_s": 573.566667,
+      "anchor_frame": 17207,
+      "film_in_s": 573.496667,
+      "film_out_s": 576.856667,
+      "source_in_s": 0.34,
+      "source_out_s": 3.7,
+      "duration_s": 3.36,
+      "gain_db": -22.6,
+      "pan": 0.12,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F9",
+      "file": "SFX/F9_Komedi.mp3",
+      "event": "179_L138/komedi",
+      "anchor_s": 582.766667,
+      "anchor_frame": 17483,
+      "film_in_s": 582.626667,
+      "film_out_s": 583.926667,
+      "source_in_s": 0,
+      "source_out_s": 1.3,
+      "duration_s": 1.3,
+      "gain_db": -19.2,
+      "pan": 0.24,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "M3",
+      "file": "BGM/M3_Rahasia.mp3",
+      "event": "171_L131/mulai",
+      "anchor_s": 585.9,
+      "anchor_frame": 17577,
+      "film_in_s": 585.9,
+      "film_out_s": 599.6,
+      "source_in_s": 20,
+      "source_out_s": 33.7,
+      "duration_s": 13.7,
+      "gain_db": -7,
+      "pan": 0,
+      "fade_in_s": 0.35,
+      "fade_out_s": 0.45
+    },
+    {
+      "id": "F17",
+      "file": "SFX/F17_Nol.mp3",
+      "event": "182_L141/nol",
+      "anchor_s": 593.166667,
+      "anchor_frame": 17795,
+      "film_in_s": 593.106667,
+      "film_out_s": 594.406667,
+      "source_in_s": 0,
+      "source_out_s": 1.3,
+      "duration_s": 1.3,
+      "gain_db": -14.6,
+      "pan": 0.12,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F14",
+      "file": "SFX/F14_Arena.mp3",
+      "event": "183_L142/arena",
+      "anchor_s": 594.1,
+      "anchor_frame": 17823,
+      "film_in_s": 594.03,
+      "film_out_s": 597.39,
+      "source_in_s": 0.34,
+      "source_out_s": 3.7,
+      "duration_s": 3.36,
+      "gain_db": -21.2,
+      "pan": 0.24,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "M3",
+      "file": "BGM/M3_Rahasia.mp3",
+      "event": "185_L144/mulai",
+      "anchor_s": 599.6,
+      "anchor_frame": 17988,
+      "film_in_s": 599.6,
+      "film_out_s": 619.5,
+      "source_in_s": 20.0,
+      "source_out_s": 39.9,
+      "duration_s": 19.9,
+      "gain_db": -7,
+      "pan": 0,
+      "fade_in_s": 0.18,
+      "fade_out_s": 0.35
+    },
+    {
+      "id": "F20",
+      "file": "SFX/F20_Langkah.mp3",
+      "event": "187_L146/langkah",
+      "anchor_s": 612.933333,
+      "anchor_frame": 18388,
+      "film_in_s": 612.903333,
+      "film_out_s": 615.903333,
+      "source_in_s": 0,
+      "source_out_s": 3.0,
+      "duration_s": 3.0,
+      "gain_db": -16.8,
+      "pan": -0.24,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "M3",
+      "file": "BGM/M3_Rahasia.mp3",
+      "event": "185_L144/mulai",
+      "anchor_s": 619.15,
+      "anchor_frame": 18574,
+      "film_in_s": 619.15,
+      "film_out_s": 639.05,
+      "source_in_s": 0,
+      "source_out_s": 19.9,
+      "duration_s": 19.9,
+      "gain_db": -7,
+      "pan": 0,
+      "fade_in_s": 0.35,
+      "fade_out_s": 0.35
+    },
+    {
+      "id": "F16",
+      "file": "SFX/F16_Scan.mp3",
+      "event": "191_L150/scan",
+      "anchor_s": 624.566667,
+      "anchor_frame": 18737,
+      "film_in_s": 624.506667,
+      "film_out_s": 626.906667,
+      "source_in_s": 0,
+      "source_out_s": 2.4,
+      "duration_s": 2.4,
+      "gain_db": -15.2,
+      "pan": 0.24,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F47",
+      "file": "SFX/F47_Klik.mp3",
+      "event": "192_L151/klik",
+      "anchor_s": 628.433333,
+      "anchor_frame": 18853,
+      "film_in_s": 628.373333,
+      "film_out_s": 629.373333,
+      "source_in_s": 0,
+      "source_out_s": 1.0,
+      "duration_s": 1.0,
+      "gain_db": -17.4,
+      "pan": -0.12,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "M3",
+      "file": "BGM/M3_Rahasia.mp3",
+      "event": "185_L144/mulai",
+      "anchor_s": 638.7,
+      "anchor_frame": 19161,
+      "film_in_s": 638.7,
+      "film_out_s": 658.6,
+      "source_in_s": 20,
+      "source_out_s": 39.9,
+      "duration_s": 19.9,
+      "gain_db": -7,
+      "pan": 0,
+      "fade_in_s": 0.35,
+      "fade_out_s": 0.35
+    },
+    {
+      "id": "M3",
+      "file": "BGM/M3_Rahasia.mp3",
+      "event": "185_L144/mulai",
+      "anchor_s": 658.25,
+      "anchor_frame": 19747,
+      "film_in_s": 658.25,
+      "film_out_s": 665.5,
+      "source_in_s": 0,
+      "source_out_s": 7.25,
+      "duration_s": 7.25,
+      "gain_db": -7,
+      "pan": 0,
+      "fade_in_s": 0.35,
+      "fade_out_s": 0.45
+    },
+    {
+      "id": "F18",
+      "file": "SFX/F18_Arka.mp3",
+      "event": "196_L155/arka",
+      "anchor_s": 660.833333,
+      "anchor_frame": 19825,
+      "film_in_s": 660.763333,
+      "film_out_s": 663.713333,
+      "source_in_s": 0.05,
+      "source_out_s": 3.0,
+      "duration_s": 2.95,
+      "gain_db": -10.6,
+      "pan": 0.12,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F41",
+      "file": "SFX/F41_Retak.mp3",
+      "event": "197_L156/retak",
+      "anchor_s": 662.966667,
+      "anchor_frame": 19889,
+      "film_in_s": 662.896667,
+      "film_out_s": 667.876667,
+      "source_in_s": 0.02,
+      "source_out_s": 5.0,
+      "duration_s": 4.98,
+      "gain_db": -15.2,
+      "pan": 0.24,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F40",
+      "file": "SFX/F40_Ledak.mp3",
+      "event": "197_L156/ledak",
+      "anchor_s": 663.1,
+      "anchor_frame": 19893,
+      "film_in_s": 663.02,
+      "film_out_s": 670.02,
+      "source_in_s": 0,
+      "source_out_s": 7.0,
+      "duration_s": 7.0,
+      "gain_db": -12.0,
+      "pan": 0.0,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F37",
+      "file": "SFX/F37_Batu.mp3",
+      "event": "198_L156p05/batu",
+      "anchor_s": 665.5,
+      "anchor_frame": 19965,
+      "film_in_s": 665.43,
+      "film_out_s": 670.42,
+      "source_in_s": 0.01,
+      "source_out_s": 5.0,
+      "duration_s": 4.99,
+      "gain_db": -18.6,
+      "pan": 0.12,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "M5",
+      "file": "BGM/M5_Arka.mp3",
+      "event": "198_L156p05/musik2",
+      "anchor_s": 665.5,
+      "anchor_frame": 19965,
+      "film_in_s": 665.5,
+      "film_out_s": 668.4,
+      "source_in_s": 30.0,
+      "source_out_s": 32.9,
+      "duration_s": 2.9,
+      "gain_db": -7,
+      "pan": 0,
+      "fade_in_s": 0.18,
+      "fade_out_s": 0.45
+    },
+    {
+      "id": "F4",
+      "file": "SFX/F4_Ombak.mp3",
+      "event": "199_L157/ombak",
+      "anchor_s": 668.4,
+      "anchor_frame": 20052,
+      "film_in_s": 668.37,
+      "film_out_s": 677.37,
+      "source_in_s": 0,
+      "source_out_s": 9.0,
+      "duration_s": 9.0,
+      "gain_db": -24.6,
+      "pan": 0.12,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "M2",
+      "file": "BGM/M2_Akademi.mp3",
+      "event": "199_L157/mulai",
+      "anchor_s": 668.4,
+      "anchor_frame": 20052,
+      "film_in_s": 668.4,
+      "film_out_s": 686.2,
+      "source_in_s": 0.0,
+      "source_out_s": 17.8,
+      "duration_s": 17.8,
+      "gain_db": -7,
+      "pan": 0,
+      "fade_in_s": 0.18,
+      "fade_out_s": 0.35
+    },
+    {
+      "id": "F27",
+      "file": "SFX/F27_Petir.mp3",
+      "event": "202_L160/petir",
+      "anchor_s": 684.966667,
+      "anchor_frame": 20549,
+      "film_in_s": 684.866667,
+      "film_out_s": 686.166667,
+      "source_in_s": 0,
+      "source_out_s": 1.3,
+      "duration_s": 1.3,
+      "gain_db": -18.0,
+      "pan": 0.0,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F26",
+      "file": "SFX/F26_Isi.mp3",
+      "event": "202_L160/isi",
+      "anchor_s": 685.566667,
+      "anchor_frame": 20567,
+      "film_in_s": 685.526667,
+      "film_out_s": 689.526667,
+      "source_in_s": 0,
+      "source_out_s": 4.0,
+      "duration_s": 4.0,
+      "gain_db": -17.2,
+      "pan": 0.24,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "M2",
+      "file": "BGM/M2_Akademi.mp3",
+      "event": "199_L157/mulai",
+      "anchor_s": 685.85,
+      "anchor_frame": 20576,
+      "film_in_s": 685.85,
+      "film_out_s": 723.35,
+      "source_in_s": 18,
+      "source_out_s": 55.5,
+      "duration_s": 37.5,
+      "gain_db": -7,
+      "pan": 0,
+      "fade_in_s": 0.35,
+      "fade_out_s": 0.35
+    },
+    {
+      "id": "F26",
+      "file": "SFX/F26_Isi.mp3",
+      "event": "203_L161/isi",
+      "anchor_s": 687.966667,
+      "anchor_frame": 20639,
+      "film_in_s": 687.926667,
+      "film_out_s": 691.926667,
+      "source_in_s": 0,
+      "source_out_s": 4.0,
+      "duration_s": 4.0,
+      "gain_db": -16.8,
+      "pan": -0.24,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F33",
+      "file": "SFX/F33_Api.mp3",
+      "event": "204_L162/api",
+      "anchor_s": 696.666667,
+      "anchor_frame": 20900,
+      "film_in_s": 696.596667,
+      "film_out_s": 701.576667,
+      "source_in_s": 0.02,
+      "source_out_s": 5.0,
+      "duration_s": 4.98,
+      "gain_db": -16.8,
+      "pan": -0.24,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F9",
+      "file": "SFX/F9_Komedi.mp3",
+      "event": "205_L163/komedi",
+      "anchor_s": 704.5,
+      "anchor_frame": 21135,
+      "film_in_s": 704.36,
+      "film_out_s": 705.66,
+      "source_in_s": 0,
+      "source_out_s": 1.3,
+      "duration_s": 1.3,
+      "gain_db": -16.8,
+      "pan": -0.24,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F34",
+      "file": "SFX/F34_Air.mp3",
+      "event": "206_L164/air",
+      "anchor_s": 708.533333,
+      "anchor_frame": 21256,
+      "film_in_s": 708.463333,
+      "film_out_s": 714.323333,
+      "source_in_s": 0.14,
+      "source_out_s": 6.0,
+      "duration_s": 5.86,
+      "gain_db": -13.2,
+      "pan": 0.24,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F6",
+      "file": "SFX/F6_Ciprat.mp3",
+      "event": "208_L166/ciprat",
+      "anchor_s": 715.133333,
+      "anchor_frame": 21454,
+      "film_in_s": 714.973333,
+      "film_out_s": 716.973333,
+      "source_in_s": 0,
+      "source_out_s": 2.0,
+      "duration_s": 2.0,
+      "gain_db": -12.6,
+      "pan": 0.12,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F7",
+      "file": "SFX/F7_Buih.mp3",
+      "event": "208_L166/buih",
+      "anchor_s": 715.533333,
+      "anchor_frame": 21466,
+      "film_in_s": 715.463333,
+      "film_out_s": 721.633333,
+      "source_in_s": 0.83,
+      "source_out_s": 7.0,
+      "duration_s": 6.17,
+      "gain_db": -19.2,
+      "pan": 0.24,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "M2",
+      "file": "BGM/M2_Akademi.mp3",
+      "event": "199_L157/mulai",
+      "anchor_s": 723.0,
+      "anchor_frame": 21690,
+      "film_in_s": 723.0,
+      "film_out_s": 740.8,
+      "source_in_s": 0,
+      "source_out_s": 17.8,
+      "duration_s": 17.8,
+      "gain_db": -7,
+      "pan": 0,
+      "fade_in_s": 0.35,
+      "fade_out_s": 0.35
+    },
+    {
+      "id": "F23",
+      "file": "SFX/F23_Terbang.mp3",
+      "event": "212_L170/terbang",
+      "anchor_s": 727.266667,
+      "anchor_frame": 21818,
+      "film_in_s": 727.246667,
+      "film_out_s": 731.246667,
+      "source_in_s": 0,
+      "source_out_s": 4.0,
+      "duration_s": 4.0,
+      "gain_db": -10.6,
+      "pan": 0.12,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F10",
+      "file": "SFX/F10_Jam.mp3",
+      "event": "212_L170/jam",
+      "anchor_s": 727.966667,
+      "anchor_frame": 21839,
+      "film_in_s": 727.896667,
+      "film_out_s": 734.976667,
+      "source_in_s": 0.92,
+      "source_out_s": 8.0,
+      "duration_s": 7.08,
+      "gain_db": -21.4,
+      "pan": -0.12,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F22",
+      "file": "SFX/F22_Hindar.mp3",
+      "event": "213_L170p06/hindar",
+      "anchor_s": 729.666667,
+      "anchor_frame": 21890,
+      "film_in_s": 729.506667,
+      "film_out_s": 730.296667,
+      "source_in_s": 0.21,
+      "source_out_s": 1.0,
+      "duration_s": 0.79,
+      "gain_db": -12.8,
+      "pan": -0.24,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F46",
+      "file": "SFX/F46_Kertas.mp3",
+      "event": "213_L170p06/kertas",
+      "anchor_s": 730.233333,
+      "anchor_frame": 21907,
+      "film_in_s": 730.193333,
+      "film_out_s": 732.193333,
+      "source_in_s": 0,
+      "source_out_s": 2.0,
+      "duration_s": 2.0,
+      "gain_db": -16.8,
+      "pan": -0.24,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F9",
+      "file": "SFX/F9_Komedi.mp3",
+      "event": "217_L174/komedi",
+      "anchor_s": 735.9,
+      "anchor_frame": 22077,
+      "film_in_s": 735.76,
+      "film_out_s": 737.06,
+      "source_in_s": 0,
+      "source_out_s": 1.3,
+      "duration_s": 1.3,
+      "gain_db": -18.0,
+      "pan": 0.0,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "M2",
+      "file": "BGM/M2_Akademi.mp3",
+      "event": "199_L157/mulai",
+      "anchor_s": 740.45,
+      "anchor_frame": 22214,
+      "film_in_s": 740.45,
+      "film_out_s": 771.266667,
+      "source_in_s": 18,
+      "source_out_s": 48.816667,
+      "duration_s": 30.816667,
+      "gain_db": -7,
+      "pan": 0,
+      "fade_in_s": 0.35,
+      "fade_out_s": 0.45
+    },
+    {
+      "id": "F36",
+      "file": "SFX/F36_Rimba.mp3",
+      "event": "219_L176/rimba",
+      "anchor_s": 743.566667,
+      "anchor_frame": 22307,
+      "film_in_s": 743.496667,
+      "film_out_s": 747.376667,
+      "source_in_s": 0.12,
+      "source_out_s": 4.0,
+      "duration_s": 3.88,
+      "gain_db": -11.2,
+      "pan": 0.24,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F37",
+      "file": "SFX/F37_Batu.mp3",
+      "event": "222_L179/batu",
+      "anchor_s": 757.766667,
+      "anchor_frame": 22733,
+      "film_in_s": 757.696667,
+      "film_out_s": 762.686667,
+      "source_in_s": 0.01,
+      "source_out_s": 5.0,
+      "duration_s": 4.99,
+      "gain_db": -12.0,
+      "pan": 0.0,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F49",
+      "file": "SFX/F49_Gravitasi.mp3",
+      "event": "222_L179/gravitasi",
+      "anchor_s": 759.8,
+      "anchor_frame": 22794,
+      "film_in_s": 759.75,
+      "film_out_s": 767.75,
+      "source_in_s": 0,
+      "source_out_s": 8.0,
+      "duration_s": 8.0,
+      "gain_db": -21.2,
+      "pan": 0.24,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "M3",
+      "file": "BGM/M3_Rahasia.mp3",
+      "event": "224_L181/mulai",
+      "anchor_s": 771.266667,
+      "anchor_frame": 23138,
+      "film_in_s": 771.266667,
+      "film_out_s": 791.166667,
+      "source_in_s": 20.0,
+      "source_out_s": 39.9,
+      "duration_s": 19.9,
+      "gain_db": -7,
+      "pan": 0,
+      "fade_in_s": 0.18,
+      "fade_out_s": 0.35
+    },
+    {
+      "id": "F48",
+      "file": "SFX/F48_Sunyi.mp3",
+      "event": "224_L181/sunyi",
+      "anchor_s": 772.7,
+      "anchor_frame": 23181,
+      "film_in_s": 772.66,
+      "film_out_s": 781.66,
+      "source_in_s": 0,
+      "source_out_s": 9.0,
+      "duration_s": 9.0,
+      "gain_db": -17.2,
+      "pan": 0.24,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F9",
+      "file": "SFX/F9_Komedi.mp3",
+      "event": "230_L185/komedi",
+      "anchor_s": 788.433333,
+      "anchor_frame": 23653,
+      "film_in_s": 788.293333,
+      "film_out_s": 789.593333,
+      "source_in_s": 0,
+      "source_out_s": 1.3,
+      "duration_s": 1.3,
+      "gain_db": -16.8,
+      "pan": -0.24,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "M3",
+      "file": "BGM/M3_Rahasia.mp3",
+      "event": "224_L181/mulai",
+      "anchor_s": 790.816667,
+      "anchor_frame": 23724,
+      "film_in_s": 790.816667,
+      "film_out_s": 798.3,
+      "source_in_s": 0,
+      "source_out_s": 7.483333,
+      "duration_s": 7.483333,
+      "gain_db": -7,
+      "pan": 0,
+      "fade_in_s": 0.35,
+      "fade_out_s": 0.45
+    },
+    {
+      "id": "F46",
+      "file": "SFX/F46_Kertas.mp3",
+      "event": "232_L186p06/kertas",
+      "anchor_s": 793.433333,
+      "anchor_frame": 23803,
+      "film_in_s": 793.393333,
+      "film_out_s": 795.393333,
+      "source_in_s": 0,
+      "source_out_s": 2.0,
+      "duration_s": 2.0,
+      "gain_db": -19.2,
+      "pan": 0.24,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "M3",
+      "file": "BGM/M3_Rahasia.mp3",
+      "event": "234_L188/mulai",
+      "anchor_s": 798.3,
+      "anchor_frame": 23949,
+      "film_in_s": 798.3,
+      "film_out_s": 818.2,
+      "source_in_s": 0.0,
+      "source_out_s": 19.9,
+      "duration_s": 19.9,
+      "gain_db": -8,
+      "pan": 0,
+      "fade_in_s": 0.18,
+      "fade_out_s": 0.35
+    },
+    {
+      "id": "M3",
+      "file": "BGM/M3_Rahasia.mp3",
+      "event": "234_L188/mulai",
+      "anchor_s": 817.85,
+      "anchor_frame": 24535,
+      "film_in_s": 817.85,
+      "film_out_s": 837.75,
+      "source_in_s": 20,
+      "source_out_s": 39.9,
+      "duration_s": 19.9,
+      "gain_db": -8,
+      "pan": 0,
+      "fade_in_s": 0.35,
+      "fade_out_s": 0.35
+    },
+    {
+      "id": "F47",
+      "file": "SFX/F47_Klik.mp3",
+      "event": "238_L192/klik",
+      "anchor_s": 822.333333,
+      "anchor_frame": 24670,
+      "film_in_s": 822.273333,
+      "film_out_s": 823.273333,
+      "source_in_s": 0,
+      "source_out_s": 1.0,
+      "duration_s": 1.0,
+      "gain_db": -18.0,
+      "pan": 0.0,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "M3",
+      "file": "BGM/M3_Rahasia.mp3",
+      "event": "234_L188/mulai",
+      "anchor_s": 837.4,
+      "anchor_frame": 25122,
+      "film_in_s": 837.4,
+      "film_out_s": 850.533333,
+      "source_in_s": 0,
+      "source_out_s": 13.133333,
+      "duration_s": 13.133333,
+      "gain_db": -8,
+      "pan": 0,
+      "fade_in_s": 0.35,
+      "fade_out_s": 0.45
+    },
+    {
+      "id": "F3",
+      "file": "SFX/F3_Kacamata.mp3",
+      "event": "241_L194/kacamata",
+      "anchor_s": 838.066667,
+      "anchor_frame": 25142,
+      "film_in_s": 837.986667,
+      "film_out_s": 839.686667,
+      "source_in_s": 0.3,
+      "source_out_s": 2.0,
+      "duration_s": 1.7,
+      "gain_db": -16.0,
+      "pan": 0.0,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F37",
+      "file": "SFX/F37_Batu.mp3",
+      "event": "246_L199/batu",
+      "anchor_s": 850.133333,
+      "anchor_frame": 25504,
+      "film_in_s": 850.063333,
+      "film_out_s": 855.053333,
+      "source_in_s": 0.01,
+      "source_out_s": 5.0,
+      "duration_s": 4.99,
+      "gain_db": -11.4,
+      "pan": -0.12,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "M7",
+      "file": "BGM/M7_Gerhana.mp3",
+      "event": "246_L199/musik2",
+      "anchor_s": 850.533333,
+      "anchor_frame": 25516,
+      "film_in_s": 850.533333,
+      "film_out_s": 865.666667,
+      "source_in_s": 21.0,
+      "source_out_s": 36.133333,
+      "duration_s": 15.133333,
+      "gain_db": -8,
+      "pan": 0,
+      "fade_in_s": 0.18,
+      "fade_out_s": 0.45
+    },
+    {
+      "id": "F14",
+      "file": "SFX/F14_Arena.mp3",
+      "event": "249_L201/arena",
+      "anchor_s": 865.666667,
+      "anchor_frame": 25970,
+      "film_in_s": 865.596667,
+      "film_out_s": 868.956667,
+      "source_in_s": 0.34,
+      "source_out_s": 3.7,
+      "duration_s": 3.36,
+      "gain_db": -14.8,
+      "pan": -0.24,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "M4",
+      "file": "BGM/M4_Raka.mp3",
+      "event": "249_L201/mulai",
+      "anchor_s": 865.666667,
+      "anchor_frame": 25970,
+      "film_in_s": 865.666667,
+      "film_out_s": 892.266667,
+      "source_in_s": 0.0,
+      "source_out_s": 26.6,
+      "duration_s": 26.6,
+      "gain_db": -5,
+      "pan": 0,
+      "fade_in_s": 0.18,
+      "fade_out_s": 0.35
+    },
+    {
+      "id": "F34",
+      "file": "SFX/F34_Air.mp3",
+      "event": "250_L202/air",
+      "anchor_s": 872.8,
+      "anchor_frame": 26184,
+      "film_in_s": 872.73,
+      "film_out_s": 878.59,
+      "source_in_s": 0.14,
+      "source_out_s": 6.0,
+      "duration_s": 5.86,
+      "gain_db": -14.6,
+      "pan": 0.12,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F36",
+      "file": "SFX/F36_Rimba.mp3",
+      "event": "250_L202/rimba",
+      "anchor_s": 875.466667,
+      "anchor_frame": 26264,
+      "film_in_s": 875.396667,
+      "film_out_s": 879.276667,
+      "source_in_s": 0.12,
+      "source_out_s": 4.0,
+      "duration_s": 3.88,
+      "gain_db": -10.8,
+      "pan": -0.24,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F14",
+      "file": "SFX/F14_Arena.mp3",
+      "event": "251_L203/arena",
+      "anchor_s": 879.666667,
+      "anchor_frame": 26390,
+      "film_in_s": 879.596667,
+      "film_out_s": 882.956667,
+      "source_in_s": 0.34,
+      "source_out_s": 3.7,
+      "duration_s": 3.36,
+      "gain_db": -18.0,
+      "pan": 0.0,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F14",
+      "file": "SFX/F14_Arena.mp3",
+      "event": "253_L205/arena",
+      "anchor_s": 885.833333,
+      "anchor_frame": 26575,
+      "film_in_s": 885.763333,
+      "film_out_s": 889.123333,
+      "source_in_s": 0.34,
+      "source_out_s": 3.7,
+      "duration_s": 3.36,
+      "gain_db": -17.2,
+      "pan": 0.24,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F20",
+      "file": "SFX/F20_Langkah.mp3",
+      "event": "255_L206/langkah",
+      "anchor_s": 891.733333,
+      "anchor_frame": 26752,
+      "film_in_s": 891.703333,
+      "film_out_s": 894.703333,
+      "source_in_s": 0,
+      "source_out_s": 3.0,
+      "duration_s": 3.0,
+      "gain_db": -16.6,
+      "pan": 0.12,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "M4",
+      "file": "BGM/M4_Raka.mp3",
+      "event": "249_L201/mulai",
+      "anchor_s": 891.916667,
+      "anchor_frame": 26758,
+      "film_in_s": 891.916667,
+      "film_out_s": 903.366667,
+      "source_in_s": 26.6,
+      "source_out_s": 38.05,
+      "duration_s": 11.45,
+      "gain_db": -5,
+      "pan": 0,
+      "fade_in_s": 0.35,
+      "fade_out_s": 0.45
+    },
+    {
+      "id": "F0",
+      "file": "SFX/F0_Lonceng.mp3",
+      "event": "259_L209/lonceng",
+      "anchor_s": 903.3,
+      "anchor_frame": 27099,
+      "film_in_s": 903.22,
+      "film_out_s": 910.18,
+      "source_in_s": 0.04,
+      "source_out_s": 7.0,
+      "duration_s": 6.96,
+      "gain_db": -14.6,
+      "pan": 0.12,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "M4",
+      "file": "BGM/M4_Raka.mp3",
+      "event": "259_L209/musik2",
+      "anchor_s": 903.366667,
+      "anchor_frame": 27101,
+      "film_in_s": 903.366667,
+      "film_out_s": 933.166667,
+      "source_in_s": 26.6,
+      "source_out_s": 56.4,
+      "duration_s": 29.8,
+      "gain_db": -5,
+      "pan": 0,
+      "fade_in_s": 0.18,
+      "fade_out_s": 0.45
+    },
+    {
+      "id": "F26",
+      "file": "SFX/F26_Isi.mp3",
+      "event": "260_L209p018/isi",
+      "anchor_s": 904.533333,
+      "anchor_frame": 27136,
+      "film_in_s": 904.493333,
+      "film_out_s": 908.493333,
+      "source_in_s": 0,
+      "source_out_s": 4.0,
+      "duration_s": 4.0,
+      "gain_db": -18.0,
+      "pan": 0.0,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F27",
+      "file": "SFX/F27_Petir.mp3",
+      "event": "260_L209p018/lepas_petir_1",
+      "anchor_s": 904.966667,
+      "anchor_frame": 27149,
+      "film_in_s": 904.866667,
+      "film_out_s": 906.166667,
+      "source_in_s": 0,
+      "source_out_s": 1.3,
+      "duration_s": 1.3,
+      "gain_db": -8.8,
+      "pan": -0.24,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F22",
+      "file": "SFX/F22_Hindar.mp3",
+      "event": "261_L209p03/hindar_1",
+      "anchor_s": 905.4,
+      "anchor_frame": 27162,
+      "film_in_s": 905.24,
+      "film_out_s": 906.03,
+      "source_in_s": 0.21,
+      "source_out_s": 1.0,
+      "duration_s": 0.79,
+      "gain_db": -12.6,
+      "pan": 0.12,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F27",
+      "file": "SFX/F27_Petir.mp3",
+      "event": "262_L209p045/lepas_petir_2",
+      "anchor_s": 906.9,
+      "anchor_frame": 27207,
+      "film_in_s": 906.8,
+      "film_out_s": 908.1,
+      "source_in_s": 0,
+      "source_out_s": 1.3,
+      "duration_s": 1.3,
+      "gain_db": -10.0,
+      "pan": 0.0,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F22",
+      "file": "SFX/F22_Hindar.mp3",
+      "event": "263_L209p058/hindar_2",
+      "anchor_s": 907.333333,
+      "anchor_frame": 27220,
+      "film_in_s": 907.173333,
+      "film_out_s": 907.963333,
+      "source_in_s": 0.21,
+      "source_out_s": 1.0,
+      "duration_s": 0.79,
+      "gain_db": -10.8,
+      "pan": -0.24,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F24",
+      "file": "SFX/F24_Pukul.mp3",
+      "event": "264_L209p075/kontak_kaki",
+      "anchor_s": 909.3,
+      "anchor_frame": 27279,
+      "film_in_s": 909.19,
+      "film_out_s": 910.16,
+      "source_in_s": 0.03,
+      "source_out_s": 1.0,
+      "duration_s": 0.97,
+      "gain_db": -10.0,
+      "pan": 0.0,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F31",
+      "file": "SFX/F31_Sisa.mp3",
+      "event": "265_L210/sisa",
+      "anchor_s": 910.466667,
+      "anchor_frame": 27314,
+      "film_in_s": 910.396667,
+      "film_out_s": 915.386667,
+      "source_in_s": 0.01,
+      "source_out_s": 5.0,
+      "duration_s": 4.99,
+      "gain_db": -19.2,
+      "pan": 0.24,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F28",
+      "file": "SFX/F28_Badai.mp3",
+      "event": "266_L211/badai",
+      "anchor_s": 915.3,
+      "anchor_frame": 27459,
+      "film_in_s": 915.24,
+      "film_out_s": 924.24,
+      "source_in_s": 0,
+      "source_out_s": 9.0,
+      "duration_s": 9.0,
+      "gain_db": -22,
+      "pan": -0.24,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F29",
+      "file": "SFX/F29_Sambar.mp3",
+      "event": "269_L213/sambaran_besar",
+      "anchor_s": 924.133333,
+      "anchor_frame": 27724,
+      "film_in_s": 923.983333,
+      "film_out_s": 928.943333,
+      "source_in_s": 0.04,
+      "source_out_s": 5.0,
+      "duration_s": 4.96,
+      "gain_db": -7.4,
+      "pan": -0.12,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F30",
+      "file": "SFX/F30_Bekukan.mp3",
+      "event": "272_L214/petir_berhenti",
+      "anchor_s": 932.933333,
+      "anchor_frame": 27988,
+      "film_in_s": 932.703333,
+      "film_out_s": 934.463333,
+      "source_in_s": 0.24,
+      "source_out_s": 2.0,
+      "duration_s": 1.76,
+      "gain_db": -9.4,
+      "pan": -0.12,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F31",
+      "file": "SFX/F31_Sisa.mp3",
+      "event": "273_L215/sisa",
+      "anchor_s": 933.933333,
+      "anchor_frame": 28018,
+      "film_in_s": 933.863333,
+      "film_out_s": 938.853333,
+      "source_in_s": 0.01,
+      "source_out_s": 5.0,
+      "duration_s": 4.99,
+      "gain_db": -16.0,
+      "pan": 0.0,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "M5",
+      "file": "BGM/M5_Arka.mp3",
+      "event": "273_L215/musik2",
+      "anchor_s": 935.933333,
+      "anchor_frame": 28078,
+      "film_in_s": 935.933333,
+      "film_out_s": 965.833333,
+      "source_in_s": 30.0,
+      "source_out_s": 59.9,
+      "duration_s": 29.9,
+      "gain_db": -5,
+      "pan": 0,
+      "fade_in_s": 0.18,
+      "fade_out_s": 0.35
+    },
+    {
+      "id": "F21",
+      "file": "SFX/F21_Kain.mp3",
+      "event": "274_L215p07/kain",
+      "anchor_s": 941.2,
+      "anchor_frame": 28236,
+      "film_in_s": 940.95,
+      "film_out_s": 942.15,
+      "source_in_s": 0,
+      "source_out_s": 1.2,
+      "duration_s": 1.2,
+      "gain_db": -14.8,
+      "pan": -0.24,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F43",
+      "file": "SFX/F43_Puing.mp3",
+      "event": "278_L219/puing",
+      "anchor_s": 951.333333,
+      "anchor_frame": 28540,
+      "film_in_s": 951.273333,
+      "film_out_s": 955.273333,
+      "source_in_s": 0,
+      "source_out_s": 4.0,
+      "duration_s": 4.0,
+      "gain_db": -14.0,
+      "pan": 0.0,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F33",
+      "file": "SFX/F33_Api.mp3",
+      "event": "278_L219/api",
+      "anchor_s": 953.166667,
+      "anchor_frame": 28595,
+      "film_in_s": 953.096667,
+      "film_out_s": 958.076667,
+      "source_in_s": 0.02,
+      "source_out_s": 5.0,
+      "duration_s": 4.98,
+      "gain_db": -13.2,
+      "pan": 0.5,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F34",
+      "file": "SFX/F34_Air.mp3",
+      "event": "278_L219/air",
+      "anchor_s": 955.0,
+      "anchor_frame": 28650,
+      "film_in_s": 954.93,
+      "film_out_s": 960.79,
+      "source_in_s": 0.14,
+      "source_out_s": 6.0,
+      "duration_s": 5.86,
+      "gain_db": -11.4,
+      "pan": -0.5,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F35",
+      "file": "SFX/F35_Angin.mp3",
+      "event": "278_L219/angin",
+      "anchor_s": 956.833333,
+      "anchor_frame": 28705,
+      "film_in_s": 956.763333,
+      "film_out_s": 961.633333,
+      "source_in_s": 0.13,
+      "source_out_s": 5.0,
+      "duration_s": 4.87,
+      "gain_db": -10.8,
+      "pan": -0.24,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F36",
+      "file": "SFX/F36_Rimba.mp3",
+      "event": "278_L219/rimba",
+      "anchor_s": 958.666667,
+      "anchor_frame": 28760,
+      "film_in_s": 958.596667,
+      "film_out_s": 962.476667,
+      "source_in_s": 0.12,
+      "source_out_s": 4.0,
+      "duration_s": 3.88,
+      "gain_db": -12.6,
+      "pan": 0.12,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F39",
+      "file": "SFX/F39_Gabung.mp3",
+      "event": "279_L220/gabung",
+      "anchor_s": 961.233333,
+      "anchor_frame": 28837,
+      "film_in_s": 961.173333,
+      "film_out_s": 966.173333,
+      "source_in_s": 0,
+      "source_out_s": 5.0,
+      "duration_s": 5.0,
+      "gain_db": -15.2,
+      "pan": 0.24,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F21",
+      "file": "SFX/F21_Kain.mp3",
+      "event": "280_L220p055/kain",
+      "anchor_s": 964.5,
+      "anchor_frame": 28935,
+      "film_in_s": 964.25,
+      "film_out_s": 965.45,
+      "source_in_s": 0,
+      "source_out_s": 1.2,
+      "duration_s": 1.2,
+      "gain_db": -13.4,
+      "pan": -0.12,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "M5",
+      "file": "BGM/M5_Arka.mp3",
+      "event": "273_L215/musik2",
+      "anchor_s": 965.483333,
+      "anchor_frame": 28964,
+      "film_in_s": 965.483333,
+      "film_out_s": 976.7,
+      "source_in_s": 0,
+      "source_out_s": 11.216667,
+      "duration_s": 11.216667,
+      "gain_db": -5,
+      "pan": 0,
+      "fade_in_s": 0.35,
+      "fade_out_s": 0.45
+    },
+    {
+      "id": "F25",
+      "file": "SFX/F25_Jatuh.mp3",
+      "event": "281_L221/jatuh",
+      "anchor_s": 968.3,
+      "anchor_frame": 29049,
+      "film_in_s": 968.2,
+      "film_out_s": 969.7,
+      "source_in_s": 0,
+      "source_out_s": 1.5,
+      "duration_s": 1.5,
+      "gain_db": -14.6,
+      "pan": 0.12,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F9",
+      "file": "SFX/F9_Komedi.mp3",
+      "event": "285_L224/komedi",
+      "anchor_s": 976.433333,
+      "anchor_frame": 29293,
+      "film_in_s": 976.293333,
+      "film_out_s": 977.593333,
+      "source_in_s": 0,
+      "source_out_s": 1.3,
+      "duration_s": 1.3,
+      "gain_db": -16.8,
+      "pan": -0.24,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "M5",
+      "file": "BGM/M5_Arka.mp3",
+      "event": "286_L225/mulai",
+      "anchor_s": 976.7,
+      "anchor_frame": 29301,
+      "film_in_s": 976.7,
+      "film_out_s": 1000.266667,
+      "source_in_s": 0.0,
+      "source_out_s": 23.566667,
+      "duration_s": 23.566667,
+      "gain_db": -7,
+      "pan": 0,
+      "fade_in_s": 0.18,
+      "fade_out_s": 0.45
+    },
+    {
+      "id": "F9",
+      "file": "SFX/F9_Komedi.mp3",
+      "event": "289_L228/komedi",
+      "anchor_s": 985.666667,
+      "anchor_frame": 29570,
+      "film_in_s": 985.526667,
+      "film_out_s": 986.826667,
+      "source_in_s": 0,
+      "source_out_s": 1.3,
+      "duration_s": 1.3,
+      "gain_db": -21.2,
+      "pan": 0.24,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F41",
+      "file": "SFX/F41_Retak.mp3",
+      "event": "291_L229p06/retak",
+      "anchor_s": 989.633333,
+      "anchor_frame": 29689,
+      "film_in_s": 989.563333,
+      "film_out_s": 994.543333,
+      "source_in_s": 0.02,
+      "source_out_s": 5.0,
+      "duration_s": 4.98,
+      "gain_db": -14.6,
+      "pan": 0.12,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F41",
+      "file": "SFX/F41_Retak.mp3",
+      "event": "292_L230/retak",
+      "anchor_s": 991.233333,
+      "anchor_frame": 29737,
+      "film_in_s": 991.163333,
+      "film_out_s": 996.143333,
+      "source_in_s": 0.02,
+      "source_out_s": 5.0,
+      "duration_s": 4.98,
+      "gain_db": -15.2,
+      "pan": 0.24,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F41",
+      "file": "SFX/F41_Retak.mp3",
+      "event": "292_L230/retak2",
+      "anchor_s": 992.833333,
+      "anchor_frame": 29785,
+      "film_in_s": 992.763333,
+      "film_out_s": 997.743333,
+      "source_in_s": 0.02,
+      "source_out_s": 5.0,
+      "duration_s": 4.98,
+      "gain_db": -17.2,
+      "pan": 0.3,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F41",
+      "file": "SFX/F41_Retak.mp3",
+      "event": "292_L230/retak3",
+      "anchor_s": 994.033333,
+      "anchor_frame": 29821,
+      "film_in_s": 993.963333,
+      "film_out_s": 998.943333,
+      "source_in_s": 0.02,
+      "source_out_s": 5.0,
+      "duration_s": 4.98,
+      "gain_db": -19.2,
+      "pan": -0.3,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F32",
+      "file": "SFX/F32_Bintang.mp3",
+      "event": "293_L231/bintang",
+      "anchor_s": 996.366667,
+      "anchor_frame": 29891,
+      "film_in_s": 996.116667,
+      "film_out_s": 1000.096667,
+      "source_in_s": 0.02,
+      "source_out_s": 4.0,
+      "duration_s": 3.98,
+      "gain_db": -15.2,
+      "pan": 0.24,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "M7",
+      "file": "BGM/M7_Gerhana.mp3",
+      "event": "295_L232/mulai",
+      "anchor_s": 1000.266667,
+      "anchor_frame": 30008,
+      "film_in_s": 1000.266667,
+      "film_out_s": 1039.066667,
+      "source_in_s": 21.0,
+      "source_out_s": 59.8,
+      "duration_s": 38.8,
+      "gain_db": -7,
+      "pan": 0,
+      "fade_in_s": 0.18,
+      "fade_out_s": 0.35
+    },
+    {
+      "id": "F49",
+      "file": "SFX/F49_Gravitasi.mp3",
+      "event": "296_L233/gravitasi",
+      "anchor_s": 1004.9,
+      "anchor_frame": 30147,
+      "film_in_s": 1004.85,
+      "film_out_s": 1012.85,
+      "source_in_s": 0,
+      "source_out_s": 8.0,
+      "duration_s": 8.0,
+      "gain_db": -16.6,
+      "pan": 0.12,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F38",
+      "file": "SFX/F38_Gerhana.mp3",
+      "event": "297_L234/gerhana",
+      "anchor_s": 1012.666667,
+      "anchor_frame": 30380,
+      "film_in_s": 1012.596667,
+      "film_out_s": 1017.346667,
+      "source_in_s": 0.25,
+      "source_out_s": 5.0,
+      "duration_s": 4.75,
+      "gain_db": -18.8,
+      "pan": -0.24,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F42",
+      "file": "SFX/F42_Angkat.mp3",
+      "event": "299_L236/angkat",
+      "anchor_s": 1024.566667,
+      "anchor_frame": 30737,
+      "film_in_s": 1024.496667,
+      "film_out_s": 1034.196667,
+      "source_in_s": 0.3,
+      "source_out_s": 10.0,
+      "duration_s": 9.7,
+      "gain_db": -13.4,
+      "pan": -0.12,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F20",
+      "file": "SFX/F20_Langkah.mp3",
+      "event": "300_L237/langkah",
+      "anchor_s": 1029.466667,
+      "anchor_frame": 30884,
+      "film_in_s": 1029.436667,
+      "film_out_s": 1032.436667,
+      "source_in_s": 0,
+      "source_out_s": 3.0,
+      "duration_s": 3.0,
+      "gain_db": -16.6,
+      "pan": 0.12,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "M7",
+      "file": "BGM/M7_Gerhana.mp3",
+      "event": "295_L232/mulai",
+      "anchor_s": 1038.716667,
+      "anchor_frame": 31162,
+      "film_in_s": 1038.716667,
+      "film_out_s": 1053.866667,
+      "source_in_s": 0,
+      "source_out_s": 15.15,
+      "duration_s": 15.15,
+      "gain_db": -7,
+      "pan": 0,
+      "fade_in_s": 0.35,
+      "fade_out_s": 0.45
+    },
+    {
+      "id": "F10",
+      "file": "SFX/F10_Jam.mp3",
+      "event": "308_L243/jam",
+      "anchor_s": 1053.866667,
+      "anchor_frame": 31616,
+      "film_in_s": 1053.796667,
+      "film_out_s": 1060.876667,
+      "source_in_s": 0.92,
+      "source_out_s": 8.0,
+      "duration_s": 7.08,
+      "gain_db": -20.0,
+      "pan": 0.0,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "M6",
+      "file": "BGM/M6_Lira.mp3",
+      "event": "308_L243/mulai",
+      "anchor_s": 1053.866667,
+      "anchor_frame": 31616,
+      "film_in_s": 1053.866667,
+      "film_out_s": 1073.666667,
+      "source_in_s": 0.0,
+      "source_out_s": 19.8,
+      "duration_s": 19.8,
+      "gain_db": -9,
+      "pan": 0,
+      "fade_in_s": 0.18,
+      "fade_out_s": 0.35
+    },
+    {
+      "id": "M6",
+      "file": "BGM/M6_Lira.mp3",
+      "event": "308_L243/mulai",
+      "anchor_s": 1073.316667,
+      "anchor_frame": 32200,
+      "film_in_s": 1073.316667,
+      "film_out_s": 1113.116667,
+      "source_in_s": 20,
+      "source_out_s": 59.8,
+      "duration_s": 39.8,
+      "gain_db": -9,
+      "pan": 0,
+      "fade_in_s": 0.35,
+      "fade_out_s": 0.35
+    },
+    {
+      "id": "F28",
+      "file": "SFX/F28_Badai.mp3",
+      "event": "312_L247/badai",
+      "anchor_s": 1085.466667,
+      "anchor_frame": 32564,
+      "film_in_s": 1085.406667,
+      "film_out_s": 1094.406667,
+      "source_in_s": 0,
+      "source_out_s": 9.0,
+      "duration_s": 9.0,
+      "gain_db": -17.4,
+      "pan": -0.12,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F2",
+      "file": "SFX/F2_Hadiah.mp3",
+      "event": "316_L250p05/hadiah",
+      "anchor_s": 1106.433333,
+      "anchor_frame": 33193,
+      "film_in_s": 1106.253333,
+      "film_out_s": 1109.253333,
+      "source_in_s": 0,
+      "source_out_s": 3.0,
+      "duration_s": 3.0,
+      "gain_db": -14.8,
+      "pan": -0.24,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F39",
+      "file": "SFX/F39_Gabung.mp3",
+      "event": "317_L251/gabung",
+      "anchor_s": 1110.066667,
+      "anchor_frame": 33302,
+      "film_in_s": 1110.006667,
+      "film_out_s": 1115.006667,
+      "source_in_s": 0,
+      "source_out_s": 5.0,
+      "duration_s": 5.0,
+      "gain_db": -16.0,
+      "pan": 0.0,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "M6",
+      "file": "BGM/M6_Lira.mp3",
+      "event": "308_L243/mulai",
+      "anchor_s": 1112.766667,
+      "anchor_frame": 33383,
+      "film_in_s": 1112.766667,
+      "film_out_s": 1124.766667,
+      "source_in_s": 0,
+      "source_out_s": 12.0,
+      "duration_s": 12.0,
+      "gain_db": -9,
+      "pan": 0,
+      "fade_in_s": 0.35,
+      "fade_out_s": 0.45
+    },
+    {
+      "id": "M7",
+      "file": "BGM/M7_Gerhana.mp3",
+      "event": "319_L253/mulai",
+      "anchor_s": 1124.766667,
+      "anchor_frame": 33743,
+      "film_in_s": 1124.766667,
+      "film_out_s": 1155.6,
+      "source_in_s": 21.0,
+      "source_out_s": 51.833333,
+      "duration_s": 30.833333,
+      "gain_db": -9,
+      "pan": 0,
+      "fade_in_s": 0.18,
+      "fade_out_s": 0.45
+    },
+    {
+      "id": "F41",
+      "file": "SFX/F41_Retak.mp3",
+      "event": "319_L253/retak",
+      "anchor_s": 1127.233333,
+      "anchor_frame": 33817,
+      "film_in_s": 1127.163333,
+      "film_out_s": 1132.143333,
+      "source_in_s": 0.02,
+      "source_out_s": 5.0,
+      "duration_s": 4.98,
+      "gain_db": -11.4,
+      "pan": -0.12,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F38",
+      "file": "SFX/F38_Gerhana.mp3",
+      "event": "320_L254/gerhana",
+      "anchor_s": 1133.066667,
+      "anchor_frame": 33992,
+      "film_in_s": 1132.996667,
+      "film_out_s": 1137.746667,
+      "source_in_s": 0.25,
+      "source_out_s": 5.0,
+      "duration_s": 4.75,
+      "gain_db": -10.6,
+      "pan": 0.12,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F42",
+      "file": "SFX/F42_Angkat.mp3",
+      "event": "323_L257/angkat",
+      "anchor_s": 1146.966667,
+      "anchor_frame": 34409,
+      "film_in_s": 1146.896667,
+      "film_out_s": 1156.596667,
+      "source_in_s": 0.3,
+      "source_out_s": 10.0,
+      "duration_s": 9.7,
+      "gain_db": -10.8,
+      "pan": -0.24,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F48",
+      "file": "SFX/F48_Sunyi.mp3",
+      "event": "324_L257p05/sunyi",
+      "anchor_s": 1150.766667,
+      "anchor_frame": 34523,
+      "film_in_s": 1150.726667,
+      "film_out_s": 1159.726667,
+      "source_in_s": 0,
+      "source_out_s": 9.0,
+      "duration_s": 9.0,
+      "gain_db": -17.2,
+      "pan": 0.24,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F44",
+      "file": "SFX/F44_Waktu.mp3",
+      "event": "325_L258/waktu",
+      "anchor_s": 1155.333333,
+      "anchor_frame": 34660,
+      "film_in_s": 1155.123333,
+      "film_out_s": 1158.123333,
+      "source_in_s": 0,
+      "source_out_s": 3.0,
+      "duration_s": 3.0,
+      "gain_db": -12.6,
+      "pan": 0.12,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "M6",
+      "file": "BGM/M6_Lira.mp3",
+      "event": "327_L259/musik1",
+      "anchor_s": 1161.4,
+      "anchor_frame": 34842,
+      "film_in_s": 1161.4,
+      "film_out_s": 1165.0,
+      "source_in_s": 20.0,
+      "source_out_s": 23.6,
+      "duration_s": 3.6,
+      "gain_db": -9,
+      "pan": 0,
+      "fade_in_s": 0.18,
+      "fade_out_s": 0.45
+    },
+    {
+      "id": "M6",
+      "file": "BGM/M6_Lira.mp3",
+      "event": "328_L260/mulai",
+      "anchor_s": 1165.0,
+      "anchor_frame": 34950,
+      "film_in_s": 1165.0,
+      "film_out_s": 1184.8,
+      "source_in_s": 0.0,
+      "source_out_s": 19.8,
+      "duration_s": 19.8,
+      "gain_db": -9,
+      "pan": 0,
+      "fade_in_s": 0.18,
+      "fade_out_s": 0.35
+    },
+    {
+      "id": "M6",
+      "file": "BGM/M6_Lira.mp3",
+      "event": "328_L260/mulai",
+      "anchor_s": 1184.45,
+      "anchor_frame": 35534,
+      "film_in_s": 1184.45,
+      "film_out_s": 1224.25,
+      "source_in_s": 20,
+      "source_out_s": 59.8,
+      "duration_s": 39.8,
+      "gain_db": -9,
+      "pan": 0,
+      "fade_in_s": 0.35,
+      "fade_out_s": 0.35
+    },
+    {
+      "id": "M6",
+      "file": "BGM/M6_Lira.mp3",
+      "event": "328_L260/mulai",
+      "anchor_s": 1223.9,
+      "anchor_frame": 36717,
+      "film_in_s": 1223.9,
+      "film_out_s": 1243.7,
+      "source_in_s": 0,
+      "source_out_s": 19.8,
+      "duration_s": 19.8,
+      "gain_db": -9,
+      "pan": 0,
+      "fade_in_s": 0.35,
+      "fade_out_s": 0.35
+    },
+    {
+      "id": "M6",
+      "file": "BGM/M6_Lira.mp3",
+      "event": "328_L260/mulai",
+      "anchor_s": 1243.35,
+      "anchor_frame": 37301,
+      "film_in_s": 1243.35,
+      "film_out_s": 1253.833333,
+      "source_in_s": 20,
+      "source_out_s": 30.483333,
+      "duration_s": 10.483333,
+      "gain_db": -9,
+      "pan": 0,
+      "fade_in_s": 0.35,
+      "fade_out_s": 0.45
+    },
+    {
+      "id": "F41",
+      "file": "SFX/F41_Retak.mp3",
+      "event": "343_L275/retak",
+      "anchor_s": 1248.333333,
+      "anchor_frame": 37450,
+      "film_in_s": 1248.263333,
+      "film_out_s": 1253.243333,
+      "source_in_s": 0.02,
+      "source_out_s": 5.0,
+      "duration_s": 4.98,
+      "gain_db": -8.8,
+      "pan": -0.24,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F38",
+      "file": "SFX/F38_Gerhana.mp3",
+      "event": "343_L275/gerhana",
+      "anchor_s": 1250.066667,
+      "anchor_frame": 37502,
+      "film_in_s": 1249.996667,
+      "film_out_s": 1254.746667,
+      "source_in_s": 0.25,
+      "source_out_s": 5.0,
+      "duration_s": 4.75,
+      "gain_db": -9.4,
+      "pan": -0.12,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "M7",
+      "file": "BGM/M7_Gerhana.mp3",
+      "event": "344_L276/musik1",
+      "anchor_s": 1253.833333,
+      "anchor_frame": 37615,
+      "film_in_s": 1253.833333,
+      "film_out_s": 1255.033333,
+      "source_in_s": 21.0,
+      "source_out_s": 22.2,
+      "duration_s": 1.2,
+      "gain_db": -9,
+      "pan": 0,
+      "fade_in_s": 0.18,
+      "fade_out_s": 0.45
+    },
+    {
+      "id": "F11",
+      "file": "SFX/F11_Kota.mp3",
+      "event": "345_L277/kota",
+      "anchor_s": 1255.033333,
+      "anchor_frame": 37651,
+      "film_in_s": 1255.003333,
+      "film_out_s": 1267.003333,
+      "source_in_s": 0,
+      "source_out_s": 12.0,
+      "duration_s": 12.0,
+      "gain_db": -18.6,
+      "pan": 0.12,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "M7",
+      "file": "BGM/M7_Gerhana.mp3",
+      "event": "345_L277/mulai",
+      "anchor_s": 1255.033333,
+      "anchor_frame": 37651,
+      "film_in_s": 1255.033333,
+      "film_out_s": 1269.333333,
+      "source_in_s": 0.0,
+      "source_out_s": 14.3,
+      "duration_s": 14.3,
+      "gain_db": -10,
+      "pan": 0,
+      "fade_in_s": 0.18,
+      "fade_out_s": 0.45
+    },
+    {
+      "id": "M6",
+      "file": "BGM/M6_Lira.mp3",
+      "event": "348_L280/musik1",
+      "anchor_s": 1269.333333,
+      "anchor_frame": 38080,
+      "film_in_s": 1269.333333,
+      "film_out_s": 1309.133333,
+      "source_in_s": 20.0,
+      "source_out_s": 59.8,
+      "duration_s": 39.8,
+      "gain_db": -10,
+      "pan": 0,
+      "fade_in_s": 0.18,
+      "fade_out_s": 0.35
+    },
+    {
+      "id": "F38",
+      "file": "SFX/F38_Gerhana.mp3",
+      "event": "349_L281/gerhana",
+      "anchor_s": 1272.833333,
+      "anchor_frame": 38185,
+      "film_in_s": 1272.763333,
+      "film_out_s": 1277.513333,
+      "source_in_s": 0.25,
+      "source_out_s": 5.0,
+      "duration_s": 4.75,
+      "gain_db": -16.0,
+      "pan": 0.0,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F8",
+      "file": "SFX/F8_Pintu.mp3",
+      "event": "352_L285/pintu",
+      "anchor_s": 1298.866667,
+      "anchor_frame": 38966,
+      "film_in_s": 1298.696667,
+      "film_out_s": 1300.696667,
+      "source_in_s": 0,
+      "source_out_s": 2.0,
+      "duration_s": 2.0,
+      "gain_db": -19.2,
+      "pan": 0.24,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F45",
+      "file": "SFX/F45_Pulang.mp3",
+      "event": "352_L285/pulang",
+      "anchor_s": 1298.866667,
+      "anchor_frame": 38966,
+      "film_in_s": 1298.836667,
+      "film_out_s": 1310.836667,
+      "source_in_s": 0,
+      "source_out_s": 12.0,
+      "duration_s": 12.0,
+      "gain_db": -21.4,
+      "pan": -0.12,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "M6",
+      "file": "BGM/M6_Lira.mp3",
+      "event": "348_L280/musik1",
+      "anchor_s": 1308.783333,
+      "anchor_frame": 39264,
+      "film_in_s": 1308.783333,
+      "film_out_s": 1328.583333,
+      "source_in_s": 0,
+      "source_out_s": 19.8,
+      "duration_s": 19.8,
+      "gain_db": -10,
+      "pan": 0,
+      "fade_in_s": 0.35,
+      "fade_out_s": 0.35
+    },
+    {
+      "id": "F21",
+      "file": "SFX/F21_Kain.mp3",
+      "event": "353_L286/kain",
+      "anchor_s": 1309.633333,
+      "anchor_frame": 39289,
+      "film_in_s": 1309.383333,
+      "film_out_s": 1310.583333,
+      "source_in_s": 0,
+      "source_out_s": 1.2,
+      "duration_s": 1.2,
+      "gain_db": -21.2,
+      "pan": 0.24,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "M6",
+      "file": "BGM/M6_Lira.mp3",
+      "event": "348_L280/musik1",
+      "anchor_s": 1328.233333,
+      "anchor_frame": 39847,
+      "film_in_s": 1328.233333,
+      "film_out_s": 1363.9,
+      "source_in_s": 20,
+      "source_out_s": 55.666667,
+      "duration_s": 35.666667,
+      "gain_db": -10,
+      "pan": 0,
+      "fade_in_s": 0.35,
+      "fade_out_s": 0.45
+    },
+    {
+      "id": "M8",
+      "file": "BGM/M8_Tujuh.mp3",
+      "event": "366_L299/mulai",
+      "anchor_s": 1363.9,
+      "anchor_frame": 40917,
+      "film_in_s": 1363.9,
+      "film_out_s": 1395.9,
+      "source_in_s": 0.0,
+      "source_out_s": 32.0,
+      "duration_s": 32.0,
+      "gain_db": -5,
+      "pan": 0,
+      "fade_in_s": 0.18,
+      "fade_out_s": 0.35
+    },
+    {
+      "id": "F38",
+      "file": "SFX/F38_Gerhana.mp3",
+      "event": "367_L300/gerhana",
+      "anchor_s": 1369.766667,
+      "anchor_frame": 41093,
+      "film_in_s": 1369.696667,
+      "film_out_s": 1374.446667,
+      "source_in_s": 0.25,
+      "source_out_s": 5.0,
+      "duration_s": 4.75,
+      "gain_db": -8.8,
+      "pan": -0.24,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F23",
+      "file": "SFX/F23_Terbang.mp3",
+      "event": "369_L301p06/terbang",
+      "anchor_s": 1378.733333,
+      "anchor_frame": 41362,
+      "film_in_s": 1378.713333,
+      "film_out_s": 1382.713333,
+      "source_in_s": 0,
+      "source_out_s": 4.0,
+      "duration_s": 4.0,
+      "gain_db": -8.8,
+      "pan": -0.24,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F33",
+      "file": "SFX/F33_Api.mp3",
+      "event": "371_L303/api",
+      "anchor_s": 1384.233333,
+      "anchor_frame": 41527,
+      "film_in_s": 1384.163333,
+      "film_out_s": 1389.143333,
+      "source_in_s": 0.02,
+      "source_out_s": 5.0,
+      "duration_s": 4.98,
+      "gain_db": -12.0,
+      "pan": 0.0,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F27",
+      "file": "SFX/F27_Petir.mp3",
+      "event": "371_L303/petir",
+      "anchor_s": 1386.133333,
+      "anchor_frame": 41584,
+      "film_in_s": 1386.033333,
+      "film_out_s": 1387.333333,
+      "source_in_s": 0,
+      "source_out_s": 1.3,
+      "duration_s": 1.3,
+      "gain_db": -11.4,
+      "pan": -0.12,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F34",
+      "file": "SFX/F34_Air.mp3",
+      "event": "371_L303/air",
+      "anchor_s": 1388.033333,
+      "anchor_frame": 41641,
+      "film_in_s": 1387.963333,
+      "film_out_s": 1393.823333,
+      "source_in_s": 0.14,
+      "source_out_s": 6.0,
+      "duration_s": 5.86,
+      "gain_db": -15.2,
+      "pan": 0.24,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F37",
+      "file": "SFX/F37_Batu.mp3",
+      "event": "371_L303/batu",
+      "anchor_s": 1389.933333,
+      "anchor_frame": 41698,
+      "film_in_s": 1389.863333,
+      "film_out_s": 1394.853333,
+      "source_in_s": 0.01,
+      "source_out_s": 5.0,
+      "duration_s": 4.99,
+      "gain_db": -11.4,
+      "pan": -0.12,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "M8",
+      "file": "BGM/M8_Tujuh.mp3",
+      "event": "366_L299/mulai",
+      "anchor_s": 1395.55,
+      "anchor_frame": 41867,
+      "film_in_s": 1395.55,
+      "film_out_s": 1416.233333,
+      "source_in_s": 32,
+      "source_out_s": 52.683333,
+      "duration_s": 20.683333,
+      "gain_db": -5,
+      "pan": 0,
+      "fade_in_s": 0.35,
+      "fade_out_s": 0.45
+    },
+    {
+      "id": "F40",
+      "file": "SFX/F40_Ledak.mp3",
+      "event": "372_L304/ledak",
+      "anchor_s": 1395.933333,
+      "anchor_frame": 41878,
+      "film_in_s": 1395.853333,
+      "film_out_s": 1402.853333,
+      "source_in_s": 0,
+      "source_out_s": 7.0,
+      "duration_s": 7.0,
+      "gain_db": -8.0,
+      "pan": 0.0,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F38",
+      "file": "SFX/F38_Gerhana.mp3",
+      "event": "373_L305/gerhana",
+      "anchor_s": 1401.1,
+      "anchor_frame": 42033,
+      "film_in_s": 1401.03,
+      "film_out_s": 1405.78,
+      "source_in_s": 0.25,
+      "source_out_s": 5.0,
+      "duration_s": 4.75,
+      "gain_db": -11.4,
+      "pan": -0.12,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F36",
+      "file": "SFX/F36_Rimba.mp3",
+      "event": "375_L307/rimba",
+      "anchor_s": 1407.533333,
+      "anchor_frame": 42226,
+      "film_in_s": 1407.463333,
+      "film_out_s": 1411.343333,
+      "source_in_s": 0.12,
+      "source_out_s": 4.0,
+      "duration_s": 3.88,
+      "gain_db": -12.8,
+      "pan": -0.24,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F35",
+      "file": "SFX/F35_Angin.mp3",
+      "event": "375_L307/angin",
+      "anchor_s": 1410.533333,
+      "anchor_frame": 42316,
+      "film_in_s": 1410.463333,
+      "film_out_s": 1415.333333,
+      "source_in_s": 0.13,
+      "source_out_s": 5.0,
+      "duration_s": 4.87,
+      "gain_db": -12.0,
+      "pan": 0.0,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F48",
+      "file": "SFX/F48_Sunyi.mp3",
+      "event": "375_L307/sunyi",
+      "anchor_s": 1413.533333,
+      "anchor_frame": 42406,
+      "film_in_s": 1413.493333,
+      "film_out_s": 1422.493333,
+      "source_in_s": 0,
+      "source_out_s": 9.0,
+      "duration_s": 9.0,
+      "gain_db": -12.8,
+      "pan": -0.24,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F32",
+      "file": "SFX/F32_Bintang.mp3",
+      "event": "376_L308/bintang",
+      "anchor_s": 1416.233333,
+      "anchor_frame": 42487,
+      "film_in_s": 1415.983333,
+      "film_out_s": 1419.963333,
+      "source_in_s": 0.02,
+      "source_out_s": 4.0,
+      "duration_s": 3.98,
+      "gain_db": -12.0,
+      "pan": 0.0,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F43",
+      "file": "SFX/F43_Puing.mp3",
+      "event": "377_L308p05/puing",
+      "anchor_s": 1417.4,
+      "anchor_frame": 42522,
+      "film_in_s": 1417.34,
+      "film_out_s": 1421.34,
+      "source_in_s": 0,
+      "source_out_s": 4.0,
+      "duration_s": 4.0,
+      "gain_db": -11.4,
+      "pan": -0.12,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "M8",
+      "file": "BGM/M8_Tujuh.mp3",
+      "event": "377_L308p05/musik2",
+      "anchor_s": 1417.7,
+      "anchor_frame": 42531,
+      "film_in_s": 1417.7,
+      "film_out_s": 1437.6,
+      "source_in_s": 32.0,
+      "source_out_s": 51.9,
+      "duration_s": 19.9,
+      "gain_db": -5,
+      "pan": 0,
+      "fade_in_s": 0.18,
+      "fade_out_s": 0.45
+    },
+    {
+      "id": "F42",
+      "file": "SFX/F42_Angkat.mp3",
+      "event": "378_L309/angkat",
+      "anchor_s": 1418.866667,
+      "anchor_frame": 42566,
+      "film_in_s": 1418.796667,
+      "film_out_s": 1428.496667,
+      "source_in_s": 0.3,
+      "source_out_s": 10.0,
+      "duration_s": 9.7,
+      "gain_db": -8.8,
+      "pan": -0.24,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F44",
+      "file": "SFX/F44_Waktu.mp3",
+      "event": "380_L311/waktu",
+      "anchor_s": 1430.6,
+      "anchor_frame": 42918,
+      "film_in_s": 1430.39,
+      "film_out_s": 1433.39,
+      "source_in_s": 0,
+      "source_out_s": 3.0,
+      "duration_s": 3.0,
+      "gain_db": -10.6,
+      "pan": 0.12,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "M6",
+      "file": "BGM/M6_Lira.mp3",
+      "event": "382_L312/mulai",
+      "anchor_s": 1437.6,
+      "anchor_frame": 43128,
+      "film_in_s": 1437.6,
+      "film_out_s": 1452.4,
+      "source_in_s": 20.0,
+      "source_out_s": 34.8,
+      "duration_s": 14.8,
+      "gain_db": -5,
+      "pan": 0,
+      "fade_in_s": 0.18,
+      "fade_out_s": 0.45
+    },
+    {
+      "id": "M9",
+      "file": "BGM/M9_Pegangin.mp3",
+      "event": "385_L315/mulai",
+      "anchor_s": 1452.4,
+      "anchor_frame": 43572,
+      "film_in_s": 1452.4,
+      "film_out_s": 1472.4,
+      "source_in_s": 0.0,
+      "source_out_s": 20.0,
+      "duration_s": 20.0,
+      "gain_db": -7,
+      "pan": 0,
+      "fade_in_s": 0.18,
+      "fade_out_s": 0.35
+    },
+    {
+      "id": "F9",
+      "file": "SFX/F9_Komedi.mp3",
+      "event": "390_L320/komedi",
+      "anchor_s": 1468.6,
+      "anchor_frame": 44058,
+      "film_in_s": 1468.46,
+      "film_out_s": 1469.76,
+      "source_in_s": 0,
+      "source_out_s": 1.3,
+      "duration_s": 1.3,
+      "gain_db": -18.8,
+      "pan": -0.24,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F41",
+      "file": "SFX/F41_Retak.mp3",
+      "event": "391_L321/retak",
+      "anchor_s": 1468.8,
+      "anchor_frame": 44064,
+      "film_in_s": 1468.73,
+      "film_out_s": 1473.71,
+      "source_in_s": 0.02,
+      "source_out_s": 5.0,
+      "duration_s": 4.98,
+      "gain_db": -14.6,
+      "pan": 0.12,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F35",
+      "file": "SFX/F35_Angin.mp3",
+      "event": "391_L321/angin",
+      "anchor_s": 1470.6,
+      "anchor_frame": 44118,
+      "film_in_s": 1470.53,
+      "film_out_s": 1475.4,
+      "source_in_s": 0.13,
+      "source_out_s": 5.0,
+      "duration_s": 4.87,
+      "gain_db": -14.6,
+      "pan": 0.12,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "M9",
+      "file": "BGM/M9_Pegangin.mp3",
+      "event": "385_L315/mulai",
+      "anchor_s": 1472.05,
+      "anchor_frame": 44162,
+      "film_in_s": 1472.05,
+      "film_out_s": 1501.75,
+      "source_in_s": 20,
+      "source_out_s": 49.7,
+      "duration_s": 29.7,
+      "gain_db": -7,
+      "pan": 0,
+      "fade_in_s": 0.35,
+      "fade_out_s": 0.35
+    },
+    {
+      "id": "F21",
+      "file": "SFX/F21_Kain.mp3",
+      "event": "396_L326/kain",
+      "anchor_s": 1484.366667,
+      "anchor_frame": 44531,
+      "film_in_s": 1484.116667,
+      "film_out_s": 1485.316667,
+      "source_in_s": 0,
+      "source_out_s": 1.2,
+      "duration_s": 1.2,
+      "gain_db": -18.0,
+      "pan": 0.0,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "M9",
+      "file": "BGM/M9_Pegangin.mp3",
+      "event": "385_L315/mulai",
+      "anchor_s": 1501.4,
+      "anchor_frame": 45042,
+      "film_in_s": 1501.4,
+      "film_out_s": 1508.2,
+      "source_in_s": 0,
+      "source_out_s": 6.8,
+      "duration_s": 6.8,
+      "gain_db": -7,
+      "pan": 0,
+      "fade_in_s": 0.35,
+      "fade_out_s": 0.45
+    },
+    {
+      "id": "F14",
+      "file": "SFX/F14_Arena.mp3",
+      "event": "404_L332/arena",
+      "anchor_s": 1508.2,
+      "anchor_frame": 45246,
+      "film_in_s": 1508.13,
+      "film_out_s": 1511.49,
+      "source_in_s": 0.34,
+      "source_out_s": 3.7,
+      "duration_s": 3.36,
+      "gain_db": -16.8,
+      "pan": -0.24,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "M9",
+      "file": "BGM/M9_Pegangin.mp3",
+      "event": "404_L332/mulai",
+      "anchor_s": 1508.2,
+      "anchor_frame": 45246,
+      "film_in_s": 1508.2,
+      "film_out_s": 1537.9,
+      "source_in_s": 20.0,
+      "source_out_s": 49.7,
+      "duration_s": 29.7,
+      "gain_db": -7,
+      "pan": 0,
+      "fade_in_s": 0.18,
+      "fade_out_s": 0.35
+    },
+    {
+      "id": "F37",
+      "file": "SFX/F37_Batu.mp3",
+      "event": "405_L333/batu",
+      "anchor_s": 1517.7,
+      "anchor_frame": 45531,
+      "film_in_s": 1517.63,
+      "film_out_s": 1522.62,
+      "source_in_s": 0.01,
+      "source_out_s": 5.0,
+      "duration_s": 4.99,
+      "gain_db": -12.8,
+      "pan": -0.24,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F35",
+      "file": "SFX/F35_Angin.mp3",
+      "event": "405_L333/angin",
+      "anchor_s": 1521.233333,
+      "anchor_frame": 45637,
+      "film_in_s": 1521.163333,
+      "film_out_s": 1526.033333,
+      "source_in_s": 0.13,
+      "source_out_s": 5.0,
+      "duration_s": 4.87,
+      "gain_db": -14.0,
+      "pan": 0.0,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F36",
+      "file": "SFX/F36_Rimba.mp3",
+      "event": "406_L334/rimba",
+      "anchor_s": 1524.766667,
+      "anchor_frame": 45743,
+      "film_in_s": 1524.696667,
+      "film_out_s": 1528.576667,
+      "source_in_s": 0.12,
+      "source_out_s": 4.0,
+      "duration_s": 3.88,
+      "gain_db": -13.4,
+      "pan": -0.12,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F34",
+      "file": "SFX/F34_Air.mp3",
+      "event": "406_L334/air",
+      "anchor_s": 1527.7,
+      "anchor_frame": 45831,
+      "film_in_s": 1527.63,
+      "film_out_s": 1533.49,
+      "source_in_s": 0.14,
+      "source_out_s": 6.0,
+      "duration_s": 5.86,
+      "gain_db": -15.2,
+      "pan": 0.24,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "M9",
+      "file": "BGM/M9_Pegangin.mp3",
+      "event": "404_L332/mulai",
+      "anchor_s": 1537.55,
+      "anchor_frame": 46126,
+      "film_in_s": 1537.55,
+      "film_out_s": 1547.133333,
+      "source_in_s": 0,
+      "source_out_s": 9.583333,
+      "duration_s": 9.583333,
+      "gain_db": -7,
+      "pan": 0,
+      "fade_in_s": 0.35,
+      "fade_out_s": 0.45
+    },
+    {
+      "id": "M5",
+      "file": "BGM/M5_Arka.mp3",
+      "event": "409_L337/mulai",
+      "anchor_s": 1547.133333,
+      "anchor_frame": 46414,
+      "film_in_s": 1547.133333,
+      "film_out_s": 1577.033333,
+      "source_in_s": 0.0,
+      "source_out_s": 29.9,
+      "duration_s": 29.9,
+      "gain_db": -8,
+      "pan": 0,
+      "fade_in_s": 0.18,
+      "fade_out_s": 0.35
+    },
+    {
+      "id": "F44",
+      "file": "SFX/F44_Waktu.mp3",
+      "event": "413_L341/waktu",
+      "anchor_s": 1573.466667,
+      "anchor_frame": 47204,
+      "film_in_s": 1573.256667,
+      "film_out_s": 1576.256667,
+      "source_in_s": 0,
+      "source_out_s": 3.0,
+      "duration_s": 3.0,
+      "gain_db": -11.4,
+      "pan": -0.12,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F44",
+      "file": "SFX/F44_Waktu.mp3",
+      "event": "414_L342/waktu",
+      "anchor_s": 1576.433333,
+      "anchor_frame": 47293,
+      "film_in_s": 1576.223333,
+      "film_out_s": 1579.223333,
+      "source_in_s": 0,
+      "source_out_s": 3.0,
+      "duration_s": 3.0,
+      "gain_db": -10.0,
+      "pan": 0.0,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "M5",
+      "file": "BGM/M5_Arka.mp3",
+      "event": "409_L337/mulai",
+      "anchor_s": 1576.683333,
+      "anchor_frame": 47300,
+      "film_in_s": 1576.683333,
+      "film_out_s": 1602.1,
+      "source_in_s": 30,
+      "source_out_s": 55.416667,
+      "duration_s": 25.416667,
+      "gain_db": -8,
+      "pan": 0,
+      "fade_in_s": 0.35,
+      "fade_out_s": 0.45
+    },
+    {
+      "id": "F27",
+      "file": "SFX/F27_Petir.mp3",
+      "event": "415_L343/petir",
+      "anchor_s": 1581.133333,
+      "anchor_frame": 47434,
+      "film_in_s": 1581.033333,
+      "film_out_s": 1582.333333,
+      "source_in_s": 0,
+      "source_out_s": 1.3,
+      "duration_s": 1.3,
+      "gain_db": -10.8,
+      "pan": -0.24,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F33",
+      "file": "SFX/F33_Api.mp3",
+      "event": "415_L343/api",
+      "anchor_s": 1583.6,
+      "anchor_frame": 47508,
+      "film_in_s": 1583.53,
+      "film_out_s": 1588.51,
+      "source_in_s": 0.02,
+      "source_out_s": 5.0,
+      "duration_s": 4.98,
+      "gain_db": -13.4,
+      "pan": -0.12,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F34",
+      "file": "SFX/F34_Air.mp3",
+      "event": "415_L343/air",
+      "anchor_s": 1585.1,
+      "anchor_frame": 47553,
+      "film_in_s": 1585.03,
+      "film_out_s": 1590.89,
+      "source_in_s": 0.14,
+      "source_out_s": 6.0,
+      "duration_s": 5.86,
+      "gain_db": -14.6,
+      "pan": 0.12,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F35",
+      "file": "SFX/F35_Angin.mp3",
+      "event": "415_L343/angin",
+      "anchor_s": 1586.566667,
+      "anchor_frame": 47597,
+      "film_in_s": 1586.496667,
+      "film_out_s": 1591.366667,
+      "source_in_s": 0.13,
+      "source_out_s": 5.0,
+      "duration_s": 4.87,
+      "gain_db": -14.0,
+      "pan": 0.0,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F44",
+      "file": "SFX/F44_Waktu.mp3",
+      "event": "416_L344/waktu",
+      "anchor_s": 1589.066667,
+      "anchor_frame": 47672,
+      "film_in_s": 1588.856667,
+      "film_out_s": 1591.856667,
+      "source_in_s": 0,
+      "source_out_s": 3.0,
+      "duration_s": 3.0,
+      "gain_db": -15.2,
+      "pan": 0.24,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F25",
+      "file": "SFX/F25_Jatuh.mp3",
+      "event": "418_L345/jatuh",
+      "anchor_s": 1596.566667,
+      "anchor_frame": 47897,
+      "film_in_s": 1596.466667,
+      "film_out_s": 1597.966667,
+      "source_in_s": 0,
+      "source_out_s": 1.5,
+      "duration_s": 1.5,
+      "gain_db": -16.8,
+      "pan": -0.24,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "M1",
+      "file": "BGM/M1_Bambang.mp3",
+      "event": "422_L349/musik1",
+      "anchor_s": 1609.4,
+      "anchor_frame": 48282,
+      "film_in_s": 1609.4,
+      "film_out_s": 1624.766667,
+      "source_in_s": 22.1,
+      "source_out_s": 37.466667,
+      "duration_s": 15.366667,
+      "gain_db": -8,
+      "pan": 0,
+      "fade_in_s": 0.18,
+      "fade_out_s": 0.45
+    },
+    {
+      "id": "F9",
+      "file": "SFX/F9_Komedi.mp3",
+      "event": "428_L354/komedi",
+      "anchor_s": 1624.533333,
+      "anchor_frame": 48736,
+      "film_in_s": 1624.393333,
+      "film_out_s": 1625.693333,
+      "source_in_s": 0,
+      "source_out_s": 1.3,
+      "duration_s": 1.3,
+      "gain_db": -18.6,
+      "pan": 0.12,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F45",
+      "file": "SFX/F45_Pulang.mp3",
+      "event": "429_L355/pulang",
+      "anchor_s": 1624.766667,
+      "anchor_frame": 48743,
+      "film_in_s": 1624.736667,
+      "film_out_s": 1636.736667,
+      "source_in_s": 0,
+      "source_out_s": 12.0,
+      "duration_s": 12.0,
+      "gain_db": -20.6,
+      "pan": 0.12,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "M6",
+      "file": "BGM/M6_Lira.mp3",
+      "event": "429_L355/mulai",
+      "anchor_s": 1624.766667,
+      "anchor_frame": 48743,
+      "film_in_s": 1624.766667,
+      "film_out_s": 1644.566667,
+      "source_in_s": 0.0,
+      "source_out_s": 19.8,
+      "duration_s": 19.8,
+      "gain_db": -10,
+      "pan": 0,
+      "fade_in_s": 0.18,
+      "fade_out_s": 0.35
+    },
+    {
+      "id": "F10",
+      "file": "SFX/F10_Jam.mp3",
+      "event": "430_L355p055/jam",
+      "anchor_s": 1630.633333,
+      "anchor_frame": 48919,
+      "film_in_s": 1630.563333,
+      "film_out_s": 1637.643333,
+      "source_in_s": 0.92,
+      "source_out_s": 8.0,
+      "duration_s": 7.08,
+      "gain_db": -17.2,
+      "pan": 0.24,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F20",
+      "file": "SFX/F20_Langkah.mp3",
+      "event": "431_L356/langkah",
+      "anchor_s": 1635.9,
+      "anchor_frame": 49077,
+      "film_in_s": 1635.87,
+      "film_out_s": 1638.87,
+      "source_in_s": 0,
+      "source_out_s": 3.0,
+      "duration_s": 3.0,
+      "gain_db": -21.2,
+      "pan": 0.24,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "M6",
+      "file": "BGM/M6_Lira.mp3",
+      "event": "429_L355/mulai",
+      "anchor_s": 1644.216667,
+      "anchor_frame": 49326,
+      "film_in_s": 1644.216667,
+      "film_out_s": 1668.5,
+      "source_in_s": 20,
+      "source_out_s": 44.283333,
+      "duration_s": 24.283333,
+      "gain_db": -10,
+      "pan": 0,
+      "fade_in_s": 0.35,
+      "fade_out_s": 0.45
+    },
+    {
+      "id": "F21",
+      "file": "SFX/F21_Kain.mp3",
+      "event": "436_L360/kain",
+      "anchor_s": 1649.733333,
+      "anchor_frame": 49492,
+      "film_in_s": 1649.483333,
+      "film_out_s": 1650.683333,
+      "source_in_s": 0,
+      "source_out_s": 1.2,
+      "duration_s": 1.2,
+      "gain_db": -20.0,
+      "pan": 0.0,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F13",
+      "file": "SFX/F13_Sekolah.mp3",
+      "event": "441_L364/sekolah",
+      "anchor_s": 1668.5,
+      "anchor_frame": 50055,
+      "film_in_s": 1668.47,
+      "film_out_s": 1680.47,
+      "source_in_s": 0,
+      "source_out_s": 12.0,
+      "duration_s": 12.0,
+      "gain_db": -23.4,
+      "pan": -0.12,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "M1",
+      "file": "BGM/M1_Bambang.mp3",
+      "event": "441_L364/mulai",
+      "anchor_s": 1668.5,
+      "anchor_frame": 50055,
+      "film_in_s": 1668.5,
+      "film_out_s": 1686.35,
+      "source_in_s": 0.0,
+      "source_out_s": 17.85,
+      "duration_s": 17.85,
+      "gain_db": -7,
+      "pan": 0,
+      "fade_in_s": 0.18,
+      "fade_out_s": 0.35
+    },
+    {
+      "id": "M1",
+      "file": "BGM/M1_Bambang.mp3",
+      "event": "441_L364/mulai",
+      "anchor_s": 1686.0,
+      "anchor_frame": 50580,
+      "film_in_s": 1686.0,
+      "film_out_s": 1699.9,
+      "source_in_s": 22.1,
+      "source_out_s": 36.0,
+      "duration_s": 13.9,
+      "gain_db": -7,
+      "pan": 0,
+      "fade_in_s": 0.35,
+      "fade_out_s": 0.45
+    },
+    {
+      "id": "F19",
+      "file": "SFX/F19_Colok.mp3",
+      "event": "448_L370/colok",
+      "anchor_s": 1698.7,
+      "anchor_frame": 50961,
+      "film_in_s": 1698.61,
+      "film_out_s": 1699.54,
+      "source_in_s": 0.07,
+      "source_out_s": 1.0,
+      "duration_s": 0.93,
+      "gain_db": -11.4,
+      "pan": -0.12,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F9",
+      "file": "SFX/F9_Komedi.mp3",
+      "event": "448_L370/komedi",
+      "anchor_s": 1699.666667,
+      "anchor_frame": 50990,
+      "film_in_s": 1699.526667,
+      "film_out_s": 1700.826667,
+      "source_in_s": 0,
+      "source_out_s": 1.3,
+      "duration_s": 1.3,
+      "gain_db": -18.6,
+      "pan": 0.12,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "M6",
+      "file": "BGM/M6_Lira.mp3",
+      "event": "449_L371/mulai",
+      "anchor_s": 1699.9,
+      "anchor_frame": 50997,
+      "film_in_s": 1699.9,
+      "film_out_s": 1720.7,
+      "source_in_s": 20.0,
+      "source_out_s": 40.8,
+      "duration_s": 20.8,
+      "gain_db": -7,
+      "pan": 0,
+      "fade_in_s": 0.18,
+      "fade_out_s": 0.45
+    },
+    {
+      "id": "F32",
+      "file": "SFX/F32_Bintang.mp3",
+      "event": "452_L374/bintang",
+      "anchor_s": 1714.266667,
+      "anchor_frame": 51428,
+      "film_in_s": 1714.016667,
+      "film_out_s": 1717.996667,
+      "source_in_s": 0.02,
+      "source_out_s": 4.0,
+      "duration_s": 3.98,
+      "gain_db": -18.6,
+      "pan": 0.12,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F47",
+      "file": "SFX/F47_Klik.mp3",
+      "event": "452_L374/klik",
+      "anchor_s": 1718.133333,
+      "anchor_frame": 51544,
+      "film_in_s": 1718.073333,
+      "film_out_s": 1719.073333,
+      "source_in_s": 0,
+      "source_out_s": 1.0,
+      "duration_s": 1.0,
+      "gain_db": -15.4,
+      "pan": -0.12,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F9",
+      "file": "SFX/F9_Komedi.mp3",
+      "event": "458_L380/komedi",
+      "anchor_s": 1732.4,
+      "anchor_frame": 51972,
+      "film_in_s": 1732.26,
+      "film_out_s": 1733.56,
+      "source_in_s": 0,
+      "source_out_s": 1.3,
+      "duration_s": 1.3,
+      "gain_db": -18.6,
+      "pan": 0.12,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "M1",
+      "file": "BGM/M1_Bambang.mp3",
+      "event": "459_L381/mulai",
+      "anchor_s": 1732.633333,
+      "anchor_frame": 51979,
+      "film_in_s": 1732.633333,
+      "film_out_s": 1739.4,
+      "source_in_s": 22.1,
+      "source_out_s": 28.866667,
+      "duration_s": 6.766667,
+      "gain_db": -7,
+      "pan": 0,
+      "fade_in_s": 0.18,
+      "fade_out_s": 0.45
+    },
+    {
+      "id": "M3",
+      "file": "BGM/M3_Rahasia.mp3",
+      "event": "460_L382/mulai",
+      "anchor_s": 1739.4,
+      "anchor_frame": 52182,
+      "film_in_s": 1739.4,
+      "film_out_s": 1758.266667,
+      "source_in_s": 20.0,
+      "source_out_s": 38.866667,
+      "duration_s": 18.866667,
+      "gain_db": -7,
+      "pan": 0,
+      "fade_in_s": 0.18,
+      "fade_out_s": 0.45
+    },
+    {
+      "id": "F16",
+      "file": "SFX/F16_Scan.mp3",
+      "event": "461_L383/scan",
+      "anchor_s": 1747.066667,
+      "anchor_frame": 52412,
+      "film_in_s": 1747.006667,
+      "film_out_s": 1749.406667,
+      "source_in_s": 0,
+      "source_out_s": 2.4,
+      "duration_s": 2.4,
+      "gain_db": -15.2,
+      "pan": 0.24,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F47",
+      "file": "SFX/F47_Klik.mp3",
+      "event": "462_L384/klik",
+      "anchor_s": 1752.6,
+      "anchor_frame": 52578,
+      "film_in_s": 1752.54,
+      "film_out_s": 1753.54,
+      "source_in_s": 0,
+      "source_out_s": 1.0,
+      "duration_s": 1.0,
+      "gain_db": -15.4,
+      "pan": -0.12,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    },
+    {
+      "id": "F18",
+      "file": "SFX/F18_Arka.mp3",
+      "event": "463_L385/arka",
+      "anchor_s": 1756.0,
+      "anchor_frame": 52680,
+      "film_in_s": 1755.93,
+      "film_out_s": 1758.88,
+      "source_in_s": 0.05,
+      "source_out_s": 3.0,
+      "duration_s": 2.95,
+      "gain_db": -10.8,
+      "pan": -0.24,
+      "fade_in_s": 0.004,
+      "fade_out_s": 0.09
+    }
+  ]
+}

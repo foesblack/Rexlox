@@ -5,9 +5,11 @@ Proyek animasi pendek bertema **Roblox What-If**.
 ## Teknologi
 - Dibuat dengan **Remotion**, **React**, dan **TypeScript**.
 - Gaya v2: semua visual berupa **SVG 2D**, tanpa 3D.
-- **Pengecualian: Gaya 3D** (keputusan pemilik, 5 Desember 2026). Episode bergaya 3D boleh memakai **three.js** di dalam Remotion, khusus di folder episode yang dibuat dari [`episodes/_TEMPLATE_3D`](episodes/_TEMPLATE_3D/README.md). Aturannya ada di [`STYLE_3D.md`](STYLE_3D.md). Model 3D dari luar (file .glb/.fbx unduhan) tetap tidak dipakai; semua dibangun di kode.
+- **Pengecualian: Gaya 3D** (keputusan pemilik, 5 Desember 2026). Episode bergaya 3D boleh memakai **three.js** di dalam Remotion, khusus di folder episode yang dibuat dari [`episodes/_TEMPLATE_3D`](episodes/_TEMPLATE_3D/README.md). Aturannya ada di [`STYLE_3D.md`](STYLE_3D.md). Model 3D unduhan dari luar (.glb/.fbx) tetap tidak dipakai; aset dibangun di kode atau berupa GLB internal REXLOX (lihat pengecualian aset 3D internal di bawah).
 - **Pengecualian: aset CC0** (keputusan pemilik, 29 Desember 2026): aset gratis berlisensi CC0 (bebas, bukan buatan AI) boleh dipakai, misalnya HDRI langit dan normal map dari `@pmndrs/assets` (Poly Haven), Kenney, Poly Haven. Simpan di `public/cc0/` beserta file lisensinya.
-- **Dilarang** memakai gambar buatan AI (AI images), di gaya mana pun.
+- **Pengecualian: aset 3D internal REXLOX** (keputusan pemilik, 30 Desember 2026): model **GLB original buatan tim REXLOX** boleh dipakai, termasuk yang dibuat Astra di Blender atau lewat pemrograman geometri 3D original. Ini pengecualian resmi atas aturan "semua dibangun di kode". Setiap aset wajib disertai catatan sumber (pembuat, tanggal, alat) dan lisensi internal. Simpan di `public/assets/` (atau folder aset episode) bersama file catatannya. Dimuat dengan `GLTFLoader` dari three.js yang terpasang.
+- Tetap **dilarang**: model bajakan, model unduhan atau aset tanpa lisensi yang jelas, dan aset yang identitasnya meniru game/karakter milik pihak lain.
+- **Dilarang** memakai gambar buatan AI (AI images), di gaya mana pun, termasuk untuk tekstur produksi.
 
 ## Format Video
 - Resolusi **1080x1920** (vertikal 9:16).

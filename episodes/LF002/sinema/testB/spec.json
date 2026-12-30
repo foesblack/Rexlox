@@ -1,0 +1,89 @@
+{
+ "lead": 0.8,
+ "tail": 1.6,
+ "lines": [
+  {
+   "id": "N140",
+   "who": "Narator",
+   "voice": "Ganesh",
+   "file": "N140.mp3",
+   "speed": 1.22,
+   "text": "Kepala sekolah menjatuhkan mikrofonnya. Dimas membuka satu mata.",
+   "after": 0.35,
+   "keep": [
+    0
+   ],
+   "gaps": [
+    0.6
+   ]
+  },
+  {
+   "id": "D30",
+   "who": "Dimas",
+   "voice": "Beni",
+   "file": "D30.mp3",
+   "speed": 1.15,
+   "text": "Rex?",
+   "after": 0.4
+  },
+  {
+   "id": "R18",
+   "who": "Rexlox",
+   "voice": "Rehan",
+   "file": "R18.mp3",
+   "speed": 1.12,
+   "text": "Iya?",
+   "after": 0.45
+  },
+  {
+   "id": "D31",
+   "who": "Dimas",
+   "voice": "Beni",
+   "file": "D31.mp3",
+   "speed": 1.15,
+   "text": "Kayaknya kamu naik level.",
+   "after": 0.6
+  },
+  {
+   "id": "N141",
+   "who": "Narator",
+   "voice": "Ganesh",
+   "file": "N141.mp3",
+   "speed": 1.1,
+   "text": "Raksa mengangkat kepalanya.",
+   "after": 0.3
+  },
+  {
+   "id": "RS02",
+   "who": "Raksa",
+   "voice": "Titan",
+   "file": "RS02.mp3",
+   "speed": 1.0,
+   "text": "Selamat datang kembali, Yang Mulia.",
+   "after": 0.5
+  },
+  {
+   "id": "N142",
+   "who": "Narator",
+   "voice": "Ganesh",
+   "file": "N142.mp3",
+   "speed": 1.22,
+   "text": "Kamu melihat ke belakang. Nggak ada siapa-siapa.",
+   "after": 0.55,
+   "keep": [
+    0
+   ],
+   "gaps": [
+    0.7
+   ]
+  },
+  {
+   "id": "R19",
+   "who": "Rexlox",
+   "voice": "Rehan",
+   "file": "R19.mp3",
+   "speed": 1.12,
+   "text": "Saya?"
+  }
+ ]
+}

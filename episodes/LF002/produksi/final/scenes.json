@@ -1,0 +1,6010 @@
+{
+ "fps": 30,
+ "scenes": [
+  {
+   "scene": "001_L001",
+   "babak": 1,
+   "frames": 93,
+   "acuan": null,
+   "markers": {
+    "sunyi": 0
+   },
+   "cues": [
+    {
+     "on": "mulai",
+     "id": "M0",
+     "part": "B",
+     "gain_db": -7,
+     "fade_in_s": 0.6
+    },
+    {
+     "on": "sunyi",
+     "id": "Sunyi",
+     "gain_db": -13.4,
+     "pan": -0.12
+    }
+   ]
+  },
+  {
+   "scene": "002_L001c3",
+   "babak": 1,
+   "frames": 51,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "003_L002",
+   "babak": 1,
+   "frames": 71,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "004_L002p06",
+   "babak": 1,
+   "frames": 57,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "005_L003m025",
+   "babak": 1,
+   "frames": 54,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "006_L003ea015",
+   "babak": 1,
+   "frames": 157,
+   "acuan": null,
+   "markers": {
+    "judul": 0
+   },
+   "cues": [
+    {
+     "on": "judul",
+     "id": "Judul",
+     "gain_db": -5.4,
+     "pan": -0.12
+    },
+    {
+     "on": "mulai",
+     "id": "M0",
+     "part": "B",
+     "gain_db": -7,
+     "fade_in_s": 0.6
+    }
+   ]
+  },
+  {
+   "scene": "007_L005",
+   "babak": 1,
+   "frames": 277,
+   "acuan": null,
+   "markers": {
+    "api": 83,
+    "ciprat": 139,
+    "petir": 208
+   },
+   "cues": [
+    {
+     "on": "api",
+     "id": "Api",
+     "gain_db": -14.6,
+     "pan": -0.4
+    },
+    {
+     "on": "ciprat",
+     "id": "Ciprat",
+     "gain_db": -12.0,
+     "pan": 0.2
+    },
+    {
+     "on": "petir",
+     "id": "Petir",
+     "gain_db": -12.0,
+     "pan": 0.5
+    }
+   ]
+  },
+  {
+   "scene": "008_L006",
+   "babak": 1,
+   "frames": 197,
+   "acuan": null,
+   "markers": {
+    "angin": 40
+   },
+   "cues": [
+    {
+     "on": "angin",
+     "id": "Angin",
+     "gain_db": -16.8,
+     "pan": -0.24
+    }
+   ]
+  },
+  {
+   "scene": "009_L007",
+   "babak": 1,
+   "frames": 49,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "010_L008",
+   "babak": 1,
+   "frames": 141,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "011_L009",
+   "babak": 1,
+   "frames": 160,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "012_L010",
+   "babak": 1,
+   "frames": 106,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "013_L011",
+   "babak": 1,
+   "frames": 52,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "014_L012",
+   "babak": 1,
+   "frames": 143,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "015_L013",
+   "babak": 1,
+   "frames": 33,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "016_L014",
+   "babak": 1,
+   "frames": 49,
+   "acuan": null,
+   "markers": {
+    "komedi": 44
+   },
+   "cues": [
+    {
+     "on": "komedi",
+     "id": "Komedi",
+     "gain_db": -17.4,
+     "pan": -0.12
+    }
+   ]
+  },
+  {
+   "scene": "017_L015",
+   "babak": 1,
+   "frames": 121,
+   "acuan": null,
+   "markers": {
+    "hadiah": 12
+   },
+   "cues": [
+    {
+     "on": "hadiah",
+     "id": "Hadiah",
+     "gain_db": -13.4,
+     "pan": -0.12
+    }
+   ]
+  },
+  {
+   "scene": "018_L016c0",
+   "babak": 1,
+   "frames": 11,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "019_L016c1",
+   "babak": 1,
+   "frames": 29,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "020_L016c2",
+   "babak": 1,
+   "frames": 21,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "021_L016c3",
+   "babak": 1,
+   "frames": 24,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "022_L016c4",
+   "babak": 1,
+   "frames": 23,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "023_L016c5",
+   "babak": 1,
+   "frames": 47,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "024_L016c7",
+   "babak": 1,
+   "frames": 214,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "025_L017",
+   "babak": 1,
+   "frames": 80,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "026_L017p06",
+   "babak": 1,
+   "frames": 59,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "027_L018",
+   "babak": 1,
+   "frames": 58,
+   "acuan": null,
+   "markers": {
+    "retak": 0
+   },
+   "cues": [
+    {
+     "on": "retak",
+     "id": "Retak",
+     "gain_db": -13.2,
+     "pan": 0.24
+    }
+   ]
+  },
+  {
+   "scene": "028_L018p035",
+   "babak": 1,
+   "frames": 44,
+   "acuan": null,
+   "markers": {
+    "sunyi": 0
+   },
+   "cues": [
+    {
+     "on": "sunyi",
+     "id": "Sunyi",
+     "gain_db": -20.6,
+     "pan": 0.12
+    }
+   ]
+  },
+  {
+   "scene": "029_L018p062",
+   "babak": 1,
+   "frames": 72,
+   "acuan": null,
+   "markers": {
+    "angkat": 0,
+    "gravitasi": 15
+   },
+   "cues": [
+    {
+     "on": "angkat",
+     "id": "Angkat",
+     "gain_db": -11.4,
+     "pan": -0.12
+    },
+    {
+     "on": "gravitasi",
+     "id": "Gravitasi",
+     "gain_db": -17.4,
+     "pan": -0.12
+    }
+   ]
+  },
+  {
+   "scene": "030_L019",
+   "babak": 1,
+   "frames": 86,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "031_L020",
+   "babak": 1,
+   "frames": 30,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "032_L021",
+   "babak": 1,
+   "frames": 44,
+   "acuan": null,
+   "markers": {
+    "pesawat": 9
+   },
+   "cues": [
+    {
+     "on": "pesawat",
+     "id": "Pesawat",
+     "gain_db": -15.4,
+     "pan": 0.5
+    }
+   ]
+  },
+  {
+   "scene": "033_L022",
+   "babak": 1,
+   "frames": 220,
+   "acuan": null,
+   "markers": {
+    "klik": 132
+   },
+   "cues": [
+    {
+     "on": "klik",
+     "id": "Klik",
+     "gain_db": -14.0,
+     "pan": 0.0
+    }
+   ]
+  },
+  {
+   "scene": "034_L023",
+   "babak": 2,
+   "frames": 186,
+   "acuan": null,
+   "markers": {
+    "puing": 158
+   },
+   "cues": [
+    {
+     "on": "mulai",
+     "id": "M0",
+     "part": "A",
+     "gain_db": -8,
+     "fade_in_s": 0.6
+    },
+    {
+     "on": "puing",
+     "id": "Puing",
+     "gain_db": -16.6,
+     "pan": 0.12
+    }
+   ]
+  },
+  {
+   "scene": "035_L024",
+   "babak": 2,
+   "frames": 150,
+   "acuan": null,
+   "markers": {
+    "komedi": 105
+   },
+   "cues": [
+    {
+     "on": "komedi",
+     "id": "Komedi",
+     "gain_db": -16.8,
+     "pan": -0.24
+    }
+   ]
+  },
+  {
+   "scene": "036_L025",
+   "babak": 2,
+   "frames": 181,
+   "acuan": null,
+   "markers": {},
+   "cues": [
+    {
+     "on": "mulai",
+     "id": "M5",
+     "part": "B",
+     "gain_db": -8,
+     "fade_in_s": 1.2
+    }
+   ]
+  },
+  {
+   "scene": "037_L026",
+   "babak": 2,
+   "frames": 85,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "038_L026p055",
+   "babak": 2,
+   "frames": 79,
+   "acuan": null,
+   "markers": {
+    "kain": 7,
+    "kacamata": 39
+   },
+   "cues": [
+    {
+     "on": "kain",
+     "id": "Kain",
+     "gain_db": -21.2,
+     "pan": 0.24
+    },
+    {
+     "on": "kacamata",
+     "id": "Kacamata",
+     "gain_db": -15.2,
+     "pan": 0.24
+    }
+   ]
+  },
+  {
+   "scene": "039_L027",
+   "babak": 2,
+   "frames": 138,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "040_L028",
+   "babak": 2,
+   "frames": 80,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "041_L029",
+   "babak": 2,
+   "frames": 53,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "042_L030",
+   "babak": 2,
+   "frames": 75,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "043_L031",
+   "babak": 2,
+   "frames": 82,
+   "acuan": null,
+   "markers": {
+    "sunyi": 25
+   },
+   "cues": [
+    {
+     "on": "sunyi",
+     "id": "Sunyi",
+     "gain_db": -16.6,
+     "pan": 0.12
+    }
+   ]
+  },
+  {
+   "scene": "044_L031p04",
+   "babak": 2,
+   "frames": 130,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "045_L032",
+   "babak": 2,
+   "frames": 176,
+   "acuan": null,
+   "markers": {
+    "bintang": 44
+   },
+   "cues": [
+    {
+     "on": "bintang",
+     "id": "Bintang",
+     "gain_db": -13.4,
+     "pan": -0.12
+    }
+   ]
+  },
+  {
+   "scene": "046_L032p055",
+   "babak": 2,
+   "frames": 168,
+   "acuan": null,
+   "markers": {
+    "lonceng": 126
+   },
+   "cues": [
+    {
+     "on": "lonceng",
+     "id": "Lonceng",
+     "gain_db": -8.8,
+     "pan": -0.24
+    }
+   ]
+  },
+  {
+   "scene": "047_L033",
+   "babak": 3,
+   "frames": 181,
+   "acuan": null,
+   "markers": {
+    "sedot": 127
+   },
+   "cues": [
+    {
+     "on": "mulai",
+     "id": "M1",
+     "part": "A",
+     "gain_db": -7,
+     "fade_in_s": 1.2
+    },
+    {
+     "on": "sedot",
+     "id": "Sedot",
+     "gain_db": -14.0,
+     "pan": 0.0
+    }
+   ]
+  },
+  {
+   "scene": "048_L034",
+   "babak": 3,
+   "frames": 67,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "049_L034p05",
+   "babak": 3,
+   "frames": 73,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "050_L035",
+   "babak": 3,
+   "frames": 148,
+   "acuan": null,
+   "markers": {
+    "kota": 0
+   },
+   "cues": [
+    {
+     "on": "kota",
+     "id": "Kota",
+     "gain_db": -24.6,
+     "pan": 0.12
+    }
+   ]
+  },
+  {
+   "scene": "051_L036",
+   "babak": 3,
+   "frames": 177,
+   "acuan": null,
+   "markers": {
+    "ombak": 0
+   },
+   "cues": [
+    {
+     "on": "ombak",
+     "id": "Ombak",
+     "gain_db": -24.8,
+     "pan": -0.24
+    }
+   ]
+  },
+  {
+   "scene": "052_L037",
+   "babak": 3,
+   "frames": 63,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "053_L038",
+   "babak": 3,
+   "frames": 222,
+   "acuan": null,
+   "markers": {
+    "buih": 44
+   },
+   "cues": [
+    {
+     "on": "buih",
+     "id": "Buih",
+     "gain_db": -17.2,
+     "pan": 0.24
+    }
+   ]
+  },
+  {
+   "scene": "054_L039",
+   "babak": 3,
+   "frames": 162,
+   "acuan": null,
+   "markers": {
+    "ciprat": 101
+   },
+   "cues": [
+    {
+     "on": "ciprat",
+     "id": "Ciprat",
+     "gain_db": -15.2,
+     "pan": 0.24
+    }
+   ]
+  },
+  {
+   "scene": "055_L040",
+   "babak": 3,
+   "frames": 50,
+   "acuan": null,
+   "markers": {
+    "pintu": 21
+   },
+   "cues": [
+    {
+     "on": "pintu",
+     "id": "Pintu",
+     "gain_db": -10.0,
+     "pan": 0.0
+    }
+   ]
+  },
+  {
+   "scene": "056_L041",
+   "babak": 3,
+   "frames": 100,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "057_L042",
+   "babak": 3,
+   "frames": 219,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "058_L043m02",
+   "babak": 3,
+   "frames": 65,
+   "acuan": null,
+   "markers": {
+    "ciprat": 26
+   },
+   "cues": [
+    {
+     "on": "ciprat",
+     "id": "Ciprat",
+     "gain_db": -14.6,
+     "pan": 0.12
+    }
+   ]
+  },
+  {
+   "scene": "059_L044",
+   "babak": 3,
+   "frames": 73,
+   "acuan": null,
+   "markers": {
+    "komedi": 15
+   },
+   "cues": [
+    {
+     "on": "komedi",
+     "id": "Komedi",
+     "gain_db": -19.2,
+     "pan": 0.24
+    }
+   ]
+  },
+  {
+   "scene": "060_L045",
+   "babak": 3,
+   "frames": 55,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "061_L045p027",
+   "babak": 3,
+   "frames": 48,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "062_L045p05",
+   "babak": 3,
+   "frames": 51,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "063_L045p075",
+   "babak": 3,
+   "frames": 63,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "064_L046m04",
+   "babak": 3,
+   "frames": 78,
+   "acuan": null,
+   "markers": {
+    "buih": 24
+   },
+   "cues": [
+    {
+     "on": "buih",
+     "id": "Buih",
+     "gain_db": -16.8,
+     "pan": -0.24
+    }
+   ]
+  },
+  {
+   "scene": "065_L047",
+   "babak": 4,
+   "frames": 198,
+   "acuan": null,
+   "markers": {},
+   "cues": [
+    {
+     "on": "mulai",
+     "id": "M1",
+     "part": "A",
+     "gain_db": -7,
+     "fade_in_s": 1.2
+    }
+   ]
+  },
+  {
+   "scene": "066_L047p07",
+   "babak": 4,
+   "frames": 80,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "067_L048",
+   "babak": 4,
+   "frames": 77,
+   "acuan": null,
+   "markers": {
+    "rimba": 0,
+    "retak": 31
+   },
+   "cues": [
+    {
+     "on": "rimba",
+     "id": "Rimba",
+     "gain_db": -10.0,
+     "pan": 0.0
+    },
+    {
+     "on": "retak",
+     "id": "Retak",
+     "gain_db": -17.2,
+     "pan": 0.24
+    }
+   ]
+  },
+  {
+   "scene": "068_L048p06",
+   "babak": 4,
+   "frames": 56,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "069_L049",
+   "babak": 4,
+   "frames": 137,
+   "acuan": null,
+   "markers": {
+    "angin": 0
+   },
+   "cues": [
+    {
+     "on": "angin",
+     "id": "Angin",
+     "gain_db": -23.4,
+     "pan": -0.12
+    }
+   ]
+  },
+  {
+   "scene": "070_L050",
+   "babak": 4,
+   "frames": 72,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "071_L050p04",
+   "babak": 4,
+   "frames": 63,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "072_L050p075",
+   "babak": 4,
+   "frames": 54,
+   "acuan": null,
+   "markers": {
+    "pintu": 10
+   },
+   "cues": [
+    {
+     "on": "pintu",
+     "id": "Pintu",
+     "gain_db": -17.2,
+     "pan": 0.24
+    }
+   ]
+  },
+  {
+   "scene": "073_L051",
+   "babak": 4,
+   "frames": 64,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "074_L052",
+   "babak": 4,
+   "frames": 47,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "075_L053",
+   "babak": 4,
+   "frames": 178,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "076_L054",
+   "babak": 4,
+   "frames": 72,
+   "acuan": null,
+   "markers": {
+    "api": 8
+   },
+   "cues": [
+    {
+     "on": "api",
+     "id": "Api",
+     "gain_db": -22.0,
+     "pan": 0.0
+    }
+   ]
+  },
+  {
+   "scene": "077_L054p033",
+   "babak": 4,
+   "frames": 72,
+   "acuan": null,
+   "markers": {
+    "api": 0
+   },
+   "cues": [
+    {
+     "on": "api",
+     "id": "Api",
+     "gain_db": -14.6,
+     "pan": 0.12
+    }
+   ]
+  },
+  {
+   "scene": "078_L054p066",
+   "babak": 4,
+   "frames": 84,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "079_L055",
+   "babak": 4,
+   "frames": 86,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "080_L056",
+   "babak": 4,
+   "frames": 80,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "081_L057",
+   "babak": 4,
+   "frames": 86,
+   "acuan": null,
+   "markers": {
+    "komedi": 69
+   },
+   "cues": [
+    {
+     "on": "komedi",
+     "id": "Komedi",
+     "gain_db": -17.4,
+     "pan": -0.12
+    }
+   ]
+  },
+  {
+   "scene": "082_L058",
+   "babak": 4,
+   "frames": 183,
+   "acuan": null,
+   "markers": {},
+   "cues": [
+    {
+     "on": "mulai",
+     "id": "M6",
+     "part": "B",
+     "gain_db": -7,
+     "fade_in_s": 1.2
+    }
+   ]
+  },
+  {
+   "scene": "083_L059",
+   "babak": 4,
+   "frames": 149,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "084_L059p062",
+   "babak": 4,
+   "frames": 111,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "085_L060",
+   "babak": 4,
+   "frames": 69,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "086_L061",
+   "babak": 4,
+   "frames": 99,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "087_L062",
+   "babak": 5,
+   "frames": 248,
+   "acuan": null,
+   "markers": {
+    "sekolah": 0,
+    "api": 74,
+    "buih": 149
+   },
+   "cues": [
+    {
+     "on": "mulai",
+     "id": "M1",
+     "part": "A",
+     "gain_db": -7,
+     "fade_in_s": 1.2
+    },
+    {
+     "on": "sekolah",
+     "id": "Sekolah",
+     "gain_db": -24.0,
+     "pan": 0.0
+    },
+    {
+     "on": "api",
+     "id": "Api",
+     "gain_db": -20.6,
+     "pan": 0.12
+    },
+    {
+     "on": "buih",
+     "id": "Buih",
+     "gain_db": -18.6,
+     "pan": 0.12
+    }
+   ]
+  },
+  {
+   "scene": "088_L063",
+   "babak": 5,
+   "frames": 169,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "089_L064",
+   "babak": 5,
+   "frames": 35,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "090_L065",
+   "babak": 5,
+   "frames": 32,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "091_L066",
+   "babak": 5,
+   "frames": 62,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "092_L067",
+   "babak": 5,
+   "frames": 39,
+   "acuan": null,
+   "markers": {
+    "komedi": 8
+   },
+   "cues": [
+    {
+     "on": "komedi",
+     "id": "Komedi",
+     "gain_db": -18.0,
+     "pan": 0.0
+    }
+   ]
+  },
+  {
+   "scene": "093_L068",
+   "babak": 5,
+   "frames": 90,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "094_L068p045",
+   "babak": 5,
+   "frames": 120,
+   "acuan": null,
+   "markers": {},
+   "cues": [
+    {
+     "on": "mulai",
+     "id": "M2",
+     "part": "B",
+     "gain_db": -7,
+     "fade_in_s": 1.2
+    }
+   ]
+  },
+  {
+   "scene": "095_L069",
+   "babak": 5,
+   "frames": 38,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "096_L070",
+   "babak": 5,
+   "frames": 37,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "097_L071",
+   "babak": 5,
+   "frames": 45,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "098_L072",
+   "babak": 5,
+   "frames": 35,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "099_L073",
+   "babak": 5,
+   "frames": 188,
+   "acuan": null,
+   "markers": {
+    "angin": 19,
+    "retak": 150
+   },
+   "cues": [
+    {
+     "on": "angin",
+     "id": "Angin",
+     "gain_db": -13.4,
+     "pan": -0.12
+    },
+    {
+     "on": "retak",
+     "id": "Retak",
+     "gain_db": -13.4,
+     "pan": -0.12
+    }
+   ]
+  },
+  {
+   "scene": "100_L074",
+   "babak": 5,
+   "frames": 100,
+   "acuan": null,
+   "markers": {
+    "terbang": 0,
+    "hindar": 20
+   },
+   "cues": [
+    {
+     "on": "terbang",
+     "id": "Terbang",
+     "gain_db": -15.4,
+     "pan": -0.12
+    },
+    {
+     "on": "hindar",
+     "id": "Hindar",
+     "gain_db": -16.0,
+     "pan": 0.0
+    }
+   ]
+  },
+  {
+   "scene": "101_L074p05",
+   "babak": 5,
+   "frames": 63,
+   "acuan": null,
+   "markers": {
+    "langkah": 0
+   },
+   "cues": [
+    {
+     "on": "langkah",
+     "id": "Langkah",
+     "gain_db": -17.2,
+     "pan": 0.24
+    }
+   ]
+  },
+  {
+   "scene": "102_L074p082",
+   "babak": 5,
+   "frames": 46,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "103_L075",
+   "babak": 5,
+   "frames": 60,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "104_L076",
+   "babak": 5,
+   "frames": 133,
+   "acuan": null,
+   "markers": {
+    "rimba": 0,
+    "jatuh": 53
+   },
+   "cues": [
+    {
+     "on": "rimba",
+     "id": "Rimba",
+     "gain_db": -13.2,
+     "pan": 0.24
+    },
+    {
+     "on": "jatuh",
+     "id": "Jatuh",
+     "gain_db": -13.4,
+     "pan": -0.12
+    }
+   ]
+  },
+  {
+   "scene": "105_L077",
+   "babak": 5,
+   "frames": 158,
+   "acuan": null,
+   "markers": {
+    "kain": 48
+   },
+   "cues": [
+    {
+     "on": "kain",
+     "id": "Kain",
+     "gain_db": -17.4,
+     "pan": -0.12
+    }
+   ]
+  },
+  {
+   "scene": "106_L078",
+   "babak": 5,
+   "frames": 37,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "107_L079",
+   "babak": 5,
+   "frames": 66,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "108_L080",
+   "babak": 5,
+   "frames": 75,
+   "acuan": null,
+   "markers": {
+    "komedi": 60
+   },
+   "cues": [
+    {
+     "on": "komedi",
+     "id": "Komedi",
+     "gain_db": -18.6,
+     "pan": 0.12
+    }
+   ]
+  },
+  {
+   "scene": "109_L081",
+   "babak": 5,
+   "frames": 227,
+   "acuan": null,
+   "markers": {},
+   "cues": [
+    {
+     "on": "mulai",
+     "id": "M6",
+     "part": "B",
+     "gain_db": -7,
+     "fade_in_s": 1.2
+    }
+   ]
+  },
+  {
+   "scene": "110_L082",
+   "babak": 5,
+   "frames": 124,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "111_L082p06",
+   "babak": 5,
+   "frames": 92,
+   "acuan": null,
+   "markers": {
+    "pintu": 0
+   },
+   "cues": [
+    {
+     "on": "pintu",
+     "id": "Pintu",
+     "gain_db": -16.6,
+     "pan": 0.12
+    }
+   ]
+  },
+  {
+   "scene": "112_L083",
+   "babak": 5,
+   "frames": 37,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "113_L084",
+   "babak": 5,
+   "frames": 61,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "114_L085",
+   "babak": 5,
+   "frames": 71,
+   "acuan": null,
+   "markers": {
+    "komedi": 64
+   },
+   "cues": [
+    {
+     "on": "komedi",
+     "id": "Komedi",
+     "gain_db": -19.2,
+     "pan": 0.24
+    }
+   ]
+  },
+  {
+   "scene": "115_L086",
+   "babak": 6,
+   "frames": 173,
+   "acuan": null,
+   "markers": {},
+   "cues": [
+    {
+     "on": "mulai",
+     "id": "M1",
+     "part": "A",
+     "gain_db": -7,
+     "fade_in_s": 1.2
+    }
+   ]
+  },
+  {
+   "scene": "116_L087",
+   "babak": 6,
+   "frames": 133,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "117_L087p055",
+   "babak": 6,
+   "frames": 115,
+   "acuan": null,
+   "markers": {
+    "angin": 35
+   },
+   "cues": [
+    {
+     "on": "angin",
+     "id": "Angin",
+     "gain_db": -19.2,
+     "pan": 0.24
+    }
+   ]
+  },
+  {
+   "scene": "118_L088",
+   "babak": 6,
+   "frames": 106,
+   "acuan": null,
+   "markers": {
+    "badai": 0
+   },
+   "cues": [
+    {
+     "on": "badai",
+     "id": "Badai",
+     "gain_db": -20.0,
+     "pan": 0.0
+    }
+   ]
+  },
+  {
+   "scene": "119_L088p04",
+   "babak": 6,
+   "frames": 85,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "120_L088p072",
+   "babak": 6,
+   "frames": 80,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "121_L089",
+   "babak": 6,
+   "frames": 47,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "122_L090",
+   "babak": 6,
+   "frames": 57,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "123_L091",
+   "babak": 6,
+   "frames": 95,
+   "acuan": null,
+   "markers": {
+    "badai": 29
+   },
+   "cues": [
+    {
+     "on": "badai",
+     "id": "Badai",
+     "gain_db": -16.0,
+     "pan": 0.0
+    }
+   ]
+  },
+  {
+   "scene": "124_L092",
+   "babak": 6,
+   "frames": 29,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "125_L093",
+   "babak": 6,
+   "frames": 36,
+   "acuan": null,
+   "markers": {
+    "komedi": 32
+   },
+   "cues": [
+    {
+     "on": "komedi",
+     "id": "Komedi",
+     "gain_db": -18.8,
+     "pan": -0.24
+    }
+   ]
+  },
+  {
+   "scene": "126_L094",
+   "babak": 6,
+   "frames": 134,
+   "acuan": null,
+   "markers": {
+    "buih": 0,
+    "ciprat": 67
+   },
+   "cues": [
+    {
+     "on": "buih",
+     "id": "Buih",
+     "gain_db": -20.0,
+     "pan": 0.0
+    },
+    {
+     "on": "ciprat",
+     "id": "Ciprat",
+     "gain_db": -19.4,
+     "pan": -0.12
+    }
+   ]
+  },
+  {
+   "scene": "127_L095",
+   "babak": 6,
+   "frames": 234,
+   "acuan": null,
+   "markers": {
+    "air": 0,
+    "angkat": 47
+   },
+   "cues": [
+    {
+     "on": "air",
+     "id": "Air",
+     "gain_db": -8.8,
+     "pan": -0.24
+    },
+    {
+     "on": "angkat",
+     "id": "Angkat",
+     "gain_db": -17.2,
+     "pan": 0.24
+    }
+   ]
+  },
+  {
+   "scene": "128_L096",
+   "babak": 6,
+   "frames": 73,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "129_L097",
+   "babak": 6,
+   "frames": 58,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "130_L097p035",
+   "babak": 6,
+   "frames": 67,
+   "acuan": null,
+   "markers": {
+    "terbang": 7
+   },
+   "cues": [
+    {
+     "on": "terbang",
+     "id": "Terbang",
+     "gain_db": -11.4,
+     "pan": -0.12
+    }
+   ]
+  },
+  {
+   "scene": "131_L097p075",
+   "babak": 6,
+   "frames": 52,
+   "acuan": null,
+   "markers": {
+    "ledak": 21
+   },
+   "cues": [
+    {
+     "on": "ledak",
+     "id": "Ledak",
+     "gain_db": -23.4,
+     "pan": -0.12
+    }
+   ]
+  },
+  {
+   "scene": "132_L098",
+   "babak": 6,
+   "frames": 66,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "133_L099",
+   "babak": 6,
+   "frames": 117,
+   "acuan": null,
+   "markers": {
+    "kertas": 70
+   },
+   "cues": [
+    {
+     "on": "kertas",
+     "id": "Kertas",
+     "gain_db": -16.8,
+     "pan": -0.24
+    }
+   ]
+  },
+  {
+   "scene": "134_L100",
+   "babak": 6,
+   "frames": 103,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "135_L100p04",
+   "babak": 6,
+   "frames": 168,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "136_L101m03",
+   "babak": 6,
+   "frames": 55,
+   "acuan": null,
+   "markers": {
+    "komedi": 33
+   },
+   "cues": [
+    {
+     "on": "komedi",
+     "id": "Komedi",
+     "gain_db": -17.4,
+     "pan": -0.12
+    }
+   ]
+  },
+  {
+   "scene": "137_L102",
+   "babak": 7,
+   "frames": 100,
+   "acuan": null,
+   "markers": {
+    "kota": 0,
+    "ledak": 75
+   },
+   "cues": [
+    {
+     "on": "mulai",
+     "id": "M2",
+     "part": "A",
+     "gain_db": -6,
+     "fade_in_s": 1.2
+    },
+    {
+     "on": "kota",
+     "id": "Kota",
+     "gain_db": -22.8,
+     "pan": -0.24
+    },
+    {
+     "on": "ledak",
+     "id": "Ledak",
+     "gain_db": -20.0,
+     "pan": 0.0
+    }
+   ]
+  },
+  {
+   "scene": "138_L102p08",
+   "babak": 7,
+   "frames": 25,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "139_L103",
+   "babak": 7,
+   "frames": 162,
+   "acuan": null,
+   "markers": {
+    "pesawat": 0
+   },
+   "cues": [
+    {
+     "on": "pesawat",
+     "id": "Pesawat",
+     "gain_db": -14.6,
+     "pan": 0.12
+    }
+   ]
+  },
+  {
+   "scene": "140_L104",
+   "babak": 7,
+   "frames": 117,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "141_L105",
+   "babak": 7,
+   "frames": 56,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "142_L105p06",
+   "babak": 7,
+   "frames": 48,
+   "acuan": null,
+   "markers": {
+    "kain": 5
+   },
+   "cues": [
+    {
+     "on": "kain",
+     "id": "Kain",
+     "gain_db": -18.6,
+     "pan": 0.12
+    }
+   ]
+  },
+  {
+   "scene": "143_L106",
+   "babak": 7,
+   "frames": 34,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "144_L107",
+   "babak": 7,
+   "frames": 64,
+   "acuan": null,
+   "markers": {
+    "terbang": 26
+   },
+   "cues": [
+    {
+     "on": "terbang",
+     "id": "Terbang",
+     "gain_db": -8.8,
+     "pan": -0.24
+    }
+   ]
+  },
+  {
+   "scene": "145_L108",
+   "babak": 7,
+   "frames": 267,
+   "acuan": null,
+   "markers": {
+    "angin": 0
+   },
+   "cues": [
+    {
+     "on": "angin",
+     "id": "Angin",
+     "gain_db": -18.0,
+     "pan": 0.0
+    }
+   ]
+  },
+  {
+   "scene": "146_L109",
+   "babak": 7,
+   "frames": 190,
+   "acuan": null,
+   "markers": {
+    "angin": 57
+   },
+   "cues": [
+    {
+     "on": "angin",
+     "id": "Angin",
+     "gain_db": -12.6,
+     "pan": 0.12
+    }
+   ]
+  },
+  {
+   "scene": "147_L110",
+   "babak": 7,
+   "frames": 92,
+   "acuan": null,
+   "markers": {
+    "retak": 0,
+    "ledak": 10
+   },
+   "cues": [
+    {
+     "on": "retak",
+     "id": "Retak",
+     "gain_db": -13.2,
+     "pan": 0.24
+    },
+    {
+     "on": "ledak",
+     "id": "Ledak",
+     "gain_db": -16.0,
+     "pan": 0.0
+    }
+   ]
+  },
+  {
+   "scene": "148_L111",
+   "babak": 7,
+   "frames": 167,
+   "acuan": null,
+   "markers": {
+    "batu": 0,
+    "gravitasi": 34
+   },
+   "cues": [
+    {
+     "on": "batu",
+     "id": "Batu",
+     "gain_db": -10.6,
+     "pan": 0.12
+    },
+    {
+     "on": "gravitasi",
+     "id": "Gravitasi",
+     "gain_db": -16.8,
+     "pan": -0.24
+    }
+   ]
+  },
+  {
+   "scene": "149_L112",
+   "babak": 7,
+   "frames": 103,
+   "acuan": null,
+   "markers": {
+    "puing": 31
+   },
+   "cues": [
+    {
+     "on": "puing",
+     "id": "Puing",
+     "gain_db": -16.6,
+     "pan": 0.12
+    }
+   ]
+  },
+  {
+   "scene": "150_L113",
+   "babak": 7,
+   "frames": 123,
+   "acuan": null,
+   "markers": {
+    "arena": 0
+   },
+   "cues": [
+    {
+     "on": "arena",
+     "id": "Arena",
+     "gain_db": -19.4,
+     "pan": -0.12
+    }
+   ]
+  },
+  {
+   "scene": "151_L114",
+   "babak": 7,
+   "frames": 40,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "152_L115",
+   "babak": 7,
+   "frames": 37,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "153_L116",
+   "babak": 7,
+   "frames": 34,
+   "acuan": null,
+   "markers": {
+    "komedi": 28
+   },
+   "cues": [
+    {
+     "on": "komedi",
+     "id": "Komedi",
+     "gain_db": -18.6,
+     "pan": 0.12
+    }
+   ]
+  },
+  {
+   "scene": "154_L117",
+   "babak": 7,
+   "frames": 101,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "155_L118",
+   "babak": 7,
+   "frames": 36,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "156_L119",
+   "babak": 7,
+   "frames": 70,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "157_L120",
+   "babak": 7,
+   "frames": 53,
+   "acuan": null,
+   "markers": {
+    "komedi": 48
+   },
+   "cues": [
+    {
+     "on": "komedi",
+     "id": "Komedi",
+     "gain_db": -18.0,
+     "pan": 0.0
+    }
+   ]
+  },
+  {
+   "scene": "158_L121",
+   "babak": 7,
+   "frames": 63,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "159_L121p07",
+   "babak": 7,
+   "frames": 40,
+   "acuan": null,
+   "markers": {
+    "retak": 2
+   },
+   "cues": [
+    {
+     "on": "mulai",
+     "id": "mute"
+    },
+    {
+     "on": "retak",
+     "id": "Retak",
+     "gain_db": -15.4,
+     "pan": -0.12
+    }
+   ]
+  },
+  {
+   "scene": "160_L122",
+   "babak": 7,
+   "frames": 161,
+   "acuan": null,
+   "markers": {
+    "bintang": 81
+   },
+   "cues": [
+    {
+     "on": "mulai",
+     "id": "M3",
+     "part": "B",
+     "gain_db": -6,
+     "fade_in_s": 1.2
+    },
+    {
+     "on": "bintang",
+     "id": "Bintang",
+     "gain_db": -13.4,
+     "pan": -0.12
+    }
+   ]
+  },
+  {
+   "scene": "161_L123",
+   "babak": 7,
+   "frames": 150,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "162_L123p055",
+   "babak": 7,
+   "frames": 147,
+   "acuan": null,
+   "markers": {
+    "jam": 44
+   },
+   "cues": [
+    {
+     "on": "jam",
+     "id": "Jam",
+     "gain_db": -13.4,
+     "pan": -0.12
+    }
+   ]
+  },
+  {
+   "scene": "163_L124",
+   "babak": 8,
+   "frames": 218,
+   "acuan": null,
+   "markers": {
+    "sekolah": 0
+   },
+   "cues": [
+    {
+     "on": "mulai",
+     "id": "M2",
+     "part": "A",
+     "gain_db": -7,
+     "fade_in_s": 1.2
+    },
+    {
+     "on": "sekolah",
+     "id": "Sekolah",
+     "gain_db": -22.6,
+     "pan": 0.12
+    }
+   ]
+  },
+  {
+   "scene": "164_L125",
+   "babak": 8,
+   "frames": 156,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "165_L126",
+   "babak": 8,
+   "frames": 139,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "166_L126p06",
+   "babak": 8,
+   "frames": 102,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "167_L127",
+   "babak": 8,
+   "frames": 102,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "168_L128",
+   "babak": 8,
+   "frames": 56,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "169_L129",
+   "babak": 8,
+   "frames": 61,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "170_L130",
+   "babak": 8,
+   "frames": 51,
+   "acuan": null,
+   "markers": {
+    "komedi": 41
+   },
+   "cues": [
+    {
+     "on": "komedi",
+     "id": "Komedi",
+     "gain_db": -16.8,
+     "pan": -0.24
+    }
+   ]
+  },
+  {
+   "scene": "171_L131",
+   "babak": 8,
+   "frames": 185,
+   "acuan": null,
+   "markers": {},
+   "cues": [
+    {
+     "on": "mulai",
+     "id": "M3",
+     "part": "B",
+     "gain_db": -7,
+     "fade_in_s": 1.2
+    }
+   ]
+  },
+  {
+   "scene": "172_L132",
+   "babak": 8,
+   "frames": 78,
+   "acuan": null,
+   "markers": {
+    "scan": 7
+   },
+   "cues": [
+    {
+     "on": "scan",
+     "id": "Scan",
+     "gain_db": -14.8,
+     "pan": -0.24
+    }
+   ]
+  },
+  {
+   "scene": "173_L132p05",
+   "babak": 8,
+   "frames": 84,
+   "acuan": null,
+   "markers": {
+    "scan": 8
+   },
+   "cues": [
+    {
+     "on": "scan",
+     "id": "Scan",
+     "gain_db": -15.4,
+     "pan": -0.12
+    }
+   ]
+  },
+  {
+   "scene": "174_L133",
+   "babak": 8,
+   "frames": 211,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "175_L134",
+   "babak": 8,
+   "frames": 164,
+   "acuan": null,
+   "markers": {
+    "scan": 0,
+    "sambar": 74
+   },
+   "cues": [
+    {
+     "on": "scan",
+     "id": "Scan",
+     "gain_db": -14.6,
+     "pan": 0.12
+    },
+    {
+     "on": "sambar",
+     "id": "Sambar",
+     "gain_db": -12.0,
+     "pan": 0.0
+    }
+   ]
+  },
+  {
+   "scene": "176_L135",
+   "babak": 8,
+   "frames": 81,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "177_L136",
+   "babak": 8,
+   "frames": 186,
+   "acuan": null,
+   "markers": {
+    "arena": 0
+   },
+   "cues": [
+    {
+     "on": "arena",
+     "id": "Arena",
+     "gain_db": -22.6,
+     "pan": 0.12
+    }
+   ]
+  },
+  {
+   "scene": "178_L137",
+   "babak": 8,
+   "frames": 67,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "179_L138",
+   "babak": 8,
+   "frames": 45,
+   "acuan": null,
+   "markers": {
+    "komedi": 23
+   },
+   "cues": [
+    {
+     "on": "komedi",
+     "id": "Komedi",
+     "gain_db": -19.2,
+     "pan": 0.24
+    }
+   ]
+  },
+  {
+   "scene": "180_L139",
+   "babak": 8,
+   "frames": 128,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "181_L140",
+   "babak": 8,
+   "frames": 133,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "182_L141",
+   "babak": 8,
+   "frames": 57,
+   "acuan": null,
+   "markers": {
+    "nol": 29
+   },
+   "cues": [
+    {
+     "on": "nol",
+     "id": "Nol",
+     "gain_db": -14.6,
+     "pan": 0.12
+    }
+   ]
+  },
+  {
+   "scene": "183_L142",
+   "babak": 8,
+   "frames": 68,
+   "acuan": null,
+   "markers": {
+    "arena": 0
+   },
+   "cues": [
+    {
+     "on": "arena",
+     "id": "Arena",
+     "gain_db": -21.2,
+     "pan": 0.24
+    }
+   ]
+  },
+  {
+   "scene": "184_L143",
+   "babak": 8,
+   "frames": 97,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "185_L144",
+   "babak": 8,
+   "frames": 206,
+   "acuan": null,
+   "markers": {},
+   "cues": [
+    {
+     "on": "mulai",
+     "id": "M3",
+     "part": "B",
+     "gain_db": -7,
+     "fade_in_s": 1.2
+    }
+   ]
+  },
+  {
+   "scene": "186_L145",
+   "babak": 8,
+   "frames": 181,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "187_L146",
+   "babak": 8,
+   "frames": 129,
+   "acuan": null,
+   "markers": {
+    "langkah": 13
+   },
+   "cues": [
+    {
+     "on": "langkah",
+     "id": "Langkah",
+     "gain_db": -16.8,
+     "pan": -0.24
+    }
+   ]
+  },
+  {
+   "scene": "188_L147",
+   "babak": 8,
+   "frames": 98,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "189_L148",
+   "babak": 8,
+   "frames": 48,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "190_L149",
+   "babak": 8,
+   "frames": 58,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "191_L150",
+   "babak": 8,
+   "frames": 145,
+   "acuan": null,
+   "markers": {
+    "scan": 29
+   },
+   "cues": [
+    {
+     "on": "scan",
+     "id": "Scan",
+     "gain_db": -15.2,
+     "pan": 0.24
+    }
+   ]
+  },
+  {
+   "scene": "192_L151",
+   "babak": 8,
+   "frames": 298,
+   "acuan": null,
+   "markers": {
+    "klik": 0
+   },
+   "cues": [
+    {
+     "on": "klik",
+     "id": "Klik",
+     "gain_db": -17.4,
+     "pan": -0.12
+    }
+   ]
+  },
+  {
+   "scene": "193_L152",
+   "babak": 8,
+   "frames": 309,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "194_L153",
+   "babak": 8,
+   "frames": 109,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "195_L154",
+   "babak": 8,
+   "frames": 170,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "196_L155",
+   "babak": 8,
+   "frames": 143,
+   "acuan": null,
+   "markers": {
+    "arka": 86
+   },
+   "cues": [
+    {
+     "on": "arka",
+     "id": "Arka",
+     "gain_db": -10.6,
+     "pan": 0.12
+    }
+   ]
+  },
+  {
+   "scene": "197_L156",
+   "babak": 8,
+   "frames": 73,
+   "acuan": null,
+   "markers": {
+    "retak": 7,
+    "ledak": 11
+   },
+   "cues": [
+    {
+     "on": "retak",
+     "id": "Retak",
+     "gain_db": -15.2,
+     "pan": 0.24
+    },
+    {
+     "on": "ledak",
+     "id": "Ledak",
+     "gain_db": -12.0,
+     "pan": 0.0
+    }
+   ]
+  },
+  {
+   "scene": "198_L156p05",
+   "babak": 8,
+   "frames": 97,
+   "acuan": null,
+   "markers": {
+    "batu": 10,
+    "musik2": 10
+   },
+   "cues": [
+    {
+     "on": "batu",
+     "id": "Batu",
+     "gain_db": -18.6,
+     "pan": 0.12
+    },
+    {
+     "on": "musik2",
+     "id": "M5",
+     "part": "B",
+     "gain_db": -7,
+     "fade_in_s": 1.2
+    }
+   ]
+  },
+  {
+   "scene": "199_L157",
+   "babak": 9,
+   "frames": 269,
+   "acuan": null,
+   "markers": {
+    "ombak": 0
+   },
+   "cues": [
+    {
+     "on": "mulai",
+     "id": "M2",
+     "part": "A",
+     "gain_db": -7,
+     "fade_in_s": 1.2
+    },
+    {
+     "on": "ombak",
+     "id": "Ombak",
+     "gain_db": -24.6,
+     "pan": 0.12
+    }
+   ]
+  },
+  {
+   "scene": "200_L158",
+   "babak": 9,
+   "frames": 86,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "201_L159",
+   "babak": 9,
+   "frames": 52,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "202_L160",
+   "babak": 9,
+   "frames": 180,
+   "acuan": null,
+   "markers": {
+    "petir": 90,
+    "isi": 108
+   },
+   "cues": [
+    {
+     "on": "petir",
+     "id": "Petir",
+     "gain_db": -18.0,
+     "pan": 0.0
+    },
+    {
+     "on": "isi",
+     "id": "Isi",
+     "gain_db": -17.2,
+     "pan": 0.24
+    }
+   ]
+  },
+  {
+   "scene": "203_L161",
+   "babak": 9,
+   "frames": 219,
+   "acuan": null,
+   "markers": {
+    "isi": 0
+   },
+   "cues": [
+    {
+     "on": "isi",
+     "id": "Isi",
+     "gain_db": -16.8,
+     "pan": -0.24
+    }
+   ]
+  },
+  {
+   "scene": "204_L162",
+   "babak": 9,
+   "frames": 206,
+   "acuan": null,
+   "markers": {
+    "api": 42
+   },
+   "cues": [
+    {
+     "on": "api",
+     "id": "Api",
+     "gain_db": -16.8,
+     "pan": -0.24
+    }
+   ]
+  },
+  {
+   "scene": "205_L163",
+   "babak": 9,
+   "frames": 101,
+   "acuan": null,
+   "markers": {
+    "komedi": 71
+   },
+   "cues": [
+    {
+     "on": "komedi",
+     "id": "Komedi",
+     "gain_db": -16.8,
+     "pan": -0.24
+    }
+   ]
+  },
+  {
+   "scene": "206_L164",
+   "babak": 9,
+   "frames": 182,
+   "acuan": null,
+   "markers": {
+    "air": 91
+   },
+   "cues": [
+    {
+     "on": "air",
+     "id": "Air",
+     "gain_db": -13.2,
+     "pan": 0.24
+    }
+   ]
+  },
+  {
+   "scene": "207_L165",
+   "babak": 9,
+   "frames": 100,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "208_L166",
+   "babak": 9,
+   "frames": 64,
+   "acuan": null,
+   "markers": {
+    "ciprat": 7,
+    "buih": 19
+   },
+   "cues": [
+    {
+     "on": "ciprat",
+     "id": "Ciprat",
+     "gain_db": -12.6,
+     "pan": 0.12
+    },
+    {
+     "on": "buih",
+     "id": "Buih",
+     "gain_db": -19.2,
+     "pan": 0.24
+    }
+   ]
+  },
+  {
+   "scene": "209_L167",
+   "babak": 9,
+   "frames": 68,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "210_L168",
+   "babak": 9,
+   "frames": 165,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "211_L169",
+   "babak": 9,
+   "frames": 74,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "212_L170",
+   "babak": 9,
+   "frames": 72,
+   "acuan": null,
+   "markers": {
+    "terbang": 0,
+    "jam": 21
+   },
+   "cues": [
+    {
+     "on": "terbang",
+     "id": "Terbang",
+     "gain_db": -10.6,
+     "pan": 0.12
+    },
+    {
+     "on": "jam",
+     "id": "Jam",
+     "gain_db": -21.4,
+     "pan": -0.12
+    }
+   ]
+  },
+  {
+   "scene": "213_L170p06",
+   "babak": 9,
+   "frames": 57,
+   "acuan": null,
+   "markers": {
+    "hindar": 0,
+    "kertas": 17
+   },
+   "cues": [
+    {
+     "on": "hindar",
+     "id": "Hindar",
+     "gain_db": -12.8,
+     "pan": -0.24
+    },
+    {
+     "on": "kertas",
+     "id": "Kertas",
+     "gain_db": -16.8,
+     "pan": -0.24
+    }
+   ]
+  },
+  {
+   "scene": "214_L171",
+   "babak": 9,
+   "frames": 33,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "215_L172",
+   "babak": 9,
+   "frames": 33,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "216_L173",
+   "babak": 9,
+   "frames": 32,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "217_L174",
+   "babak": 9,
+   "frames": 36,
+   "acuan": null,
+   "markers": {
+    "komedi": 32
+   },
+   "cues": [
+    {
+     "on": "komedi",
+     "id": "Komedi",
+     "gain_db": -18.0,
+     "pan": 0.0
+    }
+   ]
+  },
+  {
+   "scene": "218_L175",
+   "babak": 9,
+   "frames": 226,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "219_L176",
+   "babak": 9,
+   "frames": 245,
+   "acuan": null,
+   "markers": {
+    "rimba": 0
+   },
+   "cues": [
+    {
+     "on": "rimba",
+     "id": "Rimba",
+     "gain_db": -11.2,
+     "pan": 0.24
+    }
+   ]
+  },
+  {
+   "scene": "220_L177",
+   "babak": 9,
+   "frames": 118,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "221_L178",
+   "babak": 9,
+   "frames": 63,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "222_L179",
+   "babak": 9,
+   "frames": 203,
+   "acuan": null,
+   "markers": {
+    "batu": 0,
+    "gravitasi": 61
+   },
+   "cues": [
+    {
+     "on": "batu",
+     "id": "Batu",
+     "gain_db": -12.0,
+     "pan": 0.0
+    },
+    {
+     "on": "gravitasi",
+     "id": "Gravitasi",
+     "gain_db": -21.2,
+     "pan": 0.24
+    }
+   ]
+  },
+  {
+   "scene": "223_L180",
+   "babak": 9,
+   "frames": 202,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "224_L181",
+   "babak": 9,
+   "frames": 144,
+   "acuan": null,
+   "markers": {
+    "sunyi": 43
+   },
+   "cues": [
+    {
+     "on": "mulai",
+     "id": "M3",
+     "part": "B",
+     "gain_db": -7,
+     "fade_in_s": 1.2
+    },
+    {
+     "on": "sunyi",
+     "id": "Sunyi",
+     "gain_db": -17.2,
+     "pan": 0.24
+    }
+   ]
+  },
+  {
+   "scene": "225_L182",
+   "babak": 9,
+   "frames": 88,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "226_L182p055",
+   "babak": 9,
+   "frames": 82,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "227_L183",
+   "babak": 9,
+   "frames": 23,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "228_L184",
+   "babak": 9,
+   "frames": 61,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "229_L184p06",
+   "babak": 9,
+   "frames": 51,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "230_L185",
+   "babak": 9,
+   "frames": 73,
+   "acuan": null,
+   "markers": {
+    "komedi": 66
+   },
+   "cues": [
+    {
+     "on": "komedi",
+     "id": "Komedi",
+     "gain_db": -16.8,
+     "pan": -0.24
+    }
+   ]
+  },
+  {
+   "scene": "231_L186",
+   "babak": 9,
+   "frames": 125,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "232_L186p06",
+   "babak": 9,
+   "frames": 89,
+   "acuan": null,
+   "markers": {
+    "kertas": 18
+   },
+   "cues": [
+    {
+     "on": "kertas",
+     "id": "Kertas",
+     "gain_db": -19.2,
+     "pan": 0.24
+    }
+   ]
+  },
+  {
+   "scene": "233_L187",
+   "babak": 9,
+   "frames": 75,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "234_L188",
+   "babak": 10,
+   "frames": 192,
+   "acuan": null,
+   "markers": {},
+   "cues": [
+    {
+     "on": "mulai",
+     "id": "M3",
+     "part": "A",
+     "gain_db": -8,
+     "fade_in_s": 1.2
+    }
+   ]
+  },
+  {
+   "scene": "235_L189",
+   "babak": 10,
+   "frames": 241,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "236_L190",
+   "babak": 10,
+   "frames": 114,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "237_L191",
+   "babak": 10,
+   "frames": 149,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "238_L192",
+   "babak": 10,
+   "frames": 123,
+   "acuan": null,
+   "markers": {
+    "klik": 25
+   },
+   "cues": [
+    {
+     "on": "klik",
+     "id": "Klik",
+     "gain_db": -18.0,
+     "pan": 0.0
+    }
+   ]
+  },
+  {
+   "scene": "239_L192p055",
+   "babak": 10,
+   "frames": 107,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "240_L193",
+   "babak": 10,
+   "frames": 225,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "241_L194",
+   "babak": 10,
+   "frames": 139,
+   "acuan": null,
+   "markers": {
+    "kacamata": 42
+   },
+   "cues": [
+    {
+     "on": "kacamata",
+     "id": "Kacamata",
+     "gain_db": -16.0,
+     "pan": 0.0
+    }
+   ]
+  },
+  {
+   "scene": "242_L195",
+   "babak": 10,
+   "frames": 95,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "243_L196",
+   "babak": 10,
+   "frames": 81,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "244_L197",
+   "babak": 10,
+   "frames": 36,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "245_L198",
+   "babak": 10,
+   "frames": 35,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "246_L199",
+   "babak": 10,
+   "frames": 154,
+   "acuan": null,
+   "markers": {
+    "batu": 18,
+    "musik2": 30
+   },
+   "cues": [
+    {
+     "on": "batu",
+     "id": "Batu",
+     "gain_db": -11.4,
+     "pan": -0.12
+    },
+    {
+     "on": "musik2",
+     "id": "M7",
+     "part": "B",
+     "gain_db": -8,
+     "fade_in_s": 1.2
+    }
+   ]
+  },
+  {
+   "scene": "247_L199p06",
+   "babak": 10,
+   "frames": 108,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "248_L200",
+   "babak": 10,
+   "frames": 222,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "249_L201",
+   "babak": 11,
+   "frames": 191,
+   "acuan": null,
+   "markers": {
+    "arena": 0
+   },
+   "cues": [
+    {
+     "on": "mulai",
+     "id": "M4",
+     "part": "A",
+     "gain_db": -5,
+     "fade_in_s": 1.2
+    },
+    {
+     "on": "arena",
+     "id": "Arena",
+     "gain_db": -14.8,
+     "pan": -0.24
+    }
+   ]
+  },
+  {
+   "scene": "250_L202",
+   "babak": 11,
+   "frames": 229,
+   "acuan": null,
+   "markers": {
+    "air": 23,
+    "rimba": 103
+   },
+   "cues": [
+    {
+     "on": "air",
+     "id": "Air",
+     "gain_db": -14.6,
+     "pan": 0.12
+    },
+    {
+     "on": "rimba",
+     "id": "Rimba",
+     "gain_db": -10.8,
+     "pan": -0.24
+    }
+   ]
+  },
+  {
+   "scene": "251_L203",
+   "babak": 11,
+   "frames": 61,
+   "acuan": null,
+   "markers": {
+    "arena": 0
+   },
+   "cues": [
+    {
+     "on": "arena",
+     "id": "Arena",
+     "gain_db": -18.0,
+     "pan": 0.0
+    }
+   ]
+  },
+  {
+   "scene": "252_L204",
+   "babak": 11,
+   "frames": 91,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "253_L205",
+   "babak": 11,
+   "frames": 112,
+   "acuan": null,
+   "markers": {
+    "arena": 33
+   },
+   "cues": [
+    {
+     "on": "arena",
+     "id": "Arena",
+     "gain_db": -17.2,
+     "pan": 0.24
+    }
+   ]
+  },
+  {
+   "scene": "254_L205p055",
+   "babak": 11,
+   "frames": 98,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "255_L206",
+   "babak": 11,
+   "frames": 50,
+   "acuan": null,
+   "markers": {
+    "langkah": 0
+   },
+   "cues": [
+    {
+     "on": "langkah",
+     "id": "Langkah",
+     "gain_db": -16.6,
+     "pan": 0.12
+    }
+   ]
+  },
+  {
+   "scene": "256_L207",
+   "babak": 11,
+   "frames": 86,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "257_L208",
+   "babak": 11,
+   "frames": 123,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "258_L208p06",
+   "babak": 11,
+   "frames": 88,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "259_L209",
+   "babak": 11,
+   "frames": 37,
+   "acuan": null,
+   "markers": {
+    "lonceng": 0,
+    "musik2": 2
+   },
+   "cues": [
+    {
+     "on": "lonceng",
+     "id": "Lonceng",
+     "gain_db": -14.6,
+     "pan": 0.12
+    },
+    {
+     "on": "musik2",
+     "id": "M4",
+     "part": "B",
+     "gain_db": -5,
+     "fade_in_s": 1.2
+    }
+   ]
+  },
+  {
+   "scene": "260_L209p018",
+   "babak": 11,
+   "frames": 26,
+   "acuan": null,
+   "markers": {
+    "isi": 0,
+    "lepas_petir_1": 13
+   },
+   "cues": [
+    {
+     "on": "isi",
+     "id": "Isi",
+     "gain_db": -18.0,
+     "pan": 0.0
+    },
+    {
+     "on": "lepas_petir_1",
+     "id": "Petir",
+     "gain_db": -8.8,
+     "pan": -0.24
+    }
+   ]
+  },
+  {
+   "scene": "261_L209p03",
+   "babak": 11,
+   "frames": 31,
+   "acuan": null,
+   "markers": {
+    "hindar_1": 0
+   },
+   "cues": [
+    {
+     "on": "hindar_1",
+     "id": "Hindar",
+     "gain_db": -12.6,
+     "pan": 0.12
+    }
+   ]
+  },
+  {
+   "scene": "262_L209p045",
+   "babak": 11,
+   "frames": 27,
+   "acuan": null,
+   "markers": {
+    "lepas_petir_2": 14
+   },
+   "cues": [
+    {
+     "on": "lepas_petir_2",
+     "id": "Petir",
+     "gain_db": -10.0,
+     "pan": 0.0
+    }
+   ]
+  },
+  {
+   "scene": "263_L209p058",
+   "babak": 11,
+   "frames": 36,
+   "acuan": null,
+   "markers": {
+    "hindar_2": 0
+   },
+   "cues": [
+    {
+     "on": "hindar_2",
+     "id": "Hindar",
+     "gain_db": -10.8,
+     "pan": -0.24
+    }
+   ]
+  },
+  {
+   "scene": "264_L209p075",
+   "babak": 11,
+   "frames": 58,
+   "acuan": null,
+   "markers": {
+    "kontak_kaki": 23
+   },
+   "cues": [
+    {
+     "on": "kontak_kaki",
+     "id": "Pukul",
+     "gain_db": -10.0,
+     "pan": 0.0
+    }
+   ]
+  },
+  {
+   "scene": "265_L210",
+   "babak": 11,
+   "frames": 119,
+   "acuan": null,
+   "markers": {
+    "sisa": 0
+   },
+   "cues": [
+    {
+     "on": "sisa",
+     "id": "Sisa",
+     "gain_db": -19.2,
+     "pan": 0.24
+    }
+   ]
+  },
+  {
+   "scene": "266_L211",
+   "babak": 11,
+   "frames": 129,
+   "acuan": null,
+   "markers": {
+    "badai": 26
+   },
+   "cues": [
+    {
+     "on": "badai",
+     "id": "Badai",
+     "gain_db": -22,
+     "pan": -0.24
+    }
+   ]
+  },
+  {
+   "scene": "267_L211p07",
+   "babak": 11,
+   "frames": 65,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "268_L212",
+   "babak": 11,
+   "frames": 86,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "269_L213",
+   "babak": 11,
+   "frames": 70,
+   "acuan": null,
+   "markers": {
+    "sambaran_besar": 11
+   },
+   "cues": [
+    {
+     "on": "sambaran_besar",
+     "id": "Sambar",
+     "gain_db": -7.4,
+     "pan": -0.12
+    }
+   ]
+  },
+  {
+   "scene": "270_L213p05",
+   "babak": 11,
+   "frames": 35,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "271_L213p075",
+   "babak": 11,
+   "frames": 50,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "272_L214",
+   "babak": 11,
+   "frames": 150,
+   "acuan": null,
+   "markers": {
+    "petir_berhenti": 120,
+    "diam2": 127
+   },
+   "cues": [
+    {
+     "on": "petir_berhenti",
+     "id": "Bekukan",
+     "gain_db": -9.4,
+     "pan": -0.12
+    },
+    {
+     "on": "diam2",
+     "id": "mute"
+    }
+   ]
+  },
+  {
+   "scene": "273_L215",
+   "babak": 11,
+   "frames": 199,
+   "acuan": null,
+   "markers": {
+    "sisa": 0,
+    "musik2": 60
+   },
+   "cues": [
+    {
+     "on": "sisa",
+     "id": "Sisa",
+     "gain_db": -16.0,
+     "pan": 0.0
+    },
+    {
+     "on": "musik2",
+     "id": "M5",
+     "part": "B",
+     "gain_db": -5,
+     "fade_in_s": 1.2
+    }
+   ]
+  },
+  {
+   "scene": "274_L215p07",
+   "babak": 11,
+   "frames": 94,
+   "acuan": null,
+   "markers": {
+    "kain": 19
+   },
+   "cues": [
+    {
+     "on": "kain",
+     "id": "Kain",
+     "gain_db": -14.8,
+     "pan": -0.24
+    }
+   ]
+  },
+  {
+   "scene": "275_L216",
+   "babak": 11,
+   "frames": 91,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "276_L217",
+   "babak": 11,
+   "frames": 61,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "277_L218",
+   "babak": 11,
+   "frames": 77,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "278_L219",
+   "babak": 11,
+   "frames": 275,
+   "acuan": null,
+   "markers": {
+    "puing": 0,
+    "api": 55,
+    "air": 110,
+    "angin": 165,
+    "rimba": 220
+   },
+   "cues": [
+    {
+     "on": "puing",
+     "id": "Puing",
+     "gain_db": -14.0,
+     "pan": 0.0
+    },
+    {
+     "on": "api",
+     "id": "Api",
+     "gain_db": -13.2,
+     "pan": 0.5
+    },
+    {
+     "on": "air",
+     "id": "Air",
+     "gain_db": -11.4,
+     "pan": -0.5
+    },
+    {
+     "on": "angin",
+     "id": "Angin",
+     "gain_db": -10.8,
+     "pan": -0.24
+    },
+    {
+     "on": "rimba",
+     "id": "Rimba",
+     "gain_db": -12.6,
+     "pan": 0.12
+    }
+   ]
+  },
+  {
+   "scene": "279_L220",
+   "babak": 11,
+   "frames": 110,
+   "acuan": null,
+   "markers": {
+    "gabung": 22
+   },
+   "cues": [
+    {
+     "on": "gabung",
+     "id": "Gabung",
+     "gain_db": -15.2,
+     "pan": 0.24
+    }
+   ]
+  },
+  {
+   "scene": "280_L220p055",
+   "babak": 11,
+   "frames": 96,
+   "acuan": null,
+   "markers": {
+    "kain": 10
+   },
+   "cues": [
+    {
+     "on": "kain",
+     "id": "Kain",
+     "gain_db": -13.4,
+     "pan": -0.12
+    }
+   ]
+  },
+  {
+   "scene": "281_L221",
+   "babak": 11,
+   "frames": 69,
+   "acuan": null,
+   "markers": {
+    "jatuh": 28
+   },
+   "cues": [
+    {
+     "on": "jatuh",
+     "id": "Jatuh",
+     "gain_db": -14.6,
+     "pan": 0.12
+    }
+   ]
+  },
+  {
+   "scene": "282_L221p055",
+   "babak": 11,
+   "frames": 66,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "283_L222",
+   "babak": 11,
+   "frames": 38,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "284_L223",
+   "babak": 11,
+   "frames": 30,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "285_L224",
+   "babak": 11,
+   "frames": 77,
+   "acuan": null,
+   "markers": {
+    "komedi": 69
+   },
+   "cues": [
+    {
+     "on": "komedi",
+     "id": "Komedi",
+     "gain_db": -16.8,
+     "pan": -0.24
+    }
+   ]
+  },
+  {
+   "scene": "286_L225",
+   "babak": 12,
+   "frames": 80,
+   "acuan": null,
+   "markers": {},
+   "cues": [
+    {
+     "on": "mulai",
+     "id": "M5",
+     "part": "A",
+     "gain_db": -7,
+     "fade_in_s": 1.2
+    }
+   ]
+  },
+  {
+   "scene": "287_L226",
+   "babak": 12,
+   "frames": 75,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "288_L227",
+   "babak": 12,
+   "frames": 81,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "289_L228",
+   "babak": 12,
+   "frames": 37,
+   "acuan": null,
+   "markers": {
+    "komedi": 33
+   },
+   "cues": [
+    {
+     "on": "komedi",
+     "id": "Komedi",
+     "gain_db": -21.2,
+     "pan": 0.24
+    }
+   ]
+  },
+  {
+   "scene": "290_L229",
+   "babak": 12,
+   "frames": 94,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "291_L229p06",
+   "babak": 12,
+   "frames": 69,
+   "acuan": null,
+   "markers": {
+    "retak": 21
+   },
+   "cues": [
+    {
+     "on": "retak",
+     "id": "Retak",
+     "gain_db": -14.6,
+     "pan": 0.12
+    }
+   ]
+  },
+  {
+   "scene": "292_L230",
+   "babak": 12,
+   "frames": 121,
+   "acuan": null,
+   "markers": {
+    "retak": 0,
+    "retak2": 48,
+    "retak3": 84
+   },
+   "cues": [
+    {
+     "on": "retak",
+     "id": "Retak",
+     "gain_db": -15.2,
+     "pan": 0.24
+    },
+    {
+     "on": "retak2",
+     "id": "Retak",
+     "gain_db": -17.2,
+     "pan": 0.3
+    },
+    {
+     "on": "retak3",
+     "id": "Retak",
+     "gain_db": -19.2,
+     "pan": -0.3
+    }
+   ]
+  },
+  {
+   "scene": "293_L231",
+   "babak": 12,
+   "frames": 84,
+   "acuan": null,
+   "markers": {
+    "bintang": 33
+   },
+   "cues": [
+    {
+     "on": "bintang",
+     "id": "Bintang",
+     "gain_db": -15.2,
+     "pan": 0.24
+    }
+   ]
+  },
+  {
+   "scene": "294_L231p06",
+   "babak": 12,
+   "frames": 66,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "295_L232",
+   "babak": 12,
+   "frames": 58,
+   "acuan": null,
+   "markers": {},
+   "cues": [
+    {
+     "on": "mulai",
+     "id": "M7",
+     "part": "B",
+     "gain_db": -7,
+     "fade_in_s": 1.2
+    }
+   ]
+  },
+  {
+   "scene": "296_L233",
+   "babak": 12,
+   "frames": 271,
+   "acuan": null,
+   "markers": {
+    "gravitasi": 81
+   },
+   "cues": [
+    {
+     "on": "gravitasi",
+     "id": "Gravitasi",
+     "gain_db": -16.6,
+     "pan": 0.12
+    }
+   ]
+  },
+  {
+   "scene": "297_L234",
+   "babak": 12,
+   "frames": 213,
+   "acuan": null,
+   "markers": {
+    "gerhana": 43
+   },
+   "cues": [
+    {
+     "on": "gerhana",
+     "id": "Gerhana",
+     "gain_db": -18.8,
+     "pan": -0.24
+    }
+   ]
+  },
+  {
+   "scene": "298_L235",
+   "babak": 12,
+   "frames": 151,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "299_L236",
+   "babak": 12,
+   "frames": 183,
+   "acuan": null,
+   "markers": {
+    "angkat": 36
+   },
+   "cues": [
+    {
+     "on": "angkat",
+     "id": "Angkat",
+     "gain_db": -13.4,
+     "pan": -0.12
+    }
+   ]
+  },
+  {
+   "scene": "300_L237",
+   "babak": 12,
+   "frames": 169,
+   "acuan": null,
+   "markers": {
+    "langkah": 0
+   },
+   "cues": [
+    {
+     "on": "langkah",
+     "id": "Langkah",
+     "gain_db": -16.6,
+     "pan": 0.12
+    }
+   ]
+  },
+  {
+   "scene": "301_L238",
+   "babak": 12,
+   "frames": 127,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "302_L239",
+   "babak": 12,
+   "frames": 79,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "303_L240",
+   "babak": 12,
+   "frames": 88,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "304_L241",
+   "babak": 12,
+   "frames": 65,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "305_L241p06",
+   "babak": 12,
+   "frames": 61,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "306_L242",
+   "babak": 12,
+   "frames": 71,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "307_L242p06",
+   "babak": 12,
+   "frames": 72,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "308_L243",
+   "babak": 13,
+   "frames": 284,
+   "acuan": null,
+   "markers": {
+    "jam": 0
+   },
+   "cues": [
+    {
+     "on": "mulai",
+     "id": "M6",
+     "part": "A",
+     "gain_db": -9,
+     "fade_in_s": 1.2
+    },
+    {
+     "on": "jam",
+     "id": "Jam",
+     "gain_db": -20.0,
+     "pan": 0.0
+    }
+   ]
+  },
+  {
+   "scene": "309_L244",
+   "babak": 13,
+   "frames": 197,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "310_L245",
+   "babak": 13,
+   "frames": 245,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "311_L246",
+   "babak": 13,
+   "frames": 222,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "312_L247",
+   "babak": 13,
+   "frames": 124,
+   "acuan": null,
+   "markers": {
+    "badai": 0
+   },
+   "cues": [
+    {
+     "on": "badai",
+     "id": "Badai",
+     "gain_db": -17.4,
+     "pan": -0.12
+    }
+   ]
+  },
+  {
+   "scene": "313_L248",
+   "babak": 13,
+   "frames": 268,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "314_L249",
+   "babak": 13,
+   "frames": 56,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "315_L250",
+   "babak": 13,
+   "frames": 127,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "316_L250p05",
+   "babak": 13,
+   "frames": 134,
+   "acuan": null,
+   "markers": {
+    "hadiah": 54
+   },
+   "cues": [
+    {
+     "on": "hadiah",
+     "id": "Hadiah",
+     "gain_db": -14.8,
+     "pan": -0.24
+    }
+   ]
+  },
+  {
+   "scene": "317_L251",
+   "babak": 13,
+   "frames": 289,
+   "acuan": null,
+   "markers": {
+    "gabung": 29
+   },
+   "cues": [
+    {
+     "on": "gabung",
+     "id": "Gabung",
+     "gain_db": -16.0,
+     "pan": 0.0
+    }
+   ]
+  },
+  {
+   "scene": "318_L252",
+   "babak": 13,
+   "frames": 181,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "319_L253",
+   "babak": 13,
+   "frames": 249,
+   "acuan": null,
+   "markers": {
+    "retak": 74
+   },
+   "cues": [
+    {
+     "on": "mulai",
+     "id": "M7",
+     "part": "B",
+     "gain_db": -9,
+     "fade_in_s": 1.2
+    },
+    {
+     "on": "retak",
+     "id": "Retak",
+     "gain_db": -11.4,
+     "pan": -0.12
+    }
+   ]
+  },
+  {
+   "scene": "320_L254",
+   "babak": 13,
+   "frames": 37,
+   "acuan": null,
+   "markers": {
+    "gerhana": 0
+   },
+   "cues": [
+    {
+     "on": "gerhana",
+     "id": "Gerhana",
+     "gain_db": -10.6,
+     "pan": 0.12
+    }
+   ]
+  },
+  {
+   "scene": "321_L255",
+   "babak": 13,
+   "frames": 213,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "322_L256",
+   "babak": 13,
+   "frames": 167,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "323_L257",
+   "babak": 13,
+   "frames": 114,
+   "acuan": null,
+   "markers": {
+    "angkat": 0
+   },
+   "cues": [
+    {
+     "on": "angkat",
+     "id": "Angkat",
+     "gain_db": -10.8,
+     "pan": -0.24
+    }
+   ]
+  },
+  {
+   "scene": "324_L257p05",
+   "babak": 13,
+   "frames": 120,
+   "acuan": null,
+   "markers": {
+    "sunyi": 0
+   },
+   "cues": [
+    {
+     "on": "sunyi",
+     "id": "Sunyi",
+     "gain_db": -17.2,
+     "pan": 0.24
+    }
+   ]
+  },
+  {
+   "scene": "325_L258",
+   "babak": 13,
+   "frames": 83,
+   "acuan": null,
+   "markers": {
+    "waktu": 17,
+    "diam2": 25
+   },
+   "cues": [
+    {
+     "on": "waktu",
+     "id": "Waktu",
+     "gain_db": -12.6,
+     "pan": 0.12
+    },
+    {
+     "on": "diam2",
+     "id": "mute"
+    }
+   ]
+  },
+  {
+   "scene": "326_L258p05",
+   "babak": 13,
+   "frames": 89,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "327_L259",
+   "babak": 13,
+   "frames": 135,
+   "acuan": null,
+   "markers": {
+    "musik1": 27
+   },
+   "cues": [
+    {
+     "on": "musik1",
+     "id": "M6",
+     "part": "B",
+     "gain_db": -9,
+     "fade_in_s": 1.2
+    }
+   ]
+  },
+  {
+   "scene": "328_L260",
+   "babak": 14,
+   "frames": 220,
+   "acuan": null,
+   "markers": {},
+   "cues": [
+    {
+     "on": "mulai",
+     "id": "M6",
+     "part": "A",
+     "gain_db": -9,
+     "fade_in_s": 1.2
+    }
+   ]
+  },
+  {
+   "scene": "329_L261",
+   "babak": 14,
+   "frames": 200,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "330_L262",
+   "babak": 14,
+   "frames": 147,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "331_L263",
+   "babak": 14,
+   "frames": 330,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "332_L264",
+   "babak": 14,
+   "frames": 123,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "333_L265",
+   "babak": 14,
+   "frames": 227,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "334_L266",
+   "babak": 14,
+   "frames": 309,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "335_L267",
+   "babak": 14,
+   "frames": 269,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "336_L268",
+   "babak": 14,
+   "frames": 80,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "337_L269",
+   "babak": 14,
+   "frames": 71,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "338_L270",
+   "babak": 14,
+   "frames": 89,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "339_L271",
+   "babak": 14,
+   "frames": 84,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "340_L272",
+   "babak": 14,
+   "frames": 107,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "341_L273",
+   "babak": 14,
+   "frames": 124,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "342_L274",
+   "babak": 14,
+   "frames": 120,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "343_L275",
+   "babak": 14,
+   "frames": 130,
+   "acuan": null,
+   "markers": {
+    "retak": 0,
+    "gerhana": 52
+   },
+   "cues": [
+    {
+     "on": "retak",
+     "id": "Retak",
+     "gain_db": -8.8,
+     "pan": -0.24
+    },
+    {
+     "on": "gerhana",
+     "id": "Gerhana",
+     "gain_db": -9.4,
+     "pan": -0.12
+    }
+   ]
+  },
+  {
+   "scene": "344_L276",
+   "babak": 14,
+   "frames": 71,
+   "acuan": null,
+   "markers": {
+    "musik1": 35
+   },
+   "cues": [
+    {
+     "on": "musik1",
+     "id": "M7",
+     "part": "B",
+     "gain_db": -9,
+     "fade_in_s": 1.2
+    }
+   ]
+  },
+  {
+   "scene": "345_L277",
+   "babak": 15,
+   "frames": 230,
+   "acuan": null,
+   "markers": {
+    "kota": 0
+   },
+   "cues": [
+    {
+     "on": "mulai",
+     "id": "M7",
+     "part": "A",
+     "gain_db": -10,
+     "fade_in_s": 1.2
+    },
+    {
+     "on": "kota",
+     "id": "Kota",
+     "gain_db": -18.6,
+     "pan": 0.12
+    }
+   ]
+  },
+  {
+   "scene": "346_L278",
+   "babak": 15,
+   "frames": 128,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "347_L279",
+   "babak": 15,
+   "frames": 45,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "348_L280",
+   "babak": 15,
+   "frames": 89,
+   "acuan": null,
+   "markers": {
+    "musik1": 26
+   },
+   "cues": [
+    {
+     "on": "musik1",
+     "id": "M6",
+     "part": "B",
+     "gain_db": -10,
+     "fade_in_s": 1.2
+    }
+   ]
+  },
+  {
+   "scene": "349_L281",
+   "babak": 15,
+   "frames": 214,
+   "acuan": null,
+   "markers": {
+    "gerhana": 42
+   },
+   "cues": [
+    {
+     "on": "gerhana",
+     "id": "Gerhana",
+     "gain_db": -16.0,
+     "pan": 0.0
+    }
+   ]
+  },
+  {
+   "scene": "350_L282",
+   "babak": 15,
+   "frames": 332,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "351_L283",
+   "babak": 15,
+   "frames": 277,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "352_L285",
+   "babak": 15,
+   "frames": 258,
+   "acuan": null,
+   "markers": {
+    "pulang": 0,
+    "pintu": 0
+   },
+   "cues": [
+    {
+     "on": "pulang",
+     "id": "Pulang",
+     "gain_db": -21.4,
+     "pan": -0.12
+    },
+    {
+     "on": "pintu",
+     "id": "Pintu",
+     "gain_db": -19.2,
+     "pan": 0.24
+    }
+   ]
+  },
+  {
+   "scene": "353_L286",
+   "babak": 15,
+   "frames": 162,
+   "acuan": null,
+   "markers": {
+    "kain": 65
+   },
+   "cues": [
+    {
+     "on": "kain",
+     "id": "Kain",
+     "gain_db": -21.2,
+     "pan": 0.24
+    }
+   ]
+  },
+  {
+   "scene": "354_L287",
+   "babak": 15,
+   "frames": 33,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "355_L288",
+   "babak": 15,
+   "frames": 20,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "356_L289",
+   "babak": 15,
+   "frames": 177,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "357_L290",
+   "babak": 15,
+   "frames": 191,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "358_L291",
+   "babak": 15,
+   "frames": 64,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "359_L292",
+   "babak": 15,
+   "frames": 173,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "360_L293",
+   "babak": 15,
+   "frames": 47,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "361_L294",
+   "babak": 15,
+   "frames": 247,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "362_L295",
+   "babak": 15,
+   "frames": 58,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "363_L296",
+   "babak": 15,
+   "frames": 111,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "364_L297",
+   "babak": 15,
+   "frames": 258,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "365_L298",
+   "babak": 15,
+   "frames": 152,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "366_L299",
+   "babak": 16,
+   "frames": 176,
+   "acuan": null,
+   "markers": {},
+   "cues": [
+    {
+     "on": "mulai",
+     "id": "M8",
+     "part": "A",
+     "gain_db": -5,
+     "fade_in_s": 1.2
+    }
+   ]
+  },
+  {
+   "scene": "367_L300",
+   "babak": 16,
+   "frames": 197,
+   "acuan": null,
+   "markers": {
+    "gerhana": 0
+   },
+   "cues": [
+    {
+     "on": "gerhana",
+     "id": "Gerhana",
+     "gain_db": -8.8,
+     "pan": -0.24
+    }
+   ]
+  },
+  {
+   "scene": "368_L301",
+   "babak": 16,
+   "frames": 62,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "369_L301p06",
+   "babak": 16,
+   "frames": 47,
+   "acuan": null,
+   "markers": {
+    "terbang": 10
+   },
+   "cues": [
+    {
+     "on": "terbang",
+     "id": "Terbang",
+     "gain_db": -8.8,
+     "pan": -0.24
+    }
+   ]
+  },
+  {
+   "scene": "370_L302",
+   "babak": 16,
+   "frames": 128,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "371_L303",
+   "babak": 16,
+   "frames": 286,
+   "acuan": null,
+   "markers": {
+    "api": 0,
+    "petir": 57,
+    "air": 114,
+    "batu": 171
+   },
+   "cues": [
+    {
+     "on": "api",
+     "id": "Api",
+     "gain_db": -12.0,
+     "pan": 0.0
+    },
+    {
+     "on": "petir",
+     "id": "Petir",
+     "gain_db": -11.4,
+     "pan": -0.12
+    },
+    {
+     "on": "air",
+     "id": "Air",
+     "gain_db": -15.2,
+     "pan": 0.24
+    },
+    {
+     "on": "batu",
+     "id": "Batu",
+     "gain_db": -11.4,
+     "pan": -0.12
+    }
+   ]
+  },
+  {
+   "scene": "372_L304",
+   "babak": 16,
+   "frames": 130,
+   "acuan": null,
+   "markers": {
+    "ledak": 65
+   },
+   "cues": [
+    {
+     "on": "ledak",
+     "id": "Ledak",
+     "gain_db": -8.0,
+     "pan": 0.0
+    }
+   ]
+  },
+  {
+   "scene": "373_L305",
+   "babak": 16,
+   "frames": 181,
+   "acuan": null,
+   "markers": {
+    "gerhana": 90
+   },
+   "cues": [
+    {
+     "on": "gerhana",
+     "id": "Gerhana",
+     "gain_db": -11.4,
+     "pan": -0.12
+    }
+   ]
+  },
+  {
+   "scene": "374_L306",
+   "babak": 16,
+   "frames": 102,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "375_L307",
+   "babak": 16,
+   "frames": 257,
+   "acuan": null,
+   "markers": {
+    "rimba": 0,
+    "angin": 90,
+    "sunyi": 180
+   },
+   "cues": [
+    {
+     "on": "rimba",
+     "id": "Rimba",
+     "gain_db": -12.8,
+     "pan": -0.24
+    },
+    {
+     "on": "angin",
+     "id": "Angin",
+     "gain_db": -12.0,
+     "pan": 0.0
+    },
+    {
+     "on": "sunyi",
+     "id": "Sunyi",
+     "gain_db": -12.8,
+     "pan": -0.24
+    }
+   ]
+  },
+  {
+   "scene": "376_L308",
+   "babak": 16,
+   "frames": 39,
+   "acuan": null,
+   "markers": {
+    "bintang": 4,
+    "diam2": 4
+   },
+   "cues": [
+    {
+     "on": "bintang",
+     "id": "Bintang",
+     "gain_db": -12.0,
+     "pan": 0.0
+    },
+    {
+     "on": "diam2",
+     "id": "mute"
+    }
+   ]
+  },
+  {
+   "scene": "377_L308p05",
+   "babak": 16,
+   "frames": 44,
+   "acuan": null,
+   "markers": {
+    "puing": 0,
+    "musik2": 9
+   },
+   "cues": [
+    {
+     "on": "puing",
+     "id": "Puing",
+     "gain_db": -11.4,
+     "pan": -0.12
+    },
+    {
+     "on": "musik2",
+     "id": "M8",
+     "part": "B",
+     "gain_db": -5,
+     "fade_in_s": 1.2
+    }
+   ]
+  },
+  {
+   "scene": "378_L309",
+   "babak": 16,
+   "frames": 104,
+   "acuan": null,
+   "markers": {
+    "angkat": 0
+   },
+   "cues": [
+    {
+     "on": "angkat",
+     "id": "Angkat",
+     "gain_db": -8.8,
+     "pan": -0.24
+    }
+   ]
+  },
+  {
+   "scene": "379_L310",
+   "babak": 16,
+   "frames": 237,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "380_L311",
+   "babak": 16,
+   "frames": 105,
+   "acuan": null,
+   "markers": {
+    "waktu": 11
+   },
+   "cues": [
+    {
+     "on": "waktu",
+     "id": "Waktu",
+     "gain_db": -10.6,
+     "pan": 0.12
+    }
+   ]
+  },
+  {
+   "scene": "381_L311p05",
+   "babak": 16,
+   "frames": 116,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "382_L312",
+   "babak": 16,
+   "frames": 144,
+   "acuan": null,
+   "markers": {},
+   "cues": [
+    {
+     "on": "mulai",
+     "id": "M6",
+     "part": "B",
+     "gain_db": -5,
+     "fade_in_s": 1.2
+    }
+   ]
+  },
+  {
+   "scene": "383_L313",
+   "babak": 16,
+   "frames": 158,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "384_L314",
+   "babak": 16,
+   "frames": 142,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "385_L315",
+   "babak": 17,
+   "frames": 142,
+   "acuan": null,
+   "markers": {},
+   "cues": [
+    {
+     "on": "mulai",
+     "id": "M9",
+     "part": "A",
+     "gain_db": -7,
+     "fade_in_s": 1.2
+    }
+   ]
+  },
+  {
+   "scene": "386_L316",
+   "babak": 17,
+   "frames": 132,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "387_L317",
+   "babak": 17,
+   "frames": 72,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "388_L318",
+   "babak": 17,
+   "frames": 37,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "389_L319",
+   "babak": 17,
+   "frames": 48,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "390_L320",
+   "babak": 17,
+   "frames": 61,
+   "acuan": null,
+   "markers": {
+    "komedi": 55
+   },
+   "cues": [
+    {
+     "on": "komedi",
+     "id": "Komedi",
+     "gain_db": -18.8,
+     "pan": -0.24
+    }
+   ]
+  },
+  {
+   "scene": "391_L321",
+   "babak": 17,
+   "frames": 108,
+   "acuan": null,
+   "markers": {
+    "retak": 0,
+    "angin": 54
+   },
+   "cues": [
+    {
+     "on": "retak",
+     "id": "Retak",
+     "gain_db": -14.6,
+     "pan": 0.12
+    },
+    {
+     "on": "angin",
+     "id": "Angin",
+     "gain_db": -14.6,
+     "pan": 0.12
+    }
+   ]
+  },
+  {
+   "scene": "392_L322",
+   "babak": 17,
+   "frames": 138,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "393_L323",
+   "babak": 17,
+   "frames": 105,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "394_L324",
+   "babak": 17,
+   "frames": 38,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "395_L325",
+   "babak": 17,
+   "frames": 63,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "396_L326",
+   "babak": 17,
+   "frames": 74,
+   "acuan": null,
+   "markers": {
+    "kain": 15
+   },
+   "cues": [
+    {
+     "on": "kain",
+     "id": "Kain",
+     "gain_db": -18.0,
+     "pan": 0.0
+    }
+   ]
+  },
+  {
+   "scene": "397_L327",
+   "babak": 17,
+   "frames": 84,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "398_L328",
+   "babak": 17,
+   "frames": 138,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "399_L328p04",
+   "babak": 17,
+   "frames": 104,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "400_L328p07",
+   "babak": 17,
+   "frames": 113,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "401_L329",
+   "babak": 17,
+   "frames": 139,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "402_L330",
+   "babak": 17,
+   "frames": 47,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "403_L331",
+   "babak": 17,
+   "frames": 31,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "404_L332",
+   "babak": 17,
+   "frames": 285,
+   "acuan": null,
+   "markers": {
+    "arena": 0
+   },
+   "cues": [
+    {
+     "on": "mulai",
+     "id": "M9",
+     "part": "B",
+     "gain_db": -7,
+     "fade_in_s": 1.2
+    },
+    {
+     "on": "arena",
+     "id": "Arena",
+     "gain_db": -16.8,
+     "pan": -0.24
+    }
+   ]
+  },
+  {
+   "scene": "405_L333",
+   "babak": 17,
+   "frames": 212,
+   "acuan": null,
+   "markers": {
+    "batu": 0,
+    "angin": 106
+   },
+   "cues": [
+    {
+     "on": "batu",
+     "id": "Batu",
+     "gain_db": -12.8,
+     "pan": -0.24
+    },
+    {
+     "on": "angin",
+     "id": "Angin",
+     "gain_db": -14.0,
+     "pan": 0.0
+    }
+   ]
+  },
+  {
+   "scene": "406_L334",
+   "babak": 17,
+   "frames": 175,
+   "acuan": null,
+   "markers": {
+    "rimba": 0,
+    "air": 88
+   },
+   "cues": [
+    {
+     "on": "rimba",
+     "id": "Rimba",
+     "gain_db": -13.4,
+     "pan": -0.12
+    },
+    {
+     "on": "air",
+     "id": "Air",
+     "gain_db": -15.2,
+     "pan": 0.24
+    }
+   ]
+  },
+  {
+   "scene": "407_L335",
+   "babak": 17,
+   "frames": 182,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "408_L336",
+   "babak": 17,
+   "frames": 314,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "409_L337",
+   "babak": 18,
+   "frames": 200,
+   "acuan": null,
+   "markers": {},
+   "cues": [
+    {
+     "on": "mulai",
+     "id": "M5",
+     "part": "A",
+     "gain_db": -8,
+     "fade_in_s": 1.2
+    }
+   ]
+  },
+  {
+   "scene": "410_L338",
+   "babak": 18,
+   "frames": 151,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "411_L339",
+   "babak": 18,
+   "frames": 206,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "412_L340",
+   "babak": 18,
+   "frames": 145,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "413_L341",
+   "babak": 18,
+   "frames": 177,
+   "acuan": null,
+   "markers": {
+    "waktu": 88
+   },
+   "cues": [
+    {
+     "on": "waktu",
+     "id": "Waktu",
+     "gain_db": -11.4,
+     "pan": -0.12
+    }
+   ]
+  },
+  {
+   "scene": "414_L342",
+   "babak": 18,
+   "frames": 81,
+   "acuan": null,
+   "markers": {
+    "waktu": 0
+   },
+   "cues": [
+    {
+     "on": "waktu",
+     "id": "Waktu",
+     "gain_db": -10.0,
+     "pan": 0.0
+    }
+   ]
+  },
+  {
+   "scene": "415_L343",
+   "babak": 18,
+   "frames": 298,
+   "acuan": null,
+   "markers": {
+    "petir": 60,
+    "api": 134,
+    "air": 179,
+    "angin": 223
+   },
+   "cues": [
+    {
+     "on": "petir",
+     "id": "Petir",
+     "gain_db": -10.8,
+     "pan": -0.24
+    },
+    {
+     "on": "api",
+     "id": "Api",
+     "gain_db": -13.4,
+     "pan": -0.12
+    },
+    {
+     "on": "air",
+     "id": "Air",
+     "gain_db": -14.6,
+     "pan": 0.12
+    },
+    {
+     "on": "angin",
+     "id": "Angin",
+     "gain_db": -14.0,
+     "pan": 0.0
+    }
+   ]
+  },
+  {
+   "scene": "416_L344",
+   "babak": 18,
+   "frames": 100,
+   "acuan": null,
+   "markers": {
+    "waktu": 0
+   },
+   "cues": [
+    {
+     "on": "waktu",
+     "id": "Waktu",
+     "gain_db": -15.2,
+     "pan": 0.24
+    }
+   ]
+  },
+  {
+   "scene": "417_L344p05",
+   "babak": 18,
+   "frames": 106,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "418_L345",
+   "babak": 18,
+   "frames": 185,
+   "acuan": null,
+   "markers": {
+    "jatuh": 19
+   },
+   "cues": [
+    {
+     "on": "jatuh",
+     "id": "Jatuh",
+     "gain_db": -16.8,
+     "pan": -0.24
+    }
+   ]
+  },
+  {
+   "scene": "419_L346",
+   "babak": 18,
+   "frames": 65,
+   "acuan": null,
+   "markers": {},
+   "cues": [
+    {
+     "on": "mulai",
+     "id": "mute"
+    }
+   ]
+  },
+  {
+   "scene": "420_L347",
+   "babak": 18,
+   "frames": 76,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "421_L348",
+   "babak": 18,
+   "frames": 45,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "422_L349",
+   "babak": 18,
+   "frames": 109,
+   "acuan": null,
+   "markers": {
+    "musik1": 33
+   },
+   "cues": [
+    {
+     "on": "musik1",
+     "id": "M1",
+     "part": "B",
+     "gain_db": -8,
+     "fade_in_s": 1.2
+    }
+   ]
+  },
+  {
+   "scene": "423_L349p06",
+   "babak": 18,
+   "frames": 79,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "424_L350",
+   "babak": 18,
+   "frames": 72,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "425_L351",
+   "babak": 18,
+   "frames": 78,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "426_L352",
+   "babak": 18,
+   "frames": 51,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "427_L353",
+   "babak": 18,
+   "frames": 39,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "428_L354",
+   "babak": 18,
+   "frames": 66,
+   "acuan": null,
+   "markers": {
+    "komedi": 59
+   },
+   "cues": [
+    {
+     "on": "komedi",
+     "id": "Komedi",
+     "gain_db": -18.6,
+     "pan": 0.12
+    }
+   ]
+  },
+  {
+   "scene": "429_L355",
+   "babak": 19,
+   "frames": 176,
+   "acuan": null,
+   "markers": {
+    "pulang": 0
+   },
+   "cues": [
+    {
+     "on": "mulai",
+     "id": "M6",
+     "part": "A",
+     "gain_db": -10,
+     "fade_in_s": 1.2
+    },
+    {
+     "on": "pulang",
+     "id": "Pulang",
+     "gain_db": -20.6,
+     "pan": 0.12
+    }
+   ]
+  },
+  {
+   "scene": "430_L355p055",
+   "babak": 19,
+   "frames": 131,
+   "acuan": null,
+   "markers": {
+    "jam": 0
+   },
+   "cues": [
+    {
+     "on": "jam",
+     "id": "Jam",
+     "gain_db": -17.2,
+     "pan": 0.24
+    }
+   ]
+  },
+  {
+   "scene": "431_L356",
+   "babak": 19,
+   "frames": 134,
+   "acuan": null,
+   "markers": {
+    "langkah": 27
+   },
+   "cues": [
+    {
+     "on": "langkah",
+     "id": "Langkah",
+     "gain_db": -21.2,
+     "pan": 0.24
+    }
+   ]
+  },
+  {
+   "scene": "432_L356p06",
+   "babak": 19,
+   "frames": 110,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "433_L357",
+   "babak": 19,
+   "frames": 63,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "434_L358",
+   "babak": 19,
+   "frames": 42,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "435_L359",
+   "babak": 19,
+   "frames": 45,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "436_L360",
+   "babak": 19,
+   "frames": 161,
+   "acuan": null,
+   "markers": {
+    "kain": 48
+   },
+   "cues": [
+    {
+     "on": "kain",
+     "id": "Kain",
+     "gain_db": -20.0,
+     "pan": 0.0
+    }
+   ]
+  },
+  {
+   "scene": "437_L361",
+   "babak": 19,
+   "frames": 198,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "438_L362",
+   "babak": 19,
+   "frames": 71,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "439_L363",
+   "babak": 19,
+   "frames": 78,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "440_L363p05",
+   "babak": 19,
+   "frames": 103,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "441_L364",
+   "babak": 20,
+   "frames": 132,
+   "acuan": null,
+   "markers": {
+    "sekolah": 0
+   },
+   "cues": [
+    {
+     "on": "mulai",
+     "id": "M1",
+     "part": "A",
+     "gain_db": -7,
+     "fade_in_s": 1.2
+    },
+    {
+     "on": "sekolah",
+     "id": "Sekolah",
+     "gain_db": -23.4,
+     "pan": -0.12
+    }
+   ]
+  },
+  {
+   "scene": "442_L365",
+   "babak": 20,
+   "frames": 256,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "443_L366",
+   "babak": 20,
+   "frames": 140,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "444_L367",
+   "babak": 20,
+   "frames": 122,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "445_L368",
+   "babak": 20,
+   "frames": 74,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "446_L369",
+   "babak": 20,
+   "frames": 82,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "447_L369p06",
+   "babak": 20,
+   "frames": 65,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "448_L370",
+   "babak": 20,
+   "frames": 71,
+   "acuan": null,
+   "markers": {
+    "colok": 35,
+    "komedi": 64
+   },
+   "cues": [
+    {
+     "on": "colok",
+     "id": "Colok",
+     "gain_db": -11.4,
+     "pan": -0.12
+    },
+    {
+     "on": "komedi",
+     "id": "Komedi",
+     "gain_db": -18.6,
+     "pan": 0.12
+    }
+   ]
+  },
+  {
+   "scene": "449_L371",
+   "babak": 20,
+   "frames": 271,
+   "acuan": null,
+   "markers": {},
+   "cues": [
+    {
+     "on": "mulai",
+     "id": "M6",
+     "part": "B",
+     "gain_db": -7,
+     "fade_in_s": 1.2
+    }
+   ]
+  },
+  {
+   "scene": "450_L372",
+   "babak": 20,
+   "frames": 100,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "451_L373m015",
+   "babak": 20,
+   "frames": 60,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "452_L374",
+   "babak": 20,
+   "frames": 193,
+   "acuan": null,
+   "markers": {
+    "bintang": 0,
+    "klik": 116
+   },
+   "cues": [
+    {
+     "on": "bintang",
+     "id": "Bintang",
+     "gain_db": -18.6,
+     "pan": 0.12
+    },
+    {
+     "on": "klik",
+     "id": "Klik",
+     "gain_db": -15.4,
+     "pan": -0.12
+    }
+   ]
+  },
+  {
+   "scene": "453_L375",
+   "babak": 20,
+   "frames": 61,
+   "acuan": null,
+   "markers": {},
+   "cues": [
+    {
+     "on": "mulai",
+     "id": "mute"
+    }
+   ]
+  },
+  {
+   "scene": "454_L376",
+   "babak": 20,
+   "frames": 74,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "455_L377",
+   "babak": 20,
+   "frames": 48,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "456_L378",
+   "babak": 20,
+   "frames": 38,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "457_L379",
+   "babak": 20,
+   "frames": 65,
+   "acuan": null,
+   "markers": {},
+   "cues": []
+  },
+  {
+   "scene": "458_L380",
+   "babak": 20,
+   "frames": 72,
+   "acuan": null,
+   "markers": {
+    "komedi": 65
+   },
+   "cues": [
+    {
+     "on": "komedi",
+     "id": "Komedi",
+     "gain_db": -18.6,
+     "pan": 0.12
+    }
+   ]
+  },
+  {
+   "scene": "459_L381",
+   "babak": 20,
+   "frames": 203,
+   "acuan": null,
+   "markers": {},
+   "cues": [
+    {
+     "on": "mulai",
+     "id": "M1",
+     "part": "B",
+     "gain_db": -7,
+     "fade_in_s": 1.2
+    }
+   ]
+  },
+  {
+   "scene": "460_L382",
+   "babak": 20,
+   "frames": 115,
+   "acuan": null,
+   "markers": {},
+   "cues": [
+    {
+     "on": "mulai",
+     "id": "M3",
+     "part": "B",
+     "gain_db": -7,
+     "fade_in_s": 1.2
+    }
+   ]
+  },
+  {
+   "scene": "461_L383",
+   "babak": 20,
+   "frames": 231,
+   "acuan": null,
+   "markers": {
+    "scan": 115
+   },
+   "cues": [
+    {
+     "on": "scan",
+     "id": "Scan",
+     "gain_db": -15.2,
+     "pan": 0.24
+    }
+   ]
+  },
+  {
+   "scene": "462_L384",
+   "babak": 20,
+   "frames": 83,
+   "acuan": null,
+   "markers": {
+    "klik": 50
+   },
+   "cues": [
+    {
+     "on": "klik",
+     "id": "Klik",
+     "gain_db": -15.4,
+     "pan": -0.12
+    }
+   ]
+  },
+  {
+   "scene": "463_L385",
+   "babak": 20,
+   "frames": 137,
+   "acuan": null,
+   "markers": {
+    "arka": 69
+   },
+   "cues": [
+    {
+     "on": "arka",
+     "id": "Arka",
+     "gain_db": -10.8,
+     "pan": -0.24
+    }
+   ]
+  },
+  {
+   "scene": "464_L385e",
+   "babak": 20,
+   "frames": 101,
+   "acuan": null,
+   "markers": {},
+   "cues": [
+    {
+     "on": "mulai",
+     "id": "mute"
+    }
+   ]
+  }
+ ]
+}

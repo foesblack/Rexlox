@@ -1,0 +1,105 @@
+{
+ "lead": 1.0,
+ "tail": 2.0,
+ "lines": [
+  {
+   "id": "N136",
+   "who": "Narator",
+   "voice": "Ganesh",
+   "file": "N136.mp3",
+   "speed": 1.1,
+   "text": "Seluruh arena terdiam. Petir tersebut perlahan berubah bentuk. Menjadi sosok manusia yang terbuat dari cahaya. Dia menatapmu. Kemudian berlutut.",
+   "after": 0.4,
+   "keep": [
+    0,
+    2,
+    3,
+    4
+   ],
+   "gaps": [
+    0.7,
+    0.3,
+    0.5,
+    0.35
+   ]
+  },
+  {
+   "id": "RS01",
+   "who": "Raksa",
+   "voice": "Titan",
+   "file": "RS01.mp3",
+   "speed": 1.0,
+   "text": "Akhirnya saya menemukan Anda.",
+   "after": 0.35,
+   "keep": [
+    0
+   ],
+   "gaps": [
+    0
+   ]
+  },
+  {
+   "id": "N137",
+   "who": "Narator",
+   "voice": "Ganesh",
+   "file": "N137.mp3",
+   "speed": 1.2,
+   "text": "Raka mundur beberapa langkah.",
+   "after": 0.15
+  },
+  {
+   "id": "RK03",
+   "who": "Raka",
+   "voice": "Edward",
+   "file": "RK03.mp3",
+   "speed": 1.1,
+   "text": "Itu… dewa saya?",
+   "after": 0.1,
+   "keep": [
+    0
+   ],
+   "gaps": [
+    0
+   ]
+  },
+  {
+   "id": "N138",
+   "who": "Narator",
+   "voice": "Ganesh",
+   "file": "N138.mp3",
+   "speed": 1.28,
+   "text": "Belum selesai dia bicara, tanah mulai bergetar. Api muncul dari tengah arena, air keluar dari bawah tanah, angin berputar mengelilingi stadion. Akar pohon menembus lantai!",
+   "after": 0.4,
+   "keep": [
+    0,
+    1,
+    2,
+    4
+   ],
+   "gaps": [
+    0.05,
+    0.45,
+    0.25,
+    0.35
+   ]
+  },
+  {
+   "id": "N139",
+   "who": "Narator",
+   "voice": "Ganesh",
+   "file": "N139.mp3",
+   "speed": 1.12,
+   "text": "Dan satu per satu, keenam dewa lainnya muncul. Ketujuhnya berlutut di hadapanmu. Sama seperti malam ketika kamu lahir.",
+   "keep": [
+    0,
+    1,
+    2
+   ],
+   "gaps": [
+    0.4,
+    1.2,
+    0.5
+   ]
+  }
+ ]
+}

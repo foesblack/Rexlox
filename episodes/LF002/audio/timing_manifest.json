@@ -1,0 +1,5396 @@
+{
+ "total": 1773.781,
+ "lines": [
+  {
+   "bab": "01 — Dia Sudah Kembali",
+   "spk": "Narator",
+   "num": "001–002",
+   "text": "Usiamu baru satu menit. Dan tujuh dewa sedang berlutut di depanmu.",
+   "voice": "Ganesh",
+   "files": [
+    "N01.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": true,
+   "start": 0.3,
+   "end": 4.541
+  },
+  {
+   "bab": "01 — Dia Sudah Kembali",
+   "spk": "Narator",
+   "num": "001–002",
+   "text": "Dokter mengira mereka datang untuk memberkatimu. Sampai salah satu dari mereka berkata…",
+   "voice": "Ganesh",
+   "files": [
+    "N02.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 4.721,
+   "end": 9.105
+  },
+  {
+   "bab": "01 — Dia Sudah Kembali",
+   "spk": "Sunyi",
+   "num": "003",
+   "text": "Dia sudah kembali.",
+   "voice": "Harsh",
+   "files": [
+    "S01.mp3"
+   ],
+   "speed": 1.05,
+   "newbab": false,
+   "start": 9.605,
+   "end": 10.865
+  },
+  {
+   "bab": "01 — Dia Sudah Kembali",
+   "spk": "Narator",
+   "num": "004–006",
+   "text": "Bagaimana jika kamu lahir dengan genetik SEMUA dewa?",
+   "voice": "Ganesh",
+   "files": [
+    "N03.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 10.865,
+   "end": 14.146
+  },
+  {
+   "bab": "01 — Dia Sudah Kembali",
+   "spk": "Narator",
+   "num": "004–006",
+   "text": "Di dunia ini, setiap manusia lahir dengan kekuatan satu dewa. Ada yang bisa mengendalikan api. Ada yang bisa mengendalikan air. Dan ada juga yang bisa mengendalikan petir!",
+   "voice": "Ganesh",
+   "files": [
+    "N04.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 14.326,
+   "end": 24.022
+  },
+  {
+   "bab": "01 — Dia Sudah Kembali",
+   "spk": "Narator",
+   "num": "004–006",
+   "text": "Ayahmu mendapatkan kekuatan angin. Selama tiga puluh dua tahun, dia menggunakan kekuatannya untuk… mengeringkan pakaian.",
+   "voice": "Ganesh",
+   "files": [
+    "N05.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 24.202,
+   "end": 30.962
+  },
+  {
+   "bab": "01 — Dia Sudah Kembali",
+   "spk": "Ayah",
+   "num": "007",
+   "text": "Hemat listrik, Bu.",
+   "voice": "Mizani",
+   "files": [
+    "A01.mp3"
+   ],
+   "speed": 1.0,
+   "newbab": false,
+   "start": 31.142,
+   "end": 32.467
+  },
+  {
+   "bab": "01 — Dia Sudah Kembali",
+   "spk": "Narator",
+   "num": "008–010",
+   "text": "Ibumu mendapatkan kekuatan tumbuhan. Itulah kenapa keluargamu nggak pernah membeli sayuran.",
+   "voice": "Ganesh",
+   "files": [
+    "N06.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 32.647,
+   "end": 37.373
+  },
+  {
+   "bab": "01 — Dia Sudah Kembali",
+   "spk": "Narator",
+   "num": "008–010",
+   "text": "Dan kamu? Dokter memeriksa hasil tes DNA-mu. Dia memeriksanya lagi, kemudian memanggil dokter lain.",
+   "voice": "Ganesh",
+   "files": [
+    "N07.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 37.553,
+   "end": 43.026
+  },
+  {
+   "bab": "01 — Dia Sudah Kembali",
+   "spk": "Narator",
+   "num": "008–010",
+   "text": "Dalam sepuluh menit, ada dua puluh tiga dokter mengelilingi tempat tidurmu!",
+   "voice": "Ganesh",
+   "files": [
+    "N08.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 43.206,
+   "end": 46.607
+  },
+  {
+   "bab": "01 — Dia Sudah Kembali",
+   "spk": "Ayah",
+   "num": "011",
+   "text": "Anak saya kenapa, Dok?",
+   "voice": "Mizani",
+   "files": [
+    "A02.mp3"
+   ],
+   "speed": 1.0,
+   "newbab": false,
+   "start": 46.787,
+   "end": 48.199
+  },
+  {
+   "bab": "01 — Dia Sudah Kembali",
+   "spk": "Dokter",
+   "num": "012",
+   "text": "Pak, selama saya bekerja di sini, belum pernah ada bayi seperti ini.",
+   "voice": "Baron",
+   "files": [
+    "DK01.mp3"
+   ],
+   "speed": 1.0,
+   "newbab": false,
+   "start": 48.379,
+   "end": 52.58
+  },
+  {
+   "bab": "01 — Dia Sudah Kembali",
+   "spk": "Ayah",
+   "num": "013",
+   "text": "Ganteng?",
+   "voice": "Mizani",
+   "files": [
+    "A03.mp3"
+   ],
+   "speed": 1.0,
+   "newbab": false,
+   "start": 52.76,
+   "end": 53.481
+  },
+  {
+   "bab": "01 — Dia Sudah Kembali",
+   "spk": "Dokter",
+   "num": "014",
+   "text": "Bukan, Pak.",
+   "voice": "Baron",
+   "files": [
+    "DK02.mp3"
+   ],
+   "speed": 1.0,
+   "newbab": false,
+   "start": 53.661,
+   "end": 54.698
+  },
+  {
+   "bab": "01 — Dia Sudah Kembali",
+   "spk": "Narator",
+   "num": "015–018",
+   "text": "Hasil pemeriksaan menunjukkan kamu memiliki ketujuh genetik dewa!",
+   "voice": "Ganesh",
+   "files": [
+    "N09.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 54.878,
+   "end": 58.49
+  },
+  {
+   "bab": "01 — Dia Sudah Kembali",
+   "spk": "Narator",
+   "num": "015–018",
+   "text": "Raksa, dewa petir. Bara, dewa api. Tirta, dewa laut. Desir, dewa angin. Rimba, dewa tumbuhan. Batu Agung, dewa bumi… dan Sunyi, dewa bayangan.",
+   "voice": "Ganesh",
+   "files": [
+    "N10.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 58.67,
+   "end": 70.932
+  },
+  {
+   "bab": "01 — Dia Sudah Kembali",
+   "spk": "Narator",
+   "num": "015–018",
+   "text": "Dokter ingin melakukan beberapa pemeriksaan tambahan. Sayangnya, kamu mulai menangis.",
+   "voice": "Ganesh",
+   "files": [
+    "N11.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 71.112,
+   "end": 75.751
+  },
+  {
+   "bab": "01 — Dia Sudah Kembali",
+   "spk": "Narator",
+   "num": "015–018",
+   "text": "Seluruh kaca rumah sakit pecah, lampu satu kota padam, dan rumah sakit itu perlahan… terangkat dari tanah.",
+   "voice": "Ganesh",
+   "files": [
+    "N12.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 75.931,
+   "end": 81.89
+  },
+  {
+   "bab": "01 — Dia Sudah Kembali",
+   "spk": "Ayah",
+   "num": "019",
+   "text": "Bu… kita tadi di lantai berapa?",
+   "voice": "Mizani",
+   "files": [
+    "A04.mp3"
+   ],
+   "speed": 1.0,
+   "newbab": false,
+   "start": 82.07,
+   "end": 84.526
+  },
+  {
+   "bab": "01 — Dia Sudah Kembali",
+   "spk": "Ibu",
+   "num": "020",
+   "text": "Dua.",
+   "voice": "Zorin",
+   "files": [
+    "I01.mp3"
+   ],
+   "speed": 1.0,
+   "newbab": false,
+   "start": 84.706,
+   "end": 85.25
+  },
+  {
+   "bab": "01 — Dia Sudah Kembali",
+   "spk": "Ayah",
+   "num": "021",
+   "text": "Kok ada pesawat?!",
+   "voice": "Mizani",
+   "files": [
+    "A05.mp3"
+   ],
+   "speed": 1.0,
+   "newbab": false,
+   "start": 85.43,
+   "end": 86.471
+  },
+  {
+   "bab": "01 — Dia Sudah Kembali",
+   "spk": "Narator",
+   "num": "022",
+   "text": "Oh iya, ada enam huruf rahasia yang tersembunyi di sepanjang video ini. Itu huruf pertamanya! Temukan semuanya dan tulis di kolom komentar.",
+   "voice": "Ganesh",
+   "files": [
+    "N13.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 86.651,
+   "end": 93.598
+  },
+  {
+   "bab": "02 — Hadiah dari Dewa",
+   "spk": "Narator",
+   "num": "023–026",
+   "text": "Untungnya, kamu berhenti menangis sebelum rumah sakit itu mencapai awan. Bangunannya kembali ke tempat semula.",
+   "voice": "Ganesh",
+   "files": [
+    "N14.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": true,
+   "start": 94.198,
+   "end": 99.817
+  },
+  {
+   "bab": "02 — Hadiah dari Dewa",
+   "spk": "Narator",
+   "num": "023–026",
+   "text": "Hampir. Bergeser sekitar tiga meter ke kiri. Sekarang pintu masuknya menghadap tembok.",
+   "voice": "Ganesh",
+   "files": [
+    "N15.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 99.997,
+   "end": 105.087
+  },
+  {
+   "bab": "02 — Hadiah dari Dewa",
+   "spk": "Narator",
+   "num": "023–026",
+   "text": "Malam itu, keenam dewa sudah pergi. Namun, satu dewa masih berada di kamarmu. Sunyi.",
+   "voice": "Ganesh",
+   "files": [
+    "N16.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 105.267,
+   "end": 111.472
+  },
+  {
+   "bab": "02 — Hadiah dari Dewa",
+   "spk": "Narator",
+   "num": "023–026",
+   "text": "Satu-satunya dewa yang wajahnya nggak pernah terlihat. Dia menyerahkan sebuah kacamata kepada ibumu.",
+   "voice": "Ganesh",
+   "files": [
+    "N17.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 111.652,
+   "end": 117.175
+  },
+  {
+   "bab": "02 — Hadiah dari Dewa",
+   "spk": "Sunyi",
+   "num": "027",
+   "text": "Selama dia memakainya, kekuatannya akan lebih mudah dikendalikan.",
+   "voice": "Harsh",
+   "files": [
+    "S02.mp3"
+   ],
+   "speed": 1.05,
+   "newbab": false,
+   "start": 117.355,
+   "end": 121.582
+  },
+  {
+   "bab": "02 — Hadiah dari Dewa",
+   "spk": "Ibu",
+   "num": "028",
+   "text": "Sampai kapan dia harus memakainya?",
+   "voice": "Zorin",
+   "files": [
+    "I02.mp3"
+   ],
+   "speed": 1.0,
+   "newbab": false,
+   "start": 121.762,
+   "end": 123.944
+  },
+  {
+   "bab": "02 — Hadiah dari Dewa",
+   "spk": "Narator",
+   "num": "029",
+   "text": "Sunyi menatapmu.",
+   "voice": "Ganesh",
+   "files": [
+    "N18.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 124.124,
+   "end": 125.635
+  },
+  {
+   "bab": "02 — Hadiah dari Dewa",
+   "spk": "Sunyi",
+   "num": "030",
+   "text": "Sampai dia ingat siapa dirinya.",
+   "voice": "Harsh",
+   "files": [
+    "S03.mp3"
+   ],
+   "speed": 1.05,
+   "newbab": false,
+   "start": 125.815,
+   "end": 127.859
+  },
+  {
+   "bab": "02 — Hadiah dari Dewa",
+   "spk": "Narator",
+   "num": "031–032",
+   "text": "Kemudian dia menghilang. Ibumu memasangkan kacamata itu kepadamu. Untuk pertama kalinya sejak kamu lahir, semuanya kembali normal.",
+   "voice": "Ganesh",
+   "files": [
+    "N19.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 128.039,
+   "end": 135.447
+  },
+  {
+   "bab": "02 — Hadiah dari Dewa",
+   "spk": "Narator",
+   "num": "031–032",
+   "text": "Kecuali satu hal. Di langit malam itu, muncul tujuh bintang baru. Dan di sebuah tempat yang jauh di atas awan, sebuah lonceng berbunyi… untuk pertama kalinya dalam seratus tahun.",
+   "voice": "Ganesh",
+   "files": [
+    "N20.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 135.627,
+   "end": 147.177
+  },
+  {
+   "bab": "03 — Usia Dua Tahun",
+   "spk": "Narator",
+   "num": "033–036",
+   "text": "Usiamu dua tahun. Waktunya mandi. Kamu nggak suka mandi, jadi kamu menghilangkan airnya.",
+   "voice": "Ganesh",
+   "files": [
+    "N21.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": true,
+   "start": 147.777,
+   "end": 153.117
+  },
+  {
+   "bab": "03 — Usia Dua Tahun",
+   "spk": "Narator",
+   "num": "033–036",
+   "text": "Ibumu membuka keran. Nggak ada air. Dia memeriksa kamar mandi sebelah. Masih nggak ada.",
+   "voice": "Ganesh",
+   "files": [
+    "N22.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 153.297,
+   "end": 158.319
+  },
+  {
+   "bab": "03 — Usia Dua Tahun",
+   "spk": "Narator",
+   "num": "033–036",
+   "text": "Ayah keluar rumah untuk bertanya kepada tetangga. Ternyata seluruh kota mengalami hal yang sama!",
+   "voice": "Ganesh",
+   "files": [
+    "N23.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 158.499,
+   "end": 163.555
+  },
+  {
+   "bab": "03 — Usia Dua Tahun",
+   "spk": "Narator",
+   "num": "033–036",
+   "text": "Dan sekitar lima kilometer dari rumahmu, seorang nelayan sedang berdiri di tengah laut… di atas pasir.",
+   "voice": "Ganesh",
+   "files": [
+    "N24.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 163.735,
+   "end": 169.71
+  },
+  {
+   "bab": "03 — Usia Dua Tahun",
+   "spk": "Nelayan",
+   "num": "037",
+   "text": "Lah, laut saya mana?!",
+   "voice": "Amir",
+   "files": [
+    "NL01.mp3"
+   ],
+   "speed": 1.0,
+   "newbab": false,
+   "start": 169.89,
+   "end": 171.502
+  },
+  {
+   "bab": "03 — Usia Dua Tahun",
+   "spk": "Narator",
+   "num": "038–040",
+   "text": "Semua air itu ternyata ada di dalam bak mandimu! Entah bagaimana caranya, kamu berhasil memasukkan seluruh air laut ke dalam bak berukuran satu meter.",
+   "voice": "Ganesh",
+   "files": [
+    "N25.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 171.682,
+   "end": 179.452
+  },
+  {
+   "bab": "03 — Usia Dua Tahun",
+   "spk": "Narator",
+   "num": "038–040",
+   "text": "Ayah melihat seekor ikan kecil berenang di dalamnya. Lucu. Kemudian sebuah sirip hiu muncul.",
+   "voice": "Ganesh",
+   "files": [
+    "N26.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 179.632,
+   "end": 185.103
+  },
+  {
+   "bab": "03 — Usia Dua Tahun",
+   "spk": "Narator",
+   "num": "038–040",
+   "text": "Ayah menutup pintu.",
+   "voice": "Ganesh",
+   "files": [
+    "N27.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 185.283,
+   "end": 186.77
+  },
+  {
+   "bab": "03 — Usia Dua Tahun",
+   "spk": "Ayah",
+   "num": "041",
+   "text": "Bu, kayaknya hari ini cukup dilap aja.",
+   "voice": "Mizani",
+   "files": [
+    "A06.mp3"
+   ],
+   "speed": 1.0,
+   "newbab": false,
+   "start": 186.95,
+   "end": 189.813
+  },
+  {
+   "bab": "03 — Usia Dua Tahun",
+   "spk": "Narator",
+   "num": "042",
+   "text": "Kamu tertawa. Airnya kembali. Dan untuk beberapa alasan, setiap kali menggunakan kekuatan yang terlalu besar, kamu selalu bersin.",
+   "voice": "Ganesh",
+   "files": [
+    "N28.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 189.993,
+   "end": 197.638
+  },
+  {
+   "bab": "03 — Usia Dua Tahun",
+   "spk": "Rexlox",
+   "num": "043",
+   "text": "Hatsyuu!",
+   "voice": "Rehan",
+   "files": [
+    "R01.mp3"
+   ],
+   "speed": 1.12,
+   "newbab": false,
+   "start": 197.818,
+   "end": 199.376
+  },
+  {
+   "bab": "03 — Usia Dua Tahun",
+   "spk": "Narator",
+   "num": "044–046",
+   "text": "Seekor ikan lele keluar dari hidungmu!",
+   "voice": "Ganesh",
+   "files": [
+    "N29.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 199.556,
+   "end": 201.97
+  },
+  {
+   "bab": "03 — Usia Dua Tahun",
+   "spk": "Narator",
+   "num": "044–046",
+   "text": "Ibu menatap Ayah. Ayah menatap ikan itu. Ikan itu menatap kalian berdua. Kalian memutuskan untuk memeliharanya.",
+   "voice": "Ganesh",
+   "files": [
+    "N30.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 202.15,
+   "end": 209.439
+  },
+  {
+   "bab": "03 — Usia Dua Tahun",
+   "spk": "Narator",
+   "num": "044–046",
+   "text": "Namanya Bambang.",
+   "voice": "Ganesh",
+   "files": [
+    "N31.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 209.619,
+   "end": 211.026
+  },
+  {
+   "bab": "04 — Usia Empat Tahun",
+   "spk": "Narator",
+   "num": "047–050",
+   "text": "Usiamu empat tahun. Ayah menyuruhmu menghabiskan brokoli sebelum makan es krim. Kamu nggak suka brokoli. Jadi kamu mencoba menumbuhkannya supaya keluar dari piringmu.",
+   "voice": "Ganesh",
+   "files": [
+    "N32.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": true,
+   "start": 211.626,
+   "end": 220.517
+  },
+  {
+   "bab": "04 — Usia Empat Tahun",
+   "spk": "Narator",
+   "num": "047–050",
+   "text": "Berhasil! Brokoli itu menembus meja, kemudian atap rumah… kemudian awan!",
+   "voice": "Ganesh",
+   "files": [
+    "N33.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 220.697,
+   "end": 225.146
+  },
+  {
+   "bab": "04 — Usia Empat Tahun",
+   "spk": "Narator",
+   "num": "047–050",
+   "text": "Dalam waktu kurang dari satu menit, rumahmu berada di atas brokoli setinggi tiga ratus meter!",
+   "voice": "Ganesh",
+   "files": [
+    "N34.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 225.326,
+   "end": 230.023
+  },
+  {
+   "bab": "04 — Usia Empat Tahun",
+   "spk": "Narator",
+   "num": "047–050",
+   "text": "Ayah membuka jendela. Di bawah sana, seluruh tetangga sedang merekam menggunakan hape. Ayah menutup jendela.",
+   "voice": "Ganesh",
+   "files": [
+    "N35.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 230.203,
+   "end": 236.555
+  },
+  {
+   "bab": "04 — Usia Empat Tahun",
+   "spk": "Ayah",
+   "num": "051",
+   "text": "Cokelat atau vanila?",
+   "voice": "Mizani",
+   "files": [
+    "A07.mp3"
+   ],
+   "speed": 1.0,
+   "newbab": false,
+   "start": 236.735,
+   "end": 238.507
+  },
+  {
+   "bab": "04 — Usia Empat Tahun",
+   "spk": "Rexlox",
+   "num": "052",
+   "text": "Dua-duanya!",
+   "voice": "Rehan",
+   "files": [
+    "R02.mp3"
+   ],
+   "speed": 1.12,
+   "newbab": false,
+   "start": 238.687,
+   "end": 239.797
+  },
+  {
+   "bab": "04 — Usia Empat Tahun",
+   "spk": "Narator",
+   "num": "053–054",
+   "text": "Sejak hari itu, Ibu mulai mengajarimu mengendalikan kekuatan. Dimulai dari sesuatu yang sederhana. Menyalakan lilin.",
+   "voice": "Ganesh",
+   "files": [
+    "N36.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 239.977,
+   "end": 246.082
+  },
+  {
+   "bab": "04 — Usia Empat Tahun",
+   "spk": "Narator",
+   "num": "053–054",
+   "text": "Percobaan pertama, lilinnya menyala. Percobaan kedua, mejanya menyala. Percobaan ketiga… pemadam kebakaran menolak datang lagi.",
+   "voice": "Ganesh",
+   "files": [
+    "N37.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 246.262,
+   "end": 254.019
+  },
+  {
+   "bab": "04 — Usia Empat Tahun",
+   "spk": "Petugas",
+   "num": "055",
+   "text": "Pak, ini udah yang keenam kali minggu ini!",
+   "voice": "Amir",
+   "files": [
+    "PT01.mp3"
+   ],
+   "speed": 1.0,
+   "newbab": false,
+   "start": 254.199,
+   "end": 256.67
+  },
+  {
+   "bab": "04 — Usia Empat Tahun",
+   "spk": "Ayah",
+   "num": "056",
+   "text": "Maaf, anak saya sedang belajar.",
+   "voice": "Mizani",
+   "files": [
+    "A08.mp3"
+   ],
+   "speed": 1.0,
+   "newbab": false,
+   "start": 256.85,
+   "end": 259.171
+  },
+  {
+   "bab": "04 — Usia Empat Tahun",
+   "spk": "Petugas",
+   "num": "057",
+   "text": "Belajar apa? Mengakhiri dunia?!",
+   "voice": "Amir",
+   "files": [
+    "PT02.mp3"
+   ],
+   "speed": 1.0,
+   "newbab": false,
+   "start": 259.351,
+   "end": 261.734
+  },
+  {
+   "bab": "04 — Usia Empat Tahun",
+   "spk": "Narator",
+   "num": "058–059",
+   "text": "Malamnya, kamu tertidur sambil memeluk boneka. Dan untuk pertama kalinya, kamu bermimpi tentang sebuah kota.",
+   "voice": "Ganesh",
+   "files": [
+    "N38.mp3"
+   ],
+   "speed": 1.05,
+   "newbab": false,
+   "start": 261.914,
+   "end": 268.537
+  },
+  {
+   "bab": "04 — Usia Empat Tahun",
+   "spk": "Narator",
+   "num": "058–059",
+   "text": "Bangunannya berwarna putih. Ada sungai yang mengalir di antara rumah-rumah. Dan seorang anak perempuan berdiri di atas jembatan. Dia melambaikan tangan kepadamu.",
+   "voice": "Ganesh",
+   "files": [
+    "N39.mp3"
+   ],
+   "speed": 1.05,
+   "newbab": false,
+   "start": 268.717,
+   "end": 278.31
+  },
+  {
+   "bab": "04 — Usia Empat Tahun",
+   "spk": "Lira",
+   "num": "060",
+   "text": "Kak, kapan jemput aku?",
+   "voice": "Fena",
+   "files": [
+    "L01.mp3"
+   ],
+   "speed": 1.05,
+   "newbab": false,
+   "start": 278.49,
+   "end": 280.286
+  },
+  {
+   "bab": "04 — Usia Empat Tahun",
+   "spk": "Narator",
+   "num": "061",
+   "text": "Kamu terbangun. Kamu nggak punya adik perempuan.",
+   "voice": "Ganesh",
+   "files": [
+    "N40.mp3"
+   ],
+   "speed": 1.05,
+   "newbab": false,
+   "start": 280.466,
+   "end": 283.561
+  },
+  {
+   "bab": "05 — Usia Enam Tahun",
+   "spk": "Narator",
+   "num": "062–063",
+   "text": "Hari pertama masuk sekolah! Semua anak memperlihatkan kekuatan mereka. Seorang anak membuat bola api kecil. Anak lainnya membuat gelembung air.",
+   "voice": "Ganesh",
+   "files": [
+    "N41.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": true,
+   "start": 284.161,
+   "end": 292.04
+  },
+  {
+   "bab": "05 — Usia Enam Tahun",
+   "spk": "Narator",
+   "num": "062–063",
+   "text": "Dan anak yang duduk di sebelahmu menumbuhkan… sehelai rumput. Namanya Dimas. Dia keturunan Rimba.",
+   "voice": "Ganesh",
+   "files": [
+    "N42.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 292.22,
+   "end": 297.95
+  },
+  {
+   "bab": "05 — Usia Enam Tahun",
+   "spk": "Rexlox",
+   "num": "064",
+   "text": "Cuma itu?",
+   "voice": "Rehan",
+   "files": [
+    "R03.mp3"
+   ],
+   "speed": 1.12,
+   "newbab": false,
+   "start": 298.13,
+   "end": 298.902
+  },
+  {
+   "bab": "05 — Usia Enam Tahun",
+   "spk": "Dimas",
+   "num": "065",
+   "text": "Sebentar.",
+   "voice": "Beni",
+   "files": [
+    "D01.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 299.082,
+   "end": 299.659
+  },
+  {
+   "bab": "05 — Usia Enam Tahun",
+   "spk": "Narator",
+   "num": "066",
+   "text": "Dia menumbuhkan sehelai lagi.",
+   "voice": "Ganesh",
+   "files": [
+    "N43.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 299.839,
+   "end": 301.547
+  },
+  {
+   "bab": "05 — Usia Enam Tahun",
+   "spk": "Dimas",
+   "num": "067",
+   "text": "Nah!",
+   "voice": "Beni",
+   "files": [
+    "D02.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 301.727,
+   "end": 302.475
+  },
+  {
+   "bab": "05 — Usia Enam Tahun",
+   "spk": "Narator",
+   "num": "068",
+   "text": "Itu pertama kalinya kamu bertemu sahabatmu. Saat jam istirahat, Dimas mengajakmu bermain ayunan. Dia mendorongmu dari belakang.",
+   "voice": "Ganesh",
+   "files": [
+    "N44.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 302.655,
+   "end": 309.83
+  },
+  {
+   "bab": "05 — Usia Enam Tahun",
+   "spk": "Dimas",
+   "num": "069",
+   "text": "Lebih tinggi?",
+   "voice": "Beni",
+   "files": [
+    "D03.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 310.01,
+   "end": 310.881
+  },
+  {
+   "bab": "05 — Usia Enam Tahun",
+   "spk": "Rexlox",
+   "num": "070",
+   "text": "Lagi!",
+   "voice": "Rehan",
+   "files": [
+    "R04.mp3"
+   ],
+   "speed": 1.12,
+   "newbab": false,
+   "start": 311.061,
+   "end": 311.887
+  },
+  {
+   "bab": "05 — Usia Enam Tahun",
+   "spk": "Dimas",
+   "num": "071",
+   "text": "Lebih tinggi lagi?!",
+   "voice": "Beni",
+   "files": [
+    "D04.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 312.067,
+   "end": 313.192
+  },
+  {
+   "bab": "05 — Usia Enam Tahun",
+   "spk": "Rexlox",
+   "num": "072",
+   "text": "Lagi!",
+   "voice": "Rehan",
+   "files": [
+    "R05.mp3"
+   ],
+   "speed": 1.12,
+   "newbab": false,
+   "start": 313.372,
+   "end": 314.064
+  },
+  {
+   "bab": "05 — Usia Enam Tahun",
+   "spk": "Narator",
+   "num": "073–074",
+   "text": "Kamu tanpa sengaja menggunakan kekuatan angin. Ayunan itu berputar satu putaran penuh. Kemudian rantainya putus!",
+   "voice": "Ganesh",
+   "files": [
+    "N45.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 314.244,
+   "end": 320.766
+  },
+  {
+   "bab": "05 — Usia Enam Tahun",
+   "spk": "Narator",
+   "num": "073–074",
+   "text": "Kamu terlempar melewati pagar sekolah! Karena panik, kamu lupa cara terbang. Dimas berlari mengejarmu. Dia menempelkan kedua tangannya ke tanah.",
+   "voice": "Ganesh",
+   "files": [
+    "N46.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 320.946,
+   "end": 328.071
+  },
+  {
+   "bab": "05 — Usia Enam Tahun",
+   "spk": "Dimas",
+   "num": "075",
+   "text": "Tenang, aku pegangin!",
+   "voice": "Beni",
+   "files": [
+    "D05.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 328.251,
+   "end": 329.759
+  },
+  {
+   "bab": "05 — Usia Enam Tahun",
+   "spk": "Narator",
+   "num": "076–077",
+   "text": "Rumput panjang tumbuh dan melilit kakimu. Kamu berhenti tepat sebelum menghantam jalan!",
+   "voice": "Ganesh",
+   "files": [
+    "N47.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 329.939,
+   "end": 334.419
+  },
+  {
+   "bab": "05 — Usia Enam Tahun",
+   "spk": "Narator",
+   "num": "076–077",
+   "text": "Dimas ikut terseret sampai sepatunya lepas. Kamu bertanya seberapa jauh dia bisa menumbuhkan rumput.",
+   "voice": "Ganesh",
+   "files": [
+    "N48.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 334.599,
+   "end": 339.882
+  },
+  {
+   "bab": "05 — Usia Enam Tahun",
+   "spk": "Dimas",
+   "num": "078",
+   "text": "Dua meter.",
+   "voice": "Beni",
+   "files": [
+    "D06.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 340.062,
+   "end": 340.834
+  },
+  {
+   "bab": "05 — Usia Enam Tahun",
+   "spk": "Rexlox",
+   "num": "079",
+   "text": "Terus kenapa tadi kamu lari?",
+   "voice": "Rehan",
+   "files": [
+    "R06.mp3"
+   ],
+   "speed": 1.12,
+   "newbab": false,
+   "start": 341.014,
+   "end": 342.836
+  },
+  {
+   "bab": "05 — Usia Enam Tahun",
+   "spk": "Dimas",
+   "num": "080",
+   "text": "Ya, kamu jatuhnya jauh.",
+   "voice": "Beni",
+   "files": [
+    "D07.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 343.016,
+   "end": 345.036
+  },
+  {
+   "bab": "05 — Usia Enam Tahun",
+   "spk": "Narator",
+   "num": "081–082",
+   "text": "Kamu tertawa. Sejak hari itu, kalian selalu bersama. Dan Dimas menjadi orang pertama di luar keluargamu yang mengetahui rahasiamu.",
+   "voice": "Ganesh",
+   "files": [
+    "N49.mp3"
+   ],
+   "speed": 1.05,
+   "newbab": false,
+   "start": 345.216,
+   "end": 353.487
+  },
+  {
+   "bab": "05 — Usia Enam Tahun",
+   "spk": "Narator",
+   "num": "081–082",
+   "text": "Bukan karena kamu memberitahunya. Tapi karena suatu hari dia datang ke rumahmu dan melihatmu sedang menyetrika pakaian menggunakan tangan kosong.",
+   "voice": "Ganesh",
+   "files": [
+    "N50.mp3"
+   ],
+   "speed": 1.05,
+   "newbab": false,
+   "start": 353.667,
+   "end": 361.714
+  },
+  {
+   "bab": "05 — Usia Enam Tahun",
+   "spk": "Dimas",
+   "num": "083",
+   "text": "Keren.",
+   "voice": "Beni",
+   "files": [
+    "D08.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 361.894,
+   "end": 362.697
+  },
+  {
+   "bab": "05 — Usia Enam Tahun",
+   "spk": "Rexlox",
+   "num": "084",
+   "text": "Kamu nggak takut?",
+   "voice": "Rehan",
+   "files": [
+    "R07.mp3"
+   ],
+   "speed": 1.12,
+   "newbab": false,
+   "start": 362.877,
+   "end": 364.506
+  },
+  {
+   "bab": "05 — Usia Enam Tahun",
+   "spk": "Dimas",
+   "num": "085",
+   "text": "Bisa sekalian seragamku?",
+   "voice": "Beni",
+   "files": [
+    "D09.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 364.686,
+   "end": 366.071
+  },
+  {
+   "bab": "06 — Usia Delapan Tahun",
+   "spk": "Narator",
+   "num": "086–089",
+   "text": "Usiamu delapan tahun! Besok ujian matematika. Kamu belum belajar. Dimas juga belum.",
+   "voice": "Ganesh",
+   "files": [
+    "N51.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": true,
+   "start": 366.671,
+   "end": 371.683
+  },
+  {
+   "bab": "06 — Usia Delapan Tahun",
+   "spk": "Narator",
+   "num": "086–089",
+   "text": "Jadi kalian membuat sebuah rencana. Kalau besok hujan deras, mungkin sekolah akan diliburkan. Kamu naik ke atap rumah. Mengangkat tangan. Dan memanggil hujan.",
+   "voice": "Ganesh",
+   "files": [
+    "N52.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 371.863,
+   "end": 380.583
+  },
+  {
+   "bab": "06 — Usia Delapan Tahun",
+   "spk": "Narator",
+   "num": "086–089",
+   "text": "Lima menit kemudian, langit mulai gelap. Sepuluh menit kemudian, seluruh jalan tergenang. Lima belas menit kemudian, kepala sekolah mengumumkan bahwa sekolah diliburkan!",
+   "voice": "Ganesh",
+   "files": [
+    "N53.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 380.763,
+   "end": 390.312
+  },
+  {
+   "bab": "06 — Usia Delapan Tahun",
+   "spk": "Narator",
+   "num": "086–089",
+   "text": "Kalian berhasil!",
+   "voice": "Ganesh",
+   "files": [
+    "N54.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 390.492,
+   "end": 391.694
+  },
+  {
+   "bab": "06 — Usia Delapan Tahun",
+   "spk": "Dimas",
+   "num": "090",
+   "text": "Sekarang berhentiin hujannya.",
+   "voice": "Beni",
+   "files": [
+    "D10.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 391.874,
+   "end": 393.28
+  },
+  {
+   "bab": "06 — Usia Delapan Tahun",
+   "spk": "Narator",
+   "num": "091",
+   "text": "Kamu mencoba. Hujannya semakin deras.",
+   "voice": "Ganesh",
+   "files": [
+    "N55.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 393.46,
+   "end": 396.517
+  },
+  {
+   "bab": "06 — Usia Delapan Tahun",
+   "spk": "Dimas",
+   "num": "092",
+   "text": "Rex?",
+   "voice": "Beni",
+   "files": [
+    "D11.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 396.697,
+   "end": 397.201
+  },
+  {
+   "bab": "06 — Usia Delapan Tahun",
+   "spk": "Rexlox",
+   "num": "093",
+   "text": "Sebentar.",
+   "voice": "Rehan",
+   "files": [
+    "R08.mp3"
+   ],
+   "speed": 1.12,
+   "newbab": false,
+   "start": 397.381,
+   "end": 398.116
+  },
+  {
+   "bab": "06 — Usia Delapan Tahun",
+   "spk": "Narator",
+   "num": "094–097",
+   "text": "Satu jam kemudian, kalian berdua sedang duduk di atas lemari. Lemarinya mengapung.",
+   "voice": "Ganesh",
+   "files": [
+    "N56.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 398.296,
+   "end": 402.832
+  },
+  {
+   "bab": "06 — Usia Delapan Tahun",
+   "spk": "Narator",
+   "num": "094–097",
+   "text": "Akhirnya kamu menggunakan kekuatan Tirta untuk mengangkat seluruh air dari kota. Jutaan liter air naik ke udara! Kamu membentuknya menjadi bola air raksasa.",
+   "voice": "Ganesh",
+   "files": [
+    "N57.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 403.012,
+   "end": 411.182
+  },
+  {
+   "bab": "06 — Usia Delapan Tahun",
+   "spk": "Narator",
+   "num": "094–097",
+   "text": "Pertanyaannya sekarang, mau ditaruh di mana?",
+   "voice": "Ganesh",
+   "files": [
+    "N58.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 411.362,
+   "end": 413.648
+  },
+  {
+   "bab": "06 — Usia Delapan Tahun",
+   "spk": "Narator",
+   "num": "094–097",
+   "text": "Dimas menunjuk ke arah laut. Kamu melemparkannya. Beberapa detik kemudian, kalian mendengar suara dari kejauhan.",
+   "voice": "Ganesh",
+   "files": [
+    "N59.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 413.828,
+   "end": 419.744
+  },
+  {
+   "bab": "06 — Usia Delapan Tahun",
+   "spk": "Dimas",
+   "num": "098",
+   "text": "Pelan-pelan juga bisa, Rex.",
+   "voice": "Beni",
+   "files": [
+    "D12.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 419.924,
+   "end": 421.628
+  },
+  {
+   "bab": "06 — Usia Delapan Tahun",
+   "spk": "Narator",
+   "num": "099–101",
+   "text": "Besoknya, kalian tetap mengikuti ujian matematika… secara online.",
+   "voice": "Ganesh",
+   "files": [
+    "N60.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 421.808,
+   "end": 425.656
+  },
+  {
+   "bab": "06 — Usia Delapan Tahun",
+   "spk": "Narator",
+   "num": "099–101",
+   "text": "Dimas mendapat nilai empat puluh. Kamu mendapat tiga puluh lima. Dan untuk pertama kalinya dalam hidupmu, kamu menemukan sesuatu yang nggak bisa diselesaikan menggunakan kekuatan dewa.",
+   "voice": "Ganesh",
+   "files": [
+    "N61.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 425.836,
+   "end": 435.045
+  },
+  {
+   "bab": "06 — Usia Delapan Tahun",
+   "spk": "Narator",
+   "num": "099–101",
+   "text": "Pecahan.",
+   "voice": "Ganesh",
+   "files": [
+    "N62.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 435.225,
+   "end": 435.898
+  },
+  {
+   "bab": "07 — Usia Sepuluh Tahun",
+   "spk": "Narator",
+   "num": "102–105",
+   "text": "Kamu dan Dimas sedang membeli es krim ketika mendengar suara ledakan.",
+   "voice": "Ganesh",
+   "files": [
+    "N63.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": true,
+   "start": 436.498,
+   "end": 439.795
+  },
+  {
+   "bab": "07 — Usia Sepuluh Tahun",
+   "spk": "Narator",
+   "num": "102–105",
+   "text": "Orang-orang mulai berlari. Sebuah pesawat kehilangan kedua mesinnya, dan pesawat itu sedang jatuh ke arah pusat kota!",
+   "voice": "Ganesh",
+   "files": [
+    "N64.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 439.975,
+   "end": 445.618
+  },
+  {
+   "bab": "07 — Usia Sepuluh Tahun",
+   "spk": "Narator",
+   "num": "102–105",
+   "text": "Di dalamnya ada dua ratus empat belas penumpang. Petugas penyelamat masih terlalu jauh.",
+   "voice": "Ganesh",
+   "files": [
+    "N65.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 445.798,
+   "end": 449.736
+  },
+  {
+   "bab": "07 — Usia Sepuluh Tahun",
+   "spk": "Narator",
+   "num": "102–105",
+   "text": "Kamu melihat ke arah Dimas. Dimas langsung mengambil es krimmu.",
+   "voice": "Ganesh",
+   "files": [
+    "N66.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 449.916,
+   "end": 453.259
+  },
+  {
+   "bab": "07 — Usia Sepuluh Tahun",
+   "spk": "Dimas",
+   "num": "106",
+   "text": "Titip, kan?",
+   "voice": "Beni",
+   "files": [
+    "D13.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 453.439,
+   "end": 454.077
+  },
+  {
+   "bab": "07 — Usia Sepuluh Tahun",
+   "spk": "Narator",
+   "num": "107–108",
+   "text": "Kamu mengangguk, kemudian melompat!",
+   "voice": "Ganesh",
+   "files": [
+    "N67.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 454.257,
+   "end": 456.239
+  },
+  {
+   "bab": "07 — Usia Sepuluh Tahun",
+   "spk": "Narator",
+   "num": "107–108",
+   "text": "Untuk pertama kalinya, kamu terbang setinggi itu. Kamu bisa melihat seluruh kota. Rumahmu. Sekolahmu. Bahkan brokoli raksasa yang sekarang dijadikan tempat wisata.",
+   "voice": "Ganesh",
+   "files": [
+    "N68.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 456.419,
+   "end": 465.638
+  },
+  {
+   "bab": "07 — Usia Sepuluh Tahun",
+   "spk": "Narator",
+   "num": "109–113",
+   "text": "Tapi pesawat itu jatuh terlalu cepat. Kamu mengulurkan kedua tangan. Angin mulai berkumpul di bawahnya. Pesawat melambat…",
+   "voice": "Ganesh",
+   "files": [
+    "N69.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 465.818,
+   "end": 472.433
+  },
+  {
+   "bab": "07 — Usia Sepuluh Tahun",
+   "spk": "Narator",
+   "num": "109–113",
+   "text": "Namun, salah satu sayapnya patah! Pesawat mulai berputar.",
+   "voice": "Ganesh",
+   "files": [
+    "N70.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 472.613,
+   "end": 475.629
+  },
+  {
+   "bab": "07 — Usia Sepuluh Tahun",
+   "spk": "Narator",
+   "num": "109–113",
+   "text": "Kamu menggunakan kekuatan Batu Agung. Tanah kosong di pinggir kota terangkat dan membentuk landasan sepanjang dua kilometer!",
+   "voice": "Ganesh",
+   "files": [
+    "N71.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 475.809,
+   "end": 481.518
+  },
+  {
+   "bab": "07 — Usia Sepuluh Tahun",
+   "spk": "Narator",
+   "num": "109–113",
+   "text": "Roda pesawat menyentuh tanah. Semua penumpang selamat!",
+   "voice": "Ganesh",
+   "files": [
+    "N72.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 481.698,
+   "end": 485.135
+  },
+  {
+   "bab": "07 — Usia Sepuluh Tahun",
+   "spk": "Narator",
+   "num": "109–113",
+   "text": "Seluruh kota bersorak! Seorang penumpang keluar sambil membawa koper.",
+   "voice": "Ganesh",
+   "files": [
+    "N73.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 485.315,
+   "end": 489.292
+  },
+  {
+   "bab": "07 — Usia Sepuluh Tahun",
+   "spk": "Penumpang",
+   "num": "114",
+   "text": "Ini udah sampai Bali?",
+   "voice": "Amir",
+   "files": [
+    "PN01.mp3"
+   ],
+   "speed": 1.0,
+   "newbab": false,
+   "start": 489.472,
+   "end": 490.463
+  },
+  {
+   "bab": "07 — Usia Sepuluh Tahun",
+   "spk": "Rexlox",
+   "num": "115",
+   "text": "Belum, Pak.",
+   "voice": "Rehan",
+   "files": [
+    "R09.mp3"
+   ],
+   "speed": 1.12,
+   "newbab": false,
+   "start": 490.643,
+   "end": 491.541
+  },
+  {
+   "bab": "07 — Usia Sepuluh Tahun",
+   "spk": "Penumpang",
+   "num": "116",
+   "text": "Yah.",
+   "voice": "Amir",
+   "files": [
+    "PN02.mp3"
+   ],
+   "speed": 1.0,
+   "newbab": false,
+   "start": 491.721,
+   "end": 492.397
+  },
+  {
+   "bab": "07 — Usia Sepuluh Tahun",
+   "spk": "Narator",
+   "num": "117",
+   "text": "Saat kamu kembali menemui Dimas, es krimmu sudah habis.",
+   "voice": "Ganesh",
+   "files": [
+    "N74.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 492.577,
+   "end": 495.715
+  },
+  {
+   "bab": "07 — Usia Sepuluh Tahun",
+   "spk": "Dimas",
+   "num": "118",
+   "text": "Meleleh.",
+   "voice": "Beni",
+   "files": [
+    "D14.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 495.895,
+   "end": 496.661
+  },
+  {
+   "bab": "07 — Usia Sepuluh Tahun",
+   "spk": "Rexlox",
+   "num": "119",
+   "text": "Terus kenapa mulutmu cokelat?",
+   "voice": "Rehan",
+   "files": [
+    "R10.mp3"
+   ],
+   "speed": 1.12,
+   "newbab": false,
+   "start": 496.841,
+   "end": 498.774
+  },
+  {
+   "bab": "07 — Usia Sepuluh Tahun",
+   "spk": "Dimas",
+   "num": "120",
+   "text": "Aku menyelamatkannya.",
+   "voice": "Beni",
+   "files": [
+    "D15.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 498.954,
+   "end": 500.222
+  },
+  {
+   "bab": "07 — Usia Sepuluh Tahun",
+   "spk": "Narator",
+   "num": "121–123",
+   "text": "Kamu akan tertawa ketika mendengar sesuatu. Krek.",
+   "voice": "Ganesh",
+   "files": [
+    "N75.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 500.402,
+   "end": 503.581
+  },
+  {
+   "bab": "07 — Usia Sepuluh Tahun",
+   "spk": "Narator",
+   "num": "121–123",
+   "text": "Ada retakan kecil di kacamatamu. Dan di langit, salah satu dari tujuh bintang itu padam.",
+   "voice": "Ganesh",
+   "files": [
+    "N76.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 503.761,
+   "end": 508.707
+  },
+  {
+   "bab": "07 — Usia Sepuluh Tahun",
+   "spk": "Narator",
+   "num": "121–123",
+   "text": "Ribuan kilometer di atasmu, di kota yang selalu muncul dalam mimpimu, sebuah menara jam mulai bergerak. Jarumnya maju satu detik. Kemudian berhenti lagi.",
+   "voice": "Ganesh",
+   "files": [
+    "N77.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 508.887,
+   "end": 518.806
+  },
+  {
+   "bab": "08 — Akademi Tujuh Dewa",
+   "spk": "Narator",
+   "num": "124–126",
+   "text": "Usiamu dua belas tahun! Hari ini kamu resmi masuk Akademi Tujuh Dewa! Sekolah terbaik untuk manusia berkekuatan super.",
+   "voice": "Ganesh",
+   "files": [
+    "N78.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": true,
+   "start": 519.406,
+   "end": 526.14
+  },
+  {
+   "bab": "08 — Akademi Tujuh Dewa",
+   "spk": "Narator",
+   "num": "124–126",
+   "text": "Di halaman depan berdiri tujuh patung dewa. Masing-masing setinggi gedung lima lantai!",
+   "voice": "Ganesh",
+   "files": [
+    "N79.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 526.32,
+   "end": 531.707
+  },
+  {
+   "bab": "08 — Akademi Tujuh Dewa",
+   "spk": "Narator",
+   "num": "124–126",
+   "text": "Di kepala patung Batu Agung, ada seekor kucing yang sedang tidur. Namanya Kapten. Menurut Pak Satpam, kucing itu sudah berada di sana sejak akademi didirikan.",
+   "voice": "Ganesh",
+   "files": [
+    "N80.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 531.887,
+   "end": 540.146
+  },
+  {
+   "bab": "08 — Akademi Tujuh Dewa",
+   "spk": "Rexlox",
+   "num": "127",
+   "text": "Memangnya akademi ini berdiri sejak kapan, Pak?",
+   "voice": "Rehan",
+   "files": [
+    "R11.mp3"
+   ],
+   "speed": 1.12,
+   "newbab": false,
+   "start": 540.326,
+   "end": 543.338
+  },
+  {
+   "bab": "08 — Akademi Tujuh Dewa",
+   "spk": "Satpam",
+   "num": "128",
+   "text": "Delapan puluh tahun lalu.",
+   "voice": "Kang-Dede",
+   "files": [
+    "ST01.mp3"
+   ],
+   "speed": 1.0,
+   "newbab": false,
+   "start": 543.518,
+   "end": 544.971
+  },
+  {
+   "bab": "08 — Akademi Tujuh Dewa",
+   "spk": "Rexlox",
+   "num": "129",
+   "text": "Kucing bisa hidup selama itu?",
+   "voice": "Rehan",
+   "files": [
+    "R12.mp3"
+   ],
+   "speed": 1.12,
+   "newbab": false,
+   "start": 545.151,
+   "end": 546.862
+  },
+  {
+   "bab": "08 — Akademi Tujuh Dewa",
+   "spk": "Satpam",
+   "num": "130",
+   "text": "Bukan urusan saya.",
+   "voice": "Kang-Dede",
+   "files": [
+    "ST02.mp3"
+   ],
+   "speed": 1.0,
+   "newbab": false,
+   "start": 547.042,
+   "end": 548.226
+  },
+  {
+   "bab": "08 — Akademi Tujuh Dewa",
+   "spk": "Narator",
+   "num": "131–134",
+   "text": "Di dalam aula, setiap murid harus mengikuti ujian kristal. Kristal ini bisa mengetahui jenis dan tingkat kekuatan seseorang.",
+   "voice": "Ganesh",
+   "files": [
+    "N81.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 548.406,
+   "end": 554.799
+  },
+  {
+   "bab": "08 — Akademi Tujuh Dewa",
+   "spk": "Narator",
+   "num": "131–134",
+   "text": "Murid pertama maju. Bara, level dua belas. Murid kedua. Tirta, level delapan belas.",
+   "voice": "Ganesh",
+   "files": [
+    "N82.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 554.979,
+   "end": 560.491
+  },
+  {
+   "bab": "08 — Akademi Tujuh Dewa",
+   "spk": "Narator",
+   "num": "131–134",
+   "text": "Kemudian seorang anak bernama Raka maju ke depan. Semua orang langsung mengeluarkan hape. Raka adalah juara nasional pengguna petir junior!",
+   "voice": "Ganesh",
+   "files": [
+    "N83.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 560.671,
+   "end": 567.927
+  },
+  {
+   "bab": "08 — Akademi Tujuh Dewa",
+   "spk": "Narator",
+   "num": "131–134",
+   "text": "Dia meletakkan tangannya di atas kristal. Seluruh lampu di aula berkedip. Petir menyambar langit-langit!",
+   "voice": "Ganesh",
+   "files": [
+    "N84.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 568.107,
+   "end": 573.786
+  },
+  {
+   "bab": "08 — Akademi Tujuh Dewa",
+   "spk": "Penguji",
+   "num": "135",
+   "text": "Raksa! Level sembilan puluh tujuh!",
+   "voice": "Everton",
+   "files": [
+    "P01.mp3"
+   ],
+   "speed": 1.2,
+   "newbab": false,
+   "start": 573.966,
+   "end": 576.081
+  },
+  {
+   "bab": "08 — Akademi Tujuh Dewa",
+   "spk": "Narator",
+   "num": "136",
+   "text": "Semua orang bertepuk tangan! Giliran Dimas. Dia meletakkan tangannya. Sehelai rumput tumbuh dari meja.",
+   "voice": "Ganesh",
+   "files": [
+    "N85.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 576.261,
+   "end": 582.537
+  },
+  {
+   "bab": "08 — Akademi Tujuh Dewa",
+   "spk": "Penguji",
+   "num": "137",
+   "text": "Rimba. Level dua.",
+   "voice": "Everton",
+   "files": [
+    "P02.mp3"
+   ],
+   "speed": 1.2,
+   "newbab": false,
+   "start": 582.717,
+   "end": 584.42
+  },
+  {
+   "bab": "08 — Akademi Tujuh Dewa",
+   "spk": "Dimas",
+   "num": "138",
+   "text": "Loh, naik!",
+   "voice": "Beni",
+   "files": [
+    "D16.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 584.6,
+   "end": 585.633
+  },
+  {
+   "bab": "08 — Akademi Tujuh Dewa",
+   "spk": "Narator",
+   "num": "139–140",
+   "text": "Kemudian giliranmu. Kamu meletakkan tangan di atas kristal. Tidak terjadi apa-apa.",
+   "voice": "Ganesh",
+   "files": [
+    "N86.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 585.813,
+   "end": 590.125
+  },
+  {
+   "bab": "08 — Akademi Tujuh Dewa",
+   "spk": "Narator",
+   "num": "139–140",
+   "text": "Penguji membersihkan kristalnya. Kamu mencoba lagi. Masih tidak ada apa-apa.",
+   "voice": "Ganesh",
+   "files": [
+    "N87.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 590.305,
+   "end": 594.693
+  },
+  {
+   "bab": "08 — Akademi Tujuh Dewa",
+   "spk": "Penguji",
+   "num": "141",
+   "text": "Level… nol?",
+   "voice": "Everton",
+   "files": [
+    "P03.mp3"
+   ],
+   "speed": 1.2,
+   "newbab": false,
+   "start": 594.873,
+   "end": 596.183
+  },
+  {
+   "bab": "08 — Akademi Tujuh Dewa",
+   "spk": "Narator",
+   "num": "142",
+   "text": "Seluruh aula tertawa.",
+   "voice": "Ganesh",
+   "files": [
+    "N88.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 596.363,
+   "end": 598.313
+  },
+  {
+   "bab": "08 — Akademi Tujuh Dewa",
+   "spk": "Raka",
+   "num": "143",
+   "text": "Kok bisa masuk sini? Salah sekolah, ya?",
+   "voice": "Edward",
+   "files": [
+    "RK01.mp3"
+   ],
+   "speed": 1.1,
+   "newbab": false,
+   "start": 598.493,
+   "end": 601.246
+  },
+  {
+   "bab": "08 — Akademi Tujuh Dewa",
+   "spk": "Narator",
+   "num": "144–146",
+   "text": "Kamu sebenarnya bisa membuktikan bahwa mereka salah. Tapi sejak kejadian pesawat itu, Ibu memintamu merahasiakan kekuatanmu.",
+   "voice": "Ganesh",
+   "files": [
+    "N89.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 601.426,
+   "end": 608.238
+  },
+  {
+   "bab": "08 — Akademi Tujuh Dewa",
+   "spk": "Narator",
+   "num": "144–146",
+   "text": "Seluruh dunia sedang mencari anak yang menyelamatkan dua ratus empat belas orang. Dan Ibu nggak ingin kamu menjadi bahan penelitian.",
+   "voice": "Ganesh",
+   "files": [
+    "N90.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 608.418,
+   "end": 614.853
+  },
+  {
+   "bab": "08 — Akademi Tujuh Dewa",
+   "spk": "Narator",
+   "num": "144–146",
+   "text": "Jadi kamu mengambil kartu muridmu. Lalu pergi. Dimas menyusulmu.",
+   "voice": "Ganesh",
+   "files": [
+    "N91.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 615.033,
+   "end": 619.244
+  },
+  {
+   "bab": "08 — Akademi Tujuh Dewa",
+   "spk": "Dimas",
+   "num": "147",
+   "text": "Tenang, Rex. Kalau butuh rumput, bilang aja.",
+   "voice": "Beni",
+   "files": [
+    "D17.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 619.424,
+   "end": 622.221
+  },
+  {
+   "bab": "08 — Akademi Tujuh Dewa",
+   "spk": "Rexlox",
+   "num": "148",
+   "text": "Makasih, Dim.",
+   "voice": "Rehan",
+   "files": [
+    "R13.mp3"
+   ],
+   "speed": 1.12,
+   "newbab": false,
+   "start": 622.401,
+   "end": 623.575
+  },
+  {
+   "bab": "08 — Akademi Tujuh Dewa",
+   "spk": "Dimas",
+   "num": "149",
+   "text": "Sekarang level dua, lho!",
+   "voice": "Beni",
+   "files": [
+    "D18.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 623.755,
+   "end": 625.22
+  },
+  {
+   "bab": "08 — Akademi Tujuh Dewa",
+   "spk": "Narator",
+   "num": "150",
+   "text": "Tiga menit setelah kalian meninggalkan aula, kristal itu menyala. Penguji menatap layar.",
+   "voice": "Ganesh",
+   "files": [
+    "N92.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 625.4,
+   "end": 630.226
+  },
+  {
+   "bab": "08 — Akademi Tujuh Dewa",
+   "spk": "Mesin",
+   "num": "151–153",
+   "text": "Raksa, level sembilan ratus sembilan puluh sembilan. Bara, level sembilan ratus sembilan puluh sembilan. Tirta, level sembilan ratus sembilan puluh sembilan.",
+   "voice": "Danny",
+   "files": [
+    "M01.mp3"
+   ],
+   "speed": 1.1,
+   "newbab": false,
+   "start": 630.406,
+   "end": 640.781
+  },
+  {
+   "bab": "08 — Akademi Tujuh Dewa",
+   "spk": "Mesin",
+   "num": "151–153",
+   "text": "Desir, level sembilan ratus sembilan puluh sembilan. Rimba, level sembilan ratus sembilan puluh sembilan. Batu Agung, level sembilan ratus sembilan puluh sembilan.",
+   "voice": "Danny",
+   "files": [
+    "M02.mp3"
+   ],
+   "speed": 1.1,
+   "newbab": false,
+   "start": 640.961,
+   "end": 651.266
+  },
+  {
+   "bab": "08 — Akademi Tujuh Dewa",
+   "spk": "Mesin",
+   "num": "151–153",
+   "text": "Sunyi… level sembilan ratus sembilan puluh sembilan.",
+   "voice": "Danny",
+   "files": [
+    "M03.mp3"
+   ],
+   "speed": 1.1,
+   "newbab": false,
+   "start": 651.446,
+   "end": 654.761
+  },
+  {
+   "bab": "08 — Akademi Tujuh Dewa",
+   "spk": "Narator",
+   "num": "154",
+   "text": "Penguji memanggil kepala sekolah. Namun, sebelum kepala sekolah datang, muncul satu baris tambahan.",
+   "voice": "Ganesh",
+   "files": [
+    "N93.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 654.941,
+   "end": 660.276
+  },
+  {
+   "bab": "08 — Akademi Tujuh Dewa",
+   "spk": "Mesin",
+   "num": "155",
+   "text": "Genetik kedelapan terdeteksi. Identitas… Arka.",
+   "voice": "Danny",
+   "files": [
+    "M04.mp3"
+   ],
+   "speed": 1.1,
+   "newbab": false,
+   "start": 660.456,
+   "end": 664.356
+  },
+  {
+   "bab": "08 — Akademi Tujuh Dewa",
+   "spk": "Narator",
+   "num": "156",
+   "text": "Kristal itu pecah! Dan di halaman depan, ketujuh patung dewa perlahan menoleh ke arahmu.",
+   "voice": "Ganesh",
+   "files": [
+    "N94.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 664.536,
+   "end": 669.786
+  },
+  {
+   "bab": "09 — Tempat Bermain Baru",
+   "spk": "Narator",
+   "num": "157–158",
+   "text": "Dimas menemukan sebuah pulau kosong sekitar lima kilometer dari pantai. Nggak ada rumah. Nggak ada penduduk. Dan yang paling penting, nggak ada orang yang bisa mengadu kepada Ibu!",
+   "voice": "Ganesh",
+   "files": [
+    "N95.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": true,
+   "start": 670.386,
+   "end": 678.955
+  },
+  {
+   "bab": "09 — Tempat Bermain Baru",
+   "spk": "Narator",
+   "num": "157–158",
+   "text": "Tempat yang sempurna untuk mencoba kekuatanmu!",
+   "voice": "Ganesh",
+   "files": [
+    "N96.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 679.135,
+   "end": 681.804
+  },
+  {
+   "bab": "09 — Tempat Bermain Baru",
+   "spk": "Dimas",
+   "num": "159",
+   "text": "Kita mulai dari yang kecil.",
+   "voice": "Beni",
+   "files": [
+    "D19.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 681.984,
+   "end": 683.222
+  },
+  {
+   "bab": "09 — Tempat Bermain Baru",
+   "spk": "Narator",
+   "num": "160–164",
+   "text": "Baterai hape Dimas tersisa satu persen. Kamu menggunakan sedikit kekuatan Raksa. Baterainya langsung penuh.",
+   "voice": "Ganesh",
+   "files": [
+    "N97.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 683.402,
+   "end": 689.633
+  },
+  {
+   "bab": "09 — Tempat Bermain Baru",
+   "spk": "Narator",
+   "num": "160–164",
+   "text": "Begitu juga hape seluruh penduduk di kota! Sebuah mobil listrik yang sudah delapan tahun rusak tiba-tiba menyala. Pemiliknya menangis bahagia.",
+   "voice": "Ganesh",
+   "files": [
+    "N98.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 689.813,
+   "end": 697.486
+  },
+  {
+   "bab": "09 — Tempat Bermain Baru",
+   "spk": "Narator",
+   "num": "160–164",
+   "text": "Selanjutnya, Bara! Dimas membawa mi instan. Kamu memanaskan airnya menggunakan satu jari. Tiga detik kemudian, mi itu matang.",
+   "voice": "Ganesh",
+   "files": [
+    "N99.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 697.666,
+   "end": 704.868
+  },
+  {
+   "bab": "09 — Tempat Bermain Baru",
+   "spk": "Narator",
+   "num": "160–164",
+   "text": "Pancinya juga. Sekarang kalian harus membeli panci baru.",
+   "voice": "Ganesh",
+   "files": [
+    "N100.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 705.048,
+   "end": 708.44
+  },
+  {
+   "bab": "09 — Tempat Bermain Baru",
+   "spk": "Narator",
+   "num": "160–164",
+   "text": "Kemudian Tirta! Dimas ingin punya kolam renang. Kamu membuat lubang besar di tengah pulau dan mengisinya dengan air laut.",
+   "voice": "Ganesh",
+   "files": [
+    "N101.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 708.62,
+   "end": 714.73
+  },
+  {
+   "bab": "09 — Tempat Bermain Baru",
+   "spk": "Dimas",
+   "num": "165",
+   "text": "Rex… ada sesuatu di bawah kakiku.",
+   "voice": "Beni",
+   "files": [
+    "D20.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 714.91,
+   "end": 717.698
+  },
+  {
+   "bab": "09 — Tempat Bermain Baru",
+   "spk": "Narator",
+   "num": "166",
+   "text": "Seekor paus muncul ke permukaan!",
+   "voice": "Ganesh",
+   "files": [
+    "N102.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 717.878,
+   "end": 719.732
+  },
+  {
+   "bab": "09 — Tempat Bermain Baru",
+   "spk": "Rexlox",
+   "num": "167",
+   "text": "Maaf, kebawa.",
+   "voice": "Rehan",
+   "files": [
+    "R14.mp3"
+   ],
+   "speed": 1.12,
+   "newbab": false,
+   "start": 719.912,
+   "end": 721.647
+  },
+  {
+   "bab": "09 — Tempat Bermain Baru",
+   "spk": "Narator",
+   "num": "168",
+   "text": "Berikutnya Desir! Kamu selalu ingin tahu seberapa cepat kamu bisa terbang. Dimas menyiapkan stopwatch.",
+   "voice": "Ganesh",
+   "files": [
+    "N103.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 721.827,
+   "end": 727.304
+  },
+  {
+   "bab": "09 — Tempat Bermain Baru",
+   "spk": "Dimas",
+   "num": "169",
+   "text": "Siap? Satu, dua—",
+   "voice": "Beni",
+   "files": [
+    "D21.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 727.484,
+   "end": 729.435
+  },
+  {
+   "bab": "09 — Tempat Bermain Baru",
+   "spk": "Narator",
+   "num": "170",
+   "text": "Kamu menghilang! Tujuh detik kemudian, kamu kembali membawa sebuah kantong plastik.",
+   "voice": "Ganesh",
+   "files": [
+    "N104.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 729.615,
+   "end": 733.961
+  },
+  {
+   "bab": "09 — Tempat Bermain Baru",
+   "spk": "Dimas",
+   "num": "171",
+   "text": "Dari mana?",
+   "voice": "Beni",
+   "files": [
+    "D22.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 734.141,
+   "end": 734.815
+  },
+  {
+   "bab": "09 — Tempat Bermain Baru",
+   "spk": "Rexlox",
+   "num": "172",
+   "text": "Jepang.",
+   "voice": "Rehan",
+   "files": [
+    "R15.mp3"
+   ],
+   "speed": 1.12,
+   "newbab": false,
+   "start": 734.995,
+   "end": 735.646
+  },
+  {
+   "bab": "09 — Tempat Bermain Baru",
+   "spk": "Dimas",
+   "num": "173",
+   "text": "Beli apa?",
+   "voice": "Beni",
+   "files": [
+    "D23.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 735.826,
+   "end": 736.471
+  },
+  {
+   "bab": "09 — Tempat Bermain Baru",
+   "spk": "Rexlox",
+   "num": "174",
+   "text": "Panci.",
+   "voice": "Rehan",
+   "files": [
+    "R16.mp3"
+   ],
+   "speed": 1.12,
+   "newbab": false,
+   "start": 736.651,
+   "end": 737.331
+  },
+  {
+   "bab": "09 — Tempat Bermain Baru",
+   "spk": "Narator",
+   "num": "175–177",
+   "text": "Sekarang giliran Rimba! Dimas ingin melihat seberapa besar perbedaan kekuatan kalian. Dia menumbuhkan rumput sepanjang dua meter. Kamu menyentuh tanah.",
+   "voice": "Ganesh",
+   "files": [
+    "N105.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 737.511,
+   "end": 745.379
+  },
+  {
+   "bab": "09 — Tempat Bermain Baru",
+   "spk": "Narator",
+   "num": "175–177",
+   "text": "Dalam hitungan detik, seluruh pulau berubah menjadi hutan! Pohon mangga. Pohon kelapa. Pohon durian. Bahkan ada satu pohon yang menumbuhkan ayam goreng!",
+   "voice": "Ganesh",
+   "files": [
+    "N106.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 745.559,
+   "end": 754.087
+  },
+  {
+   "bab": "09 — Tempat Bermain Baru",
+   "spk": "Narator",
+   "num": "175–177",
+   "text": "Kalian nggak tahu bagaimana itu bisa terjadi. Tapi rasanya enak.",
+   "voice": "Ganesh",
+   "files": [
+    "N107.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 754.267,
+   "end": 758.121
+  },
+  {
+   "bab": "09 — Tempat Bermain Baru",
+   "spk": "Dimas",
+   "num": "178",
+   "text": "Yang ini jangan dihilangin.",
+   "voice": "Beni",
+   "files": [
+    "D24.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 758.301,
+   "end": 759.862
+  },
+  {
+   "bab": "09 — Tempat Bermain Baru",
+   "spk": "Narator",
+   "num": "179–180",
+   "text": "Kemudian Batu Agung. Pulau ini terlalu kecil, jadi kamu memperbesarnya. Satu kilometer, dua kilometer… lima kilometer!",
+   "voice": "Ganesh",
+   "files": [
+    "N108.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 760.042,
+   "end": 767.052
+  },
+  {
+   "bab": "09 — Tempat Bermain Baru",
+   "spk": "Narator",
+   "num": "179–180",
+   "text": "Keesokan harinya, pemerintah mengirim tiga orang untuk melakukan pengukuran. Dan seorang pengusaha datang menawarkan pembangunan perumahan.",
+   "voice": "Ganesh",
+   "files": [
+    "N109.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 767.232,
+   "end": 774.02
+  },
+  {
+   "bab": "09 — Tempat Bermain Baru",
+   "spk": "Narator",
+   "num": "181–182",
+   "text": "Kekuatan terakhir adalah Sunyi. Kamu menyentuh bayangan Dimas. Bayangan itu berdiri.",
+   "voice": "Ganesh",
+   "files": [
+    "N110.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 774.2,
+   "end": 779.161
+  },
+  {
+   "bab": "09 — Tempat Bermain Baru",
+   "spk": "Narator",
+   "num": "181–182",
+   "text": "Dimas mengangkat tangan kanan. Bayangannya mengangkat tangan kiri. Dimas melompat. Bayangannya tetap diam.",
+   "voice": "Ganesh",
+   "files": [
+    "N111.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 779.341,
+   "end": 785.039
+  },
+  {
+   "bab": "09 — Tempat Bermain Baru",
+   "spk": "Dimas",
+   "num": "183",
+   "text": "Loh?",
+   "voice": "Beni",
+   "files": [
+    "D25.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 785.219,
+   "end": 785.95
+  },
+  {
+   "bab": "09 — Tempat Bermain Baru",
+   "spk": "Narator",
+   "num": "184",
+   "text": "Bayangan itu mengambil ayam goreng dari pohon. Kemudian duduk.",
+   "voice": "Ganesh",
+   "files": [
+    "N112.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 786.13,
+   "end": 789.663
+  },
+  {
+   "bab": "09 — Tempat Bermain Baru",
+   "spk": "Dimas",
+   "num": "185",
+   "text": "Kok dia lebih santai daripada aku?",
+   "voice": "Beni",
+   "files": [
+    "D26.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 789.843,
+   "end": 791.776
+  },
+  {
+   "bab": "09 — Tempat Bermain Baru",
+   "spk": "Narator",
+   "num": "186–187",
+   "text": "Kamu mencoba mengembalikannya. Tapi sebelum menghilang, bayangan itu menunjuk ke atas. Ke arah langit. Kemudian menulis sesuatu di pasir.",
+   "voice": "Ganesh",
+   "files": [
+    "N113.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 791.956,
+   "end": 799.427
+  },
+  {
+   "bab": "09 — Tempat Bermain Baru",
+   "spk": "Narator",
+   "num": "186–187",
+   "text": "Jangan biarkan kota itu jatuh.",
+   "voice": "Ganesh",
+   "files": [
+    "N114.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 799.607,
+   "end": 801.384
+  },
+  {
+   "bab": "10 — Kota yang Hilang",
+   "spk": "Narator",
+   "num": "188–193",
+   "text": "Malamnya, kalian mencari informasi tentang kota yang berada di atas awan. Dimas menemukan sebuah berita lama.",
+   "voice": "Ganesh",
+   "files": [
+    "N115.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": true,
+   "start": 801.984,
+   "end": 807.676
+  },
+  {
+   "bab": "10 — Kota yang Hilang",
+   "spk": "Narator",
+   "num": "188–193",
+   "text": "Seratus tahun lalu, ada sebuah kota bernama Asteria. Penduduknya sekitar delapan puluh ribu orang. Suatu malam, seluruh kota itu menghilang.",
+   "voice": "Ganesh",
+   "files": [
+    "N116.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 807.856,
+   "end": 816.344
+  },
+  {
+   "bab": "10 — Kota yang Hilang",
+   "spk": "Narator",
+   "num": "188–193",
+   "text": "Rumah-rumahnya, jalanannya, penduduknya… semuanya.",
+   "voice": "Ganesh",
+   "files": [
+    "N117.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 816.524,
+   "end": 820.347
+  },
+  {
+   "bab": "10 — Kota yang Hilang",
+   "spk": "Narator",
+   "num": "188–193",
+   "text": "Yang tersisa hanya sebuah lubang raksasa di tengah daratan. Tidak ada yang tahu ke mana kota itu pergi.",
+   "voice": "Ganesh",
+   "files": [
+    "N118.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 820.527,
+   "end": 825.684
+  },
+  {
+   "bab": "10 — Kota yang Hilang",
+   "spk": "Narator",
+   "num": "188–193",
+   "text": "Dimas memperbesar sebuah foto lama. Ada sungai. Bangunan berwarna putih. Dan sebuah jembatan. Jembatan yang sama seperti dalam mimpimu.",
+   "voice": "Ganesh",
+   "files": [
+    "N119.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 825.864,
+   "end": 833.902
+  },
+  {
+   "bab": "10 — Kota yang Hilang",
+   "spk": "Narator",
+   "num": "188–193",
+   "text": "Di ujung jembatan itu berdiri seorang anak perempuan. Di sebelahnya ada seorang anak laki-laki. Wajahnya mirip denganmu. Sangat mirip.",
+   "voice": "Ganesh",
+   "files": [
+    "N120.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 834.082,
+   "end": 841.813
+  },
+  {
+   "bab": "10 — Kota yang Hilang",
+   "spk": "Narator",
+   "num": "194–195",
+   "text": "Bahkan dia memakai kacamata yang sama! Di bawah foto itu tertulis namanya… Arka.",
+   "voice": "Ganesh",
+   "files": [
+    "N121.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 841.993,
+   "end": 846.687
+  },
+  {
+   "bab": "10 — Kota yang Hilang",
+   "spk": "Narator",
+   "num": "194–195",
+   "text": "Dimas menatap foto itu. Kemudian menatapmu.",
+   "voice": "Ganesh",
+   "files": [
+    "N122.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 846.867,
+   "end": 849.88
+  },
+  {
+   "bab": "10 — Kota yang Hilang",
+   "spk": "Dimas",
+   "num": "196",
+   "text": "Rex, umurmu sebenarnya berapa?",
+   "voice": "Beni",
+   "files": [
+    "D27.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 850.06,
+   "end": 852.308
+  },
+  {
+   "bab": "10 — Kota yang Hilang",
+   "spk": "Rexlox",
+   "num": "197",
+   "text": "Dua belas.",
+   "voice": "Rehan",
+   "files": [
+    "R17.mp3"
+   ],
+   "speed": 1.12,
+   "newbab": false,
+   "start": 852.488,
+   "end": 853.327
+  },
+  {
+   "bab": "10 — Kota yang Hilang",
+   "spk": "Dimas",
+   "num": "198",
+   "text": "Yakin?",
+   "voice": "Beni",
+   "files": [
+    "D28.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 853.507,
+   "end": 854.178
+  },
+  {
+   "bab": "10 — Kota yang Hilang",
+   "spk": "Narator",
+   "num": "199–200",
+   "text": "Di luar rumahmu, sesuatu yang besar baru saja mendarat. Patung Sunyi. Patung yang seharusnya berada di halaman akademi… sekarang berdiri tepat di depan jendela kamarmu.",
+   "voice": "Ganesh",
+   "files": [
+    "N123.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 854.358,
+   "end": 863.855
+  },
+  {
+   "bab": "10 — Kota yang Hilang",
+   "spk": "Narator",
+   "num": "199–200",
+   "text": "Dan kalau kamu ingin tahu apa yang terjadi selanjutnya, jangan lupa subscribe! Karena besok pagi, seluruh dunia akhirnya mengetahui siapa kamu.",
+   "voice": "Ganesh",
+   "files": [
+    "N124.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 864.035,
+   "end": 871.091
+  },
+  {
+   "bab": "11 — Anak Level Nol",
+   "spk": "Narator",
+   "num": "201–202",
+   "text": "Hari pertandingan tahunan akademi! Setiap murid dipasangkan secara acak. Dimas mendapatkan lawan pengguna air.",
+   "voice": "Ganesh",
+   "files": [
+    "N125.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": true,
+   "start": 871.691,
+   "end": 877.449
+  },
+  {
+   "bab": "11 — Anak Level Nol",
+   "spk": "Narator",
+   "num": "201–202",
+   "text": "Pertandingannya selesai dalam empat detik! Rumput Dimas disiram. Rumputnya tumbuh semakin subur. Dimas menang karena berhasil mengikat kaki lawannya!",
+   "voice": "Ganesh",
+   "files": [
+    "N126.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 877.629,
+   "end": 885.501
+  },
+  {
+   "bab": "11 — Anak Level Nol",
+   "spk": "Dimas",
+   "num": "203",
+   "text": "Level dua, bos!",
+   "voice": "Beni",
+   "files": [
+    "D29.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 885.681,
+   "end": 887.24
+  },
+  {
+   "bab": "11 — Anak Level Nol",
+   "spk": "Narator",
+   "num": "204–206",
+   "text": "Sekarang giliranmu. Lawanmu adalah… Raka!",
+   "voice": "Ganesh",
+   "files": [
+    "N127.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 887.42,
+   "end": 890.366
+  },
+  {
+   "bab": "11 — Anak Level Nol",
+   "spk": "Narator",
+   "num": "204–206",
+   "text": "Seluruh penonton tertawa ketika melihat papan pertandingan. Raka, level sembilan puluh tujuh. Rexlox… level nol.",
+   "voice": "Ganesh",
+   "files": [
+    "N128.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 890.546,
+   "end": 897.868
+  },
+  {
+   "bab": "11 — Anak Level Nol",
+   "spk": "Narator",
+   "num": "204–206",
+   "text": "Raka berjalan mendekat.",
+   "voice": "Ganesh",
+   "files": [
+    "N129.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 898.048,
+   "end": 899.544
+  },
+  {
+   "bab": "11 — Anak Level Nol",
+   "spk": "Raka",
+   "num": "207",
+   "text": "Kalau takut, kamu boleh menyerah sekarang.",
+   "voice": "Edward",
+   "files": [
+    "RK02.mp3"
+   ],
+   "speed": 1.1,
+   "newbab": false,
+   "start": 899.724,
+   "end": 902.119
+  },
+  {
+   "bab": "11 — Anak Level Nol",
+   "spk": "Narator",
+   "num": "208–211",
+   "text": "Kamu melihat ke arah tribun. Ibu dan Ayah duduk di sana. Ibu menggeleng pelan. Kamu mengerti maksudnya. Jangan gunakan kekuatan.",
+   "voice": "Ganesh",
+   "files": [
+    "N130.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 902.299,
+   "end": 909.739
+  },
+  {
+   "bab": "11 — Anak Level Nol",
+   "spk": "Narator",
+   "num": "208–211",
+   "text": "Pertandingan dimulai! Raka melemparkan petir kecil. Kamu menghindar. Petir kedua, kamu menghindar lagi. Petir ketiga… mengenai kakimu!",
+   "voice": "Ganesh",
+   "files": [
+    "N131.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 909.919,
+   "end": 917.389
+  },
+  {
+   "bab": "11 — Anak Level Nol",
+   "spk": "Narator",
+   "num": "208–211",
+   "text": "Kamu menunggu rasa sakitnya. Nggak ada. Malah terasa sedikit geli.",
+   "voice": "Ganesh",
+   "files": [
+    "N132.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 917.569,
+   "end": 921.576
+  },
+  {
+   "bab": "11 — Anak Level Nol",
+   "spk": "Narator",
+   "num": "208–211",
+   "text": "Raka mulai kesal. Dia mengangkat kedua tangannya. Awan hitam berkumpul di atas arena. Penguji langsung berdiri.",
+   "voice": "Ganesh",
+   "files": [
+    "N133.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 921.756,
+   "end": 928.39
+  },
+  {
+   "bab": "11 — Anak Level Nol",
+   "spk": "Penguji",
+   "num": "212",
+   "text": "Raka! Jangan gunakan itu!",
+   "voice": "Everton",
+   "files": [
+    "P04.mp3"
+   ],
+   "speed": 1.2,
+   "newbab": false,
+   "start": 928.57,
+   "end": 930.84
+  },
+  {
+   "bab": "11 — Anak Level Nol",
+   "spk": "Narator",
+   "num": "213–215",
+   "text": "Terlambat! Petir raksasa menyambar tepat ke arahmu! Ibu berteriak. Dimas menutup matanya.",
+   "voice": "Ganesh",
+   "files": [
+    "N134.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 931.02,
+   "end": 935.994
+  },
+  {
+   "bab": "11 — Anak Level Nol",
+   "spk": "Narator",
+   "num": "213–215",
+   "text": "Dan beberapa sentimeter sebelum mengenai wajahmu… petir itu berhenti.",
+   "voice": "Ganesh",
+   "files": [
+    "N135.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 936.174,
+   "end": 940.146
+  },
+  {
+   "bab": "11 — Anak Level Nol",
+   "spk": "Narator",
+   "num": "213–215",
+   "text": "Seluruh arena terdiam. Petir tersebut perlahan berubah bentuk. Menjadi sosok manusia yang terbuat dari cahaya. Dia menatapmu. Kemudian berlutut.",
+   "voice": "Ganesh",
+   "files": [
+    "N136.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 940.326,
+   "end": 949.869
+  },
+  {
+   "bab": "11 — Anak Level Nol",
+   "spk": "Raksa",
+   "num": "216",
+   "text": "Akhirnya saya menemukan Anda.",
+   "voice": "Titan",
+   "files": [
+    "RS01.mp3"
+   ],
+   "speed": 1.0,
+   "newbab": false,
+   "start": 950.049,
+   "end": 952.618
+  },
+  {
+   "bab": "11 — Anak Level Nol",
+   "spk": "Narator",
+   "num": "217",
+   "text": "Raka mundur beberapa langkah.",
+   "voice": "Ganesh",
+   "files": [
+    "N137.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 952.798,
+   "end": 954.592
+  },
+  {
+   "bab": "11 — Anak Level Nol",
+   "spk": "Raka",
+   "num": "218",
+   "text": "Itu… dewa saya?",
+   "voice": "Edward",
+   "files": [
+    "RK03.mp3"
+   ],
+   "speed": 1.1,
+   "newbab": false,
+   "start": 954.772,
+   "end": 956.904
+  },
+  {
+   "bab": "11 — Anak Level Nol",
+   "spk": "Narator",
+   "num": "219–221",
+   "text": "Belum selesai dia bicara, tanah mulai bergetar. Api muncul dari tengah arena, air keluar dari bawah tanah, angin berputar mengelilingi stadion. Akar pohon menembus lantai!",
+   "voice": "Ganesh",
+   "files": [
+    "N138.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 957.084,
+   "end": 966.741
+  },
+  {
+   "bab": "11 — Anak Level Nol",
+   "spk": "Narator",
+   "num": "219–221",
+   "text": "Dan satu per satu, keenam dewa lainnya muncul. Ketujuhnya berlutut di hadapanmu. Sama seperti malam ketika kamu lahir.",
+   "voice": "Ganesh",
+   "files": [
+    "N139.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 966.921,
+   "end": 974.119
+  },
+  {
+   "bab": "11 — Anak Level Nol",
+   "spk": "Narator",
+   "num": "219–221",
+   "text": "Kepala sekolah menjatuhkan mikrofonnya. Dimas membuka satu mata.",
+   "voice": "Ganesh",
+   "files": [
+    "N140.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 974.299,
+   "end": 978.749
+  },
+  {
+   "bab": "11 — Anak Level Nol",
+   "spk": "Dimas",
+   "num": "222",
+   "text": "Rex?",
+   "voice": "Beni",
+   "files": [
+    "D30.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 978.929,
+   "end": 979.699
+  },
+  {
+   "bab": "11 — Anak Level Nol",
+   "spk": "Rexlox",
+   "num": "223",
+   "text": "Iya?",
+   "voice": "Rehan",
+   "files": [
+    "R18.mp3"
+   ],
+   "speed": 1.12,
+   "newbab": false,
+   "start": 979.879,
+   "end": 980.481
+  },
+  {
+   "bab": "11 — Anak Level Nol",
+   "spk": "Dimas",
+   "num": "224",
+   "text": "Kayaknya kamu naik level.",
+   "voice": "Beni",
+   "files": [
+    "D31.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 980.661,
+   "end": 982.253
+  },
+  {
+   "bab": "12 — Yang Mulia",
+   "spk": "Narator",
+   "num": "225",
+   "text": "Raksa mengangkat kepalanya.",
+   "voice": "Ganesh",
+   "files": [
+    "N141.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": true,
+   "start": 982.853,
+   "end": 984.459
+  },
+  {
+   "bab": "12 — Yang Mulia",
+   "spk": "Raksa",
+   "num": "226",
+   "text": "Selamat datang kembali, Yang Mulia.",
+   "voice": "Titan",
+   "files": [
+    "RS02.mp3"
+   ],
+   "speed": 1.0,
+   "newbab": false,
+   "start": 984.639,
+   "end": 986.679
+  },
+  {
+   "bab": "12 — Yang Mulia",
+   "spk": "Narator",
+   "num": "227",
+   "text": "Kamu melihat ke belakang. Nggak ada siapa-siapa.",
+   "voice": "Ganesh",
+   "files": [
+    "N142.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 986.859,
+   "end": 989.279
+  },
+  {
+   "bab": "12 — Yang Mulia",
+   "spk": "Rexlox",
+   "num": "228",
+   "text": "Saya?",
+   "voice": "Rehan",
+   "files": [
+    "R19.mp3"
+   ],
+   "speed": 1.12,
+   "newbab": false,
+   "start": 989.459,
+   "end": 990.239
+  },
+  {
+   "bab": "12 — Yang Mulia",
+   "spk": "Narator",
+   "num": "229–231",
+   "text": "Ketujuh dewa mengangguk. Kamu ingin bertanya sesuatu. Tapi kacamatamu mulai bergetar. Krek.",
+   "voice": "Ganesh",
+   "files": [
+    "N143.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 990.419,
+   "end": 996.08
+  },
+  {
+   "bab": "12 — Yang Mulia",
+   "spk": "Narator",
+   "num": "229–231",
+   "text": "Retakan kedua muncul. Kemudian ketiga, keempat, kelima… keenam!",
+   "voice": "Ganesh",
+   "files": [
+    "N144.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 996.26,
+   "end": 1000.262
+  },
+  {
+   "bab": "12 — Yang Mulia",
+   "spk": "Narator",
+   "num": "229–231",
+   "text": "Enam bintang di langit telah padam. Hanya tersisa satu. Sunyi tiba-tiba berdiri.",
+   "voice": "Ganesh",
+   "files": [
+    "N145.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 1000.442,
+   "end": 1005.747
+  },
+  {
+   "bab": "12 — Yang Mulia",
+   "spk": "Sunyi",
+   "num": "232",
+   "text": "Kita kehabisan waktu.",
+   "voice": "Harsh",
+   "files": [
+    "S04.mp3"
+   ],
+   "speed": 1.05,
+   "newbab": false,
+   "start": 1005.927,
+   "end": 1007.377
+  },
+  {
+   "bab": "12 — Yang Mulia",
+   "spk": "Narator",
+   "num": "233–238",
+   "text": "Seluruh orang di stadion mendongak. Awan perlahan terbelah. Dan untuk pertama kalinya dalam seratus tahun, manusia melihat sesuatu yang selama ini tersembunyi di atas mereka.",
+   "voice": "Ganesh",
+   "files": [
+    "N146.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 1007.557,
+   "end": 1016.987
+  },
+  {
+   "bab": "12 — Yang Mulia",
+   "spk": "Narator",
+   "num": "233–238",
+   "text": "Sebuah kota! Lengkap dengan rumah, jalan, sungai, dan ribuan bangunan. Kota itu melayang jauh di atas akademi. Asteria.",
+   "voice": "Ganesh",
+   "files": [
+    "N147.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 1017.167,
+   "end": 1024.516
+  },
+  {
+   "bab": "12 — Yang Mulia",
+   "spk": "Narator",
+   "num": "233–238",
+   "text": "Dimas mengeluarkan hapenya. Membandingkan foto lama dengan kota di langit. Sama persis.",
+   "voice": "Ganesh",
+   "files": [
+    "N148.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 1024.696,
+   "end": 1029.98
+  },
+  {
+   "bab": "12 — Yang Mulia",
+   "spk": "Narator",
+   "num": "233–238",
+   "text": "Namun, ada satu masalah. Kota itu sedang turun. Perlahan… dan semakin lama, semakin cepat.",
+   "voice": "Ganesh",
+   "files": [
+    "N149.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 1030.16,
+   "end": 1036.708
+  },
+  {
+   "bab": "12 — Yang Mulia",
+   "spk": "Narator",
+   "num": "233–238",
+   "text": "Kepala sekolah memerintahkan seluruh murid meninggalkan stadion. Ketujuh dewa mengangkat tangan mereka. Mencoba menahan kota itu.",
+   "voice": "Ganesh",
+   "files": [
+    "N150.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 1036.888,
+   "end": 1042.711
+  },
+  {
+   "bab": "12 — Yang Mulia",
+   "spk": "Narator",
+   "num": "233–238",
+   "text": "Untuk beberapa saat, Asteria berhenti bergerak. Raksa menatapmu.",
+   "voice": "Ganesh",
+   "files": [
+    "N151.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 1042.891,
+   "end": 1047.148
+  },
+  {
+   "bab": "12 — Yang Mulia",
+   "spk": "Raksa",
+   "num": "239",
+   "text": "Kami nggak bisa menahannya terlalu lama.",
+   "voice": "Titan",
+   "files": [
+    "RS03.mp3"
+   ],
+   "speed": 1.0,
+   "newbab": false,
+   "start": 1047.328,
+   "end": 1049.559
+  },
+  {
+   "bab": "12 — Yang Mulia",
+   "spk": "Rexlox",
+   "num": "240",
+   "text": "Kenapa kalian memanggilku Yang Mulia?",
+   "voice": "Rehan",
+   "files": [
+    "R20.mp3"
+   ],
+   "speed": 1.12,
+   "newbab": false,
+   "start": 1049.739,
+   "end": 1052.199
+  },
+  {
+   "bab": "12 — Yang Mulia",
+   "spk": "Narator",
+   "num": "241",
+   "text": "Sunyi berjalan mendekat. Dia meletakkan satu jari di dahimu.",
+   "voice": "Ganesh",
+   "files": [
+    "N152.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 1052.379,
+   "end": 1056.316
+  },
+  {
+   "bab": "12 — Yang Mulia",
+   "spk": "Sunyi",
+   "num": "242",
+   "text": "Karena sebelum kami menjadi dewa… kami adalah muridmu.",
+   "voice": "Harsh",
+   "files": [
+    "S05.mp3"
+   ],
+   "speed": 1.05,
+   "newbab": false,
+   "start": 1056.496,
+   "end": 1060.448
+  },
+  {
+   "bab": "13 — Seratus Tahun yang Lalu",
+   "spk": "Narator",
+   "num": "243–248",
+   "text": "Seratus tahun lalu, manusia belum memiliki kekuatan. Tidak ada yang bisa terbang. Tidak ada yang bisa mengendalikan api. Dan belum ada yang namanya tujuh dewa.",
+   "voice": "Ganesh",
+   "files": [
+    "N153.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": true,
+   "start": 1061.048,
+   "end": 1069.758
+  },
+  {
+   "bab": "13 — Seratus Tahun yang Lalu",
+   "spk": "Narator",
+   "num": "243–248",
+   "text": "Saat itu hanya ada satu manusia yang memiliki kekuatan supernatural. Seorang anak laki-laki bernama Arka. Kamu.",
+   "voice": "Ganesh",
+   "files": [
+    "N154.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 1069.938,
+   "end": 1076.481
+  },
+  {
+   "bab": "13 — Seratus Tahun yang Lalu",
+   "spk": "Narator",
+   "num": "243–248",
+   "text": "Kamu tinggal bersama adik perempuanmu, Lira, di kota Asteria. Setiap pagi, kamu mengantarnya ke sekolah. Setiap sore, kamu menjemputnya di jembatan.",
+   "voice": "Ganesh",
+   "files": [
+    "N155.mp3"
+   ],
+   "speed": 1.05,
+   "newbab": false,
+   "start": 1076.661,
+   "end": 1085.699
+  },
+  {
+   "bab": "13 — Seratus Tahun yang Lalu",
+   "spk": "Narator",
+   "num": "243–248",
+   "text": "Tapi kamu nggak pernah bisa hidup seperti anak biasa. Setiap kali ada kebakaran, orang-orang mencarimu. Setiap kali ada banjir, mereka memanggilmu.",
+   "voice": "Ganesh",
+   "files": [
+    "N156.mp3"
+   ],
+   "speed": 1.05,
+   "newbab": false,
+   "start": 1085.879,
+   "end": 1094.19
+  },
+  {
+   "bab": "13 — Seratus Tahun yang Lalu",
+   "spk": "Narator",
+   "num": "243–248",
+   "text": "Gempa bumi, gunung meletus, badai. Semua orang membutuhkan bantuanmu.",
+   "voice": "Ganesh",
+   "files": [
+    "N157.mp3"
+   ],
+   "speed": 1.05,
+   "newbab": false,
+   "start": 1094.37,
+   "end": 1098.76
+  },
+  {
+   "bab": "13 — Seratus Tahun yang Lalu",
+   "spk": "Narator",
+   "num": "243–248",
+   "text": "Kamu pernah menyelamatkan tiga kota dalam satu hari. Dan hari itu kamu terlambat menjemput adikmu. Lira menunggumu di jembatan selama empat jam.",
+   "voice": "Ganesh",
+   "files": [
+    "N158.mp3"
+   ],
+   "speed": 1.05,
+   "newbab": false,
+   "start": 1098.94,
+   "end": 1108.785
+  },
+  {
+   "bab": "13 — Seratus Tahun yang Lalu",
+   "spk": "Lira",
+   "num": "249",
+   "text": "Kakak lupa lagi, ya?",
+   "voice": "Fena",
+   "files": [
+    "L02.mp3"
+   ],
+   "speed": 1.05,
+   "newbab": false,
+   "start": 1108.965,
+   "end": 1110.349
+  },
+  {
+   "bab": "13 — Seratus Tahun yang Lalu",
+   "spk": "Narator",
+   "num": "250–252",
+   "text": "Kamu merasa bersalah. Jadi kamu menemukan sebuah cara. Kamu memilih tujuh orang. Seorang nelayan, seorang petani, seorang pandai besi, dan empat orang lainnya.",
+   "voice": "Ganesh",
+   "files": [
+    "N159.mp3"
+   ],
+   "speed": 1.05,
+   "newbab": false,
+   "start": 1110.529,
+   "end": 1120.107
+  },
+  {
+   "bab": "13 — Seratus Tahun yang Lalu",
+   "spk": "Narator",
+   "num": "250–252",
+   "text": "Kamu membagikan masing-masing satu kekuatan kepada mereka. Tirta menjaga laut. Rimba menjaga hutan. Bara mengendalikan api. Dan yang lainnya membantu menjaga dunia.",
+   "voice": "Ganesh",
+   "files": [
+    "N160.mp3"
+   ],
+   "speed": 1.05,
+   "newbab": false,
+   "start": 1120.287,
+   "end": 1130.926
+  },
+  {
+   "bab": "13 — Seratus Tahun yang Lalu",
+   "spk": "Narator",
+   "num": "250–252",
+   "text": "Untuk pertama kalinya, kamu punya waktu untuk keluargamu. Selama bertahun-tahun, semuanya berjalan baik.",
+   "voice": "Ganesh",
+   "files": [
+    "N161.mp3"
+   ],
+   "speed": 1.05,
+   "newbab": false,
+   "start": 1131.106,
+   "end": 1137.608
+  },
+  {
+   "bab": "13 — Seratus Tahun yang Lalu",
+   "spk": "Narator",
+   "num": "253–259",
+   "text": "Sampai suatu malam… langit Asteria berubah hitam. Tanah di bawah kota mulai runtuh. Dari bawah tanah muncul sesuatu yang selama ini tertidur.",
+   "voice": "Ganesh",
+   "files": [
+    "N162.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 1137.788,
+   "end": 1146.364
+  },
+  {
+   "bab": "13 — Seratus Tahun yang Lalu",
+   "spk": "Narator",
+   "num": "253–259",
+   "text": "Gerhana.",
+   "voice": "Ganesh",
+   "files": [
+    "N163.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 1146.544,
+   "end": 1147.866
+  },
+  {
+   "bab": "13 — Seratus Tahun yang Lalu",
+   "spk": "Narator",
+   "num": "253–259",
+   "text": "Makhluk yang hidup dengan memakan energi kekuatanmu. Semakin besar kekuatan yang kamu gunakan untuk melawannya, semakin besar tubuhnya.",
+   "voice": "Ganesh",
+   "files": [
+    "N164.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 1148.046,
+   "end": 1154.702
+  },
+  {
+   "bab": "13 — Seratus Tahun yang Lalu",
+   "spk": "Narator",
+   "num": "253–259",
+   "text": "Kamu punya waktu kurang dari satu menit sebelum seluruh kota tertelan! Jadi kamu melakukan satu-satunya hal yang terpikirkan.",
+   "voice": "Ganesh",
+   "files": [
+    "N165.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 1154.882,
+   "end": 1160.378
+  },
+  {
+   "bab": "13 — Seratus Tahun yang Lalu",
+   "spk": "Narator",
+   "num": "253–259",
+   "text": "Kamu mengangkat seluruh kota ke langit! Kemudian meminta Sunyi menyembunyikannya. Dan menggunakan kekuatan terakhirmu. Kekuatan kedelapan… Waktu.",
+   "voice": "Ganesh",
+   "files": [
+    "N166.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 1160.558,
+   "end": 1168.424
+  },
+  {
+   "bab": "13 — Seratus Tahun yang Lalu",
+   "spk": "Narator",
+   "num": "253–259",
+   "text": "Kamu menghentikan waktu di seluruh Asteria. Delapan puluh ribu orang berhenti bergerak. Termasuk Lira.",
+   "voice": "Ganesh",
+   "files": [
+    "N167.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 1168.604,
+   "end": 1174.234
+  },
+  {
+   "bab": "13 — Seratus Tahun yang Lalu",
+   "spk": "Narator",
+   "num": "253–259",
+   "text": "Dia masih berdiri di atas jembatan. Menunggumu menjemputnya.",
+   "voice": "Ganesh",
+   "files": [
+    "N168.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 1174.414,
+   "end": 1178.036
+  },
+  {
+   "bab": "14 — Janji yang Belum Ditepati",
+   "spk": "Narator",
+   "num": "260–265",
+   "text": "Mengangkat kota sebesar itu dan menghentikan waktu di dalamnya menghabiskan hampir seluruh kekuatanmu. Tubuhmu mulai menghilang.",
+   "voice": "Ganesh",
+   "files": [
+    "N169.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": true,
+   "start": 1178.636,
+   "end": 1185.139
+  },
+  {
+   "bab": "14 — Janji yang Belum Ditepati",
+   "spk": "Narator",
+   "num": "260–265",
+   "text": "Ketujuh muridmu berlutut di hadapanmu. Mereka ingin mengembalikan kekuatan yang pernah kamu berikan. Tapi kamu menolak.",
+   "voice": "Ganesh",
+   "files": [
+    "N170.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 1185.319,
+   "end": 1192.145
+  },
+  {
+   "bab": "14 — Janji yang Belum Ditepati",
+   "spk": "Narator",
+   "num": "260–265",
+   "text": "Kalau seluruh kekuatan kembali kepadamu, nggak akan ada lagi yang menjaga dunia setelah kamu pergi.",
+   "voice": "Ganesh",
+   "files": [
+    "N171.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 1192.325,
+   "end": 1197.132
+  },
+  {
+   "bab": "14 — Janji yang Belum Ditepati",
+   "spk": "Narator",
+   "num": "260–265",
+   "text": "Jadi kamu meminta mereka melakukan dua hal. Menjaga Asteria sampai kamu kembali. Dan membagikan sebagian kekuatan mereka kepada manusia. Supaya suatu hari nanti, setiap orang bisa membantu satu sama lain.",
+   "voice": "Ganesh",
+   "files": [
+    "N172.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 1197.312,
+   "end": 1208.453
+  },
+  {
+   "bab": "14 — Janji yang Belum Ditepati",
+   "spk": "Narator",
+   "num": "260–265",
+   "text": "Itulah kenapa sekarang setiap manusia lahir dengan satu kekuatan dewa.",
+   "voice": "Ganesh",
+   "files": [
+    "N173.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 1208.633,
+   "end": 1212.566
+  },
+  {
+   "bab": "14 — Janji yang Belum Ditepati",
+   "spk": "Narator",
+   "num": "260–265",
+   "text": "Dan tujuh bintang di langit? Itu adalah tujuh sumber energi yang menjaga Asteria tetap melayang. Sunyi membuat kacamatamu dari sebagian energi tersebut.",
+   "voice": "Ganesh",
+   "files": [
+    "N174.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 1212.746,
+   "end": 1220.181
+  },
+  {
+   "bab": "14 — Janji yang Belum Ditepati",
+   "spk": "Narator",
+   "num": "266–267",
+   "text": "Kacamata itu menahan kekuatan lamamu sampai tubuh barumu cukup kuat untuk menerimanya. Namun, setiap kali kamu memaksa kekuatanmu melewati batas, sebagian energi penjaga kota ikut terkuras.",
+   "voice": "Ganesh",
+   "files": [
+    "N175.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 1220.361,
+   "end": 1230.769
+  },
+  {
+   "bab": "14 — Janji yang Belum Ditepati",
+   "spk": "Narator",
+   "num": "266–267",
+   "text": "Sekarang kamu mengerti. Kenapa mereka berlutut saat kamu lahir. Kenapa Sunyi selalu mengawasimu. Dan kenapa seorang anak perempuan terus muncul dalam mimpimu.",
+   "voice": "Ganesh",
+   "files": [
+    "N176.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 1230.949,
+   "end": 1239.922
+  },
+  {
+   "bab": "14 — Janji yang Belum Ditepati",
+   "spk": "Rexlox",
+   "num": "268",
+   "text": "Sudah berapa lama dia menunggu?",
+   "voice": "Rehan",
+   "files": [
+    "R21.mp3"
+   ],
+   "speed": 1.12,
+   "newbab": false,
+   "start": 1240.102,
+   "end": 1242.082
+  },
+  {
+   "bab": "14 — Janji yang Belum Ditepati",
+   "spk": "Sunyi",
+   "num": "269",
+   "text": "Bagi kami, seratus tahun.",
+   "voice": "Harsh",
+   "files": [
+    "S06.mp3"
+   ],
+   "speed": 1.05,
+   "newbab": false,
+   "start": 1242.262,
+   "end": 1244.186
+  },
+  {
+   "bab": "14 — Janji yang Belum Ditepati",
+   "spk": "Narator",
+   "num": "270",
+   "text": "Sunyi melihat ke arah kota di atas awan.",
+   "voice": "Ganesh",
+   "files": [
+    "N177.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 1244.366,
+   "end": 1246.669
+  },
+  {
+   "bab": "14 — Janji yang Belum Ditepati",
+   "spk": "Sunyi",
+   "num": "271",
+   "text": "Bagi dia… baru beberapa detik.",
+   "voice": "Harsh",
+   "files": [
+    "S07.mp3"
+   ],
+   "speed": 1.05,
+   "newbab": false,
+   "start": 1246.849,
+   "end": 1249.217
+  },
+  {
+   "bab": "14 — Janji yang Belum Ditepati",
+   "spk": "Narator",
+   "num": "272",
+   "text": "Kamu menatap kedua tanganmu. Kemudian bertanya satu hal lagi.",
+   "voice": "Ganesh",
+   "files": [
+    "N178.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 1249.397,
+   "end": 1252.673
+  },
+  {
+   "bab": "14 — Janji yang Belum Ditepati",
+   "spk": "Rexlox",
+   "num": "273",
+   "text": "Kalau aku mengembalikan kota itu sekarang, apa yang terjadi?",
+   "voice": "Rehan",
+   "files": [
+    "R22.mp3"
+   ],
+   "speed": 1.12,
+   "newbab": false,
+   "start": 1252.853,
+   "end": 1256.229
+  },
+  {
+   "bab": "14 — Janji yang Belum Ditepati",
+   "spk": "Narator",
+   "num": "274–275",
+   "text": "Tidak ada yang menjawab. Sampai akhirnya Batu Agung menunjuk ke arah tanah.",
+   "voice": "Ganesh",
+   "files": [
+    "N179.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 1256.409,
+   "end": 1260.446
+  },
+  {
+   "bab": "14 — Janji yang Belum Ditepati",
+   "spk": "Narator",
+   "num": "274–275",
+   "text": "Tanah mulai terbelah. Dan dari dalamnya, sepasang mata raksasa terbuka.",
+   "voice": "Ganesh",
+   "files": [
+    "N180.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 1260.626,
+   "end": 1264.511
+  },
+  {
+   "bab": "14 — Janji yang Belum Ditepati",
+   "spk": "Batu Agung",
+   "num": "276",
+   "text": "Dia juga sudah bangun.",
+   "voice": "Jon-Peters",
+   "files": [
+    "BA01.mp3"
+   ],
+   "speed": 1.0,
+   "newbab": false,
+   "start": 1264.691,
+   "end": 1266.113
+  },
+  {
+   "bab": "15 — Hari Terakhir",
+   "spk": "Narator",
+   "num": "277–278",
+   "text": "Seluruh kota dievakuasi. Jalanan dipenuhi mobil. Langit dipenuhi pengguna angin yang membantu membawa anak-anak dan orang tua.",
+   "voice": "Ganesh",
+   "files": [
+    "N181.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": true,
+   "start": 1266.713,
+   "end": 1273.747
+  },
+  {
+   "bab": "15 — Hari Terakhir",
+   "spk": "Narator",
+   "num": "277–278",
+   "text": "Ayah dan Ibu menemukanmu di tengah lapangan. Ibu langsung memelukmu.",
+   "voice": "Ganesh",
+   "files": [
+    "N182.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 1273.927,
+   "end": 1277.907
+  },
+  {
+   "bab": "15 — Hari Terakhir",
+   "spk": "Ibu",
+   "num": "279",
+   "text": "Kamu nggak apa-apa?",
+   "voice": "Zorin",
+   "files": [
+    "I03.mp3"
+   ],
+   "speed": 1.0,
+   "newbab": false,
+   "start": 1278.087,
+   "end": 1279.066
+  },
+  {
+   "bab": "15 — Hari Terakhir",
+   "spk": "Narator",
+   "num": "280–284",
+   "text": "Kamu mengangguk. Tapi sebenarnya kamu takut.",
+   "voice": "Ganesh",
+   "files": [
+    "N183.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 1279.246,
+   "end": 1282.261
+  },
+  {
+   "bab": "15 — Hari Terakhir",
+   "spk": "Narator",
+   "num": "280–284",
+   "text": "Gerhana semakin besar setiap kali ketujuh dewa menggunakan kekuatan mereka untuk menahan Asteria. Sebentar lagi bintang terakhir akan padam.",
+   "voice": "Ganesh",
+   "files": [
+    "N184.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 1282.441,
+   "end": 1289.62
+  },
+  {
+   "bab": "15 — Hari Terakhir",
+   "spk": "Narator",
+   "num": "280–284",
+   "text": "Ada satu cara untuk menghentikannya. Kamu bisa mengulang apa yang kamu lakukan seratus tahun lalu. Mengangkat Asteria lebih tinggi, menghentikan waktu lagi, dan mengorbankan seluruh kekuatanmu… termasuk nyawamu.",
+   "voice": "Ganesh",
+   "files": [
+    "N185.mp3",
+    "N186.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 1289.8,
+   "end": 1301.19
+  },
+  {
+   "bab": "15 — Hari Terakhir",
+   "spk": "Narator",
+   "num": "280–284",
+   "text": "Ketujuh dewa bisa menjaga kota itu selama seratus tahun berikutnya. Tapi kamu harus meninggalkan semuanya. Ayah. Ibu. Dimas. Dan Bambang.",
+   "voice": "Ganesh",
+   "files": [
+    "N187.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 1301.37,
+   "end": 1310.95
+  },
+  {
+   "bab": "15 — Hari Terakhir",
+   "spk": "Narator",
+   "num": "285–286",
+   "text": "Kamu pulang sebentar. Rumahmu masih sama seperti tadi pagi. Ada seragam yang belum dicuci. Piring bekas sarapan. Dan pe er matematika yang belum kamu kerjakan.",
+   "voice": "Ganesh",
+   "files": [
+    "N188.mp3"
+   ],
+   "speed": 1.05,
+   "newbab": false,
+   "start": 1311.13,
+   "end": 1320.538
+  },
+  {
+   "bab": "15 — Hari Terakhir",
+   "spk": "Narator",
+   "num": "285–286",
+   "text": "Kamu duduk di meja makan. Ibu meletakkan sepiring nasi goreng di depanmu. Makanan favoritmu.",
+   "voice": "Ganesh",
+   "files": [
+    "N189.mp3"
+   ],
+   "speed": 1.05,
+   "newbab": false,
+   "start": 1320.718,
+   "end": 1326.333
+  },
+  {
+   "bab": "15 — Hari Terakhir",
+   "spk": "Rexlox",
+   "num": "287",
+   "text": "Bu…",
+   "voice": "Rehan",
+   "files": [
+    "R23.mp3"
+   ],
+   "speed": 1.12,
+   "newbab": false,
+   "start": 1326.513,
+   "end": 1327.234
+  },
+  {
+   "bab": "15 — Hari Terakhir",
+   "spk": "Ibu",
+   "num": "288",
+   "text": "Hmm?",
+   "voice": "Zorin",
+   "files": [
+    "I04.mp3"
+   ],
+   "speed": 1.0,
+   "newbab": false,
+   "start": 1327.414,
+   "end": 1328.323
+  },
+  {
+   "bab": "15 — Hari Terakhir",
+   "spk": "Rexlox",
+   "num": "289",
+   "text": "Kalau ternyata dulu aku orang lain… sekarang aku masih anak Ibu, kan?",
+   "voice": "Rehan",
+   "files": [
+    "R24.mp3"
+   ],
+   "speed": 1.12,
+   "newbab": false,
+   "start": 1328.503,
+   "end": 1333.564
+  },
+  {
+   "bab": "15 — Hari Terakhir",
+   "spk": "Narator",
+   "num": "290",
+   "text": "Ibu berhenti mengaduk minumannya. Dia melepas kacamatamu perlahan. Menatap kedua matamu yang menyala tujuh warna.",
+   "voice": "Ganesh",
+   "files": [
+    "N190.mp3"
+   ],
+   "speed": 1.05,
+   "newbab": false,
+   "start": 1333.744,
+   "end": 1340.677
+  },
+  {
+   "bab": "15 — Hari Terakhir",
+   "spk": "Ibu",
+   "num": "291–292",
+   "text": "Ibu nggak tahu siapa Arka.",
+   "voice": "Zorin",
+   "files": [
+    "I05.mp3"
+   ],
+   "speed": 1.0,
+   "newbab": false,
+   "start": 1340.857,
+   "end": 1342.608
+  },
+  {
+   "bab": "15 — Hari Terakhir",
+   "spk": "Ibu",
+   "num": "291–292",
+   "text": "Yang Ibu tahu, kamu anak yang pernah bikin rumah kita naik ke atas brokoli.",
+   "voice": "Zorin",
+   "files": [
+    "I06.mp3"
+   ],
+   "speed": 1.0,
+   "newbab": false,
+   "start": 1342.788,
+   "end": 1347.808
+  },
+  {
+   "bab": "15 — Hari Terakhir",
+   "spk": "Narator",
+   "num": "293",
+   "text": "Kamu tertawa kecil.",
+   "voice": "Ganesh",
+   "files": [
+    "N191.mp3"
+   ],
+   "speed": 1.05,
+   "newbab": false,
+   "start": 1347.988,
+   "end": 1349.311
+  },
+  {
+   "bab": "15 — Hari Terakhir",
+   "spk": "Ibu",
+   "num": "294",
+   "text": "Anak yang takut disuntik. Yang nggak suka sayur. Yang setiap malam masih minta ditemenin tidur kalau habis nonton film horor.",
+   "voice": "Zorin",
+   "files": [
+    "I07.mp3"
+   ],
+   "speed": 1.0,
+   "newbab": false,
+   "start": 1349.491,
+   "end": 1357.521
+  },
+  {
+   "bab": "15 — Hari Terakhir",
+   "spk": "Narator",
+   "num": "295",
+   "text": "Ibu memelukmu.",
+   "voice": "Ganesh",
+   "files": [
+    "N192.mp3"
+   ],
+   "speed": 1.05,
+   "newbab": false,
+   "start": 1357.701,
+   "end": 1359.138
+  },
+  {
+   "bab": "15 — Hari Terakhir",
+   "spk": "Ibu",
+   "num": "296",
+   "text": "Kamu Rexlox. Anak Ibu.",
+   "voice": "Zorin",
+   "files": [
+    "I08.mp3"
+   ],
+   "speed": 1.0,
+   "newbab": false,
+   "start": 1359.318,
+   "end": 1361.868
+  },
+  {
+   "bab": "15 — Hari Terakhir",
+   "spk": "Narator",
+   "num": "297–298",
+   "text": "Untuk pertama kalinya sejak mengetahui semuanya, kamu menangis. Dan kali ini, nggak ada bangunan yang terangkat. Nggak ada petir. Nggak ada badai.",
+   "voice": "Ganesh",
+   "files": [
+    "N193.mp3"
+   ],
+   "speed": 1.05,
+   "newbab": false,
+   "start": 1362.048,
+   "end": 1371.249
+  },
+  {
+   "bab": "15 — Hari Terakhir",
+   "spk": "Narator",
+   "num": "297–298",
+   "text": "Cuma seorang anak berusia dua belas tahun yang belum ingin meninggalkan keluarganya.",
+   "voice": "Ganesh",
+   "files": [
+    "N194.mp3"
+   ],
+   "speed": 1.05,
+   "newbab": false,
+   "start": 1371.429,
+   "end": 1375.894
+  },
+  {
+   "bab": "16 — Pertarungan Terakhir",
+   "spk": "Narator",
+   "num": "299–304",
+   "text": "Ketika kamu kembali ke akademi, bintang terakhir mulai berkedip. Ketujuh dewa sudah kelelahan.",
+   "voice": "Ganesh",
+   "files": [
+    "N195.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": true,
+   "start": 1376.494,
+   "end": 1381.969
+  },
+  {
+   "bab": "16 — Pertarungan Terakhir",
+   "spk": "Narator",
+   "num": "299–304",
+   "text": "Gerhana muncul sepenuhnya dari bawah tanah. Tubuhnya lebih besar dari gunung! Mulutnya terbuka tepat di bawah Asteria.",
+   "voice": "Ganesh",
+   "files": [
+    "N196.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 1382.149,
+   "end": 1388.944
+  },
+  {
+   "bab": "16 — Pertarungan Terakhir",
+   "spk": "Narator",
+   "num": "299–304",
+   "text": "Kamu menarik napas panjang. Melepas kacamatamu. Dan terbang!",
+   "voice": "Ganesh",
+   "files": [
+    "N197.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 1389.124,
+   "end": 1392.793
+  },
+  {
+   "bab": "16 — Pertarungan Terakhir",
+   "spk": "Narator",
+   "num": "299–304",
+   "text": "Untuk pertama kalinya dalam hidupmu, kamu menggunakan seluruh kekuatan tanpa batas!",
+   "voice": "Ganesh",
+   "files": [
+    "N198.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 1392.973,
+   "end": 1397.228
+  },
+  {
+   "bab": "16 — Pertarungan Terakhir",
+   "spk": "Narator",
+   "num": "299–304",
+   "text": "Bara membungkus kedua tanganmu dengan api. Raksa memenuhi langit dengan petir. Tirta mengangkat air laut setinggi gedung pencakar langit. Batu Agung membentuk dua tangan raksasa dari pegunungan!",
+   "voice": "Ganesh",
+   "files": [
+    "N199.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 1397.408,
+   "end": 1407.42
+  },
+  {
+   "bab": "16 — Pertarungan Terakhir",
+   "spk": "Narator",
+   "num": "299–304",
+   "text": "Kamu menghantam Gerhana dengan semuanya! Ledakannya terlihat dari luar angkasa!",
+   "voice": "Ganesh",
+   "files": [
+    "N200.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 1407.6,
+   "end": 1411.803
+  },
+  {
+   "bab": "16 — Pertarungan Terakhir",
+   "spk": "Narator",
+   "num": "305–311",
+   "text": "Beberapa detik kemudian, asap menghilang. Gerhana masih berdiri. Dan sekarang ukurannya dua kali lebih besar!",
+   "voice": "Ganesh",
+   "files": [
+    "N201.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 1411.983,
+   "end": 1418.376
+  },
+  {
+   "bab": "16 — Pertarungan Terakhir",
+   "spk": "Narator",
+   "num": "305–311",
+   "text": "Sunyi benar. Setiap serangan hanya memberinya makanan.",
+   "voice": "Ganesh",
+   "files": [
+    "N202.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 1418.556,
+   "end": 1421.993
+  },
+  {
+   "bab": "16 — Pertarungan Terakhir",
+   "spk": "Narator",
+   "num": "305–311",
+   "text": "Kamu mencoba mengikatnya menggunakan akar. Dia memakan akar itu. Kamu menciptakan tornado. Dia menelannya. Kamu membuat ribuan salinan bayanganmu… dia melahap semuanya!",
+   "voice": "Ganesh",
+   "files": [
+    "N203.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 1422.173,
+   "end": 1431.128
+  },
+  {
+   "bab": "16 — Pertarungan Terakhir",
+   "spk": "Narator",
+   "num": "305–311",
+   "text": "Bintang terakhir padam. Asteria mulai jatuh!",
+   "voice": "Ganesh",
+   "files": [
+    "N204.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 1431.308,
+   "end": 1434.146
+  },
+  {
+   "bab": "16 — Pertarungan Terakhir",
+   "spk": "Narator",
+   "num": "305–311",
+   "text": "Kamu terbang ke bawah kota, mengulurkan kedua tangan… dan menangkapnya!",
+   "voice": "Ganesh",
+   "files": [
+    "N205.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 1434.326,
+   "end": 1437.705
+  },
+  {
+   "bab": "16 — Pertarungan Terakhir",
+   "spk": "Narator",
+   "num": "305–311",
+   "text": "Delapan puluh ribu manusia. Ribuan rumah. Seluruh kehidupan dari seratus tahun lalu. Semuanya sekarang berada di atas kedua tanganmu.",
+   "voice": "Ganesh",
+   "files": [
+    "N206.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 1437.885,
+   "end": 1445.817
+  },
+  {
+   "bab": "16 — Pertarungan Terakhir",
+   "spk": "Narator",
+   "num": "305–311",
+   "text": "Kamu mencoba menghentikan waktu. Jarum jam di seluruh kota berhenti. Burung-burung membeku di udara. Tetesan hujan diam di tempatnya.",
+   "voice": "Ganesh",
+   "files": [
+    "N207.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 1445.997,
+   "end": 1453.71
+  },
+  {
+   "bab": "16 — Pertarungan Terakhir",
+   "spk": "Narator",
+   "num": "312–314",
+   "text": "Tubuhmu mulai berubah menjadi partikel cahaya. Sama seperti seratus tahun lalu.",
+   "voice": "Ganesh",
+   "files": [
+    "N208.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 1453.89,
+   "end": 1458.331
+  },
+  {
+   "bab": "16 — Pertarungan Terakhir",
+   "spk": "Narator",
+   "num": "312–314",
+   "text": "Kamu memejamkan mata. Setidaknya kali ini kamu tahu apa yang akan terjadi.",
+   "voice": "Ganesh",
+   "files": [
+    "N209.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 1458.511,
+   "end": 1462.749
+  },
+  {
+   "bab": "16 — Pertarungan Terakhir",
+   "spk": "Narator",
+   "num": "312–314",
+   "text": "Kemudian kamu merasakan sesuatu melilit pergelangan tanganmu… sehelai rumput.",
+   "voice": "Ganesh",
+   "files": [
+    "N210.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 1462.929,
+   "end": 1467.143
+  },
+  {
+   "bab": "17 — Tenang Aku Pegangin",
+   "spk": "Narator",
+   "num": "315–316",
+   "text": "Kamu membuka mata. Dimas berada di atas salah satu pecahan bangunan yang melayang di dekatmu!",
+   "voice": "Ganesh",
+   "files": [
+    "N211.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": true,
+   "start": 1467.743,
+   "end": 1472.131
+  },
+  {
+   "bab": "17 — Tenang Aku Pegangin",
+   "spk": "Narator",
+   "num": "315–316",
+   "text": "Kamu menghentikan waktu di Asteria. Tapi Dimas masih berada di luar batas kota.",
+   "voice": "Ganesh",
+   "files": [
+    "N212.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 1472.311,
+   "end": 1476.627
+  },
+  {
+   "bab": "17 — Tenang Aku Pegangin",
+   "spk": "Rexlox",
+   "num": "317",
+   "text": "Dimas! Ngapain kamu di sini?!",
+   "voice": "Rehan",
+   "files": [
+    "R25.mp3"
+   ],
+   "speed": 1.12,
+   "newbab": false,
+   "start": 1476.807,
+   "end": 1478.841
+  },
+  {
+   "bab": "17 — Tenang Aku Pegangin",
+   "spk": "Dimas",
+   "num": "318",
+   "text": "Jemput kamu!",
+   "voice": "Beni",
+   "files": [
+    "D32.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 1479.021,
+   "end": 1479.92
+  },
+  {
+   "bab": "17 — Tenang Aku Pegangin",
+   "spk": "Rexlox",
+   "num": "319",
+   "text": "Kamu nggak bisa terbang!",
+   "voice": "Rehan",
+   "files": [
+    "R26.mp3"
+   ],
+   "speed": 1.12,
+   "newbab": false,
+   "start": 1480.1,
+   "end": 1481.299
+  },
+  {
+   "bab": "17 — Tenang Aku Pegangin",
+   "spk": "Dimas",
+   "num": "320",
+   "text": "Iya, aku baru ingat!",
+   "voice": "Beni",
+   "files": [
+    "D33.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 1481.479,
+   "end": 1483.028
+  },
+  {
+   "bab": "17 — Tenang Aku Pegangin",
+   "spk": "Narator",
+   "num": "321–322",
+   "text": "Pecahan bangunan itu mulai jatuh. Kamu menangkapnya menggunakan angin.",
+   "voice": "Ganesh",
+   "files": [
+    "N213.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 1483.208,
+   "end": 1486.974
+  },
+  {
+   "bab": "17 — Tenang Aku Pegangin",
+   "spk": "Narator",
+   "num": "321–322",
+   "text": "Dimas merangkak mendekat. Dia menumbuhkan rumput lagi. Dua meter. Itu batasnya.",
+   "voice": "Ganesh",
+   "files": [
+    "N214.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 1487.154,
+   "end": 1491.636
+  },
+  {
+   "bab": "17 — Tenang Aku Pegangin",
+   "spk": "Rexlox",
+   "num": "323",
+   "text": "Dim, kamu nggak bisa nahan kota sebesar ini.",
+   "voice": "Rehan",
+   "files": [
+    "R27.mp3"
+   ],
+   "speed": 1.12,
+   "newbab": false,
+   "start": 1491.816,
+   "end": 1494.864
+  },
+  {
+   "bab": "17 — Tenang Aku Pegangin",
+   "spk": "Narator",
+   "num": "324",
+   "text": "Dimas menggeleng.",
+   "voice": "Ganesh",
+   "files": [
+    "N215.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 1495.044,
+   "end": 1496.026
+  },
+  {
+   "bab": "17 — Tenang Aku Pegangin",
+   "spk": "Dimas",
+   "num": "325",
+   "text": "Aku nggak mau nahan kotanya.",
+   "voice": "Beni",
+   "files": [
+    "D34.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 1496.206,
+   "end": 1497.775
+  },
+  {
+   "bab": "17 — Tenang Aku Pegangin",
+   "spk": "Narator",
+   "num": "326",
+   "text": "Dia mengencangkan rumput di pergelangan tanganmu.",
+   "voice": "Ganesh",
+   "files": [
+    "N216.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 1497.955,
+   "end": 1500.116
+  },
+  {
+   "bab": "17 — Tenang Aku Pegangin",
+   "spk": "Dimas",
+   "num": "327",
+   "text": "Tenang, aku pegangin.",
+   "voice": "Beni",
+   "files": [
+    "D35.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 1500.296,
+   "end": 1501.928
+  },
+  {
+   "bab": "17 — Tenang Aku Pegangin",
+   "spk": "Narator",
+   "num": "328",
+   "text": "Selama beberapa detik, kamu cuma melihatnya. Kamu teringat hari pertama kalian bertemu. Ayunan yang putus. Sepatunya yang terlepas. Dan anak kecil yang tetap berlari meskipun tahu kekuatannya cuma dua meter.",
+   "voice": "Ganesh",
+   "files": [
+    "N217.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 1502.108,
+   "end": 1513.303
+  },
+  {
+   "bab": "17 — Tenang Aku Pegangin",
+   "spk": "Rexlox",
+   "num": "329",
+   "text": "Dim, kalau aku nggak ngelakuin ini, siapa yang bakal menahan kotanya?",
+   "voice": "Rehan",
+   "files": [
+    "R28.mp3"
+   ],
+   "speed": 1.12,
+   "newbab": false,
+   "start": 1513.483,
+   "end": 1517.642
+  },
+  {
+   "bab": "17 — Tenang Aku Pegangin",
+   "spk": "Narator",
+   "num": "330",
+   "text": "Dimas menunjuk ke bawah.",
+   "voice": "Ganesh",
+   "files": [
+    "N218.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 1517.822,
+   "end": 1519.101
+  },
+  {
+   "bab": "17 — Tenang Aku Pegangin",
+   "spk": "Dimas",
+   "num": "331",
+   "text": "Mereka.",
+   "voice": "Beni",
+   "files": [
+    "D36.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 1519.281,
+   "end": 1519.8
+  },
+  {
+   "bab": "17 — Tenang Aku Pegangin",
+   "spk": "Narator",
+   "num": "332–336",
+   "text": "Kamu melihat ke bawah. Raka berdiri di tengah lapangan. Di belakangnya ada ratusan murid akademi, ribuan warga kota, petugas penyelamat, guru, Ayah dan Ibu… bahkan Pak Satpam!",
+   "voice": "Ganesh",
+   "files": [
+    "N219.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 1519.98,
+   "end": 1529.962
+  },
+  {
+   "bab": "17 — Tenang Aku Pegangin",
+   "spk": "Narator",
+   "num": "332–336",
+   "text": "Sepanjang jalan, pengguna Batu Agung mengangkat pilar-pilar raksasa dari tanah. Pengguna Desir menciptakan aliran udara untuk memperlambat jatuhnya kota.",
+   "voice": "Ganesh",
+   "files": [
+    "N220.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 1530.142,
+   "end": 1537.462
+  },
+  {
+   "bab": "17 — Tenang Aku Pegangin",
+   "spk": "Narator",
+   "num": "332–336",
+   "text": "Pengguna Rimba menumbuhkan akar yang mengikat bangunan agar tetap utuh! Pengguna Tirta membentuk bantalan air di bawahnya!",
+   "voice": "Ganesh",
+   "files": [
+    "N221.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 1537.642,
+   "end": 1543.583
+  },
+  {
+   "bab": "17 — Tenang Aku Pegangin",
+   "spk": "Narator",
+   "num": "332–336",
+   "text": "Satu orang mungkin nggak cukup kuat. Tapi ada jutaan manusia di dunia yang mewarisi sebagian kecil kekuatanmu.",
+   "voice": "Ganesh",
+   "files": [
+    "N222.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 1543.763,
+   "end": 1550.019
+  },
+  {
+   "bab": "17 — Tenang Aku Pegangin",
+   "spk": "Narator",
+   "num": "332–336",
+   "text": "Dan akhirnya kamu mengerti. Seratus tahun lalu, kamu meminta ketujuh muridmu membagikan kekuatan mereka kepada manusia. Hari ini… mereka semua datang untuk membantu.",
+   "voice": "Ganesh",
+   "files": [
+    "N223.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 1550.199,
+   "end": 1559.616
+  },
+  {
+   "bab": "18 — Kekuatan Kedelapan",
+   "spk": "Narator",
+   "num": "337–343",
+   "text": "Untuk pertama kalinya, kamu melepaskan tanganmu dari Asteria. Kota itu tetap melayang. Mereka berhasil menahannya!",
+   "voice": "Ganesh",
+   "files": [
+    "N224.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": true,
+   "start": 1560.216,
+   "end": 1566.283
+  },
+  {
+   "bab": "18 — Kekuatan Kedelapan",
+   "spk": "Narator",
+   "num": "337–343",
+   "text": "Sekarang tinggal Gerhana. Kamu melihat makhluk itu. Kemudian melihat kedua tanganmu.",
+   "voice": "Ganesh",
+   "files": [
+    "N225.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 1566.463,
+   "end": 1571.471
+  },
+  {
+   "bab": "18 — Kekuatan Kedelapan",
+   "spk": "Narator",
+   "num": "337–343",
+   "text": "Selama ini kamu selalu mencoba menghancurkannya dengan kekuatan. Padahal semakin banyak kekuatan yang dia makan, semakin besar tubuhnya.",
+   "voice": "Ganesh",
+   "files": [
+    "N226.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 1571.651,
+   "end": 1578.946
+  },
+  {
+   "bab": "18 — Kekuatan Kedelapan",
+   "spk": "Narator",
+   "num": "337–343",
+   "text": "Kamu nggak perlu menghancurkannya! Kamu hanya perlu mengembalikannya ke keadaan sebelum dia memakan semuanya.",
+   "voice": "Ganesh",
+   "files": [
+    "N227.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 1579.126,
+   "end": 1584.008
+  },
+  {
+   "bab": "18 — Kekuatan Kedelapan",
+   "spk": "Narator",
+   "num": "337–343",
+   "text": "Kamu mengangkat satu tangan. Menggunakan kekuatan kedelapan. Waktu. Tapi kali ini, kamu nggak menghentikannya.",
+   "voice": "Ganesh",
+   "files": [
+    "N228.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 1584.188,
+   "end": 1590.328
+  },
+  {
+   "bab": "18 — Kekuatan Kedelapan",
+   "spk": "Narator",
+   "num": "337–343",
+   "text": "Kamu memutarnya kembali! Hanya untuk Gerhana.",
+   "voice": "Ganesh",
+   "files": [
+    "N229.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 1590.508,
+   "end": 1593.088
+  },
+  {
+   "bab": "18 — Kekuatan Kedelapan",
+   "spk": "Narator",
+   "num": "337–343",
+   "text": "Tubuh raksasa itu mulai mengecil! Petir yang pernah dia telan keluar dari tubuhnya. Kemudian api, air, angin. Seluruh energi yang dia kumpulkan selama seratus tahun kembali ke tempat asalnya!",
+   "voice": "Ganesh",
+   "files": [
+    "N230.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 1593.268,
+   "end": 1603.455
+  },
+  {
+   "bab": "18 — Kekuatan Kedelapan",
+   "spk": "Narator",
+   "num": "344–345",
+   "text": "Gerhana semakin kecil. Dari sebesar gunung, menjadi sebesar rumah, sebesar mobil, kemudian sebesar kepalan tangan. Dan akhirnya…",
+   "voice": "Ganesh",
+   "files": [
+    "N231.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 1603.635,
+   "end": 1610.754
+  },
+  {
+   "bab": "18 — Kekuatan Kedelapan",
+   "spk": "Narator",
+   "num": "344–345",
+   "text": "Seekor makhluk kecil berwarna hitam jatuh ke tanah. Dia punya dua telinga. Empat kaki. Dan sepasang mata bulat.",
+   "voice": "Ganesh",
+   "files": [
+    "N232.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 1610.934,
+   "end": 1617.193
+  },
+  {
+   "bab": "18 — Kekuatan Kedelapan",
+   "spk": "Dimas",
+   "num": "346",
+   "text": "Itu yang tadi mau makan satu kota?",
+   "voice": "Beni",
+   "files": [
+    "D37.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 1617.373,
+   "end": 1618.805
+  },
+  {
+   "bab": "18 — Kekuatan Kedelapan",
+   "spk": "Narator",
+   "num": "347",
+   "text": "Makhluk itu membuka mulut.",
+   "voice": "Ganesh",
+   "files": [
+    "N233.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 1618.985,
+   "end": 1620.428
+  },
+  {
+   "bab": "18 — Kekuatan Kedelapan",
+   "spk": "Gerhana",
+   "num": "348",
+   "text": "Meong.",
+   "voice": "Jonh",
+   "files": [
+    "G01.mp3"
+   ],
+   "speed": 1.0,
+   "newbab": false,
+   "start": 1620.608,
+   "end": 1621.143
+  },
+  {
+   "bab": "18 — Kekuatan Kedelapan",
+   "spk": "Narator",
+   "num": "349–350",
+   "text": "Kapten turun dari atas patung. Berjalan mendekatinya. Menggigit tengkuknya. Kemudian membawanya pergi.",
+   "voice": "Ganesh",
+   "files": [
+    "N234.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 1621.323,
+   "end": 1627.831
+  },
+  {
+   "bab": "18 — Kekuatan Kedelapan",
+   "spk": "Narator",
+   "num": "349–350",
+   "text": "Pak Satpam menghela napas panjang.",
+   "voice": "Ganesh",
+   "files": [
+    "N235.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 1628.011,
+   "end": 1630.169
+  },
+  {
+   "bab": "18 — Kekuatan Kedelapan",
+   "spk": "Satpam",
+   "num": "351",
+   "text": "Akhirnya ketemu juga anaknya.",
+   "voice": "Kang-Dede",
+   "files": [
+    "ST03.mp3"
+   ],
+   "speed": 1.0,
+   "newbab": false,
+   "start": 1630.349,
+   "end": 1632.429
+  },
+  {
+   "bab": "18 — Kekuatan Kedelapan",
+   "spk": "Narator",
+   "num": "352",
+   "text": "Kamu menatap Pak Satpam.",
+   "voice": "Ganesh",
+   "files": [
+    "N236.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 1632.609,
+   "end": 1633.993
+  },
+  {
+   "bab": "18 — Kekuatan Kedelapan",
+   "spk": "Rexlox",
+   "num": "353",
+   "text": "Bapak tahu?!",
+   "voice": "Rehan",
+   "files": [
+    "R29.mp3"
+   ],
+   "speed": 1.12,
+   "newbab": false,
+   "start": 1634.173,
+   "end": 1635.089
+  },
+  {
+   "bab": "18 — Kekuatan Kedelapan",
+   "spk": "Satpam",
+   "num": "354",
+   "text": "Bukan urusan saya.",
+   "voice": "Kang-Dede",
+   "files": [
+    "ST04.mp3"
+   ],
+   "speed": 1.0,
+   "newbab": false,
+   "start": 1635.269,
+   "end": 1636.517
+  },
+  {
+   "bab": "19 — Akhirnya Pulang",
+   "spk": "Narator",
+   "num": "355–356",
+   "text": "Asteria perlahan kembali ke tempat asalnya. Sungainya mengalir lagi. Burung-burung kembali terbang. Dan setelah seratus tahun, jarum jam di menara itu akhirnya bergerak.",
+   "voice": "Ganesh",
+   "files": [
+    "N237.mp3"
+   ],
+   "speed": 1.05,
+   "newbab": true,
+   "start": 1637.117,
+   "end": 1647.61
+  },
+  {
+   "bab": "19 — Akhirnya Pulang",
+   "spk": "Narator",
+   "num": "355–356",
+   "text": "Di atas jembatan, seorang anak perempuan sedang menunggu. Kamu berjalan mendekatinya. Dia melihatmu. Kemudian melipat kedua tangannya.",
+   "voice": "Ganesh",
+   "files": [
+    "N238.mp3"
+   ],
+   "speed": 1.05,
+   "newbab": false,
+   "start": 1647.79,
+   "end": 1656.253
+  },
+  {
+   "bab": "19 — Akhirnya Pulang",
+   "spk": "Lira",
+   "num": "357",
+   "text": "Kakak telat lagi.",
+   "voice": "Fena",
+   "files": [
+    "L03.mp3"
+   ],
+   "speed": 1.05,
+   "newbab": false,
+   "start": 1656.433,
+   "end": 1658.013
+  },
+  {
+   "bab": "19 — Akhirnya Pulang",
+   "spk": "Narator",
+   "num": "358",
+   "text": "Kamu tersenyum.",
+   "voice": "Ganesh",
+   "files": [
+    "N239.mp3"
+   ],
+   "speed": 1.05,
+   "newbab": false,
+   "start": 1658.193,
+   "end": 1659.362
+  },
+  {
+   "bab": "19 — Akhirnya Pulang",
+   "spk": "Rexlox",
+   "num": "359",
+   "text": "Maaf.",
+   "voice": "Rehan",
+   "files": [
+    "R30.mp3"
+   ],
+   "speed": 1.12,
+   "newbab": false,
+   "start": 1659.542,
+   "end": 1660.505
+  },
+  {
+   "bab": "19 — Akhirnya Pulang",
+   "spk": "Narator",
+   "num": "360–361",
+   "text": "Lira mengulurkan tangannya. Kamu menggenggamnya. Kali ini, kamu berhasil menjemputnya.",
+   "voice": "Ganesh",
+   "files": [
+    "N240.mp3"
+   ],
+   "speed": 1.05,
+   "newbab": false,
+   "start": 1660.685,
+   "end": 1666.703
+  },
+  {
+   "bab": "19 — Akhirnya Pulang",
+   "spk": "Narator",
+   "num": "360–361",
+   "text": "Di ujung jembatan, ketujuh dewa sudah menunggumu. Mereka mulai berlutut. Tapi kamu menghentikan mereka.",
+   "voice": "Ganesh",
+   "files": [
+    "N241.mp3"
+   ],
+   "speed": 1.05,
+   "newbab": false,
+   "start": 1666.883,
+   "end": 1674.072
+  },
+  {
+   "bab": "19 — Akhirnya Pulang",
+   "spk": "Rexlox",
+   "num": "362",
+   "text": "Udah. Berdiri aja.",
+   "voice": "Rehan",
+   "files": [
+    "R31.mp3"
+   ],
+   "speed": 1.12,
+   "newbab": false,
+   "start": 1674.252,
+   "end": 1675.87
+  },
+  {
+   "bab": "19 — Akhirnya Pulang",
+   "spk": "Narator",
+   "num": "363",
+   "text": "Raksa tersenyum. Untuk pertama kalinya, kamu melihat wajah Sunyi. Dia juga tersenyum.",
+   "voice": "Ganesh",
+   "files": [
+    "N242.mp3"
+   ],
+   "speed": 1.05,
+   "newbab": false,
+   "start": 1676.05,
+   "end": 1681.488
+  },
+  {
+   "bab": "20 — Level Nol",
+   "spk": "Narator",
+   "num": "364–367",
+   "text": "Beberapa minggu kemudian, kehidupanmu kembali normal. Hampir.",
+   "voice": "Ganesh",
+   "files": [
+    "N243.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": true,
+   "start": 1682.088,
+   "end": 1685.654
+  },
+  {
+   "bab": "20 — Level Nol",
+   "spk": "Narator",
+   "num": "364–367",
+   "text": "Sekarang kamu punya seorang adik perempuan yang secara teknis berusia lebih dari seratus tahun. Dimas masih level dua. Raka memintamu mengajarinya menggunakan petir.",
+   "voice": "Ganesh",
+   "files": [
+    "N244.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 1685.834,
+   "end": 1694.768
+  },
+  {
+   "bab": "20 — Level Nol",
+   "spk": "Narator",
+   "num": "364–367",
+   "text": "Dan kepala sekolah akhirnya mengganti kristal yang kamu rusak! Kamu diminta mengikuti ujian ulang.",
+   "voice": "Ganesh",
+   "files": [
+    "N245.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 1694.948,
+   "end": 1699.693
+  },
+  {
+   "bab": "20 — Level Nol",
+   "spk": "Narator",
+   "num": "364–367",
+   "text": "Kamu meletakkan tangan di atas kristal. Seluruh sekolah menunggu hasilnya.",
+   "voice": "Ganesh",
+   "files": [
+    "N246.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 1699.873,
+   "end": 1703.771
+  },
+  {
+   "bab": "20 — Level Nol",
+   "spk": "Penguji",
+   "num": "368",
+   "text": "Rexlox… level nol.",
+   "voice": "Everton",
+   "files": [
+    "P05.mp3"
+   ],
+   "speed": 1.2,
+   "newbab": false,
+   "start": 1703.951,
+   "end": 1705.83
+  },
+  {
+   "bab": "20 — Level Nol",
+   "spk": "Narator",
+   "num": "369",
+   "text": "Kamu menatap kristalnya. Dimas menatapmu. Kemudian penguji membalik mesin itu.",
+   "voice": "Ganesh",
+   "files": [
+    "N247.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 1706.01,
+   "end": 1711.003
+  },
+  {
+   "bab": "20 — Level Nol",
+   "spk": "Penguji",
+   "num": "370",
+   "text": "Oh, belum dicolok.",
+   "voice": "Everton",
+   "files": [
+    "P06.mp3"
+   ],
+   "speed": 1.2,
+   "newbab": false,
+   "start": 1711.183,
+   "end": 1712.985
+  },
+  {
+   "bab": "20 — Level Nol",
+   "spk": "Narator",
+   "num": "371–372",
+   "text": "Malamnya, Ibu memberikan kacamata baru. Kali ini kacamata biasa. Kamu sebenarnya nggak membutuhkannya lagi. Tapi setelah dua belas tahun, rasanya aneh kalau nggak memakainya.",
+   "voice": "Ganesh",
+   "files": [
+    "N248.mp3"
+   ],
+   "speed": 1.05,
+   "newbab": false,
+   "start": 1713.165,
+   "end": 1723.126
+  },
+  {
+   "bab": "20 — Level Nol",
+   "spk": "Narator",
+   "num": "371–372",
+   "text": "Kamu duduk di depan akuarium Bambang. Kemudian bersin.",
+   "voice": "Ganesh",
+   "files": [
+    "N249.mp3"
+   ],
+   "speed": 1.05,
+   "newbab": false,
+   "start": 1723.306,
+   "end": 1726.816
+  },
+  {
+   "bab": "20 — Level Nol",
+   "spk": "Rexlox",
+   "num": "373",
+   "text": "Hatsyuu!",
+   "voice": "Rehan",
+   "files": [
+    "R32.mp3"
+   ],
+   "speed": 1.12,
+   "newbab": false,
+   "start": 1726.996,
+   "end": 1728.397
+  },
+  {
+   "bab": "20 — Level Nol",
+   "spk": "Narator",
+   "num": "374",
+   "text": "Pelangi kecil muncul di atas kepalamu. Dimas tertawa. Lira mengambil foto. Dan Bambang melihat ke arah mereka.",
+   "voice": "Ganesh",
+   "files": [
+    "N250.mp3"
+   ],
+   "speed": 1.05,
+   "newbab": false,
+   "start": 1728.577,
+   "end": 1735.705
+  },
+  {
+   "bab": "20 — Level Nol",
+   "spk": "Bambang",
+   "num": "375",
+   "text": "Berisik.",
+   "voice": "Drew",
+   "files": [
+    "B01.mp3"
+   ],
+   "speed": 1.0,
+   "newbab": false,
+   "start": 1735.885,
+   "end": 1736.897
+  },
+  {
+   "bab": "20 — Level Nol",
+   "spk": "Narator",
+   "num": "376",
+   "text": "Kamu perlahan menoleh ke arah akuarium.",
+   "voice": "Ganesh",
+   "files": [
+    "N251.mp3"
+   ],
+   "speed": 1.05,
+   "newbab": false,
+   "start": 1737.077,
+   "end": 1739.56
+  },
+  {
+   "bab": "20 — Level Nol",
+   "spk": "Rexlox",
+   "num": "377",
+   "text": "Kamu bisa ngomong?!",
+   "voice": "Rehan",
+   "files": [
+    "R33.mp3"
+   ],
+   "speed": 1.12,
+   "newbab": false,
+   "start": 1739.74,
+   "end": 1740.991
+  },
+  {
+   "bab": "20 — Level Nol",
+   "spk": "Bambang",
+   "num": "378",
+   "text": "Dari dulu.",
+   "voice": "Drew",
+   "files": [
+    "B02.mp3"
+   ],
+   "speed": 1.0,
+   "newbab": false,
+   "start": 1741.171,
+   "end": 1742.059
+  },
+  {
+   "bab": "20 — Level Nol",
+   "spk": "Rexlox",
+   "num": "379",
+   "text": "Terus kenapa selama ini diam?!",
+   "voice": "Rehan",
+   "files": [
+    "R34.mp3"
+   ],
+   "speed": 1.12,
+   "newbab": false,
+   "start": 1742.239,
+   "end": 1744.019
+  },
+  {
+   "bab": "20 — Level Nol",
+   "spk": "Bambang",
+   "num": "380",
+   "text": "Kamu nggak pernah nanya.",
+   "voice": "Drew",
+   "files": [
+    "B03.mp3"
+   ],
+   "speed": 1.0,
+   "newbab": false,
+   "start": 1744.199,
+   "end": 1745.487
+  },
+  {
+   "bab": "20 — Level Nol",
+   "spk": "Narator",
+   "num": "381",
+   "text": "Kalau kamu bisa memilih satu dari tujuh kekuatan dewa, kamu mau kekuatan yang mana? Tulis di kolom komentar bersama kata rahasia yang kamu temukan!",
+   "voice": "Ganesh",
+   "files": [
+    "N252.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 1745.667,
+   "end": 1752.523
+  },
+  {
+   "bab": "20 — Level Nol",
+   "spk": "Narator",
+   "num": "382–384",
+   "text": "Dan ngomong-ngomong… masih ingat mesin yang mendeteksi delapan genetik dewa?",
+   "voice": "Ganesh",
+   "files": [
+    "N253.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 1752.703,
+   "end": 1756.481
+  },
+  {
+   "bab": "20 — Level Nol",
+   "spk": "Narator",
+   "num": "382–384",
+   "text": "Malam itu, kepala sekolah akhirnya berhasil memperbaikinya. Dia menyalakan mesin tersebut. Hasil pemeriksaanmu muncul kembali. Delapan genetik.",
+   "voice": "Ganesh",
+   "files": [
+    "N254.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 1756.661,
+   "end": 1764.663
+  },
+  {
+   "bab": "20 — Level Nol",
+   "spk": "Narator",
+   "num": "382–384",
+   "text": "Kemudian mesin itu berbunyi sekali lagi.",
+   "voice": "Ganesh",
+   "files": [
+    "N255.mp3"
+   ],
+   "speed": 1.15,
+   "newbab": false,
+   "start": 1764.843,
+   "end": 1767.516
+  },
+  {
+   "bab": "20 — Level Nol",
+   "spk": "Mesin",
+   "num": "385",
+   "text": "Genetik kesembilan terdeteksi. Lokasi… akuarium Rexlox.",
+   "voice": "Danny",
+   "files": [
+    "M05.mp3"
+   ],
+   "speed": 1.1,
+   "newbab": false,
+   "start": 1767.696,
+   "end": 1772.244
+  },
+  {
+   "bab": "20 — Level Nol",
+   "spk": "Bambang",
+   "num": "386",
+   "text": "Aduh.",
+   "voice": "Drew",
+   "files": [
+    "B04.mp3"
+   ],
+   "speed": 1.0,
+   "newbab": false,
+   "start": 1772.424,
+   "end": 1773.281
+  }
+ ]
+}

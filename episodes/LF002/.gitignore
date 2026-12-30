@@ -1,3 +1,18 @@
 audio/work/
 node_modules
 out/
+# LF002 working outputs (regenerable or large)
+!film/out/
+film/out/*
+!film/out/lines.json
+!film/out/mouth.json
+!film/out/plan.json
+!film/out/LF002.srt
+!film/out/narasi.mp3
+film/backup/
+produksi/final/bed.wav
+sinema/*/out/
+__pycache__/
+public/sinema/
+public/narasi.mp3
+public/narasi.mp3.sha256
