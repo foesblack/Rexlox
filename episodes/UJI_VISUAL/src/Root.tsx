@@ -5,6 +5,7 @@ import { Episode } from './Episode';
 import { Stage3D } from './Stage3D';
 import { createLineup } from './lineup';
 import { Uji } from './uji/Uji';
+import { Aksi } from './uji/Aksi';
 
 const Lineup = () => (
 	<AbsoluteFill style={{ backgroundColor: '#000' }}>
@@ -19,6 +20,7 @@ const FPS = 30;
  */
 export const RemotionRoot = () => (
 	<>
+	<Composition id="AKSI" component={Aksi} width={1080} height={1920} fps={FPS} durationInFrames={420} />
 	<Composition id="UJI" component={Uji} width={1080} height={1920} fps={FPS} durationInFrames={300} />
 	<Composition id="LINEUP" component={Lineup} width={1080} height={1920} fps={FPS} durationInFrames={60} />
 	<Composition

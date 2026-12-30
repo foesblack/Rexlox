@@ -16,6 +16,7 @@ Semua animasi wajib mengikuti dokumen ini.
    - Detail yang tidak terlihat jelas di gambar master ditandai **BELUM DITENTUKAN**. Detail seperti itu tidak boleh dikarang. Minta konfirmasi atau referensi tambahan dulu.
 2. **Rexlox adalah satu-satunya karakter utama permanen.** Jangan membuat karakter utama baru atau versi alternatif Rexlox.
 3. **Desain master tidak boleh diubah.** Bentuk, warna, proporsi, dan aksesori tetap sama di setiap episode dan setiap scene.
+   - **Pengecualian: kostum mengikuti tema** (keputusan pemilik, 29 Desember 2026). Ciri tetap Rexlox hanya **goggles biru** dan **rambut hitam runcing** (bentuk dan warnanya mengikuti dokumen ini), ditambah gaya wajah §1 dan §6. **Warna kulit, baju, celana, dan sepatu mengikuti tema episode** (contoh: jaket seragam di episode akademi). Dalam satu episode kostumnya tetap sama di setiap scene. Logo "R" **tidak dipakai** pada kostum tema (keputusan pemilik, 30 Desember 2026).
 4. Gaya visual **2D SVG, blocky ala Roblox R6**, dengan outline gelap tegas. Tidak memakai gambar AI dan tidak memakai anatomi manusia realistis.
    - **Pengecualian: Gaya 3D** (keputusan pemilik, 5 Desember 2026). Di episode bergaya 3D ([`STYLE_3D.md`](STYLE_3D.md)), Rexlox digambar sebagai **model 3D** (§9). Desainnya tetap sama: warna, proporsi, tampak depan, dan aksesori mengikuti dokumen ini. Yang berbeda hanya cara render: cahaya dan bayangan lembut, tanpa outline.
 5. Semua bagian tubuh harus selalu ada dan konsisten, kecuali naskah secara eksplisit meminta sebaliknya.
