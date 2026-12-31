@@ -1,0 +1,12 @@
+{
+  "name": "Rexlox_Akademi",
+  "h": 1.68,
+  "count": 10884,
+  "author": "Astra / OpenAI untuk REXLOX",
+  "date": "2026-12-30",
+  "tools": "Three.js 0.170, GLTFExporter, NumPy, Pillow, Embreex. Blender 4.3.2 untuk inspeksi.",
+  "source": "build.mjs dan bake.py, geometri dan tekstur programatis, tanpa gambar AI, tanpa model unduhan",
+  "license": "Internal REXLOX. Penggunaan, adaptasi dan render komersial oleh tim untuk produksi REXLOX. Tidak untuk redistribusi model terpisah.",
+  "sha256": "89eb6e5d136aca630e1ab5cacb2ad8bb389664236204449285ee65572f1ac8c5",
+  "version": 3
+}

@@ -1,0 +1,30 @@
+<!doctype html><meta charset="utf-8"><title>LF002 • Arena</title>
+<style>body{margin:0;background:#131724}canvas{width:100vw;display:block}</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+import * as T from 'three'
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js'
+import {actor} from './01_Cast/actor.mjs'
+import {batch} from './kit.mjs'
+import {motion} from './10_Motion/motion.mjs'
+import {crowd} from './08_Crowd/crowd.mjs'
+import {fx} from './09_VFX/vfx.mjs'
+import {frame} from './11_Camera/camera.mjs'
+import {weather} from './07_Nature/weather.mjs'
+const scene=new T.Scene(),cam=new T.PerspectiveCamera(45,16/9,.025,150),renderer=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true})
+renderer.setSize(1280,720,false);document.body.appendChild(renderer.domElement)
+scene.background=new T.Color(0x73b9ff)
+const url=n=>'01_Cast/public/assets/LF002/'+n+'.glb'
+const [a,b,stage]=await Promise.all([actor(url('Raka')),actor(url('Rexlox_Akademi')),new GLTFLoader().loadAsync('04_Sets/Arena.glb')])
+const p=motion(a),q=motion(b),fans=crowd(),bolt=fx('bolt'),dust=weather('debris',22),key=new T.DirectionalLight(0xffedcd,2),light=new T.PointLight(0x51aaff,9,4)
+key.position.set(-3,7,4);light.position.set(1,1.1,.6)
+scene.add(batch(stage.scene),a.root,b.root,fans.root,bolt.root,dust.root,key,light,new T.HemisphereLight(0xffffff,0xd4d2ef,1.55))
+a.root.position.set(-2.35,.06,0);b.root.position.set(2.35,.06,0);a.root.rotation.y=1.26;b.root.rotation.y=-1.21
+bolt.root.position.set(-1.79,1.21,.17);bolt.root.rotation.z=-1.646;dust.root.position.set(2,.06,0)
+window.seek=u=>{
+ p('cast_4',u);q('guard_3',u);fans.update(u,'gasp');bolt.update(u);dust.update(Math.max(0,u-.47))
+ bolt.root.visible=u>.32&&u<.75;bolt.root.scale.y=.91*Math.min(1,Math.max(.001,(u-.32)*5));light.intensity=bolt.root.visible?9:0
+ frame(cam,'duel',[0,1,0],u,[],.32);cam.position.multiplyScalar(.52);cam.lookAt(0,1,0);renderer.render(scene,cam)
+}
+seek(.56);window.ready=true
+</script>

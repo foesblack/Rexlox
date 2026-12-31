@@ -1,0 +1,30 @@
+Raksa 0 0 -3.1735581594015258e-9 2.3199999870647376 16 5
+Bara 0 0 2.6745566461299884e-9 2.3599999883912854 16 5
+Tirta 0 0 6.379093208752685e-10 2.219999985567303 16 5
+Desir 0 0 5.566413892664448e-9 2.2300000115137983 16 5
+Rimba 0 0 -2.7028742077424042e-9 2.239999993232499 16 5
+Batu_Agung 0 0 4.681145854442166e-9 2.3900000356573408 16 5
+Sunyi 0 0 -5.574159707175489e-9 2.2599999868798686 16 5
+Gerhana 0 0 1.2270642374176594e-8 3.500000017178899 23 5
+Gerhana_Kucing 0 0 1.0716271820340431e-9 0.45999998651966906 23 5
+Bambang 0 0 -9.430560325707216e-10 0.254999999056944 11 5
+Raksa fit and expression pass
+Bara fit and expression pass
+Tirta fit and expression pass
+Desir fit and expression pass
+Rimba fit and expression pass
+Batu_Agung fit and expression pass
+Sunyi fit and expression pass
+Gerhana fit and expression pass
+Gerhana_Kucing fit and expression pass
+Bambang fit and expression pass
+Raksa idle,salute,cast deterministic poses OK
+Bara idle,salute,cast deterministic poses OK
+Tirta idle,salute,cast deterministic poses OK
+Desir idle,salute,cast deterministic poses OK
+Rimba idle,salute,cast deterministic poses OK
+Batu_Agung idle,salute,cast deterministic poses OK
+Sunyi idle,salute,cast deterministic poses OK
+Gerhana tail_sway,tilt deterministic poses OK
+Gerhana_Kucing tail_sway,tilt deterministic poses OK
+Bambang swim,tilt deterministic poses OK

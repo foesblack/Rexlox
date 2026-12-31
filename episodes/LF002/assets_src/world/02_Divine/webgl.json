@@ -1,0 +1,119 @@
+[
+  {
+    "name": "Raksa",
+    "clips": [
+      "idle",
+      "salute",
+      "cast"
+    ],
+    "draws": 20,
+    "triangles": 9540,
+    "maps": 7,
+    "ao": 1
+  },
+  {
+    "name": "Bara",
+    "clips": [
+      "idle",
+      "salute",
+      "cast"
+    ],
+    "draws": 20,
+    "triangles": 11268,
+    "maps": 9,
+    "ao": 1
+  },
+  {
+    "name": "Tirta",
+    "clips": [
+      "idle",
+      "salute",
+      "cast"
+    ],
+    "draws": 22,
+    "triangles": 10424,
+    "maps": 7,
+    "ao": 1
+  },
+  {
+    "name": "Desir",
+    "clips": [
+      "idle",
+      "salute",
+      "cast"
+    ],
+    "draws": 19,
+    "triangles": 10100,
+    "maps": 7,
+    "ao": 1
+  },
+  {
+    "name": "Rimba",
+    "clips": [
+      "idle",
+      "salute",
+      "cast"
+    ],
+    "draws": 23,
+    "triangles": 11344,
+    "maps": 7,
+    "ao": 1
+  },
+  {
+    "name": "Batu_Agung",
+    "clips": [
+      "idle",
+      "salute",
+      "cast"
+    ],
+    "draws": 21,
+    "triangles": 10580,
+    "maps": 7,
+    "ao": 1
+  },
+  {
+    "name": "Sunyi",
+    "clips": [
+      "idle",
+      "salute",
+      "cast"
+    ],
+    "draws": 19,
+    "triangles": 10044,
+    "maps": 7,
+    "ao": 1
+  },
+  {
+    "name": "Gerhana",
+    "clips": [
+      "tail_sway",
+      "tilt"
+    ],
+    "draws": 20,
+    "triangles": 8832,
+    "maps": 6,
+    "ao": 1
+  },
+  {
+    "name": "Gerhana_Kucing",
+    "clips": [
+      "tail_sway",
+      "tilt"
+    ],
+    "draws": 18,
+    "triangles": 6880,
+    "maps": 5,
+    "ao": 1
+  },
+  {
+    "name": "Bambang",
+    "clips": [
+      "swim",
+      "tilt"
+    ],
+    "draws": 15,
+    "triangles": 4628,
+    "maps": 2,
+    "ao": 1
+  }
+]

@@ -1,0 +1,422 @@
+{
+  "newPacks": {
+    "author": "Astra / OpenAI untuk REXLOX",
+    "date": "2026-12-30",
+    "tools": "Three.js 0.170 GLTFExporter",
+    "source": "Geometri programatis asli tanpa gambar AI",
+    "license": "Internal REXLOX. Boleh disunting dan digunakan dalam produksi REXLOX termasuk video komersial.",
+    "units": "meters Y up"
+  },
+  "files": [
+    {
+      "path": "01_Cast/public/assets/LF002/Ayah.glb",
+      "sha256": "06184951f379889d1cc85bc66758a523dfb700429c744e07be1893f5529f8488",
+      "metadata": "01_Cast/public/assets/LF002/Ayah.glb.json"
+    },
+    {
+      "path": "01_Cast/public/assets/LF002/Dimas.glb",
+      "sha256": "79b94510b62fd1583ef1288ad9089e34e779f9d378a3a7cbc78fcb24136f3e6e",
+      "metadata": "01_Cast/public/assets/LF002/Dimas.glb.json"
+    },
+    {
+      "path": "01_Cast/public/assets/LF002/Ibu.glb",
+      "sha256": "a6b0b2f6a7c2601f162e2f25130514a0bafd2c73e9df017ba1a6108c860c114b",
+      "metadata": "01_Cast/public/assets/LF002/Ibu.glb.json"
+    },
+    {
+      "path": "01_Cast/public/assets/LF002/Lira.glb",
+      "sha256": "cf036ba812cb1f7a438f2565884e73ff388b25ae7d12782d65242475fd62140d",
+      "metadata": "01_Cast/public/assets/LF002/Lira.glb.json"
+    },
+    {
+      "path": "01_Cast/public/assets/LF002/Raka.glb",
+      "sha256": "5e26d805317b1169bee0ffedc17a7ce96432e16561f645c728463c9b68b09cb2",
+      "metadata": "01_Cast/public/assets/LF002/Raka.glb.json"
+    },
+    {
+      "path": "01_Cast/public/assets/LF002/Rexlox_Akademi.glb",
+      "sha256": "89eb6e5d136aca630e1ab5cacb2ad8bb389664236204449285ee65572f1ac8c5",
+      "metadata": "01_Cast/public/assets/LF002/Rexlox_Akademi.glb.json"
+    },
+    {
+      "path": "01_Cast/public/assets/LF002/Rexlox_Divine.glb",
+      "sha256": "e06a9055700ba1e4633d38e8ea7d1d0e6b9828812f61cf72e4fa35a05ffcaa27",
+      "metadata": "01_Cast/public/assets/LF002/Rexlox_Divine.glb.json"
+    },
+    {
+      "path": "02_Divine/public/assets/LF002/Bambang.glb",
+      "sha256": "c79b5c40e557cce2b79de435552849ad9ca52978794ea7fee8328467dd5efccf",
+      "metadata": "02_Divine/public/assets/LF002/Bambang.glb.json"
+    },
+    {
+      "path": "02_Divine/public/assets/LF002/Bara.glb",
+      "sha256": "2953a8088dec54433c2c6cc9bcea9c4f1e11d0bfa06b961c67004eefb2962f29",
+      "metadata": "02_Divine/public/assets/LF002/Bara.glb.json"
+    },
+    {
+      "path": "02_Divine/public/assets/LF002/Batu_Agung.glb",
+      "sha256": "1d327dadd2420e88a4ba3c97635b7197a189d9f2d7ce1acedc511599dec99825",
+      "metadata": "02_Divine/public/assets/LF002/Batu_Agung.glb.json"
+    },
+    {
+      "path": "02_Divine/public/assets/LF002/Desir.glb",
+      "sha256": "1554d3fa44538f2b972c66cff252b691a8b7438f2e8159684ff8922ac371e24f",
+      "metadata": "02_Divine/public/assets/LF002/Desir.glb.json"
+    },
+    {
+      "path": "02_Divine/public/assets/LF002/Gerhana.glb",
+      "sha256": "3678fbc784b1cb6d3805b4146173ef1f2acf4b20a2047c1dc3713f42f2c71403",
+      "metadata": "02_Divine/public/assets/LF002/Gerhana.glb.json"
+    },
+    {
+      "path": "02_Divine/public/assets/LF002/Gerhana_Kucing.glb",
+      "sha256": "47fc8010d176eddd2405f59b199ee84b0f3a5dccf83880554c08b6375e894231",
+      "metadata": "02_Divine/public/assets/LF002/Gerhana_Kucing.glb.json"
+    },
+    {
+      "path": "02_Divine/public/assets/LF002/Raksa.glb",
+      "sha256": "26d7e33300fdb446553bddcf47d6258346d85eebca1d29da5198f4ef6ef8d4bf",
+      "metadata": "02_Divine/public/assets/LF002/Raksa.glb.json"
+    },
+    {
+      "path": "02_Divine/public/assets/LF002/Rimba.glb",
+      "sha256": "87e334f8de42af673dc8f1e0beb0b4125571e3495c5a865eb3937f21fd896e1c",
+      "metadata": "02_Divine/public/assets/LF002/Rimba.glb.json"
+    },
+    {
+      "path": "02_Divine/public/assets/LF002/Sunyi.glb",
+      "sha256": "b770f5026d8b0f04e9d3fa0a8f2a992951c8f6391aa9ef06bc1d468c471186c6",
+      "metadata": "02_Divine/public/assets/LF002/Sunyi.glb.json"
+    },
+    {
+      "path": "02_Divine/public/assets/LF002/Tirta.glb",
+      "sha256": "e4772d2236a8370912d14b6a91c6fbf1ce02efe1ec79c8e101bc0abd2a5f68b7",
+      "metadata": "02_Divine/public/assets/LF002/Tirta.glb.json"
+    },
+    {
+      "path": "03_Expansion/public/assets/LF002/Dimas_06.glb",
+      "sha256": "1f0cec6a198ef224bd0ee707f51edae9ef3eddf129920b45cf2bf901dde4a9fd",
+      "metadata": "03_Expansion/public/assets/LF002/Dimas_06.glb.json"
+    },
+    {
+      "path": "03_Expansion/public/assets/LF002/Dimas_10.glb",
+      "sha256": "029fb23ae64254b1932455356ebccae9ba6bb825547765e6f3800c3b9264d100",
+      "metadata": "03_Expansion/public/assets/LF002/Dimas_10.glb.json"
+    },
+    {
+      "path": "03_Expansion/public/assets/LF002/Dokter.glb",
+      "sha256": "97fe385cd7e934b9960e9e9e9470edab5a520acaa636224ac04defd5cb75053e",
+      "metadata": "03_Expansion/public/assets/LF002/Dokter.glb.json"
+    },
+    {
+      "path": "03_Expansion/public/assets/LF002/Kepala_Sekolah.glb",
+      "sha256": "8132d4d36f0679639b7666aa7ba7b448e92c10d645c2dba9d174fea3f92ecb34",
+      "metadata": "03_Expansion/public/assets/LF002/Kepala_Sekolah.glb.json"
+    },
+    {
+      "path": "03_Expansion/public/assets/LF002/Nelayan.glb",
+      "sha256": "01dec93697214438be6793157428758175d6689817a191610ddc019749c147f6",
+      "metadata": "03_Expansion/public/assets/LF002/Nelayan.glb.json"
+    },
+    {
+      "path": "03_Expansion/public/assets/LF002/Penguji.glb",
+      "sha256": "db1f2c7669ffe4c0ce3e94ffebc4b549bcc5aa2683cbd50c48345c7691bea898",
+      "metadata": "03_Expansion/public/assets/LF002/Penguji.glb.json"
+    },
+    {
+      "path": "03_Expansion/public/assets/LF002/Penumpang.glb",
+      "sha256": "ea4d6652447b780d6a4e53cbbcfd24cdfcebd4b63e1ce7d08de16a4732389b2e",
+      "metadata": "03_Expansion/public/assets/LF002/Penumpang.glb.json"
+    },
+    {
+      "path": "03_Expansion/public/assets/LF002/Perawat.glb",
+      "sha256": "ab0e1ef9b9e05b436179833def835c5306b28704d0e3f5eb35de9a6fff865216",
+      "metadata": "03_Expansion/public/assets/LF002/Perawat.glb.json"
+    },
+    {
+      "path": "03_Expansion/public/assets/LF002/Petugas.glb",
+      "sha256": "c7d2461c4c06908cd887165c23f768aa3e6f52a81346792b040768e2aebe3514",
+      "metadata": "03_Expansion/public/assets/LF002/Petugas.glb.json"
+    },
+    {
+      "path": "03_Expansion/public/assets/LF002/Pilot.glb",
+      "sha256": "1accb0e959c9146ee38e22b77726a3b9693f4e47a23e1ed6b2e77895d541d808",
+      "metadata": "03_Expansion/public/assets/LF002/Pilot.glb.json"
+    },
+    {
+      "path": "03_Expansion/public/assets/LF002/Rexlox_02.glb",
+      "sha256": "5de36432d52e855c649a16798130caf85b9ad2560328d795319ba11cc5d04c8a",
+      "metadata": "03_Expansion/public/assets/LF002/Rexlox_02.glb.json"
+    },
+    {
+      "path": "03_Expansion/public/assets/LF002/Rexlox_04.glb",
+      "sha256": "a76731571dfe623dc665ad8b428fc0f00a22dcb5c20f3bb4a08ecf5c6ca7283d",
+      "metadata": "03_Expansion/public/assets/LF002/Rexlox_04.glb.json"
+    },
+    {
+      "path": "03_Expansion/public/assets/LF002/Rexlox_06.glb",
+      "sha256": "661d16aa5cb465d1dd950dc75cc47416c46673325a07069d11a699a5c6133ed1",
+      "metadata": "03_Expansion/public/assets/LF002/Rexlox_06.glb.json"
+    },
+    {
+      "path": "03_Expansion/public/assets/LF002/Rexlox_08.glb",
+      "sha256": "41852a243b9f0c7623cb47ef520f67b9118caf5a0e191c96ce74fa11a7942b22",
+      "metadata": "03_Expansion/public/assets/LF002/Rexlox_08.glb.json"
+    },
+    {
+      "path": "03_Expansion/public/assets/LF002/Rexlox_10.glb",
+      "sha256": "fe111fe104398d823e4c773aeefb5136bfadc61c4a4986f1dc850bdd3bf82e05",
+      "metadata": "03_Expansion/public/assets/LF002/Rexlox_10.glb.json"
+    },
+    {
+      "path": "03_Expansion/public/assets/LF002/Rexlox_Bayi.glb",
+      "sha256": "07e5960ac5702ea5c3b33c69465c67b218e460487c791a7de0b61f355edd1089",
+      "metadata": "03_Expansion/public/assets/LF002/Rexlox_Bayi.glb.json"
+    },
+    {
+      "path": "03_Expansion/public/assets/LF002/Rexlox_Dewasa.glb",
+      "sha256": "f9650718ab8ff1b3aa797425c0cdd999f79169da50ee3c4ee7d05752a0046e07",
+      "metadata": "03_Expansion/public/assets/LF002/Rexlox_Dewasa.glb.json"
+    },
+    {
+      "path": "03_Expansion/public/assets/LF002/Satpam.glb",
+      "sha256": "b1ea70657703d1aa3d9010640141e1127b65237c4d2a6480db71f4583ea9102b",
+      "metadata": "03_Expansion/public/assets/LF002/Satpam.glb.json"
+    },
+    {
+      "path": "04_Sets/Academy.glb",
+      "sha256": "9492e4cc94608fe330ea96242130a7b4a0fa2fc2c9fce92216399a295fa42d71",
+      "metadata": "04_Sets/Academy.glb.json"
+    },
+    {
+      "path": "04_Sets/Airport.glb",
+      "sha256": "0d04c896a8d4179c6c60b41650c1f32aebfc68f3f2caaab05f01ffe2e517582e",
+      "metadata": "04_Sets/Airport.glb.json"
+    },
+    {
+      "path": "04_Sets/Arena.glb",
+      "sha256": "436ab72da2e96895ebc8e17f9e7bb01a38ecb8d5dbcf0ebbee6fda367fc60c83",
+      "metadata": "04_Sets/Arena.glb.json"
+    },
+    {
+      "path": "04_Sets/Bedroom.glb",
+      "sha256": "1bce3b1ac3ffa4accf3832a665e1a9cfde3c8578c0561c2a65d1ad0071d14752",
+      "metadata": "04_Sets/Bedroom.glb.json"
+    },
+    {
+      "path": "04_Sets/Cabin.glb",
+      "sha256": "25452ccfee0fec6a1135ccfa2fbca219424a079a7bac44e0d81e6a93098595a1",
+      "metadata": "04_Sets/Cabin.glb.json"
+    },
+    {
+      "path": "04_Sets/City.glb",
+      "sha256": "368306e360a952f666a91b8148a82cf203dd933ef23c7d31f301eac25c75a3b5",
+      "metadata": "04_Sets/City.glb.json"
+    },
+    {
+      "path": "04_Sets/Classroom.glb",
+      "sha256": "93771bb67860380941b666603460c67fe190eaeb5815066b7856c92c6a53e979",
+      "metadata": "04_Sets/Classroom.glb.json"
+    },
+    {
+      "path": "04_Sets/CrystalHall.glb",
+      "sha256": "36c6c1bdcadc4f7dd4e032c3361f5a455f69fd60ce1f4636c2341860fe693225",
+      "metadata": "04_Sets/CrystalHall.glb.json"
+    },
+    {
+      "path": "04_Sets/DivineRealm.glb",
+      "sha256": "992a2bbeb1cd00b66665a13156e4267b61c6c17591d198b8d5f147d8432c8f0d",
+      "metadata": "04_Sets/DivineRealm.glb.json"
+    },
+    {
+      "path": "04_Sets/Eclipse.glb",
+      "sha256": "600ba3af32238300bb78fcde7dd249ea4d63f50121e75d91e0fa4df97e34e466",
+      "metadata": "04_Sets/Eclipse.glb.json"
+    },
+    {
+      "path": "04_Sets/FloodCity.glb",
+      "sha256": "2706b8c0280ae950b83ba851f226ebb7c61bff0a0dd512585e57bff4e6729cab",
+      "metadata": "04_Sets/FloodCity.glb.json"
+    },
+    {
+      "path": "04_Sets/Gate.glb",
+      "sha256": "71c05e1d01218c74e2048efc56c143a83dde439508557e8e55cdb387c5d504d5",
+      "metadata": "04_Sets/Gate.glb.json"
+    },
+    {
+      "path": "04_Sets/Harbor.glb",
+      "sha256": "9674140fa3634d963a8974c59bfa6b32c2512a42e6806711074c72b51620e8ae",
+      "metadata": "04_Sets/Harbor.glb.json"
+    },
+    {
+      "path": "04_Sets/Hospital.glb",
+      "sha256": "6fcdc31d12252d5cc3096d5012d80f5f1f190e4ffcd70034a48ff7f9955898f4",
+      "metadata": "04_Sets/Hospital.glb.json"
+    },
+    {
+      "path": "04_Sets/HospitalCorridor.glb",
+      "sha256": "4615da1d12a3b4f36bca64e8a94c603262bc3d037cb42cdb8b29963c109b0aee",
+      "metadata": "04_Sets/HospitalCorridor.glb.json"
+    },
+    {
+      "path": "04_Sets/LivingRoom.glb",
+      "sha256": "4d0d8441ce991d54f716d46f980066555436e159a93cd0546f0176b61fd97a04",
+      "metadata": "04_Sets/LivingRoom.glb.json"
+    },
+    {
+      "path": "04_Sets/Ruins.glb",
+      "sha256": "695cc46ed833a4859f2dc5404baa4c34eb8ff734a75bec9aef0905d0bc518427",
+      "metadata": "04_Sets/Ruins.glb.json"
+    },
+    {
+      "path": "05_Props/Aquarium.glb",
+      "sha256": "aa2088bd69541cbc59ee69d520f4ed202ebec24f61c8f2f96c2ce2c79b968db9",
+      "metadata": "05_Props/Aquarium.glb.json"
+    },
+    {
+      "path": "05_Props/Bed.glb",
+      "sha256": "75623b748b39264df4e3de898d7031d954064b3c7b9f65c5cd25a5fd8ebcc310",
+      "metadata": "05_Props/Bed.glb.json"
+    },
+    {
+      "path": "05_Props/Book.glb",
+      "sha256": "ae7b5748885b2b0cf033d7bdb69b7b63d102719dce8c7e7157276d95f038db86",
+      "metadata": "05_Props/Book.glb.json"
+    },
+    {
+      "path": "05_Props/Chair.glb",
+      "sha256": "66671f03011137f57a9e34cab52ea5ced8682d8c27cd7dec08e87d8c040b3344",
+      "metadata": "05_Props/Chair.glb.json"
+    },
+    {
+      "path": "05_Props/Clock.glb",
+      "sha256": "8c8764c5523daa9c56b651579ab9389f20c331780e9067d28a57b428f52a6dc8",
+      "metadata": "05_Props/Clock.glb.json"
+    },
+    {
+      "path": "05_Props/Crystal.glb",
+      "sha256": "2d624c013a8f9784026fcf8856f10a742659eabbcf7575a4ddcb6c59e42d422a",
+      "metadata": "05_Props/Crystal.glb.json"
+    },
+    {
+      "path": "05_Props/Desk.glb",
+      "sha256": "9a71228b707e16cd856b6281e216596cc1d1905be92f6df8c0a0184b7df19205",
+      "metadata": "05_Props/Desk.glb.json"
+    },
+    {
+      "path": "05_Props/Door.glb",
+      "sha256": "625a72cfd8e850aeb4f81b5feb70b40aea2be1d9c933021f17d9d974fd84dfaa",
+      "metadata": "05_Props/Door.glb.json"
+    },
+    {
+      "path": "05_Props/HospitalBed.glb",
+      "sha256": "d1578f76905204ad1aed52673d1e62ba43b6c329a7dd0553e24354c7c0410321",
+      "metadata": "05_Props/HospitalBed.glb.json"
+    },
+    {
+      "path": "05_Props/IV.glb",
+      "sha256": "412e115f4aa732656b672dd9c4326ed9331a6d8b1cca1c5533c4ca20d97f2592",
+      "metadata": "05_Props/IV.glb.json"
+    },
+    {
+      "path": "05_Props/IceCream.glb",
+      "sha256": "1d4e0d11e124910dc888e14f3f68d55558ed766fa5fa8f709ee2e886925beb09",
+      "metadata": "05_Props/IceCream.glb.json"
+    },
+    {
+      "path": "05_Props/Monitor.glb",
+      "sha256": "69f14c6aef55383409d15035aabf3d1ca1a3ee8c4495907d61120c3228c4f055",
+      "metadata": "05_Props/Monitor.glb.json"
+    },
+    {
+      "path": "05_Props/Pillar.glb",
+      "sha256": "3f21b64efd24fb2cde39474897e3f8f0bef8345aa130607097ca8122fc3b68cb",
+      "metadata": "05_Props/Pillar.glb.json"
+    },
+    {
+      "path": "05_Props/PottedPlant.glb",
+      "sha256": "95e30214c9a1d547e7562af1f16629acddb9df606eb8f53f2c048220bfd7e0b7",
+      "metadata": "05_Props/PottedPlant.glb.json"
+    },
+    {
+      "path": "05_Props/Shelf.glb",
+      "sha256": "97f9526df3886985ad5e93f57cc891d3735e251e2b75e202009e1dbb38fda891",
+      "metadata": "05_Props/Shelf.glb.json"
+    },
+    {
+      "path": "05_Props/Sink.glb",
+      "sha256": "a3bac9fc6f3de05798131dc9507c64f606eafa171dff2071671eec22d32b020a",
+      "metadata": "05_Props/Sink.glb.json"
+    },
+    {
+      "path": "05_Props/Sofa.glb",
+      "sha256": "225f12b8e112f7f0c3fcb50948b71bb4693cfdfb1a7c65bc0691236d976d91a2",
+      "metadata": "05_Props/Sofa.glb.json"
+    },
+    {
+      "path": "05_Props/StreetLamp.glb",
+      "sha256": "a46f86a8275e03772447dd20d550b54eb9ab0b1b2bb53dafe3a3bdf61d954dab",
+      "metadata": "05_Props/StreetLamp.glb.json"
+    },
+    {
+      "path": "05_Props/TV.glb",
+      "sha256": "2554029affee7044c90a9eae4a95509e1255e34fc371aa3830a98850ea99b498",
+      "metadata": "05_Props/TV.glb.json"
+    },
+    {
+      "path": "06_Vehicles/Airliner.glb",
+      "sha256": "b99b9b6db8cd359a2e7cbb031babe87739fc94ba4f9d955aa627daa3ebd48ae0",
+      "metadata": "06_Vehicles/Airliner.glb.json"
+    },
+    {
+      "path": "06_Vehicles/Ambulance.glb",
+      "sha256": "c0e4516089bec29a0a927507bdde66ed588a4b0819790964ba7d1b1077a26957",
+      "metadata": "06_Vehicles/Ambulance.glb.json"
+    },
+    {
+      "path": "06_Vehicles/Boat.glb",
+      "sha256": "3050ffec36b1a9e7614959c0601cf6f7f21879d4428d0be32bdf532f171b0ef3",
+      "metadata": "06_Vehicles/Boat.glb.json"
+    },
+    {
+      "path": "06_Vehicles/Bus.glb",
+      "sha256": "238b487c73c33e47fc0b1739095927f66368b72e6eab34033f0397ca68760ca9",
+      "metadata": "06_Vehicles/Bus.glb.json"
+    },
+    {
+      "path": "06_Vehicles/Sedan.glb",
+      "sha256": "4d2a8672b536260a593d10953c301d39a1af99c559ff81e0a5e1b099eb8a10d6",
+      "metadata": "06_Vehicles/Sedan.glb.json"
+    },
+    {
+      "path": "07_Nature/Bush.glb",
+      "sha256": "8a643f64ff3ea09532e3fb8f81997b9dbbf42132acaa4be1d021864ad3b00346",
+      "metadata": "07_Nature/Bush.glb.json"
+    },
+    {
+      "path": "07_Nature/Cliff.glb",
+      "sha256": "ce3fbf72c3f2cac2957618b3a0e23e1fc24f4011b78c0c340631e40451c10e0c",
+      "metadata": "07_Nature/Cliff.glb.json"
+    },
+    {
+      "path": "07_Nature/Oak.glb",
+      "sha256": "33da1cdecd01540d59f3bb572393ac5538b9bb31c3ca7f4d88c770b72c6124ca",
+      "metadata": "07_Nature/Oak.glb.json"
+    },
+    {
+      "path": "07_Nature/Pine.glb",
+      "sha256": "656a26eb3d2f8c903e47ac7b850694e94cf51bf60fa1dde2d4ee93a9264f9b10",
+      "metadata": "07_Nature/Pine.glb.json"
+    },
+    {
+      "path": "07_Nature/Rock.glb",
+      "sha256": "33993aa5a0d27c616718c720005c7c2719ebaaed26e9e1791025e72059f148a6",
+      "metadata": "07_Nature/Rock.glb.json"
+    },
+    {
+      "path": "07_Nature/Sakura.glb",
+      "sha256": "3e069f19f44d5ffae28afab64beec5c17f4ead5e7be3d1341ea415b271f71584",
+      "metadata": "07_Nature/Sakura.glb.json"
+    }
+  ]
+}

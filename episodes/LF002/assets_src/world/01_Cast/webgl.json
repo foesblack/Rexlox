@@ -1,0 +1,51 @@
+[
+  {
+    "name": "Rexlox_Akademi",
+    "draws": 24,
+    "triangles": 10884,
+    "maps": 7,
+    "ao": 1
+  },
+  {
+    "name": "Rexlox_Divine",
+    "draws": 32,
+    "triangles": 12108,
+    "maps": 7,
+    "ao": 1
+  },
+  {
+    "name": "Dimas",
+    "draws": 21,
+    "triangles": 7076,
+    "maps": 7,
+    "ao": 1
+  },
+  {
+    "name": "Raka",
+    "draws": 21,
+    "triangles": 9932,
+    "maps": 7,
+    "ao": 1
+  },
+  {
+    "name": "Lira",
+    "draws": 18,
+    "triangles": 8756,
+    "maps": 7,
+    "ao": 1
+  },
+  {
+    "name": "Ayah",
+    "draws": 18,
+    "triangles": 6232,
+    "maps": 7,
+    "ao": 1
+  },
+  {
+    "name": "Ibu",
+    "draws": 18,
+    "triangles": 8044,
+    "maps": 7,
+    "ao": 1
+  }
+]

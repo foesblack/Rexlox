@@ -1,0 +1,92 @@
+[
+  {
+    "name": "Rexlox_Bayi",
+    "h": 0.56,
+    "count": 9936
+  },
+  {
+    "name": "Rexlox_02",
+    "h": 0.88,
+    "count": 9636
+  },
+  {
+    "name": "Rexlox_04",
+    "h": 1.05,
+    "count": 9636
+  },
+  {
+    "name": "Rexlox_06",
+    "h": 1.17,
+    "count": 10936
+  },
+  {
+    "name": "Rexlox_08",
+    "h": 1.28,
+    "count": 10936
+  },
+  {
+    "name": "Rexlox_10",
+    "h": 1.41,
+    "count": 10936
+  },
+  {
+    "name": "Rexlox_Dewasa",
+    "h": 1.86,
+    "count": 10884
+  },
+  {
+    "name": "Dimas_06",
+    "h": 1.15,
+    "count": 7076
+  },
+  {
+    "name": "Dimas_10",
+    "h": 1.4,
+    "count": 7076
+  },
+  {
+    "name": "Dokter",
+    "h": 1.79,
+    "count": 6356
+  },
+  {
+    "name": "Perawat",
+    "h": 1.68,
+    "count": 9204
+  },
+  {
+    "name": "Nelayan",
+    "h": 1.75,
+    "count": 6028
+  },
+  {
+    "name": "Petugas",
+    "h": 1.72,
+    "count": 6028
+  },
+  {
+    "name": "Satpam",
+    "h": 1.77,
+    "count": 5964
+  },
+  {
+    "name": "Penguji",
+    "h": 1.8,
+    "count": 6708
+  },
+  {
+    "name": "Kepala_Sekolah",
+    "h": 1.89,
+    "count": 6708
+  },
+  {
+    "name": "Pilot",
+    "h": 1.84,
+    "count": 5964
+  },
+  {
+    "name": "Penumpang",
+    "h": 1.73,
+    "count": 5892
+  }
+]

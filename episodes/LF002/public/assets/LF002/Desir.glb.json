@@ -1,0 +1,27 @@
+{
+  "name": "Desir",
+  "h": 2.23,
+  "count": 10100,
+  "path": "public/assets/LF002/Desir.glb",
+  "bones": 16,
+  "clips": {
+    "idle": 3.8,
+    "salute": 2.4,
+    "cast": 1.52
+  },
+  "morphs": [
+    "blink",
+    "brow_up",
+    "brow_angry",
+    "mouth_open",
+    "mouth_smile",
+    "mouth_frown",
+    "mouth_O"
+  ],
+  "author": "Astra / OpenAI untuk REXLOX",
+  "date": "2026-12-30",
+  "tools": "Three.js 0.170 GLTFExporter, NumPy, Pillow dan Embreex. Inspeksi Blender 4.3.2.",
+  "source": "Original REXLOX. Geometri dan tekstur prosedural dalam build.mjs dan bake.py dengan basis internal Cast 03. Tanpa gambar AI atau model unduhan.",
+  "license": "Internal REXLOX. Tim boleh mengadaptasi aset dan menggunakannya dalam produksi serta render komersial REXLOX. Tidak untuk penjualan model terpisah.",
+  "sha256": "1554d3fa44538f2b972c66cff252b691a8b7438f2e8159684ff8922ac371e24f"
+}

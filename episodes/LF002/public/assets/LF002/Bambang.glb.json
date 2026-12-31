@@ -1,0 +1,26 @@
+{
+  "name": "Bambang",
+  "h": 0.255,
+  "count": 4628,
+  "path": "public/assets/LF002/Bambang.glb",
+  "bones": 11,
+  "clips": {
+    "swim": 1.36,
+    "tilt": 2.6
+  },
+  "morphs": [
+    "blink",
+    "brow_up",
+    "brow_angry",
+    "mouth_open",
+    "mouth_smile",
+    "mouth_frown",
+    "mouth_O"
+  ],
+  "author": "Astra / OpenAI untuk REXLOX",
+  "date": "2026-12-30",
+  "tools": "Three.js 0.170 GLTFExporter, NumPy, Pillow dan Embreex. Inspeksi Blender 4.3.2.",
+  "source": "Original REXLOX. Geometri dan tekstur prosedural dalam build.mjs dan bake.py dengan basis internal Cast 03. Tanpa gambar AI atau model unduhan.",
+  "license": "Internal REXLOX. Tim boleh mengadaptasi aset dan menggunakannya dalam produksi serta render komersial REXLOX. Tidak untuk penjualan model terpisah.",
+  "sha256": "c79b5c40e557cce2b79de435552849ad9ca52978794ea7fee8328467dd5efccf"
+}

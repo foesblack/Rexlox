@@ -1,0 +1,12 @@
+{
+  "name": "Lira",
+  "h": 1.35,
+  "count": 8756,
+  "author": "Astra / OpenAI untuk REXLOX",
+  "date": "2026-12-30",
+  "tools": "Three.js 0.170, GLTFExporter, NumPy, Pillow, Embreex. Blender 4.3.2 untuk inspeksi.",
+  "source": "build.mjs dan bake.py, geometri dan tekstur programatis, tanpa gambar AI, tanpa model unduhan",
+  "license": "Internal REXLOX. Penggunaan, adaptasi dan render komersial oleh tim untuk produksi REXLOX. Tidak untuk redistribusi model terpisah.",
+  "sha256": "cf036ba812cb1f7a438f2565884e73ff388b25ae7d12782d65242475fd62140d",
+  "version": 3
+}

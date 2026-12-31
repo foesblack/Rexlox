@@ -1,0 +1,237 @@
+[
+  {
+    "path": "05_Props/HospitalBed.glb",
+    "tris": 1256,
+    "objs": 30
+  },
+  {
+    "path": "05_Props/IV.glb",
+    "tris": 228,
+    "objs": 6
+  },
+  {
+    "path": "05_Props/Monitor.glb",
+    "tris": 376,
+    "objs": 27
+  },
+  {
+    "path": "05_Props/Desk.glb",
+    "tris": 72,
+    "objs": 6
+  },
+  {
+    "path": "05_Props/Chair.glb",
+    "tris": 72,
+    "objs": 6
+  },
+  {
+    "path": "05_Props/Sofa.glb",
+    "tris": 108,
+    "objs": 9
+  },
+  {
+    "path": "05_Props/Clock.glb",
+    "tris": 296,
+    "objs": 16
+  },
+  {
+    "path": "05_Props/Aquarium.glb",
+    "tris": 220,
+    "objs": 23
+  },
+  {
+    "path": "05_Props/Crystal.glb",
+    "tris": 368,
+    "objs": 11
+  },
+  {
+    "path": "05_Props/StreetLamp.glb",
+    "tris": 152,
+    "objs": 4
+  },
+  {
+    "path": "05_Props/IceCream.glb",
+    "tris": 776,
+    "objs": 26
+  },
+  {
+    "path": "05_Props/Book.glb",
+    "tris": 36,
+    "objs": 3
+  },
+  {
+    "path": "05_Props/Shelf.glb",
+    "tris": 648,
+    "objs": 54
+  },
+  {
+    "path": "05_Props/Door.glb",
+    "tris": 72,
+    "objs": 6
+  },
+  {
+    "path": "05_Props/Sink.glb",
+    "tris": 100,
+    "objs": 4
+  },
+  {
+    "path": "05_Props/TV.glb",
+    "tris": 36,
+    "objs": 3
+  },
+  {
+    "path": "05_Props/Bed.glb",
+    "tris": 144,
+    "objs": 12
+  },
+  {
+    "path": "05_Props/PottedPlant.glb",
+    "tris": 200,
+    "objs": 11
+  },
+  {
+    "path": "05_Props/Pillar.glb",
+    "tris": 240,
+    "objs": 7
+  },
+  {
+    "path": "07_Nature/Oak.glb",
+    "tris": 568,
+    "objs": 9
+  },
+  {
+    "path": "07_Nature/Sakura.glb",
+    "tris": 568,
+    "objs": 9
+  },
+  {
+    "path": "07_Nature/Pine.glb",
+    "tris": 128,
+    "objs": 5
+  },
+  {
+    "path": "07_Nature/Rock.glb",
+    "tris": 80,
+    "objs": 1
+  },
+  {
+    "path": "07_Nature/Bush.glb",
+    "tris": 400,
+    "objs": 5
+  },
+  {
+    "path": "07_Nature/Cliff.glb",
+    "tris": 96,
+    "objs": 6
+  },
+  {
+    "path": "06_Vehicles/Airliner.glb",
+    "tris": 4400,
+    "objs": 67
+  },
+  {
+    "path": "06_Vehicles/Bus.glb",
+    "tris": 776,
+    "objs": 30
+  },
+  {
+    "path": "06_Vehicles/Sedan.glb",
+    "tris": 680,
+    "objs": 22
+  },
+  {
+    "path": "06_Vehicles/Ambulance.glb",
+    "tris": 764,
+    "objs": 29
+  },
+  {
+    "path": "06_Vehicles/Boat.glb",
+    "tris": 124,
+    "objs": 6
+  },
+  {
+    "path": "04_Sets/Hospital.glb",
+    "tris": 3924,
+    "objs": 189
+  },
+  {
+    "path": "04_Sets/HospitalCorridor.glb",
+    "tris": 1128,
+    "objs": 81
+  },
+  {
+    "path": "04_Sets/LivingRoom.glb",
+    "tris": 2084,
+    "objs": 164
+  },
+  {
+    "path": "04_Sets/Bedroom.glb",
+    "tris": 1512,
+    "objs": 126
+  },
+  {
+    "path": "04_Sets/Classroom.glb",
+    "tris": 2712,
+    "objs": 226
+  },
+  {
+    "path": "04_Sets/Academy.glb",
+    "tris": 12832,
+    "objs": 240
+  },
+  {
+    "path": "04_Sets/Arena.glb",
+    "tris": 12512,
+    "objs": 233
+  },
+  {
+    "path": "04_Sets/City.glb",
+    "tris": 72204,
+    "objs": 5157
+  },
+  {
+    "path": "04_Sets/FloodCity.glb",
+    "tris": 73172,
+    "objs": 5272
+  },
+  {
+    "path": "04_Sets/DivineRealm.glb",
+    "tris": 7152,
+    "objs": 116
+  },
+  {
+    "path": "04_Sets/Eclipse.glb",
+    "tris": 7152,
+    "objs": 116
+  },
+  {
+    "path": "04_Sets/Airport.glb",
+    "tris": 5024,
+    "objs": 119
+  },
+  {
+    "path": "04_Sets/Cabin.glb",
+    "tris": 4964,
+    "objs": 289
+  },
+  {
+    "path": "04_Sets/Gate.glb",
+    "tris": 10248,
+    "objs": 148
+  },
+  {
+    "path": "04_Sets/CrystalHall.glb",
+    "tris": 4588,
+    "objs": 92
+  },
+  {
+    "path": "04_Sets/Harbor.glb",
+    "tris": 980,
+    "objs": 34
+  },
+  {
+    "path": "04_Sets/Ruins.glb",
+    "tris": 1636,
+    "objs": 195
+  }
+]

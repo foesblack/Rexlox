@@ -1,0 +1,269 @@
+[
+  {
+    "name": "Raksa",
+    "h": 2.32,
+    "count": 9540,
+    "path": "public/assets/LF002/Raksa.glb",
+    "bones": 16,
+    "clips": {
+      "idle": 3.8,
+      "salute": 2.4,
+      "cast": 1.52
+    },
+    "morphs": [
+      "blink",
+      "brow_up",
+      "brow_angry",
+      "mouth_open",
+      "mouth_smile",
+      "mouth_frown",
+      "mouth_O"
+    ],
+    "author": "Astra / OpenAI untuk REXLOX",
+    "date": "2026-12-30",
+    "tools": "Three.js 0.170 GLTFExporter, NumPy, Pillow dan Embreex. Inspeksi Blender 4.3.2.",
+    "source": "Original REXLOX. Geometri dan tekstur prosedural dalam build.mjs dan bake.py dengan basis internal Cast 03. Tanpa gambar AI atau model unduhan.",
+    "license": "Internal REXLOX. Tim boleh mengadaptasi aset dan menggunakannya dalam produksi serta render komersial REXLOX. Tidak untuk penjualan model terpisah.",
+    "sha256": "26d7e33300fdb446553bddcf47d6258346d85eebca1d29da5198f4ef6ef8d4bf"
+  },
+  {
+    "name": "Bara",
+    "h": 2.36,
+    "count": 11268,
+    "path": "public/assets/LF002/Bara.glb",
+    "bones": 16,
+    "clips": {
+      "idle": 3.8,
+      "salute": 2.4,
+      "cast": 1.52
+    },
+    "morphs": [
+      "blink",
+      "brow_up",
+      "brow_angry",
+      "mouth_open",
+      "mouth_smile",
+      "mouth_frown",
+      "mouth_O"
+    ],
+    "author": "Astra / OpenAI untuk REXLOX",
+    "date": "2026-12-30",
+    "tools": "Three.js 0.170 GLTFExporter, NumPy, Pillow dan Embreex. Inspeksi Blender 4.3.2.",
+    "source": "Original REXLOX. Geometri dan tekstur prosedural dalam build.mjs dan bake.py dengan basis internal Cast 03. Tanpa gambar AI atau model unduhan.",
+    "license": "Internal REXLOX. Tim boleh mengadaptasi aset dan menggunakannya dalam produksi serta render komersial REXLOX. Tidak untuk penjualan model terpisah.",
+    "sha256": "2953a8088dec54433c2c6cc9bcea9c4f1e11d0bfa06b961c67004eefb2962f29"
+  },
+  {
+    "name": "Tirta",
+    "h": 2.22,
+    "count": 10424,
+    "path": "public/assets/LF002/Tirta.glb",
+    "bones": 16,
+    "clips": {
+      "idle": 3.8,
+      "salute": 2.4,
+      "cast": 1.52
+    },
+    "morphs": [
+      "blink",
+      "brow_up",
+      "brow_angry",
+      "mouth_open",
+      "mouth_smile",
+      "mouth_frown",
+      "mouth_O"
+    ],
+    "author": "Astra / OpenAI untuk REXLOX",
+    "date": "2026-12-30",
+    "tools": "Three.js 0.170 GLTFExporter, NumPy, Pillow dan Embreex. Inspeksi Blender 4.3.2.",
+    "source": "Original REXLOX. Geometri dan tekstur prosedural dalam build.mjs dan bake.py dengan basis internal Cast 03. Tanpa gambar AI atau model unduhan.",
+    "license": "Internal REXLOX. Tim boleh mengadaptasi aset dan menggunakannya dalam produksi serta render komersial REXLOX. Tidak untuk penjualan model terpisah.",
+    "sha256": "e4772d2236a8370912d14b6a91c6fbf1ce02efe1ec79c8e101bc0abd2a5f68b7"
+  },
+  {
+    "name": "Desir",
+    "h": 2.23,
+    "count": 10100,
+    "path": "public/assets/LF002/Desir.glb",
+    "bones": 16,
+    "clips": {
+      "idle": 3.8,
+      "salute": 2.4,
+      "cast": 1.52
+    },
+    "morphs": [
+      "blink",
+      "brow_up",
+      "brow_angry",
+      "mouth_open",
+      "mouth_smile",
+      "mouth_frown",
+      "mouth_O"
+    ],
+    "author": "Astra / OpenAI untuk REXLOX",
+    "date": "2026-12-30",
+    "tools": "Three.js 0.170 GLTFExporter, NumPy, Pillow dan Embreex. Inspeksi Blender 4.3.2.",
+    "source": "Original REXLOX. Geometri dan tekstur prosedural dalam build.mjs dan bake.py dengan basis internal Cast 03. Tanpa gambar AI atau model unduhan.",
+    "license": "Internal REXLOX. Tim boleh mengadaptasi aset dan menggunakannya dalam produksi serta render komersial REXLOX. Tidak untuk penjualan model terpisah.",
+    "sha256": "1554d3fa44538f2b972c66cff252b691a8b7438f2e8159684ff8922ac371e24f"
+  },
+  {
+    "name": "Rimba",
+    "h": 2.24,
+    "count": 11344,
+    "path": "public/assets/LF002/Rimba.glb",
+    "bones": 16,
+    "clips": {
+      "idle": 3.8,
+      "salute": 2.4,
+      "cast": 1.52
+    },
+    "morphs": [
+      "blink",
+      "brow_up",
+      "brow_angry",
+      "mouth_open",
+      "mouth_smile",
+      "mouth_frown",
+      "mouth_O"
+    ],
+    "author": "Astra / OpenAI untuk REXLOX",
+    "date": "2026-12-30",
+    "tools": "Three.js 0.170 GLTFExporter, NumPy, Pillow dan Embreex. Inspeksi Blender 4.3.2.",
+    "source": "Original REXLOX. Geometri dan tekstur prosedural dalam build.mjs dan bake.py dengan basis internal Cast 03. Tanpa gambar AI atau model unduhan.",
+    "license": "Internal REXLOX. Tim boleh mengadaptasi aset dan menggunakannya dalam produksi serta render komersial REXLOX. Tidak untuk penjualan model terpisah.",
+    "sha256": "87e334f8de42af673dc8f1e0beb0b4125571e3495c5a865eb3937f21fd896e1c"
+  },
+  {
+    "name": "Batu_Agung",
+    "h": 2.39,
+    "count": 10580,
+    "path": "public/assets/LF002/Batu_Agung.glb",
+    "bones": 16,
+    "clips": {
+      "idle": 3.8,
+      "salute": 2.4,
+      "cast": 1.52
+    },
+    "morphs": [
+      "blink",
+      "brow_up",
+      "brow_angry",
+      "mouth_open",
+      "mouth_smile",
+      "mouth_frown",
+      "mouth_O"
+    ],
+    "author": "Astra / OpenAI untuk REXLOX",
+    "date": "2026-12-30",
+    "tools": "Three.js 0.170 GLTFExporter, NumPy, Pillow dan Embreex. Inspeksi Blender 4.3.2.",
+    "source": "Original REXLOX. Geometri dan tekstur prosedural dalam build.mjs dan bake.py dengan basis internal Cast 03. Tanpa gambar AI atau model unduhan.",
+    "license": "Internal REXLOX. Tim boleh mengadaptasi aset dan menggunakannya dalam produksi serta render komersial REXLOX. Tidak untuk penjualan model terpisah.",
+    "sha256": "1d327dadd2420e88a4ba3c97635b7197a189d9f2d7ce1acedc511599dec99825"
+  },
+  {
+    "name": "Sunyi",
+    "h": 2.26,
+    "count": 10044,
+    "path": "public/assets/LF002/Sunyi.glb",
+    "bones": 16,
+    "clips": {
+      "idle": 3.8,
+      "salute": 2.4,
+      "cast": 1.52
+    },
+    "morphs": [
+      "blink",
+      "brow_up",
+      "brow_angry",
+      "mouth_open",
+      "mouth_smile",
+      "mouth_frown",
+      "mouth_O"
+    ],
+    "author": "Astra / OpenAI untuk REXLOX",
+    "date": "2026-12-30",
+    "tools": "Three.js 0.170 GLTFExporter, NumPy, Pillow dan Embreex. Inspeksi Blender 4.3.2.",
+    "source": "Original REXLOX. Geometri dan tekstur prosedural dalam build.mjs dan bake.py dengan basis internal Cast 03. Tanpa gambar AI atau model unduhan.",
+    "license": "Internal REXLOX. Tim boleh mengadaptasi aset dan menggunakannya dalam produksi serta render komersial REXLOX. Tidak untuk penjualan model terpisah.",
+    "sha256": "b770f5026d8b0f04e9d3fa0a8f2a992951c8f6391aa9ef06bc1d468c471186c6"
+  },
+  {
+    "name": "Gerhana",
+    "h": 3.5,
+    "count": 8832,
+    "path": "public/assets/LF002/Gerhana.glb",
+    "bones": 23,
+    "clips": {
+      "tail_sway": 2.4,
+      "tilt": 2.6
+    },
+    "morphs": [
+      "blink",
+      "brow_up",
+      "brow_angry",
+      "mouth_open",
+      "mouth_smile",
+      "mouth_frown",
+      "mouth_O"
+    ],
+    "author": "Astra / OpenAI untuk REXLOX",
+    "date": "2026-12-30",
+    "tools": "Three.js 0.170 GLTFExporter, NumPy, Pillow dan Embreex. Inspeksi Blender 4.3.2.",
+    "source": "Original REXLOX. Geometri dan tekstur prosedural dalam build.mjs dan bake.py dengan basis internal Cast 03. Tanpa gambar AI atau model unduhan.",
+    "license": "Internal REXLOX. Tim boleh mengadaptasi aset dan menggunakannya dalam produksi serta render komersial REXLOX. Tidak untuk penjualan model terpisah.",
+    "sha256": "3678fbc784b1cb6d3805b4146173ef1f2acf4b20a2047c1dc3713f42f2c71403"
+  },
+  {
+    "name": "Gerhana_Kucing",
+    "h": 0.46,
+    "count": 6880,
+    "path": "public/assets/LF002/Gerhana_Kucing.glb",
+    "bones": 23,
+    "clips": {
+      "tail_sway": 2.4,
+      "tilt": 2.6
+    },
+    "morphs": [
+      "blink",
+      "brow_up",
+      "brow_angry",
+      "mouth_open",
+      "mouth_smile",
+      "mouth_frown",
+      "mouth_O"
+    ],
+    "author": "Astra / OpenAI untuk REXLOX",
+    "date": "2026-12-30",
+    "tools": "Three.js 0.170 GLTFExporter, NumPy, Pillow dan Embreex. Inspeksi Blender 4.3.2.",
+    "source": "Original REXLOX. Geometri dan tekstur prosedural dalam build.mjs dan bake.py dengan basis internal Cast 03. Tanpa gambar AI atau model unduhan.",
+    "license": "Internal REXLOX. Tim boleh mengadaptasi aset dan menggunakannya dalam produksi serta render komersial REXLOX. Tidak untuk penjualan model terpisah.",
+    "sha256": "47fc8010d176eddd2405f59b199ee84b0f3a5dccf83880554c08b6375e894231"
+  },
+  {
+    "name": "Bambang",
+    "h": 0.255,
+    "count": 4628,
+    "path": "public/assets/LF002/Bambang.glb",
+    "bones": 11,
+    "clips": {
+      "swim": 1.36,
+      "tilt": 2.6
+    },
+    "morphs": [
+      "blink",
+      "brow_up",
+      "brow_angry",
+      "mouth_open",
+      "mouth_smile",
+      "mouth_frown",
+      "mouth_O"
+    ],
+    "author": "Astra / OpenAI untuk REXLOX",
+    "date": "2026-12-30",
+    "tools": "Three.js 0.170 GLTFExporter, NumPy, Pillow dan Embreex. Inspeksi Blender 4.3.2.",
+    "source": "Original REXLOX. Geometri dan tekstur prosedural dalam build.mjs dan bake.py dengan basis internal Cast 03. Tanpa gambar AI atau model unduhan.",
+    "license": "Internal REXLOX. Tim boleh mengadaptasi aset dan menggunakannya dalam produksi serta render komersial REXLOX. Tidak untuk penjualan model terpisah.",
+    "sha256": "c79b5c40e557cce2b79de435552849ad9ca52978794ea7fee8328467dd5efccf"
+  }
+]

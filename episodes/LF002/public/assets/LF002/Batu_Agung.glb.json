@@ -1,0 +1,27 @@
+{
+  "name": "Batu_Agung",
+  "h": 2.39,
+  "count": 10580,
+  "path": "public/assets/LF002/Batu_Agung.glb",
+  "bones": 16,
+  "clips": {
+    "idle": 3.8,
+    "salute": 2.4,
+    "cast": 1.52
+  },
+  "morphs": [
+    "blink",
+    "brow_up",
+    "brow_angry",
+    "mouth_open",
+    "mouth_smile",
+    "mouth_frown",
+    "mouth_O"
+  ],
+  "author": "Astra / OpenAI untuk REXLOX",
+  "date": "2026-12-30",
+  "tools": "Three.js 0.170 GLTFExporter, NumPy, Pillow dan Embreex. Inspeksi Blender 4.3.2.",
+  "source": "Original REXLOX. Geometri dan tekstur prosedural dalam build.mjs dan bake.py dengan basis internal Cast 03. Tanpa gambar AI atau model unduhan.",
+  "license": "Internal REXLOX. Tim boleh mengadaptasi aset dan menggunakannya dalam produksi serta render komersial REXLOX. Tidak untuk penjualan model terpisah.",
+  "sha256": "1d327dadd2420e88a4ba3c97635b7197a189d9f2d7ce1acedc511599dec99825"
+}

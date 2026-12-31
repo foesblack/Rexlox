@@ -7,8 +7,40 @@ import { buildAyah, buildBaby, buildDoctor, buildGod, buildIbu, dressRex } from 
 import { canvasTex, mat, rbox } from '../three/util';
 import { jacket } from '../sinema/arena';
 import { textTex } from '../three/props';
+import { glbActor, tpl, type GlbActor } from './glb';
 
-export type Role = Actor & { id: string; size: number; speaker?: string; prop?: THREE.Object3D };
+export type Role = Actor & { id: string; size: number; speaker?: string; prop?: THREE.Object3D; oldSize?: number; glb?: GlbActor['glb'] };
+
+const GODS = ['raksa', 'bara', 'tirta', 'desir', 'rimba', 'batu', 'sunyi'];
+const GODF = ['Raksa', 'Bara', 'Tirta', 'Desir', 'Rimba', 'Batu_Agung', 'Sunyi'];
+/** internal REXLOX GLB for a role, by babak (ages share one design base); null = keep the code-built fallback */
+export function glbFor(id: string, bab: number): string | null {
+	const n = id.replace(/#\d+$/, ''); const i = +(id.split('#')[1] ?? 0);
+	if (n === 'rex') return (bab <= 2 ? 'Rexlox_02' : bab === 3 ? 'Rexlox_04' : bab <= 5 ? 'Rexlox_06' : bab === 6 ? 'Rexlox_08' : bab === 7 ? 'Rexlox_10' : 'Rexlox_Akademi') + '.glb';
+	if (n === 'dimas' || n === 'shade') return (bab <= 6 ? 'Dimas_06' : bab === 7 ? 'Dimas_10' : 'Dimas') + '.glb';
+	if (n === 'arka') return 'Rexlox_Akademi.glb';
+	if (n === 'baby' || n === 'babyg') return 'Rexlox_Bayi.glb';
+	if (n === 'dokter') return i % 3 === 2 ? 'Perawat.glb' : 'Dokter.glb';
+	if (GODS.includes(n)) return GODF[GODS.indexOf(n)] + '.glb';
+	const M: Record<string, string> = { ayah: 'Ayah', ibu: 'Ibu', lira: 'Lira', raka: 'Raka', nelayan: 'Nelayan', petugas: 'Petugas', penumpang: 'Penumpang', satpam: 'Satpam', penguji: 'Penguji', kepsek: 'Kepala_Sekolah', bambang: 'Bambang', gerhana: 'Gerhana', kitten: 'Gerhana_Kucing' };
+	return M[n] ? M[n] + '.glb' : null;
+}
+const tintTo = (hex: number, k = 0.85) => (m: THREE.MeshStandardMaterial) => { if (/fabric/.test(m.name)) m.color.lerp(new THREE.Color(hex), k); };
+/** replace a code-built role by its GLB, keeping id, speaker and the old size for shot scale overrides */
+function upgrade(old: Role, path: string, base: string): Role {
+	const t = tpl.get(path); if (!t) { console.warn('GLB fallback', base, path); ((globalThis as { __fb?: string[] }).__fb ??= []).push('glb ' + path); return old; }
+	old.root.updateMatrixWorld(true); const ob = new THREE.Box3().setFromObject(old.root, true); const oh = ob.max.y - ob.min.y;
+	let a: GlbActor;
+	if (base === 'bambang' || base === 'kitten') a = glbActor(t, Math.max(0.2, oh));
+	else if (base === 'gerhana') { a = glbActor(t, 2.25); a.glb.inner.position.y = -1; }
+	else if (base === 'shade') { a = glbActor(t, 'K'); a.root.traverse((o) => { const me = o as THREE.Mesh; if (me.isMesh) me.material = new THREE.MeshStandardMaterial({ color: 0x0a0812, roughness: 1, emissive: 0x24104a, emissiveIntensity: 0.35, transparent: true, opacity: 0.92 }); }); }
+	else if (base === 'arka') a = glbActor(t, 'K', tintTo(0xe8e2d4));
+	else a = glbActor(t, 'K');
+	if (base === 'baby' || base === 'babyg') { // swaddled baby lies on its back, centred on the root, back on the surface
+		const g = a.glb.inner; g.rotation.x = -Math.PI / 2; g.updateMatrixWorld(true); const bb = new THREE.Box3().setFromObject(g, true); g.position.set(0, -bb.min.y, -(bb.min.z + bb.max.z) / 2);
+	}
+	return Object.assign(a, { id: old.id, speaker: old.speaker, size: 1, oldSize: base === 'baby' || base === 'babyg' ? 0.55 : old.size, prop: base === 'bambang' || base === 'gerhana' || base === 'kitten' ? a.root : undefined });
+}
 
 const tee = (base: string, stripe: string) => (g: CanvasRenderingContext2D, w: number, h: number) => {
 	g.fillStyle = base; g.fillRect(0, 0, w, h);
@@ -57,7 +89,11 @@ const propActor = (g: THREE.Object3D): Actor => {
 	return { root, body, head: body, torso: g, legs: [dummy(), dummy()], arms: [dummy(), dummy()], hip: 0, shoulder: 0, headY: 0.3, setFace: () => {}, num: undefined as never, numHand: dummy() };
 };
 
-export function buildRole(id: string, bab: number): Role {
+export function buildRole(id: string, bab: number, full = id): Role {
+	const old = buildOld(id, bab); const p = glbFor(full, bab);
+	return p ? upgrade(old, p, id) : old;
+}
+function buildOld(id: string, bab: number): Role {
 	const r = (a: Actor, size: number, speaker?: string): Role => Object.assign(a, { id, size, speaker });
 	const ageOf: Record<number, number> = { 1: 0.3, 2: 0.3, 3: 0.42, 4: 0.5, 5: 0.6, 6: 0.65, 7: 0.72, 13: 0.88, 14: 0.88 };
 	switch (id) {
@@ -86,7 +122,7 @@ export function buildRole(id: string, bab: number): Role {
 		case 'bambang': return r(propActor(fish()), 1, 'Bambang');
 		case 'gerhana': return r(propActor(beast()), 1, 'Gerhana');
 		case 'kitten': case 'kapten': {
-			const c = buildCat() as unknown as THREE.Object3D;
+			const c = buildCat().g as THREE.Object3D;
 			if (id === 'kitten') c.traverse((o) => { const me = o as THREE.Mesh; if (me.isMesh && (me.material as THREE.MeshStandardMaterial).color) { const m = (me.material as THREE.MeshStandardMaterial).clone(); const hsl = { h: 0, s: 0, l: 0 }; m.color.getHSL(hsl); if (hsl.l > 0.2 && hsl.l < 0.95) m.color.setHex(0x141218); me.material = m; } });
 			return r(propActor(c), id === 'kitten' ? 0.5 : 0.8, id === 'kitten' ? 'Gerhana' : undefined);
 		}

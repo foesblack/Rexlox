@@ -1,0 +1,27 @@
+{
+  "name": "Bara",
+  "h": 2.36,
+  "count": 11268,
+  "path": "public/assets/LF002/Bara.glb",
+  "bones": 16,
+  "clips": {
+    "idle": 3.8,
+    "salute": 2.4,
+    "cast": 1.52
+  },
+  "morphs": [
+    "blink",
+    "brow_up",
+    "brow_angry",
+    "mouth_open",
+    "mouth_smile",
+    "mouth_frown",
+    "mouth_O"
+  ],
+  "author": "Astra / OpenAI untuk REXLOX",
+  "date": "2026-12-30",
+  "tools": "Three.js 0.170 GLTFExporter, NumPy, Pillow dan Embreex. Inspeksi Blender 4.3.2.",
+  "source": "Original REXLOX. Geometri dan tekstur prosedural dalam build.mjs dan bake.py dengan basis internal Cast 03. Tanpa gambar AI atau model unduhan.",
+  "license": "Internal REXLOX. Tim boleh mengadaptasi aset dan menggunakannya dalam produksi serta render komersial REXLOX. Tidak untuk penjualan model terpisah.",
+  "sha256": "2953a8088dec54433c2c6cc9bcea9c4f1e11d0bfa06b961c67004eefb2962f29"
+}

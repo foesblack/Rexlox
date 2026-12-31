@@ -45,3 +45,11 @@ export const Film = ({ bab }: { bab: number; s?: number }) => {
 		<Captions t={t} u={u} />
 	</AbsoluteFill>;
 };
+
+/** QC composition: frame i = midpoint (or k) of shot i of this babak; logs one QC line per frame */
+export const qcFrames = (bab: number) => shotTimes(bab).length;
+export const QcFilm = ({ bab, k = 0.5 }: { bab: number; s?: number; k?: number }) => {
+	const times = useMemo(() => shotTimes(bab), [bab]);
+	const factory = useMemo(() => async (c: HTMLCanvasElement, w: number, h: number) => { const f = await createFilm(bab, c, w, h, { qc: true }); return { render: (tt: number) => { const x = times[Math.min(times.length - 1, Math.round(tt * FPS))]; f.render(x.t0 + (x.t1 - x.t0) * k); }, dispose: f.dispose }; }, [bab, times, k]);
+	return <AbsoluteFill style={{ backgroundColor: '#000' }}><Stage3D factory={factory} /></AbsoluteFill>;
+};

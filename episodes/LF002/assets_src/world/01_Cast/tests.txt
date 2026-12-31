@@ -1,0 +1,23 @@
+Rexlox_Akademi 0 0 9.418453053161522e-11 1.6799999683370526 16 6
+[] {
+  blink: 0,
+  brow_up: 1,
+  brow_angry: 2,
+  mouth_open: 3,
+  mouth_smile: 4,
+  mouth_frown: 5,
+  mouth_O: 6
+}
+Rexlox_Divine 0 0 9.32398444889761e-11 1.679999968654629 16 5
+Dimas 0 0 -1.459512224229005e-9 1.6500000261152854 16 6
+Raka 0 0 -2.006218883802764e-9 1.7299999813625622 16 6
+Lira 0 0 -2.5489022149867926e-9 1.3499999948092936 16 6
+Ayah 0 0 4.276018381608948e-9 1.8499999679355559 16 6
+Ibu 0 0 -6.034933631188125e-9 1.7500000566258895 16 6
+Rexlox_Akademi fit and expression pass
+Rexlox_Divine fit and expression pass
+Dimas fit and expression pass
+Raka fit and expression pass
+Lira fit and expression pass
+Ayah fit and expression pass
+Ibu fit and expression pass

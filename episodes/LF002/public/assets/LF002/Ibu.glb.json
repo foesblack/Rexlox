@@ -1,0 +1,12 @@
+{
+  "name": "Ibu",
+  "h": 1.75,
+  "count": 8044,
+  "author": "Astra / OpenAI untuk REXLOX",
+  "date": "2026-12-30",
+  "tools": "Three.js 0.170, GLTFExporter, NumPy, Pillow, Embreex. Blender 4.3.2 untuk inspeksi.",
+  "source": "build.mjs dan bake.py, geometri dan tekstur programatis, tanpa gambar AI, tanpa model unduhan",
+  "license": "Internal REXLOX. Penggunaan, adaptasi dan render komersial oleh tim untuk produksi REXLOX. Tidak untuk redistribusi model terpisah.",
+  "sha256": "a6b0b2f6a7c2601f162e2f25130514a0bafd2c73e9df017ba1a6108c860c114b",
+  "version": 3
+}

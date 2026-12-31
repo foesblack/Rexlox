@@ -1,0 +1,36 @@
+Rexlox_Bayi 0 0 5.36309180413232e-10 0.5600000129326916 16 6
+Rexlox_02 0 0 -1.459946533413432e-10 0.879999988419986 16 6
+Rexlox_04 0 0 1.5818150715501997e-9 1.0500000171712032 16 6
+Rexlox_06 0 0 1.6297539137378604e-10 1.1700000216448547 16 6
+Rexlox_08 0 0 -2.9852252998934854e-9 1.280000002901977 16 6
+Rexlox_10 0 0 -2.5931754974361787e-9 1.4100000066820997 16 6
+Rexlox_Dewasa 0 0 -4.620070449472281e-9 1.859999953606164 16 6
+Dimas_06 0 0 -9.777269176036673e-10 1.1500000167333253 16 6
+Dimas_10 0 0 -4.335068109760879e-9 1.3999999717527614 16 6
+Dokter 0 0 1.0188659872067562e-9 1.789999973571125 16 6
+Perawat 0 0 1.0145468745227968e-10 1.6799999658929772 16 6
+Nelayan 0 0 -5.8315087280728195e-9 1.7500000547171488 16 6
+Petugas 0 0 -7.3600262279643935e-9 1.7200000003647806 16 6
+Satpam 0 0 4.687008324253874e-9 1.7700000149560204 16 6
+Penguji 0 0 -8.559627691153627e-9 1.7999999523891586 16 6
+Kepala_Sekolah 0 0 -3.6738990268666145e-9 1.8900000046639187 16 6
+Pilot 0 0 -1.245955035760074e-9 1.8399999897861323 16 6
+Penumpang 0 0 -2.238286407195435e-9 1.7299999792066938 16 6
+Rexlox_Bayi fit and expression pass
+Rexlox_02 fit and expression pass
+Rexlox_04 fit and expression pass
+Rexlox_06 fit and expression pass
+Rexlox_08 fit and expression pass
+Rexlox_10 fit and expression pass
+Rexlox_Dewasa fit and expression pass
+Dimas_06 fit and expression pass
+Dimas_10 fit and expression pass
+Dokter fit and expression pass
+Perawat fit and expression pass
+Nelayan fit and expression pass
+Petugas fit and expression pass
+Satpam fit and expression pass
+Penguji fit and expression pass
+Kepala_Sekolah fit and expression pass
+Pilot fit and expression pass
+Penumpang fit and expression pass

@@ -1,0 +1,12 @@
+{
+  "author": "Astra / OpenAI untuk REXLOX",
+  "date": "2026-12-30",
+  "tools": "Three.js 0.170 GLTFExporter",
+  "source": "Geometri programatis asli tanpa gambar AI",
+  "license": "Internal REXLOX. Boleh disunting dan digunakan dalam produksi REXLOX termasuk video komersial.",
+  "units": "meters Y up",
+  "path": "05_Props/Crystal.glb",
+  "tris": 368,
+  "objs": 11,
+  "generator": "stages.mjs"
+}

@@ -1,0 +1,12 @@
+{
+  "name": "Dimas",
+  "h": 1.65,
+  "count": 7076,
+  "author": "Astra / OpenAI untuk REXLOX",
+  "date": "2026-12-30",
+  "tools": "Three.js 0.170, GLTFExporter, NumPy, Pillow, Embreex. Blender 4.3.2 untuk inspeksi.",
+  "source": "build.mjs dan bake.py, geometri dan tekstur programatis, tanpa gambar AI, tanpa model unduhan",
+  "license": "Internal REXLOX. Penggunaan, adaptasi dan render komersial oleh tim untuk produksi REXLOX. Tidak untuk redistribusi model terpisah.",
+  "sha256": "79b94510b62fd1583ef1288ad9089e34e779f9d378a3a7cbc78fcb24136f3e6e",
+  "version": 3
+}

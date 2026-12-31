@@ -1,0 +1,52 @@
+[
+  {
+    "name": "Raksa",
+    "h": 2.32,
+    "count": 9540
+  },
+  {
+    "name": "Bara",
+    "h": 2.36,
+    "count": 11268
+  },
+  {
+    "name": "Tirta",
+    "h": 2.22,
+    "count": 10424
+  },
+  {
+    "name": "Desir",
+    "h": 2.23,
+    "count": 10100
+  },
+  {
+    "name": "Rimba",
+    "h": 2.24,
+    "count": 11344
+  },
+  {
+    "name": "Batu_Agung",
+    "h": 2.39,
+    "count": 10580
+  },
+  {
+    "name": "Sunyi",
+    "h": 2.26,
+    "count": 10044
+  },
+  {
+    "name": "Gerhana",
+    "h": 3.5,
+    "count": 8832
+  },
+  {
+    "name": "Gerhana_Kucing",
+    "h": 0.46,
+    "count": 6880
+  },
+  {
+    "name": "Bambang",
+    "h": 0.255,
+    "count": 4628
+  }
+]

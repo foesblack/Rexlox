@@ -1,0 +1,12 @@
+{
+  "name": "Rexlox_Divine",
+  "h": 1.68,
+  "count": 12108,
+  "author": "Astra / OpenAI untuk REXLOX",
+  "date": "2026-12-30",
+  "tools": "Three.js 0.170, GLTFExporter, NumPy, Pillow, Embreex. Blender 4.3.2 untuk inspeksi.",
+  "source": "build.mjs dan bake.py, geometri dan tekstur programatis, tanpa gambar AI, tanpa model unduhan",
+  "license": "Internal REXLOX. Penggunaan, adaptasi dan render komersial oleh tim untuk produksi REXLOX. Tidak untuk redistribusi model terpisah.",
+  "sha256": "e06a9055700ba1e4633d38e8ea7d1d0e6b9828812f61cf72e4fa35a05ffcaa27",
+  "version": 3
+}

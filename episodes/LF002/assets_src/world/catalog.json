@@ -1,0 +1,1344 @@
+{
+  "presets": {
+    "breathe_1": {
+      "group": "idle",
+      "action": "breathe",
+      "side": 1,
+      "gain": 0.8039999999999999,
+      "tempo": 0.84
+    },
+    "scan_1": {
+      "group": "idle",
+      "action": "scan",
+      "side": 1,
+      "gain": 0.8039999999999999,
+      "tempo": 0.84
+    },
+    "nod_1": {
+      "group": "idle",
+      "action": "nod",
+      "side": 1,
+      "gain": 0.8039999999999999,
+      "tempo": 0.84
+    },
+    "breathe_2": {
+      "group": "idle",
+      "action": "breathe",
+      "side": -1,
+      "gain": 0.888,
+      "tempo": 0.92
+    },
+    "scan_2": {
+      "group": "idle",
+      "action": "scan",
+      "side": -1,
+      "gain": 0.888,
+      "tempo": 0.92
+    },
+    "nod_2": {
+      "group": "idle",
+      "action": "nod",
+      "side": -1,
+      "gain": 0.888,
+      "tempo": 0.92
+    },
+    "breathe_3": {
+      "group": "idle",
+      "action": "breathe",
+      "side": 1,
+      "gain": 0.972,
+      "tempo": 1
+    },
+    "scan_3": {
+      "group": "idle",
+      "action": "scan",
+      "side": 1,
+      "gain": 0.972,
+      "tempo": 1
+    },
+    "nod_3": {
+      "group": "idle",
+      "action": "nod",
+      "side": 1,
+      "gain": 0.972,
+      "tempo": 1
+    },
+    "breathe_4": {
+      "group": "idle",
+      "action": "breathe",
+      "side": -1,
+      "gain": 1.056,
+      "tempo": 1.08
+    },
+    "scan_4": {
+      "group": "idle",
+      "action": "scan",
+      "side": -1,
+      "gain": 1.056,
+      "tempo": 1.08
+    },
+    "nod_4": {
+      "group": "idle",
+      "action": "nod",
+      "side": -1,
+      "gain": 1.056,
+      "tempo": 1.08
+    },
+    "breathe_5": {
+      "group": "idle",
+      "action": "breathe",
+      "side": 1,
+      "gain": 1.1400000000000001,
+      "tempo": 1.1600000000000001
+    },
+    "scan_5": {
+      "group": "idle",
+      "action": "scan",
+      "side": 1,
+      "gain": 1.1400000000000001,
+      "tempo": 1.1600000000000001
+    },
+    "nod_5": {
+      "group": "idle",
+      "action": "nod",
+      "side": 1,
+      "gain": 1.1400000000000001,
+      "tempo": 1.1600000000000001
+    },
+    "walk_1": {
+      "group": "travel",
+      "action": "walk",
+      "side": 1,
+      "gain": 0.8039999999999999,
+      "tempo": 0.84
+    },
+    "run_1": {
+      "group": "travel",
+      "action": "run",
+      "side": 1,
+      "gain": 0.8039999999999999,
+      "tempo": 0.84
+    },
+    "sprint_1": {
+      "group": "travel",
+      "action": "sprint",
+      "side": 1,
+      "gain": 0.8039999999999999,
+      "tempo": 0.84
+    },
+    "walk_2": {
+      "group": "travel",
+      "action": "walk",
+      "side": -1,
+      "gain": 0.888,
+      "tempo": 0.92
+    },
+    "run_2": {
+      "group": "travel",
+      "action": "run",
+      "side": -1,
+      "gain": 0.888,
+      "tempo": 0.92
+    },
+    "sprint_2": {
+      "group": "travel",
+      "action": "sprint",
+      "side": -1,
+      "gain": 0.888,
+      "tempo": 0.92
+    },
+    "walk_3": {
+      "group": "travel",
+      "action": "walk",
+      "side": 1,
+      "gain": 0.972,
+      "tempo": 1
+    },
+    "run_3": {
+      "group": "travel",
+      "action": "run",
+      "side": 1,
+      "gain": 0.972,
+      "tempo": 1
+    },
+    "sprint_3": {
+      "group": "travel",
+      "action": "sprint",
+      "side": 1,
+      "gain": 0.972,
+      "tempo": 1
+    },
+    "walk_4": {
+      "group": "travel",
+      "action": "walk",
+      "side": -1,
+      "gain": 1.056,
+      "tempo": 1.08
+    },
+    "run_4": {
+      "group": "travel",
+      "action": "run",
+      "side": -1,
+      "gain": 1.056,
+      "tempo": 1.08
+    },
+    "sprint_4": {
+      "group": "travel",
+      "action": "sprint",
+      "side": -1,
+      "gain": 1.056,
+      "tempo": 1.08
+    },
+    "explain_1": {
+      "group": "talk",
+      "action": "explain",
+      "side": 1,
+      "gain": 0.8039999999999999,
+      "tempo": 0.84
+    },
+    "point_1": {
+      "group": "talk",
+      "action": "point",
+      "side": 1,
+      "gain": 0.8039999999999999,
+      "tempo": 0.84
+    },
+    "shrug_1": {
+      "group": "talk",
+      "action": "shrug",
+      "side": 1,
+      "gain": 0.8039999999999999,
+      "tempo": 0.84
+    },
+    "argue_1": {
+      "group": "talk",
+      "action": "argue",
+      "side": 1,
+      "gain": 0.8039999999999999,
+      "tempo": 0.84
+    },
+    "explain_2": {
+      "group": "talk",
+      "action": "explain",
+      "side": -1,
+      "gain": 0.888,
+      "tempo": 0.92
+    },
+    "point_2": {
+      "group": "talk",
+      "action": "point",
+      "side": -1,
+      "gain": 0.888,
+      "tempo": 0.92
+    },
+    "shrug_2": {
+      "group": "talk",
+      "action": "shrug",
+      "side": -1,
+      "gain": 0.888,
+      "tempo": 0.92
+    },
+    "argue_2": {
+      "group": "talk",
+      "action": "argue",
+      "side": -1,
+      "gain": 0.888,
+      "tempo": 0.92
+    },
+    "explain_3": {
+      "group": "talk",
+      "action": "explain",
+      "side": 1,
+      "gain": 0.972,
+      "tempo": 1
+    },
+    "point_3": {
+      "group": "talk",
+      "action": "point",
+      "side": 1,
+      "gain": 0.972,
+      "tempo": 1
+    },
+    "shrug_3": {
+      "group": "talk",
+      "action": "shrug",
+      "side": 1,
+      "gain": 0.972,
+      "tempo": 1
+    },
+    "argue_3": {
+      "group": "talk",
+      "action": "argue",
+      "side": 1,
+      "gain": 0.972,
+      "tempo": 1
+    },
+    "explain_4": {
+      "group": "talk",
+      "action": "explain",
+      "side": -1,
+      "gain": 1.056,
+      "tempo": 1.08
+    },
+    "point_4": {
+      "group": "talk",
+      "action": "point",
+      "side": -1,
+      "gain": 1.056,
+      "tempo": 1.08
+    },
+    "shrug_4": {
+      "group": "talk",
+      "action": "shrug",
+      "side": -1,
+      "gain": 1.056,
+      "tempo": 1.08
+    },
+    "argue_4": {
+      "group": "talk",
+      "action": "argue",
+      "side": -1,
+      "gain": 1.056,
+      "tempo": 1.08
+    },
+    "explain_5": {
+      "group": "talk",
+      "action": "explain",
+      "side": 1,
+      "gain": 1.1400000000000001,
+      "tempo": 1.1600000000000001
+    },
+    "point_5": {
+      "group": "talk",
+      "action": "point",
+      "side": 1,
+      "gain": 1.1400000000000001,
+      "tempo": 1.1600000000000001
+    },
+    "shrug_5": {
+      "group": "talk",
+      "action": "shrug",
+      "side": 1,
+      "gain": 1.1400000000000001,
+      "tempo": 1.1600000000000001
+    },
+    "argue_5": {
+      "group": "talk",
+      "action": "argue",
+      "side": 1,
+      "gain": 1.1400000000000001,
+      "tempo": 1.1600000000000001
+    },
+    "doubletake_1": {
+      "group": "comedy",
+      "action": "doubletake",
+      "side": 1,
+      "gain": 0.8039999999999999,
+      "tempo": 0.84
+    },
+    "slump_1": {
+      "group": "comedy",
+      "action": "slump",
+      "side": 1,
+      "gain": 0.8039999999999999,
+      "tempo": 0.84
+    },
+    "laugh_1": {
+      "group": "comedy",
+      "action": "laugh",
+      "side": 1,
+      "gain": 0.8039999999999999,
+      "tempo": 0.84
+    },
+    "doubletake_2": {
+      "group": "comedy",
+      "action": "doubletake",
+      "side": -1,
+      "gain": 0.888,
+      "tempo": 0.92
+    },
+    "slump_2": {
+      "group": "comedy",
+      "action": "slump",
+      "side": -1,
+      "gain": 0.888,
+      "tempo": 0.92
+    },
+    "laugh_2": {
+      "group": "comedy",
+      "action": "laugh",
+      "side": -1,
+      "gain": 0.888,
+      "tempo": 0.92
+    },
+    "doubletake_3": {
+      "group": "comedy",
+      "action": "doubletake",
+      "side": 1,
+      "gain": 0.972,
+      "tempo": 1
+    },
+    "slump_3": {
+      "group": "comedy",
+      "action": "slump",
+      "side": 1,
+      "gain": 0.972,
+      "tempo": 1
+    },
+    "laugh_3": {
+      "group": "comedy",
+      "action": "laugh",
+      "side": 1,
+      "gain": 0.972,
+      "tempo": 1
+    },
+    "doubletake_4": {
+      "group": "comedy",
+      "action": "doubletake",
+      "side": -1,
+      "gain": 1.056,
+      "tempo": 1.08
+    },
+    "slump_4": {
+      "group": "comedy",
+      "action": "slump",
+      "side": -1,
+      "gain": 1.056,
+      "tempo": 1.08
+    },
+    "laugh_4": {
+      "group": "comedy",
+      "action": "laugh",
+      "side": -1,
+      "gain": 1.056,
+      "tempo": 1.08
+    },
+    "doubletake_5": {
+      "group": "comedy",
+      "action": "doubletake",
+      "side": 1,
+      "gain": 1.1400000000000001,
+      "tempo": 1.1600000000000001
+    },
+    "slump_5": {
+      "group": "comedy",
+      "action": "slump",
+      "side": 1,
+      "gain": 1.1400000000000001,
+      "tempo": 1.1600000000000001
+    },
+    "laugh_5": {
+      "group": "comedy",
+      "action": "laugh",
+      "side": 1,
+      "gain": 1.1400000000000001,
+      "tempo": 1.1600000000000001
+    },
+    "shock_1": {
+      "group": "reaction",
+      "action": "shock",
+      "side": 1,
+      "gain": 0.8039999999999999,
+      "tempo": 0.84
+    },
+    "flinch_1": {
+      "group": "reaction",
+      "action": "flinch",
+      "side": 1,
+      "gain": 0.8039999999999999,
+      "tempo": 0.84
+    },
+    "guard_1": {
+      "group": "reaction",
+      "action": "guard",
+      "side": 1,
+      "gain": 0.8039999999999999,
+      "tempo": 0.84
+    },
+    "bow_1": {
+      "group": "reaction",
+      "action": "bow",
+      "side": 1,
+      "gain": 0.8039999999999999,
+      "tempo": 0.84
+    },
+    "shock_2": {
+      "group": "reaction",
+      "action": "shock",
+      "side": -1,
+      "gain": 0.888,
+      "tempo": 0.92
+    },
+    "flinch_2": {
+      "group": "reaction",
+      "action": "flinch",
+      "side": -1,
+      "gain": 0.888,
+      "tempo": 0.92
+    },
+    "guard_2": {
+      "group": "reaction",
+      "action": "guard",
+      "side": -1,
+      "gain": 0.888,
+      "tempo": 0.92
+    },
+    "bow_2": {
+      "group": "reaction",
+      "action": "bow",
+      "side": -1,
+      "gain": 0.888,
+      "tempo": 0.92
+    },
+    "shock_3": {
+      "group": "reaction",
+      "action": "shock",
+      "side": 1,
+      "gain": 0.972,
+      "tempo": 1
+    },
+    "flinch_3": {
+      "group": "reaction",
+      "action": "flinch",
+      "side": 1,
+      "gain": 0.972,
+      "tempo": 1
+    },
+    "guard_3": {
+      "group": "reaction",
+      "action": "guard",
+      "side": 1,
+      "gain": 0.972,
+      "tempo": 1
+    },
+    "bow_3": {
+      "group": "reaction",
+      "action": "bow",
+      "side": 1,
+      "gain": 0.972,
+      "tempo": 1
+    },
+    "shock_4": {
+      "group": "reaction",
+      "action": "shock",
+      "side": -1,
+      "gain": 1.056,
+      "tempo": 1.08
+    },
+    "flinch_4": {
+      "group": "reaction",
+      "action": "flinch",
+      "side": -1,
+      "gain": 1.056,
+      "tempo": 1.08
+    },
+    "guard_4": {
+      "group": "reaction",
+      "action": "guard",
+      "side": -1,
+      "gain": 1.056,
+      "tempo": 1.08
+    },
+    "bow_4": {
+      "group": "reaction",
+      "action": "bow",
+      "side": -1,
+      "gain": 1.056,
+      "tempo": 1.08
+    },
+    "shock_5": {
+      "group": "reaction",
+      "action": "shock",
+      "side": 1,
+      "gain": 1.1400000000000001,
+      "tempo": 1.1600000000000001
+    },
+    "flinch_5": {
+      "group": "reaction",
+      "action": "flinch",
+      "side": 1,
+      "gain": 1.1400000000000001,
+      "tempo": 1.1600000000000001
+    },
+    "guard_5": {
+      "group": "reaction",
+      "action": "guard",
+      "side": 1,
+      "gain": 1.1400000000000001,
+      "tempo": 1.1600000000000001
+    },
+    "bow_5": {
+      "group": "reaction",
+      "action": "bow",
+      "side": 1,
+      "gain": 1.1400000000000001,
+      "tempo": 1.1600000000000001
+    },
+    "jab_1": {
+      "group": "combat",
+      "action": "jab",
+      "side": 1,
+      "gain": 0.8039999999999999,
+      "tempo": 0.84
+    },
+    "cross_1": {
+      "group": "combat",
+      "action": "cross",
+      "side": 1,
+      "gain": 0.8039999999999999,
+      "tempo": 0.84
+    },
+    "hook_1": {
+      "group": "combat",
+      "action": "hook",
+      "side": 1,
+      "gain": 0.8039999999999999,
+      "tempo": 0.84
+    },
+    "kick_1": {
+      "group": "combat",
+      "action": "kick",
+      "side": 1,
+      "gain": 0.8039999999999999,
+      "tempo": 0.84
+    },
+    "block_1": {
+      "group": "combat",
+      "action": "block",
+      "side": 1,
+      "gain": 0.8039999999999999,
+      "tempo": 0.84
+    },
+    "evade_1": {
+      "group": "combat",
+      "action": "evade",
+      "side": 1,
+      "gain": 0.8039999999999999,
+      "tempo": 0.84
+    },
+    "counter_1": {
+      "group": "combat",
+      "action": "counter",
+      "side": 1,
+      "gain": 0.8039999999999999,
+      "tempo": 0.84
+    },
+    "stagger_1": {
+      "group": "combat",
+      "action": "stagger",
+      "side": 1,
+      "gain": 0.8039999999999999,
+      "tempo": 0.84
+    },
+    "jab_2": {
+      "group": "combat",
+      "action": "jab",
+      "side": -1,
+      "gain": 0.888,
+      "tempo": 0.92
+    },
+    "cross_2": {
+      "group": "combat",
+      "action": "cross",
+      "side": -1,
+      "gain": 0.888,
+      "tempo": 0.92
+    },
+    "hook_2": {
+      "group": "combat",
+      "action": "hook",
+      "side": -1,
+      "gain": 0.888,
+      "tempo": 0.92
+    },
+    "kick_2": {
+      "group": "combat",
+      "action": "kick",
+      "side": -1,
+      "gain": 0.888,
+      "tempo": 0.92
+    },
+    "block_2": {
+      "group": "combat",
+      "action": "block",
+      "side": -1,
+      "gain": 0.888,
+      "tempo": 0.92
+    },
+    "evade_2": {
+      "group": "combat",
+      "action": "evade",
+      "side": -1,
+      "gain": 0.888,
+      "tempo": 0.92
+    },
+    "counter_2": {
+      "group": "combat",
+      "action": "counter",
+      "side": -1,
+      "gain": 0.888,
+      "tempo": 0.92
+    },
+    "stagger_2": {
+      "group": "combat",
+      "action": "stagger",
+      "side": -1,
+      "gain": 0.888,
+      "tempo": 0.92
+    },
+    "jab_3": {
+      "group": "combat",
+      "action": "jab",
+      "side": 1,
+      "gain": 0.972,
+      "tempo": 1
+    },
+    "cross_3": {
+      "group": "combat",
+      "action": "cross",
+      "side": 1,
+      "gain": 0.972,
+      "tempo": 1
+    },
+    "hook_3": {
+      "group": "combat",
+      "action": "hook",
+      "side": 1,
+      "gain": 0.972,
+      "tempo": 1
+    },
+    "kick_3": {
+      "group": "combat",
+      "action": "kick",
+      "side": 1,
+      "gain": 0.972,
+      "tempo": 1
+    },
+    "block_3": {
+      "group": "combat",
+      "action": "block",
+      "side": 1,
+      "gain": 0.972,
+      "tempo": 1
+    },
+    "evade_3": {
+      "group": "combat",
+      "action": "evade",
+      "side": 1,
+      "gain": 0.972,
+      "tempo": 1
+    },
+    "counter_3": {
+      "group": "combat",
+      "action": "counter",
+      "side": 1,
+      "gain": 0.972,
+      "tempo": 1
+    },
+    "stagger_3": {
+      "group": "combat",
+      "action": "stagger",
+      "side": 1,
+      "gain": 0.972,
+      "tempo": 1
+    },
+    "jab_4": {
+      "group": "combat",
+      "action": "jab",
+      "side": -1,
+      "gain": 1.056,
+      "tempo": 1.08
+    },
+    "cross_4": {
+      "group": "combat",
+      "action": "cross",
+      "side": -1,
+      "gain": 1.056,
+      "tempo": 1.08
+    },
+    "hook_4": {
+      "group": "combat",
+      "action": "hook",
+      "side": -1,
+      "gain": 1.056,
+      "tempo": 1.08
+    },
+    "kick_4": {
+      "group": "combat",
+      "action": "kick",
+      "side": -1,
+      "gain": 1.056,
+      "tempo": 1.08
+    },
+    "block_4": {
+      "group": "combat",
+      "action": "block",
+      "side": -1,
+      "gain": 1.056,
+      "tempo": 1.08
+    },
+    "evade_4": {
+      "group": "combat",
+      "action": "evade",
+      "side": -1,
+      "gain": 1.056,
+      "tempo": 1.08
+    },
+    "counter_4": {
+      "group": "combat",
+      "action": "counter",
+      "side": -1,
+      "gain": 1.056,
+      "tempo": 1.08
+    },
+    "stagger_4": {
+      "group": "combat",
+      "action": "stagger",
+      "side": -1,
+      "gain": 1.056,
+      "tempo": 1.08
+    },
+    "jab_5": {
+      "group": "combat",
+      "action": "jab",
+      "side": 1,
+      "gain": 1.1400000000000001,
+      "tempo": 1.1600000000000001
+    },
+    "cross_5": {
+      "group": "combat",
+      "action": "cross",
+      "side": 1,
+      "gain": 1.1400000000000001,
+      "tempo": 1.1600000000000001
+    },
+    "hook_5": {
+      "group": "combat",
+      "action": "hook",
+      "side": 1,
+      "gain": 1.1400000000000001,
+      "tempo": 1.1600000000000001
+    },
+    "kick_5": {
+      "group": "combat",
+      "action": "kick",
+      "side": 1,
+      "gain": 1.1400000000000001,
+      "tempo": 1.1600000000000001
+    },
+    "block_5": {
+      "group": "combat",
+      "action": "block",
+      "side": 1,
+      "gain": 1.1400000000000001,
+      "tempo": 1.1600000000000001
+    },
+    "evade_5": {
+      "group": "combat",
+      "action": "evade",
+      "side": 1,
+      "gain": 1.1400000000000001,
+      "tempo": 1.1600000000000001
+    },
+    "counter_5": {
+      "group": "combat",
+      "action": "counter",
+      "side": 1,
+      "gain": 1.1400000000000001,
+      "tempo": 1.1600000000000001
+    },
+    "stagger_5": {
+      "group": "combat",
+      "action": "stagger",
+      "side": 1,
+      "gain": 1.1400000000000001,
+      "tempo": 1.1600000000000001
+    },
+    "gather_1": {
+      "group": "power",
+      "action": "gather",
+      "side": 1,
+      "gain": 0.8039999999999999,
+      "tempo": 0.84
+    },
+    "cast_1": {
+      "group": "power",
+      "action": "cast",
+      "side": 1,
+      "gain": 0.8039999999999999,
+      "tempo": 0.84
+    },
+    "summon_1": {
+      "group": "power",
+      "action": "summon",
+      "side": 1,
+      "gain": 0.8039999999999999,
+      "tempo": 0.84
+    },
+    "shield_1": {
+      "group": "power",
+      "action": "shield",
+      "side": 1,
+      "gain": 0.8039999999999999,
+      "tempo": 0.84
+    },
+    "release_1": {
+      "group": "power",
+      "action": "release",
+      "side": 1,
+      "gain": 0.8039999999999999,
+      "tempo": 0.84
+    },
+    "gather_2": {
+      "group": "power",
+      "action": "gather",
+      "side": -1,
+      "gain": 0.888,
+      "tempo": 0.92
+    },
+    "cast_2": {
+      "group": "power",
+      "action": "cast",
+      "side": -1,
+      "gain": 0.888,
+      "tempo": 0.92
+    },
+    "summon_2": {
+      "group": "power",
+      "action": "summon",
+      "side": -1,
+      "gain": 0.888,
+      "tempo": 0.92
+    },
+    "shield_2": {
+      "group": "power",
+      "action": "shield",
+      "side": -1,
+      "gain": 0.888,
+      "tempo": 0.92
+    },
+    "release_2": {
+      "group": "power",
+      "action": "release",
+      "side": -1,
+      "gain": 0.888,
+      "tempo": 0.92
+    },
+    "gather_3": {
+      "group": "power",
+      "action": "gather",
+      "side": 1,
+      "gain": 0.972,
+      "tempo": 1
+    },
+    "cast_3": {
+      "group": "power",
+      "action": "cast",
+      "side": 1,
+      "gain": 0.972,
+      "tempo": 1
+    },
+    "summon_3": {
+      "group": "power",
+      "action": "summon",
+      "side": 1,
+      "gain": 0.972,
+      "tempo": 1
+    },
+    "shield_3": {
+      "group": "power",
+      "action": "shield",
+      "side": 1,
+      "gain": 0.972,
+      "tempo": 1
+    },
+    "release_3": {
+      "group": "power",
+      "action": "release",
+      "side": 1,
+      "gain": 0.972,
+      "tempo": 1
+    },
+    "gather_4": {
+      "group": "power",
+      "action": "gather",
+      "side": -1,
+      "gain": 1.056,
+      "tempo": 1.08
+    },
+    "cast_4": {
+      "group": "power",
+      "action": "cast",
+      "side": -1,
+      "gain": 1.056,
+      "tempo": 1.08
+    },
+    "summon_4": {
+      "group": "power",
+      "action": "summon",
+      "side": -1,
+      "gain": 1.056,
+      "tempo": 1.08
+    },
+    "shield_4": {
+      "group": "power",
+      "action": "shield",
+      "side": -1,
+      "gain": 1.056,
+      "tempo": 1.08
+    },
+    "release_4": {
+      "group": "power",
+      "action": "release",
+      "side": -1,
+      "gain": 1.056,
+      "tempo": 1.08
+    },
+    "gather_5": {
+      "group": "power",
+      "action": "gather",
+      "side": 1,
+      "gain": 1.1400000000000001,
+      "tempo": 1.1600000000000001
+    },
+    "cast_5": {
+      "group": "power",
+      "action": "cast",
+      "side": 1,
+      "gain": 1.1400000000000001,
+      "tempo": 1.1600000000000001
+    },
+    "summon_5": {
+      "group": "power",
+      "action": "summon",
+      "side": 1,
+      "gain": 1.1400000000000001,
+      "tempo": 1.1600000000000001
+    },
+    "shield_5": {
+      "group": "power",
+      "action": "shield",
+      "side": 1,
+      "gain": 1.1400000000000001,
+      "tempo": 1.1600000000000001
+    },
+    "release_5": {
+      "group": "power",
+      "action": "release",
+      "side": 1,
+      "gain": 1.1400000000000001,
+      "tempo": 1.1600000000000001
+    },
+    "hover_1": {
+      "group": "flight",
+      "action": "hover",
+      "side": 1,
+      "gain": 0.8039999999999999,
+      "tempo": 0.84
+    },
+    "soar_1": {
+      "group": "flight",
+      "action": "soar",
+      "side": 1,
+      "gain": 0.8039999999999999,
+      "tempo": 0.84
+    },
+    "dive_1": {
+      "group": "flight",
+      "action": "dive",
+      "side": 1,
+      "gain": 0.8039999999999999,
+      "tempo": 0.84
+    },
+    "land_1": {
+      "group": "flight",
+      "action": "land",
+      "side": 1,
+      "gain": 0.8039999999999999,
+      "tempo": 0.84
+    },
+    "hover_2": {
+      "group": "flight",
+      "action": "hover",
+      "side": -1,
+      "gain": 0.888,
+      "tempo": 0.92
+    },
+    "soar_2": {
+      "group": "flight",
+      "action": "soar",
+      "side": -1,
+      "gain": 0.888,
+      "tempo": 0.92
+    },
+    "dive_2": {
+      "group": "flight",
+      "action": "dive",
+      "side": -1,
+      "gain": 0.888,
+      "tempo": 0.92
+    },
+    "land_2": {
+      "group": "flight",
+      "action": "land",
+      "side": -1,
+      "gain": 0.888,
+      "tempo": 0.92
+    },
+    "hover_3": {
+      "group": "flight",
+      "action": "hover",
+      "side": 1,
+      "gain": 0.972,
+      "tempo": 1
+    },
+    "soar_3": {
+      "group": "flight",
+      "action": "soar",
+      "side": 1,
+      "gain": 0.972,
+      "tempo": 1
+    },
+    "dive_3": {
+      "group": "flight",
+      "action": "dive",
+      "side": 1,
+      "gain": 0.972,
+      "tempo": 1
+    },
+    "land_3": {
+      "group": "flight",
+      "action": "land",
+      "side": 1,
+      "gain": 0.972,
+      "tempo": 1
+    },
+    "reach_1": {
+      "group": "interact",
+      "action": "reach",
+      "side": 1,
+      "gain": 0.8039999999999999,
+      "tempo": 0.84
+    },
+    "hold_1": {
+      "group": "interact",
+      "action": "hold",
+      "side": 1,
+      "gain": 0.8039999999999999,
+      "tempo": 0.84
+    },
+    "kneel_1": {
+      "group": "interact",
+      "action": "kneel",
+      "side": 1,
+      "gain": 0.8039999999999999,
+      "tempo": 0.84
+    },
+    "reach_2": {
+      "group": "interact",
+      "action": "reach",
+      "side": -1,
+      "gain": 0.888,
+      "tempo": 0.92
+    },
+    "hold_2": {
+      "group": "interact",
+      "action": "hold",
+      "side": -1,
+      "gain": 0.888,
+      "tempo": 0.92
+    },
+    "kneel_2": {
+      "group": "interact",
+      "action": "kneel",
+      "side": -1,
+      "gain": 0.888,
+      "tempo": 0.92
+    },
+    "reach_3": {
+      "group": "interact",
+      "action": "reach",
+      "side": 1,
+      "gain": 0.972,
+      "tempo": 1
+    },
+    "hold_3": {
+      "group": "interact",
+      "action": "hold",
+      "side": 1,
+      "gain": 0.972,
+      "tempo": 1
+    },
+    "kneel_3": {
+      "group": "interact",
+      "action": "kneel",
+      "side": 1,
+      "gain": 0.972,
+      "tempo": 1
+    },
+    "reach_4": {
+      "group": "interact",
+      "action": "reach",
+      "side": -1,
+      "gain": 1.056,
+      "tempo": 1.08
+    },
+    "hold_4": {
+      "group": "interact",
+      "action": "hold",
+      "side": -1,
+      "gain": 1.056,
+      "tempo": 1.08
+    },
+    "kneel_4": {
+      "group": "interact",
+      "action": "kneel",
+      "side": -1,
+      "gain": 1.056,
+      "tempo": 1.08
+    },
+    "reach_5": {
+      "group": "interact",
+      "action": "reach",
+      "side": 1,
+      "gain": 1.1400000000000001,
+      "tempo": 1.1600000000000001
+    },
+    "hold_5": {
+      "group": "interact",
+      "action": "hold",
+      "side": 1,
+      "gain": 1.1400000000000001,
+      "tempo": 1.1600000000000001
+    },
+    "kneel_5": {
+      "group": "interact",
+      "action": "kneel",
+      "side": 1,
+      "gain": 1.1400000000000001,
+      "tempo": 1.1600000000000001
+    }
+  },
+  "effects": [
+    "bolt",
+    "dragon",
+    "flame",
+    "tornado",
+    "water",
+    "wind",
+    "spikes",
+    "vines",
+    "eclipse",
+    "gravity",
+    "freeze",
+    "divine",
+    "charge",
+    "shock",
+    "impact",
+    "trail",
+    "speed",
+    "cracks"
+  ],
+  "modes": [
+    "rain",
+    "snow",
+    "wind",
+    "waves",
+    "debris",
+    "storm"
+  ],
+  "shots": {
+    "wide": [
+      5,
+      3,
+      8,
+      52
+    ],
+    "duel": [
+      0,
+      1.6,
+      10,
+      48
+    ],
+    "close": [
+      0.28,
+      0.09,
+      1.29,
+      36
+    ],
+    "low": [
+      1,
+      -0.89,
+      2.9,
+      49
+    ],
+    "high": [
+      1,
+      6,
+      2,
+      55
+    ],
+    "over": [
+      -0.83,
+      0.33,
+      2.46,
+      42
+    ],
+    "orbit": [
+      0,
+      0.7,
+      4,
+      45
+    ],
+    "push": [
+      0,
+      0.2,
+      4,
+      42
+    ],
+    "dollyZoom": [
+      0,
+      0.26,
+      5,
+      36
+    ],
+    "dutch": [
+      0.6,
+      0.4,
+      2.5,
+      46
+    ],
+    "reaction": [
+      0,
+      0.03,
+      1.8,
+      37
+    ],
+    "impact": [
+      0.6,
+      -0.6,
+      2.95,
+      49
+    ],
+    "follow": [
+      0,
+      1.3,
+      -3.88,
+      52
+    ]
+  },
+  "reactions": [
+    "watch",
+    "cheer",
+    "recoil",
+    "gasp",
+    "duck",
+    "wave",
+    "clap",
+    "lean",
+    "point",
+    "rise",
+    "mourn",
+    "celebrate"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "name": "Gerhana_Kucing",
+  "h": 0.46,
+  "count": 6880,
+  "path": "public/assets/LF002/Gerhana_Kucing.glb",
+  "bones": 23,
+  "clips": {
+    "tail_sway": 2.4,
+    "tilt": 2.6
+  },
+  "morphs": [
+    "blink",
+    "brow_up",
+    "brow_angry",
+    "mouth_open",
+    "mouth_smile",
+    "mouth_frown",
+    "mouth_O"
+  ],
+  "author": "Astra / OpenAI untuk REXLOX",
+  "date": "2026-12-30",
+  "tools": "Three.js 0.170 GLTFExporter, NumPy, Pillow dan Embreex. Inspeksi Blender 4.3.2.",
+  "source": "Original REXLOX. Geometri dan tekstur prosedural dalam build.mjs dan bake.py dengan basis internal Cast 03. Tanpa gambar AI atau model unduhan.",
+  "license": "Internal REXLOX. Tim boleh mengadaptasi aset dan menggunakannya dalam produksi serta render komersial REXLOX. Tidak untuk penjualan model terpisah.",
+  "sha256": "47fc8010d176eddd2405f59b199ee84b0f3a5dccf83880554c08b6375e894231"
+}

@@ -1,0 +1,24 @@
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+<style>body{margin:0}</style>
+<script type=module>
+import * as T from 'three';
+import {actor,expressions,divine,restPose} from './actor.mjs';
+try{
+const r=new T.WebGLRenderer({antialias:true});r.setSize(1152,540);document.body.appendChild(r.domElement);
+const cam=new T.OrthographicCamera(-2.09,2.09,1.86,-.1,.01,20);cam.position.z=5;
+let report=[];
+for(const {name} of await (await fetch('models.json')).json()){
+ const sc=new T.Scene();sc.background=new T.Color(0x202947);
+ const sun=new T.DirectionalLight(0xfff6dd,2);sun.position.set(3,4,5);sc.add(sun,new T.HemisphereLight(0xfffaff,0xddddee,1.65));
+ const obj=await actor('public/assets/LF002/'+name+'.glb');sc.add(obj.root);
+ let reset=restPose(obj);if(name.includes('Divine'))divine(obj,true,1.2);
+ let maps=new Set(),ao=new Set();
+ obj.root.traverse(o=>{if(o.material?.map)maps.add(o.material.map);if(o.material?.aoMap)ao.add(o.material.aoMap)});
+ if(maps.size<3||!ao.size)throw Error('Maps '+name)
+ for(const f of Object.values(expressions)){reset();obj.face(f);obj.bones.L_UpperArm.rotation.z=.28;r.render(sc,cam)}
+ const gl=r.getContext(),err=gl.getError();if(err)throw Error(name+' '+err);
+ report.push({name,draws:r.info.render.calls,triangles:r.info.render.triangles,maps:maps.size,ao:ao.size})
+}
+window.result=report
+}catch(e){window.result=String(e)}
+</script>
