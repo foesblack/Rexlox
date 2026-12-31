@@ -4,16 +4,17 @@ import { canvasTex, makeRng, mat, rbox } from '../three/util';
 import { textTex } from '../three/props';
 import { buildAcademy, type Normals } from '../uji/academy';
 import { buildGod } from '../lf/cast';
-import { banner, building, floodKit, pillar, skyline, stands, waterline } from './kit';
+import { banner, building, floodKit, pillar, stands, waterline } from './kit';
 import { K, tpl } from './glb';
 import { batch } from '../world/kit.mjs';
 import { crowd } from '../world/08_Crowd/crowd.mjs';
+import { smoke } from '../world/V2/atmosphere.mjs';
 
 /** GLB set / prop paths per film set (World pack 04–07), preloaded before buildSets */
 export const SET_GLB: Record<string, string[]> = {
-	hosp: ['04_Sets/Hospital.glb'], home: ['04_Sets/LivingRoom.glb'], bedroom: ['04_Sets/Bedroom.glb'], kelas: ['04_Sets/Classroom.glb'],
-	arena: ['04_Sets/Arena.glb'], city: ['04_Sets/City.glb', '05_Props/IceCream.glb', '06_Vehicles/Airliner.glb', '07_Nature/Sakura.glb'], hospx: ['06_Vehicles/Ambulance.glb', '06_Vehicles/Sedan.glb', '05_Props/StreetLamp.glb'], roof: ['04_Sets/City.glb'], hall: ['05_Props/Crystal.glb', '05_Props/Pillar.glb'],
-	sea: ['06_Vehicles/Boat.glb'], yard: ['04_Sets/Gate.glb', '07_Nature/Pine.glb', '05_Props/StreetLamp.glb'], island: ['07_Nature/Oak.glb', '07_Nature/Rock.glb', '07_Nature/Bush.glb', '07_Nature/Cliff.glb'], yardS: ['07_Nature/Oak.glb', '07_Nature/Pine.glb', '07_Nature/Sakura.glb'],
+	hosp: ['V2/sets/Hospital.glb'], home: ['V2/sets/LivingRoom.glb'], sky: ['V2/sets/Eclipse.glb'], bedroom: ['04_Sets/Bedroom.glb'], kelas: ['04_Sets/Classroom.glb'],
+	arena: ['V2/sets/Arena.glb'], city: ['V2/sets/City.glb', '05_Props/IceCream.glb', '06_Vehicles/Airliner.glb', '07_Nature/Sakura.glb'], hospx: ['06_Vehicles/Ambulance.glb', '06_Vehicles/Sedan.glb', '05_Props/StreetLamp.glb'], roof: ['04_Sets/City.glb'], hall: ['05_Props/Crystal.glb', '05_Props/Pillar.glb'],
+	sea: ['06_Vehicles/Boat.glb'], yard: ['V2/sets/Academy.glb', '04_Sets/Gate.glb', '07_Nature/Pine.glb', '05_Props/StreetLamp.glb'], island: ['07_Nature/Oak.glb', '07_Nature/Rock.glb', '07_Nature/Bush.glb', '07_Nature/Cliff.glb'], yardS: ['07_Nature/Oak.glb', '07_Nature/Pine.glb', '07_Nature/Sakura.glb'],
 };
 /** place a GLB template (scaled to world units), static parts batched into instanced meshes */
 function stage(g: THREE.Object3D, path: string, x = 0, y = 0, z = 0, ry = 0, s = K, keep?: RegExp) {
@@ -24,7 +25,27 @@ function stage(g: THREE.Object3D, path: string, x = 0, y = 0, z = 0, ry = 0, s =
 	return o;
 }
 
-export type Look = { rim?: number; rimI?: number; grade?: { lift?: [number, number, number]; gain?: [number, number, number]; sat?: number; con?: number; vig?: number }; bg: number; fog: [number, number, number]; sun: [number, number, number, number]; sunCol: number; hemi: [number, number, number]; env: number; exp: number };
+/** Cinematic World Pack V2 environment (public/assets/LF002/V2/sets, metres, +Y): 3 merged static meshes per set */
+export const V2P = (n: string) => 'V2/sets/' + n + '.glb';
+function v2(g: THREE.Object3D, name: string, x = 0, y = 0, z = 0, ry = 0, s = K) {
+	const t = tpl.get(V2P(name)); if (!t) { console.warn('V2 set fallback', name); ((globalThis as { __fb?: string[] }).__fb ??= []).push('V2 set ' + name); return null; }
+	const o = t.scene.clone(true); o.position.set(x, y, z); o.rotation.y = ry; o.scale.setScalar(s); o.name = 'V2_' + name;
+	o.traverse((m) => { const me = m as THREE.Mesh; if (me.isMesh) { me.receiveShadow = true; me.castShadow = me.name !== 'Luminous'; } });
+	g.add(o); return o;
+}
+/** V2 lighting rig in set-local metres (cinema.mjs): point lights scale with K² so falloff matches the demo */
+function v2pt(g: THREE.Object3D, c: number, p: number, x: number, y: number, z: number, root?: THREE.Object3D) {
+	const l = new THREE.PointLight(c, p * K * K, 0, 2); l.position.set(x * K, y * K, z * K); if (root) l.position.add(root.position); g.add(l); return l;
+}
+/** V2 night base look: hemisphere 0xffedfc/0xb4a7f4, warm key 0xffdbab, cool back light 0x719aff, ACES 1.04 */
+const V2N: Look = { v2sky: 1, bg: 0x0d0f2a, fog: [0x323458, 22, 95], sun: [5.8, 10.2, 5.8, 1.56], sunCol: 0xffdbab, hemi: [0xffedfc, 0xb4a7f4, 0.76], env: 0.06, exp: 1.04, rim: 0x719aff, rimI: 2.6, grade: { lift: [0, 0, 0.004], gain: [1, 1, 1], sat: 1.09, con: 1.0, vig: 0.32 } };
+const GODC = [0x38fb97, 0xffba41, 0xff441d, 0x41aaff, 0x36edff, 0xa9ffed, 0xa549ff];
+let glowTex: THREE.Texture | null = null;
+function glowSprite(g: THREE.Object3D, c: number, x: number, y: number, z: number, size: number, a = 0.55) {
+	if (!glowTex) { const d = new Uint8Array(64 * 64 * 4); for (let i = 0; i < 64 * 64; i++) { const r = Math.hypot((i % 64) - 31.5, (i >> 6) - 31.5) / 32; d.set([255, 255, 255, Math.round(255 * Math.max(0, 1 - r) ** 3)], 4 * i); } glowTex = new THREE.DataTexture(d, 64, 64); glowTex.magFilter = THREE.LinearFilter; glowTex.needsUpdate = true; }
+	const m = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: c, transparent: true, opacity: a, depthWrite: false, blending: THREE.AdditiveBlending })); m.position.set(x, y, z); m.scale.setScalar(size); m.userData.noCam = true; m.raycast = () => {}; g.add(m); return m;
+}
+export type Look = { v2sky?: number; rim?: number; rimI?: number; grade?: { lift?: [number, number, number]; gain?: [number, number, number]; sat?: number; con?: number; vig?: number }; bg: number; fog: [number, number, number]; sun: [number, number, number, number]; sunCol: number; hemi: [number, number, number]; env: number; exp: number };
 export type SetP = Record<string, number>;
 export type Set = { g: THREE.Group; look: Look; spot: Record<string, THREE.Vector3>; update?: (t: number, p: SetP) => void; bounds?: THREE.Box3; ground?: (x: number, z: number) => number };
 const V = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
@@ -86,26 +107,32 @@ export function buildSets(scene: THREE.Scene, N: Normals, need: string[]): Recor
 	const out: Record<string, Set> = {};
 	const mk = (name: string, f: (g: THREE.Group) => Omit<Set, 'g'>) => { if (!need.includes(name)) return; const g = new THREE.Group(); g.visible = false; scene.add(g); out[name] = { g, ...f(g) }; if (g.userData.bounds && !out[name].bounds) out[name].bounds = g.userData.bounds; };
 
-	mk('hosp', (g) => { // hospital room, babak 01-02 (GLB Hospital). Visual Bible 01/02: indigo night, moon-blue rims, the baby is the first warm point
-		const st = stage(g, '04_Sets/Hospital.glb', 0, 0, 1.68, 0, K, /Bed|Monitor|Display|IV|Screen/);
-		if (!st) room(g, 14, 12, 4.2, 0xe4ece8, mat(0xffffff, { map: tiles('#dfe6e4', '#d2dbd8') }));
-		else st.traverse((o) => { if (o.name === 'Bed') o.visible = false; if (o.name === 'Monitor' || o.name === 'Display') { o.position.x -= 1.0; o.position.z -= 0.35; } if (o.name === 'IV') { o.position.x += 0.9; o.position.z -= 0.2; } });
-		B(g, 17.4, 6.1, 0.2, 0x1c2a44, 0, 0, 8.93, false); // closing wall behind the lens
-		g.userData.bounds = new THREE.Box3(V(-8.3, 0.3, -5.2), V(8.3, 5.7, 8.6));
-		// night outside the back windows: skyline, moon, cloud bank
-		skyline(g, 0, 0, -9.5, 40, 10, 0, true);
-		const moon = new THREE.Mesh(new THREE.CircleGeometry(1.4, 40), new THREE.MeshBasicMaterial({ color: new THREE.Color(1.6, 1.7, 1.9), toneMapped: false, fog: false })); moon.position.set(5.6, 4.6, -14); g.add(moon);
-		const sky = new THREE.Mesh(new THREE.PlaneGeometry(80, 30), new THREE.MeshBasicMaterial({ map: canvasTex(16, 256, (c, w, h) => { const gr = c.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#060c20'); gr.addColorStop(0.6, '#14305a'); gr.addColorStop(1, '#2a4a7a'); c.fillStyle = gr; c.fillRect(0, 0, w, h); }), fog: false })); sky.position.set(0, 8, -16); g.add(sky);
-		// glass bassinet on a chrome stand (where the bed stood): the seven gods kneel around its far side
-		const bas = new THREE.Group(); bas.position.set(0, 0, -1.5); g.add(bas);
-		const chrome = mat(0xc8d0dc, { metalness: 0.9, roughness: 0.25 }); const goldM = mat(0xe8b45a, { metalness: 0.85, roughness: 0.3 });
-		for (const [x, z] of [[-0.42, -0.62], [0.42, -0.62], [-0.42, 0.62], [0.42, 0.62]]) { C(bas, 0.035, 0.62, chrome, x, 0.08, z); const wh = C(bas, 0.07, 0.05, 0x1a1e28, x, 0.0, z, 12); wh.rotation.z = Math.PI / 2; wh.position.y = 0.07; }
-		B(bas, 1.0, 0.06, 1.42, chrome, 0, 0.7, 0); B(bas, 0.86, 0.14, 1.28, 0xf4f2ee, 0, 0.78, 0); B(bas, 0.62, 0.07, 0.3, 0xffffff, 0, 0.92, -0.42);
-		const glass = new THREE.MeshStandardMaterial({ color: 0xcfe8ff, roughness: 0.04, metalness: 0.1, transparent: true, opacity: 0.18, depthWrite: false, envMapIntensity: 1.6 });
-		for (const s2 of [-1, 1]) { B(bas, 0.03, 0.5, 1.42, glass, s2 * 0.49, 0.76, 0, false).userData.noCam = true; B(bas, 1.0, 0.5, 0.03, glass, 0, 0.76, s2 * 0.7, false).userData.noCam = true; }
-		for (const s2 of [-1, 1]) { B(bas, 0.04, 0.04, 1.44, goldM, s2 * 0.5, 1.25, 0, false); B(bas, 1.04, 0.04, 0.04, goldM, 0, 1.25, s2 * 0.71, false); }
-		lamp(g, 0, 2.2, -1.5, 0xffcc74, 6, 4.5); lamp(g, -4, 4.4, -3.5, 0x81cfff, 6, 14); lamp(g, 4.5, 4.4, -3.5, 0x6a8aff, 4, 12);
-		return { look: { bg: 0x10213f, fog: [0x10213f, 14, 48], sun: [6, 12, -14, 0.75], sunCol: 0x81cfff, hemi: [0x2a3c6e, 0x0a1020, 0.32], env: 0.16, exp: 0.95, rim: 0x81cfff, rimI: 1.5, grade: { lift: [0.01, 0.025, 0.07], gain: [1.0, 0.98, 1.02], sat: 1.1, con: 1.1, vig: 0.4 } }, spot: { bed: V(0, 1.0, -1.5) } };
+	mk('hosp', (g) => { // babak 01-02: Cinematic World Pack V2 Hospital (the seven-gods reveal room). The V2 bed sits where the
+		// baby is (world 0,-1.5); the room is extended toward the lens so cameras at the foot of the bed stay inside it.
+		const OZ = -1.5 - 1.43 * K; const H = v2(g, 'Hospital', 0, 0, OZ);
+		if (!H) { // fallback: previous World pack hospital + code bassinet
+			stage(g, '04_Sets/Hospital.glb', 0, 0, 1.68, 0, K, /Bed|Monitor|Display|IV|Screen/)?.traverse((o) => { if (o.name === 'Bed') o.visible = false; });
+			const bas = new THREE.Group(); bas.position.set(0, 0, -1.5); g.add(bas); B(bas, 1.0, 0.06, 1.42, 0xc8d0dc, 0, 1.0, 0); B(bas, 0.86, 0.14, 1.28, 0xf4f2ee, 0, 1.06, 0);
+		}
+		const slate = mc(0x365272), tile = mc(0x29506d), ceil = mc(0x4c5267);
+		const front = OZ + 5.2 * K, end = 8.93; // V2 side walls end at z = front; close the room to z = end
+		for (const sx of [-1, 1]) B(g, 0.29, 7.54, end - front, slate, sx * 8.7, 0, (front + end) / 2);
+		B(g, 17.4, 0.29, end - (OZ + 6 * K), tile, 0, -0.29, (OZ + 6 * K + end) / 2); B(g, 17.4, 0.17, end - (OZ + 6 * K), ceil, 0, 7.6, (OZ + 6 * K + end) / 2, false);
+		B(g, 17.4, 7.8, 0.2, slate, 0, 0, end, false);
+		for (let z = Math.ceil(OZ + 6 * K); z < end; z += K) B(g, 17.4, 0.012, 0.02, mc(0x0a1023), 0, 0, z, false);
+		g.userData.bounds = new THREE.Box3(V(-8.3, 0.3, OZ - 4.9 * K), V(8.3, 7.2, 8.6));
+		// V2 dressing in set metres: glass side panels + brass bars on the bed (no second bassinet), the moon in the window
+		const m2 = new THREE.Group(); m2.position.set(0, 0, OZ); m2.scale.setScalar(K); g.add(m2);
+		const glass = new THREE.MeshPhysicalMaterial({ color: 0x9dcfff, opacity: 0.18, transparent: true, depthWrite: false, roughness: 0.19, metalness: 0.3 });
+		for (const sx of [-1, 1]) { const gl = new THREE.Mesh(new THREE.BoxGeometry(0.023, 0.244, 1.3), glass); gl.position.set(sx * 0.468, 0.893, 1.43); gl.userData.noCam = true; m2.add(gl); const bar = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.019, 1.33), mat(0xedc594, { metalness: 0.6, roughness: 0.3 })); bar.position.set(sx * 0.468, 1.018, 1.43); m2.add(bar); }
+		const moon = new THREE.Mesh(new THREE.CircleGeometry(0.53, 48), new THREE.MeshBasicMaterial({ color: 0xcaf6ff, fog: false })); moon.position.set(0, 3.04, -4.62); m2.add(moon);
+		glowSprite(m2, 0x7aceff, 0, 3.04, -4.5, 3.82, 0.66);
+		// the seven gods' colour glows (cinema.mjs flare per god), shown only while the gods are in the room
+		const gl7 = new THREE.Group(); g.add(gl7);
+		GODC.forEach((c, i) => { const th = Math.PI * (i / 6); glowSprite(gl7, c, -2.35 * Math.cos(th), 1.14 * K, -1.5 - 2.0 * Math.sin(th) - 0.47 * K, 2.6 * K, 0.39); });
+		// V2 lights: warm "power" at the baby, cyan / violet side lights, a faint warm fill toward the lens
+		const power = v2pt(g, 0xff9a38, 0.5, 0, 1.9, 0.6, m2); v2pt(g, 0x39edff, 9, 2.85, 2.2, -2.93, m2); v2pt(g, 0x9186ff, 9, -2.85, 2.2, -2.93, m2); v2pt(g, 0xffb045, 0.259, 0, 1.77, 2.4, m2);
+		return { look: { ...V2N, v2sky: 0, bg: 0x0d1430, fog: [0x323458, 16, 70], sun: [5.8, 10.2, 5.8, 1.56] }, spot: { bed: V(0, 1.25, -1.5) }, update: (t, p) => { gl7.visible = (p._gods ?? 0) >= 4; power.intensity = 0.5 * K * K * (1 + 0.08 * Math.sin(t * 3.1)); } };
 	});
 	mk('hospx', (g) => { // hospital + city at night (lift-off, blackout)
 		floor(g, 400, 400, 0x2a2e36);
@@ -128,20 +155,22 @@ export function buildSets(scene: THREE.Scene, N: Normals, need: string[]): Recor
 		} };
 	});
 	mk('home', (g) => { // house interior: dining, kitchen, window, aquarium, laundry
-		const st = stage(g, '04_Sets/LivingRoom.glb', -0.84, 0, 1.18); if (st) { st.traverse((o) => { if (/^(Table|Bambang)$/.test(o.name)) o.visible = false; }); B(g, 17.4, 6.1, 0.2, 0xf2e2c4, -0.84, 0, 8.43, false); g.userData.bounds = new THREE.Box3(V(-9.2, 0.3, -5.8), V(7.6, 5.6, 8.1)); }
-		else room(g, 12, 10, 3.6, 0xf2e2c4, mat(0xffffff, { map: tiles('#c8a27a', '#b89268', 6) }), { window: 'left' });
-		B(g, 3, 0.1, 1.6, 0x9a6a3a, 0, 0.85, 0); for (const [x, z] of [[-1.3, -0.6], [1.3, -0.6], [-1.3, 0.6], [1.3, 0.6]]) B(g, 0.1, 0.85, 0.1, 0x7a4a2a, x, 0, z);
+		// V2 LivingRoom: its dining table (3.2 m) stands where the film's table was; the room is closed behind the lens
+		const L2 = v2(g, 'LivingRoom');
+		if (L2) { B(g, 0.29, 7.54, 1.4, mc(0x365272), -8.7, 0, 8.2); B(g, 0.29, 7.54, 1.4, mc(0x365272), 8.7, 0, 8.2); B(g, 17.4, 7.8, 0.2, 0x5a3a3e, 0, 0, 8.93, false); B(g, 17.4, 0.17, 1.4, mc(0x4c5267), 0, 7.6, 8.2, false); g.userData.bounds = new THREE.Box3(V(-8.3, 0.3, -7.2), V(8.3, 7.2, 8.6)); }
+		else { const st = stage(g, '04_Sets/LivingRoom.glb', -0.84, 0, 1.18); if (st) st.traverse((o) => { if (/^(Table|Bambang)$/.test(o.name)) o.visible = false; }); else room(g, 12, 10, 3.6, 0xf2e2c4, mat(0xffffff, { map: tiles('#c8a27a', '#b89268', 6) }), { window: 'left' }); B(g, 3, 0.1, 1.6, 0x9a6a3a, 0, 0.85, 0); }
+		if (L2) { v2pt(g, 0xffb045, 1.2, 0, 2.2, 0); v2pt(g, 0x719aff, 3, -4, 3, -4); }
 		for (const [x, z] of [[-0.8, -1.2], [0.8, -1.2], [-0.8, 1.2], [0.8, 1.2]]) { B(g, 0.6, 0.08, 0.6, 0x7a4a2a, x, 0.5, z); B(g, 0.6, 0.7, 0.08, 0x7a4a2a, x, 0.5, z + (z > 0 ? 0.28 : -0.28)); }
-		B(g, 5, 0.95, 0.8, 0xe8e4dc, 1.5, 0, -4.5); B(g, 5, 0.06, 0.85, 0x5a5a62, 1.5, 0.95, -4.5); B(g, 5, 0.8, 0.5, 0xd8d0c4, 1.5, 2.2, -4.7);
+		B(g, 5, 0.95, 0.8, 0xe8e4dc, 1.5, 0, L2 ? -3.85 : -4.5); B(g, 5, 0.06, 0.85, 0x5a5a62, 1.5, 0.95, L2 ? -3.85 : -4.5); if (!L2) B(g, 5, 0.8, 0.5, 0xd8d0c4, 1.5, 2.2, -4.7);
 		B(g, 1.6, 0.9, 0.6, 0x6a4a2a, 4.6, 0, -2.6); B(g, 1.2, 0.7, 0.5, new THREE.MeshStandardMaterial({ color: 0x8fd8f0, transparent: true, opacity: 0.45, roughness: 0.05 }), 4.6, 0.9, -2.6, false);
 		lamp(g, 4.6, 1.8, -2.6, 0x8fe0ff, 1.5, 3);
-		B(g, 1.1, 2.3, 0.1, 0xb07a4a, 5.94, 0, 2.6).rotation.y = Math.PI / 2;
+		B(g, 1.1, 2.3, 0.1, 0xb07a4a, L2 ? 8.5 : 5.94, 0, 2.6).rotation.y = Math.PI / 2;
 		B(g, 0.08, 1.6, 0.08, 0x9a9aa4, -4.2, 0, 3); B(g, 0.08, 1.6, 0.08, 0x9a9aa4, -4.2, 0, 1); C(g, 0.02, 2, 0xe8e8e8, -4.2, 1.6, 2).rotation.x = Math.PI / 2;
-		const cloth: THREE.Mesh[] = []; for (let i = 0; i < 4; i++) { const c = B(g, 0.05, 0.7, 0.4, [0xe85a5a, 0x5a8ae8, 0xf2f2f2, 0x6ad88a][i], -4.2, 0.9, 1.3 + i * 0.45, false); cloth.push(c); }
-		B(g, 0.9, 1.2, 0.35, 0x6a4a2a, -1.5, 0, -4.7); const tv = B(g, 1.6, 0.9, 0.08, 0x111111, -1.5, 1.7, -4.75, false); void tv;
+		const cloth: THREE.Mesh[] = []; for (let i = 0; i < 4; i++) { const c = B(g, 0.05, 0.7, 0.4, [0xe85a5a, 0x5a8ae8, 0xf2f2f2, 0x6ad88a][i], -4.2, 0.9, 1.3 + i * 0.45, false); c.geometry = c.geometry.clone(); c.geometry.translate(0, -0.35, 0); c.position.y = 1.6; cloth.push(c); /* pivot on the line */ }
+		if (!L2) { B(g, 0.9, 1.2, 0.35, 0x6a4a2a, -1.5, 0, -4.7); B(g, 1.6, 0.9, 0.08, 0x111111, -1.5, 1.7, -4.75, false); }
 		const ironB = B(g, 1.6, 0.08, 0.5, 0xc8c8d0, -3.2, 0.9, -1.5); void ironB;
-		lamp(g, 0, 3.3, 0, 0xfff0d8, 9, 14);
-		return { look: { ...IN, bg: 0x214a74, sunCol: 0xffd8a8, hemi: [0xffe2c0, 0x683827, 0.6], exp: 0.88, rim: 0xffb070 }, spot: { table: V(0, 0.95, 0), aquarium: V(4.6, 1.25, -2.6), window: V(-6, 2, 0), laundry: V(-4.2, 1.2, 2) }, update: (t, p) => { cloth.forEach((c, i) => { c.rotation.x = (p.wind ?? 0) * (0.8 + 0.3 * Math.sin(t * 9 + i)); }); } };
+		lamp(g, 0, 3.3, 0, 0xfff0d8, L2 ? 4 : 9, 14);
+		return { look: L2 ? { ...V2N, v2sky: 0, bg: 0x141830, fog: [0x323458, 20, 80], sun: [3, 10, 6, 0.9], hemi: [0xffedfc, 0xb4a7f4, 0.7], rim: 0xffb070, rimI: 1.8 } : { ...IN, bg: 0x214a74, sunCol: 0xffd8a8, hemi: [0xffe2c0, 0x683827, 0.6], exp: 0.88, rim: 0xffb070 }, spot: { table: V(0, L2 ? 1.2 : 0.95, 0), aquarium: V(4.6, 1.25, -2.6), window: V(-6, 2, 0), laundry: V(-4.2, 1.2, 2) }, update: (t, p) => { cloth.forEach((c, i) => { const w = p.wind ?? 0; c.rotation.z = -w * (0.75 + 0.2 * Math.sin(t * 9 + i * 1.3)); c.rotation.x = w * 0.12 * Math.sin(t * 7 + i); }); /* V2 contract: cloth swings along the wind stream (caster at +x blows toward -x) */ } };
 	});
 	mk('bath', (g) => { // family bathroom, babak 03 (Visual Bible home palette: warm lamp, teal tile, wood door; never blown white)
 		room(g, 10, 8, 4.4, 0x3f7f86, mat(0xffffff, { map: tiles('#6aa8ae', '#5a989e', 12), roughness: 0.25, metalness: 0.05 }));
@@ -174,11 +203,14 @@ export function buildSets(scene: THREE.Scene, N: Normals, need: string[]): Recor
 		const clouds = new THREE.Group(); g.add(clouds); for (let i = 0; i < 18; i++) { const r = makeRng(i * 7); const c = S(clouds, 4 + r() * 5, mat(0xffffff, { roughness: 1 }), (r() - 0.5) * 120, -12 - r() * 20, (r() - 0.5) * 120); c.scale.y = 0.45; c.castShadow = false; }
 		return { look: { ...DAY, fog: [0xd8e8f6, 60, 420] }, spot: { door: V(1.4, 0, 2.8), window: V(-1.2, 1.8, 2.8) }, update: (t) => { clouds.rotation.y = t * 0.01; } };
 	});
-	mk('asteria', (g) => { // white city, river and the bridge (dream / memory / sky)
-		floor(g, 160, 160, mat(0xe8e4da, { roughness: 0.9 }));
+	mk('asteria', (g) => { // white city, river and the bridge (naskah: white houses, a river between them, the bridge, the clock tower)
+		// V2 palette: golden dusk instead of the washed-out noon, V2 night dome + lamps once the shot turns dark (the night Asteria fell)
+		const aLook: Look = { ...DAY, v2sky: 0, bg: 0xe9a878, fog: [0xd8a07a, 90, 340], sun: [-30, 12, -10, 1.9], sunCol: 0xffc890, hemi: [0xffe2c8, 0x5a4a6a, 0.6], env: 0.2, exp: 0.62, rim: 0xffc070, rimI: 2.2, grade: { lift: [0.02, 0.01, 0.04], gain: [1.04, 0.99, 0.93], sat: 1.12, con: 1.1, vig: 0.34 } };
+		floor(g, 160, 160, mat(0xd6c8ae, { roughness: 0.9 }));
+		const lamps: THREE.PointLight[] = []; for (const sx of [-1.6, 1.6]) for (const z of [-6, 0, 6]) { C(g, 0.06, 2.4, 0xde9d4e, sx, 1.25, z); const l = glowSprite(g, 0xffcd7a, sx, 3.75, z, 0.9, 0.8); const pl = new THREE.PointLight(0xffb45a, 0, 9, 2); pl.position.set(sx, 3.7, z); g.add(pl); lamps.push(pl); void l; }
 		const river = new THREE.Mesh(new THREE.PlaneGeometry(160, 8), new THREE.MeshStandardMaterial({ color: 0x5fb8d8, roughness: 0.08, metalness: 0.1 })); river.rotation.x = -Math.PI / 2; river.position.y = 0.03; g.add(river);
-		const white = mc(0xf6f4ee, 0.85); const roofB = mc(0x7fb0d8, 0.6); const rng = makeRng(21);
-		for (let i = 0; i < 46; i++) { const x = (rng() - 0.5) * 120; const z = (rng() < 0.5 ? -1 : 1) * (8 + rng() * 50); const h = 3 + rng() * 9; B(g, 4 + rng() * 4, h, 4 + rng() * 4, white, x, 0, z); const r = new THREE.Mesh(new THREE.ConeGeometry(3.6, 2, 4), roofB); r.position.set(x, h + 1, z); r.rotation.y = Math.PI / 4; g.add(r); }
+		const white = mc(0xf2e8d8, 0.85); const roofB = mc(0x2c8a9a, 0.55); const goldA = mat(0xde9d4e, { metalness: 0.54, roughness: 0.32 }); const winA = mc(0x2a4a6e, 0.4, 0.35); const rng = makeRng(21);
+		for (let i = 0; i < 46; i++) { const x = (rng() - 0.5) * 120; const z = (rng() < 0.5 ? -1 : 1) * (8 + rng() * 50); const h = 3 + rng() * 9; { const bw = 4 + rng() * 4, bd = 4 + rng() * 4; B(g, bw, h, bd, white, x, 0, z); B(g, bw + 0.25, 0.22, bd + 0.25, goldA, x, h - 0.4, z, false); for (let wy = 1.4; wy < h - 1; wy += 1.6) B(g, bw * 0.6, 0.6, bd + 0.06, winA, x, wy, z, false); } const r = new THREE.Mesh(new THREE.ConeGeometry(3.6, 2, 4), roofB); r.position.set(x, h + 1, z); r.rotation.y = Math.PI / 4; g.add(r); }
 		const bridge = new THREE.Group(); g.add(bridge);
 		const arch = new THREE.Mesh(new THREE.TorusGeometry(5, 0.5, 8, 32, Math.PI), white); arch.rotation.y = Math.PI / 2; arch.position.y = -3.6; arch.scale.set(1, 1, 1); bridge.add(arch);
 		B(bridge, 2.8, 0.3, 15, white, 0, 1.1, 0); for (const s of [-1, 1]) for (let k = -7; k <= 7; k++) C(bridge, 0.07, 0.8, 0xd8d4ca, s * 1.3, 1.4, k);
@@ -188,10 +220,11 @@ export function buildSets(scene: THREE.Scene, N: Normals, need: string[]): Recor
 		const hand = B(tower, 0.15, 1.5, 0.05, 0x1a1a1a, 0, 13.9, 2.56, false); hand.geometry.translate(0, 0.65, 0);
 		const under = C(g, 70, 40, mc(0x8a7a6a, 1), 0, -40, 0, 18, 30); under.visible = false;
 		const birds: THREE.Mesh[] = []; for (let i = 0; i < 10; i++) { const b = new THREE.Mesh(new THREE.ConeGeometry(0.15, 0.6, 3), mc(0x2a2a2a)); b.rotation.z = Math.PI / 2; g.add(b); birds.push(b); }
-		return { look: { ...DAY, bg: 0x8ab8e0, fog: [0xa8c8e8, 40, 180], sun: [-25, 22, 18, 1.6], sunCol: 0xffe2b8, hemi: [0xbcd4f0, 0x5a5048, 0.55], env: 0.35, exp: 0.48, rim: 0xffd8a0, rimI: 1.8, grade: { lift: [0.01, 0.015, 0.04], gain: [1.02, 1.0, 0.97], sat: 1.08, con: 1.08, vig: 0.32 } }, spot: { bridge: V(0, 1.4, 0), tower: V(-4, 0, -26) }, ground: (x, z) => (Math.abs(x) < 1.35 && Math.abs(z) < 7.5 ? 1.4 : 0), update: (t, p) => {
+		return { look: aLook, spot: { bridge: V(0, 1.4, 0), tower: V(-4, 0, -26) }, ground: (x, z) => (Math.abs(x) < 1.35 && Math.abs(z) < 7.5 ? 1.4 : 0), update: (t, p) => {
 			const run = p.frozen ? 0 : 1; hand.rotation.z = -(p.clock ?? 0) * 0.1 - t * 0.02 * run; under.visible = (p.float ?? 0) > 0.5;
 			birds.forEach((b, i) => { const tt = run ? t : 0; b.position.set(-30 + ((tt * 3 + i * 9) % 60), 12 + Math.sin(i) * 3, -10 + i * 2); });
 			river.material.color.setHex(p.frozen ? 0x8fc8e0 : 0x5fb8d8);
+			const night = (p._dark ?? 0) >= 0.3; aLook.v2sky = night ? 1 : 0; aLook.exp = night ? 0.9 : 0.62; aLook.hemi = night ? [0xffedfc, 0xb4a7f4, 0.7] : [0xffe2c8, 0x5a4a6a, 0.6]; aLook.sunCol = night ? 0x9fb4ff : 0xffc890; lamps.forEach((l) => (l.intensity = night ? 14 : 3));
 		} };
 	});
 	mk('kelas', (g) => { // classroom
@@ -232,7 +265,7 @@ export function buildSets(scene: THREE.Scene, N: Normals, need: string[]): Recor
 	});
 	mk('city', (g) => { // town centre: ice cream cart, crowd, plane, runway
 		floor(g, 800, 800, mc(0x6a6e76, 0.95));
-		if (!stage(g, '04_Sets/City.glb', 0, 0, 0, 0, K, /Car|Wheel|Kiosk/i)) building(g, 20, 0, 10, 20, 10, 1);
+		if (!v2(g, 'City') && !stage(g, '04_Sets/City.glb', 0, 0, 0, 0, K, /Car|Wheel|Kiosk/i)) building(g, 20, 0, 10, 20, 10, 1); // V2 City street (vehicles, cart and crowd from the first World pack)
 		const rng = makeRng(41); for (let i = 0; i < 40; i++) { const a = rng() * 6.28, r = 110 + rng() * 200; building(g, Math.cos(a) * r, Math.sin(a) * r, 12, 14 + rng() * 40, 12, i + 7); }
 		const cart = new THREE.Group(); cart.position.set(3, 0, 3); g.add(cart); const ic = stage(cart, '05_Props/IceCream.glb', 0, 0, 0, 0); if (ic) cart.userData.glb = true; if (!ic) { B(cart, 2, 1, 1, 0xf2f2f2, 0, 0.3, 0); C(cart, 0.04, 1.4, 0xe85a8a, 0, 1.3, 0); } if (!ic) { const um = new THREE.Mesh(new THREE.ConeGeometry(1.5, 0.6, 12), mc(0xe85a8a)); um.position.y = 2.9; cart.add(um); for (const x of [-0.6, 0.6]) { const wh = C(cart, 0.3, 0.1, 0x2a2a2a, x, 0.3, 0.55); wh.rotation.x = Math.PI / 2; } }
 		for (const [x, z] of [[-12, 8], [14, -6]]) stage(g, '07_Nature/Sakura.glb', x, 0, z, x);
@@ -252,7 +285,7 @@ export function buildSets(scene: THREE.Scene, N: Normals, need: string[]): Recor
 	});
 	const academy = (g: THREE.Group) => { const A = buildAcademy(g as unknown as THREE.Scene, N); A.plinth.visible = false; return A; };
 	mk('yard', (g) => { // academy front yard: seven statues (5-storey), Kapten on Batu Agung's head
-		const A = academy(g); void A;
+		const A = v2(g, 'Academy', 0, 0, 0, 0, 2 * K) ?? academy(g); void A; // V2 Academy palace (×2 so the 5-storey statues stand in front of it)
 		const stone = mc(0xb8b4aa, 0.9); const heads: THREE.Object3D[] = [];
 		for (let i = 0; i < 7; i++) { const s = buildGod(i); s.root.traverse((o) => { const me = o as THREE.Mesh; if (me.isMesh) { me.material = stone; me.castShadow = true; } }); s.setFace({ blink: 0, brow: 0, browTilt: 0, pupil: 0.9, lookX: 0, lookY: 0, mouth: 'flat', open: 0, eyes: 'open', sweat: 0 }); const a = (i - 3) * 0.32; s.root.position.set(Math.sin(a) * 26, 0, -Math.cos(a) * 26 + 6); s.root.scale.setScalar(6.2); s.root.rotation.y = Math.PI - a; g.add(s.root); B(g, 4, 1.2, 4, 0x8a8478, s.root.position.x, 0, s.root.position.z); s.root.position.y = 1.2; heads.push(s.head); }
 		{ // scale the statues so Batu Agung's head top sits at 14.3 (Kapten sleeps there, babak 08)
@@ -315,23 +348,32 @@ export function buildSets(scene: THREE.Scene, N: Normals, need: string[]): Recor
 		return { look: { ...NIGHT, exp: 0.95, hemi: [0x6a7aa8, 0x2a2a3a, 0.7] }, spot: { desk: V(-1.6, 0.95, -3.4), window: V(-4.5, 1.8, 0), bed: V(2.8, 0.75, -2.2) }, update: (_t, p) => { stat.visible = (p.statue ?? 0) > 0.5; } };
 	});
 	mk('arena', (g) => { // academy arena (GLB Arena + instanced crowd 08). Visual Bible: blue stone, crimson uniforms, bolt #579FFF, students dimmer than fighters
-		const st = stage(g, '04_Sets/Arena.glb', 0, 0, 0);
+		const st = v2(g, 'Arena') ?? stage(g, '04_Sets/Arena.glb', 0, 0, 0); // V2 Arena (stands share the World pack ground profile)
 		if (!st) academy(g);
+		v2pt(g, 0xff6327, 7, -3.3, 1.95, -1.7); v2pt(g, 0x7f43ff, 16, -6, 3, -4); v2pt(g, 0x39edff, 9, 6, 3, -5);
+		const haze = smoke(g, { count: 8, color: 0x8b9abb, size: 1.1 * K * 3, opacity: 0.1 }); haze.root.position.set(0, 0.1, -2); haze.root.traverse((o) => { o.userData.noCam = true; o.raycast = () => {}; });
 		const fans = crowd(4, 16, 13); fans.root.scale.setScalar(K); g.add(fans.root); fans.root.traverse((o) => { const me = o as THREE.Mesh; if (me.isMesh) { me.castShadow = true; me.receiveShadow = true; } });
 		const wm = mc(0x6a4a2a, 0.8);
 		B(g, 3.2, 0.12, 1.1, wm, 0, 0.9, 9.4); B(g, 3.2, 0.9, 0.06, mc(0x8e1a26), 0, 0, 8.9);
 		B(g, 6, 2.2, 0.2, mat(0xffffff, { map: textTex('RAKA  97\nREXLOX  0\nA', '#1a1e2a', '#f2d24a', 512, 300, 54) }), 0, 4.2, -15.2);
-		const key = new THREE.SpotLight(0xfff2dc, 260, 60, 0.5, 0.6, 1.4); key.position.set(-6, 22, 10); key.target.position.set(0, 0, 0); g.add(key, key.target);
-		return { look: { ...DAY, bg: 0x4a5a8a, fog: [0x4a5a8a, 50, 160], sun: [-20, 26, 14, 1.4], sunCol: 0xffe0b8, hemi: [0x8a9ac8, 0x253052, 0.42], env: 0.28, exp: 0.68, rim: 0x9ac0ff, rimI: 2.0, grade: { lift: [0.01, 0.015, 0.05], gain: [1.03, 1.0, 0.97], sat: 1.08, con: 1.08, vig: 0.36 } }, spot: { center: V(0, 0, 0), standL: V(-11.8, 0.72, 2.8), table: V(0, 0, 9.4) },
+		const key = new THREE.SpotLight(0xffdbab, 120, 60, 0.5, 0.6, 1.4); key.position.set(-6, 22, 10); key.target.position.set(0, 0, 0); g.add(key, key.target);
+		return { look: { ...V2N, fog: [0x323458, 40, 140], sun: [5.8, 10.2, 5.8, 1.5] }, spot: { center: V(0, 0, 0), standL: V(-11.8, 0.72, 2.8), table: V(0, 0, 9.4) },
 			ground: (x, z) => { const ax = Math.abs(x) / K; if (Math.abs(z) / K > 7.5 || ax < 7.72) return 0; const j = Math.min(4, Math.floor((ax - 7.72) / 0.85)); return (0.246 + 0.235 * j + (0.492 + 0.47 * j) / 2) * K; },
-			update: (t, p) => { fans.update(t, (p.react ?? 0) > 0.5 ? ((p.cheer ?? 0) > 0.5 ? 'rise' : 'gasp') : (p.cheer ?? 0.25) > 0.6 ? 'cheer' : (p.cheer ?? 0.25) > 0.3 ? 'clap' : 'watch'); } };
+			update: (t, p) => { haze.seek(t * 0.2); fans.update(t, (p.react ?? 0) > 0.5 ? ((p.cheer ?? 0) > 0.5 ? 'rise' : 'gasp') : (p.cheer ?? 0.25) > 0.6 ? 'cheer' : (p.cheer ?? 0.25) > 0.3 ? 'clap' : 'watch'); } };
 	});
 	mk('sky', (g) => { // above the clouds: Asteria overhead, cloud sea, Gerhana rising
-		const cl = floor(g, 1200, 1200, mat(0xb4acd6, { map: canvasTex(512, 512, (c, w, h) => { const r = makeRng(3); c.fillStyle = '#e8eef6'; c.fillRect(0, 0, w, h); for (let i = 0; i < 300; i++) { c.fillStyle = `rgba(255,255,255,${0.3 + r() * 0.5})`; c.beginPath(); c.arc(r() * w, r() * h, 10 + r() * 30, 0, 7); c.fill(); } }, [8, 8]), roughness: 1 }), -40); void cl;
+		const cl = floor(g, 1200, 1200, mat(0x6a5a8e, { map: canvasTex(512, 512, (c, w, h) => { const r = makeRng(3); c.fillStyle = '#e8eef6'; c.fillRect(0, 0, w, h); for (let i = 0; i < 300; i++) { c.fillStyle = `rgba(255,255,255,${0.3 + r() * 0.5})`; c.beginPath(); c.arc(r() * w, r() * h, 10 + r() * 30, 0, 7); c.fill(); } }, [8, 8]), roughness: 1 }), -40); void cl;
+		const ecl = v2(g, 'Eclipse', 0, 30, -150, 0, K * 3);
+		const eHaze = smoke(g, { count: 16, color: 0xb47bbb, size: 5 * K * 6, opacity: 0.085 }); eHaze.root.position.set(0, -20, -90); eHaze.root.traverse((o) => { o.userData.noCam = true; o.raycast = () => {}; }); // V2 Eclipse stage as a far backdrop (no floor, no citizens), shown once the battle starts
 		const city = new THREE.Group(); city.position.set(0, 60, -40); g.add(city);
-		C(city, 40, 14, mat(0x9a8ab8, { roughness: 1, emissive: 0x5a3a8a, emissiveIntensity: 1.1 }), 0, -14, 0, 18, 18); const rng = makeRng(61); for (let i = 0; i < 40; i++) { const a = rng() * 6.28, r = rng() * 34; B(city, 3, 3 + rng() * 6, 3, mc(0xf6f4ee), Math.cos(a) * r, 0, Math.sin(a) * r); }
+		// underside in the V2 island style (sets.mjs island): dark inverted rock cone with a gold rim and blue crystal veins
+		C(city, 40, 2.2, mat(0x365272, { roughness: 0.6 }), 0, -2.2, 0, 32, 40); C(city, 40.6, 0.6, mat(0xde9d4e, { metalness: 0.54, roughness: 0.32 }), 0, -1.6, 0, 32, 40.6);
+		{ const cone = new THREE.Mesh(new THREE.ConeGeometry(40, 12, 9), mat(0x14213c, { roughness: 0.85, emissive: 0x1a1240, emissiveIntensity: 0.6 })); cone.rotation.x = Math.PI; cone.position.y = -8.2; city.add(cone);
+		  for (let i = 0; i < 9; i++) { const a = (i / 9) * Math.PI * 2 + 0.3; const v = new THREE.Mesh(new THREE.BoxGeometry(0.8, 20, 0.5), new THREE.MeshBasicMaterial({ color: 0x64eaff })); v.scale.y = 0.45; v.position.set(Math.cos(a) * 26, -5.6, Math.sin(a) * 26); v.lookAt(0, -5.6, 0); v.rotateX(-1.27); city.add(v); } } const rng = makeRng(61); for (let i = 0; i < 40; i++) { const a = rng() * 6.28, r = rng() * 34; B(city, 3, 3 + rng() * 6, 3, mc(0xf6f4ee), Math.cos(a) * r, 0, Math.sin(a) * r); }
 		B(city, 4, 16, 4, mc(0xf6f4ee), 0, 0, 0); floor(city, 80, 80, mc(0xe8e4da), 0.01).scale.set(1, 1, 1);
-		return { look: { ...DAY, bg: 0x5a5a9a, fog: [0x8a7ab0, 80, 700], sun: [-30, 20, -30, 1.6], sunCol: 0xffc8a8, hemi: [0xb0a8d8, 0x3a2a4a, 0.55], exp: 0.8, rim: 0xf9a5d8, rimI: 1.8, grade: { lift: [0.03, 0.01, 0.05], gain: [1.02, 0.97, 1.03], sat: 1.1, con: 1.06, vig: 0.36 } }, spot: { city: V(0, 60, -40) }, update: (t, p) => { city.position.y = 60 - (p.drop ?? 0) * 36.7; city.rotation.y = t * 0.005; city.visible = (p.city ?? 1) > 0.5; } };
+		const look: Look = { ...V2N, v2sky: 1, bg: 0x1a0a2a, fog: [0x512768, 140, 900], sun: [-30, 20, -30, 1.5], hemi: [0xffedfc, 0xb4a7f4, 0.8], rim: 0xff4fa8, rimI: 2.4, exp: 1.0 };
+		const pink = new THREE.PointLight(0xff1986, 54 * K * K * 40, 0, 2); pink.position.set(-60, 10, -30); const vio = new THREE.PointLight(0x8832ff, 74 * K * K * 40, 0, 2); vio.position.set(60, 30, -60); g.add(pink, vio);
+		return { look, spot: { city: V(0, 60, -40) }, update: (t, p) => { const on = (p.drop ?? 0) >= 0.1; look.v2sky = on ? 2 : 1; if (ecl) ecl.visible = on; eHaze.root.visible = on; eHaze.seek(t * 0.2); pink.visible = vio.visible = on; city.position.y = 60 - (p.drop ?? 0) * 36.7; city.rotation.y = t * 0.005; city.visible = (p.city ?? 1) > 0.5; } };
 	});
 	return out;
 }

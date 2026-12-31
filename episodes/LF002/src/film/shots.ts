@@ -18,23 +18,24 @@ const ring = (cx: number, cz: number, r: number, face: string, a = 'kneel', spre
 const godsAura = (at = 0, to = 1) => GODS.map((g, i) => `aura:${g}>${EL[i]}@${at}-${to}`);
 const docs = (n: number, cx: number, cz: number, r: number, face: string, ex = 'shock'): Cast[] => Array.from({ length: n }, (_, i) => { const a = Math.PI * (0.15 + 0.7 * (i / Math.max(1, n - 1))) + Math.PI; return [`dokter#${i}`, cx + Math.cos(a) * r, cz + Math.sin(a) * r * 0.7, face, i % 3 === 0 ? 'phone' : 'idle', ex] as Cast; });
 const crowd = (n: number, x0: number, x1: number, z0: number, z1: number, face: string | number, a = 'idle', ex = 'neutral'): Cast[] => Array.from({ length: n }, (_, i) => { const h = Math.sin(i * 91.7) * 43758.5; const r = h - Math.floor(h); return [`student#${i}`, x0 + (x1 - x0) * ((i % 6) / 5) + r * 0.4, z0 + (z1 - z0) * (Math.floor(i / 6) / Math.max(1, Math.ceil(n / 6) - 1)), face, a, ex] as Cast; });
-const BABY: Cast = ['baby', 0, -1.5, 0, 'still', 'calm', { y: 0.86, s: 0.55 }];
+const BABY: Cast = ['baby', 0, -1.5, 0, 'still', 'calm', { y: 1.16, s: 0.55 }];
 /** GLB Hospital kneel markers (horseshoe at the foot of the bed), Raksa on the centre axis (Visual Bible 01) */
 /** seven gods kneel in a horseshoe around the far side of the bassinet, Raksa on the centre axis (Visual Bible 01) */
 const KORD = ['rimba', 'batu', 'bara', 'raksa', 'tirta', 'desir', 'sunyi'];
-const KNEEL: [number, number][] = KORD.map((_, i) => { const th = Math.PI * (i / 6); return [-2.35 * Math.cos(th), -1.5 - 2.0 * Math.sin(th)] as [number, number]; });
-const kneel = (a = 'kneel', ex = 'calm'): Cast[] => KORD.map((g, i) => [g, KNEEL[i][0], KNEEL[i][1], 'baby', a, ex] as Cast);
+// Cinematic World Pack V2 Hospital arc (cinema.mjs): x = j·1.09 m, z = −1.72 + 0.241·j² m behind the bed, in world units
+const KNEEL: [number, number][] = KORD.map((_, i) => { const j = i - 3; return [j * 1.09 * 1.45, -1.5 + (-1.72 - 1.43 + 0.241 * j * j) * 1.45] as [number, number]; });
+const kneel = (a = 'revere', ex = 'calm'): Cast[] => KORD.map((g, i) => [g, KNEEL[i][0], KNEEL[i][1], 'baby', a, ex] as Cast);
 
 export const SHOTS: Record<number, Shot[]> = fixBaby({
 	1: [
 		S('L001', 'hosp', 'eye:baby', [BABY, ...kneel()], { fx: ['glint7:baby'], dof: true, hq: 2, sfx: [['M0'], ['Sunyi', '%0', -14]] }),
-		S('L001c3', 'hosp', 'xyz:0,2.35,4.4>0,1.45,-2.3,42', [BABY, ...kneel()], { fx: [...godsAura(), 'crack:sunyi>2.2@0.55-1'], hq: 2, light: [['baby', 0xffcc74, 6]] }),
+		S('L001c3', 'hosp', 'xyz:0.13,5.13,6.5>0,1.46,-3.76,40', [BABY, ...kneel()], { fx: [...godsAura(), 'crack:sunyi>2.2@0.55-1'], hq: 2, light: [['baby', 0xffcc74, 2]] }),
 		S('L002', 'hosp', 'close:dokter#1/L', [BABY, ...kneel(), ...docs(4, 0, 2.6, 4.6, 'baby', 'happy')]),
 		S('L002%0.6', 'hosp', 'close:sunyi/R', [BABY, ...kneel().map((c): Cast => (c[0] === 'sunyi' ? [c[0], c[1], c[2], c[3], 'idle', 'calm'] : c))], { fx: ['aura:sunyi>shadow', 'mist:sunyi>4'] }),
 		S('L003-0.25', 'hosp', 'ecu:sunyi', [BABY, ['sunyi', 0, 1.2, 'baby', 'idle', 'calm']], { fx: ['aura:sunyi>shadow'], dark: 0.45, light: [['sunyi', 0x9a7aff, 5]] }),
 		S('L003e+0.15', 'hospx', 'vista:door*1.4', [], { p: { stars: 1 }, t3d: 'main', dark: 0.7, hit: [0.0], fx: ['crack:door>14@0-0.45'], sfx: [['Judul', '%0', -6], ['M0', '%0']] }),
 		S('L005', 'city', 'wide:student#1', [['student#1', -2, 2, 30, 'cast', 'focus'], ['student#2', 1.5, 4, -20, 'cast', 'happy'], ['student#3', 4, 1, -40, 'cast', 'grin']], { fx: ['jet:student#1>fire@0.3-1', 'burst:student#2>water@0.5', 'bolt:student#3>4,8,-2@0.75-1'], sfx: [['Api', '%0.3', -14, -0.4], ['Ciprat', '%0.5', -12, 0.2], ['Petir', '%0.75', -12, 0.5]] }),
-		S('L006', 'home', 'med:ayah/R', [['ayah', -2.8, 2, 'laundry', 'cast', 'calm']], { p: { wind: 1 }, fx: ['wind:laundry>wind'], sfx: [['Angin', '%0.2', -18]] }),
+		S('L006', 'home', 'med:ayah/R', [['ayah', -2.8, 2, 'laundry', 'cast', 'calm']], { p: { wind: 1 }, fx: ['wind:-2.6,1.55,1.9>-4.6,1.2,1.9'], sfx: [['Angin', '%0.2', -18]] }),
 		S('L007', 'home', 'close:ayah/L', [['ayah', -2.8, 2, 'cam', 'cast', 'grin']], { p: { wind: 1 } }),
 		S('L008', 'home', 'med:ibu', [['ibu', 1.2, 1.6, 'table', 'cast', 'warm']], { fx: ['sparkle:table>leaf'] }),
 		S('L009', 'hosp', 'med:dokter#0', [BABY, ['dokter#0', 1.2, 0.2, 'cam', 'phone', 'worry'], ['dokter#1', 4, 4, 'dokter#0', 'idle', 'worry', { to: [2.4, 0.6] }]]),
@@ -63,7 +64,7 @@ export const SHOTS: Record<number, Shot[]> = fixBaby({
 		S('L026%0.55', 'hosp', 'med:sunyi/L', [['sunyi', -1.0, 0.6, 'ibu', 'push', 'calm'], ['ibu', 1.4, 0.7, 'sunyi', 'push', 'worry']], { dark: 0.45, fx: ['sparkle:0.2,1.9,0.7>shadow'], sfx: [['Kacamata', '%0.5', -14], ['Kain', '%0.1', -20]] }),
 		S('L027', 'hosp', 'close:sunyi/L', [['sunyi', -1.0, 0.6, 'ibu', 'idle', 'calm'], ['ibu', 1.4, 0.7, 'sunyi', 'idle', 'worry']], { dark: 0.45 }),
 		S('L028', 'hosp', 'close:ibu/R', [['sunyi', -1.0, 0.6, 'ibu', 'idle', 'calm'], ['ibu', 1.4, 0.7, 'sunyi', 'idle', 'worry']], { dark: 0.45 }),
-		S('L029', 'hosp', 'ots:sunyi>babyg', [['babyg', 0, -1.5, 90, 'still', 'calm', { y: 1.29, s: 0.55 }], ['sunyi', -1.2, 0.2, 'babyg', 'idle', 'calm']], { dark: 0.5 }),
+		S('L029', 'hosp', 'xyz:-2.6,2.9,2.0>0,1.3,-1.5,38', [['babyg', 0, -1.5, 90, 'still', 'calm', { y: 1.29, s: 0.55 }], ['sunyi', -1.2, 0.2, 'babyg', 'idle', 'calm']], { dark: 0.5 }),
 		S('L030', 'hosp', 'low:sunyi/R', [['babyg', 0, -1.5, 90, 'still', 'calm', { y: 1.29, s: 0.55 }], ['sunyi', -1.2, 0.2, 'babyg', 'idle', 'calm']], { dark: 0.55, fx: ['aura:sunyi>shadow'] }),
 		S('L031', 'hosp', 'med:sunyi', [['babyg', 0, -1.5, 90, 'still', 'calm', { y: 1.29, s: 0.55 }], ['sunyi', -1.2, 0.2, 'babyg', 'idle', 'calm']], { dark: 0.5, fx: ['burst:sunyi>shadow@0.35'], sfx: [['Sunyi', '%0.3', -16]] }),
 		S('L031%0.4', 'hosp', 'close:babyg/R', [['babyg', 0, -1.5, 90, 'still', 'happy', { y: 1.29, s: 0.55 }], ['ibu', 0.2, 0.6, 'babyg', 'touch', 'warm']], { dark: 0.3, fx: ['sparkle:babyg>gold@0.2-0.5'] }),
@@ -256,14 +257,14 @@ export const SHOTS: Record<number, Shot[]> = fixBaby({
 		S('L177', 'island', 'med:rex', [['rex', 0, 0, 'dimas', 'eat', 'happy'], ['dimas', 1.6, 0.6, 'rex', 'eat', 'laugh']], { p: { pool: 1, forest: 1 } }),
 		S('L178', 'island', 'close:dimas/L', [['rex', 0, 0, 'dimas', 'eat', 'happy'], ['dimas', 1.6, 0.6, 'cam', 'eat', 'grin']], { p: { pool: 1, forest: 1 } }),
 		S('L179', 'island', 'top:pool*5', [], { p: (k) => ({ pool: 1, forest: 1, grow: ss(k) }), shake: 0.02, sfx: [['Batu', '%0', -12], ['Gravitasi', '%0.3', -20]] }),
-		S('L180', 'island', 'wide:petugas', [['petugas', 6, 2, 'penumpang', 'phone', 'shock'], ['penguji', 7.6, 3, 90, 'point', 'shock'], ['penumpang', 4.6, 3.6, 'petugas', 'talk', 'grin']], { p: { pool: 1, forest: 1, grow: 1 } }),
+		S('L180', 'island', 'xyz:6.4,2.3,10.5>6.2,1.6,2.6,44', [['petugas', 6, 2, 'penumpang', 'phone', 'shock'], ['penguji', 7.6, 3, 90, 'point', 'shock'], ['penumpang', 4.6, 3.6, 'petugas', 'talk', 'grin']], { p: { pool: 1, forest: 1, grow: 1 } }),
 		S('L181', 'island', 'low:dimas', [['dimas', 1.8, 0.6, 0, 'idle', 'neutral'], ['rex', 0.6, 1.8, 'dimas', 'touch', 'focus'], ['shade', 1.8, 2.0, 180, 'idle', 'neutral', { y: 0, y2: 0 }]], { p: { forest: 1 }, fx: ['sparkle:shade>shadow'], sfx: [['M3', '%0'], ['Sunyi', '%0.3', -16]] }),
 		S('L182', 'island', 'med:dimas/L', [['dimas', 1.8, 0.6, 'shade', 'wave', 'neutral'], ['shade', 1.8, 2.6, 'dimas', 'waveL', 'neutral']], { p: { forest: 1 } }),
 		S('L182%0.55', 'island', 'med:dimas/R', [['dimas', 1.8, 0.6, 'shade', 'jump', 'neutral'], ['shade', 1.8, 2.6, 'dimas', 'idle', 'neutral']], { p: { forest: 1 } }),
 		S('L183', 'island', 'close:dimas/L', [['dimas', 1.8, 0.6, 'shade', 'idle', 'shock'], ['shade', 1.8, 2.6, 'dimas', 'idle', 'neutral']], { p: { forest: 1 } }),
 		S('L184', 'island', 'wide:shade*0.8', [['shade', 1.8, 2.6, 'go', 'walk', 'neutral', { to: [4.5, 4.8], k1: 0.5 }], ['dimas', 1.8, 0.6, 'shade', 'idle', 'shock']], { p: { forest: 1 } }),
 		S('L184%0.6', 'island', 'med:shade', [['shade', 4.5, 4.8, 0, 'eat', 'neutral', { y: 0 }], ['dimas', 2.4, 3.2, 'shade', 'idle', 'deadpan']], { p: { forest: 1 } }),
-		S('L185', 'island', 'close:dimas/L', [['shade', 4.5, 4.8, 0, 'eat', 'neutral'], ['dimas', 2.4, 3.2, 'cam', 'idle', 'deadpan']], { p: { forest: 1 }, sfx: [['Komedi', '%0.9', -18]] }),
+		S('L185', 'island', 'close:dimas/L', [['shade', 4.5, 4.8, 0, 'eat', 'neutral'], ['dimas', 2.4, 3.2, 'cam', 'idle', 'deadpan']], { p: { forest: 1 }, light: [['dimas', 0xffd9a8, 1.6]], sfx: [['Komedi', '%0.9', -18]] }),
 		S('L186', 'island', 'low:shade/R', [['shade', 2.6, 4.4, 0, 'point', 'neutral'], ['rex', 0.8, 3.0, 'shade', 'touch', 'focus']], { p: { forest: 1 }, dark: 0.3 }),
 		S('L186%0.6', 'island', 'med:shade', [['shade', 2.6, 4.4, 0, 'crouch', 'neutral']], { p: (k) => ({ forest: 1, msg: ss(k * 1.5) }), dark: 0.3, sfx: [['Kertas', '%0.2', -18]] }),
 		S('L187', 'island', 'xyz:12,10,16>2,0,4,45', [], { p: { forest: 1, msg: 1 }, dark: 0.35 }),
@@ -297,16 +298,16 @@ export const SHOTS: Record<number, Shot[]> = fixBaby({
 		S('L208', 'arena', 'med:ibu/R', [['ibu', -11.5, 2.8, 90, 'shake', 'worry', { y: 0.72 }], ['ayah', -11.5, 4.0, 90, 'idle', 'worry', { y: 0.72 }]]),
 		S('L208%0.6', 'arena', 'close:rex/L', [['rex', -2.6, 0, -90, 'nod', 'focus']]),
 		S('L209', 'arena', 'xyz:0,4.5,12>0,1,0,50', [['rex', -3, 0, 'raka', 'idle', 'focus'], ['raka', 3, 0, 'rex', 'idle', 'smug']], { p: { cheer: 0.6 }, sfx: [['Lonceng', '%0', -14], ['M4', '%0.05', undefined, undefined]] }),
-		S('L209%0.18', 'arena', 'med:raka/R', [['raka', 3, 0, 'rex', 'throw', 'smug'], ['rex', -3, 0, 'raka', 'idle', 'focus']], { fx: ['bolt:raka>-3,1,0@0.5-1'], sfx: [['Isi', '%0', -18], ['Petir', '%0.5', -10]] }),
-		S('L209%0.3', 'arena', 'track:rex', [['rex', -3, 0, 'raka', 'dodge', 'focus', { to: [-3, 1.2], k1: 0.35 }]], { fx: ['impact:-3,0,0>bolt'], sfx: [['Hindar', '%0', -12]] }),
-		S('L209%0.45', 'arena', 'low:raka/L', [['raka', 3, 0, 'rex', 'throw', 'angry'], ['rex', -3, 1.2, 'raka', 'idle', 'focus']], { fx: ['bolt:raka>-3,0.8,1.2@0.5-1'], sfx: [['Petir', '%0.5', -10]] }),
+		S('L209%0.18', 'arena', 'med:raka/R', [['raka', 3, 0, 'rex', 'strike', 'smug'], ['rex', -3, 0, 'raka', 'idle', 'focus']], { fx: ['bolt:raka>-3,1,0@0.5-1'], sfx: [['Isi', '%0', -18], ['Petir', '%0.5', -10]] }),
+		S('L209%0.3', 'arena', 'xyz:-1.2,1.75,8.6>0.3,1.3,0.5,40', [['rex', -3, 0, 'raka', 'slide', 'focus', { to: [-3, 1.2], k1: 0.35 }], ['raka', 3, 0, 'rex', 'strike', 'angry']], { fx: ['bolt:raka>-5.2,2.4,2.6@0.12-0.8', 'impact:-3,0,0.4>bolt@0.3'], sfx: [['Hindar', '%0', -12]] }),
+		S('L209%0.45', 'arena', 'low:raka/L', [['raka', 3, 0, 'rex', 'strike', 'angry'], ['rex', -3, 1.2, 'raka', 'idle', 'focus']], { fx: ['bolt:raka>-3,0.8,1.2@0.5-1'], sfx: [['Petir', '%0.5', -10]] }),
 		S('L209%0.58', 'arena', 'med:rex', [['rex', -3, 1.2, 'raka', 'jump', 'focus'], ['raka', 3, 0, 'rex', 'push', 'angry']], { fx: ['impact:-3,0,1.2>bolt'], sfx: [['Hindar', '%0', -12]] }),
-		S('L209%0.75', 'arena', 'med:rex/R', [['rex', -3, 1.2, 'raka', 'stumble', 'shock'], ['raka', 3, 0, 'rex', 'throw', 'angry']], { fx: ['bolt:raka>-3,0.3,1.2@0.25-0.6', 'sparkle:-3,0.3,1.2>bolt@0.4-1'], sfx: [['Pukul', '%0.4', -10]] }),
+		S('L209%0.75', 'arena', 'med:rex/R', [['rex', -3, 1.2, 'raka', 'stumble', 'shock'], ['raka', 3, 0, 'rex', 'strike', 'angry']], { fx: ['bolt:raka>-3,0.3,1.2@0.25-0.6', 'sparkle:-3,0.3,1.2>bolt@0.4-1'], sfx: [['Pukul', '%0.4', -10]] }),
 		S('L210', 'arena', 'med:rex/L', [['rex', -3, 1.2, 'cam', 'laugh', 'happy']], { fx: ['sparkle:-3,0.3,1.2>bolt@0-0.6'], sfx: [['Sisa', '%0', -18]] }),
 		S('L211', 'arena', 'low:raka', [['raka', 3, 0, 'rex', 'armsUp', 'angry']], { p: { cheer: 0, react: 0.4 }, dark: 0.35, fx: ['aura:raka>bolt'], sfx: [['Badai', '%0.2', -14]] }),
 		S('L211%0.7', 'arena', 'med:penguji/R', [['penguji', 0, 9.0, 180, 'shock', 'shock', { y2: 0 }]], { dark: 0.4 }),
 		S('L212', 'arena', 'close:penguji/L', [['penguji', 0, 9.0, 180, 'point', 'yell']], { dark: 0.45 }),
-		S('L213', 'arena', 'wide:rex*0.8', [['rex', -3, 1.2, 'raka', 'shock', 'fear'], ['raka', 3, 0, 'rex', 'push', 'angry']], { p: { cheer: 0, react: 1 }, dark: 0.5, fx: ['bigbolt:0,25,0>-3,2.2,1.2@0.15-1'], shake: 0.05, sfx: [['Sambar', '%0.15', -8]] }),
+		S('L213', 'arena', 'xyz:3,3.4,13.5>-1.5,4.2,0.6,52', [['rex', -3, 1.2, 'raka', 'shock', 'fear'], ['raka', 3, 0, 'rex', 'push', 'angry']], { p: { cheer: 0, react: 1 }, dark: 0.5, fx: ['bigbolt:0,25,0>-3,2.2,1.2@0.15-1'], shake: 0.05, sfx: [['Sambar', '%0.15', -8]] }),
 		S('L213%0.5', 'arena', 'close:ibu/R', [['ibu', -11.5, 2.8, 90, 'shock', 'fear', { y: 0.72 }], ['ayah', -11.5, 4.0, 90, 'shock', 'shock', { y: 0.72 }]], { dark: 0.5 }),
 		S('L213%0.75', 'arena', 'close:dimas/L', [['dimas', -11.5, 1.6, 90, 'cry', 'fear', { y: 0.72 }]], { dark: 0.5 }),
 		S('L214', 'arena', 'ecu:rex', [['rex', -3, 1.2, 90, 'still', 'fear']], { dark: 0.5, fx: ['bigbolt:2,20,1>-2.2,1.55,1.2'], sfx: [['Bekukan', '%0.8', -10], ['mute', '%0.85']] }),
@@ -315,8 +316,8 @@ export const SHOTS: Record<number, Shot[]> = fixBaby({
 		S('L216', 'arena', 'close:raksa/R', [['raksa', 0.6, 1.2, 'rex', 'kneel', 'calm']], { dark: 0.35, fx: ['aura:raksa>bolt'], light: [['raksa', 0x6fa8ff, 14]] }),
 		S('L217', 'arena', 'med:raka/L', [['raka', 3.6, 0, 'raksa', 'stumble', 'fear', { to: [5.4, 0] }]], { dark: 0.3 }),
 		S('L218', 'arena', 'close:raka/R', [['raka', 5.4, 0, 'raksa', 'point', 'shock']], { dark: 0.3 }),
-		S('L219', 'arena', 'wide:center*0.6', [['rex', -3, 1.2, 90, 'shock', 'shock'], ['raksa', 0.6, 1.2, 'rex', 'kneel', 'calm']], { p: { cheer: 0, react: 1 }, dark: 0.25, shake: 0.05, fx: ['jet:3.5,0,-5.5>fire@0.2', 'jet:3.5,0,5.5>water@0.4', 'wind:0,2,0>wind@0.6', 'leaf:-4.6,0,7.4>leaf@0.8'], sfx: [['Puing', '%0', -14], ['Api', '%0.2', -12, 0.5], ['Air', '%0.4', -12, -0.5], ['Angin', '%0.6', -12], ['Rimba', '%0.8', -12]] }),
-		S('L220', 'arena', 'low:rex*2', [['rex', -3, 1.2, 90, 'idle', 'shock'], ...ring(-3, 1.2, 5.4, 'rex', 'idle', 1.65, Math.PI / 2).map((c): Cast => [c[0], c[1], c[2], c[3], 'idle', 'calm', { y: -2.5, y2: 0 }])], { p: { cheer: 0, react: 1 }, dark: 0.2, fx: godsAura(), sfx: [['Gabung', '%0.2', -14]] }),
+		S('L219', 'arena', 'xyz:0.5,5.2,14.5>0,1.2,0,50', [['rex', -3, 1.2, 90, 'shock', 'shock'], ['raksa', 0.6, 1.2, 'rex', 'kneel', 'calm']], { p: { cheer: 0, react: 1 }, dark: 0.25, shake: 0.05, fx: ['jet:3.5,0,-5.5>fire@0.2', 'jet:3.5,0,5.5>water@0.4', 'wind:0,2,0>wind@0.6', 'leaf:-4.6,0,7.4>leaf@0.8'], sfx: [['Puing', '%0', -14], ['Api', '%0.2', -12, 0.5], ['Air', '%0.4', -12, -0.5], ['Angin', '%0.6', -12], ['Rimba', '%0.8', -12]] }),
+		S('L220', 'arena', 'xyz:-2.4,4.6,12.5>-3,1.7,1.2,46', [['rex', -3, 1.2, 90, 'idle', 'shock'], ...ring(-3, 1.2, 5.4, 'rex', 'idle', 1.65, Math.PI / 2).map((c): Cast => [c[0], c[1], c[2], c[3], 'idle', 'calm', { y: -2.5, y2: 0 }])], { p: { cheer: 0, react: 1 }, dark: 0.2, fx: godsAura(), sfx: [['Gabung', '%0.2', -14]] }),
 		S('L220%0.55', 'arena', 'high:rex*2.2', [['rex', -3, 1.2, 90, 'idle', 'shock'], ...ring(-3, 1.2, 5.4, 'rex', 'kneel', 1.65, Math.PI / 2)], { dark: 0.15, fx: godsAura(), sfx: [['Kain', '%0.1', -14]] }),
 		S('L221', 'arena', 'med:kepsek/R', [['kepsek', 2.6, 9.7, 180, 'shock', 'shock']], { dark: 0.1, sfx: [['Jatuh', '%0.4', -14]] }),
 		S('L221%0.55', 'arena', 'close:dimas/L', [['dimas', -11.5, 1.6, 90, 'touch', 'shock', { y: 0.72 }]], { dark: 0.1 }),
@@ -344,7 +345,7 @@ export const SHOTS: Record<number, Shot[]> = fixBaby({
 		S('L239', 'arena', 'close:raksa/L', [['raksa', 2.4, 1.2, 'rex', 'hold', 'worry']], { fx: ['aura:raksa>bolt'] }),
 		S('L240', 'arena', 'close:rex/R', [['rex', -3, 1.2, 'raksa', 'idle', 'worry']]),
 		S('L241', 'arena', 'med:sunyi/L', [['sunyi', -3, 4, 'rex', 'walk', 'calm', { to: [-3, 2.6] }], ['rex', -3, 1.2, 'sunyi', 'idle', 'worry']], { fx: ['aura:sunyi>shadow'] }),
-		S('L241%0.6', 'arena', 'ots:sunyi>rex', [['sunyi', -3, 2.6, 'rex', 'touch', 'calm'], ['rex', -3, 1.2, 'sunyi', 'idle', 'worry']], { fx: ['sparkle:rex>shadow'] }),
+		S('L241%0.6', 'arena', 'xyz:-1.3,2.7,5.4>-3,1.85,1.2,36', [['sunyi', -3, 2.6, 'rex', 'touch', 'calm'], ['rex', -3, 1.2, 'sunyi', 'idle', 'worry']], { fx: ['sparkle:rex>shadow'] }),
 		S('L242', 'arena', 'close:sunyi/R', [['sunyi', -3, 2.6, 'rex', 'touch', 'calm'], ['rex', -3, 1.2, 'sunyi', 'idle', 'shock']], { fx: ['aura:sunyi>shadow'] }),
 		S('L242%0.6', 'arena', 'ecu:rex', [['rex', -3, 1.2, 'cam', 'still', 'shock']], { fx: ['sparkle:rex>time'] }),
 	],
@@ -419,7 +420,7 @@ export const SHOTS: Record<number, Shot[]> = fixBaby({
 		S('L301%0.6', 'arena', 'low:rex', [['rex', -3, 1.2, 0, 'jump', 'focus', { y: 0, y2: 10 }]], { fx: ['burst:-3,0.1,1.2>wind@0.2'], sfx: [['Terbang', '%0.2', -10]] }),
 		S('L302', 'sky', 'track:rex*1.5', [['rex', 0, 30, 0, 'fly', 'focus', { y: 20 }]], { fx: godsAura().slice(0, 0).concat(['aura:rex>gold']), p: { drop: 0.1 } }),
 		S('L303', 'sky', 'close:rex/L', [['rex', 0, 30, 0, 'cast', 'angry', { y: 20 }]], { fx: ['aura:rex>fire', 'bolt:0,40,30>rex@0.2-0.6', 'jet:10,-40,40>water@0.4', 'dust:-10,-40,40>earth@0.6'], p: { drop: 0.1 }, sfx: [['Api', '%0', -12], ['Petir', '%0.2', -12], ['Air', '%0.4', -14], ['Batu', '%0.6', -12]] }),
-		S('L304', 'sky', 'xyz:0,-10,120>0,-20,0,55', [['rex', 0, 30, 180, 'push', 'angry', { y: 0 }], ['gerhana', 0, 0, 0, 'idle', 'neutral', { s: 40, y: -30 }]], { fx: ['bigbolt:rex>gerhana@0.2-0.5', 'burst:0,-20,10>fire@0.5', 'burst:0,-20,10>gold@0.55'], shake: 0.08, p: { drop: 0.1 }, sfx: [['Ledak', '%0.5', -8]] }),
+		S('L304', 'sky', 'xyz:0,-10,120>0,-20,0,55', [['rex', 0, 30, 180, 'push', 'angry', { y: 0 }], ['gerhana', 0, 0, 0, 'idle', 'neutral', { s: 40, y: -30 }]], { fx: ['clash:rex>gerhana*18@0.15-0.75', 'burst:0,-20,10>fire@0.5', 'burst:0,-20,10>gold@0.55'], shake: 0.08, p: { drop: 0.1 }, sfx: [['Ledak', '%0.5', -8]] }),
 		S('L305', 'sky', 'low:gerhana*1.4', [['gerhana', 0, 0, 0, 'idle', 'neutral', { s: 40, y: -30, y2: -15 }]], { fx: ['smoke:0,-10,10>earth@0-0.5'], p: { drop: 0.1 }, sfx: [['Gerhana', '%0.5', -12]] }),
 		S('L306', 'sky', 'close:sunyi', [['sunyi', 0, 0, 'cam', 'hold', 'calm', { y: 10 }]], { fx: ['aura:sunyi>shadow'] }),
 		S('L307', 'sky', 'low:gerhana*1.6', [['gerhana', 0, 0, 0, 'idle', 'neutral', { s: 70, y: -40 }], ['rex', 0, 50, 180, 'push', 'angry', { y: 10 }]], { fx: ['leaf:rex>leaf@0-0.3', 'wind:0,-10,30>wind@0.35-0.65', 'aura:rex>shadow@0.7-1'], shake: 0.03, p: { drop: 0.1 }, sfx: [['Rimba', '%0', -14], ['Angin', '%0.35', -12], ['Sunyi', '%0.7', -14]] }),
@@ -435,12 +436,12 @@ export const SHOTS: Record<number, Shot[]> = fixBaby({
 	],
 	17: [
 		S('L315', 'sky', 'med:dimas/L', [['dimas', 2.4, -40, 'rex', 'crouch', 'happy', { y: 1.2 }], ['rex', 0, -40, 0, 'hold', 'shock', { y: 2 }]], { p: { drop: 0.9 }, sfx: [['M9']] }),
-		S('L316', 'sky', 'wide:rex*1.5', [['dimas', 2.4, -40, 'rex', 'crouch', 'happy', { y: 1.2 }], ['rex', 0, -40, 0, 'hold', 'shock', { y: 2 }]], { p: { drop: 0.9 } }),
+		S('L316', 'sky', 'wide:rex*1.5', [['dimas', 2.4, -40, 'rex', 'crouch', 'happy', { y: 1.2 }], ['rex', 0, -40, 0, 'hold', 'shock', { y: 2 }]], { p: { drop: 0.9 }, light: [['rex', 0xffc6e6, 3]] }),
 		S('L317', 'sky', 'close:rex/R', [['rex', 0, -40, 'dimas', 'hold', 'yell', { y: 2 }], ['dimas', 2.4, -40, 'rex', 'crouch', 'happy', { y: 1.2 }]], { p: { drop: 0.9 } }),
 		S('L318', 'sky', 'close:dimas/L', [['rex', 0, -40, 'dimas', 'hold', 'shock', { y: 2 }], ['dimas', 2.4, -40, 'rex', 'wave', 'grin', { y: 1.2 }]], { p: { drop: 0.9 } }),
 		S('L319', 'sky', 'close:rex/R', [['rex', 0, -40, 'dimas', 'hold', 'yell', { y: 2 }], ['dimas', 2.4, -40, 'rex', 'idle', 'happy', { y: 1.2 }]], { p: { drop: 0.9 } }),
 		S('L320', 'sky', 'close:dimas/L', [['rex', 0, -40, 'dimas', 'hold', 'deadpan', { y: 2 }], ['dimas', 2.4, -40, 'rex', 'idle', 'shock', { y: 1.2 }]], { p: { drop: 0.9 }, sfx: [['Komedi', '%0.9', -20]] }),
-		S('L321', 'sky', 'wide:dimas*1.6', [['dimas', 2.4, -40, 'rex', 'fall', 'fear', { y: 1.2, y2: -2 }], ['rex', 0, -40, 'dimas', 'push', 'focus', { y: 2 }]], { p: { drop: 0.9 }, fx: ['wind:2.4,-1,-40>wind@0.5'], sfx: [['Retak', '%0', -14], ['Angin', '%0.5', -14]] }),
+		S('L321', 'sky', 'wide:dimas*1.6', [['dimas', 2.4, -40, 'rex', 'fall', 'fear', { y: 1.2, y2: -2 }], ['rex', 0, -40, 'dimas', 'push', 'focus', { y: 2 }]], { p: { drop: 0.9 }, light: [['rex', 0xffc6e6, 3]], fx: ['wind:2.4,-1,-40>wind@0.5'], sfx: [['Retak', '%0', -14], ['Angin', '%0.5', -14]] }),
 		S('L322', 'sky', 'med:dimas/R', [['dimas', 1.4, -40, 'rex', 'crouch', 'focus', { y: 1.6 }], ['rex', 0, -40, 0, 'hold', 'worry', { y: 2 }]], { p: { drop: 0.9 }, fx: ['sparkle:0.6,3.2,-39.6>leaf'] }),
 		S('L323', 'sky', 'close:rex/L', [['rex', 0, -40, 'dimas', 'hold', 'worry', { y: 2 }], ['dimas', 1.4, -40, 'rex', 'crouch', 'focus', { y: 1.6 }]], { p: { drop: 0.9 } }),
 		S('L324', 'sky', 'close:dimas/R', [['rex', 0, -40, 'dimas', 'hold', 'worry', { y: 2 }], ['dimas', 1.4, -40, 'rex', 'shake', 'calm', { y: 1.6 }]], { p: { drop: 0.9 } }),
@@ -460,7 +461,7 @@ export const SHOTS: Record<number, Shot[]> = fixBaby({
 		S('L336', 'sky', 'close:rex/L', [['rex', 0, -40, 0, 'hold', 'warm', { y: 2 }]], { p: { drop: 0.9 } }),
 	],
 	18: [
-		S('L337', 'sky', 'wide:rex*1.4', [['rex', 0, -40, 0, 'float', 'calm', { y: 2 }]], { p: { drop: 0.9 }, sfx: [['M5']] }),
+		S('L337', 'sky', 'wide:rex*1.4', [['rex', 0, -40, 0, 'float', 'calm', { y: 2 }]], { p: { drop: 0.9 }, light: [['rex', 0xffc6e6, 3]], sfx: [['M5']] }),
 		S('L338', 'sky', 'xyz:2,13,-12>0,22,-120,50', [['rex', 0, -20, 180, 'float', 'focus', { y: 10 }], ['gerhana', 0, -120, 0, 'idle', 'neutral', { s: 70, y: -40 }]], { p: { drop: 0.9 } }),
 		S('L339', 'sky', 'close:rex/R', [['rex', 0, -20, 0, 'touch', 'focus', { y: 10 }]], { p: { drop: 0.9 } }),
 		S('L340', 'sky', 'close:rex/L', [['rex', 0, -20, 0, 'idle', 'happy', { y: 10 }]], { p: { drop: 0.9 } }),
@@ -523,5 +524,5 @@ export const SHOTS: Record<number, Shot[]> = fixBaby({
 	],
 });
 /** every baby shot in the hospital lies in the bassinet: head to the gods (-z), face up */
-function fixBaby(S0: Record<number, Shot[]>) { for (const L of Object.values(S0)) for (const sh of L) if (sh.set === 'hosp') sh.c = sh.c.map((c): Cast => (/^baby/.test(c[0]) ? [c[0], 0, -1.5, 0, 'still', c[5] ?? 'calm', { y: 0.86, s: 0.55 }] : c)); return S0; }
+function fixBaby(S0: Record<number, Shot[]>) { for (const L of Object.values(S0)) for (const sh of L) if (sh.set === 'hosp') sh.c = sh.c.map((c): Cast => (/^baby/.test(c[0]) ? [c[0], 0, -1.5, 0, 'still', c[5] ?? 'calm', { y: 1.16, s: 0.55 }] : c)); return S0; }
 

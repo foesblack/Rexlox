@@ -8,6 +8,8 @@ import { EXRLoader } from 'three/examples/jsm/loaders/EXRLoader.js';
 import { staticFile } from 'remotion';
 import { type Face, walkCycle } from '../three/r6';
 import { updTorches, buildSets, SET_GLB, type Set } from './sets';
+import { sky as v2sky, dynamics as v2dyn } from '../world/V2/effects.mjs';
+import { wardrobe as v2wardrobe } from '../world/V2/wardrobe.mjs';
 import { buildRole, glbFor, type Role } from './cast';
 import { glbClip, K, preloadInto, type GlbActor } from './glb';
 import { animate } from './anim';
@@ -50,7 +52,7 @@ export async function createFilm(bab: number, canvas: HTMLCanvasElement, w: numb
 	const [hdr, tile, stone, cloth, wood, metal] = await Promise.all([new EXRLoader().loadAsync(staticFile('cc0/sky.exr')), ...['0025', '0003', '0018', '0012', '0009'].map((n) => loadTex(staticFile(`cc0/${n}.webp`)))]);
 	hdr.mapping = THREE.EquirectangularReflectionMapping;
 	const pmrem = new THREE.PMREMGenerator(renderer); scene.environment = pmrem.fromEquirectangular(hdr).texture;
-	const fog = new THREE.Fog(0xffffff, 40, 160); scene.fog = fog; const NAVY = new THREE.Color(0x050a1c);
+	const fog = new THREE.Fog(0xffffff, 40, 160); scene.fog = fog; const NAVY = new THREE.Color(0x050a1c); const bgC = new THREE.Color();
 	const sun = new THREE.DirectionalLight(0xffffff, 1.5); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0005; sun.shadow.normalBias = 0.04;
 	scene.add(sun, sun.target);
 	const hemi = new THREE.HemisphereLight(0xffffff, 0x444444, 0.6); scene.add(hemi);
@@ -70,8 +72,18 @@ export async function createFilm(bab: number, canvas: HTMLCanvasElement, w: numb
 	await preloadInto(roleIds.map((id) => glbFor(id, bab)).filter((x): x is string => !!x));
 	const roles: Record<string, Role> = {};
 	const blobs: Record<string, THREE.Mesh> = {};
-	for (const id of roleIds) { const base = id.replace(/#\d+$/, ''); const r = buildRole(base, bab, id); const bl = new THREE.Mesh(blobGeo, blobMat); bl.visible = false; bl.renderOrder = 1; scene.add(bl); blobs[id] = bl; r.root.traverse((o) => { if ((o as THREE.Mesh).isMesh) (o as THREE.Mesh).castShadow = true; }); r.root.visible = false; scene.add(r.root); roles[id] = r; stylize(r.root, { outline: !!r.glb }); }
+	for (const id of roleIds) { const base = id.replace(/#\d+$/, ''); const r = buildRole(base, bab, id); const bl = new THREE.Mesh(blobGeo, blobMat); bl.visible = false; bl.renderOrder = 1; scene.add(bl); blobs[id] = bl; r.root.traverse((o) => { if ((o as THREE.Mesh).isMesh) (o as THREE.Mesh).castShadow = true; }); r.root.visible = false; scene.add(r.root); roles[id] = r; { const gn = glbFor(id, bab) ?? ''; if (r.glb && /^(Rexlox_Akademi|Raka|Rexlox_Divine)\.glb$/.test(gn) && base !== 'arka') v2wardrobe({ bones: r.glb.bones }, gn.replace('.glb', '')); } stylize(r.root, { outline: !!r.glb }); }
 	const fx2 = buildVfx2(scene, camera);
+	// Cinematic World Pack V2 (V2/effects.mjs): procedural night / eclipse sky dome and the line-based dynamics
+	// (bolt, stream fire/water/wind, ballistic debris, glows). One instance, cleared and redrawn every frame from
+	// shot-local time, so any frame is reproducible on its own.
+	const fx3 = v2dyn(scene); fx3.group.renderOrder = 6;
+	const skyG = [new THREE.Group(), new THREE.Group()]; const skyU = [v2sky(skyG[0], false), v2sky(skyG[1], true)];
+	for (const g of skyG) { g.scale.setScalar(K); g.visible = false; g.traverse((o) => { o.userData.noCam = true; o.raycast = () => {}; }); scene.add(g); }
+	const v2fx: { t0: number; t1: number; run: (u: number, t: number) => void }[] = [];
+	/** world position of a GLB role's hand (the V2 contract: bolts start at the casting hand's bone) */
+	const handOf = (ref: string, side = 'L_Hand') => { const r = roles[ref]; const b = r?.glb?.bones?.[side]; if (!b) return null; r.root.updateMatrixWorld(true); return b.getWorldPosition(V()); };
+	const W = K; // V2 widths are metres
 	const post = buildPost2(renderer, scene, camera, w, h);
 	scene.add(camera); const title = buildTitle3D(camera);
 	const box = new THREE.Box3();
@@ -101,6 +113,7 @@ export async function createFilm(bab: number, canvas: HTMLCanvasElement, w: numb
 	for (const w of wpfx) { try { w.o = wpFx(w.name, w.tint); w.o.root.visible = false; w.o.root.scale.setScalar(K * w.s); scene.add(w.o.root); } catch (e) { console.warn('vfx.mjs fallback', w.name, e); } }
 	if (rains.length) { rainFx = weather('rain', 900); rainFx.root.visible = false; rainFx.root.scale.setScalar(K); scene.add(rainFx.root); }
 	function updWorldFx(t: number) {
+		fx3.clear(); for (const f of v2fx) if (t >= f.t0 && t < f.t1) f.run((t - f.t0) / Math.max(1e-3, f.t1 - f.t0), t);
 		for (const w of wpfx) { if (!w.o) continue; const on = t >= w.t0 && t < w.t1; w.o.root.visible = on; if (!on) continue; w.o.root.position.copy(w.pos(t)); const u = (t - w.t0) / (w.t1 - w.t0); w.o.update(['spikes', 'freeze', 'impact', 'shock', 'cracks'].includes(w.name) ? u : t - w.t0); }
 		if (rainFx) { const on = rains.some((r) => t >= r.t0 && t < r.t1); rainFx.root.visible = on; if (on) { rainFx.root.position.set(camera.position.x, camera.position.y - 6, camera.position.z); rainFx.update(t); } }
 	}
@@ -124,9 +137,16 @@ export async function createFilm(bab: number, canvas: HTMLCanvasElement, w: numb
 		const P = (r: string) => (t: number) => pos(r, t, sh);
 		const [r1, r2] = arg.split('>');
 		switch (kind) {
-			case 'bolt': fx2.addBolt({ t0: a, t1: b, from: P(r1), to: P(r2), width: 0.07, color: 0x6fb0ff, branches: 4 }); fx2.addBurst({ t: a + (b - a) * 0.12, p: pos(r2, a, sh), color: 0x8fc8ff, n: 60, speed: 5, power: 0.6, ring: false }); break;
-			case 'bigbolt': fx2.addBolt({ t0: a, t1: b, from: P(r1), to: P(r2), width: 0.2, color: 0x7a9aff, branches: 9, leader: 0.08 }); fx2.addBolt({ t0: a + 0.03, t1: b, from: P(r1), to: P(r2), width: 0.08, color: 0xb0d0ff, branches: 4, seed: Math.floor(a * 37) + 5 }); fx2.addBurst({ t: a + (b - a) * 0.08, p: pos(r2, a, sh), color: 0x9ab8ff, n: 160, speed: 9, power: 1.4 }); break;
-			case 'impact': fx2.addBurst({ t: a, p: pos(r1, a, sh), color: col(r2 || 'gold').edge.getHex(), n: 120, speed: 7, power: 1 }); fx2.addVolume({ t0: a, t1: a + 1.2, pos: () => pos(r1, a, sh).setY(0.8), size: 4, kind: 'dust' }); break;
+			case 'bolt': { const src = (t: number) => handOf(r1, roles[r1]?.glb?.bones?.L_Hand && /raka/.test(r1) ? 'L_Hand' : 'R_Hand') ?? pos(r1, t, sh);
+				v2fx.push({ t0: a, t1: b, run: (u, t) => { const A = src(t), B2 = pos(r2, t, sh); const grow = Math.min(1, u / 0.12); const E = A.clone().lerp(B2, grow); fx3.bolt(A.toArray(), E.toArray(), t, 0x3455ff, 0.059 * W); fx3.glow(A, 0x489fff, 0.92 * W, 0.7); if (grow >= 1) fx3.glow(B2, 0x8fc8ff, 0.6 * W, 0.55 * (1 - u)); } }); } fx2.addBurst({ t: a + (b - a) * 0.12, p: pos(r2, a, sh), color: 0x8fc8ff, n: 60, speed: 5, power: 0.6, ring: false }); break;
+			case 'bigbolt': v2fx.push({ t0: a, t1: b, run: (u, t) => { const A = pos(r1, t, sh), B2 = pos(r2, t, sh); const grow = Math.min(1, u / 0.08); const E = A.clone().lerp(B2, grow); const dc = Math.max(0.35, Math.min(1, camera.position.distanceTo(E) / 8)); fx3.bolt(A.toArray(), E.toArray(), t, 0x3455ff, 0.13 * W * dc); fx3.bolt(A.toArray(), E.toArray(), t + 1.7, 0x9fb8ff, 0.055 * W * dc); fx3.glow(E, 0xb0d0ff, 2.0 * W * dc, 0.7); } }); fx2.addBurst({ t: a + (b - a) * 0.08, p: pos(r2, a, sh), color: 0x9ab8ff, n: 160, speed: 9, power: 1.4 }); break;
+			case 'clash': { const [ra, rb] = [r1, (r2 || '').split('*')[0]]; const sc = parseFloat((r2 || '').split('*')[1] ?? '1') || 1; // V2 Eclipse energy meeting: two bolts into one hit point
+				v2fx.push({ t0: a, t1: b, run: (u, t) => { const A = handOf(ra, 'R_Hand') ?? pos(ra, t, sh), B2 = pos(rb, t, sh); const hit = A.clone().lerp(B2, 0.42); const g2 = Math.min(1, u / 0.15);
+					fx3.bolt(A.toArray(), A.clone().lerp(hit, g2).toArray(), t, 0x198eff, 0.083 * W * sc); fx3.bolt(B2.toArray(), B2.clone().lerp(hit, g2).toArray(), t + 0.6, 0xff2484, 0.08 * W * sc);
+					if (g2 >= 1) { fx3.glow(hit, 0xf180ff, 1.63 * W * sc, 0.69); fx3.breakApart(hit.toArray(), u - 0.1, 49, 0.62 * W * sc); } fx3.glow(A, 0x489fff, 0.5 * W * sc, 0.6);
+					for (let j = 0; j < 3; j++) fx3.stream(hit.clone().add(V((j - 1) * 2 * sc, j * sc, 0)).toArray(), A.toArray(), t + j, 'wind', 0.33 * W * sc); } }); break; }
+			case 'impact': { const o = pos(r1, a, sh).setY(0.05); v2fx.push({ t0: a, t1: a + 1.6, run: (u) => fx3.breakApart(o.toArray(), u * 1.6, 53, 0.55 * W) }); }
+				fx2.addBurst({ t: a, p: pos(r1, a, sh), color: col(r2 || 'gold').edge.getHex(), n: 120, speed: 7, power: 1 }); fx2.addVolume({ t0: a, t1: a + 1.2, pos: () => pos(r1, a, sh).setY(0.8), size: 4, kind: 'dust' }); break;
 			case 'smoke': case 'fire': case 'boom': case 'dust': case 'storm': case 'mist': { const sz = parseFloat(r2 || '') || (kind === 'storm' ? 60 : kind === 'boom' ? 9 : 4); const big = kind === 'storm'; fx2.addVolume({ t0: a, t1: b, pos: (t) => { const p0 = pos(r1, t, sh); return big ? p0.add(V(0, 0, 0)) : p0.add(V(0, sz * 0.35, 0)); }, size: big ? [sz, 10, sz] : sz, kind: kind === 'boom' ? 'explosion' : kind as 'smoke', steps: big ? 40 : 56 }); if (kind === 'boom') fx2.addBurst({ t: a, p: pos(r1, a, sh), color: 0xffa040, n: 200, speed: 12, power: 1.8 }); break; }
 			case 'glint7': glints.push({ t0: a, t1: b, r: r1 }); break; // seven god-symbol reflections in the eyes
 			case 'crack': fx2.addCrack({ t0: a, t1: b, p: pos(r1, a, sh), n: camera.position.clone().sub(pos(r1, a, sh)), size: parseFloat(r2 || '') || 2.4, color: 0xa88aff }); break;
@@ -135,13 +155,16 @@ export async function createFilm(bab: number, canvas: HTMLCanvasElement, w: numb
 			case 'aura': { const el = r2 || 'gold'; fx2.addElem({ kind: el === 'shadow' ? 'shadow' : 'aura', el, t0: a, t1: b, pos: P(r1), size: auraSize(r1) }); break; }
 			case 'sparkle': fx2.addElem({ kind: 'sparkle', el: r2 || 'gold', t0: a, t1: b, pos: P(r1), size: 1 }); break;
 			case 'flame': case 'jet': { const el = r2 || 'fire'; const up = (t: number) => pos(r1, t, sh).add(V(0, 3, 0));
-				if (el === 'fire') { fx2.addElem({ kind, el, t0: a, t1: b, pos: P(r1), to: kind === 'jet' ? up : undefined, size: kind === 'jet' ? 1.2 : 0.9 }); fx2.addVolume({ t0: a + 0.25, t1: b + 0.6, pos: (t) => pos(r1, t, sh).add(V(0, kind === 'jet' ? 3.6 : 1.6, 0)), size: kind === 'jet' ? 3.2 : 1.8, kind: 'smoke', color: 0x5a5658, density: 0.55, steps: 40 }); }
-				else if (el === 'water' || el === 'wind' || el === 'leaf' || el === 'shadow') fx2.addElem({ kind: el, el, t0: a, t1: b, pos: P(r1), to: up, size: 1 });
+				if (el === 'fire') { const wd = (kind === 'jet' ? 0.26 : 0.12) * W; v2fx.push({ t0: a, t1: b, run: (_u, t) => { const A = pos(r1, t, sh), B2 = kind === 'jet' ? up(t) : A.clone().add(V(0.05, 1.1, 0)); fx3.stream(A.toArray(), B2.toArray(), t, 'fire', wd); fx3.glow(A.clone().lerp(B2, 0.3), 0xff8815, wd * 5, 0.5); } }); fx2.addVolume({ t0: a + 0.25, t1: b + 0.6, pos: (t) => pos(r1, t, sh).add(V(0, kind === 'jet' ? 3.6 : 1.6, 0)), size: kind === 'jet' ? 3.2 : 1.8, kind: 'smoke', color: 0x5a5658, density: 0.55, steps: 40 }); }
+				else if (el === 'water' || el === 'wind') v2fx.push({ t0: a, t1: b, run: (_u, t) => { const A = pos(r1, t, sh); for (let j = 0; j < (el === 'wind' ? 3 : 1); j++) fx3.stream(A.clone().add(V(j * 0.4, 0, -j * 0.3)).toArray(), up(t).add(V(j * 0.6, j * 0.5, 0)).toArray(), t + j, el, (el === 'wind' ? 0.33 : 0.26) * W); } });
+				else if (el === 'leaf' || el === 'shadow') fx2.addElem({ kind: el, el, t0: a, t1: b, pos: P(r1), to: up, size: 1 });
 				else if (el === 'bolt') fx2.addBolt({ t0: a, t1: b, from: P(r1), to: up, width: 0.06, color: 0x579fff, branches: 3 });
 				else if (el === 'earth') wpfx.push({ name: 'spikes', t0: a, t1: b, pos: (t) => pos(r1, t, sh).setY(0), tint: 0x8a6a4a, s: 1 });
 				else fx2.addElem({ kind: 'sparkle', el, t0: a, t1: b, pos: P(r1), size: 1.4 });
 				break; }
-			case 'wind': fx2.addElem({ kind: 'wind', el: 'wind', t0: a, t1: b, pos: P(r1), size: 1.2 }); break;
+			case 'wind': { const dir = r2 && r2 !== 'wind' && !EC[r2] ? r2 : null; // V2 wind stream (fx.stream 'wind'): arcs along a world direction
+				v2fx.push({ t0: a, t1: b, run: (_u, t) => { const A = pos(r1, t, sh); const Bp = dir ? pos(dir, t, sh) : A.clone().add(V(4, 0.6, 0)); for (let j = 0; j < 3; j++) fx3.stream(A.clone().add(V(-1.2, j * 0.45 - 0.4, j * 0.3)).toArray(), Bp.clone().add(V(0, j * 0.4, -j * 0.3)).toArray(), t + j * 0.7, 'wind', 0.33 * W); } });
+				fx2.addElem({ kind: 'leaf', el: 'leaf', t0: a, t1: b, pos: P(r1), size: 0.8 }); break; }
 			case 'leaf': fx2.addElem({ kind: 'leaf', el: 'leaf', t0: a, t1: b, pos: P(r1), size: 1.2 }); break;
 			case 'wp': wpfx.push({ name: r2, t0: a, t1: b, pos: P(r1), s: 1 }); break; // World pack 09 effect by name
 			default: console.warn('fx token not handled', tok);
@@ -299,6 +322,7 @@ export async function createFilm(bab: number, canvas: HTMLCanvasElement, w: numb
 
 	const ray = new THREE.Raycaster(); let blockers: THREE.Object3D[] = [];
 	const big = (g: THREE.Object3D) => { const out: THREE.Object3D[] = []; g.traverse((o) => { const m = o as THREE.Mesh; if (!m.isMesh || o.userData.noCam) return; m.geometry.computeBoundingSphere(); const sc = o.getWorldScale(V()); if (m.geometry.boundingSphere!.radius * Math.max(sc.x, sc.y, sc.z) > 0.12 || (m.material as THREE.Material).transparent) out.push(o); }); return out; };
+
 	let active: Set | null = null;
 	/** hit stop: hold on each contact for 3 frames, then ramp back to real time (speed ramp) */
 	const remap = (t: number, sh: Shot, t0: number, d: number) => { let o = t; for (const f of sh.hit ?? []) { const c = t0 + f * d, H = 0.1, R = 0.3; if (t >= c && t < c + H) o -= t - c; else if (t >= c + H) o -= H * (1 - ss((t - c - H) / R)); } return o; };
@@ -307,7 +331,7 @@ export async function createFilm(bab: number, canvas: HTMLCanvasElement, w: numb
 		const cur0 = times.find((x) => tReal >= x.t0 && tReal < x.t1) ?? times[times.length - 1];
 		const sh0 = cur0.sh; const d0 = cur0.t1 - cur0.t0;
 		const action = !!(sh0.hit?.length || sh0.shake || (sh0.fx ?? []).some((f) => /^(bolt|bigbolt|impact|boom|burst|jet)/.test(f)) || sh0.c.some((c) => ACTION.has(c[4] ?? '')) || /^(orbit|track)/.test(sh0.cam));
-		const n = sh0.blur ?? (action ? 6 : 2); const close = /^(ecu|close|ots)/.test(sh0.cam);
+		const n = sh0.blur ?? 1; /* V2: single sample (subframe motion blur caused double-exposure ghosting) */ const close = /^(ecu|close|ots)/.test(sh0.cam);
 		post.setScale(sh0.hq ?? (close || action || sh0.t3d ? 2 : 1.5));
 		let imp = 0; for (const f of sh0.hit ?? []) { const c = cur0.t0 + f * d0; if (tReal >= c && tReal < c + 1 / 30) imp = 1; else if (tReal >= c + 1 / 30 && tReal < c + 2 / 30) imp = 0.55; }
 		post.frame(imp > 0 ? 1 : n, (i) => { const shutter = 0.5 / 30; const tt = n > 1 && imp === 0 ? tReal + (i / (n - 1) - 0.5) * shutter : tReal; pose(remap(tt, sh0, cur0.t0, d0), tReal); return postOpts(sh0, imp); }, tReal);
@@ -339,7 +363,7 @@ export async function createFilm(bab: number, canvas: HTMLCanvasElement, w: numb
 		// camera inside geometry (small/medium meshes only: room shells are separate walls)
 		const inst = new THREE.Matrix4(); const insideInst = (m: THREE.InstancedMesh) => { m.geometry.computeBoundingBox(); for (let i = 0; i < m.count; i++) { m.getMatrixAt(i, inst); const bb = m.geometry.boundingBox!.clone().applyMatrix4(inst).applyMatrix4(m.matrixWorld); if (bb.containsPoint(camera.position)) return true; } return false; };
 		const nm = (o: THREE.Object3D) => { const a: string[] = []; for (let q: THREE.Object3D | null = o; q && a.length < 3; q = q.parent) if (q.name) a.push(q.name); return a.join('<') || o.type; };
-		for (const b of blockers) { const m = b as THREE.Mesh; if (!m.visible || !b.parent?.visible) continue; if ((m as unknown as THREE.InstancedMesh).isInstancedMesh) { if (insideInst(m as unknown as THREE.InstancedMesh)) { f.push('camera inside ' + nm(m)); break; } continue; } const bb = new THREE.Box3().setFromObject(m); const sz2 = bb.getSize(V()); if (sz2.x * sz2.y * sz2.z > 300 || sz2.y < 0.05) continue; if (bb.containsPoint(camera.position)) { f.push('camera inside ' + nm(m)); break; } }
+		for (const b of blockers) { const m = b as THREE.Mesh; if (!m.visible || !b.parent?.visible || b.parent.name.startsWith('RX2_')) continue; /* V2 sets are 3 merged meshes: a bounding box says nothing */ if ((m as unknown as THREE.InstancedMesh).isInstancedMesh) { if (insideInst(m as unknown as THREE.InstancedMesh)) { f.push('camera inside ' + nm(m)); break; } continue; } const bb = new THREE.Box3().setFromObject(m); const sz2 = bb.getSize(V()); if (sz2.x * sz2.y * sz2.z > 300 || sz2.y < 0.05) continue; if (bb.containsPoint(camera.position)) { f.push('camera inside ' + nm(m)); break; } }
 		// ground contact
 		for (const c of sh.c) { const ro = roles[c[0]]; if (!ro || !ro.root.visible) continue; if (bad(ro.root.position)) f.push(c[0] + ' NaN'); const a = c[4] ?? 'idle'; if (/^(jump|fly|float|fall|lie|swing|still|dive|sit)$/.test(a) || (c[6] as { y?: number } | undefined)?.y !== undefined || ro.glb?.animal) continue; ro.root.traverse((o) => { const sm = o as THREE.SkinnedMesh; if (sm.isSkinnedMesh) sm.computeBoundingBox(); }); const bb = new THREE.Box3().setFromObject(ro.root); const g = active?.ground?.(ro.root.position.x, ro.root.position.z) ?? 0; const d = bb.min.y - g; if (d > 0.12) f.push(`${c[0]} floating ${d.toFixed(2)}`); if (d < -0.25) f.push(`${c[0]} sunk ${(-d).toFixed(2)}`); }
 		return { id: sh.at, bab, set: sh.set, cam: sh.cam, k: +k.toFixed(2), t: +t.toFixed(2), size: +size.toFixed(3), vis, face: fb.map((x) => +x.toFixed(2)), fb: (globalThis as { __fb?: string[] }).__fb ?? [], f };
@@ -358,13 +382,14 @@ export async function createFilm(bab: number, canvas: HTMLCanvasElement, w: numb
 		const cur = times.find((x) => tReal >= x.t0 && tReal < x.t1) ?? times[times.length - 1];
 		const { sh, t0, t1 } = cur; const d = t1 - t0; const k = cl((t - t0) / d);
 		const set = sets[sh.set];
-		if (active !== set) { if (active) active.g.visible = false; set.g.visible = true; active = set; set.g.updateMatrixWorld(true); blockers = big(set.g); const L = set.look;
-			scene.background = new THREE.Color(L.bg); fog.color.setHex(L.fog[0]); fog.near = L.fog[1]; fog.far = L.fog[2];
+		if (active !== set) { if (active) active.g.visible = false; set.g.visible = true; active = set; set.g.updateMatrixWorld(true); blockers = big(set.g); }
+		const p = typeof sh.p === 'function' ? sh.p(k, t - t0) : sh.p ?? {};
+		set.update?.(t, { ...p, _dark: sh.dark ?? 0, _gods: sh.c.filter((c) => /^(rimba|batu|bara|raksa|tirta|desir|sunyi)$/.test(c[0])).length });
+		{ const L = set.look; // applied every frame: a set may change its look with the story (Asteria by night, the eclipse sky)
+			scene.background = bgC.setHex(L.bg); fog.color.setHex(L.fog[0]); fog.near = L.fog[1]; fog.far = L.fog[2];
 			sun.color.setHex(L.sunCol); sun.intensity = L.sun[3]; hemi.color.setHex(L.hemi[0]); hemi.groundColor.setHex(L.hemi[1]); hemi.intensity = L.hemi[2];
 			scene.environmentIntensity = L.env; rim.color.setHex(L.rim ?? 0xdfe8ff); rim.intensity = L.rimI ?? 2.0; RIM.color.value.setHex(L.rim ?? 0xbfd4ff); }
 		renderer.toneMappingExposure = set.look.exp * (1 - 0.45 * (sh.dark ?? 0));
-		const p = typeof sh.p === 'function' ? sh.p(k, t - t0) : sh.p ?? {};
-		set.update?.(t, p);
 		for (const r of Object.values(roles)) r.root.visible = false;
 		for (const b of Object.values(blobs)) b.visible = false;
 		// actors: place, pose (single controller per actor), then frame; actors facing the lens are re-posed once the
@@ -409,6 +434,7 @@ export async function createFilm(bab: number, canvas: HTMLCanvasElement, w: numb
 		const sc = sun.shadow.camera; sc.left = sc.bottom = -18; sc.right = sc.top = 18; sc.near = 0.5; sc.far = 120; sc.updateProjectionMatrix();
 		fx2.update(t); updWorldFx(t); updTorches(t); title.update(!!sh.t3d, t - t0, d); updGlints(t);
 		if (sh.t3d) { set.g.visible = false; scene.background = NAVY; scene.fog = null; } else { scene.fog = fog; if (!set.g.visible) { set.g.visible = true; scene.background = new THREE.Color(set.look.bg); } }
+		{ const mode = sh.t3d ? 0 : set.look.v2sky ?? 0; skyG.forEach((g, i) => { g.visible = mode === i + 1; g.position.copy(camera.position); }); if (mode) skyU[mode - 1](t * 0.25); }
 		{ const r = roles[(sh.cam.split(':')[1] ?? '').split(/[*/>]/)[0]]; if (r) lastFocus = camera.position.distanceTo(headOf(r).c); }
 		fxL.intensity = 0;
 		for (const f of sh.light ?? []) { const [ref, c, i] = f; fxL.position.copy(pos(ref, t, sh)); fxL.position.add(camera.position.clone().sub(fxL.position).normalize().multiplyScalar(1.2)); fxL.color.setHex(c); fxL.intensity = i * (0.85 + 0.15 * Math.sin(t * 23)); }

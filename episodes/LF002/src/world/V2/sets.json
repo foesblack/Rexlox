@@ -1,0 +1,87 @@
+[
+  {
+    "name": "Hospital",
+    "triangles": 5828,
+    "bytes": 632472
+  },
+  {
+    "name": "HospitalCorridor",
+    "triangles": 4428,
+    "bytes": 481312
+  },
+  {
+    "name": "LivingRoom",
+    "triangles": 10844,
+    "bytes": 1174244
+  },
+  {
+    "name": "Bedroom",
+    "triangles": 10536,
+    "bytes": 1140976
+  },
+  {
+    "name": "Classroom",
+    "triangles": 9348,
+    "bytes": 1012672
+  },
+  {
+    "name": "Academy",
+    "triangles": 19448,
+    "bytes": 2103472
+  },
+  {
+    "name": "Arena",
+    "triangles": 17648,
+    "bytes": 1909068
+  },
+  {
+    "name": "City",
+    "triangles": 18496,
+    "bytes": 2000656
+  },
+  {
+    "name": "FloodCity",
+    "triangles": 20980,
+    "bytes": 2268872
+  },
+  {
+    "name": "DivineRealm",
+    "triangles": 27008,
+    "bytes": 2919984
+  },
+  {
+    "name": "Eclipse",
+    "triangles": 32404,
+    "bytes": 3502760
+  },
+  {
+    "name": "Airport",
+    "triangles": 9372,
+    "bytes": 1015264
+  },
+  {
+    "name": "Cabin",
+    "triangles": 2568,
+    "bytes": 280368
+  },
+  {
+    "name": "Gate",
+    "triangles": 18212,
+    "bytes": 1969980
+  },
+  {
+    "name": "CrystalHall",
+    "triangles": 17752,
+    "bytes": 1920308
+  },
+  {
+    "name": "Harbor",
+    "triangles": 10816,
+    "bytes": 1170284
+  },
+  {
+    "name": "Ruins",
+    "triangles": 26048,
+    "bytes": 2816320
+  }
+]

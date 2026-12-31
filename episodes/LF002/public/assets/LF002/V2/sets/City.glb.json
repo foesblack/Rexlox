@@ -1,0 +1,9 @@
+{
+  "author": "Astra / OpenAI for REXLOX",
+  "date": "2026-12-31",
+  "generator": "V2/sets.mjs + export.mjs, Three.js r170",
+  "license": "Internal REXLOX commercial film production and adaptation",
+  "units": "meters, +Y",
+  "source": "Original geometry from code. No AI images.",
+  "sha256": "0ff1881b8c7e455d8d3daaaf30bc993c60885d181bd223948628f075110db0b4"
+}

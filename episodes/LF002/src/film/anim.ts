@@ -35,7 +35,7 @@ const ONCE: Record<string, [string, number]> = {
 };
 const LOOP: Record<string, string> = { walk: 'walk_1', run: 'run_1', sprint: 'sprint_1', point: 'point_1', shrug: 'shrug_1', nod: 'nod_1', laugh: 'laugh_1', scan: 'scan_1', talk: 'explain_1', argue: 'argue_1' };
 const TALK = ['explain_1', 'explain_2', 'argue_1', 'point_2', 'shrug_2', 'explain_3'];
-export const AIR = new Set(['jump', 'fly', 'float', 'fall', 'lie', 'swing', 'still', 'dive']);
+export const AIR = new Set(['ascend', 'jump', 'fly', 'float', 'fall', 'lie', 'swing', 'still', 'dive']);
 
 export type AnimIn = { act: string; lt: number; t: number; seed: number; talk: boolean; mouth: number; ex: string; look?: THREE.Vector3 | null; blink: boolean };
 type Ctl = { run: (name: string, t: number, mouth?: number) => void; face: Morph };
@@ -83,6 +83,16 @@ export function animate(a: GlbActor, p: AnimIn) {
 		case 'fall': R('Torso', -0.6); arms(Math.sin(lt * 9) * 1.6, 0.6, 0.5); legs(Math.sin(lt * 7) * 0.6, 0.5); break;
 		case 'stumble': { const u = cl(lt / 1.2); R('Torso', -0.15 + 0.1 * Math.sin(u * 12)); R('L_UpperLeg', Math.sin(u * 12) * 0.4); R('R_UpperLeg', -Math.sin(u * 12) * 0.4); arms(-0.7, 0.5, 0.4); break; }
 		case 'shake': R('Torso', 0, Math.sin(t * 25) * 0.05); break;
+		// Cinematic World Pack V2 poses (V2/actors.mjs finishActor), driven by shot-local time instead of a slider
+		case 'revere': { const h = 0.5 + 0.5 * Math.sin(t * 1.7 + seed); const q = In(0.7); R('Torso', (0.14 + 0.06 * h) * q); R('Head', (0.18 + 0.03 * Math.sin(t * 2.3 + seed)) * q);
+			for (const s of ['L_', 'R_']) { const k = s === 'L_' ? 1 : -1; R(s + 'UpperLeg', (s === 'L_' ? -1.32 : 0.04) * q); R(s + 'LowerLeg', 1.49 * q); R(s + 'Foot', 0.5 * q); R(s + 'UpperArm', -0.96 * q, 0, -0.49 * k * q); R(s + 'LowerArm', -1.1 * q, 0, -0.25 * k * q); }
+			if (B.Hips) B.Hips.position.y -= 0.29 * q; break; }
+		case 'strike': { const u = cl(lt / 0.9); const h = Math.sin(Math.PI * Math.min(u, 0.5)); R('Torso', 0.21 * h, -0.29 * h); R('L_UpperArm', -1.54 * h, 0, 0.34); R('L_LowerArm', -0.13); R('R_UpperArm', 0.41, 0, -0.48); R('R_LowerArm', -0.89);
+			R('L_UpperLeg', -0.45, 0, 0.56); R('R_UpperLeg', 0.16, 0, -0.49); R('L_LowerLeg', 0.52); R('Head', -0.18, 0.39); if (B.Hips) B.Hips.position.y -= 0.12; break; }
+		case 'slide': { const u = cl(lt / 0.9); const h = Math.sin(Math.PI * u); R('Torso', 0.12, 0, -0.85 * h); R('Head', -0.04, -0.42, 0.53 * h); R('L_UpperArm', -0.43, 0, 1.21 * h); R('R_UpperArm', 0.26, 0, -1.6 * h); R('R_LowerArm', -0.7);
+			R('R_UpperLeg', -1.22 * h, 0, -0.65 * h); R('R_LowerLeg', 0.89 * h); R('L_UpperLeg', -0.82 * h, 0, 0.14 * h); R('L_LowerLeg', 1.27 * h); R('L_Foot', -0.24 * h); if (B.Hips) B.Hips.position.y -= 0.36 * h; break; }
+		case 'ascend': { const q = In(0.5); R('Torso', 0.24 * q); R('R_UpperArm', -2.19 * q); R('L_UpperArm', 0.65 * q, 0, 1.13 * q); R('R_UpperLeg', -1.1 * q); R('R_LowerLeg', 0.91 * q); R('L_UpperLeg', 0.55 * q); R('Head', -0.51 * q + 0.03 * Math.sin(t * 2)); break; }
+		case 'wake': R('Head', 0, 0.07 * Math.sin(t * 2.2)); break;
 		case 'still': break;
 	}
 	// natural arm hang for every pose that leaves the elbows straight
@@ -107,7 +117,7 @@ export function animate(a: GlbActor, p: AnimIn) {
 	for (const s of ['L_', 'R_']) {
 		const f = B[s + 'Foot']; if (f) lo = Math.min(lo, f.getWorldPosition(v).y - rootY - a.glb.footY0 * sc);
 	}
-	if (act === 'kneel' || act === 'crouch' || act === 'land') { // knees/toes touch: exact lowest skinned vertex
+	if (act === 'kneel' || act === 'crouch' || act === 'land' || act === 'revere' || act === 'slide' || act === 'strike') { // knees/toes touch: exact lowest skinned vertex
 		const bb = new THREE.Box3(); a.body.traverse((o) => { const m = o as THREE.SkinnedMesh; if (!m.isSkinnedMesh || o.userData.noStyle) return; m.computeBoundingBox(); bb.union(m.boundingBox!.clone().applyMatrix4(m.matrixWorld)); });
 		if (!bb.isEmpty()) lo = Math.min(lo, bb.min.y - rootY);
 	}
